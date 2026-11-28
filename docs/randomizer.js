@@ -596,7 +596,10 @@ BANK.forEach(B=>{ B.open=()=>measured(B.step); });
 const unit=(u,n)=>Math.abs(n)===1?u[0]:u[1];
 const say=(B,key,n)=>B[key].replace('{n}',n).replace('{u1}',unit(B.u1,n)).replace('{u2}',unit(B.u2,n));
 function wordQ(P,used,last){ const wq=P.qps.filter(Q=>qmode(Q)==='word'), c=()=>wq.length?poolQ(wq,used,last||[]):null, a=()=>countQ(P,used), b=()=>stmtQ(P,used); /* senseeds */
-  const order=shuffle([a,b,c].concat(wq.length>2?[c]:[])); for(const f of order){ const q=f(); if(q) return q; } return null; }
+  /* evenword (Andrew 2026-11-28 19:37Z: Word repeated too often for the number of seeds). The three ways of dealing a Word card used to take fixed shares, a quarter each for the counting stories (three seeds) and the sayings (three seeds), whatever else stood open; with every rung on those six seeds made a quarter of all Word cards. Each way is now tried first as often as its pools stand among the pools switched on, and the others follow as before, so nothing that could be dealt is lost */
+  const inUse=x=>!P.use||P.use(x), na=P.seeds.filter(s=>['add','times','num'].includes(SKIND[s.id])&&inUse(s)).length, nb=P.seeds.filter(s=>(SKIND[s.id]==='sayq'||SKIND[s.id]==='saym')&&inUse(s)).length, nc=wq.length;
+  const ways=[[a,na],[b,nb],[c,nc]], tot=na+nb+nc; let first=null; if(tot>0){ let r=Math.random()*tot; for(const w of ways){ if(r<w[1]){ first=w[0]; break; } r-=w[1]; } }
+  const order=(first?[first]:[]).concat(shuffle([a,b,c].filter(f=>f!==first))); for(const f of order){ const q=f(); if(q) return q; } return null; }
 function countQ(P,used){
   const seeds=P.seeds.filter(s=>['add','times','num'].includes(SKIND[s.id])), ops=P.ops.filter(O=>O.word), cbank=P.bank.filter(B=>!B.kind); if(!seeds.length||!ops.length||!cbank.length) return null;
   for(let tries=0;tries<160;tries++){
@@ -28921,7 +28924,8 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
       const says=q.lines.slice(1).map((l,i)=>(i===q.lines.length-2&&i>0?'Last':ORD[Math.min(i,3)])+', '+l[0].replace(/^\d+\. /,'')+'.');
       return Object.assign({},q,{index,story:(cap1(q.lines[0][0])+'. '+says.join(' ')).replace(/\?\./g,'?'),lines:[],ask:'What comes out?'}); }
     return null; };
-  const share=P=>{ const n=CH.SEEDS.filter(s=>wordy(s)&&CH.openStep(s.step,P)).length; return 0.3*Math.min(1,n/6); };
+  /* evenword: the share of seeds given in words was three in ten whenever six stood open; it is now their share of the seeds open, and never more than three in ten */
+  const share=P=>{ const op=CH.SEEDS.filter(s=>CH.openStep(s.step,P)), n=op.filter(wordy).length; return op.length?Math.min(0.3,n/op.length):0; };
   CH.wordCard=function(P,used){ if(Math.random()<share(P)){ const q=CH.wordSeedCard(P,used); if(q) return q; } return prev.apply(this,arguments); }; }
 /* ===== a number to start from (2026-11-16): a rung whose links work on a number in hand, and which has no seed of numbers of its own, could deal
    no chain when it is the only rung switched on. Each such rung from 5 up gets one plain seed of whole numbers, on its first main step that has such a link. ===== */
