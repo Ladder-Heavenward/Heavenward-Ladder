@@ -28857,6 +28857,12 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
   T('8·econ.rundays','8·econ','million dollars withdrawn a day','million dollars withdrawn','the steady-rate technique',q=>({d:pk([2,3,4,5])}),p=>'the run goes on at that rate for '+p.d+' days: find the million dollars withdrawn in all',
     (p,x)=>qm(x,Q(p.d)),(p,x)=>[[qd(x,Q(p.d)),'the daily rate is divided by the days'],[qa(x,Q(p.d)),'the days are added to the rate'],[qm(x,Q(p.d+1)),'a day too many is counted']]);
   S('34·eng2.load','34·eng2','ohms','a load at the end of a line',()=>{ const n=pk([150,200,300,450,600]), w=pk(WHO); return {v:Q(n),story:'The aerial '+w+' fits at '+AT()+' is a load of '+n+' ohms.'}; });
+  /* the bombes (Andrew 2026-11-28 20:16Z: "do we cover cracking the enigma machine (in it's various 3 and 4 bombe stages)"): 20·crypt had no link on the web */
+  S('20·crypt.orders','20·crypt','wheel orders to try','a day’s key to find',()=>{ const n=pk([12,24,30,36,48,60]), w=pk(WHO); return {v:Q(n),story:'The codebreakers '+w+' works with at '+AT()+' have a crib placed, and '+n+' wheel orders are still to be tried for today’s key.'}; });
+  T('20·crypt.run','20·crypt','wheel orders to try','hours on one bombe','the clash technique',q=>nice(qd(q.v,Q(3)))?{}:null,()=>'a bombe runs through the 17,576 turns of one wheel order in about twenty minutes, stopping where no clash shows: find the hours one bombe needs for them all',
+    (p,x)=>qd(x,Q(3)),(p,x)=>[[qm(x,Q(20)),'the minutes are left as minutes and called hours'],[qm(x,Q(3)),'the orders are multiplied by 3 where three orders fill an hour'],[qd(x,Q(20)),'the orders are divided by the minutes']]);
+  T('20·crypt.share','20·crypt','hours on one bombe','hours with the bombes sharing','the clash technique',q=>{ const k=pk([2,4,5,10].filter(k=>nice(qd(q.v,Q(k))))); return k?{k}:null; },p=>p.k+' bombes share the wheel orders evenly: find the hours until the last order is tried',
+    (p,x)=>qd(x,Q(p.k)),(p,x)=>[[qm(x,Q(p.k)),'the hours are multiplied by the bombes'],[qa(x,Q(-p.k)),'the bombes are taken away from the hours'],[qd(x,Q(p.k+1)),'a bombe too many is counted']]);
   const RARE={fixed:[0.1,0.7,3],marks:()=>'With an expected count up to 0.1, the chance of at least one is under 1 in 10. Past 0.7 it is more likely than not. From 3 up it is better than 19 in 20.'};
   /* each: after = the links a walk may end on; marks(W,R,B) = the three marks in order of danger; low = a small amount is the danger;
      load = complications that change the amount, lim = complications that move every mark; fact = the failure it is drawn from */
@@ -29202,6 +29208,11 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
     marks:(W,R,B)=>'The battery gives '+W+' watt-hours with a reserve kept back. Drained flat it gives '+R+'. Nothing aboard can give '+B+'.',
     load:[['Then dust dims the sun, and the spell on the battery is twice as long.',H(2),'twice the store']],lim:[],
     fact:'This is the lesson of the rover Opportunity: in June 2018 a dust storm covered Mars and hid the sun from its panels, its batteries ran down, and it was never heard from again.'},
+   {id:'shark',step:'20·crypt',units:['hours on one bombe','hours with the bombes sharing'],cite:'the clash technique',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'A message read within '+W+' hours can still turn a convoy aside. Within '+R+' it still tells where the boats were. At '+B+' hours the key has changed and the work starts over.',
+    load:[['Then the fleet puts a fourth wheel into its machines, and each wheel order has 26 times as many turns to run through.',H(26),'26 times the hours']],
+    lim:[['Then the fleet begins to change its key twice as often, and every mark is halved.',H(1,2)]],
+    fact:'This is the lesson of February 1942, when the U-boats put a fourth wheel into their machines: their messages went unread for ten months, and bombes built for four wheels came only in 1943.'},
    {id:'bankrun',step:'8·econ',after:['8·econ.rundays'],cite:'the steady-rate technique',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
     marks:(W,R,B)=>'The bank holds '+W+' million dollars in cash. With what it can borrow overnight it can pay '+R+' million. Selling all it can sell in the time raises '+B+' million.',
     load:[['Then word spreads from phone to phone, and the withdrawals run at three times the rate.',H(3),'three times the sum']],lim:[],
