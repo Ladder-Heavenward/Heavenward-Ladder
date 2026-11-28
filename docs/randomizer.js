@@ -28870,6 +28870,19 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
   S('34·phys.pool','34·phys','kilowatts of reactor heat','a small reactor in its pool',()=>{ const n=pk([100,200,250,500]), w=pk(WHO); return {v:Q(n),story:'The small reactor '+w+' watches at '+AT()+' sits in a pool of water and gives '+n+' kilowatts of heat.'}; });
   T('34·phys.glow','34·phys','kilowatts of reactor heat','units on the glow meter','the shaken-charge technique',q=>{ const k=pk([2,4,5,10].filter(k=>nice(qd(qm(q.v,Q(k)),Q(50))))); return k?{k}:null; },p=>'the power jumps to '+p.k+' times that within a second; electrons thrown out faster than light moves in water give a blue glow, and over so quick a change the glow keeps step with the power, one unit on the meter for each 50 kilowatts: find the reading',
     (p,x)=>qd(qm(x,Q(p.k)),Q(50)),(p,x)=>[[qd(x,Q(50)),'the jump in power is left out'],[qm(qm(x,Q(p.k)),Q(50)),'the kilowatts are multiplied by 50 where 50 of them make one unit'],[qd(qa(x,Q(p.k)),Q(50)),'the jump is added where the power is multiplied']]);
+  /* Andrew 2026-11-28 21:51Z: "it also seems like you know how the actual disaster worked, so can you build a web item into them?": links that work the real mechanism */
+  S('6·phys.deck','6·phys','degrees of twist of the deck','a bridge deck in a steady wind',()=>{ const n=pk([4,8,16]), w=pk(WHO); return {v:Q(n),story:'A long, thin bridge deck that '+w+' watches near '+AT()+' is twisting '+n+' degrees each way in a steady wind.'}; });
+  [['6·phys','6·phys.fed'],['32·phys','32·phys.fed']].forEach(([st,id])=>T(id,st,'degrees of twist of the deck','degrees of twist of the deck','the power-of-a-fraction technique',q=>{ const k=pk([1,2,3].filter(k=>nice(qm(q.v,Q(Math.pow(3,k),Math.pow(2,k)))))); return k?{k}:null; },p=>(st==='32·phys'?'as a bow feeds a string, the wind feeds the twist':'the wind does not pulse; the twisting deck itself turns the steady wind into a push that follows its motion')+', and each swing leaves the twist 3/2 of what it was; it swings '+['once','twice','three times'][p.k-1]+' more: find the twist',
+    (p,x)=>qm(x,Q(Math.pow(3,p.k),Math.pow(2,p.k))),(p,x)=>[[qm(x,Q(3*p.k,2)),'3/2 is multiplied by the count of swings where it is raised to it'],[qm(x,Q(Math.pow(2,p.k),Math.pow(3,p.k))),'the fraction is turned over, as if each swing died away'],[qa(x,Q(3*p.k,2)),'3/2 is added for each swing']]));
+  T('22·phys.comet','22·phys','centimetres above the floor','metres above a small world','the height-ratio technique',q=>isInt(q.v)&&q.v.p<=900?{}:null,()=>'the same bounce is made on a small world whose pull is a ten-thousandth of the earth’s, and the height reached goes as one over the pull: find the height in metres',
+    (p,x)=>qm(x,Q(100)),(p,x)=>[[qd(x,Q(100)),'the height is divided, as if a weaker pull held it lower'],[x,'the centimetres are only renamed metres'],[qm(x,Q(10)),'a nought is lost changing centimetres to metres']]);
+  T('43·phys.heat','43·phys','square millimetres of copper','watts of heat in each metre','the wire-size technique',q=>nice(qd(Q(15),q.v))?{}:null,()=>'the wire carries 30 amps, and a metre of copper one square millimetre across has about 1/60 of an ohm, less in proportion as it is thicker: find the watts of heat each metre gives off, I²R',
+    (p,x)=>qd(Q(15),x),(p,x)=>[[qm(Q(15),x),'the heat is multiplied by the thickness, as if a thicker wire resisted more'],[qd(Q(1,2),x),'the current is not squared'],[qd(Q(900),x),'the 1/60 of an ohm is left out']]);
+  T('21·phys.cross','21·phys','kilometres a second of orbit speed','kilometres a second of closing speed','the vector technique',q=>nice(qm(q.v,Q(7,5)))?{}:null,()=>'a second craft crosses its path at a right angle at the same speed, and the speed between them is the long side of the arrow triangle, about 7/5 of either: find the closing speed',
+    (p,x)=>qm(x,Q(7,5)),(p,x)=>[[qm(x,Q(2)),'the two speeds are added as if the craft met head on'],[x,'the second craft’s speed is left out'],[qd(x,Q(7,5)),'the speed is divided by 7/5']]);
+  S('9·comp.line','9·comp','characters in the line','a line of text to search',()=>{ const n=pk([8,10,12,14,16]), w=pk(WHO); return {v:Q(n),story:'A request reaches the server '+w+' runs at '+AT()+' with a line of '+n+' characters to search.'}; });
+  T('9·comp.tries','9·comp','characters in the line','tries of the pattern','the halving-index technique',q=>isInt(q.v)&&q.v.p<=16?{}:null,()=>'a careless search pattern can split the line in two ways at every character, so each added character doubles the tries, the halving run backwards: find the tries, 2 to that power',
+    (p,x)=>Q(Math.pow(2,x.p)),(p,x)=>[[qm(x,Q(2)),'the characters are doubled once where each one doubles the tries'],[qm(x,x),'the count is squared where 2 is raised to it'],[Q(Math.pow(2,x.p-1)),'one doubling is left out']]);
   const RARE={fixed:[0.1,0.7,3],marks:()=>'With an expected count up to 0.1, the chance of at least one is under 1 in 10. Past 0.7 it is more likely than not. From 3 up it is better than 19 in 20.'};
   /* each: after = the links a walk may end on; marks(W,R,B) = the three marks in order of danger; low = a small amount is the danger;
      load = complications that change the amount, lim = complications that move every mark; fact = the failure it is drawn from */
@@ -29039,10 +29052,6 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
     load:[['Then every shop up the chain adds its own cushion, and the order doubles.',H(2),'twice the order']],lim:[],
     fact:'This is the lesson of Cisco in 2001, which wrote off about 2.2 billion dollars of stock it had ordered ahead of a demand that never came.'},
    /* batch five, 2026-11-28: a failure for most of the pages still without one */
-   {id:'pitch',units:['hertz','hertz of the string'],a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
-    marks:(W,R,B)=>'The string holds its tune up to '+W+' hertz. It is rated for '+R+'. At '+B+' it snaps.',
-    load:[],lim:[['Then the string is found worn where it crosses the bridge, and every mark is a fifth lower.',H(4,5)]],
-    fact:'This is the lesson of the rising concert pitch of the 1800s, which strained singers’ voices until France fixed the note A at 435 hertz in 1859.'},
    {id:'liftoff',step:'16·phys',after:['16·phys.thrust'],cite:'the impulse technique',low:true,a:[H(5,4),H(3,2)],k:[H(1,2),H(2,3)],
     marks:(W,R,B)=>'With full tanks the rocket climbs briskly on '+W+' kilonewtons. It still clears the tower on '+R+'. At '+B+' or less it cannot hold up its own weight.',
     load:[['Then the engine loses pressure, and the thrust falls to half.',H(1,2),'half the thrust']],lim:[],
@@ -29051,14 +29060,6 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
     marks:(W,R,B)=>'The craft’s radiator panels come to '+W+' square metres. Run past their plan they do the work of '+R+'. Nothing on board can do the work of '+B+'.',
     load:[['Then the craft’s sunshade tears away, and the heat to remove doubles.',H(2),'twice the radiator']],lim:[],
     fact:'This is the lesson of Skylab, launched on 14 May 1973: its shield against the sun came away on the way up, and the workshop overheated until the first crew put up a sunshade.'},
-   {id:'debris',step:'21·phys',after:['21·phys.orbit'],cite:'the round technique',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
-    marks:(W,R,B)=>'A stray fragment crossing its path would strike at about that speed. The shield stops one at '+W+' kilometres a second. It is rated for '+R+'. At '+B+' the fragment goes through.',
-    load:[['Then the fragment is found to come round the other way, and the two meet at twice the speed.',H(2),'twice the speed']],lim:[],
-    fact:'This is the lesson of 10 February 2009, when a working Iridium satellite and a dead Russian one collided in orbit.'},
-   {id:'bounce',units:['centimetres above the floor'],a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
-    marks:(W,R,B)=>'A net '+W+' centimetres above the floor will catch it. A shelf of glasses stands at '+R+'. The open window’s sill is at '+B+'.',
-    load:[['Then the ball is swapped for a livelier one that rises half as high again.',H(3,2),'half as high again']],lim:[],
-    fact:'This is the lesson of the lander Philae, which touched a comet on 12 November 2014: the harpoons meant to hold it did not fire, it bounced, and it came to rest in shadow, where its batteries soon ran down.'},
    {id:'sway',units:['seconds a swing'],a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
     marks:(W,R,B)=>'A footbridge deck hangs and swings sideways like that pendulum. If a swing takes '+W+' seconds or less, walkers’ steps do not catch it. Up to '+R+' it is rated steady. At '+B+' or more the crowd falls into step and the sway grows.',
     load:[['Then the deck is hung four times as long, and a swing takes twice the time.',H(2),'twice the time']],lim:[],
@@ -29071,10 +29072,6 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
     marks:(W,R,B)=>'The town’s rule allows '+W+' decibels at the nearest house. Complaints begin past '+R+'. At '+B+' windows crack.',
     load:[],lim:[['Then the rule is tightened for the night, and every mark is a tenth lower.',H(9,10)]],
     fact:'This is the lesson of Oklahoma City in 1964: for six months the government flew sonic booms over the city, eight a day, to learn what people would bear, and thousands of damage claims came in.'},
-   {id:'wiring',units:['square millimetres of copper'],a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
-    marks:(W,R,B)=>'The wire already in place is '+W+' square millimetres. Run warm it does the work of '+R+'. Asked to do the work of '+B+' it chars its sleeve.',
-    load:[['Then a second machine is put on the same run, and twice the copper is wanted.',H(2),'twice the copper']],lim:[],
-    fact:'This is the lesson of Swissair flight 111 on 2 September 1998: a spark from wiring above the cockpit lit the insulation near it, and the fire brought the aircraft down.'},
    {id:'peas',step:'5·bio',after:['5·bio.short'],a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
     marks:(W,R,B)=>'The grower was told that every plant would be tall. Up to '+W+' short plants raise no question. Up to '+R+' can be blamed on stray seed. At '+B+' the rule that was denied is plain to see.',
     load:[['Then twice as many seeds are sown.',H(2),'twice the short plants']],lim:[],
@@ -29115,10 +29112,6 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
     marks:(W,R,B)=>'The room’s vents pass '+W+' litres with no rise in pressure. The walls are built for '+R+'. At '+B+' a wall is pushed out.',
     load:[['Then the gas is found to have filled twice the room before it lit.',H(2),'twice the gas']],lim:[],
     fact:'This is the lesson of Ronan Point in London on 16 May 1968: a gas explosion in one kitchen on the eighteenth floor blew out a wall that carried the floors above, and a whole corner of the tower fell.'},
-   {id:'backtrack',units:['looks to find one order','comparisons to find one sale'],a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
-    marks:(W,R,B)=>'The server answers in time with up to '+W+' looks. It is rated for '+R+'. At '+B+' requests pile up faster than they clear.',
-    load:[['Then the table is found out of order, and each search must be run three times over.',H(3),'three times the looks']],lim:[],
-    fact:'This is the lesson of 2 July 2019: one search pattern that tried again and again used up the processors of Cloudflare’s machines, and many websites went dark for about half an hour.'},
    {id:'blur',units:['kilometres a pixel covers','metres a pixel covers'],a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
     marks:(W,R,B)=>'The thing looked for shows clearly if a pixel covers no more than '+W+'. It can be made out up to '+R+'. At '+B+' it is one dot or less.',
     load:[['Then the mirror is found ground to the wrong curve, and every point of light smears over three pixels.',H(3),'three times as much']],lim:[],
@@ -29237,6 +29230,26 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
     marks:(W,R,B)=>'The licence allows a reading up to '+W+'. The cooling is rated for '+R+'. At '+B+' the water at the core boils.',
     load:[['Then a second load of fuel is lowered in beside the first, and the power doubles again.',H(2),'twice the reading']],lim:[],
     fact:'This is the lesson of Tokaimura in Japan on 30 September 1999: workers poured too much uranium solution into one tank, and a chain reaction began that ran on and off for 20 hours.'},
+   {id:'tacoma',units:['degrees of twist of the deck'],a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'The deck rides out a twist of '+W+' degrees each way. Its hangers are rated for '+R+'. At '+B+' they snap.',
+    load:[['Then the wind holds for two swings more.',H(9,4),'9/4 of the twist']],lim:[],
+    fact:'This is the lesson of the Tacoma Narrows Bridge on 7 November 1940: no gust kept time with it; a steady wind fed the deck’s own twisting, swing after swing, until the deck tore apart.'},
+   {id:'bounce',step:'22·phys',after:['22·phys.comet'],cite:'the height-ratio technique',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'A lander’s feet grip again if it rises no more than '+W+' metres. Its harpoons are rated to hold against a rise of '+R+'. At '+B+' it drifts away into the shadow of a cliff.',
+    load:[['Then the harpoons do not fire, and it rebounds half as high again.',H(3,2),'half as high again']],lim:[],
+    fact:'This is the lesson of the lander Philae, which touched a comet on 12 November 2014: the harpoons meant to hold it did not fire, it bounced, and it came to rest in shadow, where its batteries soon ran down.'},
+   {id:'wiring',step:'43·phys',after:['43·phys.heat'],cite:'the wire-size technique',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'The wire’s sleeve sheds '+W+' watts a metre and stays cool. It is rated for '+R+'. At '+B+' it chars.',
+    load:[['Then a second machine is put on the same wire, the current doubles, and the heat is four times as great.',H(4),'four times the heat']],lim:[],
+    fact:'This is the lesson of Swissair flight 111 on 2 September 1998: a spark from wiring above the cockpit lit the insulation near it, and the fire brought the aircraft down.'},
+   {id:'debris',step:'21·phys',after:['21·phys.cross'],cite:'the vector technique',q:5,a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'The shield stops a fragment met at '+W+' kilometres a second. It is rated for '+R+'. At '+B+' the fragment goes through.',
+    load:[],lim:[['Then the shield is found thinner than it was drawn, and every mark is a quarter lower.',H(3,4)]],
+    fact:'This is the lesson of 10 February 2009, when a working Iridium satellite and a dead Russian one, crossing paths, collided in orbit.'},
+   {id:'backtrack',step:'9·comp',after:['9·comp.tries'],cite:'the halving-index technique',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'The server gets through '+W+' tries in the time one request is given. It is rated for '+R+'. At '+B+' requests pile up faster than they clear.',
+    load:[['Then the line is found to be one character longer.',H(2),'twice the tries']],lim:[],
+    fact:'This is the lesson of 2 July 2019: one search pattern that tried again and again used up the processors of Cloudflare’s machines, and many websites went dark for about half an hour.'},
    {id:'bankrun',step:'8·econ',after:['8·econ.rundays'],cite:'the steady-rate technique',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
     marks:(W,R,B)=>'The bank holds '+W+' million dollars in cash. With what it can borrow overnight it can pay '+R+' million. Selling all it can sell in the time raises '+B+' million.',
     load:[['Then word spreads from phone to phone, and the withdrawals run at three times the rate.',H(3),'three times the sum']],lim:[],
