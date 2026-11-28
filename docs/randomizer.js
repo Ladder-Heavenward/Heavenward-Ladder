@@ -28863,6 +28863,13 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
     (p,x)=>qd(x,Q(3)),(p,x)=>[[qm(x,Q(20)),'the minutes are left as minutes and called hours'],[qm(x,Q(3)),'the orders are multiplied by 3 where three orders fill an hour'],[qd(x,Q(20)),'the orders are divided by the minutes']]);
   T('20·crypt.share','20·crypt','hours on one bombe','hours with the bombes sharing','the clash technique',q=>{ const k=pk([2,4,5,10].filter(k=>nice(qd(q.v,Q(k))))); return k?{k}:null; },p=>p.k+' bombes share the wheel orders evenly: find the hours until the last order is tried',
     (p,x)=>qd(x,Q(p.k)),(p,x)=>[[qm(x,Q(p.k)),'the hours are multiplied by the bombes'],[qa(x,Q(-p.k)),'the bombes are taken away from the hours'],[qd(x,Q(p.k+1)),'a bombe too many is counted']]);
+  /* Andrew 2026-11-28 21:46Z: 8·phys "the relationship between energy input and antennae size"; 34·phys "cherenkov glow as a function of how much energy a reactor is putting off" */
+  S('8·phys.small','8·phys','times smaller than a nanometre','a thing too small to see',()=>{ const n=pk([10,50,100,500,1000,5000]), w=pk(WHO); return {v:Q(n),story:w+' at '+AT()+' wants to see a thing '+n+' times smaller than a nanometre.'}; });
+  T('8·phys.probe','8·phys','times smaller than a nanometre','kiloelectronvolts for the probe','the front-part technique',q=>nice(qm(q.v,Q(6,5)))?{}:null,()=>'the wave that probes a thing must be no longer than the thing, and a wave one nanometre long carries about 1.2 kiloelectronvolts, a shorter one more in the same ratio: find the kiloelectronvolts the probe needs',
+    (p,x)=>qm(x,Q(6,5)),(p,x)=>[[qd(x,Q(6,5)),'the energy is divided by the ratio, as if a shorter wave carried less'],[qm(x,Q(12)),'the 1.2 is read as 12'],[qa(x,Q(6,5)),'the 1.2 is added to the ratio']]);
+  S('34·phys.pool','34·phys','kilowatts of reactor heat','a small reactor in its pool',()=>{ const n=pk([100,200,250,500]), w=pk(WHO); return {v:Q(n),story:'The small reactor '+w+' watches at '+AT()+' sits in a pool of water and gives '+n+' kilowatts of heat.'}; });
+  T('34·phys.glow','34·phys','kilowatts of reactor heat','units on the glow meter','the shaken-charge technique',q=>{ const k=pk([2,4,5,10].filter(k=>nice(qd(qm(q.v,Q(k)),Q(50))))); return k?{k}:null; },p=>'the power jumps to '+p.k+' times that within a second; electrons thrown out faster than light moves in water give a blue glow, and over so quick a change the glow keeps step with the power, one unit on the meter for each 50 kilowatts: find the reading',
+    (p,x)=>qd(qm(x,Q(p.k)),Q(50)),(p,x)=>[[qd(x,Q(50)),'the jump in power is left out'],[qm(qm(x,Q(p.k)),Q(50)),'the kilowatts are multiplied by 50 where 50 of them make one unit'],[qd(qa(x,Q(p.k)),Q(50)),'the jump is added where the power is multiplied']]);
   const RARE={fixed:[0.1,0.7,3],marks:()=>'With an expected count up to 0.1, the chance of at least one is under 1 in 10. Past 0.7 it is more likely than not. From 3 up it is better than 19 in 20.'};
   /* each: after = the links a walk may end on; marks(W,R,B) = the three marks in order of danger; low = a small amount is the danger;
      load = complications that change the amount, lim = complications that move every mark; fact = the failure it is drawn from */
@@ -29213,6 +29220,23 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
     load:[['Then the fleet puts a fourth wheel into its machines, and each wheel order has 26 times as many turns to run through.',H(26),'26 times the hours']],
     lim:[['Then the fleet begins to change its key twice as often, and every mark is halved.',H(1,2)]],
     fact:'This is the lesson of February 1942, when the U-boats put a fourth wheel into their machines: their messages went unread for most of a year, and bombes built for four wheels came only in 1943.'},
+   {id:'collider',step:'8·phys',after:['8·phys.probe'],cite:'the front-part technique',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'The machine at hand gives '+W+' kiloelectronvolts in daily running. It is rated for '+R+'. Nothing yet built gives '+B+'.',
+    load:[['Then the thing is found to be ten times smaller still.',H(10),'ten times the energy']],
+    lim:[['Then a joint between two of the machine’s magnets is found faulty, and every mark is halved.',H(1,2)]],
+    fact:'This is the lesson of the Large Hadron Collider on 19 September 2008: a faulty electrical joint between two of its magnets failed, helium burst out, and the machine was shut for repair.'},
+   {id:'whistle',units:['picofarads of store'],a:[H(4,5),H(3,4)],k:[H(5,4),H(3,2)],
+    marks:(W,R,B)=>'Up to '+W+' picofarads the set hears its own station alone. Up to '+R+' a second sender is faint beside it. At '+B+' both come in at once and mix into a whistle.',
+    load:[],lim:[['Then a second sender is found on a nearer setting, and every mark is a tenth lower.',H(9,10)]],
+    fact:'This is the lesson of Tenerife on 27 March 1977: two radio calls sent at the same moment mixed into a whistle in the cockpit, a warning was not clearly heard, and two airliners met on the runway.'},
+   {id:'glasses',units:['milliwatts shaking along one line'],low:true,a:[H(5,4),H(3,2)],k:[H(1,2),H(2,3)],
+    marks:(W,R,B)=>'Say that light is the face of an instrument screen. A pilot reads it easily on '+W+' milliwatts. It can be made out down to '+R+'. At '+B+' or less it looks black.',
+    load:[['Then the pilot’s glasses are found to stand nearly crossed to that line, and a tenth gets through.',H(1,10),'a tenth of the light']],lim:[],
+    fact:'This is the lesson behind the advice of the American and British aviation authorities that pilots should not wear polarized sunglasses: they can dim the instruments.'},
+   {id:'bluepool',step:'34·phys',after:['34·phys.glow'],cite:'the shaken-charge technique',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'The licence allows a reading up to '+W+'. The cooling is rated for '+R+'. At '+B+' the water at the core boils.',
+    load:[['Then a second load of fuel is lowered in beside the first, and the power doubles again.',H(2),'twice the reading']],lim:[],
+    fact:'This is the lesson of Tokaimura in Japan on 30 September 1999: workers poured too much uranium solution into one tank, and a chain reaction began that ran on and off for 20 hours.'},
    {id:'bankrun',step:'8·econ',after:['8·econ.rundays'],cite:'the steady-rate technique',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
     marks:(W,R,B)=>'The bank holds '+W+' million dollars in cash. With what it can borrow overnight it can pay '+R+' million. Selling all it can sell in the time raises '+B+' million.',
     load:[['Then word spreads from phone to phone, and the withdrawals run at three times the rate.',H(3),'three times the sum']],lim:[],
