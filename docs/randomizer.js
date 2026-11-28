@@ -28838,6 +28838,118 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
   CH.strike={STR,strikeOf,strikeCard,SHARE:0.1};
   const prevS=CH.wordCard; CH.wordCard=function(P,used){ if(Math.random()<CH.strike.SHARE*reach(P)){ let q=null; try{ q=strikeCard(P,used); }catch(e){ q=null; } if(q) return q; } return prevS.apply(this,arguments); }; }
 /* ===== end strikes ===== */
+/* ===== crisis verdicts (ladder-work/engweb/engweb_crisis.js; Andrew 2026-11-28 19:58Z: "look through a history of engineering disasters, chemistry mishaps,
+   medical misfortunes, or mechanical failures, for every subject in the annexes, then find a way to incorporate them into the web at their appropriate time",
+   and "focus on different parts of the scenario and change the variables, to cause different levels of complication, even to the event where the numbers are
+   marginal and does the crisis actually occur at this level? is the question that needs answering (no (safe), no (unlikely), yes (likely), yes (disaster))").
+   A verdict hangs on a link of the web. A walk is dealt that ends on that link; three marks are set near the walk's end (or, for expected counts, the marks
+   are the true ones of the rare-count law); a complication may strike the load, or the marks, or nothing at all; the card asks which of the four levels holds.
+   Half the time the numbers are made marginal: the end sits within a few percent of a mark. Each verdict's last sentence names the real failure it is drawn from;
+   sources in HANDOFF.md. ===== */
+{ const H=(a,b)=>Q(a,b||1), OPT=['no (safe)','no (unlikely)','yes (likely)','yes (disaster)'];
+  /* three new links so that computing and economics have a failure of their own */
+  S('8·comp.radar','8·comp','hours since the restart','a tracking computer left running',()=>{ const n=pk([20,40,50,60,80,100]), w=pk(WHO); return {v:Q(n),story:'The tracking computer '+w+' minds at '+AT()+' has run '+n+' hours since its last restart.'}; });
+  T('8·comp.drift','8·comp','hours since the restart','milliseconds of clock drift','the adding-gaps technique',q=>({k:pk([2,3,4,5])}),p=>'its clock cuts off the last bits of each tick, and the lost bits add up to '+p.k+' milliseconds every hour: find the milliseconds its clock is off',
+    (p,x)=>qm(x,Q(p.k)),(p,x)=>[[qd(x,Q(p.k)),'the hours are divided by the drift of one hour'],[qa(x,Q(p.k)),'the drift of one hour is added to the hours'],[qm(x,Q(p.k*60)),'the hourly drift is taken as a drift each minute']]);
+  T('8·comp.miss','8·comp','milliseconds of clock drift','metres off the target','the adding-gaps technique',q=>{ const s=pk([1000,1500,2000].filter(s=>nice(qd(qm(q.v,Q(s)),Q(1000))))); return s?{s}:null; },p=>'the target flies at '+p.s.toLocaleString('en-US')+' metres a second, and the computer looks where the target was that long ago: find the metres between that spot and the target',
+    (p,x)=>qd(qm(x,Q(p.s)),Q(1000)),(p,x)=>[[qm(x,Q(p.s)),'the milliseconds are used as seconds'],[qd(qm(x,Q(p.s)),Q(100)),'a millisecond is taken as a hundredth of a second'],[qd(qm(x,Q(p.s)),Q(2000)),'the distance is halved for no reason the story gives']]);
+  S('8·econ.run','8·econ','million dollars withdrawn a day','a run on a bank',()=>{ const n=pk([20,30,40,50,60,80]), w=pk(WHO); return {v:Q(n),story:'Rumours reach the customers of the bank where '+w+' works at '+AT()+', and they withdraw '+n+' million dollars a day.'}; });
+  T('8·econ.rundays','8·econ','million dollars withdrawn a day','million dollars withdrawn','the steady-rate technique',q=>({d:pk([2,3,4,5])}),p=>'the run goes on at that rate for '+p.d+' days: find the million dollars withdrawn in all',
+    (p,x)=>qm(x,Q(p.d)),(p,x)=>[[qd(x,Q(p.d)),'the daily rate is divided by the days'],[qa(x,Q(p.d)),'the days are added to the rate'],[qm(x,Q(p.d+1)),'a day too many is counted']]);
+  const RARE={fixed:[0.1,0.7,3],marks:()=>'With an expected count up to 0.1, the chance of at least one is under 1 in 10. Past 0.7 it is more likely than not. From 3 up it is better than 19 in 20.'};
+  /* each: after = the links a walk may end on; marks(W,R,B) = the three marks in order of danger; low = a small amount is the danger;
+     load = complications that change the amount, lim = complications that move every mark; fact = the failure it is drawn from */
+  const VER=[
+   {id:'walkway',step:'12·eng',after:['12·eng.share'],cite:'the support-pushes technique',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'The joint under that support is worked to no more than '+W+' newtons. It is rated for '+R+'. Joints of its make tore at '+B+'.',
+    load:[['Then the hangers are redrawn, and this support must carry a second walkway of the same weight as well.',H(2),'twice the push'],['Then a crowd fills the walkway and adds half as much load again.',H(3,2),'half as much again']],
+    lim:[['Then the joint is found welded along only half its seam, and every mark is halved.',H(1,2)]],
+    fact:'This is the lesson of the Hyatt Regency walkways in Kansas City, which fell on 17 July 1981: the joints of beam and hanger rod could not carry their load.'},
+   {id:'cabin',step:'16·eng2',after:['16·eng2.hoop'],cite:'the thin-wall technique',a:[H(4,5),H(2,3)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'The wall’s metal is worked to no more than '+W+' megapascals. It is rated for '+R+'. It tears at '+B+'.',
+    load:[['Then a square window is cut in the wall, and at its corners the pull is three times as great.',H(3),'three times the pull'],['Then the cabin is pumped to half as much pressure again.',H(3,2),'half as much again']],
+    lim:[['Then the hull has flown a thousand flights, and tiredness in the metal has taken a third off every mark.',H(2,3)]],
+    fact:'This is the lesson of the Comet jetliner lost near Elba on 10 January 1954 after 1,290 pressurised flights: the metal of its cabin had tired and cracked from the corner of a cut-out.'},
+   {id:'door',step:'15·chem',after:['15·chem.hatch'],cite:'pressure',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'On a door that opens outward the same push pulls on the latches. They are worked to no more than '+W+' kilonewtons. They are rated for '+R+'. They tear loose at '+B+'.',
+    load:[['Then the door is made half as large again.',H(3,2),'half as much again']],
+    lim:[['Then one latch of four is found not fully home, and every mark falls by a quarter.',H(3,4)]],
+    fact:'This is the lesson of the DC-10 that left Paris Orly on 3 March 1974: its rear cargo door blew off, the cabin floor collapsed, and the control cables under the floor were cut.'},
+   {id:'tank',step:'15·chem',after:['15·chem.wall'],cite:'pressure',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'The wall’s metal is worked to no more than '+W+' newtons on each square millimetre. It is rated for '+R+'. It splits at '+B+'.',
+    load:[['Then the wall is rolled half as thick.',H(2),'twice the push on each square millimetre']],
+    lim:[['Then a cold night makes the metal brittle and takes a fifth off every mark.',H(4,5)]],
+    fact:'This is the lesson of the molasses tank in Boston’s North End, 50 feet tall, which burst on 15 January 1919 and killed 21 people: its steel walls were too thin for a full tank.'},
+   {id:'offcourse',step:'16·nav',after:['16·nav.off'],cite:'the dead-reckoning technique',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'The next small burn can put right up to '+W+' kilometres. The whole reserve of fuel can put right '+R+'. Past '+B+' the craft misses its window.',
+    load:[['Then the next position check is skipped, and it coasts twice as far before anyone looks.',H(2),'twice as far aside']],
+    lim:[['Then a leak costs a quarter of the correcting fuel, and every mark falls by a quarter.',H(3,4)]],
+    fact:'This is the lesson of the cruise ship Royal Majesty, which ran onto Rose and Crown Shoal near Nantucket on 10 June 1995 with no one hurt: its satellite aerial had come unplugged, and it sailed on by dead reckoning with no one noticing.'},
+   {id:'leak',step:'16·logi',after:['16·logi.leak'],cite:'the tank-level technique',low:true,a:[H(5,4),H(3,2)],k:[H(1,2),H(2,3)],
+    marks:(W,R,B)=>'To find the hole, patch it and test the patch takes '+W+' hours. To find and patch it takes '+R+'. Only to reach the suits takes '+B+'.',
+    load:[['Then a second pinhole opens, as large as the first.',H(1,2),'half the time']],lim:[],
+    fact:'This is the lesson of Soyuz 11 in June 1971: a valve was jolted open as the modules separated, the cabin’s air escaped, and all three of the crew died.'},
+   {id:'bends',step:'17·bio2',after:['17·bio2.kpa'],cite:'the half-time technique',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'The flight doctors hold that load to '+W+' kilopascals. Past '+R+' bubbles begin to form. Past '+B+' the bends are near certain.',
+    load:[['Then the suit is run at a lower pressure, which counts as half as much load again.',H(3,2),'half as much again']],lim:[],
+    fact:'This is the lesson of the Brooklyn Bridge caissons of the 1870s: three workers died of caisson disease on coming up from the pressure, and the bridge’s chief engineer was left disabled by it.'},
+   {id:'thinair',step:'23·bio',after:['23·bio.climb'],cite:'the scale-height technique',low:true,a:[H(5,4),H(3,2)],k:[H(1,2),H(2,3)],
+    marks:(W,R,B)=>'A crew with no added oxygen stays clear-headed down to '+W+' of sea-level pressure. Below '+R+' they grow confused within minutes. At '+B+' or less they black out.',
+    load:[],lim:[['Then the crew is found to be tired and cold, which raises every mark by a fifth.',H(6,5)]],
+    fact:'This is the lesson of the balloon Zénith, which rose to about 8,600 metres on 15 April 1875: two of its three crew died of the thin air.'},
+   Object.assign({id:'geese',step:'22·stat',after:['22·stat.birds','22·stat.birdsadd','22·stat.morebirds'],cite:'the rare-count technique',unit:'strike',
+    load:[['Then the spring migration doubles the birds around the field.',H(2),'twice the count']],
+    fact:'This is the lesson of the airliner that met a flock of Canada geese just after leaving LaGuardia on 15 January 2009: both engines failed, it came down on the Hudson River, and all 155 aboard lived.'},RARE),
+   Object.assign({id:'repeat',step:'22·crypt',after:['22·crypt.pairs'],cite:'the pairs-per-code technique',unit:'shared code',
+    load:[['Then the codes are cut by one digit, so there are a tenth as many to draw from.',H(10),'ten times the pairs']],
+    fact:'This is the lesson of WEP, the first cipher for wireless networks: its starting value had only 24 bits, so repeats came quickly, as was shown in 2001.'},RARE),
+   {id:'fuel',step:'16·logi',after:['16·logi.shipfuel'],cite:'the tank-level technique',a:[H(4,5),H(3,4)],k:[H(5,4),H(3,2)],
+    marks:(W,R,B)=>'The plan allows '+W+' tonnes for the passage. The tanks hold '+R+' before the reserve is touched. With the reserve they hold '+B+'.',
+    load:[['Then a headwind makes the passage a quarter longer.',H(5,4),'a quarter more']],
+    lim:[['Then the fuel is found to have been measured in the wrong unit, and the tanks hold half of what every mark says.',H(1,2)]],
+    fact:'This is the lesson of the Boeing 767 that ran out of fuel over Canada on 23 July 1983: its fuel had been worked out with 1.77 pounds to the litre where 0.8 kilograms to the litre was needed, so it carried less than half of what it needed. It glided to a landing at Gimli, Manitoba.'},
+   {id:'drift',step:'8·comp',after:['8·comp.miss'],cite:'the adding-gaps technique',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'The tracker is sure of a target within '+W+' metres of the spot it expects. Its window reaches '+R+' metres. Past '+B+' it does not look at all.',
+    load:[['Then the machine is left running twice as long with no restart.',H(2),'twice the drift']],lim:[],
+    fact:'This is the lesson of the Patriot battery at Dhahran on 25 February 1991: after about 100 hours of running its clock was off by about a third of a second, it looked in the wrong place for an incoming missile, and 28 soldiers died.'},
+   {id:'bankrun',step:'8·econ',after:['8·econ.rundays'],cite:'the steady-rate technique',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'The bank holds '+W+' million dollars in cash. With what it can borrow overnight it can pay '+R+' million. Selling all it can sell in the time raises '+B+' million.',
+    load:[['Then word spreads from phone to phone, and the withdrawals run at three times the rate.',H(3),'three times the sum']],lim:[],
+    fact:'This is the lesson of Silicon Valley Bank: on 9 March 2023 its depositors pulled more than 40 billion dollars in a day, and on 10 March it failed.'}];
+  const fnum=x=>{ const r=Number(x.toPrecision(4)), [i,d]=String(r).split('.'); return i.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(d?'.'+d:''); };
+  const clean=x=>Math.abs(x-Number(x.toPrecision(3)))<1e-9*Math.max(1,x), r2=x=>Number(x.toPrecision(2)), U=(a,b)=>a+Math.random()*(b-a);
+  const levelOf=(V,x,M)=>{ const [W,R,B]=M; return V.low?(x>=W?0:x>=R?1:x>B?2:3):(x<=W?0:x<=R?1:x<B?2:3); };
+  /* marks that put the amount x at level L; marginal: within a few percent of a mark */
+  function marksFor(V,x,L){ if(V.fixed) return levelOf(V,x,V.fixed)===L?V.fixed.slice():null;
+    for(let t=0;t<40;t++){ const a=qf(pk(V.a)), k=qf(pk(V.k)), near=Math.random()<0.5; let r;
+      if(!V.low) r=L===0?(near?U(0.9*a,0.985*a):U(0.4*a,0.85*a)):L===1?(near&&Math.random()<0.5?U(a*1.015,a*1.08):U(a*1.03,0.985)):L===2?(near?U(1.015,1.1):U(1.03,k*0.97)):(near?U(k*1.015,k*1.1):U(k*1.2,k*2.5));
+      else r=L===0?(near?U(a*1.015,a*1.1):U(a*1.2,a*2.5)):L===1?(near&&Math.random()<0.5?U(a*0.92,a*0.985):U(1.015,a*0.97)):L===2?(near?U(0.9,0.985):U(k*1.03,0.97)):(near?U(k*0.9,k*0.985):U(k*0.3,k*0.85));
+      const R=r2(x/r), M=[R*a,R,R*k]; if(!(R>0)||!M.every(clean)||new Set(M.map(fnum)).size<3) continue; if(M.some(m=>Math.abs(x-m)/m<0.004)) continue; if(levelOf(V,x,M)===L) return M; }
+    return null; }
+  const SRCOF={}; function sourcesOf(V){ if(SRCOF[V.id]) return SRCOF[V.id]; let units=new Set(ST.filter(s=>V.after.includes(s.id)).map(s=>s.in)); const all=new Set(units);
+    for(let d=0;d<2;d++){ const nx=new Set(); ST.forEach(s=>{ if(units.has(s.out)&&s.in!==s.out&&!all.has(s.in)){ nx.add(s.in); all.add(s.in); } }); units=nx; }
+    return SRCOF[V.id]=SRC.filter(s=>all.has(s.u)).map(s=>s.id); }
+  function crisisDeal(P,V){ const ok=sourcesOf(V), srcs=shuffle(SRC.filter(s=>ok.includes(s.id)&&open(s.step,P))).slice(0,6);
+    for(const src of srcs) for(const len of shuffle([1,2,2,3])) for(let k=0;k<3;k++){ const m=src.mk(), q0={v:m.v,u:src.u}; let ch=null; try{ ch=walk(q0,len,P,200,c=>V.after.includes(c[c.length-1].s.id)&&c[c.length-1].o.v.q<=4); }catch(e){ ch=null; } if(ch) return {src,m,q0,chain:ch,out:ch[ch.length-1].o}; }
+    return null; }
+  const WHERE=(V,L)=>V.low?['at or above the first mark','below the first mark and not below the second','below the second mark and above the third','at or below the third mark'][L]:['at or under the first mark','past the first mark and not past the second','past the second mark and short of the third','at or past the third mark'][L];
+  function crisisCard(P,used){ const vs=shuffle(VER.filter(V=>open(V.step,P)&&V.after.some(id=>{ const s=ST.find(x=>x.id===id); return s&&open(s.step,P); })));
+    for(const V of vs.slice(0,4)){ const D=crisisDeal(P,V); if(!D) continue; const x0=qf(D.out.v);
+      for(let t=0;t<12;t++){ const r=Math.random(), how=r<0.4||(!V.load.length&&!(V.lim||[]).length)?null:(r<0.75&&V.load.length)||!(V.lim||[]).length||V.fixed?['load',pk(V.load)]:['lim',pk(V.lim)]; if(how&&!how[1]) continue;
+        const f=how?qf(how[1][1]):1, x=how&&how[0]==='load'?x0*f:x0, g=how&&how[0]==='lim'?f:1, L=Math.floor(Math.random()*4), M0=marksFor(V,x/g,L); if(!M0) continue; /* M0 = the marks as the card states them; a struck mark is g times as great */
+        if(how&&how[0]==='load'&&!clean(x)) continue; const M=M0.map(m=>m*g); if(!M.every(clean)||levelOf(V,x,M)!==L) continue;
+        const [sd,lk]=tag(D), index='cv:'+V.id+':'+sd+'.'+lk+'#'+(how?how[0]+V[how[0]].indexOf(how[1]):'')+'L'+L+'R'+fnum(M0[1]); if(used&&used[index]) continue;
+        const end=say(D.out), unit=D.out.u, xs=fnum(x), n=D.chain.length, ms=M0.map(fnum);
+        const lines=D.chain.map((c,i)=>[(i+1)+'. '+cap1(c.s.say(c.p,c.in))+'.',c.s.cite]); if(how) lines.push(['The complication: '+how[1][0],V.cite]); lines.push(['The marks: '+V.marks(ms[0],ms[1],ms[2]),'given']);
+        const key=V.fixed?'':(V.low?' At or above the first mark is safe; below it, unlikely; below the second, likely; at or below the third, disaster.':' Up to the first mark is safe; past it, unlikely; past the second, likely; at or past the third, disaster.');
+        const ask=V.fixed?'Work the steps'+(how?' and the complication':'')+'. Will there be at least one '+V.unit+'? Under 1 in 10 is safe; up to an even chance, unlikely; past it, likely; better than 19 in 20, disaster.':'Work the steps'+(how?' and the complication':'')+', then set the end against the three marks. Does the crisis occur at this level?'+key;
+        const struck=!how?'':how[0]==='load'?' The complication makes that '+how[1][2]+': '+xs+'.':' The complication moves the marks to '+M.map(fnum).join(', ')+'.';
+        return {index,a3:['cv:'+V.id,sd+'.'+lk,DASH],step:D.src.step,steps:[...new Set([D.src.step,...D.chain.map(c=>c.s.step),V.step])],chain:true,train:true,complication:true,crisis:true,story:D.m.story,lines,ask,right:OPT[L],opts:OPT.slice(),lead:'It is '+OPT[L]+'. ',
+          why:D.chain.map((c,i)=>'step '+(i+1)+': '+say(c.in)+' gives '+say(c.o)).join('; ')+'. The steps end at '+end+'.'+struck+' '+(how&&how[0]==='load'?xs+' '+unit:'That')+' is '+WHERE(V,L)+(V.fixed?' ('+fnum(V.fixed[0])+', '+fnum(V.fixed[1])+', '+fnum(V.fixed[2])+')':'')+', so the answer is '+OPT[L]+'. '+V.fact}; } }
+    return null; }
+  CH.crisis={VER,crisisCard,marksFor,SHARE:0.1};
+  const prevC=CH.wordCard; CH.wordCard=function(P,used){ if(Math.random()<CH.crisis.SHARE*reach(P)){ let q=null; try{ q=crisisCard(P,used); }catch(e){ q=null; } if(q) return q; } return prevC.apply(this,arguments); }; }
+/* ===== end crisis verdicts ===== */
 /* ===== mixed cards (Andrew 2026-11-24 23:14Z "one big system", 23:26Z "Yes, and with complication lines"): a story law's own chain (seed.link lines) runs first;
    its last amount, when it lands on a unit the web takes, is handed on into one or two web stations, so a main-rung chain runs out into an annex's quantity.
    MIXL: the laws whose chains can end on a web unit (census 2026-11-25 over 6,000 deals; rerun lawc.js when laws change). Every deal is still checked. ===== */
