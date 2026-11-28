@@ -28875,7 +28875,7 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
     load:[['Then the door is made half as large again.',H(3,2),'half as much again']],
     lim:[['Then one latch of four is found not fully home, and every mark falls by a quarter.',H(3,4)]],
     fact:'This is the lesson of the DC-10 that left Paris Orly on 3 March 1974: its rear cargo door blew off, the cabin floor collapsed, and the control cables under the floor were cut.'},
-   {id:'tank',step:'15·chem',after:['15·chem.wall'],cite:'pressure',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+   {id:'tank',step:'15·chem',after:['15·chem.wall','27·phys2.plane'],cite:'pressure',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
     marks:(W,R,B)=>'The wall’s metal is worked to no more than '+W+' newtons on each square millimetre. It is rated for '+R+'. It splits at '+B+'.',
     load:[['Then the wall is rolled half as thick.',H(2),'twice the push on each square millimetre']],
     lim:[['Then a cold night makes the metal brittle and takes a fifth off every mark.',H(4,5)]],
@@ -28956,11 +28956,51 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
     marks:(W,R,B)=>'A rig that tries every key in turn gets through '+B+' bits’ worth in a second, '+R+' in a day, and '+W+' in a year.',
     load:[['Then the password is cut to half its bits.',H(1,2),'half the bits']],lim:[['Then a faster rig raises every mark by a fifth.',H(6,5)]],
     fact:'This is the lesson of the DES cipher and its 56-bit key: in 1998 a machine built for less than 250,000 dollars found a key in 56 hours by trying keys one after another.'},
+   {id:'gload',step:'14·phys',after:['14·phys.gload'],cite:'second law of motion',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'A seated crew can work at up to '+W+' times their weight. They stay awake up to '+R+'. Past '+B+' the body is harmed.',
+    load:[['Then the escape rocket fires as well and adds half as much again.',H(3,2),'half as much again']],lim:[],
+    fact:'This is the lesson of the Soyuz launch of 5 April 1975: the stages failed to part, the flight was cut short, and the two crew came down under about 21 times their weight and lived.'},
+   {id:'reentry',q:9,step:'14·phys',after:['14·phys.ke'],cite:'kinetic energy',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'The heat shield is worked to no more than '+W+' megajoules a kilogram. It is rated for '+R+'. It burns through at '+B+'.',
+    load:[],lim:[['Then a blow at launch is found to have damaged the shield, and every mark falls by a quarter.',H(3,4)]],
+    fact:'This is the lesson of the shuttle Columbia: foam struck the leading edge of its left wing at launch on 16 January 2003, and the breach let hot gas in when it came home on 1 February.'},
+   {id:'runway',units:['metres of take-off run at sea level','metres of run in thin air','metres of run with the engine weakened'],a:[H(4,5),H(3,4)],k:[H(5,4),H(3,2)],
+    marks:(W,R,B)=>'The runway gives '+W+' metres before the last point where a plane can still stop. It ends at '+R+'. The fence beyond stands at '+B+'.',
+    load:[['Then slush on the runway drags at the wheels and makes the run a quarter longer.',H(5,4),'a quarter more']],lim:[],
+    fact:'This is the lesson of the Munich air disaster of 6 February 1958: slush on the runway held the aircraft back, it never reached flying speed, and 23 people died.'},
+   {id:'source',units:['counts a second behind the shield'],delta:true,a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'Work behind the shield is allowed up to '+W+' counts a second. Past '+R+' the room must be cleared. Past '+B+' even a short stay does harm.',
+    load:[['Then the source is found to be twice as strong as its label says.',H(2),'twice the count']],lim:[],
+    fact:'This is the lesson of Goiânia in Brazil in September 1987: a caesium source taken from an abandoned clinic was broken open, and four people died.'},
+   {id:'topheavy',step:'21·eng2',after:['21·eng2.gm'],cite:'the metacentre technique',low:true,a:[H(5,4),H(3,2)],k:[H(1,2),H(2,3)],
+    marks:(W,R,B)=>'The rules ask a GM of '+W+' metres or more. Below '+R+' a gust heels it hard over. At '+B+' or less it does not come back upright.',
+    load:[['Then more is stacked on deck, and GM falls to half.',H(1,2),'half the GM']],lim:[],
+    fact:'This is the lesson of the warship Vasa, which sank on its first voyage on 10 August 1628: it was top-heavy, and about 30 people died.'},
+   {id:'vault',units:['kilonewtons pushing each pier out'],delta:true,a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'Each pier is worked to no more than '+W+' kilonewtons of side push. It is rated for '+R+'. At '+B+' it leans and the arch falls.',
+    load:[['Then the roof over the arch is built half as heavy again.',H(3,2),'half as much again']],lim:[],
+    fact:'This is the lesson of Beauvais Cathedral, whose choir vault, the highest of the Gothic age, partly fell in 1284.'},
+   {id:'crack',units:['megapascals at breaking'],delta:true,low:true,a:[H(5,4),H(3,2)],k:[H(1,2),H(2,3)],
+    marks:(W,R,B)=>'A storm puts '+W+' megapascals on the sheet. An ordinary windy day puts '+R+'. Its own weight puts '+B+'.',
+    load:[],lim:[['Then a cold snap raises every load by a fifth.',H(6,5)]],
+    fact:'This is the lesson of the Liberty ships of the 1940s: cracks ran through their cold welded steel, and some broke in two.'},
+   {id:'memory',step:'36·comp',after:['36·comp.fill'],cite:'the picture-count technique',low:true,a:[H(5,4),H(3,2)],k:[H(1,2),H(2,3)],
+    marks:(W,R,B)=>'With a spare pass in case one is missed, the data can next be sent down in '+W+' hours. The next pass comes in '+R+'. The computer needs '+B+' hours of room to restart cleanly.',
+    load:[['Then a second instrument is switched on, and the memory fills in half the time.',H(1,2),'half the time']],lim:[],
+    fact:'This is the lesson of the Mars rover Spirit in January 2004: its memory held too many files, the computer restarted over and over, and engineers had to delete files from Earth to bring it back.'},
+   {id:'congest',units:['packets in the window'],delta:true,a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'The link carries '+W+' packets in flight with no waiting. With its queue it holds '+R+'. Past '+B+' packets are dropped faster than they can be sent again.',
+    load:[['Then a second sender with a window of the same size joins the link.',H(2),'twice the packets']],lim:[],
+    fact:'This is the lesson of October 1986, when the link between Lawrence Berkeley Laboratory and the University of California at Berkeley fell from 32 kilobits a second to 40 bits a second in what its engineers named a congestion collapse.'},
+   {id:'decay',units:['kilojoules of waste heat'],a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'The cooling carries off '+W+' kilojoules of waste heat. With the standby pumps it carries off '+R+'. Past '+B+' the hot parts melt.',
+    load:[],lim:[['Then the power to the pumps is lost, and every mark is halved.',H(1,2)]],
+    fact:'This is the lesson of Fukushima Daiichi on 11 March 2011: a tsunami took away the power and the cooling, the shut-down fuel went on giving off heat, and the fuel in three reactors was badly damaged.'},
    {id:'bankrun',step:'8·econ',after:['8·econ.rundays'],cite:'the steady-rate technique',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
     marks:(W,R,B)=>'The bank holds '+W+' million dollars in cash. With what it can borrow overnight it can pay '+R+' million. Selling all it can sell in the time raises '+B+' million.',
     load:[['Then word spreads from phone to phone, and the withdrawals run at three times the rate.',H(3),'three times the sum']],lim:[],
     fact:'This is the lesson of Silicon Valley Bank: on 9 March 2023 its depositors pulled more than 40 billion dollars in a day, and on 10 March it failed.'}];
-  VER.forEach(V=>{ if(V.units){ V.after=ST.filter(s=>V.units.includes(s.out)&&s.in!==s.out&&!/\.back$/.test(s.id)&&!(V.not||[]).includes(s.id)).map(s=>s.id); } });
+  VER.forEach(V=>{ if(V.units){ V.after=ST.filter(s=>V.units.includes(s.out)&&!/\.back$/.test(s.id)&&!(V.not||[]).includes(s.id)).map(s=>s.id); } });
   const fnum=x=>{ const r=Number(x.toPrecision(4)), [i,d]=String(r).split('.'); return i.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(d?'.'+d:''); };
   const clean=x=>Math.abs(x-Number(x.toPrecision(3)))<1e-9*Math.max(1,x), r2=x=>Number(x.toPrecision(2)), U=(a,b)=>a+Math.random()*(b-a);
   const levelOf=(V,x,M)=>{ const [W,R,B]=M; return V.low?(x>=W?0:x>=R?1:x>B?2:3):(x<=W?0:x<=R?1:x<B?2:3); };
@@ -28972,10 +29012,10 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
       const R=r2(x/r), M=[R*a,R,R*k]; if(!(R>0)||!M.every(clean)||(V.max&&M.some(m=>m>=V.max))||new Set(M.map(fnum)).size<3) continue; if(M.some(m=>Math.abs(x-m)/m<0.004)) continue; if(levelOf(V,x,M)===L) return M; }
     return null; }
   const SRCOF={}; function sourcesOf(V){ if(SRCOF[V.id]) return SRCOF[V.id]; let units=new Set(ST.filter(s=>V.after.includes(s.id)).map(s=>s.in)); const all=new Set(units);
-    for(let d=0;d<2;d++){ const nx=new Set(); ST.forEach(s=>{ if(units.has(s.out)&&s.in!==s.out&&!all.has(s.in)){ nx.add(s.in); all.add(s.in); } }); units=nx; }
+    for(let d=0;d<3;d++){ const nx=new Set(); ST.forEach(s=>{ if(units.has(s.out)&&s.in!==s.out&&!all.has(s.in)){ nx.add(s.in); all.add(s.in); } }); units=nx; }
     return SRCOF[V.id]=SRC.filter(s=>all.has(s.u)).map(s=>s.id); }
   function crisisDeal(P,V){ const ok=sourcesOf(V), srcs=shuffle(SRC.filter(s=>ok.includes(s.id)&&open(s.step,P))).slice(0,6);
-    for(const src of srcs) for(const len of shuffle([1,2,2,3])) for(let k=0;k<3;k++){ const m=src.mk(), q0={v:m.v,u:src.u}; let ch=null; try{ ch=walk(q0,len,P,200,c=>V.after.includes(c[c.length-1].s.id)&&c[c.length-1].o.v.q<=4); }catch(e){ ch=null; } if(ch) return {src,m,q0,chain:ch,out:ch[ch.length-1].o}; }
+    for(const src of srcs) for(const len of shuffle([1,2,2,3]).concat([4])) for(let k=0;k<3;k++){ const m=src.mk(), q0={v:m.v,u:src.u}; let ch=null; try{ ch=walk(q0,len,P,200,c=>V.after.includes(c[c.length-1].s.id)&&c[c.length-1].o.v.q<=(V.q||4)); }catch(e){ ch=null; } if(ch) return {src,m,q0,chain:ch,out:ch[ch.length-1].o}; }
     return null; }
   const WHERE=(V,L)=>V.low?['at or above the first mark','below the first mark and not below the second','below the second mark and above the third','at or below the third mark'][L]:['at or under the first mark','past the first mark and not past the second','past the second mark and short of the third','at or past the third mark'][L];
   function crisisCard(P,used){ const vs=shuffle(VER.filter(V=>(!V.step||open(V.step,P))&&V.after.some(id=>{ const s=ST.find(x=>x.id===id); return s&&open(s.step,P); })));
