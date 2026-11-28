@@ -28912,10 +28912,55 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
     marks:(W,R,B)=>'The tracker is sure of a target within '+W+' metres of the spot it expects. Its window reaches '+R+' metres. Past '+B+' it does not look at all.',
     load:[['Then the machine is left running twice as long with no restart.',H(2),'twice the drift']],lim:[],
     fact:'This is the lesson of the Patriot battery at Dhahran on 25 February 1991: after about 100 hours of running its clock was off by about a third of a second, it looked in the wrong place for an incoming missile, and 28 soldiers died.'},
+   {id:'grid',units:['watts'],a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'The line that carries that power is worked to no more than '+W+' watts. It is rated for '+R+'. At '+B+' it overheats, sags and trips out.',
+    load:[['Then a second load of the same size is switched onto the same line.',H(2),'twice the power']],lim:[['Then a hot, still afternoon takes a fifth off every mark.',H(4,5)]],
+    fact:'This is the lesson of the blackout of 14 August 2003: overloaded lines in Ohio sagged into trees and tripped out, and about 50 million people in the United States and Canada lost their power.'},
+   {id:'switch',units:['volts'],a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'The switch those volts are put across is worked at no more than '+W+' volts. It is rated for '+R+'. At '+B+' its contacts weld shut.',
+    load:[['Then the supply is changed for one of twice the voltage.',H(2),'twice the volts']],lim:[],
+    fact:'This is the lesson of Apollo 13: the heater switches in its oxygen tank were built for 28 volts, a test on the ground ran them at 65 volts and welded them shut, and the overheated tank burst in flight in April 1970.'},
+   {id:'losses',units:['dollars'],a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'The firm has set aside '+W+' dollars for this. Its reserves cover '+R+'. At '+B+' the firm is ruined.',
+    load:[['Then the price doubles before the bill is paid.',H(2),'twice the sum']],lim:[['Then a bad year cuts every mark by a quarter.',H(3,4)]],
+    fact:'This is the lesson of Barings Bank, brought down in February 1995 by about 830 million pounds of losses that a single trader in Singapore had run up.'},
+   {id:'runaway',units:['kilojoules of heat'],a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'The cooling of the vessel that takes that heat carries off up to '+W+' kilojoules. At '+R+' the relief valve lifts. At '+B+' the vessel bursts.',
+    load:[['Then twice as much is fed in at once.',H(2),'twice the heat']],lim:[['Then the cooling unit is shut off for repair, and every mark is halved.',H(1,2)]],
+    fact:'This is the lesson of Bhopal on the night of 2 to 3 December 1984: water got into a tank of methyl isocyanate, the reaction heated the tank, a relief valve lifted, and a cloud of poison gas killed thousands of people.'},
+   {id:'member',units:['newtons'],not:['12·eng.share'],a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'The member that takes that push is worked to no more than '+W+' newtons. It is rated for '+R+'. Members of its make gave way at '+B+'.',
+    load:[['Then the weight of the work itself, left out of the sums, adds a quarter.',H(5,4),'a quarter more']],lim:[['Then the member is found bent, and every mark falls by a third.',H(2,3)]],
+    fact:'This is the lesson of the Quebec Bridge, which fell while it was being built on 29 August 1907 and killed 75 workers: its lower chords failed.'},
+   {id:'speed',units:['metres a second'],a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'What moves at that speed must be held to its path. Its guides are posted for '+W+' metres a second. They hold to '+R+'. At '+B+' it leaves its path.',
+    load:[['Then the speed is let run up by half as much again.',H(3,2),'half as much again']],lim:[],
+    fact:'This is the lesson of the train that left the rails at Santiago de Compostela on 24 July 2013: it was running at about 179 kilometres an hour where the limit was 80.'},
+   {id:'burn',units:['kilometres a second of push'],a:[H(4,5),H(3,4)],k:[H(5,4),H(3,2)],
+    marks:(W,R,B)=>'With full margins the tanks give '+W+' kilometres a second of push. With none they give '+R+'. With the landing reserve burned as well they give '+B+'.',
+    load:[['Then the course is found to be off, and putting it right takes a quarter more push.',H(5,4),'a quarter more']],lim:[['Then a slow leak takes a fifth off every mark.',H(4,5)]],
+    fact:'This is the lesson of Mars Climate Orbiter, lost on 23 September 1999: thruster figures were handed on in pound-force where newtons were expected, and the craft came in about 57 kilometres above Mars, far too low.'},
+   {id:'rotor',units:['turns a minute','radians a second'],a:[H(4,5),H(3,4)],k:[H(4,3),H(3,2)],
+    marks:(W,R,B)=>'The rotor that turns at that rate is worked to no more than '+W+'. It is rated for '+R+'. At '+B+' it flies apart.',
+    load:[['Then a false order to its drive raises the speed by a third.',H(4,3),'a third more']],lim:[],
+    fact:'This is the lesson of the Stuxnet worm, which changed the speed of the motors that drove the centrifuges at Natanz in Iran while the dials showed nothing wrong.'},
+   {id:'measles',units:['share to be immune'],max:1,a:[H(9,10),H(19,20)],k:[H(11,10),H(21,20)],
+    marks:(W,R,B)=>'Of the town’s people '+W+' are known to be immune. Counting those whose records are lost, '+R+' may be. Counting everyone who ever had a first dose, '+B+'.',
+    load:[],lim:[['Then last year’s records are found to be wrong, and every mark is a tenth lower.',H(9,10)]],
+    fact:'This is the lesson of the measles outbreak in Samoa in 2019: vaccination of infants had fallen to about 31 percent, and 83 people died.'},
+   {id:'cod',units:['fish caught a year'],low:true,a:[H(5,4),H(3,2)],k:[H(1,2),H(2,3)],
+    marks:(W,R,B)=>'At full effort the boats take '+W+' fish a year. To pay their way they must take '+R+'. Even in a poor year they take '+B+'.',
+    load:[['Then a cold year halves what the lake can give.',H(1,2),'half the catch']],lim:[],
+    fact:'This is the lesson of the northern cod off Newfoundland: after years of taking more than the sea gave back, Canada closed the fishery in July 1992, and about 30,000 people lost their work.'},
+   {id:'keysearch',units:['bits of a password'],low:true,a:[H(5,4),H(3,2)],k:[H(1,2),H(2,3)],
+    marks:(W,R,B)=>'A rig that tries every key in turn gets through '+B+' bits’ worth in a second, '+R+' in a day, and '+W+' in a year.',
+    load:[['Then the password is cut to half its bits.',H(1,2),'half the bits']],lim:[['Then a faster rig raises every mark by a fifth.',H(6,5)]],
+    fact:'This is the lesson of the DES cipher and its 56-bit key: in 1998 a machine built for less than 250,000 dollars found a key in 56 hours by trying keys one after another.'},
    {id:'bankrun',step:'8·econ',after:['8·econ.rundays'],cite:'the steady-rate technique',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
     marks:(W,R,B)=>'The bank holds '+W+' million dollars in cash. With what it can borrow overnight it can pay '+R+' million. Selling all it can sell in the time raises '+B+' million.',
     load:[['Then word spreads from phone to phone, and the withdrawals run at three times the rate.',H(3),'three times the sum']],lim:[],
     fact:'This is the lesson of Silicon Valley Bank: on 9 March 2023 its depositors pulled more than 40 billion dollars in a day, and on 10 March it failed.'}];
+  VER.forEach(V=>{ if(V.units){ V.after=ST.filter(s=>V.units.includes(s.out)&&s.in!==s.out&&!/\.back$/.test(s.id)&&!(V.not||[]).includes(s.id)).map(s=>s.id); } });
   const fnum=x=>{ const r=Number(x.toPrecision(4)), [i,d]=String(r).split('.'); return i.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(d?'.'+d:''); };
   const clean=x=>Math.abs(x-Number(x.toPrecision(3)))<1e-9*Math.max(1,x), r2=x=>Number(x.toPrecision(2)), U=(a,b)=>a+Math.random()*(b-a);
   const levelOf=(V,x,M)=>{ const [W,R,B]=M; return V.low?(x>=W?0:x>=R?1:x>B?2:3):(x<=W?0:x<=R?1:x<B?2:3); };
@@ -28924,7 +28969,7 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
     for(let t=0;t<40;t++){ const a=qf(pk(V.a)), k=qf(pk(V.k)), near=Math.random()<0.5; let r;
       if(!V.low) r=L===0?(near?U(0.9*a,0.985*a):U(0.4*a,0.85*a)):L===1?(near&&Math.random()<0.5?U(a*1.015,a*1.08):U(a*1.03,0.985)):L===2?(near?U(1.015,1.1):U(1.03,k*0.97)):(near?U(k*1.015,k*1.1):U(k*1.2,k*2.5));
       else r=L===0?(near?U(a*1.015,a*1.1):U(a*1.2,a*2.5)):L===1?(near&&Math.random()<0.5?U(a*0.92,a*0.985):U(1.015,a*0.97)):L===2?(near?U(0.9,0.985):U(k*1.03,0.97)):(near?U(k*0.9,k*0.985):U(k*0.3,k*0.85));
-      const R=r2(x/r), M=[R*a,R,R*k]; if(!(R>0)||!M.every(clean)||new Set(M.map(fnum)).size<3) continue; if(M.some(m=>Math.abs(x-m)/m<0.004)) continue; if(levelOf(V,x,M)===L) return M; }
+      const R=r2(x/r), M=[R*a,R,R*k]; if(!(R>0)||!M.every(clean)||(V.max&&M.some(m=>m>=V.max))||new Set(M.map(fnum)).size<3) continue; if(M.some(m=>Math.abs(x-m)/m<0.004)) continue; if(levelOf(V,x,M)===L) return M; }
     return null; }
   const SRCOF={}; function sourcesOf(V){ if(SRCOF[V.id]) return SRCOF[V.id]; let units=new Set(ST.filter(s=>V.after.includes(s.id)).map(s=>s.in)); const all=new Set(units);
     for(let d=0;d<2;d++){ const nx=new Set(); ST.forEach(s=>{ if(units.has(s.out)&&s.in!==s.out&&!all.has(s.in)){ nx.add(s.in); all.add(s.in); } }); units=nx; }
@@ -28933,18 +28978,18 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
     for(const src of srcs) for(const len of shuffle([1,2,2,3])) for(let k=0;k<3;k++){ const m=src.mk(), q0={v:m.v,u:src.u}; let ch=null; try{ ch=walk(q0,len,P,200,c=>V.after.includes(c[c.length-1].s.id)&&c[c.length-1].o.v.q<=4); }catch(e){ ch=null; } if(ch) return {src,m,q0,chain:ch,out:ch[ch.length-1].o}; }
     return null; }
   const WHERE=(V,L)=>V.low?['at or above the first mark','below the first mark and not below the second','below the second mark and above the third','at or below the third mark'][L]:['at or under the first mark','past the first mark and not past the second','past the second mark and short of the third','at or past the third mark'][L];
-  function crisisCard(P,used){ const vs=shuffle(VER.filter(V=>open(V.step,P)&&V.after.some(id=>{ const s=ST.find(x=>x.id===id); return s&&open(s.step,P); })));
+  function crisisCard(P,used){ const vs=shuffle(VER.filter(V=>(!V.step||open(V.step,P))&&V.after.some(id=>{ const s=ST.find(x=>x.id===id); return s&&open(s.step,P); })));
     for(const V of vs.slice(0,4)){ const D=crisisDeal(P,V); if(!D) continue; const x0=qf(D.out.v);
       for(let t=0;t<12;t++){ const r=Math.random(), how=r<0.4||(!V.load.length&&!(V.lim||[]).length)?null:(r<0.75&&V.load.length)||!(V.lim||[]).length||V.fixed?['load',pk(V.load)]:['lim',pk(V.lim)]; if(how&&!how[1]) continue;
         const f=how?qf(how[1][1]):1, x=how&&how[0]==='load'?x0*f:x0, g=how&&how[0]==='lim'?f:1, L=Math.floor(Math.random()*4), M0=marksFor(V,x/g,L); if(!M0) continue; /* M0 = the marks as the card states them; a struck mark is g times as great */
         if(how&&how[0]==='load'&&!clean(x)) continue; const M=M0.map(m=>m*g); if(!M.every(clean)||levelOf(V,x,M)!==L) continue;
         const [sd,lk]=tag(D), index='cv:'+V.id+':'+sd+'.'+lk+'#'+(how?how[0]+V[how[0]].indexOf(how[1]):'')+'L'+L+'R'+fnum(M0[1]); if(used&&used[index]) continue;
         const end=say(D.out), unit=D.out.u, xs=fnum(x), n=D.chain.length, ms=M0.map(fnum);
-        const lines=D.chain.map((c,i)=>[(i+1)+'. '+cap1(c.s.say(c.p,c.in))+'.',c.s.cite]); if(how) lines.push(['The complication: '+how[1][0],V.cite]); lines.push(['The marks: '+V.marks(ms[0],ms[1],ms[2]),'given']);
+        const lines=D.chain.map((c,i)=>[(i+1)+'. '+cap1(c.s.say(c.p,c.in))+'.',c.s.cite]); if(how) lines.push(['The complication: '+how[1][0],V.cite||D.chain[n-1].s.cite]); lines.push(['The marks: '+V.marks(ms[0],ms[1],ms[2]),'given']);
         const key=V.fixed?'':(V.low?' At or above the first mark is safe; below it, unlikely; below the second, likely; at or below the third, disaster.':' Up to the first mark is safe; past it, unlikely; past the second, likely; at or past the third, disaster.');
         const ask=V.fixed?'Work the steps'+(how?' and the complication':'')+'. Will there be at least one '+V.unit+'? Under 1 in 10 is safe; up to an even chance, unlikely; past it, likely; better than 19 in 20, disaster.':'Work the steps'+(how?' and the complication':'')+', then set the end against the three marks. Does the crisis occur at this level?'+key;
         const struck=!how?'':how[0]==='load'?' The complication makes that '+how[1][2]+': '+xs+'.':' The complication moves the marks to '+M.map(fnum).join(', ')+'.';
-        return {index,a3:['cv:'+V.id,sd+'.'+lk,DASH],step:D.src.step,steps:[...new Set([D.src.step,...D.chain.map(c=>c.s.step),V.step])],chain:true,train:true,complication:true,crisis:true,story:D.m.story,lines,ask,right:OPT[L],opts:OPT.slice(),lead:'It is '+OPT[L]+'. ',
+        return {index,a3:['cv:'+V.id,sd+'.'+lk,DASH],step:D.src.step,steps:[...new Set([D.src.step,...D.chain.map(c=>c.s.step)].concat(V.step?[V.step]:[]))],chain:true,train:true,complication:true,crisis:true,story:D.m.story,lines,ask,right:OPT[L],opts:OPT.slice(),lead:'It is '+OPT[L]+'. ',
           why:D.chain.map((c,i)=>'step '+(i+1)+': '+say(c.in)+' gives '+say(c.o)).join('; ')+'. The steps end at '+end+'.'+struck+' '+(how&&how[0]==='load'?xs+' '+unit:'That')+' is '+WHERE(V,L)+(V.fixed?' ('+fnum(V.fixed[0])+', '+fnum(V.fixed[1])+', '+fnum(V.fixed[2])+')':'')+', so the answer is '+OPT[L]+'. '+V.fact}; } }
     return null; }
   CH.crisis={VER,crisisCard,marksFor,SHARE:0.1};
