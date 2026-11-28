@@ -5,7 +5,7 @@
    Every question is checked: exactly one offered technique licenses the marked line. The same right answer
    never comes three times running. Pools are listed under their step, by the name the step proves.
    Strays: questions from open pools the learner switched off arrive now and then, each question with the same small chance (never announced).
-   Pools open with the steps the learner has opened (cards:seen). Each question is recorded by its index and never repeats. */
+   Pools open with the steps the learner has opened (cards:seen). The last 120 questions answered are held back, so a card does not come round again at once (norepeatwindow, 2026-11-28); older ones may be dealt again. */
 /* blankdraws: LVC(key, f) is the list of good rolls of one pool, built once (f lists them) */
 var LVC=function(k,f){ var m=LVC.m||(LVC.m={}); return m[k]||(m[k]=f()); };
 /* LX: every combination of the lists given; LRG(a,b): a to b; LPICK(pool, key, list): one good roll, where a roll is good when the pool
@@ -29724,12 +29724,15 @@ function kindsSet(){ let k=get('rand:kinds',null); if(!k||typeof k!=='object'){ 
 function kindsOn(){ const k=kindsSet(), on=MODES.map(M=>M.id).filter(m=>k[m]&&avail(m)); if(on.length||!MODES.some(M=>k[M.id])) return on; const f=MODES.find(M=>avail(M.id)); return f?[f.id]:[]; } /* none of the chosen kinds open yet: the first open kind stands in */
 function modeNow(){ const on=kindsOn(); if(on.length) return on[0]; const f=MODES.find(M=>avail(M.id)); return f?f.id:'proof'; }
 
+const KEEPSEEN=120; /* norepeatwindow: how many answered questions are held back */
+function recentSeen(){ const u=get('rand:seen',{}), ks=Object.keys(u); if(ks.length<=KEEPSEEN) return u; const o={}; ks.sort((a,b)=>u[b]-u[a]).slice(0,KEEPSEEN).forEach(k=>{ o[k]=u[k]; }); return o; }
 function build(mode){
   mode=mode||modeNow();
   const off=get('rand:off',{}), isOff=P=>!!off['rung:'+rungOf(P.step)];
   if(![...SEEDS,...toggled(),...BANK].some(P=>P.open())&&!avail('read')) return {closed:'The Laundry opens when you reach your first step with questions in it.'};
   if(!avail(mode)) return {closed:MODES.find(M=>M.id===mode).label+' opens when you reach '+OPENS[mode]+'.'};
-  const used=get('rand:seen',{}), last=get('rand:last',[]), st=strayDue();
+  /* norepeatwindow (Andrew 2026-11-28 19:18Z): the dealer no longer sets aside every question ever answered. Only the last KEEPSEEN answered are held back, so the same card does not come round again at once; if the rungs switched on hold nothing outside those, they are dealt again */
+  const used=recentSeen(), last=get('rand:last',[]), st=strayDue();
   const rgK=(mode==='read'&&window.LadderReadGraph)?window.LadderReadGraph.KINDS.filter(rgOpen):[]; /* laundryreach: Read Graph kinds count as open pools */
   const anyOn=toggled().some(P=>P.open()&&!isOff(P))||rgK.some(k=>!isOff(k)), anyOff=toggled().some(P=>P.open()&&isOff(P))||rgK.some(k=>isOff(k));
   if(!anyOn) return {closed:'Every rung is switched off under the gear. Switch one on.'};
@@ -29738,7 +29741,7 @@ function build(mode){
     const use=P=>P.open()&&(stray?isOff(P):!isOff(P)); LHALF.off=stray; /* strays stay even */
     const P={isOff, seeds:SEEDS.filter(s=>s.open()), bank:BANK.filter(b=>b.open()), links:LINKS.filter(use), qps:QP.filter(use), ops:OPS.filter(use),
       cps:CARDP.filter(C=>use(C)&&C.ready()), openL:LINKS.filter(l=>l.open()), moves:MOVES.filter(use), use};
-    const q=MAKE[mode](P,used,last); if(q){ q.stray=stray; q.mode=mode; return q; } }
+    const q=MAKE[mode](P,used,last)||MAKE[mode](P,{},last); if(q){ q.stray=stray; q.mode=mode; return q; } }
   return {closed:'The rungs switched on hold no fresh question of this kind. Switch on another rung under the gear, or switch on another kind above. Each step you pass adds its pools.'};
 }
 
@@ -29856,7 +29859,7 @@ function render(box){
     const ok=b.dataset.v===q.right;
     box.querySelectorAll('.rzo').forEach(x=>{ x.disabled=true; if(x.dataset.v===q.right) x.classList.add('ok'); });
     if(!ok) b.classList.add('no');
-    const u=get('rand:seen',{}); u[q.index]=Date.now(); put('rand:seen',u);
+    const u=recentSeen(); u[q.index]=Date.now(); put('rand:seen',u);
     if(q.index.startsWith('link:')||q.index.startsWith('q:')) put('rand:last',[q.right].concat(get('rand:last',[])).slice(0,2));
     if(q.stray){ const lg=get('rand:straylog',[]); lg.push({index:q.index}); put('rand:straylog',lg.slice(-200)); }
     let won=''; if(ok){ put('rand:right',get('rand:right',0)+1); const base=PTS[mode]||1, nl=nLinks(q), m=mult(), pts=Math.ceil((base+nl)*m-1e-9); put('rand:score',Math.ceil(get('rand:score',0)-1e-9)+pts); { const rk=get('rand:rightk',{}); rk[mode]=(rk[mode]||0)+1; put('rand:rightk',rk); } /* standbots */ try{ const d=new Date(), dk=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'), days=get('rand:days',{}); days[dk]=Math.ceil((days[dk]||0)-1e-9)+pts; const ks=Object.keys(days).sort(); while(ks.length>400) delete days[ks.shift()]; put('rand:days',days); }catch(e){}
