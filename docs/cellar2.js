@@ -48,7 +48,7 @@ function crisis(box){ let D; try{ D=JSON.parse(box.getAttribute('data-cz')); }ca
   box.querySelector('.cz-q').textContent='Slide '+D.q+'.';
   /* a link of the chain is words, or {t:'{n} of the 2 walkways fall',n:2,dp:0}: n is the amount where it stood, and it grows in proportion as the slider goes in */
   const R=D.reach.map(r=>typeof r==='string'?{t:r}:r), ol=box.querySelector('.cz-reach'); R.forEach(()=>ol.appendChild(el('li')));
-  const start=i=>ZF+(real-ZF)*i/N, fmt=(v,dp)=>{ const k=Math.pow(10,dp||0); return String(Math.round(v*k)/k); };
+  const start=i=>ZF+(real-ZF)*i/N, fmt=(v,dp)=>{ const k=Math.pow(10,dp||0); return (Math.round(v*k)/k).toLocaleString('en-US'); };
   const say=(r,i,x)=>{ if(r.n==null) return r.t; const f=Math.max(0,(x-start(i))/Math.max(0.005,real-start(i))); let v=r.n*f; if(x>=start(i)&&!r.dp) v=Math.max(1,v); if(Math.abs(x-real)<0.012) v=r.n; return r.t.replace('{n}',fmt(v,r.dp)); };
   const s=box.querySelector('.cz-s'), v=box.querySelector('.cz-v'), d=box.querySelector('.cz-d');
   const upd=()=>{ const x=s.value/1000, z=x<ZW?0:x<ZR?1:x<ZF?2:3; box.setAttribute('data-z',z);
