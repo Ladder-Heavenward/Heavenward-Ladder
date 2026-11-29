@@ -29408,8 +29408,8 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
 { const NU='plain numbers', HN='the number in hand', tryf=(f,...a)=>{ try{ return f(...a); }catch(e){ if(e&&e.over) throw e; return null; } };
   const okv=v=>v&&typeof v.p==='number'&&typeof v.q==='number'&&v.q>0&&Number.isFinite(v.p), rg=s=>{ const m=String(s||'').match(/^(\d+)/); return m?+m[1]:0; };
   const hide=(o,k,v)=>Object.defineProperty(o,k,{value:v,enumerable:false,writable:true});
-  const WU='judgements', CODE=new Map(), enc=t=>{ t=String(t); if(CODE.size>50000) CODE.clear(); if(!CODE.has(t)) CODE.set(t,CODE.size+1); return {p:CODE.get(t),q:1,t}; };
-  { const s0=say; say=q=>q&&q.u===NU?qs(q.v):q&&q.u===WU?String(q.v.t):s0(q); }
+  const WU='judgements', FU='fits' /* Andrew 20:47Z: a sift is a test for fit or for a value in range; it is a judgement only so far as it compares */, CODE=new Map(), enc=t=>{ t=String(t); if(CODE.size>50000) CODE.clear(); if(!CODE.has(t)) CODE.set(t,CODE.size+1); return {p:CODE.get(t),q:1,t}; };
+  { const s0=say; say=q=>q&&q.u===NU?qs(q.v):q&&q.v&&q.v.t!==undefined?String(q.v.t):s0(q); }
   /* a plain number may be zero or below; an amount of anything may not */
   const okN=v=>okv(v)&&!big(v)&&v.q<=12&&Math.abs(v.p)<=60000; CH.numOK=(v,u)=>u===NU&&okN(v);
   let CURP=null; const opn=st=>{ try{ return openStep(st,CURP); }catch(e){ return true; } };
@@ -29420,7 +29420,23 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
     say:p=>'the walk ends on a judgement, and the amount in hand is set aside. '+String(p.card.story||'').trim()+' '+p.card.ask,
     f:p=>enc(p.card.right), w:p=>p.card.opts.filter(o=>o!==p.card.right).map(o=>[enc(o),whyOf(p.card,o)])};
   /* a sift is dealt on purpose now and then: such a walk must end on a sift the amount in hand leads to */
-  let SIFT=false; CH.endLinks=(q,P)=>STASH?[endLink]:SIFT?shuffle(ST.filter(s=>s.sift&&s.in===q.u&&opn(s.step))):null;
+  /* JUDGING THE AMOUNT (Andrew 2026-11-29 20:44Z, his words): "The 'set aside number' is really the key to a judgements, categorizing yes or no, necessary or not necessary, possible or not possible."
+     So the number a walk sets aside at its end is the thing judged: the last step sorts it. Three sorts, each with two bins. They take an amount in any unit, so they are offered at the end of a walk and are not tied to one unit. */
+  const fl=v=>v.p/v.q, JUDGE=[], band=x=>{ const f=fl(x), d=Math.max(1,Math.round(f/4)), lo=Math.floor(f), hi=Math.ceil(f), k=pk([0,1,2]); /* the range lies above the amount, round it, or at or below it */
+      const r=k===0?[hi+d,hi+3*d]:k===1?[lo-d,hi+d]:[lo-d,lo]; return r[0]>0&&r[1]>r[0]&&!(k===1&&!(r[0]<=f&&f<r[1]))?{A:Q(r[0]),B:Q(r[1])}:null; };
+  const jl=(id,step,cite,mk,sayf,bin,yes,no,whyYes,whyNo)=>JUDGE.push({id,step,in:'*',out:WU,cite,num:1,word:1,judge:1,
+    mk:q=>{ if(q.v.t!==undefined||!nice(q.v)) return null; const p=mk(q); if(!p) return null; hide(p,'u',q.u); return p; },
+    say:(p,q)=>'the amount in hand is set aside and judged. '+sayf(p,p.u),
+    f:(p,x)=>enc(bin(p,x)?yes:no), w:(p,x)=>bin(p,x)?[[enc(no),whyNo]]:[[enc(yes),whyYes]]});
+  jl('judge.within','5d','less than for rationals',q=>{ const f=fl(q.v), d=Math.max(1,Math.round(f/5)), L=pk([Math.ceil(f)+d,Math.floor(f)-d,Math.round(f)]); return L>0?{L:Q(L)}:null; },
+    (p,u)=>'The limit is '+say({v:p.L,u})+', and it may be met but not passed. Is the amount within the limit: yes or no?',(p,x)=>fl(x)<=fl(p.L),'yes','no','an amount over the limit is let through','an amount at or under the limit is turned away');
+  jl('judge.enough','5d','less than for rationals',q=>{ const f=fl(q.v), d=Math.max(1,Math.round(f/5)), L=pk([Math.ceil(f)+d,Math.floor(f)-d,Math.round(f)]); return L>0?{L:Q(L)}:null; },
+    (p,u)=>'The job needs at least '+say({v:p.L,u})+'. Is the amount enough: yes or no?',(p,x)=>fl(x)>=fl(p.L),'yes','no','an amount short of the need is passed','an amount that meets the need is refused');
+  jl('judge.necessary','3b','necessarily and possibly',q=>band(q.v),
+    (p,u)=>'A second reading may come out anywhere from '+say({v:p.A,u})+' to '+say({v:p.B,u})+', and nothing more is known of it. Is it necessary that the second reading is more than the amount: necessary or not necessary?',(p,x)=>fl(p.A)>fl(x),'necessary','not necessary','one case that fits is taken for every case','a case outside the stated range is imagined');
+  jl('judge.possible','3b','necessarily and possibly',q=>band(q.v),
+    (p,u)=>'A second reading may come out anywhere from '+say({v:p.A,u})+' to '+say({v:p.B,u})+', and nothing more is known of it. Is it possible that the second reading is more than the amount: possible or not possible?',(p,x)=>fl(p.B)>fl(x),'possible','not possible','a case outside the stated range is imagined','not in every case is taken for in no case');
+  let SIFT=false, JMODE=false; CH.endLinks=(q,P)=>STASH?[endLink]:SIFT?shuffle(ST.filter(s=>s.sift&&s.in===q.u&&opn(s.step))):JMODE?shuffle(JUDGE.filter(s=>opn(s.step))):null;
   let made=false; const build=()=>{ if(made) return; made=true; const ids=new Set(ST.map(s=>s.id)), sids=new Set(SRC.map(s=>s.id));
     /* the joins are made for the units that had a starting story before the numbers came */
     const byU={}; SRC.forEach(s=>{ if(s.u!==NU) (byU[s.u]=byU[s.u]||[]).push(s); });
@@ -29481,25 +29497,31 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
       const MOL={hydrogen:2,methane:16,ammonia:17,water:18,nitrogen:28,oxygen:32,'carbon dioxide':44,'sulfur dioxide':64,chlorine:71};
       const WIR={copper:[17,8960],aluminium:[28,2700],tungsten:[56,19300],nichrome:[1100,8400]};
       const near=(T,x,n,skip)=>Object.keys(T).filter(k=>k!==skip).sort((a,b)=>Math.abs(Math.log(T[a]/x))-Math.abs(Math.log(T[b]/x))).slice(0,n);
-      /* inv: the amount in hand is the measure on top (a mass), and the step gives the one below (a volume, a count of moles) */
-      const one=(id,step,inU,othU,cite,T,head,tableSay,what,inv,named)=>{ if(ids.has(id)) return; ids.add(id); const names=Object.keys(T);
-        const fit=(p,x)=>{ const r=inv?qd(x,p.m):qd(p.m,x), k=p.t.find(n=>qe(r,Q(T[n]))); return k||NONE; };
-        ST.push({id,step,in:inU,out:WU,cite,num:1,word:1,sift:1,
-          mk:(q,c)=>{ if(STASH||q.sub||(named&&c&&c.prev&&/^n~as~/.test(c.prev.s.id))) return null; /* a number just named as so much of one substance is not then asked which substance it is */ for(const it of shuffle(names)){ const m=inv?qd(q.v,Q(T[it])):qm(q.v,Q(T[it])); if(!nice(m)||m.q>4) continue; const none=Math.random()<0.25, t=shuffle(none?near(T,T[it],3,it):[it].concat(near(T,T[it],2,it))); if(t.length<3) continue; const p={it,none:none?1:0,m:qs(m)}; hide(p,'t',t); p.m=m; return p; } return null; },
-          say:p=>head+say({v:p.m,u:othU})+'. '+tableSay+': '+p.t.map(n=>n+' '+T[n]).join(', ')+'. Which '+what+' is it, or is it none of these?',
+      /* inv: the amount in hand is the measure on top (a mass), and the step gives the one below (a volume, a count of moles).
+         tol: the table gives each line as a range (a real sample is never exactly the book figure), and the test is whether the worked value lies in a range; without tol the test is an exact fit. */
+      const one=(id,step,inU,othU,cite,T,head,tableSay,what,inv,named,tol)=>{ if(ids.has(id)) return; ids.add(id); const names=Object.keys(T);
+        const rng=n=>tol?[Math.ceil(T[n]*(1-tol)/10)*10,Math.floor(T[n]*(1+tol)/10)*10]:[T[n],T[n]], inR=(n,r)=>r>=rng(n)[0]-1e-9&&r<=rng(n)[1]+1e-9;
+        const val=(p,x)=>inv?qd(x,p.m):qd(p.m,x), fit=(p,x)=>{ const r=fl(val(p,x)); return p.t.find(n=>inR(n,r))||NONE; };
+        ST.push({id,step,in:inU,out:FU,cite,num:1,word:1,sift:1,
+          mk:(q,c)=>{ if(STASH||q.sub||(named&&c&&c.prev&&/^n~as~/.test(c.prev.s.id))) return null; /* a number just named as so much of one substance is not then asked which substance it is */
+            for(const it of shuffle(names)){ const none=Math.random()<0.25, t=shuffle(none?near(T,T[it],3,it):[it].concat(near(T,T[it],2,it))); if(t.length<3) continue;
+              /* the worked value: somewhere in the line's range; for none, the book figure of a material the table leaves out, kept only if it lies in no range shown */
+              const cands=tol&&!none?shuffle([T[it],rng(it)[0],rng(it)[1],Math.round(T[it]*(1+tol/2)/10)*10,Math.round(T[it]*(1-tol/2)/10)*10]):[T[it]];
+              for(const d of cands){ if(none&&t.some(n=>inR(n,d))) continue; const m=inv?qd(q.v,Q(d)):qm(q.v,Q(d)); if(!nice(m)||m.q>4) continue; const p={it,none:none?1:0,m:qs(m)}; hide(p,'t',t); p.m=m; return p; } } return null; },
+          say:p=>head+say({v:p.m,u:othU})+'. '+tableSay+': '+p.t.map(n=>n+' '+(tol?rng(n)[0]+' to '+rng(n)[1]:T[n])).join(', ')+'. Which '+what+' does the sample fit, or does it fit none of these?',
           f:(p,x)=>enc(fit(p,x)),
-          w:(p,x)=>{ const y=fit(p,x); return p.t.concat([NONE]).filter(n=>n!==y).map(n=>[enc(n),n===NONE?'the two measures are divided the wrong way round, so no line seems to fit':'the line for '+n+' is taken by eye; '+T[n]+' is not what the two measures give']); }}); };
-      const DT='The table gives the kilograms in a cubic metre', MT='The table gives the grams in a mole';
-      one('16k.sift','16k','cubic metres','kilograms','the density technique',MATD,'a solid block fills that volume, and its mass is ',DT,'material',0);
-      one('16k.siftm','16k','kilograms','cubic metres','the density technique',MATD,'a solid block has that mass, and it fills ',DT,'material',1);
-      one('5·chem.sift','5·chem','moles','grams','molar mass',MOL,'the sample is one pure substance, and its mass is ',MT,'substance',0,1);
-      one('5·chem.siftg','5·chem','grams','moles','molar mass',MOL,'the sample is one pure substance of that mass, and it holds ',MT,'substance',1,1);
+          w:(p,x)=>{ const y=fit(p,x), v=qs(val(p,x)); return p.t.concat([NONE]).filter(n=>n!==y).map(n=>[enc(n),n===NONE?'the two measures are divided the wrong way round, so no line seems to fit':tol?'the line for '+n+' is taken by eye; '+v+' lies outside '+rng(n)[0]+' to '+rng(n)[1]:'the line for '+n+' is taken by eye; '+T[n]+' is not what the two measures give']); }}); };
+      const DT='The table gives the range of kilograms in a cubic metre', MT='The table gives the grams in a mole';
+      one('16k.sift','16k','cubic metres','kilograms','the density technique',MATD,'a solid block fills that volume, and its mass is ',DT,'material',0,0,0.02);
+      one('16k.siftm','16k','kilograms','cubic metres','the density technique',MATD,'a solid block has that mass, and it fills ',DT,'material',1,0,0.02);
+      one('5·chem.sift','5·chem','moles','grams','molar mass',MOL,'the sample is one pure substance, and its mass is ',MT,'substance',0,1,0);
+      one('5·chem.siftg','5·chem','grams','moles','molar mass',MOL,'the sample is one pure substance of that mass, and it holds ',MT,'substance',1,1,0);
       /* two measures, and both must fit the same line */
       if(!ids.has('7·phys.sift')){ ids.add('7·phys.sift'); const WN=Object.keys(WIR);
         const fit=(p,x)=>{ const r=qd(qm(p.R,Q(1000)),x), k=p.t.find(n=>qe(r,Q(WIR[n][0]))&&WIR[n][1]===p.den); return k||NONE; };
-        ST.push({id:'7·phys.sift',step:'7·phys',in:'metres',out:WU,cite:'in series, resistances add',num:1,word:1,sift:1,
+        ST.push({id:'7·phys.sift',step:'7·phys',in:'metres',out:FU,cite:'in series, resistances add',num:1,word:1,sift:1,
           mk:(q,c)=>{ if(STASH||q.sub||q.v.p/q.v.q>2000||(c&&c.prev&&/^n~as~/.test(c.prev.s.id))) return null; for(const a of shuffle(WN)){ const R=qm(q.v,Q(WIR[a][0],1000)); if(!nice(R)) continue; const none=Math.random()<0.3, b=none?pk(WN.filter(n=>n!==a)):a, t=shuffle([...new Set([a,b])].concat(shuffle(WN.filter(n=>n!==a&&n!==b))).slice(0,3)); const p={a,b}; hide(p,'t',t); hide(p,'R',R); hide(p,'den',WIR[b][1]); return p; } return null; },
-          say:p=>'that is the length of a wire 1 square millimetre across its cut, and it has '+qs(p.R)+' ohms; a cubic metre of its metal has a mass of '+p.den+' kilograms. The table gives, for a metre of wire 1 square millimetre across, the thousandths of an ohm, and then the kilograms in a cubic metre: '+p.t.map(n=>n+' '+WIR[n][0]+' and '+WIR[n][1]).join(', ')+'. Which metal fits both measures, or is it none of these?',
+          say:p=>'that is the length of a wire 1 square millimetre across its cut, and it has '+qs(p.R)+' ohms; a cubic metre of its metal has a mass of '+p.den+' kilograms. The table gives, for a metre of wire 1 square millimetre across, the thousandths of an ohm, and then the kilograms in a cubic metre: '+p.t.map(n=>n+' '+WIR[n][0]+' and '+WIR[n][1]).join(', ')+'. Which metal fits both measures, or does none of these fit?',
           f:(p,x)=>enc(fit(p,x)),
           w:(p,x)=>{ const y=fit(p,x); return p.t.concat([NONE]).filter(n=>n!==y).map(n=>[enc(n),n===NONE?'one measure is taken to rule every line out, though one line fits both':n===p.a?'the ohms fit '+n+', and the mass in a cubic metre is not checked':n===p.b?'the mass in a cubic metre fits '+n+', and the ohms are not checked':'the line for '+n+' fits neither measure']); }}); } }
     /* joins: a number names an amount of a unit that has a starting story; an amount's unit is set aside */
@@ -29516,8 +29538,8 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
         say:()=>'set the unit aside and keep the bare number of '+u,
         f:(p,x)=>x, w:()=>[]}); } });
   };
-  { const lw=CH.lawWeb; CH.lawWeb=function(){ if(lw) lw(); build(); }; CH.numWeb={NU,WU,build,stash:c=>{ STASH=c||null; },SIFT:0.06};
-    const d0=trainDeal, w0=walk, c0=capOf; trainDeal=function(P){ CURP=P; build(); /* a web walk keeps its own budget: the chain dealer's deadline, which may be nearly spent by an old card dealt first, is set aside */ const dl=CH.dl; CH.dl=0; try{ if(!STASH&&!SIFT&&Math.random()<CH.numWeb.SIFT&&ST.some(s=>s.sift&&opn(s.step))){ SIFT=true; CH.huntMs=60; let D=null; try{ D=d0.apply(this,arguments); } finally{ SIFT=false; CH.huntMs=0; } if(D) return D; } return d0.apply(this,arguments); } finally{ CH.dl=dl; } }; walk=function(q0,n,P){ CURP=P; build(); return w0.apply(this,arguments); }; capOf=function(src,P){ CURP=P; build(); /* how far a starting story can walk is asked of the plain web, with no ending forced */ const s0=STASH, f0=SIFT; STASH=null; SIFT=false; try{ return c0.apply(this,arguments); } finally{ STASH=s0; SIFT=f0; } }; }
+  { const lw=CH.lawWeb; CH.lawWeb=function(){ if(lw) lw(); build(); }; CH.numWeb={NU,WU,build,stash:c=>{ STASH=c||null; },SIFT:0.06,JUDGE:0.08,judges:JUDGE};
+    const d0=trainDeal, w0=walk, c0=capOf; trainDeal=function(P){ CURP=P; build(); /* a web walk keeps its own budget: the chain dealer's deadline, which may be nearly spent by an old card dealt first, is set aside */ const dl=CH.dl; CH.dl=0; try{ if(!STASH&&!SIFT&&Math.random()<CH.numWeb.SIFT&&ST.some(s=>s.sift&&opn(s.step))){ SIFT=true; CH.huntMs=60; let D=null; try{ D=d0.apply(this,arguments); } finally{ SIFT=false; CH.huntMs=0; } if(D) return D; } if(!STASH&&!SIFT&&!JMODE&&Math.random()<CH.numWeb.JUDGE&&JUDGE.some(s=>opn(s.step))){ JMODE=true; let D=null; try{ D=d0.apply(this,arguments); } finally{ JMODE=false; } if(D) return D; } return d0.apply(this,arguments); } finally{ CH.dl=dl; } }; walk=function(q0,n,P){ CURP=P; build(); return w0.apply(this,arguments); }; capOf=function(src,P){ CURP=P; build(); /* how far a starting story can walk is asked of the plain web, with no ending forced */ const s0=STASH, f0=SIFT, j0=JMODE; STASH=null; SIFT=false; JMODE=false; try{ return c0.apply(this,arguments); } finally{ STASH=s0; SIFT=f0; JMODE=j0; } }; }
 }
 /* --- end number chains on the web --- */
 /* ===== end SI front parts ===== */
@@ -29559,7 +29581,7 @@ function trainWrongs(D){ const out=[]; /* a starting story told with steps of it
 const ENDN={'11·chem.warm':'the water the heat can warm','11·chem.bath':'the water the tank holds','16·logi.empty':'the time the pool takes to empty','16·logi.fill':'what the tank gains','16·logi.drain':'the time the pump takes','16·logi.tap':'what the tank gains','7·phys.coil':'the volts the coil gives','7·phys.dynamo':'the volts the coil gives','7·phys.volts':'the volts across the load','5·nav.secs':'the time'};
 function ends(D){ const c0=D.chain[0], c=D.chain[D.chain.length-1], s=c.s.say(c.p,c.in), m=/: (?:find|write) ([^:]*)$/.exec(s);
   const start=D.m.start||(c0.s.brings?c0.s.brings(c0.p):(D.q0.u==='plain numbers'?'the number '+say(D.q0):'the '+say(D.q0))), noun=c.s.inv?'the '+c.s.out:(ENDN[c.s.id]||(m&&!/^how /.test(m[1])?m[1].replace(/ in [a-z ]+$/,''):'what the last step gives'));
-  return {start,end:c.o.u==='plain numbers'?'what the last step gives, a plain number':c.o.u==='judgements'?'the judgement the last step asks for':c.s.inv?noun:noun.replace(/^its /,'the ')+', in '+c.o.u}; }
+  return {start,end:c.o.u==='plain numbers'?'what the last step gives, a plain number':c.o.u==='judgements'?'the judgement the last step asks for':c.o.u==='fits'?'what the last step finds to fit':c.s.inv?noun:noun.replace(/^its /,'the ')+', in '+c.o.u}; }
 function endAsk(D){ const c=D.chain[D.chain.length-1]; if(ENDS[c.s.id]) return 'In the end, '+ENDS[c.s.id]; const s=c.s.say(c.p,c.in), m=/: (?:find|write) ([^:]*)$/.exec(s); if(!m){ const mq=/(?:: |, |\. )((?:how|what|which|where|when) [^:.?]*\?)$/i.exec(s); return mq?'In the end, '+mq[1].charAt(0).toLowerCase()+mq[1].slice(1):'What does the last step come to?'; } const x=m[1]; return /^how /.test(x)?'In the end, '+x+'?':'In the end, what is '+x+'?'; }
 function trainCard(P,used){ { const D=trainDeal(P,D=>trainWrongs(D).length>=(D.out.u==='judgements'?1:3)&&!(used&&used['ct:'+tag(D).join('.')])); if(!D) return null; const W=trainWrongs(D);
     const plain=w=>!(isInt(D.out.v)&&!isInt(w.q.v)), pk3=shuffle(W.filter(plain)).concat(shuffle(W.filter(w=>!plain(w)))).slice(0,3), right=say(D.out);
