@@ -43,18 +43,20 @@ function crisis(box){ let D; try{ D=JSON.parse(box.getAttribute('data-cz')); }ca
    +'<i class="cz-m" style="left:'+ZW*100+'%"><b>working</b></i><i class="cz-m" style="left:'+ZR*100+'%"><b>rated</b></i><i class="cz-m" style="left:'+ZF*100+'%"><b>failing</b></i><i class="cz-real" style="left:'+real*100+'%" title="where it stood"></i></div>'
    +'<input type="range" class="cz-s" min="0" max="1000" step="1" aria-label="the amount">'
    +'<div class="cz-v" aria-live="polite"></div><div class="cz-d"></div>'
+   +'<div class="cz-rec" hidden></div>'
    +'<ol class="cz-reach"></ol>'
-   +'<div class="cz-foot"><button type="button" class="cz-back">put it where it stood</button><span>The marks are placed for reading, not to scale. Amounts where it stood are from the record; those on the way there are drawn in proportion.</span></div>';
+   +'<div class="cz-foot"><button type="button" class="cz-back">put it where it stood</button><span>The marks are placed for reading, not to scale. Every amount shown is from the record.</span></div>';
   box.querySelector('.cz-q').textContent='Slide '+D.q+'.';
-  /* a link of the chain is words, or {t:'{n} of the 2 walkways fall',n:2,dp:0}: n is the amount where it stood, and it grows in proportion as the slider goes in */
+  if(D.rec){ const rc=box.querySelector('.cz-rec'); rc.hidden=false; rc.textContent='On record: '+D.rec; }
+  /* a link of the chain is words, or {t:'{n} of the 2 walkways fall',n:2,dp:0}: n is the amount on record */
   const R=D.reach.map(r=>typeof r==='string'?{t:r}:r), ol=box.querySelector('.cz-reach'); R.forEach(()=>ol.appendChild(el('li')));
   const start=i=>ZF+(real-ZF)*i/N, fmt=(v,dp)=>{ const k=Math.pow(10,dp||0); return (Math.round(v*k)/k).toLocaleString('en-US'); };
-  const say=(r,i,x)=>{ if(r.n==null) return r.t; /* a link not yet reached reads as the record has it (unlit); past where it stood the amount does not grow, since nothing is on record there */
-    const f=Math.min(1,(x-start(i))/Math.max(0.005,real-start(i))); let v=r.n*f; if(x<start(i)) v=r.n; else if(!r.dp) v=Math.max(1,v); if(Math.abs(x-real)<0.012) v=r.n; return r.t.replace('{n}',fmt(v,r.dp)); };
+  /* every amount shown is the one on record (Andrew 2026-11-29 02:26Z: the widgets use the real numbers); the slider lights the links, it never changes a number */
+  const say=r=>r.n==null?r.t:r.t.replace('{n}',fmt(r.n,r.dp));
   const s=box.querySelector('.cz-s'), v=box.querySelector('.cz-v'), d=box.querySelector('.cz-d');
   const upd=()=>{ const x=s.value/1000, z=x<ZW?0:x<ZR?1:x<ZF?2:3; box.setAttribute('data-z',z);
     v.innerHTML='Does the crisis happen? <b>'+['no (safe)','no (unlikely)','yes (likely)','yes (disaster)'][z]+'</b>';
-    [...ol.children].forEach((li,i)=>{ li.textContent=say(R[i],i,x); li.classList.toggle('cz-lit',z===3&&x>=start(i)-1e-9); li.classList.toggle('cz-act',!!R[i].act); li.classList.toggle('cz-strain',(z===1||z===2)&&i===0); });
+    [...ol.children].forEach((li,i)=>{ li.textContent=say(R[i]); li.classList.toggle('cz-lit',z===3&&x>=start(i)-1e-9); li.classList.toggle('cz-act',!!R[i].act); li.classList.toggle('cz-strain',(z===1||z===2)&&i===0); });
     const atReal=Math.abs(x-real)<0.012;
     d.textContent=atReal?D.stood:z===0?'Here nothing gives. From where it stood, the amount had to come back this far.':z===1?'Past the working mark the first part is strained, and holds.':z===2?'Past the rated mark the first part is likely to give, and the rest still stands.':x<real?'Past the failing mark the first part gives, and the result spreads inward, link by link.':'Further than it went.'; };
   s.oninput=upd; box.querySelector('.cz-back').onclick=()=>{ s.value=Math.round(real*1000); upd(); }; s.value=Math.round(real*1000); upd(); }
