@@ -28281,6 +28281,29 @@ Object.assign(SING,{'tonnes of propellant at the pad':'tonne of propellant at th
     (p,x)=>qa(x,Q(p.b)),(p,x)=>[[x,'the average is kept, as if the same rise for each did not move it'],[qa(x,Q(2*p.b)),'the rise is added twice'],[qa(x,Q(-p.b)),'the rise is taken off']]);
 }
 /* --- end delta web 3 --- */
+/* --- island joins 1, 2026-11-29 (Andrew 14:14Z): cluster ends carried into the main web by a change of unit --- */
+{ const U5='changing units is multiplying by one', U8='the front-part technique', CK='the clock-reading technique', CN='the conversion technique';
+  const up=(id,step,a,b,k,say,cite,slip)=>T(id,step,a,b,cite,(q,c)=>nice(qm(q.v,Q(k)))?{}:null,()=>say,(p,x)=>qm(x,Q(k)),(p,x)=>[[qd(x,Q(k)),'the front part is moved the wrong way'],[qm(x,Q(k/10)),slip],[x,'the front part is dropped and the number kept']]);
+  const dn=(id,step,a,b,k,say,cite,slip)=>T(id,step,a,b,cite,(q,c)=>nice(qd(q.v,Q(k)))?{}:null,()=>say,(p,x)=>qd(x,Q(k)),(p,x)=>[[qm(x,Q(k)),'the front part is moved the wrong way'],[qd(x,Q(k/10)),slip],[x,'the front part is dropped and the number kept']]);
+  const clk=(id,a,b,say,what)=>T(id,'5·nav',a,b,CK,(q,c)=>nice(qm(q.v,Q(60)))?{}:null,()=>say,(p,x)=>qm(x,Q(60)),(p,x)=>[[qd(x,Q(60)),'the '+what+' are divided by 60'],[qm(x,Q(100)),'sixty is taken as a hundred'],[qm(x,Q(3600)),'sixty is used twice']]);
+  up('5j.hatchn','5j','kilonewtons on the hatch','newtons',1000,'a kilonewton is a thousand newtons: find the push in newtons',U5,'kilo is taken as a hundred');
+  up('5j.offm','5j','kilometres off course','metres',1000,'a kilometre is a thousand metres: find the metres off course',U5,'kilo is taken as a hundred');
+  up('5j.viewm','5j','kilometres seen from the plane','metres',1000,'a kilometre is a thousand metres: find that distance in metres',U5,'kilo is taken as a hundred');
+  up('5j.rangem','5j','kilometres of winter range','metres',1000,'a kilometre is a thousand metres: find the range in metres',U5,'kilo is taken as a hundred');
+  up('5j.blanketmw','5j','watts through the blanket','milliwatts',1000,'a watt is a thousand milliwatts: find the milliwatts that get through',U5,'a watt is taken as a hundred milliwatts');
+  up('5j.picms','5j','seconds to send a picture','milliseconds',1000,'a second is a thousand milliseconds: find the time in milliseconds',U5,'a second is taken as a hundred milliseconds');
+  dn('5j.linew','5j','milliwatts shaking along one line','watts',1000,'a milliwatt is a thousandth of a watt: find the watts',U5,'milli is taken as a hundredth');
+  T('5j.gapcm','5j','millimetres of gap','centimetres',U5,(q,c)=>nice(qd(q.v,Q(10)))?{}:null,()=>'ten millimetres make a centimetre: find the gap in centimetres',(p,x)=>qd(x,Q(10)),(p,x)=>[[qm(x,Q(10)),'the front part is moved the wrong way'],[qd(x,Q(100)),'a centimetre is taken as a hundred millimetres'],[x,'the front part is dropped and the number kept']]);
+  dn('8·phys.readus','8·phys','nanoseconds a read','microseconds',1000,'a thousand nanoseconds make a microsecond: find the time of a read in microseconds',U8,'a microsecond is taken as a hundred nanoseconds');
+  clk('5·nav.alarmmin','hours until the alarm','minutes','write that time in minutes','hours');
+  clk('5·nav.fullmin','hours until the memory is full','minutes','write that time in minutes','hours');
+  clk('5·nav.progmin','hours with the new program','minutes','write that time in minutes','hours');
+  clk('5·nav.waitsecs','minutes of waiting in line','seconds','write that wait in seconds','minutes');
+  T('5·nav.leakmin','5·nav','seconds to break with the leak','minutes',CK,(q,c)=>nice(qd(q.v,Q(60)))?{}:null,()=>'write that time in minutes',(p,x)=>qd(x,Q(60)),(p,x)=>[[qm(x,Q(60)),'the seconds are multiplied by 60'],[qd(x,Q(100)),'a minute is taken as 100 seconds'],[qd(x,Q(3600)),'the seconds in an hour are used']]);
+  T('13n.sidems','13n','kilometres an hour of sideways speed','metres a second',CN,(q,c)=>nice(qm(q.v,Q(5,18)))?{}:null,()=>'an hour is 3600 seconds and a kilometre is 1000 metres: write the speed in metres a second',(p,x)=>qm(x,Q(5,18)),
+    (p,x)=>[[qm(x,Q(18,5)),'the speed is multiplied by 3.6 instead of divided'],[qd(x,Q(60)),'only the minutes in an hour are counted'],[qm(x,Q(1000)),'the hour is not turned into seconds']]);
+}
+/* --- end island joins 1 --- */
 /* ===== end engweb stations ===== */
 /* --- BACK: each link that multiplies by a stated factor, walked from what it gives to what it took --- */
 const PROBE=[1,2,3,4,5,6,8,10,12,15,20,24,30,44,45,50,60,90,100,120,180,200,240,300,400,500,600,1000,1200,2000].map(n=>Q(n));
