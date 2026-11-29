@@ -29419,7 +29419,8 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
     mk:()=>{ if(!STASH) return null; const p={ix:String(STASH.index).replace(/^\w+:/,'')}; hide(p,'card',STASH); return p; },
     say:p=>'the walk ends on a judgement, and the amount in hand is set aside. '+String(p.card.story||'').trim()+' '+p.card.ask,
     f:p=>enc(p.card.right), w:p=>p.card.opts.filter(o=>o!==p.card.right).map(o=>[enc(o),whyOf(p.card,o)])};
-  CH.endLinks=()=>STASH?[endLink]:null;
+  /* a sift is dealt on purpose now and then: such a walk must end on a sift the amount in hand leads to */
+  let SIFT=false; CH.endLinks=(q,P)=>STASH?[endLink]:SIFT?shuffle(ST.filter(s=>s.sift&&s.in===q.u&&opn(s.step))):null;
   let made=false; const build=()=>{ if(made) return; made=true; const ids=new Set(ST.map(s=>s.id)), sids=new Set(SRC.map(s=>s.id));
     /* the joins are made for the units that had a starting story before the numbers came */
     const byU={}; SRC.forEach(s=>{ if(s.u!==NU) (byU[s.u]=byU[s.u]||[]).push(s); });
@@ -29473,6 +29474,34 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
         say:(p,q)=>{ const t=String(l.say(p,HN,{k:'num',v:q.v})).replace(/the number in hand(?=[\p{L}(])/gu,'the number in hand · '); return /^(?![aAI] )\p{L}[₀-₉′″]*(?=[\s(]|$)|^(?=[^\x00-\x7F])\p{L}|^[AI](?= [=∈])/u.test(t)?'here '+t:t; },
         f:(p,x)=>run(p,x),
         w:(p,x)=>{ const y=run(p,x), out=[]; (tryf(()=>l.slips({k:'num',v:x},p))||[]).forEach(s=>{ if(!s||s.s===undefined||(s.k&&s.k!=='word')) return; const v=enc(s.s); if(y&&v.p!==y.p&&String(s.s).length<=88&&!out.some(z=>z[0].p===v.p)) out.push([v,s.why]); }); return out; }}); });
+    /* SIFT (Andrew 2026-11-29 18:32Z: "Sift kind of questions. Which chemical or engineering material matches the parameters (or do none match)"; 20:30Z: judgements end a walk).
+       The walk hands on a measured amount; the step gives the other measure and a short table, and the judgement names the line of the table that fits, or none.
+       About one deal in four fits a real material that the table leaves out. The figures are those of eng2_add.py (MAT, WIRE) and stoich_add.py (molar masses). */
+    { const NONE='none of these', MATD={steel:7850,aluminium:2700,copper:8960,concrete:2400,glass:2500,brass:8500,ice:920,oak:750,pine:500,cork:240};
+      const MOL={hydrogen:2,methane:16,ammonia:17,water:18,nitrogen:28,oxygen:32,'carbon dioxide':44,'sulfur dioxide':64,chlorine:71};
+      const WIR={copper:[17,8960],aluminium:[28,2700],tungsten:[56,19300],nichrome:[1100,8400]};
+      const near=(T,x,n,skip)=>Object.keys(T).filter(k=>k!==skip).sort((a,b)=>Math.abs(Math.log(T[a]/x))-Math.abs(Math.log(T[b]/x))).slice(0,n);
+      /* inv: the amount in hand is the measure on top (a mass), and the step gives the one below (a volume, a count of moles) */
+      const one=(id,step,inU,othU,cite,T,head,tableSay,what,inv,named)=>{ if(ids.has(id)) return; ids.add(id); const names=Object.keys(T);
+        const fit=(p,x)=>{ const r=inv?qd(x,p.m):qd(p.m,x), k=p.t.find(n=>qe(r,Q(T[n]))); return k||NONE; };
+        ST.push({id,step,in:inU,out:WU,cite,num:1,word:1,sift:1,
+          mk:(q,c)=>{ if(STASH||q.sub||(named&&c&&c.prev&&/^n~as~/.test(c.prev.s.id))) return null; /* a number just named as so much of one substance is not then asked which substance it is */ for(const it of shuffle(names)){ const m=inv?qd(q.v,Q(T[it])):qm(q.v,Q(T[it])); if(!nice(m)||m.q>4) continue; const none=Math.random()<0.25, t=shuffle(none?near(T,T[it],3,it):[it].concat(near(T,T[it],2,it))); if(t.length<3) continue; const p={it,none:none?1:0,m:qs(m)}; hide(p,'t',t); p.m=m; return p; } return null; },
+          say:p=>head+say({v:p.m,u:othU})+'. '+tableSay+': '+p.t.map(n=>n+' '+T[n]).join(', ')+'. Which '+what+' is it, or is it none of these?',
+          f:(p,x)=>enc(fit(p,x)),
+          w:(p,x)=>{ const y=fit(p,x); return p.t.concat([NONE]).filter(n=>n!==y).map(n=>[enc(n),n===NONE?'the two measures are divided the wrong way round, so no line seems to fit':'the line for '+n+' is taken by eye; '+T[n]+' is not what the two measures give']); }}); };
+      const DT='The table gives the kilograms in a cubic metre', MT='The table gives the grams in a mole';
+      one('16k.sift','16k','cubic metres','kilograms','the density technique',MATD,'a solid block fills that volume, and its mass is ',DT,'material',0);
+      one('16k.siftm','16k','kilograms','cubic metres','the density technique',MATD,'a solid block has that mass, and it fills ',DT,'material',1);
+      one('5·chem.sift','5·chem','moles','grams','molar mass',MOL,'the sample is one pure substance, and its mass is ',MT,'substance',0,1);
+      one('5·chem.siftg','5·chem','grams','moles','molar mass',MOL,'the sample is one pure substance of that mass, and it holds ',MT,'substance',1,1);
+      /* two measures, and both must fit the same line */
+      if(!ids.has('7·phys.sift')){ ids.add('7·phys.sift'); const WN=Object.keys(WIR);
+        const fit=(p,x)=>{ const r=qd(qm(p.R,Q(1000)),x), k=p.t.find(n=>qe(r,Q(WIR[n][0]))&&WIR[n][1]===p.den); return k||NONE; };
+        ST.push({id:'7·phys.sift',step:'7·phys',in:'metres',out:WU,cite:'in series, resistances add',num:1,word:1,sift:1,
+          mk:(q,c)=>{ if(STASH||q.sub||q.v.p/q.v.q>2000||(c&&c.prev&&/^n~as~/.test(c.prev.s.id))) return null; for(const a of shuffle(WN)){ const R=qm(q.v,Q(WIR[a][0],1000)); if(!nice(R)) continue; const none=Math.random()<0.3, b=none?pk(WN.filter(n=>n!==a)):a, t=shuffle([...new Set([a,b])].concat(shuffle(WN.filter(n=>n!==a&&n!==b))).slice(0,3)); const p={a,b}; hide(p,'t',t); hide(p,'R',R); hide(p,'den',WIR[b][1]); return p; } return null; },
+          say:p=>'that is the length of a wire 1 square millimetre across its cut, and it has '+qs(p.R)+' ohms; a cubic metre of its metal has a mass of '+p.den+' kilograms. The table gives, for a metre of wire 1 square millimetre across, the thousandths of an ohm, and then the kilograms in a cubic metre: '+p.t.map(n=>n+' '+WIR[n][0]+' and '+WIR[n][1]).join(', ')+'. Which metal fits both measures, or is it none of these?',
+          f:(p,x)=>enc(fit(p,x)),
+          w:(p,x)=>{ const y=fit(p,x); return p.t.concat([NONE]).filter(n=>n!==y).map(n=>[enc(n),n===NONE?'one measure is taken to rule every line out, though one line fits both':n===p.a?'the ohms fit '+n+', and the mass in a cubic metre is not checked':n===p.b?'the mass in a cubic metre fits '+n+', and the ohms are not checked':'the line for '+n+' fits neither measure']); }}); } }
     /* joins: a number names an amount of a unit that has a starting story; an amount's unit is set aside */
     const RANGE={}, rangeOf=s=>{ if(RANGE[s.id]) return RANGE[s.id]; let lo=Infinity, hi=0; for(let k=0;k<8;k++){ const m=tryf(()=>s.mk()); if(m&&okv(m.v)){ const f=m.v.p/m.v.q; lo=Math.min(lo,f); hi=Math.max(hi,f); } } return RANGE[s.id]=[lo/3,hi*3]; };
     /* the last two islands (Andrew: an island is joined by naming what KIND of thing its count is): nothing on the web hands them an amount, so a plain number does */
@@ -29487,8 +29516,8 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
         say:()=>'set the unit aside and keep the bare number of '+u,
         f:(p,x)=>x, w:()=>[]}); } });
   };
-  { const lw=CH.lawWeb; CH.lawWeb=function(){ if(lw) lw(); build(); }; CH.numWeb={NU,WU,build,stash:c=>{ STASH=c||null; }};
-    const d0=trainDeal, w0=walk, c0=capOf; trainDeal=function(P){ CURP=P; build(); /* a web walk keeps its own budget: the chain dealer's deadline, which may be nearly spent by an old card dealt first, is set aside */ const dl=CH.dl; CH.dl=0; try{ return d0.apply(this,arguments); } finally{ CH.dl=dl; } }; walk=function(q0,n,P){ CURP=P; build(); return w0.apply(this,arguments); }; capOf=function(src,P){ CURP=P; build(); return c0.apply(this,arguments); }; }
+  { const lw=CH.lawWeb; CH.lawWeb=function(){ if(lw) lw(); build(); }; CH.numWeb={NU,WU,build,stash:c=>{ STASH=c||null; },SIFT:0.06};
+    const d0=trainDeal, w0=walk, c0=capOf; trainDeal=function(P){ CURP=P; build(); /* a web walk keeps its own budget: the chain dealer's deadline, which may be nearly spent by an old card dealt first, is set aside */ const dl=CH.dl; CH.dl=0; try{ if(!STASH&&!SIFT&&Math.random()<CH.numWeb.SIFT&&ST.some(s=>s.sift&&opn(s.step))){ SIFT=true; CH.huntMs=60; let D=null; try{ D=d0.apply(this,arguments); } finally{ SIFT=false; CH.huntMs=0; } if(D) return D; } return d0.apply(this,arguments); } finally{ CH.dl=dl; } }; walk=function(q0,n,P){ CURP=P; build(); return w0.apply(this,arguments); }; capOf=function(src,P){ CURP=P; build(); /* how far a starting story can walk is asked of the plain web, with no ending forced */ const s0=STASH, f0=SIFT; STASH=null; SIFT=false; try{ return c0.apply(this,arguments); } finally{ STASH=s0; SIFT=f0; } }; }
 }
 /* --- end number chains on the web --- */
 /* ===== end SI front parts ===== */
@@ -29514,7 +29543,7 @@ const CAP={}, CAPSIG=new WeakMap(); function capOf(src,P){ /* one table of caps 
 function trainDeal(P,fit0,min){ const anc=(P&&P.anchor)||null; if(anc&&!SRC.some(s=>s.step===anc)&&!ST.some(s=>s.step===anc)) return null; /* a step pool's train passes through the pool's own step */
   const fit=anc?D=>(D.src.step===anc||D.chain.some(c=>c.s.step===anc))&&(!fit0||fit0(D)):fit0, lo=min||2, want=(CH.pref&&CH.pref.links>=2&&CH.pref.links<=5)?CH.pref.links:0; let srcs=SRC.filter(s=>open(s.step,P)&&capOf(s,P)>=lo); if(!srcs.length) return null;
   if(want){ const ok=srcs.filter(s=>capOf(s,P)>=want); if(ok.length) srcs=ok; }
-  const pool=srcs.slice(), tdl=Date.now()+200; while(pool.length){ if(Date.now()>tdl) return null; /* a walk that must pass through one step is not hunted for longer than a fifth of a second */ const src=typeof LHALF==='function'?LHALF(pool):pk(pool), cap=capOf(src,P), n=want?Math.max(lo,Math.min(want,cap)):Math.max(lo,Math.min(cap,pk([2,3,3,4,4,5])));
+  const pool=srcs.slice(), tdl=Date.now()+(CH.huntMs||200); while(pool.length){ if(Date.now()>tdl) return null; /* a walk that must pass through one step is not hunted for longer than a fifth of a second */ const src=typeof LHALF==='function'?LHALF(pool):pk(pool), cap=capOf(src,P), n=want?Math.max(lo,Math.min(want,cap)):Math.max(lo,Math.min(cap,pk([2,3,3,4,4,5])));
     /* stragglers: the walk itself is told what the card needs (a whole answer, three wrong answers, a wrong move that can be planted), so a walk that
        cannot make the card is a dead end that turns back to the last fork; no finished walk is thrown away. Whole answers first, then quarters and thirds. */
     for(const len of (want?[n]:[n,n-1,n-2]).filter(x=>x>=lo)) for(const [den,vals] of [[1,4],[4,2]]) for(let k=0;k<vals;k++){ const m=src.mk(); if(!m) continue; const q0={v:m.v,u:m.u||src.u,sub:m.sub||null}, mkD=ch=>({src,m,q0,chain:ch,out:ch[ch.length-1].o});
