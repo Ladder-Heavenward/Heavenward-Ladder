@@ -4182,12 +4182,15 @@ try{ if(document.fonts&&document.fonts.load){ window.addEventListener('load',fun
       const h=d.querySelector('header.top h1, h1'); return take(sec,h?h.textContent.trim():''); }); }
   function typeset(el){ if(!window.katex) return; el.querySelectorAll('[data-tex],[data-tex-inline]').forEach(n=>{ if(n.querySelector('.katex')) return; const inl=n.hasAttribute('data-tex-inline'), t=n.getAttribute(inl?'data-tex-inline':'data-tex');
       try{ katex.render(t,n,{throwOnError:false,strict:false,trust:true,displayMode:!inl}); }catch(e){ n.textContent=t; } }); }
+  /* cellar2 (Andrew 2026-11-29 01:41Z): headings become toggle buttons, worked lines become slides, crises get their interactive (cellar2.js) */
+  function cellar2(el){ const go=()=>{ if(window.LadderCellar2) LadderCellar2.dress(el); }; if(window.LadderCellar2) return go();
+    if(!cellar2.p) cellar2.p=new Promise(res=>{ const s=document.createElement('script'); s.src='cellar2.js'; s.onload=s.onerror=()=>res(); document.head.appendChild(s); }); cellar2.p.then(go); }
   let box=null, list=[], at=0;
   function close(){ if(box){ box.remove(); box=null; document.body.classList.remove('stickopen'); } }
   function show(dir){ const s=list[at], body=box.querySelector('.cl-body'), nav=box.querySelector('.cl-nav');
     nav.querySelector('.cl-prev').disabled=at<=0; nav.querySelector('.cl-next').disabled=at>=list.length-1;
     nav.querySelector('.cl-at').innerHTML='<b>'+esc(lab(s))+'</b> <span>'+(at+1)+' of '+list.length+'</span>';
-    load(s).then(v=>{ if(!box||list[at]!==s) return; body.className='cl-body'; void body.offsetWidth; body.innerHTML=(v.title?'<p class="cl-title"><a href="'+s+'.html">'+esc(v.title)+'</a></p>':'')+v.html; typeset(body); if(dir) body.classList.add(dir>0?'cl-from-r':'cl-from-l'); box.scrollTop=0; })
+    load(s).then(v=>{ if(!box||list[at]!==s) return; body.className='cl-body'; void body.offsetWidth; body.innerHTML=(v.title?'<p class="cl-title"><a href="'+s+'.html">'+esc(v.title)+'</a></p>':'')+v.html; typeset(body); cellar2(body); if(dir) body.classList.add(dir>0?'cl-from-r':'cl-from-l'); box.scrollTop=0; })
       .catch(()=>{ if(!box||list[at]!==s) return; body.innerHTML='<p class="sk-n">This cellar could not be opened just now.</p>'; }); }
   function go(d){ const n=at+d; if(!box||n<0||n>=list.length) return; at=n; show(d); }
   function open(stem){ maps().then(()=>{ document.querySelectorAll('#stick').forEach(e=>e.remove()); close();
