@@ -29404,6 +29404,86 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
   CH.lawWeb=build; { const d0=trainDeal, w0=walk; trainDeal=function(){ build(); return d0.apply(this,arguments); }; walk=function(){ build(); return w0.apply(this,arguments); }; }
 }
 /* --- end law stories on the web --- */
+/* --- number chains on the web, 2026-11-29 (Andrew 18:28Z: every Word card a web walk) --- */
+{ const NU='plain numbers', HN='the number in hand', tryf=(f,...a)=>{ try{ return f(...a); }catch(e){ if(e&&e.over) throw e; return null; } };
+  const okv=v=>v&&typeof v.p==='number'&&typeof v.q==='number'&&v.q>0&&Number.isFinite(v.p), rg=s=>{ const m=String(s||'').match(/^(\d+)/); return m?+m[1]:0; };
+  const hide=(o,k,v)=>Object.defineProperty(o,k,{value:v,enumerable:false,writable:true});
+  const WU='answers in words', CODE=new Map(), enc=t=>{ t=String(t); if(CODE.size>50000) CODE.clear(); if(!CODE.has(t)) CODE.set(t,CODE.size+1); return {p:CODE.get(t),q:1,t}; };
+  { const s0=say; say=q=>q&&q.u===NU?qs(q.v):q&&q.u===WU?String(q.v.t):s0(q); }
+  /* a plain number may be zero or below; an amount of anything may not */
+  const okN=v=>okv(v)&&!big(v)&&v.q<=12&&Math.abs(v.p)<=60000; CH.numOK=(v,u)=>u===NU&&okN(v);
+  let CURP=null; const opn=st=>{ try{ return openStep(st,CURP); }catch(e){ return true; } };
+  let made=false; const build=()=>{ if(made) return; made=true; const ids=new Set(ST.map(s=>s.id)), sids=new Set(SRC.map(s=>s.id));
+    /* the joins are made for the units that had a starting story before the numbers came */
+    const byU={}; SRC.forEach(s=>{ if(s.u!==NU) (byU[s.u]=byU[s.u]||[]).push(s); });
+    /* starting stories: the seeds of numbers */
+    (CH.SEEDS||[]).forEach(S=>{ if((S.kind||'fn')!=='num'||sids.has(S.id+'~n')) return; sids.add(S.id+'~n');
+      SRC.push({id:S.id+'~n',step:S.step,u:NU,label:S.label||'numbers',num:1,mk:()=>{ let v=null; for(let i=0;i<12&&!v;i++){ const sd=tryf(()=>S.make()); const x=sd&&sd.val&&sd.val.k==='num'?sd.val.v:null; if(okN(x)) v=x; } v=v||Q(ri(2,20)); return {v,story:'n = '+qs(v)+'.'}; }}); });
+    /* starting stories: a seed that is not a number (a function, a grid, a set, a sentence), told with its own first links until a number is in hand */
+    { const Ls=CH.L||[], K0=new Set(['num']); for(let d=0;d<3;d++) Ls.forEach(l=>{ if(K0.has(l.to)) K0.add(l.from); });
+      const VI=new WeakMap(), kindsOK=()=>{ const P=CURP, key=P&&typeof P==='object'?P:null; let K=key?VI.get(key):null; if(K) return K; K=new Set(); let goal=new Set(['num']);
+          for(let d=0;d<3;d++){ const nx=new Set(goal); Ls.forEach(l=>{ if(goal.has(l.to)&&!nx.has(l.from)){ const st=tryf(()=>l.steps0?l.steps0():l.steps(new Set()))||[]; if(st.every(opn)) nx.add(l.from); } }); goal=nx; } goal.forEach(k=>K.add(k)); if(key) VI.set(key,K); return K; };
+      const ORD=['First','Then','Next','After that'], capS=s=>/^\p{L}[₀-₉′]*(?:\(| =|:|ₙ)/u.test(s)?s:s[0].toUpperCase()+s.slice(1), num=t=>{ const m=/^(−|-)?(\d+)(?:\/(\d+))?$/.exec(String(t).trim()); return m?Q((m[1]?-1:1)*+m[2],m[3]?+m[3]:1):null; }, esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+      (CH.SEEDS||[]).forEach(S=>{ const k=S.kind||'fn'; if(k==='num'||!K0.has(k)||sids.has(S.id+'~h')) return; sids.add(S.id+'~h');
+        SRC.push({id:S.id+'~h',step:S.step,u:NU,label:S.label||'a story of its own',num:1,head:1,capm:()=>kindsOK().has(k)?{v:Q(pk([6,12,20]))}:null,
+          mk:function(){ if(!kindsOK().has(k)||(this.failed&&Date.now()-this.failed<400)) return null; const pl=CH.pref.links, pt=CH.pref.terms, n0=CH.need, dl=CH.dl, adl=CH.adl; let q=null; CH.pref.links=pk([2,2,3]); CH.pref.terms=0; CH.dl=Date.now()+60; CH.adl=0;
+            CH.need=(S0,sd,chain)=>{ const o=chain[chain.length-1].o; return S0===S&&chain.length<=3&&o&&o.k==='num'&&okN(o.v); }; CH.need.tag='h'+S.id; CH.need.seed=s=>s===S;
+            try{ q=CH.workCard.call(CH,CURP,null); }catch(e){ q=null; } finally{ CH.pref.links=pl; CH.pref.terms=pt; CH.need=n0; CH.dl=dl; CH.adl=adl; }
+            const v=q&&q.lines&&q.lines.length>=2?num(q.right):null; if(!v||!okN(v)){ this.failed=Date.now(); return null; }
+            const says=q.lines.slice(1).map((l,i)=>ORD[Math.min(i,3)]+', '+l[0].replace(/^\d+\. /,'')+(/[.?]$/.test(l[0])?'':'.'));
+            const wr=[]; q.opts.forEach(o=>{ if(o===q.right) return; const x=num(o); if(!x) return; const m=new RegExp('(?:^|\\. )'+esc(o)+' comes from (?:link \\d+, where |two slips: )?(.*?)\\.(?: |$)').exec(String(q.why||'')); wr.push([x,m?m[1]:'a slip is made in the story’s own steps']); });
+            return {v,story:(capS(q.lines[0][0])+'. '+says.join(' ')).replace(/\?\./g,'?')+' The number that comes out is carried on.',start:'the number the story comes to',wr,ix:String(q.index).replace(/^c:/,''),
+              why:'The story comes to '+qs(v)+'.'}; }}); }); }
+    /* starting stories: the statistics stories whose answer is a number or an amount. The story and its own question come first; the answer is carried on.
+       An amount in a unit the web has keeps its unit; any other is carried on as a plain number, and the story says so. */
+    { const WS=CH.wstat, UN=new Set(ST.map(s=>s.in)), pq=t=>{ const m=/^(−|-)?(\d+)(?:\.(\d+))?(?:\/(\d+))?(?: (.+))?$/.exec(String(t).trim()); if(!m||(m[3]&&m[4])) return null; let v=m[3]?Q(+(m[2]+m[3]),Math.pow(10,m[3].length)):Q(+m[2],m[4]?+m[4]:1); if(m[1]) v=qn(v); const u=m[5]||''; return /[:;,.=(]|\d/.test(u)||u.length>28?null:{v,u}; };
+      ((WS&&WS.T)||[]).forEach(t=>{ const id=t.id+'~st'; if(sids.has(id)||!t.st||!t.st.length) return; sids.add(id); const step=t.st.reduce((a,b)=>rg(b)>rg(a)?b:a);
+        SRC.push({id,step,u:NU,label:'a statistics story',num:1,stat:1,capm:()=>t.st.every(opn)?{v:Q(pk([6,12,20]))}:null,
+          mk:()=>{ if(!t.st.every(opn)) return null; for(let k=0;k<3;k++){ const b=tryf(()=>WS.mk(t,null)); if(!b||!b.R||!b.R.s||!b.story||!b.ask) continue; const r=pq(b.R.s); if(!r||!okv(r.v)) continue;
+              const web=r.u&&UN.has(r.u)&&r.u!==NU&&r.u!==WU, u=web?r.u:NU; if(web?!nice(r.v):!okN(r.v)) continue;
+              const wr=[]; (b.W||[]).forEach(w=>{ const x=w&&w.s?pq(w.s):null; if(x&&x.u===r.u&&okv(x.v)&&(web?x.v.p>0:true)&&!qe(x.v,r.v)) wr.push([x.v,w.why]); });
+              return {v:r.v,u,story:b.story+' '+b.ask+(r.u&&!web?' The number of '+r.u+' is carried on as a plain number.':' The answer is carried on.'),start:'the answer to the story’s question',wr,ix:String(b.ix),why:String(b.why||'')}; }
+            return null; }}); }); }
+    /* links: number to number */
+    (CH.L||[]).forEach(l=>{ if(l.from!=='num'||l.to!=='num'||ids.has(l.id+'~n')) return; let sts=tryf(()=>l.steps0?l.steps0():l.steps(new Set()))||[]; if(!sts.length) return;
+      const step=sts.reduce((a,b)=>rg(b)>rg(a)?b:a), rest=sts.filter(x=>x!==step); let cite=null;
+      for(const n of [6,4,12,3,10,2,8,5,9,7,20,30,1]){ if(cite) break; const s={k:'num',v:Q(n)}, p=tryf(()=>l.make?l.make(s):{}); if(!p) continue; const o=tryf(()=>l.act(s,p)); if(!o) continue; cite=tryf(()=>l.cite(o,p)); }
+      cite=cite||tryf(()=>l.cite({k:'num',v:Q(2)},{})); if(!cite) return; ids.add(l.id+'~n');
+      const run=(p,x)=>{ const o=tryf(()=>l.act({k:'num',v:x},p)); return o&&(o.k===undefined||o.k==='num')&&okv(o.v)?o.v:null; };
+      ST.push({id:l.id+'~n',step,in:NU,out:NU,cite:String(cite),num:1,
+        mk:q=>{ if(rest.some(x=>!opn(x))) return null; const s={k:'num',v:q.v}, p0=tryf(()=>l.make?l.make(s):{}); if(!p0) return null; const v=run(p0,q.v); if(!v||!okN(v)||qe(v,q.v)) return null; return p0; },
+        say:(p,q)=>{ const t=String(l.say(p,HN,{k:'num',v:q.v})).replace(/the number in hand(?=[\p{L}(])/gu,'the number in hand · '); return /^(?![aAI] )\p{L}[₀-₉′″]*(?=[\s(]|$)|^(?=[^\x00-\x7F])\p{L}|^[AI](?= [=∈])/u.test(t)?'here '+t:t; },
+        f:(p,x)=>run(p,x),
+        w:(p,x)=>{ const y=run(p,x), out=[]; (tryf(()=>l.slips({k:'num',v:x},p))||[]).forEach(s=>{ if(!s) return; const v=s.v&&s.v.p!==undefined?s.v:null; if((s.k===undefined||s.k==='num')&&okN(v)&&y&&!qe(v,y)&&!out.some(z=>qe(z[0],v))) out.push([v,s.why]); }); return out; }}); });
+    /* links that end a walk in words: from a number to an answer that is not an amount. The answer rides as a numbered text, so the dealer can tell two answers apart. */
+    (CH.L||[]).forEach(l=>{ if(l.from!=='num'||l.to!=='word'||ids.has(l.id+'~w')) return; let sts=tryf(()=>l.steps0?l.steps0():l.steps(new Set()))||[]; if(!sts.length) return;
+      const step=sts.reduce((a,b)=>rg(b)>rg(a)?b:a), rest=sts.filter(x=>x!==step); let cite=null;
+      for(const n of [6,4,12,3,10,2,8,5,9,7,20,30,1]){ if(cite) break; const s={k:'num',v:Q(n)}, p=tryf(()=>l.make?l.make(s):{}); if(!p) continue; const o=tryf(()=>l.act(s,p)); if(!o) continue; cite=tryf(()=>l.cite(o,p)); }
+      cite=cite||tryf(()=>l.cite({k:'word',s:''},{})); if(!cite) return; ids.add(l.id+'~w');
+      const run=(p,x)=>{ const o=tryf(()=>l.act({k:'num',v:x},p)); return o&&o.k==='word'&&o.s!==undefined&&String(o.s).length&&String(o.s).length<=88?enc(o.s):null; };
+      ST.push({id:l.id+'~w',step,in:NU,out:WU,cite:String(cite),num:1,word:1,
+        mk:q=>{ if(rest.some(x=>!opn(x))) return null; const s={k:'num',v:q.v}, p0=tryf(()=>l.make?l.make(s):{}); if(!p0) return null; return run(p0,q.v)?p0:null; },
+        say:(p,q)=>{ const t=String(l.say(p,HN,{k:'num',v:q.v})).replace(/the number in hand(?=[\p{L}(])/gu,'the number in hand · '); return /^(?![aAI] )\p{L}[₀-₉′″]*(?=[\s(]|$)|^(?=[^\x00-\x7F])\p{L}|^[AI](?= [=∈])/u.test(t)?'here '+t:t; },
+        f:(p,x)=>run(p,x),
+        w:(p,x)=>{ const y=run(p,x), out=[]; (tryf(()=>l.slips({k:'num',v:x},p))||[]).forEach(s=>{ if(!s||s.s===undefined||(s.k&&s.k!=='word')) return; const v=enc(s.s); if(y&&v.p!==y.p&&String(s.s).length<=88&&!out.some(z=>z[0].p===v.p)) out.push([v,s.why]); }); return out; }}); });
+    /* joins: a number names an amount of a unit that has a starting story; an amount's unit is set aside */
+    const RANGE={}, rangeOf=s=>{ if(RANGE[s.id]) return RANGE[s.id]; let lo=Infinity, hi=0; for(let k=0;k<8;k++){ const m=tryf(()=>s.mk()); if(m&&okv(m.v)){ const f=m.v.p/m.v.q; lo=Math.min(lo,f); hi=Math.max(hi,f); } } return RANGE[s.id]=[lo/3,hi*3]; };
+    /* the last two islands (Andrew: an island is joined by naming what KIND of thing its count is): nothing on the web hands them an amount, so a plain number does */
+    ['wobbles','units of red passing'].forEach(u=>{ if(!byU[u]&&ST.some(s=>s.in===u)) byU[u]=[]; });
+    Object.keys(byU).forEach(u=>{ const ss=byU[u], step=(ss.length?ss.map(s=>s.step):ST.filter(s=>s.in===u).map(s=>s.step)).reduce((a,b)=>rg(b)<rg(a)?b:a), st=rg(step)<4?'4f':step, idA='n~as~'+u, idO='n~of~'+u;
+      if(!ids.has(idA)){ ids.add(idA); ST.push({id:idA,step:st,in:NU,out:u,cite:'naming what a number counts',join:1,num:1,
+        mk:q=>{ if(!isInt(q.v)||q.v.p<2) return null; const f=q.v.p; if(!ss.length) return f<=200?{src:''}:null; const op=ss.filter(s=>opn(s.step)&&!s.law); for(const s of shuffle(op)){ const r=rangeOf(s); if(f>=r[0]&&f<=r[1]) return {src:s.id}; } return null; },
+        say:(p)=>{ const s=ss.find(x=>x.id===p.src); return 'the number in hand is taken as that many '+u+(s?', in '+s.label:'')+': say the amount with its unit'; },
+        f:(p,x)=>x, w:()=>[]}); }
+      if(!ids.has(idO)){ ids.add(idO); ST.push({id:idO,step:st,in:u,out:NU,cite:'naming what a number counts',join:1,num:1,
+        mk:q=>isInt(q.v)&&q.v.p>=2&&q.v.p<=999&&!(q.sub&&q.sub.must)?{}:null,
+        say:()=>'set the unit aside and keep the bare number of '+u,
+        f:(p,x)=>x, w:()=>[]}); } });
+  };
+  { const lw=CH.lawWeb; CH.lawWeb=function(){ if(lw) lw(); build(); }; CH.numWeb={NU,build};
+    const d0=trainDeal, w0=walk, c0=capOf; trainDeal=function(P){ CURP=P; build(); /* a web walk keeps its own budget: the chain dealer's deadline, which may be nearly spent by an old card dealt first, is set aside */ const dl=CH.dl; CH.dl=0; try{ return d0.apply(this,arguments); } finally{ CH.dl=dl; } }; walk=function(q0,n,P){ CURP=P; build(); return w0.apply(this,arguments); }; capOf=function(src,P){ CURP=P; build(); return c0.apply(this,arguments); }; }
+}
+/* --- end number chains on the web --- */
 /* ===== end SI front parts ===== */
 /* --- the dealer: walk the web from a source for exactly n links, never coming back to a unit already passed --- */
 const open=(st,P)=>openStep(st,P);
@@ -29417,45 +29497,45 @@ const homeOpen=(s,P)=>{ const h=homeOf(s.out); return !h||rungOf(h)<=rungOf(s.st
 const OPENST=new WeakMap(); function walk(q0,n,P,budget,fit){ const B={n:budget||200}; let OS=P&&typeof P==='object'?OPENST.get(P):null; if(!OS||OS.n!==ST.length){ OS={n:ST.length,by:{}}; for(const s of ST) if(open(s.step,P)&&homeOpen(s,P)) (OS.by[s.in]=OS.by[s.in]||[]).push(s); if(P&&typeof P==='object') OPENST.set(P,OS); } const sts={filter:f=>(OS.by[q0.u]||[]).filter(f)}, BY=OS.by;
   const go=(q,seenU,usedId,chain,par)=>{ if(chain.length===n){ if(fit&&!fit(chain)){ B.n-=2; return null; } return chain; } if(B.n--<=0) return null;
     const prev=chain[chain.length-1]||null, cnt=u=>seenU.filter(x=>x===u).length;
-    for(const s of shuffle((BY[q.u]||[]).filter(s=>!(q.sub&&q.sub.must&&s.law!==q.sub.must)&&!usedId.has(s.id)&&cnt(s.out)<(s.in===s.out?3:2)&&!(prev&&prev.s.in===s.out&&prev.s.out===s.in&&prev.s.in!==prev.s.out&&!s.back)))){ let p=null, v=null; try{ p=s.mk(q,{prev,has:u=>seenU.includes(u)||par.includes(u),chain}); if(!p) continue; v=s.f(p,q.v); }catch(e){ continue; } if(!nice(v)) continue;
+    for(const s of shuffle((BY[q.u]||[]).filter(s=>!(q.sub&&q.sub.must&&s.law!==q.sub.must)&&!usedId.has(s.id)&&cnt(s.out)<(s.in===s.out?(s.out==='plain numbers'?5:3):2)&&!(prev&&prev.s.in===s.out&&prev.s.out===s.in&&prev.s.in!==prev.s.out&&!s.back)))){ let p=null, v=null; try{ p=s.mk(q,{prev,has:u=>seenU.includes(u)||par.includes(u),chain}); if(!p) continue; v=s.f(p,q.v); }catch(e){ continue; } if(!(nice(v)||(CH.numOK&&CH.numOK(v,s.out)))) continue;
       /* what the amount is an amount OF rides the walk (2026-11-29): a link may name it (p.sub), a join keeps it, any other link drops it */
       const o={v,u:s.out,sub:p.sub!==undefined?p.sub:((s.join||(s.inv&&s.inv.join)||/\.mg/.test(s.id))?(q.sub||null):null)}, r=go(o,seenU.concat([s.out]),new Set([...usedId,s.id]),chain.concat([{s,p,in:q,o}]),par.concat(s.par||[])); if(r) return r; if(B.n<=0) return null; }
     return null; };
   return go(q0,[q0.u],new Set(),[],[]); }
 /* the longest walk each source can make under the open steps, found once per set of open stations */
-const CAP={}, CAPSIG=new WeakMap(); function capOf(src,P){ /* one table of caps for each set of open links; the long list of ids is made and looked up once for each set of switches, not once for each starting story */ let CT=P&&typeof P==='object'?CAPSIG.get(P):null; if(!CT||CT.n!==ST.length){ const sig=ST.filter(s=>open(s.step,P)).map(s=>s.id).join(','); CT=CAP[sig]||(CAP[sig]={n:ST.length,t:{}}); if(P&&typeof P==='object') CAPSIG.set(P,CT); } const key=src.id; if(key in CT.t) return CT.t[key]; let best=0; for(let n=5;n>=1&&!best;n--) for(let k=0;k<6&&!best;k++){ const m=src.mk(); if(walk({v:m.v,u:src.u,sub:m.sub||null},n,P,300)) best=n; } return CT.t[key]=best; }
+const CAP={}, CAPSIG=new WeakMap(); function capOf(src,P){ /* one table of caps for each set of open links; the long list of ids is made and looked up once for each set of switches, not once for each starting story */ let CT=P&&typeof P==='object'?CAPSIG.get(P):null; if(!CT||CT.n!==ST.length){ const sig=ST.filter(s=>open(s.step,P)).map(s=>s.id).join(','); CT=CAP[sig]||(CAP[sig]={n:ST.length,t:{}}); if(P&&typeof P==='object') CAPSIG.set(P,CT); } /* every starting story that hands on a plain number can walk as far as any other: one cap for them all */ const key=src.num&&!(src.capm&&!src.capm())?'u:'+src.u:src.id; if(key in CT.t) return CT.t[key]; let best=0; for(let n=5;n>=1&&!best;n--) for(let k=0;k<6&&!best;k++){ const m=src.capm?src.capm():src.mk(); if(m&&walk({v:m.v,u:src.u,sub:m.sub||null},n,P,300)) best=n; } return CT.t[key]=best; }
 function trainDeal(P,fit0,min){ const anc=(P&&P.anchor)||null; if(anc&&!SRC.some(s=>s.step===anc)&&!ST.some(s=>s.step===anc)) return null; /* a step pool's train passes through the pool's own step */
   const fit=anc?D=>(D.src.step===anc||D.chain.some(c=>c.s.step===anc))&&(!fit0||fit0(D)):fit0, lo=min||2, want=(CH.pref&&CH.pref.links>=2&&CH.pref.links<=5)?CH.pref.links:0; let srcs=SRC.filter(s=>open(s.step,P)&&capOf(s,P)>=lo); if(!srcs.length) return null;
   if(want){ const ok=srcs.filter(s=>capOf(s,P)>=want); if(ok.length) srcs=ok; }
   const pool=srcs.slice(); while(pool.length){ const src=typeof LHALF==='function'?LHALF(pool):pk(pool), cap=capOf(src,P), n=want?Math.max(lo,Math.min(want,cap)):Math.max(lo,Math.min(cap,pk([2,3,3,4,4,5])));
     /* stragglers: the walk itself is told what the card needs (a whole answer, three wrong answers, a wrong move that can be planted), so a walk that
        cannot make the card is a dead end that turns back to the last fork; no finished walk is thrown away. Whole answers first, then quarters and thirds. */
-    for(const len of (want?[n]:[n,n-1,n-2]).filter(x=>x>=lo)) for(const [den,vals] of [[1,4],[4,2]]) for(let k=0;k<vals;k++){ const m=src.mk(), q0={v:m.v,u:src.u,sub:m.sub||null}, mkD=ch=>({src,m,q0,chain:ch,out:ch[ch.length-1].o});
+    for(const len of (want?[n]:[n,n-1,n-2]).filter(x=>x>=lo)) for(const [den,vals] of [[1,4],[4,2]]) for(let k=0;k<vals;k++){ const m=src.mk(); if(!m) continue; const q0={v:m.v,u:m.u||src.u,sub:m.sub||null}, mkD=ch=>({src,m,q0,chain:ch,out:ch[ch.length-1].o});
       const ch=walk(q0,len,P,300,c=>(c[c.length-1].o.v.q<=den||(CH.trainSI&&!CH.trainSI.nice0(c[c.length-1].o.v)))&&(!fit||fit(mkD(c)))); if(ch) return mkD(ch); }
     pool.splice(pool.indexOf(src),1); }
   return null; }
-function trainWrongs(D){ const out=[]; D.chain.forEach((c,i)=>{ let ws=[]; try{ ws=c.s.w(c.p,c.in.v)||[]; }catch(e){ ws=[]; }
-    ws.forEach(([v,why])=>{ if(!v||!(v.p>0)) return; let q={v,u:c.o.u}; for(let j=i+1;j<D.chain.length&&q;j++){ const d=D.chain[j]; let o=null; try{ o=d.s.f(d.p,q.v); }catch(e){ o=null; } q=o&&o.p>0&&!(CH.trainSI?CH.trainSI.bigS(o):big(o))?{v:o,u:d.o.u}:null; }
+function trainWrongs(D){ const out=[]; /* a starting story told with steps of its own hands on its own slips */ ((D.m&&D.m.wr)||[]).forEach(([v,why])=>{ let q={v,u:D.q0.u}; for(let j=0;j<D.chain.length&&q;j++){ const d=D.chain[j]; let o=null; try{ o=d.s.f(d.p,q.v); }catch(e){ o=null; } q=o&&(o.p>0||d.o.u==='plain numbers')&&!(CH.trainSI?CH.trainSI.bigS(o):big(o))?{v:o,u:d.o.u}:null; } if(q&&!wide(say(q))&&say(q)!==say(D.out)&&!out.some(x=>say(x.q)===say(q))) out.push({q,at:-1,why}); }); D.chain.forEach((c,i)=>{ let ws=[]; try{ ws=c.s.w(c.p,c.in.v)||[]; }catch(e){ ws=[]; }
+    ws.forEach(([v,why])=>{ if(!v||!(v.p>0||c.o.u==='plain numbers')) return; let q={v,u:c.o.u}; for(let j=i+1;j<D.chain.length&&q;j++){ const d=D.chain[j]; let o=null; try{ o=d.s.f(d.p,q.v); }catch(e){ o=null; } q=o&&(o.p>0||d.o.u==='plain numbers')&&!(CH.trainSI?CH.trainSI.bigS(o):big(o))?{v:o,u:d.o.u}:null; }
       if(q&&!(CH.trainSI&&CH.trainSI.ugly(q,D))&&!wide(say(q))&&say(q)!==say(D.out)&&!out.some(x=>say(x.q)===say(q))) out.push({q,at:i,why}); }); }); if(CH.trainSI) CH.trainSI.trap(D,out); return out; }
 /* the closing ask names what the last link finds (Andrew 2026-11-16 16:58Z: the ask must not send the reader back to the story's rate as if it were the amount) */
 /* the deal names where the walk starts and where it ends (Andrew 2026-11-16 17:06Z: "the seed has to correctly identify what the starting and
    ending point is"). The start is the student's own first input: the seed's amount, or, after a seed that is a rate, what the first link brings. */
 const ENDN={'11·chem.warm':'the water the heat can warm','11·chem.bath':'the water the tank holds','16·logi.empty':'the time the pool takes to empty','16·logi.fill':'what the tank gains','16·logi.drain':'the time the pump takes','16·logi.tap':'what the tank gains','7·phys.coil':'the volts the coil gives','7·phys.dynamo':'the volts the coil gives','7·phys.volts':'the volts across the load','5·nav.secs':'the time'};
 function ends(D){ const c0=D.chain[0], c=D.chain[D.chain.length-1], s=c.s.say(c.p,c.in), m=/: (?:find|write) ([^:]*)$/.exec(s);
-  const start=c0.s.brings?c0.s.brings(c0.p):'the '+say(D.q0), noun=c.s.inv?'the '+c.s.out:(ENDN[c.s.id]||(m&&!/^how /.test(m[1])?m[1].replace(/ in [a-z ]+$/,''):'what the last step gives'));
-  return {start,end:c.s.inv?noun:noun.replace(/^its /,'the ')+', in '+c.o.u}; }
+  const start=D.m.start||(c0.s.brings?c0.s.brings(c0.p):(D.q0.u==='plain numbers'?'the number '+say(D.q0):'the '+say(D.q0))), noun=c.s.inv?'the '+c.s.out:(ENDN[c.s.id]||(m&&!/^how /.test(m[1])?m[1].replace(/ in [a-z ]+$/,''):'what the last step gives'));
+  return {start,end:c.o.u==='plain numbers'?'what the last step gives, a plain number':c.o.u==='answers in words'?'what the last step asks for, in words':c.s.inv?noun:noun.replace(/^its /,'the ')+', in '+c.o.u}; }
 function endAsk(D){ const c=D.chain[D.chain.length-1]; if(ENDS[c.s.id]) return 'In the end, '+ENDS[c.s.id]; const s=c.s.say(c.p,c.in), m=/: (?:find|write) ([^:]*)$/.exec(s); if(!m){ const mq=/(?:: |, |\. )((?:how|what|which|where|when) [^:.?]*\?)$/i.exec(s); return mq?'In the end, '+mq[1].charAt(0).toLowerCase()+mq[1].slice(1):'What does the last step come to?'; } const x=m[1]; return /^how /.test(x)?'In the end, '+x+'?':'In the end, what is '+x+'?'; }
-function trainCard(P,used){ { const D=trainDeal(P,D=>trainWrongs(D).length>=3&&!(used&&used['ct:'+tag(D).join('.')])); if(!D) return null; const W=trainWrongs(D);
+function trainCard(P,used){ { const D=trainDeal(P,D=>trainWrongs(D).length>=(D.out.u==='answers in words'?1:3)&&!(used&&used['ct:'+tag(D).join('.')])); if(!D) return null; const W=trainWrongs(D);
     const plain=w=>!(isInt(D.out.v)&&!isInt(w.q.v)), pk3=shuffle(W.filter(plain)).concat(shuffle(W.filter(w=>!plain(w)))).slice(0,3), right=say(D.out);
-    const sd=D.src.id+'['+qs(D.m.v)+']', lk=D.chain.map(c=>c.s.id+'['+Object.values(c.p).map(x=>x&&x.p!==undefined?qs(x):x).join(',')+']').join('+'), index='ct:'+sd+'.'+lk;
+    const sd=D.src.id+'['+(D.m.ix||qs(D.m.v))+']', lk=D.chain.map(c=>c.s.id+'['+Object.values(c.p).map(x=>x&&x.p!==undefined?qs(x):x).join(',')+']').join('+'), index='ct:'+sd+'.'+lk;
     const cap1=s=>s.charAt(0).toUpperCase()+s.slice(1), lines=D.chain.map((c,i)=>[(i+1)+'. '+cap1(c.s.say(c.p,c.in)).replace(/([^?.!])$/,'$1.'),c.s.cite]);
     return {index,a3:[sd,lk,DASH],step:D.src.step,steps:[...new Set([D.src.step,...D.chain.map(c=>c.s.step)])],chain:true,train:true,story:D.m.story+' Start from '+ends(D).start+'; end at '+ends(D).end+'.',lines,
       ask:'Work the steps in order, each on the amount the one before it hands on. '+endAsk(D),right,opts:shuffle([right,...pk3.map(w=>say(w.q))]),lead:'It is '+right+'. ',
-      why:D.chain.map((c,i)=>'step '+(i+1)+': '+say(c.in)+' gives '+say(c.o)).join('; ')+'. '+pk3.map(w=>say(w.q)+' comes from step '+(w.at+1)+', where '+w.why+'.').join(' ')}; }
+      why:(D.m.why?D.m.why+' ':'')+D.chain.map((c,i)=>'step '+(i+1)+': '+say(c.in)+' gives '+say(c.o)).join('; ')+'. '+pk3.map(w=>say(w.q)+(w.at<0?' comes from the story’s own steps, where ':' comes from step '+(w.at+1)+', where ')+w.why+'.').join(' ')}; }
   return null; }
 const reach=P=>{ const o=ST.filter(s=>open(s.step,P)).length; return Math.min(1,o/8); };
 /* the same walk as Work (no story: the seed is the first amount) and as Check Proofs (the walk written out line by line, one line carrying a station's wrong move) */
-const tag=D=>{ const sd=D.src.id+'['+qs(D.m.v)+']', lk=D.chain.map(c=>c.s.id+'['+Object.values(c.p).map(x=>x&&x.p!==undefined?qs(x):x).join(',')+']').join('+'); return [sd,lk]; };
+const tag=D=>{ const sd=D.src.id+'['+(D.m.ix||qs(D.m.v))+']', lk=D.chain.map(c=>c.s.id+'['+Object.values(c.p).map(x=>x&&x.p!==undefined?qs(x):x).join(',')+']').join('+'); return [sd,lk]; };
 function trainWork(P,used){ { const D=trainDeal(P,D=>trainWrongs(D).length>=3&&!(used&&used['ctw:'+tag(D).join('.')])); if(!D) return null; const W=trainWrongs(D);
     const plain=w=>!(isInt(D.out.v)&&!isInt(w.q.v)), pk3=shuffle(W.filter(plain)).concat(shuffle(W.filter(w=>!plain(w)))).slice(0,3), right=say(D.out), [sd,lk]=tag(D), index='ctw:'+sd+'.'+lk;
     return {index,a3:[sd,lk,DASH],step:D.src.step,steps:[...new Set([D.src.step,...D.chain.map(c=>c.s.step)])],chain:true,train:true,
@@ -29612,6 +29692,12 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
   ['work','proof','word'].forEach(mode=>{ const has=new Set(QP.filter(P=>qmode(P)===mode).map(P=>String(rungOf(P.step))));
     [...(mode==='word'?storySteps:stepsOf)].forEach(step=>{ const r=rungOf(step); if(r<5||has.has(String(r))) return; QP.push({id:step+'.chains.'+mode,step,mode,label:'seeds and links',chain:true,open:()=>measured(step),make:()=>CH.chainPool(step,mode)}); }); }); }
 })();
+/* ===== number chains cleared (2026-11-29, Andrew 18:28Z: every kind of Word card not on the web is converted to a web walk, joined to the web, and its kind cleared). A number chain told in words, with or without a unit given at its end, and a statistics story are no longer dealt as cards of their own: a web walk is dealt in their place, and the walk may start from the same seed or story and pass through the same links. CH.chainOld counts the times no walk could be made and the old card was dealt after all. KEPT for now: a card whose whole answer is a judgement in words with no number in it anywhere (CH.chainKept counts them). ===== */
+{ const pw=CH.wordCard, TR=CH.train, statT=new Set(((CH.wstat&&CH.wstat.T)||[]).map(t=>t.id)), LK={}; (CH.L||[]).forEach(l=>{ LK[l.id]=l; }); CH.chainOld=0; CH.chainKept=0;
+  const kept=q=>{ const ix=String(q.index||'').replace(/^cwsa?:/,''), id=ix.split('[')[0]; if(/^(−|-)?\d+(\.\d+)?(\/\d+)?( [^:;,=(]{1,28})?$/.test(String(q.right))) return false; if(statT.has(id)) return true; const m=ix.split('>')[0].split('+').pop().replace(/\[.*$/,'').replace(/^.*\]\./,''), l=LK[m]; return !!(l&&l.to==='word'&&l.from!=='num'); };
+  if(TR&&TR.trainCard){ CH.wordCard=function(P,used){ const q=pw.apply(this,arguments); if(!q||!/^(cws|cwsa):/.test(q.index||'')) return q; if(kept(q)){ CH.chainKept++; return q; } let t=null; try{ t=TR.trainCard(P,used); /* a pool that cannot pass a walk through its own step lets the walk go anywhere in what is open to it */ if(!t&&P&&P.anchor) t=TR.trainCard(Object.assign({},P,{anchor:null}),used); /* the Endless floor has no seeds of its own: its walk borrows a start from below, as its chains did, and passes through the pool's own step */ if(!t&&P&&P.anchor&&isNaN(parseInt(P.anchor,10))) t=TR.trainCard({use:()=>true,anchor:P.anchor},used)||TR.trainCard({use:()=>true},used); }catch(e){ t=null; CH.chainErr=e; } if(t) return t; CH.chainOld++; CH.chainLast=q.index; return q; };
+    const pc=CH.chainPool; if(pc) CH.chainPool=function(step,mode){ if(mode!=='word') return pc.apply(this,arguments); const r=parseInt(step,10); let t=null; try{ t=TR.trainCard({use:x=>parseInt(x.step,10)===r,anchor:step},null)||TR.trainCard({use:x=>parseInt(x.step,10)===r},null)||(isNaN(r)?TR.trainCard({use:()=>true,anchor:step},null)||TR.trainCard({use:()=>true},null):null); }catch(e){ t=null; } if(t) return t; const q=pc.apply(this,arguments); if(q) CH.chainOld++; return q; }; } }
+/* ===== end number chains cleared ===== */
 /* ===== seed activation hook: the story cards of rungs 0-23 (dealt as Word Problems or from a chain pool) are handed to the seed activation ===== */
 { const A=CH.activate; if(A){ const pw=CH.wordCard; CH.wordCard=function(P,used){ return A.wrap(pw.apply(this,arguments),P,used); };
   const pc=CH.chainPool; if(pc) CH.chainPool=function(step,mode){ const q=pc.apply(this,arguments); return mode==='word'?A.wrap(q,null,null):q; }; } }
