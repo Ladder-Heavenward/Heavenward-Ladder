@@ -28967,6 +28967,49 @@ Object.assign(SING,{'tonnes of propellant at the pad':'tonne of propellant at th
       (p,x)=>U3(p.y,[[qm(Q(v),x),'the push is multiplied by the resistance'],[qd(x,Q(v)),'the resistance is divided by the push'],[Q(v),'the push is copied']])); });
 }
 /* --- end generated engineering web 2 --- */
+/* --- pair links, 2026-11-29 (Andrew 16:51Z): a pair rides the chain, east part as the amount, north part in p.n --- */
+{ const NE='newtons toward the east', VE='metres a second toward the east', ME='metres toward the east';
+  Object.assign(SING,{'newtons toward the east':'newton toward the east','metres a second toward the east':'metre a second toward the east','metres toward the east':'metre toward the east'});
+  const U3=(y,list)=>{ const out=[]; list.concat([[qm(y,Q(2)),'the answer is counted twice'],[qm(y,Q(3)),'the answer is counted three times'],[qd(y,Q(2)),'the answer is halved once too often']]).forEach(z=>{ if(out.length<3&&z[0]&&z[0].p>0&&!qe(z[0],y)&&!out.some(o=>qe(o[0],z[0]))) out.push(z); }); return out; };
+  const ANG=[[4,3,5],[3,4,5],[12,5,13],[5,12,13],[8,6,10]];
+  /* makers: the east part is handed on, the north part is kept */
+  const MAKE=(id,a,b,sayf)=>T(id,'21b',a,b,'the next-and-facing technique',q=>{ const c=pk(ANG.filter(([x,y,h])=>isInt(qm(q.v,Q(x,h)))&&isInt(qm(q.v,Q(y,h))))); if(!c) return null; const [x,y,h]=c; return {k:Q(x,h),n:qm(q.v,Q(y,h)).p,pairU:b,cs:x+'/'+h,sn:y+'/'+h}; },
+    p=>sayf(p)+', at an angle above the east line whose cosine is '+p.cs+' and whose sine is '+p.sn+'; it is the pair (c cos θ, c sin θ), toward the east and toward the north: find the part toward the east, and keep the part toward the north beside it',(p,x)=>qm(x,p.k),
+    (p,x)=>U3(qm(x,p.k),[[Q(p.n),'the part toward the north is given'],[x,'the whole amount is given as its east part'],[qd(x,p.k),'the amount is divided by the cosine']]));
+  MAKE('21b.pforce','newtons',NE,p=>'a rope pulls on a pin with that force');
+  MAKE('21b.pvel','metres a second',VE,p=>'a boat moves at that speed');
+  MAKE('21b.pmove','metres',ME,p=>'a walker goes that far in a straight line');
+  /* the pair in hand: only straight after a maker or an adder of the same unit */
+  const PAIR=(q,c,u)=>c&&c.prev&&c.prev.p&&c.prev.p.pairU===u&&isInt(q.v)?{E:q.v.p,N:c.prev.p.n}:null;
+  const SQ=n=>{ const r=Math.round(Math.sqrt(n)); return r*r===n?r:0; };
+  /* a second pair (a, b) whose sum with (E, N) has a whole size */
+  const SECOND=(E,N)=>{ const out=[]; for(let a=-12;a<=12;a++) for(let b=-12;b<=12;b++){ if(!a||!b) continue; const X=E+a, Y=N+b; if(X>0&&Y>0&&SQ(X*X+Y*Y)&&X+Y<400) out.push([a,b]); } return out.length?pk(out):null; };
+  const pr=(a,b)=>'('+(a<0?'−'+(-a):a)+', '+(b<0?'−'+(-b):b)+')';
+  /* adders: hand the pair on */
+  const ADD=(id,step,u,cite,sayf)=>T(id,step,u,u,cite,(q,c)=>{ const P=PAIR(q,c,u); if(!P) return null; const ab=pk([[1,2],[2,1],[3,-1],[-1,3],[2,2],[4,1],[1,4],[5,-2]].filter(([a,b])=>P.E+a>0&&P.N+b>0)); if(!ab) return null; return {a:ab[0],b:ab[1],n:P.N+ab[1],pairU:u,N:P.N}; },
+    p=>sayf(p)+' '+pr(p.a,p.b)+', east and north, and pairs add part by part: find the new part toward the east, and keep the new part toward the north beside it',(p,x)=>qa(x,Q(p.a)),
+    (p,x)=>U3(qa(x,Q(p.a)),[[qa(x,Q(p.b)),'the north part of the second pair is added to the east part'],[qa(x,Q(p.a+p.b)),'both parts of the second pair are added to the east part'],[Q(p.n),'the new north part is given']]));
+  ADD('18·eng.padd','18·eng',NE,'the parallelogram of forces and equilibrium',p=>'a second rope pulls the same pin with the pair');
+  ADD('18·eng.pcurrent','18·eng',VE,'the parallelogram of forces and equilibrium',p=>'a current carries the same boat along with the pair');
+  ADD('18·eng.pleg','18·eng',ME,'the parallelogram of forces and equilibrium',p=>'the walker then goes on by the pair');
+  /* users: the size of a sum */
+  const SIZE=(id,step,u,out,cite,sayf)=>T(id,step,u,out,cite,(q,c)=>{ const P=PAIR(q,c,u); if(!P) return null; const ab=SECOND(P.E,P.N); if(!ab) return null; const X=P.E+ab[0], Y=P.N+ab[1]; return {a:ab[0],b:ab[1],X,Y,r:SQ(X*X+Y*Y),E:P.E,N:P.N}; },
+    p=>sayf(p),(p,x)=>Q(p.r),(p,x)=>U3(Q(p.r),[[Q(p.X+p.Y),'the two parts of the sum are added, not squared'],[Q(p.X),'the north parts are left out'],[Q(Math.abs(p.E+p.b)+Math.abs(p.N+p.a)||1),'the second pair is added the wrong way round']]));
+  SIZE('18·eng.phold','18·eng',NE,'newtons','the parallelogram of forces and equilibrium',p=>'a second rope pulls the same pin with the pair '+pr(p.a,p.b)+' newtons, east and north; forces add part by part, and a pin at rest has its forces adding to (0, 0): find the size of the third pull that holds the pin at rest');
+  SIZE('18a.pspeed','18a',VE,'metres a second','the right-triangle technique',p=>'a current carries the same boat along with the pair '+pr(p.a,p.b)+' metres a second, east and north; the pairs add part by part, and the east and north parts of the sum stand at right angles, so their squares add: find the boat’s speed over the ground');
+  SIZE('18a.pfar','18a',ME,'metres','the right-triangle technique',p=>'the walker then goes on by the pair '+pr(p.a,p.b)+' metres, east and north; the pairs add part by part, and the east and north parts of the sum stand at right angles, so their squares add: find the distance from the start');
+  /* users: dot products */
+  const DOT=(id,u,out,sayf)=>T(id,'18a',u,out,'the dot technique',(q,c)=>{ const P=PAIR(q,c,u); if(!P) return null; const ab=pk([[2,1],[1,2],[3,1],[1,3],[2,3],[4,-1],[5,2],[-1,4]].filter(([a,b])=>P.E*a+P.N*b>0)); if(!ab) return null; return {a:ab[0],b:ab[1],E:P.E,N:P.N,y:P.E*ab[0]+P.N*ab[1]}; },
+    p=>sayf(p),(p,x)=>qa(qm(x,Q(p.a)),Q(p.N*p.b)),(p,x)=>U3(Q(p.y),[[Q(Math.abs(p.E*p.a)),'the north parts are left out'],[Q(Math.abs(p.E*p.b+p.N*p.a)||1),'east is multiplied with north'],[Q(Math.abs((p.E+p.N)*(p.a+p.b))||1),'the parts are added before multiplying']]));
+  DOT('18a.pwork',NE,'joules',p=>'the pull drags its load by the pair '+pr(p.a,p.b)+' metres, east and north, and the work of a pull is its dot product with the move, east with east plus north with north: find the work in joules');
+  DOT('18a.ppower',VE,'watts',p=>'the wind pushes the boat with the pair '+pr(p.a,p.b)+' newtons, east and north, and the power of a push is its dot product with the velocity, east with east plus north with north: find the power in watts');
+  DOT('18a.pdrag',ME,'joules',p=>'all the way a steady pull of '+pr(p.a,p.b)+' newtons, east and north, acts on the walker’s sledge, and the work of a pull is its dot product with the move, east with east plus north with north: find the work in joules');
+  /* user: the turning push of a pull about a pivot */
+  T('18g.pturn','18g',NE,'newton metres of turning push','the triangle-area technique',(q,c)=>{ const P=PAIR(q,c,NE); if(!P) return null; const xy=pk([[2,1],[3,1],[1,2],[4,1],[3,2],[5,1]].filter(([x,y])=>x*P.N-y*P.E>0)); if(!xy) return null; return {x:xy[0],y:xy[1],E:P.E,N:P.N,t:xy[0]*P.N-xy[1]*P.E}; },
+    p=>'the pull acts at the point '+pr(p.x,p.y)+' metres, east and north of a pivot, and its turning push is u₁v₂ − u₂v₁, the place’s east part times the pull’s north part less the place’s north part times the pull’s east part: find the turning push in newton metres',(p,x)=>qa(Q(p.x*p.N),qn(qm(x,Q(p.y)))),
+    (p,x)=>U3(Q(p.t),[[Q(p.x*p.E+p.y*p.N),'the dot product is taken'],[Q(p.x*p.N+p.y*p.E),'the two products are added'],[Q(p.x*p.N),'the second product is left out']]));
+}
+/* --- end pair links --- */
 /* --- island joins 4, 2026-11-29 (Andrew 16:56Z): variability, processor speed, attempts and chance --- */
 { const BIRD='kinds of bird on the island', SW='million switches on the chip', LOOK='looks to find one order', TOUR='tours to try', EQ='equally likely is a choice';
   const U3=(y,list)=>{ const out=[]; list.concat([[qm(y,Q(2)),'the answer is counted twice'],[qm(y,Q(3)),'the answer is counted three times'],[qd(y,Q(2)),'the answer is halved once too often']]).forEach(z=>{ if(out.length<3&&z[0]&&z[0].p>0&&!qe(z[0],y)&&!out.some(o=>qe(o[0],z[0]))) out.push(z); }); return out; };
@@ -28975,6 +29018,15 @@ Object.assign(SING,{'tonnes of propellant at the pad':'tonne of propellant at th
     (p,x)=>U3(p.y,[[qa(Q(100),qn(p.y)),'the chance of missing is given'],[Q(p.n),'the count is given as the chance'],[Q(100,p.n+1),'one more is counted than there are']]),{join:1});
   ONE('4·stat.jbird',BIRD,'take the kinds as equally common, which is a choice about the island; then a second bird netted is the same kind as the first with one chance in that many: find that chance as a percent');
   ONE('4·stat.jtour',TOUR,'a tour is picked blind, and every tour is taken as equally likely, which is a choice: find the chance, as a percent, that it is the shortest');
+  ONE('4·stat.jantibody','antibody combinations','two cells each make one combination, and every combination is taken as equally likely, which is a choice: find the chance, as a percent, that the second cell’s matches the first’s');
+  /* gene pieces are stretches of DNA (Andrew 17:03Z: "gene pieces" fits directly into dna) */
+  T('5j.jpiece','5j','gene pieces of the first kind','bases in a gene','changing units is multiplying by one',q=>nice(qm(q.v,Q(300)))?{}:null,()=>'each first piece is a stretch of DNA about 300 bases long, and the pieces lie one after another in the antibody gene: find the bases they take up',(p,x)=>qm(x,Q(300)),
+    (p,x)=>U3(qm(x,Q(300)),[[qm(x,Q(100)),'the codons are counted, three bases to each'],[qd(x,Q(300)),'the amount is divided where it should be multiplied'],[qm(x,Q(900)),'the bases are multiplied by three again']]),
+    {join:1,inSay:'a stretch of an antibody gene that long is made of first pieces, each about 300 bases long, one after another: find the gene pieces of the first kind'});
+  /* an even chance of a repeat is a matter of chance (Andrew 17:04Z: "even chance of repeat" fits into probability) */
+  T('22·crypt.jcells','22·crypt','cells for an even chance of a repeat','matching pairs expected','the pairs-per-code technique',(q,c)=>{ if(!isInt(q.v)||q.v.p<3) return null; const n=q.v.p, C=n*(n-1)/2; const N=pk([2*C,C,C/2,C/3].filter(N=>Number.isInteger(N)&&N>=n)); return N?{N,C,n}:null; },
+    p=>'in another animal each cell’s combination is one of '+p.N+', drawn at random, and every pair of cells is one chance of a match: find the pairs of cells expected to share a combination',(p,x)=>Q(p.C,p.N),
+    (p,x)=>U3(Q(p.C,p.N),[[Q(p.n,p.N),'the cells are counted, not the pairs of cells'],[Q(p.n*p.n,p.N),'every cell is paired with itself and counted twice'],[Q(p.N,p.C),'the fraction is turned over']]),{join:1});
   /* the surprise of one bird's kind, in bits (powers of two only) */
   T('30·comp.jbird','30·comp',BIRD,'bits','the surprise-average technique',(q,c)=>{ if(!isInt(q.v)) return null; const n=q.v.p, b=Math.round(Math.log2(n)); return n>=2&&Math.pow(2,b)===n?{b,n}:null; },
     ()=>'the average surprise is largest, log₂ n bits, when all n outcomes are equally likely; take the kinds as equally common: find the bits of surprise in learning one bird’s kind',(p,x)=>Q(p.b),
