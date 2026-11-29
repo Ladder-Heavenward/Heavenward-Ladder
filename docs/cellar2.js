@@ -37,7 +37,8 @@ function fill(pane){ if(pane.dataset.czf) return; pane.dataset.czf='1';
   pane.querySelectorAll('pre.lines').forEach(p=>{ const d=fromLines(p); if(d) p.replaceWith(d); });
   if(pane.dataset.kind==='wr') pane.querySelectorAll(':scope > p').forEach(p=>{ const d=fromProof(p); if(d) p.replaceWith(d); });
  }
-function dress(root){ if(!root||root.dataset.cz) return; root.dataset.cz='1'; let pane=null, n=0;
+/* no "already dressed" mark on root: the cellar screen keeps one body and refills it for each page (Andrew 2026-11-29 14:08Z: buttons vanished on switching pages) */
+function dress(root){ if(!root) return; let pane=null, n=0;
   [...root.children].forEach(k=>{ if(k.tagName==='H3'){ const t=k.textContent.trim(), kind=KIND(t), w=el('div','cz cz-'+kind), b=el('button','cz-b aq-flb'), id='cz'+(++n)+Math.random().toString(36).slice(2,7);
       b.type='button'; b.setAttribute('aria-expanded','false'); b.setAttribute('aria-controls',id); b.innerHTML='<span class="aq-fll"></span><span class="aq-flv" aria-hidden="true">▾</span>'; b.firstChild.textContent=t;
       pane=el('div','cz-pane'); pane.id=id; pane.hidden=true; pane.dataset.kind=kind;
