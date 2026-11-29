@@ -29370,8 +29370,8 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
           why:D.chain.map((c,i)=>'step '+(i+1)+': '+say(c.in)+' gives '+say(c.o)).join('; ')+'. The steps end at '+end+'.'+struck+' '+(how&&how[0]==='load'?xs+' '+unit:'That')+' is '+WHERE(V,L)+(V.fixed?' ('+fnum(V.fixed[0])+', '+fnum(V.fixed[1])+', '+fnum(V.fixed[2])+')':'')+', so the answer is '+OPT[L]+'. '+V.fact}; } }
     return null; }
   /* the gate (Andrew 2026-11-29 01:08Z: a rung 31 statistics annex about disaster unlocks all the mishap questions for lower rungs at once: "let the adults worry, so the kids can live and learn easier").
-     gateLive stays false until the annex page exists; set it true when 31·stat4 is built. */
-  CH.crisis={VER,crisisCard,marksFor,SHARE:0.1,GATE:'31·stat4',gateLive:false};
+     gateLive was set true on 2026-11-29 when the page 31·stat4 was built. */
+  CH.crisis={VER,crisisCard,marksFor,SHARE:0.1,GATE:'31·stat4',gateLive:true};
   const prevC=CH.wordCard; CH.wordCard=function(P,used){ if((!CH.crisis.gateLive||open(CH.crisis.GATE,P))&&Math.random()<CH.crisis.SHARE*reach(P)){ let q=null; try{ q=crisisCard(P,used); }catch(e){ q=null; } if(q) return q; } return prevC.apply(this,arguments); }; }
 /* ===== end crisis verdicts ===== */
 /* ===== mixed cards (Andrew 2026-11-24 23:14Z "one big system", 23:26Z "Yes, and with complication lines"): a story law's own chain (seed.link lines) runs first;
