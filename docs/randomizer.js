@@ -28756,9 +28756,44 @@ Object.assign(SING,{'tonnes of propellant at the pad':'tonne of propellant at th
   }
 }
 /* --- end angle nexus --- */
+/* --- island joins 3, 2026-11-29 (Andrew 16:30Z): units produced to dollars, click rates to hertz, areas, and four more --- */
+{ const U5='changing units is multiplying by one', DEG='degrees of angle';
+  Object.assign(SING,{'square metres':'square metre','square centimetres':'square centimetre'});
+  const J3=(id,step,a,b,cite,k,say,ins,ws)=>T(id,step,a,b,cite,q=>nice(qm(q.v,k))?{}:null,()=>say,(p,x)=>qm(x,k),(p,x)=>{ const y=qm(x,k), out=[]; ws(x).concat([[qd(x,k),'the amount is divided where it should be multiplied'],[qm(y,Q(2)),'the answer is counted twice'],[qm(y,Q(10)),'a place is slipped']]).forEach(z=>{ if(out.length<3&&z[0]&&z[0].p>0&&!qe(z[0],y)&&!out.some(o=>qe(o[0],z[0]))) out.push(z); }); return out; },{join:1,inSay:ins});
+  /* units produced */
+  J3('8·econ.jpea','8·econ','pea seeds','dollars','comparing by unit price',Q(1,4),'the seeds are the units a seed grower has produced, and four of them sell for a dollar: find the dollars they bring',
+    'a seed grower took in that much selling pea seeds, the units produced, at four for a dollar: find the pea seeds sold',x=>[[qm(x,Q(4)),'the price of one is taken as four dollars'],[x,'each unit is counted as a dollar']]);
+  J3('8·econ.jjump','8·econ','units of the jump not yet covered','dollars','comparing by unit price',Q(5),'each unit not covered is a sale lost, at 5 dollars a unit: find the dollars of sales lost',
+    'a shop lost that much in sales, at 5 dollars a unit, while its forecast lagged a jump in demand: find the units of the jump not yet covered',x=>[[x,'each unit is counted as a dollar'],[qm(x,Q(50)),'the price is read as 50 dollars']]);
+  /* events a second are hertz */
+  const HZ=(id,a,say,ins)=>J3(id,'5j',a,'hertz',U5,Q(1),say,ins,x=>[[qm(x,Q(60)),'the clicks of a whole minute are counted'],[qd(x,Q(60)),'the rate is divided by the seconds in a minute'],[qm(x,Q(2)),'each event is counted as two swings']]);
+  HZ('5j.jbq','becquerels','each decay makes a counter click once, and one click a second is one hertz: find the rate of the clicks in hertz','a counter clicks at that rate beside a rock, once for each decay, and a becquerel is one decay a second: find the becquerels');
+  HZ('5j.jshield','counts a second behind the shield','each count is one click of the counter, and one click a second is one hertz: find the rate of the clicks in hertz','a counter behind a shield clicks at that rate, one click a count: find the counts a second behind the shield');
+  HZ('5j.jhops','hops a second','each hop is one event, and one event a second is one hertz: find the rate of hopping in hertz','an electron hops between two metal sites at that rate, and a hertz is one event a second: find the hops a second');
+  /* area */
+  { const SIN={30:Q(1,2),90:Q(1),150:Q(1,2)};
+    T('21h.jarea','21h',DEG,'square metres','the sine-area technique',(q,c)=>{ const t=q.v.q===1?SIN[q.v.p]:null; if(!t) return null; const o=pk([[4,5],[6,10],[8,5],[10,12],[4,3]]); return nice(qm(Q(o[0]*o[1],2),t))?{b:o[0],c:o[1],t,a:q.v.p}:null; },p=>'that is the angle between two sides of a triangular plot, '+p.b+' metres and '+p.c+' metres long, and a triangle’s area is ½bc sin A: find the area in square metres',(p,x)=>qm(Q(p.b*p.c,2),p.t),
+      (p,x)=>{ const y=qm(Q(p.b*p.c,2),p.t), out=[]; [[qm(Q(p.b*p.c),p.t),'the half is left off'],[Q(p.b*p.c,2),'the sine is left out'],[Q(p.b*p.c),'the two sides are only multiplied'],[qm(y,Q(3)),'the answer is counted three times'],[qd(y,Q(2)),'the answer is halved once too often']].forEach(z=>{ if(out.length<3&&!qe(z[0],y)&&!out.some(o=>qe(o[0],z[0]))) out.push(z); }); return out; });
+  }
+  J3('5j.jsqm','5j','square metres','square centimetres',U5,Q(10000),'a metre is 100 centimetres, so a square metre is 100 × 100 square centimetres: find the area in square centimetres',
+    'a sheet has that area, and a square metre is 100 × 100 square centimetres: find the area in square metres',x=>[[qm(x,Q(100)),'the 100 is used once, as for a length'],[qm(x,Q(1000)),'a square metre is taken as 1000 square centimetres']]);
+  J3('5j.jface','5j','square metres facing forward','square centimetres',U5,Q(10000),'a metre is 100 centimetres, so a square metre is 100 × 100 square centimetres: find the area in square centimetres',
+    'a station in orbit shows that much area to the debris ahead of it, and a square metre is 100 × 100 square centimetres: find the square metres facing forward',x=>[[qm(x,Q(100)),'the 100 is used once, as for a length'],[qm(x,Q(1000)),'a square metre is taken as 1000 square centimetres']]);
+  J3('5j.jcopper','5j','square millimetres of copper','square centimetres',U5,Q(1,100),'a centimetre is 10 millimetres, so a square centimetre is 10 × 10 square millimetres: find the area in square centimetres',
+    'the copper of a cable has that area across its cut, and a square centimetre is 10 × 10 square millimetres: find the square millimetres of copper',x=>[[qd(x,Q(10)),'the 10 is used once, as for a length'],[qm(x,Q(100)),'the front part is moved the wrong way']]);
+  /* a difference of one degree is one kelvin */
+  J3('5j.jshort','5j','degrees short of the set point','kelvin',U5,Q(1),'a difference of one degree Celsius is a difference of one kelvin: find how far short the room is, in kelvin',
+    'a room is that far short of the temperature it is set to, and a difference of one kelvin is a difference of one degree: find the degrees short of the set point',x=>[[qa(x,Q(273)),'273 is added, as for a temperature and not a difference'],[qm(x,Q(1000)),'the difference is given in millikelvin'],[qd(x,Q(1000)),'kelvin are taken as thousands of degrees']]);
+  /* a star's size and a sender's window */
+  J3('5j.jsun','5j','sun radii','kilometres',U5,Q(700000),'the sun’s radius is about 700,000 kilometres: find the star’s radius in kilometres',
+    'a star has that radius, and the sun’s radius is about 700,000 kilometres: find the star’s size in sun radii',x=>[[qm(x,Q(70000)),'the sun’s radius is taken as 70,000 kilometres'],[qm(x,Q(1400000)),'the distance across the sun is used for its radius']]);
+  J3('5j.jpackets','5j','packets in the window','kilobits',U5,Q(12),'a full packet is taken as 1500 bytes, which is 12 kilobits: find the kilobits in the window',
+    'a sender has that much data in flight at once, in full packets of 12 kilobits: find the packets in the window',x=>[[qm(x,Q(1500)),'the bytes are given as kilobits'],[qm(x,Q(3,2)),'the bytes are not turned into bits']]);
+}
+/* --- end island joins 3 --- */
 /* --- magnitude joins, GENERATED by join6_add.py 2026-11-29 (Andrew 14:33Z: one kind of unit across its sizes) --- */
 {
-  Object.assign(SING,{"bels": "bel", "bits": "bit", "kilobits": "kilobit", "kilograms": "kilogram", "kilohertz": "kilohertz", "kilonewtons": "kilonewton", "megabytes": "megabyte", "megajoules": "megajoule", "microamps": "microamp", "millikelvin": "millikelvin", "millilitres": "millilitre", "nanofarads": "nanofarad", "share": "share", "tonnes": "tonne", "watt-hours": "watt-hour", "years": "year"});
+  Object.assign(SING,{"bels": "bel", "bits": "bit", "kilograms": "kilogram", "kilohertz": "kilohertz", "kilonewtons": "kilonewton", "megabytes": "megabyte", "megajoules": "megajoule", "microamps": "microamp", "millikelvin": "millikelvin", "millilitres": "millilitre", "nanofarads": "nanofarad", "share": "share", "tonnes": "tonne", "watt-hours": "watt-hour", "years": "year"});
   T("5j.mgrbasbi",'5j',"bits a sample","bits",'multiplying and dividing quantities',(q,c)=>{ const n=pk([2,3,4,5,10,20].filter(n=>nice(qm(q.v,Q(n))))); return n?{n}:null; },p=>"that rate holds over "+p.n+" samples: find the bits",(p,x)=>qm(x,Q(p.n)),(p,x)=>[[qd(x,Q(p.n)),'the rate is divided by the span'],[qm(x,Q(p.n+1)),'one more of the span is counted'],[x,'the rate is kept, as if the span were one']]); ENDS["5j.mgrbasbi"]="how many bits is that?";
   T("5j.mgrdawsocdo",'5j',"dollars a week spent on coffee","dollars",'multiplying and dividing quantities',(q,c)=>{ const n=pk([2,3,4,5,10,20].filter(n=>nice(qm(q.v,Q(n))))); return n?{n}:null; },p=>"that rate holds over "+p.n+" weeks: find the dollars",(p,x)=>qm(x,Q(p.n)),(p,x)=>[[qd(x,Q(p.n)),'the rate is divided by the span'],[qm(x,Q(p.n+1)),'one more of the span is counted'],[x,'the rate is kept, as if the span were one']]); ENDS["5j.mgrdawsocdo"]="how many dollars is that?";
   T("5j.mgrjakjo",'5j',"joules a kilogram","joules",'multiplying and dividing quantities',(q,c)=>{ const n=pk([2,3,4,5,10,20].filter(n=>nice(qm(q.v,Q(n))))); return n?{n}:null; },p=>"that rate holds over "+p.n+" kilograms: find the joules",(p,x)=>qm(x,Q(p.n)),(p,x)=>[[qd(x,Q(p.n)),'the rate is divided by the span'],[qm(x,Q(p.n+1)),'one more of the span is counted'],[x,'the rate is kept, as if the span were one']]); ENDS["5j.mgrjakjo"]="how many joules is that?";
