@@ -28883,6 +28883,18 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
   S('9·comp.line','9·comp','characters in the line','a line of text to search',()=>{ const n=pk([8,10,12,14,16]), w=pk(WHO); return {v:Q(n),story:'A request reaches the server '+w+' runs at '+AT()+' with a line of '+n+' characters to search.'}; });
   T('9·comp.tries','9·comp','characters in the line','tries of the pattern','the halving-index technique',q=>isInt(q.v)&&q.v.p<=16?{}:null,()=>'a careless search pattern can split the line in two ways at every character, so each added character doubles the tries, the halving run backwards: find the tries, 2 to that power',
     (p,x)=>Q(Math.pow(2,x.p)),(p,x)=>[[qm(x,Q(2)),'the characters are doubled once where each one doubles the tries'],[qm(x,x),'the count is squared where 2 is raised to it'],[Q(Math.pow(2,x.p-1)),'one doubling is left out']]);
+  /* Andrew 2026-11-29 01:08Z: "weathering intentional attacks" as a kind of mishap: rocket strikes, a flood of requests, a torpedo, lost green cones */
+  S('22·stat.raid','22·stat','flying bombs fallen on the district','a district under flying bombs',()=>{ const n=pk([48,144,288,432,576]), w=pk(WHO); return {v:Q(n),story:'In a war long past, '+n+' flying bombs fall on the district where '+w+' keeps the map at '+AT()+'.'}; });
+  T('22·stat.square','22·stat','flying bombs fallen on the district','hits expected on one square','the rare-count technique',q=>nice(qd(q.v,Q(576)))?{}:null,()=>'the map is ruled into 576 squares of equal size, and a bomb is as likely to fall on one as on another: find the hits to expect on one square',
+    (p,x)=>qd(x,Q(576)),(p,x)=>[[qd(Q(576),x),'the squares are divided by the bombs'],[qd(x,Q(24)),'the map is taken as 24 squares, one side of it'],[qm(x,Q(576)),'the bombs are multiplied by the squares']]);
+  S('31·logi.site','31·logi','thousand requests a second','a busy website',()=>{ const n=pk([2,3,4,5,6,8]), w=pk(WHO); return {v:Q(n),story:'The website '+w+' keeps running at '+AT()+' answers '+n+' thousand true requests a second.'}; });
+  T('31·logi.flood','31·logi','thousand requests a second','thousand requests a second under attack','the near-full technique',q=>({k:pk([2,3,4,9])}),p=>'an attacker sets hijacked machines to send '+p.k+' false requests for every true one, and the servers cannot tell them apart: find the load they now face',
+    (p,x)=>qm(x,Q(p.k+1)),(p,x)=>[[qm(x,Q(p.k)),'the true requests are left out of the load'],[qa(x,Q(p.k)),'the ratio is added where the load is multiplied'],[qd(x,Q(p.k+1)),'the load is divided by the ratio']]);
+  T('16·cb12.hit','16·cb12','cubic metres under water','cubic metres under water after the hit','the floating technique',q=>{ const o=pk([[1,4],[1,3],[1,2],[1,5]].filter(([a,b])=>nice(qm(q.v,Q(b+a,b))))); return o?{a:o[0],b:o[1]}:null; },p=>'a torpedo opens the hull, and the sea that pours in weighs '+['','','a half','a third','a quarter','a fifth'][p.b]+' as much as the whole ship; a floating thing pushes aside its own weight of water, flood and all: find the volume now under water',
+    (p,x)=>qm(x,Q(p.b+1,p.b)),(p,x)=>[[qm(x,Q(1,p.b)),'only the flood water is counted'],[qm(x,Q(p.b-1,p.b)),'the flood is taken off the weight where it is added'],[x,'the flood is left out, as if the hull still kept the sea out']]);
+  S('36·phys.pair','36·phys','steps of difference between two colours','two colours on a map',()=>{ const n=pk([12,16,20,24,30,40]), w=pk(WHO); return {v:Q(n),story:w+' picks two colours for a map at '+AT()+'. An eye with all three kinds of cone finds '+n+' steps of difference between them, adding the difference each kind of cone reports.'}; });
+  T('36·phys.apart','36·phys','steps of difference between two colours','steps of difference between two colours','the counts-add technique',q=>{ const k=pk([2,3].filter(k=>nice(qm(q.v,Q(k))))); return k?{k}:null; },p=>'the two colours are moved '+['','','twice','three times'][p.k]+' as far apart in what each kind of cone reports: find the steps of difference now',
+    (p,x)=>qm(x,Q(p.k)),(p,x)=>[[qm(x,Q(p.k*p.k)),'the factor is squared'],[qa(x,Q(p.k)),'the factor is added'],[qd(x,Q(p.k)),'the difference is divided']]);
   const RARE={fixed:[0.1,0.7,3],marks:()=>'With an expected count up to 0.1, the chance of at least one is under 1 in 10. Past 0.7 it is more likely than not. From 3 up it is better than 19 in 20.'};
   /* each: after = the links a walk may end on; marks(W,R,B) = the three marks in order of danger; low = a small amount is the danger;
      load = complications that change the amount, lim = complications that move every mark; fact = the failure it is drawn from */
@@ -29250,6 +29262,22 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
     marks:(W,R,B)=>'The server gets through '+W+' tries in the time one request is given. It is rated for '+R+'. At '+B+' requests pile up faster than they clear.',
     load:[['Then the line is found to be one character longer.',H(2),'twice the tries']],lim:[],
     fact:'This is the lesson of 2 July 2019: one search pattern that tried again and again used up the processors of Cloudflare’s machines, and many websites went dark for about half an hour.'},
+   Object.assign({id:'rockets',step:'22·stat',after:['22·stat.square'],cite:'the rare-count technique',unit:'hit on that square',
+    load:[['Then the raids go on four times as long.',H(4),'four times the count']],
+    fact:'This is the lesson of the flying bombs that fell on London in the Second World War: counted square by square in 1946, the hits followed the rare-count law, as bombs falling at random would, though people on the ground were sure some streets had been aimed at.'},RARE),
+   {id:'flood',step:'31·logi',after:['31·logi.flood'],cite:'the near-full technique',a:[H(4,5),H(3,4)],k:[H(5,4),H(3,2)],
+    marks:(W,R,B)=>'The servers answer '+W+' thousand requests a second with no one waiting. They are rated for '+R+'. At '+B+' the line never clears and no one is answered.',
+    load:[['Then the attacker doubles the machines.',H(2),'twice the load']],
+    lim:[['Then half the servers are found to be down for repair, and every mark is halved.',H(1,2)]],
+    fact:'This is the lesson of 21 October 2016: a flood of false requests from hijacked household devices overwhelmed Dyn, a company that looks up the addresses of websites, and many large sites could not be reached.'},
+   {id:'torpedo',step:'16·cb12',after:['16·cb12.hit'],cite:'the floating technique',a:[H(4,5),H(3,4)],k:[H(5,4),H(3,2)],
+    marks:(W,R,B)=>'The hull rides with its decks dry while no more than '+W+' cubic metres are under water. Its watertight doors are rated to hold to '+R+'. Its whole volume is '+B+', and at that it sinks.',
+    load:[['Then a second blast opens another room, and the sea let in is half as much again.',H(3,2),'half as much again']],lim:[],
+    fact:'This is the lesson of the liner Lusitania on 7 May 1915: struck by a torpedo and shaken by a second blast, it sank in 18 minutes.'},
+   {id:'cones',units:['steps of difference between two colours'],low:true,a:[H(5,4),H(3,2)],k:[H(1,2),H(2,3)],
+    marks:(W,R,B)=>'A glance tells two colours apart at '+W+' steps or more. A careful look does at '+R+'. At '+B+' or fewer they are one colour.',
+    load:[['Then a virus knocks out your green cones, which reported half of that difference.',H(1,2),'half the difference'],['Then a virus knocks out your green cones, which reported three quarters of that difference.',H(1,4),'a quarter of the difference']],lim:[],
+    fact:'This is the lesson of Lagerlunda in Sweden, where two trains met in 1875: colour blindness in a railwayman was put forward as a cause, railways began to test the colour sight of their staff, and signs and maps are still drawn so that no message hangs on red against green alone. Later studies doubt that colour blindness was the main cause.'},
    {id:'bankrun',step:'8·econ',after:['8·econ.rundays'],cite:'the steady-rate technique',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
     marks:(W,R,B)=>'The bank holds '+W+' million dollars in cash. With what it can borrow overnight it can pay '+R+' million. Selling all it can sell in the time raises '+B+' million.',
     load:[['Then word spreads from phone to phone, and the withdrawals run at three times the rate.',H(3),'three times the sum']],lim:[],
@@ -29286,8 +29314,10 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
         return {index,a3:['cv:'+V.id,sd+'.'+lk,DASH],step:D.src.step,steps:[...new Set([D.src.step,...D.chain.map(c=>c.s.step)].concat(V.step?[V.step]:[]))],chain:true,train:true,complication:true,crisis:true,story:D.m.story,lines,ask,right:OPT[L],opts:OPT.slice(),lead:'It is '+OPT[L]+'. ',
           why:D.chain.map((c,i)=>'step '+(i+1)+': '+say(c.in)+' gives '+say(c.o)).join('; ')+'. The steps end at '+end+'.'+struck+' '+(how&&how[0]==='load'?xs+' '+unit:'That')+' is '+WHERE(V,L)+(V.fixed?' ('+fnum(V.fixed[0])+', '+fnum(V.fixed[1])+', '+fnum(V.fixed[2])+')':'')+', so the answer is '+OPT[L]+'. '+V.fact}; } }
     return null; }
-  CH.crisis={VER,crisisCard,marksFor,SHARE:0.1};
-  const prevC=CH.wordCard; CH.wordCard=function(P,used){ if(Math.random()<CH.crisis.SHARE*reach(P)){ let q=null; try{ q=crisisCard(P,used); }catch(e){ q=null; } if(q) return q; } return prevC.apply(this,arguments); }; }
+  /* the gate (Andrew 2026-11-29 01:08Z: a rung 31 statistics annex about disaster unlocks all the mishap questions for lower rungs at once: "let the adults worry, so the kids can live and learn easier").
+     gateLive stays false until the annex page exists; set it true when 31·stat4 is built. */
+  CH.crisis={VER,crisisCard,marksFor,SHARE:0.1,GATE:'31·stat4',gateLive:false};
+  const prevC=CH.wordCard; CH.wordCard=function(P,used){ if((!CH.crisis.gateLive||open(CH.crisis.GATE,P))&&Math.random()<CH.crisis.SHARE*reach(P)){ let q=null; try{ q=crisisCard(P,used); }catch(e){ q=null; } if(q) return q; } return prevC.apply(this,arguments); }; }
 /* ===== end crisis verdicts ===== */
 /* ===== mixed cards (Andrew 2026-11-24 23:14Z "one big system", 23:26Z "Yes, and with complication lines"): a story law's own chain (seed.link lines) runs first;
    its last amount, when it lands on a unit the web takes, is handed on into one or two web stations, so a main-rung chain runs out into an annex's quantity.
