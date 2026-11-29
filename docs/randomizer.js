@@ -29583,7 +29583,14 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
 /* ===== end SI front parts ===== */
 /* --- the dealer: walk the web from a source for exactly n links, never coming back to a unit already passed --- */
 const open=(st,P)=>openStep(st,P);
-function walk(q0,n,P,budget,fit){ const B={n:budget||200}; const sts=ST.filter(s=>open(s.step,P));
+/* a unit's home (2026-11-29): the earliest step that truly brings the unit in, by a story start or by a link that is not a join and not walked back
+   (failing that, the earliest such link that takes it in). A link opens only when the home of the unit it hands on is open too, so a join or a
+   walked-back link that cites an early step (5j, 5h, 5·nav) cannot carry a low learner into a unit that belongs to a later page. */
+let HOME=null; const rungOf=s=>{ const m=String(s||'').match(/^(\d+)/); return m?+m[1]:0; };
+const homeOf=u=>{ if(!HOME){ HOME={}; const A={}, B={}, put=(M,u,st)=>{ if(!(u in M)||rungOf(st)<rungOf(M[u])) M[u]=st; }, own=s=>!(s.join||s.inv||/\.mg/.test(s.id));
+    SRC.forEach(s=>put(A,s.u,s.step)); ST.forEach(s=>{ if(own(s)){ put(A,s.out,s.step); put(B,s.in,s.step); } }); Object.keys(B).forEach(u=>{ if(!(u in A)) A[u]=B[u]; }); HOME=A; } return HOME[u]||null; };
+const homeOpen=(s,P)=>{ const h=homeOf(s.out); return !h||rungOf(h)<=rungOf(s.step)||open(h,P); };
+function walk(q0,n,P,budget,fit){ const B={n:budget||200}; const sts=ST.filter(s=>open(s.step,P)&&homeOpen(s,P));
   const go=(q,seenU,usedId,chain,par)=>{ if(chain.length===n){ if(fit&&!fit(chain)){ B.n-=2; return null; } return chain; } if(B.n--<=0) return null;
     const prev=chain[chain.length-1]||null, cnt=u=>seenU.filter(x=>x===u).length;
     for(const s of shuffle(sts.filter(s=>s.in===q.u&&!usedId.has(s.id)&&cnt(s.out)<(s.in===s.out?3:2)&&!(prev&&prev.s.in===s.out&&prev.s.out===s.in&&prev.s.in!==prev.s.out&&!s.back)))){ let p=null, v=null; try{ p=s.mk(q,{prev,has:u=>seenU.includes(u)||par.includes(u),chain}); if(!p) continue; v=s.f(p,q.v); }catch(e){ continue; } if(!nice(v)) continue;
