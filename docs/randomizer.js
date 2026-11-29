@@ -28817,6 +28817,65 @@ Object.assign(SING,{'tonnes of propellant at the pad':'tonne of propellant at th
   JL('5j.jbright','5j','units of brightness','lux',MQ,Q(10),'the meter’s unit of brightness is 10 lux: find the lux','a meter whose unit is 10 lux reads that light: find its reading in units of brightness',Q(1,10),'the reading is divided by the size of the unit');
 }
 /* --- end island joins 5 --- */
+/* --- circuits web 1, 2026-11-29 (Andrew 21:16Z) --- */
+{ const V='volts', NS='nanoseconds', qsb=(a,b)=>qa(a,qn(b)), pos=v=>v&&v.p>0;
+  const W3=(y,list)=>{ const out=[]; list.concat([[qm(y,Q(2)),'the answer is counted twice'],[qd(y,Q(2)),'the answer is halved once too often'],[qm(y,Q(3)),'the answer is counted three times']]).forEach(z=>{ if(out.length<3&&pos(z[0])&&!qe(z[0],y)&&!out.some(o=>qe(o[0],z[0]))) out.push(z); }); return out; };
+  const G=(id,step,a,b,cite,cases,sayf,backf)=>T(id,step,a,b,cite,q=>{ const c=pk(cases.filter(c=>{ const v=qm(q.v,c.k); return nice(v)&&qf(v)<=(c.max||100000)&&qf(q.v)<=(c.imax||1e12)&&qf(q.v)>=(c.imin||0); })); return c||null; },p=>sayf(p),(p,x)=>qm(x,p.k),
+    (p,x)=>W3(qm(x,p.k),(p.alt?[[qm(x,p.alt),p.why]]:[]).concat([[qd(x,p.k),'the amount is divided where it should be multiplied'],[x,'the amount is copied and the law left out']])),backf?{inSay:backf}:undefined);
+  /* 7·phys: the resistor that lets a part work from a supply (the part is an input or output component, dealt in) */
+  const PARTS=[['an indicator light',2,Q(1,50)],['a buzzer',3,Q(1,10)],['a small motor',6,Q(1,2)],['the coil of a relay',5,Q(1,20)],['a heating wire',4,Q(2)],['a bell',6,Q(1,4)]];
+  T('7·phys.choose','7·phys',V,'ohms','the resistor-choice technique',q=>{ const o=pk(PARTS.filter(([n,v,i])=>qf(q.v)>v&&qf(q.v)<=48&&nice(qd(qsb(q.v,Q(v)),i)))); return o?{name:o[0],pv:o[1],i:o[2]}:null; },
+    p=>'that is the supply, and it must work '+p.name+' that wants '+p.pv+' volts at '+say({v:p.i,u:'amps'})+', through a resistor in the same loop; the resistor takes the supply voltage less the part’s voltage, so R is that difference over the current wanted: find the resistance in ohms',
+    (p,x)=>qd(qsb(x,Q(p.pv)),p.i),(p,x)=>W3(qd(qsb(x,Q(p.pv)),p.i),[[qd(x,p.i),'the part’s own voltage is not taken off the supply'],[qd(Q(p.pv),p.i),'the part’s voltage is used where the resistor’s belongs'],[qm(qsb(x,Q(p.pv)),p.i),'the difference is multiplied by the current']]));
+  /* 39d: gates made of diodes; a diode drops 0.6 volts */
+  const DR=Q(3,5);
+  T('39d.either','39d',V,V,'the diode-gate technique',q=>qf(q.v)>1&&qf(q.v)<=24&&nice(qsb(q.v,DR))?{o:pk(['0 volts','1/2 volt','the ground rail'])}:null,
+    p=>'that is the higher of the two inputs of an either gate made of two diodes and a resistor, the other input sitting at '+p.o+', and a diode drops 0.6 volts; the either gate’s output sits one diode drop below the higher input: find the output in volts',
+    (p,x)=>qsb(x,DR),(p,x)=>W3(qsb(x,DR),[[qa(x,DR),'the drop is added where it is taken off'],[x,'the drop is left out'],[qsb(x,qm(DR,Q(2))),'two drops are taken off for the two diodes']]));
+  T('39d.both','39d',V,V,'the diode-gate technique',(q,c)=>qf(q.v)<=20&&nice(qa(q.v,DR))&&!(c&&c.prev&&c.prev.id==='39d.either')?{}:null,
+    p=>'that is the lower of the two inputs of a both gate made of two diodes and a resistor to the supply, and a diode drops 0.6 volts; the both gate’s output sits one diode drop above the lower input: find the output in volts',
+    (p,x)=>qa(x,DR),(p,x)=>W3(qa(x,DR),[[qsb(x,DR),'the drop is taken off where it is added'],[x,'the drop is left out'],[qa(x,qm(DR,Q(2))),'two drops are added for the two diodes']]));
+  /* 39·phys: the colour of a light-emitting diode from its gap */
+  T('39·phys.led','39·phys','electronvolts','nanometres','the gap-colour technique',q=>{ const y=qd(Q(1240),q.v); return qf(q.v)>=1&&qf(q.v)<=4&&nice(y)&&y.q===1?{}:null; },
+    p=>'that is the gap of the material of a light-emitting diode, and an LED glows at 1,240 nanometres over its gap in electronvolts: find the wavelength of its glow in nanometres',
+    (p,x)=>qd(Q(1240),x),(p,x)=>W3(qd(Q(1240),x),[[qm(Q(1240),x),'the gap multiplies where it divides'],[Q(1240),'the gap is left out']]));
+  /* 39g: a ring of an odd number of not gates is a clock */
+  G('39g.ring','39g',NS,NS,'the ring-period technique',[3,5,7,9,11].map(n=>({k:Q(2*n),n,imax:20,alt:Q(n),why:'a change is counted once round the ring, not twice'})),
+    p=>'that is the delay of one not gate, and '+p.n+' of them are joined in a ring to make a clock; a ring of an odd number n of not gates, each with delay τ, runs with period 2nτ: find the period in nanoseconds',
+    p=>'that is the period of a clock made of '+p.n+' not gates joined in a ring; a ring of an odd number n of not gates, each with delay τ, runs with period 2nτ: find the delay of one gate in nanoseconds');
+  /* 39f: any table from not-and gates */
+  const NB=n=>Q(5*Math.pow(2,n-1)-4);
+  T('39f.bound','39f','bits','gates','the split-on-one technique',q=>q.v.q===1&&q.v.p>=2&&q.v.p<=7?{}:null,
+    p=>'a truth table has that many input bits, and a circuit of not-and gates for any table of n inputs takes at most 5 · 2ⁿ⁻¹ − 4 gates: find that bound in gates',
+    (p,x)=>NB(x.p),(p,x)=>W3(NB(x.p),[[Q(5*Math.pow(2,x.p)-4),'the power is taken as 2ⁿ'],[Q(5*Math.pow(2,x.p-1)),'the 4 is not taken off'],[Q(Math.pow(2,x.p)),'the rows of the table are counted, not the gates']]));
+  /* 4·comp and 39i: adders counted in gates and in gate delays */
+  G('4·comp.adders','4·comp','places','gates','the full-adder technique',[{k:Q(5),imax:64,alt:Q(3),why:'a full adder is counted as its three parts, not their gates'}],
+    p=>'two numerals in twos of that many places are added by a ripple adder, one full adder for each place, and a full adder is two two-bit adders and an OR gate, each two-bit adder being two gates: find the number of gates in the whole adder',
+    p=>'a ripple adder is built from that many gates, one full adder for each place, and a full adder is two two-bit adders and an OR gate, each two-bit adder being two gates: find how many places it adds');
+  T('39i.tree','39i','places','gate delays','the carry-tree technique',q=>q.v.q===1&&[4,8,16,32,64].includes(q.v.p)?{}:null,
+    p=>'an adder has that many places, and its carries are found by a tree: every carry of an n-place adder can be found in log₂ n levels of combining, each two gates deep: find the gate delays the carries take',
+    (p,x)=>Q(2*Math.round(Math.log2(x.p))),(p,x)=>W3(Q(2*Math.round(Math.log2(x.p))),[[Q(2*x.p),'the carry is passed place by place, as in a ripple adder'],[Q(Math.round(Math.log2(x.p))),'each level is counted as one gate deep'],[x,'the places are copied']]));
+  /* 39·eng: each gate that changes fills a small store */
+  G('39·eng.gates','39·eng','gates','picojoules','the switch-heat technique',[[1,1],[2,1],[1,2],[1,3],[2,3]].map(([c,v])=>({k:Q(c*v*v),c,v,max:20000,alt:Q(c*v),why:'the voltage is not squared'})),
+    p=>'that many gates each change once, and each fills a store of '+p.c+(p.c===1?' picofarad':' picofarads')+' from 0 to '+p.v+(p.v===1?' volt':' volts')+'; filling a store C from 0 to V through any switch costs the supply CV²: find the cost to the supply in picojoules',
+    p=>'a row of gates each changed once and cost the supply that much, each filling a store of '+p.c+(p.c===1?' picofarad':' picofarads')+' from 0 to '+p.v+(p.v===1?' volt':' volts')+'; filling a store C from 0 to V through any switch costs the supply CV²: find how many gates changed');
+  /* 39c: what a wire can carry */
+  G('39c.rate','39c','kilohertz','kilobits a second','the changes-per-second technique',[[2,1],[4,2],[8,3],[16,4]].map(([M,l])=>({k:Q(2*l),M,max:100000,alt:Q(2*M),why:'the levels are used in place of their logarithm'})),
+    p=>'a wire passes frequencies up to that, and the sender has '+p.M+' levels to choose from at each value; a wire that passes frequencies up to B carries at most 2B free values a second, and with M levels at each, at most 2B log₂ M bits a second: find the most it carries, in kilobits a second',
+    p=>'a wire carries at most that, with '+p.M+' levels for the sender to choose from at each value; a wire that passes frequencies up to B carries at most 2B free values a second, and with M levels at each, at most 2B log₂ M bits a second: find the highest frequency the wire passes, in kilohertz');
+  /* 39·eng: the heat a chip may give off */
+  G('39·eng.budget','39·eng','kelvin','watts','the heat-budget technique',[['a bare chip in still air',Q(20)],['a chip under a finned block',Q(2)],['a chip under a finned block and a fan',Q(1,2)],['a chip under a water-cooled plate',Q(1,5)]].map(([name,R])=>({k:qi(R),name,R,imax:80,imin:10,alt:R,why:'the rise is multiplied by the resistance'})),
+    p=>'that is the rise in temperature allowed for '+p.name+', whose path to the air has a resistance of '+say({v:p.R,u:'kelvin'})+' for each watt; the power a chip may use is the allowed rise over the resistance to air: find the power in watts',
+    p=>'that is the power used by '+p.name+', whose path to the air has a resistance of '+say({v:p.R,u:'kelvin'})+' for each watt; the power a chip may use is the allowed rise over the resistance to air: find the rise in temperature in kelvin');
+  /* 28·phys2: a coil in a field is an output part (it pushes) and an input part (it makes a voltage) */
+  G('28·phys2.push','28·phys2','amps','newtons','the coil-push technique',[['the coil of a loudspeaker',5,Q(1)],['the coil of a motor',20,Q(1,2)],['the coil of a door lock',10,Q(1,5)],['the coil of a meter',2,Q(1,10)]].map(([name,L,B])=>({k:qm(Q(L),B),name,L,B,imax:50,alt:B,why:'the length of wire in the field is left out'})),
+    p=>p.name+' has '+p.L+' metres of wire in a field of '+say({v:p.B,u:'tesla'})+' and carries that current; a coil of length L of wire in a field B carrying current I is pushed with BIL: find the push in newtons',
+    p=>p.name+' has '+p.L+' metres of wire in a field of '+say({v:p.B,u:'tesla'})+' and is pushed that hard; a coil of length L of wire in a field B carrying current I is pushed with BIL: find the current in amps');
+  G('28·phys2.sense','28·phys2','metres a second',V,'the coil-push technique',[['the coil of a microphone',2,Q(1,2)],['the coil of a pickup',10,Q(1,5)],['the coil of a speed sensor',5,Q(1)]].map(([name,L,B])=>({k:qm(Q(L),B),name,L,B,imax:20,alt:B,why:'the length of wire in the field is left out'})),
+    p=>p.name+' has '+p.L+' metres of wire in a field of '+say({v:p.B,u:'tesla'})+' and is moved across the field at that speed; a coil of length L of wire moved at speed v in a field B makes a voltage BLv: find the voltage',
+    p=>p.name+' has '+p.L+' metres of wire in a field of '+say({v:p.B,u:'tesla'})+' and makes that voltage as it moves across the field; a coil of length L of wire moved at speed v in a field B makes a voltage BLv: find the speed in metres a second');
+}
+/* --- end circuits web 1 --- */
 /* --- magnitude joins, GENERATED by join6_add.py 2026-11-29 (Andrew 14:33Z: one kind of unit across its sizes) --- */
 {
   Object.assign(SING,{"bels": "bel", "megabytes": "megabyte", "megajoules": "megajoule", "microamps": "microamp", "micromoles": "micromole", "millikelvin": "millikelvin", "share": "share", "watt-hours": "watt-hour"});
@@ -29267,6 +29326,12 @@ S('16k.s_block','16k','cubic metres','a block of a material',()=>{ const m=pk(['
 S('7·phys.s_wire','7·phys','metres of wire','a drum of wire',()=>{ const m=pk(['copper','aluminium','tungsten','nichrome']), n=pk([50,100,200,250,500,1000]), w=pk(WHO); return {v:Q(n),sub:m,story:w+' unrolls '+n+' metres of '+m+' wire from a drum at '+AT()+'.'}; });
 S('37·eng.s_room','37·eng','cubic metres of room','a room paced out',()=>{ const n=pk([200,500,1000,2000,4000,5000]), w=pk(WHO); return {v:Q(n),story:w+' paces out a room at '+AT()+' and works out its volume as '+n+' cubic metres.'}; });
 /* --- end engineering 2 sources --- */
+/* --- sources for the circuits web 1, 2026-11-29 --- */
+S('39g.s_gate','39g','nanoseconds','a not gate timed',()=>{ const n=pk([1,2,3,5]), w=pk(WHO); return {v:Q(n),story:w+' times a not gate at '+AT()+': a change at its input shows at its output '+n+(n===1?' nanosecond':' nanoseconds')+' later.'}; });
+S('39f.s_table','39f','bits','a truth table drawn up',()=>{ const n=pk([2,3,4,5]), w=pk(WHO); return {v:Q(n),story:w+' draws up a truth table at '+AT()+' for a circuit with '+n+' input bits.'}; });
+S('39·phys.s_gap','39·phys','electronvolts','the gap of a diode',()=>{ const g=pk([[2,1],[31,10],[5,2],[31,20],[4,1]]), w=pk(WHO); return {v:Q(g[0],g[1]),story:w+' reads from a maker’s sheet at '+AT()+' the gap of the material of a diode: '+say({v:Q(g[0],g[1]),u:'electronvolts'})+'.'}; });
+S('7·phys.s_supply','7·phys','volts','a bench supply set',()=>{ const n=pk([5,6,9,12,24]), w=pk(WHO); return {v:Q(n),story:w+' sets a bench supply at '+AT()+' to '+n+' volts.'}; });
+/* --- end circuits 1 sources --- */
 /* ===== end engweb sources ===== */
 /* ===== engweb scenes (Andrew 2026-11-24 23:14Z one system, step 1: long walks stop drifting off the story). A source sets the story's scene; a station that takes a shared unit
    (watts, newtons, volts, metres a second...) and brings its own scene is skipped unless that scene fits the story's. Stations with no scene fit every story. ===== */
@@ -29436,7 +29501,10 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
     (p,u)=>'A second reading may come out anywhere from '+say({v:p.A,u})+' to '+say({v:p.B,u})+', and nothing more is known of it. Is it necessary that the second reading is more than the amount: necessary or not necessary?',(p,x)=>fl(p.A)>fl(x),'necessary','not necessary','one case that fits is taken for every case','a case outside the stated range is imagined');
   jl('judge.possible','3b','necessarily and possibly',q=>band(q.v),
     (p,u)=>'A second reading may come out anywhere from '+say({v:p.A,u})+' to '+say({v:p.B,u})+', and nothing more is known of it. Is it possible that the second reading is more than the amount: possible or not possible?',(p,x)=>fl(p.B)>fl(x),'possible','not possible','a case outside the stated range is imagined','not in every case is taken for in no case');
-  let SIFT=false, JMODE=false; CH.endLinks=(q,P)=>STASH?[endLink]:SIFT?shuffle(ST.filter(s=>s.sift&&s.in===q.u&&opn(s.step))):JMODE?shuffle(JUDGE.filter(s=>opn(s.step))):null;
+  /* a voltage read as a bit: where a regular circuit hands on to a logic circuit (Andrew 2026-11-29 21:16Z, circuits web) */
+  jl('judge.bit','39d','the diode-gate technique',q=>{ if(q.u!=='volts') return null; const f=fl(q.v), S=pk([5,10,12,24].filter(S=>f<=S&&f*2!==S)); return S?{S:Q(S)}:null; },
+    (p,u)=>'It is the input of a gate on a supply of '+say({v:p.S,u})+', and the gate reads its input against a threshold of half the supply. Does the gate read a 1: yes or no?',(p,x)=>fl(x)*2>fl(p.S),'yes','no','a level under the threshold is read as 1','a level over the threshold is read as 0');
+  let SIFT=false, JMODE=false; CH.endLinks=(q,P)=>STASH?[endLink]:SIFT?shuffle(ST.filter(s=>s.sift&&s.in===q.u&&opn(s.step))):JMODE?(l=>q.u==='volts'&&Math.random()<0.6?l.sort((a,b)=>(b.id==='judge.bit')-(a.id==='judge.bit')):l)(shuffle(JUDGE.filter(s=>opn(s.step)))):null;
   let made=false; const build=()=>{ if(made) return; made=true; const ids=new Set(ST.map(s=>s.id)), sids=new Set(SRC.map(s=>s.id));
     /* the joins are made for the units that had a starting story before the numbers came */
     /* Andrew 21:00Z: "reduce the links to bare numbers to go to things that are 'closer' to one unit. Mole, units, dollars, trips." A number is joined only to a unit that is one plain word, a thing counted or measured one at a time; a rate, a share or a unit with a scene in it gets no join. */
