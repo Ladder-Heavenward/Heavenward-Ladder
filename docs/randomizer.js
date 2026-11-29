@@ -28304,6 +28304,32 @@ Object.assign(SING,{'tonnes of propellant at the pad':'tonne of propellant at th
     (p,x)=>[[qm(x,Q(18,5)),'the speed is multiplied by 3.6 instead of divided'],[qd(x,Q(60)),'only the minutes in an hour are counted'],[qm(x,Q(1000)),'the hour is not turned into seconds']]);
 }
 /* --- end island joins 1 --- */
+/* --- island joins 2, 2026-11-29 (Andrew 14:20Z): a way out of each delta island into a plain unit; BACK makes the way in --- */
+{ const U5='changing units is multiplying by one', U8='the front-part technique', CN='the conversion technique';
+  const W=(k,slip)=>[['the front part is moved the wrong way'],[slip],['the front part is dropped and the number kept']];
+  const up=(id,step,a,b,k,say,cite,slip)=>T(id,step,a,b,cite,q=>nice(qm(q.v,Q(k)))?{}:null,()=>say,(p,x)=>qm(x,Q(k)),(p,x)=>[[qd(x,Q(k)),'the front part is moved the wrong way'],[qm(x,Q(k/10)),slip],[x,'the front part is dropped and the number kept']]);
+  const dn=(id,step,a,b,k,say,cite,slip)=>T(id,step,a,b,cite,q=>nice(qd(q.v,Q(k)))?{}:null,()=>say,(p,x)=>qd(x,Q(k)),(p,x)=>[[qm(x,Q(k)),'the front part is moved the wrong way'],[qd(x,Q(k/10)),slip],[x,'the front part is dropped and the number kept']]);
+  const kmh=(id,a)=>T(id,'13n',a,'kilometres an hour',CN,q=>nice(qm(q.v,Q(18,5)))?{}:null,()=>'an hour is 3600 seconds and a kilometre is 1000 metres: write the speed in kilometres an hour',(p,x)=>qm(x,Q(18,5)),
+    (p,x)=>[[qm(x,Q(5,18)),'the speed is divided by 3.6 instead of multiplied'],[qm(x,Q(60)),'only the minutes in an hour are counted'],[qm(x,Q(3600)),'the metres are not turned into kilometres']]);
+  dn('5j.floorm','5j','centimetres above the floor','metres',100,'a hundred centimetres make a metre: find the height in metres',U5,'a metre is taken as ten centimetres');
+  up('5j.piern','5j','kilonewtons pushing each pier out','newtons',1000,'a kilonewton is a thousand newtons: find the push in newtons',U5,'kilo is taken as a hundred');
+  up('5j.fallcm','5j','metres fallen','centimetres',100,'a metre is a hundred centimetres: find the fall in centimetres',U5,'a metre is taken as ten centimetres');
+  up('5j.placecm','5j','metres of place error','centimetres',100,'a metre is a hundred centimetres: find the error in centimetres',U5,'a metre is taken as ten centimetres');
+  dn('8·phys.walkmm','8·phys','micrometres walked','millimetres',1000,'a thousand micrometres make a millimetre: find the distance in millimetres',U8,'a millimetre is taken as a hundred micrometres');
+  dn('8·phys.hummv','8·phys','microvolts of hum','millivolts',1000,'a thousand microvolts make a millivolt: find the hum in millivolts',U8,'a millivolt is taken as a hundred microvolts');
+  dn('5j.driplm','5j','millilitres a minute through the tube','litres a minute',1000,'a thousand millilitres make a litre: find the flow in litres a minute',U5,'a litre is taken as a hundred millilitres');
+  T('5j.bandcm','5j','millimetres of heated band','centimetres',U5,q=>nice(qd(q.v,Q(10)))?{}:null,()=>'ten millimetres make a centimetre: find the width in centimetres',(p,x)=>qd(x,Q(10)),(p,x)=>[[qm(x,Q(10)),'the front part is moved the wrong way'],[qd(x,Q(100)),'a centimetre is taken as a hundred millimetres'],[x,'the front part is dropped and the number kept']]);
+  dn('5j.radiow','5j','milliwatts of radio sent','watts',1000,'a milliwatt is a thousandth of a watt: find the watts',U5,'milli is taken as a hundredth');
+  up('5j.swingms','5j','seconds a swing','milliseconds',1000,'a second is a thousand milliseconds: find the time of a swing in milliseconds',U5,'a second is taken as a hundred milliseconds');
+  up('5j.ringms','5j','seconds of ringing','milliseconds',1000,'a second is a thousand milliseconds: find the ringing time in milliseconds',U5,'a second is taken as a hundred milliseconds');
+  up('5j.spreadms','5j','seconds to spread','milliseconds',1000,'a second is a thousand milliseconds: find the spreading time in milliseconds',U5,'a second is taken as a hundred milliseconds');
+  dn('13n.glowkw','13n','watts of glow','kilowatts',1000,'1000 watts make a kilowatt: write the glow in kilowatts',CN,'a kilowatt is taken as 100 watts');
+  dn('13n.windkw','13n','watts the wind carries off','kilowatts',1000,'1000 watts make a kilowatt: write that loss in kilowatts',CN,'a kilowatt is taken as 100 watts');
+  dn('13n.fankw','13n','watts to turn the fan','kilowatts',1000,'1000 watts make a kilowatt: write the fan’s power in kilowatts',CN,'a kilowatt is taken as 100 watts');
+  kmh('13n.fibrekmh','metres a second along a bare fibre');
+  kmh('13n.soundkmh','metres a second of sound');
+}
+/* --- end island joins 2 --- */
 /* ===== end engweb stations ===== */
 /* --- BACK: each link that multiplies by a stated factor, walked from what it gives to what it took --- */
 const PROBE=[1,2,3,4,5,6,8,10,12,15,20,24,30,44,45,50,60,90,100,120,180,200,240,300,400,500,600,1000,1200,2000].map(n=>Q(n));
