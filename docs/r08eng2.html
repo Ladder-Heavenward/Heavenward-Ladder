@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·eng2 · How Does a Circuit Feel the World, and Answer It?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08eng.html">← 8·eng how close is close enough?</a><a href="r08econ.html">next: 8·econ what does a price really say? →</a></p>
+  <div class="tags"><span class="tag eng">8·eng2 · engineering</span></div>
+  <h1>How Does a Circuit Feel the World, and Answer It?</h1>
+  <p data-pid="bf0950">How does a circuit feel the world, and answer it? A porch lamp at Sequim comes on by itself at dusk and goes off at dawn. Nobody touches a switch. Something in it can tell light from dark, and something else acts on what it is told. A circuit deals only in volts and amps. So the light has to become a voltage on the way in, and a voltage has to become light on the way out. This page finds how each is done.</p>
+  <p class="gesture" data-pid="218d13">A voltage divides down a row of resistors in proportion to their resistances. Make one of them a part whose resistance follows heat or light, and the voltage between them follows the world. On the way out, every part names the voltage it wants and the current it draws, and whatever feeds it must be able to give both.</p>
+</header>
+
+<section class="class step" data-step="8eng21">
+  <h2 class="sthead"><span class="stno">8eng21</span>A Voltage Shared Down a Row</h2>
+  <p data-pid="f30c01">Put two resistors in a row across a battery. The same current runs through both, since it has one path (7phys4). By the proportion law, the voltage across each is that current times its own resistance. So the larger resistance has the larger voltage, and the two voltages stand in the ratio of the resistances.</p>
+  <p data-pid="ae4094">Take 12 V across 2 kΩ and 4 kΩ in a row. The whole is 6 kΩ, and the 4 kΩ resistor has 4 parts of the 6:</p>
+<div class="eqline c6" data-tex="\frac{4}{2 + 4} \cdot 12\ \text{V} = 8\ \text{V}"></div>
+  <p data-pid="334329">The other 4 V is across the 2 kΩ resistor, and the loop law is kept. The point between the two resistors sits 8 V above the foot of the battery. A wire from that point carries off a chosen share of the battery’s voltage. The pair is called a divider.</p>
+  <p data-pid="e2e5ca">Divider technique: <b>two resistors in a row divide the voltage across them in the ratio of their resistances: each takes its own resistance over the sum, times the whole voltage.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng2.1.1</span><span class="ph understand">understand</span>Why does the larger of two resistors in a row have the larger voltage across it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng22">
+  <h2 class="sthead"><span class="stno">8eng22</span>A Part Whose Resistance Follows the World</h2>
+  <p data-pid="d02642">Some materials pass current more easily when they are warm. A bead of such a material, with two wires, is a thermistor: a resistor whose resistance falls as it warms. Other materials pass current more easily in the light. A strip of one is a light-dependent resistor, and its resistance falls as the light on it grows.</p>
+  <p data-pid="5461f8">Alone, such a part only has a resistance, and a resistance is not a signal. Put it in a divider and it becomes one. Let a thermistor be the upper resistor and a fixed 10 kΩ the lower, across 5 V. On a cool day the thermistor is 10 kΩ:</p>
+<div class="eqline c6" data-tex="\frac{10}{10 + 10} \cdot 5\ \text{V} = \frac{5}{2}\ \text{V}"></div>
+  <p data-pid="bd5d33">On a hot day it has fallen to 5 kΩ:</p>
+<div class="eqline c6" data-tex="\frac{10}{5 + 10} \cdot 5\ \text{V} = \frac{10}{3}\ \text{V}"></div>
+  <p data-pid="70b399">The middle voltage has risen from 2.5 V to about 3.3 V. The circuit now holds a voltage that says how warm it is. Swap the two resistors and the voltage would fall as the day warms. Either way round, heat has become volts.</p>
+  <p data-pid="237c8e">Sensing technique: <b>a part whose resistance follows heat or light, set as one half of a divider, gives a middle voltage that follows the same thing. Which half it is decides whether the voltage rises or falls.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng2.2.1</span><span class="ph understand">understand</span>Why is a part whose resistance changes with temperature placed in a divider, and not used alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng23">
+  <h2 class="sthead"><span class="stno">8eng23</span>A Switch Needs a Resistor Too</h2>
+  <p data-pid="ac365d">A push button is the simplest way in. It would seem enough to join the button between the battery’s top and the wire that carries the signal. Pressed, the wire is at the full voltage. But released, the wire is joined to nothing, and a wire joined to nothing has no settled voltage. It drifts, and it picks up whatever passes.</p>
+  <p data-pid="36f092">So give it a resistor. Join the signal wire to the foot of the battery through 10 kΩ, and to the top through the button. Read it as a divider whose upper half is the button. Open, the button passes no current, so no voltage is dropped across the resistor and the wire sits at 0 V. Closed, the button has no resistance, the whole voltage is across the resistor, and the wire sits at the top.</p>
+  <p data-pid="9467ba">The cost is the current through the resistor while the button is held. At 5 V:</p>
+<div class="eqline c6" data-tex="\frac{5\ \text{V}}{10\ \text{k}\Omega} = \frac{1}{2}\ \text{mA}"></div>
+  <p data-pid="ab45cf">A larger resistor wastes less. Too large, and it no longer holds the wire firmly.</p>
+  <p data-pid="45e17f">Settling-resistor technique: <b>a signal wire worked by a switch is joined through a resistor to the level it should rest at, so that it has a settled voltage when the switch is open and the other level when it is closed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng2.3.1</span><span class="ph understand">understand</span>What goes wrong with a signal wire that is joined to a switch and nothing else, and how does a resistor mend it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng24">
+  <h2 class="sthead"><span class="stno">8eng24</span>What an Output Part Asks For</h2>
+  <p data-pid="57f584">On the way out, a circuit works a lamp, a buzzer, a motor or a relay. Each of these is named by two numbers: the voltage it wants across it and the current it draws at that voltage. Their product is its power (7phys6).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>part</th><th>wants</th><th>draws</th><th>power</th></tr>
+    <tr><th>a small indicator light</th><td>2 V</td><td>20 mA</td><td>40 mW</td></tr>
+    <tr><th>a buzzer</th><td>3 V</td><td>100 mA</td><td>300 mW</td></tr>
+    <tr><th>a relay coil</th><td>12 V</td><td>50 mA</td><td>600 mW</td></tr>
+    <tr><th>a small motor</th><td>6 V</td><td>500 mA</td><td>3 W</td></tr>
+  </table></div>
+  <p data-pid="77ec18">Whatever feeds the part must be able to give both numbers. If the supply’s voltage is higher than the part wants, a resistor in the loop takes up the difference (7phys9). If the source cannot supply the current, the part will not work however right the voltage is.</p>
+  <p data-pid="1a2ade">Here is the usual trouble. The divider of 8eng22 can pass less than a milliamp. It cannot run a buzzer, let alone a motor. The signal is right and the strength is missing. So the weak signal is given a part that it can afford to work and that can switch the heavy current in turn: the relay of 7·eng3, or the switch with no moving parts that rung 39 builds.</p>
+  <p data-pid="9a1453">Demand technique: <b>an output part is named by the voltage it wants and the current it draws. Its source must supply both, and where a signal cannot, the signal works a switch that can.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng2.4.1</span><span class="ph understand">understand</span>Why can a signal with the right voltage still fail to work an output part?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng25">
+  <h2 class="sthead"><span class="stno">8eng25</span>What You Join Changes What You Read</h2>
+  <p data-pid="f2948d">A divider’s voltage is worked out for two resistors alone. Join something to the middle point and it is no longer two resistors alone.</p>
+  <p data-pid="9d5731">Take 12 V across two 10 kΩ resistors. The middle sits at 6 V. Now join a load of 10 kΩ from the middle to the foot. It lies side by side with the lower resistor, and two equal resistors side by side act as half of one (7phys4), here 5 kΩ. The divider is now 10 kΩ over 5 kΩ:</p>
+<div class="eqline c6" data-tex="\frac{5}{10 + 5} \cdot 12\ \text{V} = 4\ \text{V}"></div>
+  <p data-pid="0ba0d4">The voltage has sagged from 6 V to 4 V, only because something was joined to it. Use a load of 90 kΩ. Side by side with 10 kΩ it makes 9 kΩ:</p>
+<div class="eqline c6" data-tex="\frac{9}{10 + 9} \cdot 12\ \text{V} = \frac{108}{19}\ \text{V} \approx 5.7\ \text{V}"></div>
+  <p data-pid="92df2e">The larger the load’s resistance beside the divider’s, the smaller the sag. A voltage meter is a load like any other, which is why 7phys9 wanted meters of very high resistance. 48·eng takes this up again for whole machines.</p>
+  <p data-pid="b78c7c">Loading-sag technique: <b>a load joined to a divider lies side by side with one of its resistors and lowers the divided voltage. The sag is small only when the load’s resistance is many times the divider’s.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng2.5.1</span><span class="ph understand">understand</span>Why does joining a load to a divider change the voltage the divider gives?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng26">
+  <h2 class="sthead"><span class="stno">8eng26</span>From a Level to a Yes or No</h2>
+  <p data-pid="07c606">The porch lamp does not glow a little brighter as the dusk deepens. It is off, and then it is on. Somewhere a smooth voltage has become a statement.</p>
+  <p data-pid="9c7517">The simplest way is a threshold: the lamp is on if the sensor’s voltage is above 3 V and off if it is not. Read as 7phys7 read a switch, “the voltage is above 3 V” is a statement, and the output follows its mark.</p>
+  <p data-pid="df1924">At dusk this fails in a small, maddening way. The voltage hangs near 3 V. A passing cloud or a car’s lights tip it over and back, and the lamp flickers on and off.</p>
+  <p data-pid="2f9116">The cure is two thresholds. Turn the lamp on when the voltage rises above 3 V, and turn it off only when the voltage falls below 2 V. Between 2 V and 3 V the lamp stays as it was. A wobble smaller than the 1 V between them can no longer switch it back. The relay of 7eng32 does this by its nature, since it lets go at a lower current than it pulls in at.</p>
+  <p data-pid="6cbba0">Two-threshold technique: <b>a level is turned into a yes or no by comparing it with a threshold. With one threshold for turning on and a lower one for turning off, a wobble smaller than the gap between them cannot switch the output back.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng2.6.1</span><span class="ph understand">understand</span>What does a second threshold prevent, and how far apart must the two be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8eng27">
+  <h2 class="sthead"><span class="stno">8eng27</span>Moves to Watch Out For</h2>
+  <p data-pid="518d79">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{Two resistors in a row each get half the voltage}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; Only if they are equal. Each takes its own resistance over the sum (8eng21).
+\text{A thermistor makes a voltage when it is warmed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; It makes nothing. Its resistance changes, and a divider turns that into a voltage (8eng22).
+\text{An open switch puts 0 V on its wire}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; An open switch puts nothing on it. A resistor gives the wire its resting level (8eng23).
+\text{If the voltage is right, the part will run}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; The source must also supply the current the part draws (8eng24).
+\text{Measuring a voltage does not change it}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; A meter is a load, and a load makes a divider sag (8eng25).
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·eng2.7.1</span><span class="ph understand">understand</span>Why is “Two resistors in a row each get half the voltage” a move to watch out for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·eng2.8.1</span><span class="tagq">build</span>9 V is put across 1 kΩ and 2 kΩ in a row. Find the voltage across each by 8eng21, and check them with the loop law.</div>
+  <div class="chq"><span class="chid">8·eng2.8.2</span><span class="tagq">build</span>A buzzer wants 3 V and draws 100 mA, and the supply is 9 V. Find the resistor for the loop by 7phys9, and the power the buzzer takes.</div>
+  <div class="chq"><span class="chid">8·eng2.8.3</span><span class="tagq">edge</span>In a divider the lower resistor is replaced by a plain wire of no resistance. Run the technique of 8eng21. What voltage does the middle point have?</div>
+  <div class="chq"><span class="chid">8·eng2.8.4</span><span class="tagq">converse</span>A wobble smaller than the gap between two thresholds cannot switch the output back. Can a wobble larger than the gap always switch it back? Use 8eng26.</div>
+  <div class="chq"><span class="chid">8·eng2.8.5</span><span class="tagq">seam</span>8eng21 treats a divider as two resistors in a row, and 8eng25 joins a third. Which of 7phys4’s two rules is used first when the load is added, and which second?</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08eng.html">← 8·eng · how close is close enough?</a><a href="r08econ.html">8·econ · what does a price really say? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4d6e77">Two resistors in a row used for their middle voltage are a <b>voltage divider</b> or <b>potential divider</b>. A resistor whose resistance falls as it warms is a <b>thermistor</b> of the negative-coefficient kind (NTC); one whose resistance falls in light is a <b>light-dependent resistor</b> or <b>photoresistor</b>. Parts that turn something in the world into an electrical signal are <b>sensors</b> or <b>transducers</b>, and parts that turn a signal into motion, light or sound are <b>actuators</b> or <b>output devices</b>. The resistor of 8eng23 is a <b>pull-down</b> resistor, or <b>pull-up</b> when it joins the wire to the top; a wire joined to nothing is <b>floating</b>. The sag of 8eng25 is <b>loading</b>. A circuit that compares a level with a threshold is a <b>comparator</b>, and the gap between two thresholds is <b>hysteresis</b>; a comparator built with it is a <b>Schmitt trigger</b>.</p>
+  <h3>Not yet revisited</h3>
+  <p data-pid="f6a8d2">The thermistor figures (10 kΩ on a cool day falling to about 5 kΩ on a hot one) and the ratings in the table of 8eng24 are typical values, each from one source or from none.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

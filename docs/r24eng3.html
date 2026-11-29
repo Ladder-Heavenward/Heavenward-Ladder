@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·eng3 · How Does a Circuit Count Time?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24eng2.html">← 24·eng2 why does a thin post snap sideways?</a><a href="r24econ.html">next: 24·econ why do booms end? →</a></p>
+  <div class="tags"><span class="tag eng">24·eng3 · engineering</span></div>
+  <h1>How Does a Circuit Count Time?</h1>
+  <p data-pid="3e84e5">How does a circuit count time? The lamp on a stairway at Port Townsend stays lit for about a minute after the button is pressed, then goes out by itself. A turn signal blinks at an even pace for as long as the lever is down. Neither has a clock inside. Each has a capacitor filling through a resistor, and something watching its voltage. This page finds how long the filling takes, and how a timer is made of it.</p>
+  <p class="gesture" data-pid="501db1">A capacitor fed through a resistor closes the gap to the supply by the same share in each equal time, as the house of 24·eng closes on its resting temperature. The time that sets the pace is the resistance times the capacitance. Watch the voltage cross a threshold and the wait is a logarithm times that product.</p>
+</header>
+
+<section class="class step" data-step="24eng31">
+  <h2 class="sthead"><span class="stno">24eng31</span>Filling Slows as the Capacitor Fills</h2>
+  <p data-pid="9ac3d5">Join a supply of voltage V to a capacitor C through a resistor R, with the capacitor empty at the start. Let v be the capacitor’s voltage at time t.</p>
+  <p data-pid="85bf06">The resistor has the supply on one side and the capacitor on the other, so the voltage across it is V − v, and by the proportion law (7phys3) the current through it is (V − v)/R. That current is charge arriving on the capacitor each second. The capacitor’s charge is Cv (7phys22), so its rate of change is C times the rate of change of v:</p>
+<div class="eqline c6" data-tex="C\,\frac{dv}{dt} = \frac{V - v}{R}"></div>
+  <p data-pid="f83861">At the start v is 0 and the current is at its largest. As the capacitor fills, V − v shrinks, the current shrinks with it, and the filling slows. It is fastest when there is furthest to go.</p>
+  <p data-pid="9ae1d8">Call the gap g = V − v. Since V is fixed, g falls as fast as v rises:</p>
+<div class="eqline c6" data-tex="\frac{dg}{dt} = -\frac{g}{RC}"></div>
+  <p data-pid="3112d2">Filling-rate technique: <b>a capacitor fed through a resistor fills at a rate in proportion to the gap between the supply’s voltage and its own, so the gap g obeys dg/dt = −g/(RC).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng3.1.1</span><span class="ph understand">understand</span>Why does a capacitor fed through a resistor fill more and more slowly?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24eng32">
+  <h2 class="sthead"><span class="stno">24eng32</span>The Product RC Is a Time</h2>
+  <p data-pid="24cefb">The line dg/dt = −g/(RC) has the same shape as the cooling house of 24·eng, where the gap in temperature fell at a rate in proportion to itself. The closing-gap technique solved it there, and it gives here</p>
+<div class="eqline c6" data-tex="g = V e^{-t/RC} \qquad v = V\left(1 - e^{-t/RC}\right)"></div>
+  <p data-pid="5a523e">The product RC sits where a time must sit, and it is one. An ohm is a volt for each ampere, a farad is a coulomb for each volt, and an ampere is a coulomb for each second:</p>
+<div class="eqline c6" data-tex="\Omega \cdot \text{F} = \frac{\text{V}}{\text{A}} \cdot \frac{\text{C}}{\text{V}} = \frac{\text{C}}{\text{A}} = \text{s}"></div>
+  <p data-pid="85e83c">Take R = 100 kΩ and C = 10 μF. Then RC = 10⁵ Ω · 10⁻⁵ F = 1 s. After 1 s the gap is V/e, about 37% of V, so the capacitor has reached about 63% of the supply. After 5 s the gap is under 1%.</p>
+  <p data-pid="804cf8">In each stretch of RC seconds the gap falls to the same share of itself, whatever it was. A larger resistor lets less current through. A larger capacitor needs more charge for each volt. Either way the filling is slower, in proportion.</p>
+  <p data-pid="de2e30">Time-constant technique: <b>the gap between a filling capacitor and its supply falls as e<sup>−t/RC</sup>. The product RC is a time, and in each RC the gap falls to 1/e of itself, about 37%.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng3.2.1</span><span class="ph understand">understand</span>Why is the product of a resistance and a capacitance a time, and what happens in one such time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24eng33">
+  <h2 class="sthead"><span class="stno">24eng33</span>The Wait for a Level</h2>
+  <p data-pid="7274a5">A timer needs the reverse question. Not what the voltage is at time t, but when the voltage reaches a chosen level.</p>
+  <p data-pid="5c3c01">Set v equal to the level wanted and solve for t. The gap at that moment is V − v, and it began as V:</p>
+<div class="eqline c6" data-tex="e^{-t/RC} = \frac{V - v}{V} \qquad t = RC \,\ln\frac{V}{V - v}"></div>
+  <p data-pid="289463">To reach half the supply, the gap must halve:</p>
+<div class="eqline c6" data-tex="t = RC \ln 2 \approx 0.69\,RC"></div>
+  <p data-pid="f38909">To reach two thirds of the supply, the gap must fall to a third, and t = RC ln 3 ≈ 1.10 RC. The wait is always RC times the logarithm of the ratio of the gap at the start to the gap at the end.</p>
+  <p data-pid="b1e927">The same holds when the capacitor does not start empty. From a third of the supply up to two thirds, the gap goes from 2V/3 to V/3. It halves, so the wait is RC ln 2 again.</p>
+  <p data-pid="dc3b59">Level-wait technique: <b>the time for a capacitor fed through a resistor to go from one level to another is RC times the natural logarithm of the starting gap over the finishing gap.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng3.3.1</span><span class="ph understand">understand</span>What ratio decides how long a filling capacitor takes to go from one voltage to another?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24eng34">
+  <h2 class="sthead"><span class="stno">24eng34</span>Emptying Runs by the Same Law</h2>
+  <p data-pid="d3c95c">Take the supply away and join the charged capacitor to a resistor alone. Now the capacitor drives the current, and the voltage across the resistor is the capacitor’s own v. The current v/R carries charge off:</p>
+<div class="eqline c6" data-tex="C\,\frac{dv}{dt} = -\frac{v}{R} \qquad v = V_0\, e^{-t/RC}"></div>
+  <p data-pid="2158d5">The voltage itself is now the gap, since it is closing on 0. It falls to 37% in one RC, and it halves every RC ln 2.</p>
+  <p data-pid="23a9cc">A capacitor of 1,000 μF charged to 12 V and left across 10 kΩ has RC = 10 s. It falls to 6 V in about 6.9 s, to 3 V in about 13.9 s, and to 1.5 V in about 20.8 s. Each halving takes as long as the one before.</p>
+  <p data-pid="f3ce93">Emptying technique: <b>a charged capacitor joined to a resistor loses voltage as e<sup>−t/RC</sup>, halving in each RC ln 2, by the same law as filling with the target at 0.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng3.4.1</span><span class="ph understand">understand</span>How is the emptying of a capacitor through a resistor the same as its filling?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24eng35">
+  <h2 class="sthead"><span class="stno">24eng35</span>One Press, One Fixed Wait</h2>
+  <p data-pid="306ba4">The stairway lamp needs a single wait of fixed length. Three parts make it.</p>
+  <p data-pid="2ebeee">A capacitor fills through a resistor from the supply. A comparer with a threshold (8eng26) watches the capacitor’s voltage. And a switch across the capacitor holds it empty until the button is pressed.</p>
+  <p data-pid="d4bd0b">Press the button. The switch opens, the lamp comes on, and the capacitor begins to fill. When its voltage crosses the threshold, the comparer turns the lamp off and closes the switch, which empties the capacitor and readies it for the next press.</p>
+  <p data-pid="2bb569">With the threshold at two thirds of the supply, the wait is</p>
+<div class="eqline c6" data-tex="t = RC \ln 3 \approx 1.10\,RC"></div>
+  <p data-pid="a75215">For a minute’s light, RC must be about 55 s. A 550 kΩ resistor with a 100 μF capacitor gives it. The supply’s voltage does not come into the answer. The threshold is a share of the supply, so if the supply sags, the level to be reached and the push toward it sag together.</p>
+  <p data-pid="4d4ee5">One-wait technique: <b>a capacitor released from empty and watched by a threshold at a fixed share of the supply gives one wait of RC times the logarithm of the gap ratio, whatever the supply’s voltage.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng3.5.1</span><span class="ph understand">understand</span>Why does the length of such a wait not depend on the supply’s voltage?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24eng36">
+  <h2 class="sthead"><span class="stno">24eng36</span>Fill, Empty, and Round Again</h2>
+  <p data-pid="7c3113">The turn signal needs a wait that repeats. Use the two thresholds of 8eng26, one at a third of the supply and one at two thirds.</p>
+  <p data-pid="1e8056">Let the capacitor fill through R. When it rises past two thirds, the comparer flips, and its output now empties the capacitor through the same R. When it falls past one third, the comparer flips back, and the filling begins again. The capacitor’s voltage climbs and falls between the two thresholds, and the comparer’s output is on for the climb and off for the fall.</p>
+  <p data-pid="0dfa8a">Each leg halves a gap. Rising, the gap to the supply goes from 2V/3 to V/3. Falling, the voltage goes from 2V/3 to V/3. So each leg takes RC ln 2, and one full round takes</p>
+<div class="eqline c6" data-tex="T = 2\,RC \ln 2 \approx 1.39\,RC"></div>
+  <p data-pid="199004">For a blink every 2/3 of a second, RC must be about 0.48 s: a 48 kΩ resistor with a 10 μF capacitor. This is the ring of not gates of rung 39 arrived at early, a circuit whose own output sends it back the other way.</p>
+  <p data-pid="5ba0fa">Blinker technique: <b>a capacitor filled and emptied through R between thresholds at one third and two thirds of the supply gives an output that repeats every 2RC ln 2, on for one leg and off for the other.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng3.6.1</span><span class="ph understand">understand</span>Why does each leg of such a blinker take the same time, and what sets it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24eng37">
+  <h2 class="sthead"><span class="stno">24eng37</span>Moves to Watch Out For</h2>
+  <p data-pid="c83637">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{A capacitor fills at a steady rate until it is full}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; The rate falls with the gap, so it slows all the way (24eng31).
+\text{After one RC the capacitor is full}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; After one RC the gap is 37% of what it was. It is never quite full (24eng32).
+\text{Twice the level takes twice the wait}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; The wait goes by the logarithm of the gap ratio (24eng33).
+\text{A higher supply voltage makes the timer faster}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; The threshold rises with the supply, and the wait is unchanged (24eng35).
+\text{Halving from 12 V to 6 V takes longer than from 6 V to 3 V, since more voltage is lost}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; Each halving takes RC ln 2 (24eng34).
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·eng3.7.1</span><span class="ph understand">understand</span>Why is “A capacitor fills at a steady rate until it is full” a move to watch out for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·eng3.8.1</span><span class="tagq">build</span>A 20 kΩ resistor feeds a 50 μF capacitor. Find RC, then the time to reach half the supply and the time to reach three quarters of it.</div>
+  <div class="chq"><span class="chid">24·eng3.8.2</span><span class="tagq">build</span>A blinker of the kind in 24eng36 must repeat once a second with a 100 μF capacitor. Find the resistor.</div>
+  <div class="chq"><span class="chid">24·eng3.8.3</span><span class="tagq">edge</span>A threshold is set at the supply’s full voltage. Run the technique of 24eng33. What wait does it give, and what does that say?</div>
+  <div class="chq"><span class="chid">24·eng3.8.4</span><span class="tagq">converse</span>A larger RC gives a longer wait to a fixed share of the supply. Does a longer wait always mean a larger RC? Use 24eng33.</div>
+  <div class="chq"><span class="chid">24·eng3.8.5</span><span class="tagq">seam</span>24eng32 borrows the closing-gap technique of 24·eng, where the time was the heat a house stores over the rate it leaks. What plays the part of the stored heat here, and what the part of the leak?</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24eng2.html">← 24·eng2 · why does a thin post snap sideways?</a><a href="r24econ.html">24·econ · why do booms end? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f2dba7">The product RC is the <b>time constant</b>, written τ. The curves are <b>exponential charging</b> and <b>discharging</b>. A circuit that gives one fixed wait is a <b>one-shot</b> or <b>monostable</b>, and one that repeats is an <b>astable</b> or <b>relaxation oscillator</b>. The best-known part built this way is the <b>555 timer</b>, whose thresholds are at one third and two thirds of its supply; its one-shot wait is 1.1 RC, and its common repeating circuit fills through two resistors and empties through one, giving 0.693 (R₁ + 2R₂) C.</p>
+  <h3>Not yet revisited</h3>
+  <p data-pid="cef9f3">That the 555’s thresholds are at one third and two thirds and that its one-shot wait is 1.1 RC were checked against two sources on 2026-11-29. The figures for the stairway lamp and the turn signal are mine.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
