@@ -28876,9 +28876,110 @@ Object.assign(SING,{'tonnes of propellant at the pad':'tonne of propellant at th
     p=>p.name+' has '+p.L+' metres of wire in a field of '+say({v:p.B,u:'tesla'})+' and makes that voltage as it moves across the field; a coil of length L of wire moved at speed v in a field B makes a voltage BLv: find the speed in metres a second');
 }
 /* --- end circuits web 1 --- */
+/* --- circuits web 2, 2026-11-29 (Andrew 21:25Z) --- */
+{ Object.assign(SING,{millifarads:'millifarad',relays:'relay',tubes:'tube',microfarads:'microfarad'});
+  const V='volts', A='amps', MF='millifarads', MS='milliseconds', qsb=(a,b)=>qa(a,qn(b)), pos=v=>v&&v.p>0, fr=v=>say({v,u:''}).trim();
+  const W3=(y,list)=>{ const out=[]; list.concat([[qm(y,Q(2)),'the answer is counted twice'],[qd(y,Q(2)),'the answer is halved once too often'],[qm(y,Q(3)),'the answer is counted three times']]).forEach(z=>{ if(out.length<3&&pos(z[0])&&!qe(z[0],y)&&!out.some(o=>qe(o[0],z[0]))) out.push(z); }); return out; };
+  const G=(id,step,a,b,cite,cases,sayf,backf)=>T(id,step,a,b,cite,q=>{ const c=pk(cases.filter(c=>{ const v=qm(q.v,c.k); return nice(v)&&qf(v)<=(c.max||100000)&&qf(q.v)<=(c.imax||1e12)&&qf(q.v)>=(c.imin||0); })); return c||null; },p=>sayf(p),(p,x)=>qm(x,p.k),
+    (p,x)=>W3(qm(x,p.k),(p.alt?[[qm(x,p.alt),p.why]]:[]).concat([[qd(x,p.k),'the amount is divided where it should be multiplied'],[x,'the amount is copied and the law left out']])),backf?{inSay:backf}:undefined);
+  /* ---- 7·phys2: capacitors ---- */
+  G('7·phys2.charge','7·phys2',MF,'coulombs','the capacitance technique',[3,5,6,10,12,20,50,100].map(v=>({k:Q(v,1000),v,alt:Q(1000,v),why:'the capacitance is divided by the voltage'})),
+    p=>'that is the capacitance of a capacitor, and '+p.v+' volts are put across it; the charge on a capacitor is its capacitance times the voltage across it, with a millifarad a thousandth of a farad: find the charge in coulombs',
+    p=>'a capacitor took that charge when '+p.v+' volts were put across it; the charge on a capacitor is its capacitance times the voltage across it, with a millifarad a thousandth of a farad: find the capacitance in millifarads');
+  G('7·phys2.farads','7·phys2',V,'coulombs','the capacitance technique',[[1,100],[1,50],[1,20],[1,10],[1,1000]].map(([a,b])=>({k:Q(a,b),c:Q(a,b),imax:500,alt:Q(b,a),why:'the voltage is divided by the capacitance'})),
+    p=>'that voltage is put across a capacitor of '+fr(p.c)+' of a farad, and the charge on a capacitor is its capacitance times the voltage across it: find the charge in coulombs',
+    p=>'a capacitor of '+fr(p.c)+' of a farad holds that charge, and the charge on a capacitor is its capacitance times the voltage across it: find the voltage across it');
+  T('7·phys2.side','7·phys2',MF,MF,'the capacitors-side-by-side technique',q=>{ const c=pk([1,2,3,5,10,20]); return qf(q.v)<=1000?{c}:null; },
+    p=>'a second capacitor of '+p.c+(p.c===1?' millifarad':' millifarads')+' is joined side by side with it; side by side the two share one voltage and their charges add: find the capacitance of the pair in millifarads',
+    (p,x)=>qa(x,Q(p.c)),(p,x)=>W3(qa(x,Q(p.c)),[[qi(qa(qi(x),Q(1,p.c))),'the reciprocals are added, as for capacitors in a row'],[qm(x,Q(p.c)),'the capacitances are multiplied']]));
+  T('7·phys2.row','7·phys2',MF,MF,'the row-of-capacitors technique',q=>{ const c=pk([1,2,3,4,6,10,12,20,30].filter(c=>nice(qi(qa(qi(q.v),Q(1,c)))))); return c?{c}:null; },
+    p=>'a second capacitor of '+p.c+(p.c===1?' millifarad':' millifarads')+' is joined in a row with it; in a row the two carry the same charge and their voltages add, so the reciprocals of the capacitances add: find the capacitance of the row in millifarads',
+    (p,x)=>qi(qa(qi(x),Q(1,p.c))),(p,x)=>W3(qi(qa(qi(x),Q(1,p.c))),[[qa(x,Q(p.c)),'the capacitances are added, as for capacitors side by side'],[qa(qi(x),Q(1,p.c)),'the sum of the reciprocals is not turned back over']]));
+  T('7·phys2.held','7·phys2',V,'joules','the stored-energy technique',q=>{ const c=pk([[1,50],[1,100],[1,5000],[1,10],[1,1000]].filter(([a,b])=>nice(qd(qm(qm(q.v,q.v),Q(a,b)),Q(2)))&&qf(q.v)<=1000)); return c?{c:Q(c[0],c[1])}:null; },
+    p=>'a capacitor of '+fr(p.c)+' of a farad is charged to that voltage; it holds half of CV², because the charge went on against a voltage that rose evenly from 0: find the energy it holds in joules',
+    (p,x)=>qd(qm(qm(x,x),p.c),Q(2)),(p,x)=>W3(qd(qm(qm(x,x),p.c),Q(2)),[[qm(qm(x,x),p.c),'the whole of CV² is taken, not half'],[qd(qm(x,p.c),Q(2)),'the voltage is not squared'],[qm(x,p.c),'the charge is given in place of the energy']]));
+  G('7·phys2.roads','7·phys2',A,A,'the two-roads technique',[[2,4],[1,2],[1,3],[3,6],[2,3],[1,4],[4,1],[1,1]].map(([r,o])=>({k:Q(o,r+o),r,o,imax:60,alt:Q(r,r+o),why:'the road’s own resistance is put on top, so the larger resistance gets the larger share'})),
+    p=>'that current reaches a '+p.r+' ohm resistor and a '+p.o+' ohm resistor joined side by side; a current divides between two roads in the reverse ratio of their resistances: find the current in the '+p.r+' ohm resistor',
+    p=>'that is the current in a '+p.r+' ohm resistor that is joined side by side with a '+p.o+' ohm resistor; a current divides between two roads in the reverse ratio of their resistances: find the whole current that reaches the pair');
+  /* ---- 7·eng3: relays ---- */
+  G('7·eng3.pull','7·eng3','ohms',V,'the pull-in technique',[[1,20],[1,10],[1,50],[1,40],[3,100],[1,25]].map(([a,b])=>({k:Q(a,b),i:Q(a,b),imax:2000,imin:20,max:240,alt:Q(b,a),why:'the resistance is divided by the current'})),
+    p=>'that is the resistance of a relay’s coil, and the relay pulls in at '+say({v:p.i,u:'amps'})+'; the voltage needed is the pull-in current times the coil’s resistance: find the voltage that just closes it',
+    p=>'that voltage just closes a relay that pulls in at '+say({v:p.i,u:'amps'})+'; the voltage needed is the pull-in current times the coil’s resistance: find the resistance of the coil in ohms');
+  G('7·eng3.chain','7·eng3','relays',MS,'the click-time technique',[5,10,15,20].map(t=>({k:Q(t),t,imax:200,alt:Q(1),why:'only one relay’s time is counted'})),
+    p=>'a change must pass through that many relays in a chain, each feeding the next one’s coil, and each takes '+p.t+' milliseconds to switch; each relay in a chain adds its own switching time: find the time for the change to cross the chain, in milliseconds',
+    p=>'a change takes that long to cross a chain of relays, each feeding the next one’s coil and each taking '+p.t+' milliseconds to switch; each relay in a chain adds its own switching time: find how many relays are in the chain');
+  /* ---- 8·eng2: input and output parts ---- */
+  G('8·eng2.divide','8·eng2',V,V,'the divider technique',[[2,4],[1,1],[3,1],[1,4],[9,1],[1,2],[2,1],[5,5]].map(([u,l])=>({k:Q(l,u+l),u,l,imax:240,alt:Q(u,u+l),why:'the upper resistor’s share is given'})),
+    p=>'that voltage is put across a '+p.u+' kilohm resistor and a '+p.l+' kilohm resistor in a row; each takes its own resistance over the sum, times the whole voltage: find the voltage across the '+p.l+' kilohm resistor',
+    p=>'that is the voltage across the '+p.l+' kilohm resistor of a divider, which stands in a row with a '+p.u+' kilohm resistor; each takes its own resistance over the sum, times the whole voltage: find the voltage across the whole row');
+  T('8·eng2.sense','8·eng2','kilohms',V,'the sensing technique',q=>{ const o=pk([].concat(...[5,6,9,10,12].map(S=>[1,2,5,10,20].map(R=>[S,R]))).filter(([S,R])=>nice(qd(Q(S*R),qa(q.v,Q(R))))&&qf(q.v)<=200)); return o?{S:o[0],R:o[1],part:pk(['a thermistor','a light-dependent resistor'])}:null; },
+    p=>'that is the resistance just now of '+p.part+', set as the upper half of a divider across '+p.S+' volts, with a fixed '+p.R+' kilohm resistor as the lower half; the middle voltage is the lower resistance over the sum, times the whole: find the middle voltage',
+    (p,x)=>qd(Q(p.S*p.R),qa(x,Q(p.R))),(p,x)=>W3(qd(Q(p.S*p.R),qa(x,Q(p.R))),[[qd(qm(Q(p.S),x),qa(x,Q(p.R))),'the sensing part’s own share is given'],[qd(Q(p.S*p.R),x),'the sum is left out of the bottom'],[Q(p.S),'the whole supply is given']]));
+  G('8·eng2.settle','8·eng2',V,'milliamps','the settling-resistor technique',[10,5,2,1,20].map(R=>({k:Q(1,R),R,imax:48,alt:Q(R),why:'the voltage is multiplied by the resistance'})),
+    p=>'that is the supply of a push button whose signal wire is held at rest by a '+p.R+' kilohm resistor; while the button is held, the whole voltage is across the resistor: find the current through it in milliamps',
+    p=>'while a push button is held, that current runs through the '+p.R+' kilohm resistor that holds its signal wire at rest, with the whole supply across the resistor: find the supply in volts');
+  G('8·eng2.sag','8·eng2',V,V,'the loading-sag technique',[['equal to',Q(2,3)],['twice',Q(4,5)],['nine times',Q(18,19)],['half of',Q(1,2)]].map(([w,k])=>({k,w,imax:120,alt:Q(1),why:'the load is taken to change nothing'})),
+    p=>'that is the middle voltage of a divider of two equal resistors with nothing joined to it, and a load is now joined from the middle to the foot whose resistance is '+p.w+' one of them; the load lies side by side with the lower resistor: find the middle voltage now',
+    p=>'that is the middle voltage of a divider of two equal resistors with a load joined from the middle to the foot, the load’s resistance being '+p.w+' one of them; the load lies side by side with the lower resistor: find the middle voltage with the load taken away');
+  /* ---- 24·eng3: timing ---- */
+  G('24·eng3.tau','24·eng3','kilohms',MS,'the time-constant technique',[1,10,47,100,220,1000].map(c=>({k:Q(c),c,imax:1000,max:600000,alt:Q(1,c),why:'the resistance is divided by the capacitance'})),
+    p=>'a resistor of that size feeds a capacitor of '+p.c+(p.c===1?' microfarad':' microfarads')+'; the product RC is a time, and a kilohm times a microfarad is a millisecond: find RC in milliseconds',
+    p=>'a resistor feeding a capacitor of '+p.c+(p.c===1?' microfarad':' microfarads')+' gives that RC; the product RC is a time, and a kilohm times a microfarad is a millisecond: find the resistor in kilohms');
+  G('24·eng3.wait','24·eng3',MS,MS,'the one-wait technique',[{k:Q(11,10),alt:Q(1),why:'the wait is taken as one RC',imax:100000}],
+    p=>'that is the RC of a one-wait timer whose threshold is at two thirds of the supply; the wait is RC ln 3, with ln 3 taken as 1.1: find the wait in milliseconds',
+    p=>'a one-wait timer whose threshold is at two thirds of the supply gives that wait; the wait is RC ln 3, with ln 3 taken as 1.1: find its RC in milliseconds');
+  G('24·eng3.halve','24·eng3',V,V,'the emptying technique',[1,2,3,4].map(n=>({k:Q(1,Math.pow(2,n)),n,imax:400,alt:Q(1,2*n),why:'the halvings are added, not multiplied'})),
+    p=>'a capacitor charged to that voltage is left across a resistor for '+(p.n===1?'one':p.n)+' times RC ln 2; its voltage halves in each RC ln 2: find the voltage left',
+    p=>'a capacitor left across a resistor for '+(p.n===1?'one':p.n)+' times RC ln 2 has that voltage left; its voltage halves in each RC ln 2: find the voltage it began with');
+  /* ---- 28·eng3: vacuum tubes ---- */
+  const amp=i=>i==='1'?'1 amp':i==='2'?'2 amps':i+' of an amp';
+  G('28·eng3.steer','28·eng3',V,'milliamps','the grid-steer technique',[[2,1],[5,1],[8,5],[10,1],[1,1]].map(([a,b])=>({k:Q(a,b),s:Q(a,b),imax:10,alt:Q(b,a),why:'the change is divided by the slope'})),
+    p=>'the grid of a tube is raised by that much, and the tube’s steering slope is '+say({v:p.s,u:'milliamps'})+' for each volt; each volt on the grid changes the plate current by the steering slope: find the change in plate current in milliamps',
+    p=>'the plate current of a tube changes by that much, and the tube’s steering slope is '+say({v:p.s,u:'milliamps'})+' for each volt; each volt on the grid changes the plate current by the steering slope: find the change at the grid in volts');
+  G('28·eng3.gain','28·eng3','millivolts','millivolts','the slope-gain technique',[[2,5],[2,10],[2,25],[5,10],[1,20],[4,25]].map(([s,R])=>({k:Q(s*R),s,R,imax:500,max:60000,alt:Q(s),why:'the load resistor is left out'})),
+    p=>'the grid of a tube moves by that much; its steering slope is '+p.s+(p.s===1?' milliamp':' milliamps')+' for each volt and its plate is fed through a load of '+p.R+' kilohms; the change appears at the plate multiplied by the slope times the load: find the size of the change at the plate, in millivolts',
+    p=>'the plate of a tube moves by that much; its steering slope is '+p.s+(p.s===1?' milliamp':' milliamps')+' for each volt and its plate is fed through a load of '+p.R+' kilohms; a change at the grid appears at the plate multiplied by the slope times the load: find the size of the change at the grid, in millivolts');
+  G('28·eng3.heaters','28·eng3','tubes','watts','the heater-cost technique',[[6,'1/2',Q(3)],[12,'1/4',Q(3)],[6,'1/3',Q(2)],[5,'2',Q(10)],[6,'1',Q(6)]].map(([v,i,k])=>({k,v,i,imax:20000,alt:Q(v),why:'the heater’s current is left out'})),
+    p=>'a machine holds that many tubes, and each one’s heater takes '+p.v+' volts at '+amp(p.i)+' the whole time it is ready; n tubes cost n times one heater’s voltage times current: find the power the heaters take, in watts',
+    p=>'the heaters of a machine’s tubes take that much power in all, each heater taking '+p.v+' volts at '+amp(p.i)+'; n tubes cost n times one heater’s voltage times current: find how many tubes the machine holds');
+  /* ---- 28·eng4: transformers (the only way a power leads to a power) ---- */
+  const TR=[[500,50],[1200,100],[100,200],[200,1000],[400,100],[300,900],[1000,50],[240,120]];
+  G('28·eng4.turns','28·eng4',V,V,'the turns technique',TR.map(([n1,n2])=>({k:Q(n2,n1),n1,n2,imax:12000,max:400000,alt:Q(n1,n2),why:'the turns ratio is turned over'})),
+    p=>'that swinging voltage feeds the primary of a transformer with '+p.n1+' turns, and its secondary has '+p.n2+' turns; the voltages of the two coils stand in the ratio of their turns: find the secondary’s voltage',
+    p=>'that is the voltage at the secondary of a transformer, which has '+p.n2+' turns, the primary having '+p.n1+' turns; the voltages of the two coils stand in the ratio of their turns: find the voltage feeding the primary');
+  G('28·eng4.trade','28·eng4',A,A,'the trade technique',TR.map(([n1,n2])=>({k:Q(n1,n2),n1,n2,imax:500,alt:Q(n2,n1),why:'the current is stepped the same way as the voltage'})),
+    p=>'that current runs in the primary of a transformer with '+p.n1+' turns, and its secondary has '+p.n2+' turns; a transformer hands on the power it takes in, so the currents stand in the reverse ratio of the turns: find the current the secondary delivers',
+    p=>'that current is delivered by the secondary of a transformer, which has '+p.n2+' turns, the primary having '+p.n1+' turns; a transformer hands on the power it takes in, so the currents stand in the reverse ratio of the turns: find the current in the primary');
+  T('28·eng4.passed','28·eng4','watts','watts','the trade technique',q=>{ const t=pk(TR); return qf(q.v)<=100000?{n1:t[0],n2:t[1]}:null; },
+    p=>'that power goes into the primary of a transformer that steps '+p.n1+' turns to '+p.n2+', and nothing is lost on the way; a transformer hands on the power it takes in, trading volts for amps: find the power the secondary delivers',
+    (p,x)=>x,(p,x)=>W3(x,[[qm(x,Q(p.n2,p.n1)),'the power is stepped with the voltage'],[qm(x,Q(p.n1,p.n2)),'the power is stepped with the current'],[qm(x,Q(p.n2*p.n2,p.n1*p.n1)),'the turns ratio is applied twice']]));
+  G('28·eng4.lost','28·eng4','watts','watts','the loss technique',[[10,Q(9,10)],[5,Q(19,20)],[4,Q(24,25)],[2,Q(49,50)],[20,Q(4,5)]].map(([pc,k])=>({k,pc,imax:1000000,alt:Q(pc,100),why:'the lost share is given in place of what is delivered'})),
+    p=>'that power goes into a transformer that loses '+p.pc+' percent of it as heat in its copper and its iron; a real transformer delivers the power it takes in less that heat: find the power it delivers',
+    p=>'a transformer delivers that power, having lost '+p.pc+' percent of what it took in as heat in its copper and its iron; a real transformer delivers the power it takes in less that heat: find the power it takes in');
+  G('28·eng4.seen','28·eng4','ohms','ohms','the seen-load technique',[[10,1],[5,1],[2,1],[25,1],[1,2],[3,1]].map(([a,b])=>({k:Q(a*a,b*b),a,b,imax:1000,max:100000,alt:Q(a,b),why:'the turns ratio enters once, not twice'})),
+    p=>'that resistance is joined across the secondary of a transformer whose turns stand as '+p.a+' to '+p.b+', primary to secondary; a resistance on the secondary appears at the primary as itself times the square of the turns ratio: find the resistance the supply sees',
+    p=>'the supply at the primary of a transformer sees that resistance, the turns standing as '+p.a+' to '+p.b+', primary to secondary; a resistance on the secondary appears at the primary as itself times the square of the turns ratio: find the resistance joined across the secondary');
+  /* ---- 39·eng2: the transistor as an amplifier ---- */
+  G('39·eng2.beta','39·eng2','microamps','milliamps','the current-gain technique',[50,100,150,200,250].map(b=>({k:Q(b,1000),b,imax:2000,alt:Q(1000,b),why:'the base current is divided by the gain'})),
+    p=>'that current runs into the base of a junction transistor whose current gain β is '+p.b+'; the collector current is the base current times β: find the collector current in milliamps',
+    p=>'that current runs in the collector of a junction transistor whose current gain β is '+p.b+'; the collector current is the base current times β: find the base current in microamps');
+  T('39·eng2.base','39·eng2',V,'milliamps','the base-resistor technique',q=>{ const R=pk([1,2,4,10,11,22,44,47].filter(R=>nice(qd(qsb(q.v,Q(3,5)),Q(R)))&&qf(q.v)>1&&qf(q.v)<=24)); return R?{R}:null; },
+    p=>'that signal feeds the base of a junction transistor through a '+p.R+' kilohm resistor, and the base holds near one diode drop, 0.6 volts; the base current is the signal’s voltage less the drop, over the resistance: find the base current in milliamps',
+    (p,x)=>qd(qsb(x,Q(3,5)),Q(p.R)),(p,x)=>W3(qd(qsb(x,Q(3,5)),Q(p.R)),[[qd(x,Q(p.R)),'the diode drop is not taken off'],[qm(qsb(x,Q(3,5)),Q(p.R)),'the difference is multiplied by the resistance'],[qd(qa(x,Q(3,5)),Q(p.R)),'the drop is added where it is taken off']]));
+  T('39·eng2.out','39·eng2','milliamps',V,'the three-states technique',q=>{ const o=pk([[10,'1/2',Q(1,2)],[12,'1',Q(1)],[5,'1/5',Q(1,5)],[24,'2',Q(2)],[10,'1/5',Q(1,5)],[9,'1/2',Q(1,2)]].filter(([S,rs,R])=>{ const y=qsb(Q(S),qm(q.v,R)); return pos(y)&&nice(y); })); return o?{S:o[0],rs:o[1],R:o[2]}:null; },
+    p=>'that is the collector current of a transistor fed from a '+p.S+' volt supply through a load of '+p.rs+(p.rs==='1'||p.rs==='2'?(p.rs==='1'?' kilohm':' kilohms'):' of a kilohm')+'; between off and fully on, its output is the supply less the collector current times the load: find the output voltage',
+    (p,x)=>qsb(Q(p.S),qm(x,p.R)),(p,x)=>W3(qsb(Q(p.S),qm(x,p.R)),[[qm(x,p.R),'the drop across the load is given, not what is left'],[Q(p.S),'the load’s drop is left out'],[qa(Q(p.S),qm(x,p.R)),'the drop is added to the supply']]));
+  T('39·eng2.vgain','39·eng2',V,'times','the transistor-slope technique',q=>{ const y=qd(qm(q.v,Q(1000)),Q(26)); return nice(y)&&y.q===1&&qf(q.v)<=20?{}:null; },
+    p=>'that is the voltage dropped across the load resistor of a junction transistor amplifier; its voltage gain is the drop across the load divided by 26 millivolts: find the gain, as a number of times',
+    (p,x)=>qd(qm(x,Q(1000)),Q(26)),(p,x)=>W3(qd(qm(x,Q(1000)),Q(26)),[[qd(x,Q(26)),'the volts are not turned into millivolts'],[qm(x,Q(26)),'the drop is multiplied by 26'],[qd(qm(x,Q(1000)),Q(60)),'60 millivolts is used, the tenfold step, in place of 26']]));
+  G('39·eng2.drive','39·eng2','milliamps','milliamps','the driver technique',[[50,2],[100,2],[200,2],[100,5],[25,2]].map(([b,m])=>({k:Q(m,b),b,m,imax:5000,alt:Q(1,b),why:'no margin is allowed'})),
+    p=>'that is the current a load draws, and a junction transistor with a current gain β of '+p.b+' is to switch it fully on; the least base current is the load’s current over β, and '+(p.m===2?'twice':'five times')+' that is given for a margin: find the base current to give, in milliamps',
+    p=>'a junction transistor with a current gain β of '+p.b+' is given that base current, which is '+(p.m===2?'twice':'five times')+' the least that will switch its load fully on; the least base current is the load’s current over β: find the load’s current in milliamps');
+}
+/* --- end circuits web 2 --- */
 /* --- magnitude joins, GENERATED by join6_add.py 2026-11-29 (Andrew 14:33Z: one kind of unit across its sizes) --- */
 {
-  Object.assign(SING,{"bels": "bel", "megabytes": "megabyte", "megajoules": "megajoule", "microamps": "microamp", "micromoles": "micromole", "millikelvin": "millikelvin", "share": "share", "watt-hours": "watt-hour"});
+  Object.assign(SING,{"bels": "bel", "megabytes": "megabyte", "megajoules": "megajoule", "micromoles": "micromole", "millikelvin": "millikelvin", "share": "share", "watt-hours": "watt-hour"});
   T("5j.mgrbasbi",'5j',"bits a sample","bits",'multiplying and dividing quantities',(q,c)=>{ const n=pk([2,3,4,5,10,20].filter(n=>nice(qm(q.v,Q(n))))); return n?{n}:null; },p=>"that rate holds over "+p.n+" samples: find the bits",(p,x)=>qm(x,Q(p.n)),(p,x)=>[[qd(x,Q(p.n)),'the rate is divided by the span'],[qm(x,Q(p.n+1)),'one more of the span is counted'],[x,'the rate is kept, as if the span were one']]); ENDS["5j.mgrbasbi"]="how many bits is that?";
   T("5j.mgrcamce",'5j',"centimetres a minute","centimetres",'multiplying and dividing quantities',(q,c)=>{ const n=pk([2,3,4,5,10,20].filter(n=>nice(qm(q.v,Q(n))))); return n?{n}:null; },p=>"that rate holds over "+p.n+" minutes: find the centimetres",(p,x)=>qm(x,Q(p.n)),(p,x)=>[[qd(x,Q(p.n)),'the rate is divided by the span'],[qm(x,Q(p.n+1)),'one more of the span is counted'],[x,'the rate is kept, as if the span were one']]); ENDS["5j.mgrcamce"]="how many centimetres is that?";
   T("5j.mgrcayce",'5j',"centimetres a year","centimetres",'multiplying and dividing quantities',(q,c)=>{ const n=pk([2,3,4,5,10,20].filter(n=>nice(qm(q.v,Q(n))))); return n?{n}:null; },p=>"that rate holds over "+p.n+" years: find the centimetres",(p,x)=>qm(x,Q(p.n)),(p,x)=>[[qd(x,Q(p.n)),'the rate is divided by the span'],[qm(x,Q(p.n+1)),'one more of the span is counted'],[x,'the rate is kept, as if the span were one']]); ENDS["5j.mgrcayce"]="how many centimetres is that?";
@@ -29332,6 +29433,12 @@ S('39f.s_table','39f','bits','a truth table drawn up',()=>{ const n=pk([2,3,4,5]
 S('39·phys.s_gap','39·phys','electronvolts','the gap of a diode',()=>{ const g=pk([[2,1],[31,10],[5,2],[31,20],[4,1]]), w=pk(WHO); return {v:Q(g[0],g[1]),story:w+' reads from a maker’s sheet at '+AT()+' the gap of the material of a diode: '+say({v:Q(g[0],g[1]),u:'electronvolts'})+'.'}; });
 S('7·phys.s_supply','7·phys','volts','a bench supply set',()=>{ const n=pk([5,6,9,12,24]), w=pk(WHO); return {v:Q(n),story:w+' sets a bench supply at '+AT()+' to '+n+' volts.'}; });
 /* --- end circuits 1 sources --- */
+/* --- sources for the circuits web 2, 2026-11-29 --- */
+S('7·phys2.s_cap','7·phys2','millifarads','a capacitor read',()=>{ const n=pk([2,3,4,5,6,10,12,20,30]), w=pk(WHO); return {v:Q(n),story:w+' reads the mark on a capacitor at '+AT()+': '+n+' millifarads.'}; });
+S('7·eng3.s_chain','7·eng3','relays','a chain of relays',()=>{ const n=pk([3,4,5,6,8,10,12]), w=pk(WHO); return {v:Q(n),story:w+' wires '+n+' relays in a chain at '+AT()+', each one’s contacts feeding the next one’s coil.'}; });
+S('8·eng2.s_therm','8·eng2','kilohms','a sensing part measured',()=>{ const n=pk([2,4,5,8,10,15,20,30]), w=pk(WHO); return {v:Q(n),story:w+' measures a sensing part at '+AT()+' and finds its resistance just now is '+n+' kilohms.'}; });
+S('28·eng3.s_tubes','28·eng3','tubes','tubes in a machine',()=>{ const n=pk([5,8,12,40,150,1500]), w=pk(WHO); return {v:Q(n),story:w+' counts the tubes in an old machine at '+AT()+': '+n.toLocaleString('en-US')+'.'}; });
+/* --- end circuits 2 sources --- */
 /* ===== end engweb sources ===== */
 /* ===== engweb scenes (Andrew 2026-11-24 23:14Z one system, step 1: long walks stop drifting off the story). A source sets the story's scene; a station that takes a shared unit
    (watts, newtons, volts, metres a second...) and brings its own scene is skipped unless that scene fits the story's. Stations with no scene fit every story. ===== */
@@ -29611,11 +29718,93 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
     /* POWER TO POWER (Andrew 2026-11-29 21:27Z, his words): "Power should only lead to power if you're using a transformer."
        A link that takes a plain power and hands on a plain power is shut unless it is a transformer link (xf) or only changes the size of the unit. */
     const PWU=/^(micro|milli|kilo|mega)?watts$/, UCH=/^(changing units is multiplying by one|the conversion technique|the front-part technique)$/; let pgd=false;
-    const powerGate=()=>{ if(pgd) return; pgd=true; if(lw) lw(); let n=0; ST.forEach(s=>{ if(PWU.test(s.in)&&PWU.test(s.out)&&!s.xf&&!UCH.test(s.cite)){ s.mk=()=>null; s.shut='power to power'; n++; } }); CH.powerShut=n; };
+    const powerGate=()=>{ if(pgd) return; pgd=true; if(lw) lw(); let n=0; ST.forEach(s=>{ if(PWU.test(s.in)&&PWU.test(s.out)&&!s.xf&&!/^28·eng4\./.test(s.id)&&!UCH.test(s.cite)){ s.mk=()=>null; s.shut='power to power'; n++; } }); CH.powerShut=n; };
     CH.lawWeb=function(){ if(lw) lw(); build(); powerGate(); }; CH.numWeb={NU,WU,build,stash:c=>{ STASH=c||null; },SIFT:0.06,JUDGE:0.08,judges:JUDGE};
     const d0=trainDeal, w0=walk, c0=capOf; trainDeal=function(P){ CURP=P; build(); powerGate(); /* a web walk keeps its own budget: the chain dealer's deadline, which may be nearly spent by an old card dealt first, is set aside */ const dl=CH.dl; CH.dl=0; try{ if(!STASH&&!SIFT&&Math.random()<CH.numWeb.SIFT&&ST.some(s=>s.sift&&opn(s.step))){ SIFT=true; CH.huntMs=60; let D=null; try{ D=d0.apply(this,arguments); } finally{ SIFT=false; CH.huntMs=0; } if(D) return D; } if(!STASH&&!SIFT&&!JMODE&&Math.random()<CH.numWeb.JUDGE&&JUDGE.some(s=>opn(s.step))){ JMODE=true; let D=null; try{ D=d0.apply(this,arguments); } finally{ JMODE=false; } if(D) return D; } const t1=Date.now(), D1=d0.apply(this,arguments); if(D1||Date.now()-t1>150) return D1; /* where only bare numbers can start a walk (the lowest rungs), none is passed over */ CH.bareAll=1; try{ return d0.apply(this,arguments); } finally{ CH.bareAll=0; } } finally{ CH.dl=dl; } }; walk=function(q0,n,P){ CURP=P; build(); powerGate(); return w0.apply(this,arguments); }; capOf=function(src,P){ CURP=P; build(); /* how far a starting story can walk is asked of the plain web, with no ending forced */ const s0=STASH, f0=SIFT, j0=JMODE; STASH=null; SIFT=false; JMODE=false; try{ return c0.apply(this,arguments); } finally{ STASH=s0; SIFT=f0; JMODE=j0; } }; }
 }
 /* --- end number chains on the web --- */
+/* --- sample circuits, 2026-11-29 (Andrew 21:40Z) --- */
+{ const hide=(o,k,v)=>Object.defineProperty(o,k,{value:v,enumerable:false,writable:true}), qsb=(a,b)=>qa(a,qn(b)), pos=v=>v&&v.p>0, F=x=>typeof x==='number'?Q(x):x;
+  const W3=(y,list)=>{ const out=[]; list.concat([[qm(y,Q(2)),'the answer is counted twice'],[qd(y,Q(2)),'the answer is halved once too often'],[qm(y,Q(3)),'the answer is counted three times']]).forEach(z=>{ if(out.length<3&&pos(z[0])&&!qe(z[0],y)&&!out.some(o=>qe(o[0],z[0]))) out.push(z); }); return out; };
+  const WHO=['Joy','Evita','Sarah','Claire','Randy','Jean','Terry','Mike'], PL=['Astoria','Forks','Sequim','Port Townsend','La Push','Hoquiam','Skamokawa','Tacoma','Newport','The Dalles'];
+  const sv=(v,u)=>say({v:F(v),u}), fr=v=>v.q===1?''+v.p:v.p+'/'+v.q;
+  /* CKT(id, step, label, sets, story, units, stages): units[0] is the unit of the amount the story starts from (P.x0) */
+  const CKT=(id,step,label,sets,story,units,stages)=>{
+    SRC.push({id:id+'~s',step,u:units[0],label,law:id,ckt:1,mk:()=>{ const P=Object.assign({},pk(sets),{who:pk(WHO),at:pk(PL)}); return {v:F(P.x0),story:story(P),sub:{must:id,ckt:P,k:0,tag:null}}; }});
+    stages.forEach((g,k)=>ST.push({id:id+'~'+(k+1),step:g.step||step,in:units[k],out:units[k+1],cite:g.cite,law:id,ckt:1,
+      mk:q=>{ if(!q.sub||q.sub.must!==id||q.sub.k!==k) return null; const p={}; hide(p,'P',q.sub.ckt); hide(p,'sub',{must:k+1<stages.length?id:'~end of the circuit~',ckt:q.sub.ckt,k:k+1,tag:null}); return p; },
+      say:p=>g.say(p.P), f:(p,x)=>g.f(p.P,x), w:(p,x)=>W3(g.f(p.P,x),g.slips?g.slips(p.P,x):[])})); };
+
+  /* 1. a network given whole: R2 beside R3, the pair in a row with R1, across a battery */
+  CKT('ckt.network','7·phys2','a network of three resistors',[[6,3,4,12],[4,4,2,12],[12,6,2,18],[10,10,5,20],[6,3,4,24],[12,4,3,12],[20,5,6,30]].map(([b,c,a,V])=>({x0:b,b,c,a,V})),
+    P=>P.who+' builds a circuit at '+P.at+'. A battery of '+P.V+' volts feeds a resistor A of '+P.a+' ohms, and after it the current meets two roads side by side: a resistor B of '+P.b+' ohms and a resistor C of '+P.c+' ohms. The two roads join again and return to the battery.',
+    ['ohms','ohms','ohms','amps','amps','volts'],[
+    {cite:'in parallel, reciprocals add',say:P=>'that is resistor B. In that circuit B and C are side by side: find the resistance of the pair',f:(P,x)=>qi(qa(qi(x),Q(1,P.c))),slips:(P,x)=>[[qa(x,Q(P.c)),'the two are added, as if in a row'],[qa(qi(x),Q(1,P.c)),'the sum of the reciprocals is not turned back over']]},
+    {cite:'in series, resistances add',say:P=>'the pair stands in a row with resistor A: find the resistance of the whole circuit',f:(P,x)=>qa(x,Q(P.a)),slips:(P,x)=>[[qi(qa(qi(x),Q(1,P.a))),'the reciprocals are added, as if side by side'],[Q(P.a),'the pair is left out']]},
+    {cite:'the proportion law',say:P=>'the battery’s '+P.V+' volts are across the whole circuit: find the current the battery supplies',f:(P,x)=>qd(Q(P.V),x),slips:(P,x)=>[[qm(Q(P.V),x),'the voltage is multiplied by the resistance'],[qd(x,Q(P.V)),'the resistance is divided by the voltage']]},
+    {cite:'the two-roads technique',step:'7·phys2',say:P=>'that current meets the two roads; a current divides in the reverse ratio of the resistances: find the current in resistor B',f:(P,x)=>qm(x,Q(P.c,P.b+P.c)),slips:(P,x)=>[[qm(x,Q(P.b,P.b+P.c)),'the larger resistance is given the larger share'],[qd(x,Q(2)),'the current is split evenly']]},
+    {cite:'the proportion law',say:P=>'that current runs through resistor B: find the voltage across B',f:(P,x)=>qm(x,Q(P.b)),slips:(P,x)=>[[qd(x,Q(P.b)),'the current is divided by the resistance'],[qm(x,Q(P.c)),'the other road’s resistance is used']]}]);
+
+  /* 2. a flash: charge, energy, and the power of the burst */
+  CKT('ckt.flash','7·phys2','a flash and its capacitor',[[300,1,5000,1000],[200,1,1000,500],[100,1,500,1000],[400,1,2000,2000],[250,1,1250,500]].map(([V,a,b,t])=>({x0:V,V,C:Q(a,b),t})),
+    P=>P.who+' opens the flash of an old camera at '+P.at+'. A small charger lifts a capacitor of '+fr(P.C)+' of a farad to '+P.V+' volts. When the button is pressed, the capacitor empties through the flash tube in 1/'+P.t+' of a second.',
+    ['volts','coulombs','joules','watts'],[
+    {cite:'the capacitance technique',say:P=>'that is the voltage the capacitor is charged to. In that circuit, find the charge the capacitor holds',f:(P,x)=>qm(x,P.C),slips:(P,x)=>[[qd(x,P.C),'the voltage is divided by the capacitance'],[P.C,'the capacitance is given as the charge']]},
+    {cite:'the stored-energy technique',say:P=>'that charge went on against a voltage that rose evenly from 0 to '+P.V+' volts: find the energy the capacitor holds',f:(P,x)=>qd(qm(x,Q(P.V)),Q(2)),slips:(P,x)=>[[qm(x,Q(P.V)),'the whole of QV is taken, not half'],[qd(x,Q(2)),'the voltage is left out']]},
+    {cite:'power',step:'7·phys',say:P=>'that energy is handed to the flash tube in 1/'+P.t+' of a second: find the power of the burst',f:(P,x)=>qm(x,Q(P.t)),slips:(P,x)=>[[qd(x,Q(P.t)),'the energy is multiplied by the time'],[x,'the energy is given as the power']]}]);
+
+  /* 3. a relay worked through a resistor */
+  CKT('ckt.relay','7·eng3','a relay and its loop',[[100,20,12,20],[40,8,12,8],[50,10,12,10],[20,4,12,4],[30,10,20,4]].map(([c,r,V,n])=>({x0:c,c,r,V,pin:Q(1,n)})),
+    P=>P.who+' wires a relay at '+P.at+'. Its coil has a resistance of '+P.c+' ohms and it pulls in at '+fr(P.pin)+' of an amp. The coil stands in a row with a resistor of '+P.r+' ohms and a switch, across a battery of '+P.V+' volts. The relay’s contacts work a motor on a battery of its own.',
+    ['ohms','ohms','amps','volts','watts'],[
+    {cite:'in series, resistances add',step:'7·phys',say:P=>'that is the coil. In that circuit the coil and the resistor are in a row: find the resistance of the loop',f:(P,x)=>qa(x,Q(P.r)),slips:(P,x)=>[[qi(qa(qi(x),Q(1,P.r))),'the reciprocals are added, as if side by side'],[x,'the resistor is left out']]},
+    {cite:'the proportion law',step:'7·phys',say:P=>'the switch is closed and the battery’s '+P.V+' volts are across the loop: find the current in the coil',f:(P,x)=>qd(Q(P.V),x),slips:(P,x)=>[[qd(x,Q(P.V)),'the resistance is divided by the voltage'],[qd(Q(P.V),Q(P.c)),'the resistor is left out of the loop']]},
+    {cite:'the pull-in technique',say:P=>'that current runs through the coil’s own '+P.c+' ohms: find the voltage across the coil',f:(P,x)=>qm(x,Q(P.c)),slips:(P,x)=>[[qm(x,Q(P.r)),'the resistor’s share is given'],[Q(P.V),'the whole battery is taken to be across the coil']]},
+    {cite:'the contact-rating technique',say:P=>'the coil has that voltage across it and carries the loop’s current: find the power the coil takes',f:(P,x)=>qd(qm(x,x),Q(P.c)),slips:(P,x)=>[[qd(qm(Q(P.V),Q(P.V)),Q(P.c)),'the whole battery voltage is used'],[qd(x,Q(P.c)),'the current is given as the power']]}]);
+
+  /* 4. a transformer and its lamp */
+  CKT('ckt.xfmr','28·eng4','a transformer and a lamp',[[120,500,50,6],[240,1200,100,4],[120,400,100,10],[240,1000,50,3],[120,600,60,4]].map(([V,n1,n2,R])=>({x0:V,V,n1,n2,R})),
+    P=>P.who+' looks into a lamp supply at '+P.at+'. A swinging '+P.V+' volts feeds the primary of a transformer, which has '+P.n1.toLocaleString('en-US')+' turns. The secondary has '+P.n2+' turns and feeds a lamp of '+P.R+' ohms. Take it that nothing is lost in the transformer.',
+    ['volts','volts','amps','amps','watts'],[
+    {cite:'the turns technique',say:P=>'that is the voltage on the primary. In that circuit, find the voltage on the secondary',f:(P,x)=>qm(x,Q(P.n2,P.n1)),slips:(P,x)=>[[qm(x,Q(P.n1,P.n2)),'the turns ratio is turned over'],[x,'the voltage is taken to pass unchanged']]},
+    {cite:'the proportion law',step:'7·phys',say:P=>'that voltage is across the lamp: find the current in the lamp',f:(P,x)=>qd(x,Q(P.R)),slips:(P,x)=>[[qm(x,Q(P.R)),'the voltage is multiplied by the resistance'],[qd(Q(P.V),Q(P.R)),'the primary’s voltage is put across the lamp']]},
+    {cite:'the trade technique',say:P=>'the secondary delivers that current: find the current the primary draws',f:(P,x)=>qm(x,Q(P.n2,P.n1)),slips:(P,x)=>[[qm(x,Q(P.n1,P.n2)),'the current is stepped the same way as the voltage'],[x,'the current is taken to pass unchanged']]},
+    {cite:'power',step:'7·phys',say:P=>'the primary draws that current at '+P.V+' volts: find the power the supply gives',f:(P,x)=>qm(x,Q(P.V)),slips:(P,x)=>[[qm(x,qm(Q(P.V),Q(P.n2,P.n1))),'the secondary’s voltage is used with the primary’s current'],[qd(Q(P.V),x),'the voltage is divided by the current']]}]);
+
+  /* 5. a sensing part works a transistor */
+  CKT('ckt.sensor','39·eng2','a sensing part and a transistor',[[84,100],[42,100],[168,100],[42,50],[84,200],[21,50]].map(([x,b])=>({x0:x,b})),
+    P=>P.who+' builds an alarm at '+P.at+' on a 9 volt battery. A sensing part, whose resistance just now is '+P.x0+' kilohms, joins the battery to the base of a junction transistor, and the base holds near one diode drop, 0.6 volts. The transistor’s current gain β is '+P.b+'. Its collector is fed from the same battery through a load of 1/5 of a kilohm.',
+    ['kilohms','microamps','milliamps','volts'],[
+    {cite:'the base-resistor technique',say:P=>'that is the sensing part. In that circuit, the base current is the battery’s voltage less the drop, over that resistance: find the base current in microamps',f:(P,x)=>qd(Q(8400),x),slips:(P,x)=>[[qd(Q(9000),x),'the diode drop is not taken off'],[qd(Q(9600),x),'the drop is added where it is taken off']]},
+    {cite:'the current-gain technique',say:P=>'that current runs into the base: find the collector current in milliamps',f:(P,x)=>qm(x,Q(P.b,1000)),slips:(P,x)=>[[qd(x,Q(P.b)),'the base current is divided by the gain'],[qm(x,Q(P.b)),'the microamps are not turned into milliamps']]},
+    {cite:'the three-states technique',say:P=>'that current runs through the load of 1/5 of a kilohm: find the voltage at the collector',f:(P,x)=>qsb(Q(9),qd(x,Q(5))),slips:(P,x)=>[[qd(x,Q(5)),'the drop across the load is given, not what is left'],[qa(Q(9),qd(x,Q(5))),'the drop is added to the supply']]}]);
+
+  /* 6. a diode gate drives a transistor: from a regular circuit to a logic one */
+  CKT('ckt.gate','39·eng2','a diode gate and a transistor',[[5,38,100,5,2,5],[5,19,50,5,2,5],[9,78,100,9,1,2],[9,39,50,9,1,2],[5,76,200,5,2,5]].map(([v,rb,b,S,ra,rc])=>({x0:v,rb,b,S,R:Q(ra,rc)})),
+    P=>P.who+' joins two stages at '+P.at+'. An either gate made of two diodes and a resistor has one input at '+P.x0+' volts and the other at 0 volts, and a diode drops 0.6 volts. The gate’s output feeds the base of a junction transistor through '+P.rb+' kilohms, and the base holds near 0.6 volts. The transistor’s current gain β is '+P.b+', and its collector is fed from '+P.S+' volts through a load of '+fr(P.R)+' of a kilohm.',
+    ['volts','volts','milliamps','milliamps','milliwatts'],[
+    {cite:'the diode-gate technique',step:'39d',say:P=>'that is the higher input of the gate. In that circuit, find the gate’s output',f:(P,x)=>qsb(x,Q(3,5)),slips:(P,x)=>[[qa(x,Q(3,5)),'the drop is added where it is taken off'],[x,'the drop is left out']]},
+    {cite:'the base-resistor technique',say:P=>'that voltage feeds the base through '+P.rb+' kilohms: find the base current in milliamps',f:(P,x)=>qd(qsb(x,Q(3,5)),Q(P.rb)),slips:(P,x)=>[[qd(x,Q(P.rb)),'the base’s own drop is not taken off'],[qm(qsb(x,Q(3,5)),Q(P.rb)),'the difference is multiplied by the resistance']]},
+    {cite:'the current-gain technique',say:P=>'that current runs into the base: find the collector current in milliamps',f:(P,x)=>qm(x,Q(P.b)),slips:(P,x)=>[[qd(x,Q(P.b)),'the base current is divided by the gain'],[x,'the gain is left out']]},
+    {cite:'power',step:'7·phys',say:P=>'that current runs through the load of '+fr(P.R)+' of a kilohm: find the power the load takes',f:(P,x)=>qm(qm(x,x),P.R),slips:(P,x)=>[[qm(x,P.R),'the current is not squared'],[qd(qm(x,x),P.R),'the square of the current is divided by the resistance']]}]);
+
+  /* 7. a tube, a transformer and a loudspeaker */
+  CKT('ckt.tube','28·eng4','a tube and a loudspeaker',[[100,2,25,25,8],[200,2,20,20,8],[50,4,25,25,4],[100,5,16,20,8],[400,2,10,20,4]].map(([v,s,R,n,sp])=>({x0:v,s,R,n,sp})),
+    P=>P.who+' traces the last stage of an old radio at '+P.at+'. The signal moves the grid of a tube by '+P.x0+' millivolts. The tube’s steering slope is '+P.s+' milliamps for each volt, and its plate is fed through the primary of a transformer that acts as a load of '+P.R+' kilohms. The transformer’s turns stand as '+P.n+' to 1, primary to secondary, and the secondary feeds a loudspeaker of '+P.sp+' ohms.',
+    ['millivolts','microamps','volts','millivolts','milliamps'],[
+    {cite:'the grid-steer technique',step:'28·eng3',say:P=>'that is the change at the grid. In that circuit, each volt on the grid changes the plate current by the steering slope: find the change in plate current in microamps',f:(P,x)=>qm(x,Q(P.s)),slips:(P,x)=>[[qd(x,Q(P.s)),'the change is divided by the slope'],[qm(x,Q(P.s,1000)),'the answer is left in milliamps']]},
+    {cite:'the slope-gain technique',step:'28·eng3',say:P=>'that change in current runs through the load of '+P.R+' kilohms: find the change in voltage across the primary',f:(P,x)=>qm(x,Q(P.R,1000)),slips:(P,x)=>[[qm(x,Q(P.R)),'the microamps are not turned into milliamps'],[qd(x,Q(P.R*1000)),'the current is divided by the load']]},
+    {cite:'the turns technique',say:P=>'that voltage is on the primary: find the voltage on the secondary, in millivolts',f:(P,x)=>qm(x,Q(1000,P.n)),slips:(P,x)=>[[qm(x,Q(1000*P.n)),'the voltage is stepped up, not down'],[qm(x,Q(1000)),'the voltage is taken to pass unchanged']]},
+    {cite:'the proportion law',step:'7·phys',say:P=>'that voltage is across the loudspeaker’s '+P.sp+' ohms: find the current in the loudspeaker',f:(P,x)=>qd(x,Q(P.sp)),slips:(P,x)=>[[qm(x,Q(P.sp)),'the voltage is multiplied by the resistance'],[qd(x,Q(P.sp*1000)),'the millivolts are turned into volts twice']]}]);
+
+  /* 8. a timer */
+  CKT('ckt.timer','24·eng3','a stairway timer',[[100,10],[500,100],[50,10],[220,100],[20,100],[300,10]].map(([R,C])=>({x0:R,C})),
+    P=>P.who+' opens a stairway timer at '+P.at+'. A resistor of '+P.x0+' kilohms feeds a capacitor of '+P.C+' microfarads from the supply, and a comparer turns the lamp off when the capacitor reaches two thirds of the supply. Take ln 3 as 1.1.',
+    ['kilohms','milliseconds','milliseconds'],[
+    {cite:'the time-constant technique',say:P=>'that is the resistor. In that circuit a kilohm times a microfarad is a millisecond: find RC in milliseconds',f:(P,x)=>qm(x,Q(P.C)),slips:(P,x)=>[[qd(x,Q(P.C)),'the resistance is divided by the capacitance'],[qa(x,Q(P.C)),'the two are added']]},
+    {cite:'the one-wait technique',say:P=>'the capacitor starts empty and must reach two thirds of the supply, so the gap falls to a third: find the wait, RC ln 3',f:(P,x)=>qm(x,Q(11,10)),slips:(P,x)=>[[x,'the wait is taken as one RC'],[qm(x,Q(2,3)),'two thirds of RC is taken'],[qm(x,Q(3)),'RC is multiplied by 3, not by ln 3']]}]);
+}
+/* --- end sample circuits --- */
 /* ===== end SI front parts ===== */
 /* --- the dealer: walk the web from a source for exactly n links, never coming back to a unit already passed --- */
 const open=(st,P)=>openStep(st,P);
