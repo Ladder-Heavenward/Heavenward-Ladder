@@ -28916,6 +28916,10 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
   S('24·stat.raid','24·stat','bombers sent on the raid','a raid on a defended city',()=>{ const n=pk([240,300,360,480,600]), w=pk(WHO); return {v:Q(n),story:'In a war long past, a raid of '+n+' bombers is sent against a defended city, and '+w+' keeps the tally at '+AT()+'.'}; });
   T('24·stat.lost','24·stat','bombers sent on the raid','bombers lost on the raid','the steady-hazard technique',q=>{ const k=pk([10,12,20,24,30].filter(k=>isInt(qd(q.v,Q(k))))); return k?{k}:null; },p=>'the defences give each bomber a hazard of 1 in '+p.k+' of not coming back: find the losses to expect',
     (p,x)=>qd(x,Q(p.k)),(p,x)=>[[qd(x,Q(p.k/2)),'the hazard is counted twice, for the way out and the way back'],[qm(x,Q(p.k)),'the bombers are multiplied by the odds'],[qd(x,Q(p.k*2)),'the hazard is halved']]);
+  /* hero_add: rescue as a truck count */
+  S('10·logi.wings','10·logi','people waiting on the wings','an airliner down on a river',()=>{ const n=pk([120,150,180,240,300]), w=pk(WHO); return {v:Q(n),story:'An airliner has come down whole on the river near '+AT()+', and '+w+' counts '+n+' people standing on its wings.'}; });
+  T('10·logi.boats','10·logi','people waiting on the wings','boat trips','the truck-count technique',q=>{ const c=pk([5,6,8,10,12,15,20,25].filter(c=>isInt(qd(q.v,Q(c))))); return c?{c}:null; },p=>'each boat can take '+p.c+' people at a time: find the boat trips',
+    (p,x)=>qd(x,Q(p.c)),(p,x)=>[[qm(x,Q(p.c)),'the people are multiplied by the places in a boat'],[qa(qd(x,Q(p.c)),Q(1)),'a trip is added that no one needs'],[qd(x,Q(p.c*2)),'each boat is counted as two']]);
   const RARE={fixed:[0.1,0.7,3],marks:()=>'With an expected count up to 0.1, the chance of at least one is under 1 in 10. Past 0.7 it is more likely than not. From 3 up it is better than 19 in 20.'};
   /* each: after = the links a walk may end on; marks(W,R,B) = the three marks in order of danger; low = a small amount is the danger;
      load = complications that change the amount, lim = complications that move every mark; fact = the failure it is drawn from */
@@ -29333,6 +29337,17 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
     load:[['Then the escort fighters turn back early, and the hazard doubles.',H(2),'twice the losses']],
     lim:[['Then the training schools fall behind, and every mark is halved.',H(1,2)]],
     fact:'This is the lesson of the raid on Schweinfurt on 14 October 1943: 60 of the 291 bombers sent did not come back, and deep raids without escort fighters were stopped.'},
+   /* hero_add */
+   {id:'rescue',step:'10·logi',after:['10·logi.boats'],cite:'the truck-count technique',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'The boats near by can make '+W+' trips with ease before the cabin fills. They are rated for '+R+'. If '+B+' or more are needed, people are still on the wings when it goes under.',
+    load:[['Then the larger boats cannot come alongside, and each trip takes half as many people.',H(2),'twice the trips']],
+    lim:[['Then the aircraft is found to be settling faster, and every mark falls by a quarter.',H(3,4)]],
+    fact:'This is the lesson of the airliner that came down on the Hudson River on 15 January 2009 with both engines failed: all 155 aboard lived.'},
+   {id:'byford',step:'15·chem',after:['15·chem.hatch'],cite:'pressure',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
+    marks:(W,R,B)=>'The clamp that holds the hatch against the pressure inside is worked to no more than '+W+' kilonewtons. It is rated for '+R+'. It lets go at '+B+'.',
+    load:[['Then the divers work deeper, and the chamber is kept at twice the pressure.',H(2),'twice the push']],
+    lim:[['Then the clamp is found worn, and every mark falls by a quarter.',H(3,4)]],
+    fact:'This is the lesson of the Byford Dolphin in 1983: the chambers its divers lived in fell from 9 atmospheres to 1 at once, and four divers and one tender died.'},
    {id:'bankrun',step:'8·econ',after:['8·econ.rundays'],cite:'the steady-rate technique',a:[H(4,5),H(3,4)],k:[H(3,2),H(2)],
     marks:(W,R,B)=>'The bank holds '+W+' million dollars in cash. With what it can borrow overnight it can pay '+R+' million. Selling all it can sell in the time raises '+B+' million.',
     load:[['Then word spreads from phone to phone, and the withdrawals run at three times the rate.',H(3),'three times the sum']],lim:[],
