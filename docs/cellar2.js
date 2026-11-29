@@ -54,7 +54,7 @@ function crisis(box){ let D; try{ D=JSON.parse(box.getAttribute('data-cz')); }ca
   const s=box.querySelector('.cz-s'), v=box.querySelector('.cz-v'), d=box.querySelector('.cz-d');
   const upd=()=>{ const x=s.value/1000, z=x<ZW?0:x<ZR?1:x<ZF?2:3; box.setAttribute('data-z',z);
     v.innerHTML='Does the crisis happen? <b>'+['no (safe)','no (unlikely)','yes (likely)','yes (disaster)'][z]+'</b>';
-    [...ol.children].forEach((li,i)=>{ li.textContent=say(R[i],i,x); li.classList.toggle('cz-lit',z===3&&x>=start(i)-1e-9); li.classList.toggle('cz-strain',(z===1||z===2)&&i===0); });
+    [...ol.children].forEach((li,i)=>{ li.textContent=say(R[i],i,x); li.classList.toggle('cz-lit',z===3&&x>=start(i)-1e-9); li.classList.toggle('cz-act',!!R[i].act); li.classList.toggle('cz-strain',(z===1||z===2)&&i===0); });
     const atReal=Math.abs(x-real)<0.012;
     d.textContent=atReal?D.stood:z===0?'Here nothing gives. From where it stood, the amount had to come back this far.':z===1?'Past the working mark the first part is strained, and holds.':z===2?'Past the rated mark the first part is likely to give, and the rest still stands.':x<real?'Past the failing mark the first part gives, and the result spreads inward, link by link.':'Further than it went.'; };
   s.oninput=upd; box.querySelector('.cz-back').onclick=()=>{ s.value=Math.round(real*1000); upd(); }; s.value=Math.round(real*1000); upd(); }
