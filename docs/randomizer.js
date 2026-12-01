@@ -608,7 +608,7 @@ function countQ(P,used){
     const put=(id,n,dry)=>{ if(rate) return false; /* Phase W floor 2: a sharing sentence is the last of its story */
       const key=(id==='4f.plus'?'plus':id==='5b.minus'?'minus':id==='5c.over'?'over':'by')+(two&&id!=='4g.by'?'2':''); if(!B[key]||told[key]) return false;
       if(id==='5c.over'&&(!measured('5j')||n<2||E.v%n!==0||E.v/n<2)) return false; /* 'per' is 5j's word */ /* each sentence of the bank is told once in a story */
-      if(id==='4g.by'){ if(two||n<2) return false; } if(id==='5b.minus'&&(n<1||n>=E.v)) return false; if(id==='4f.plus'&&n<1) return false;
+      if(id==='4g.by'){ if(two||n<2) return false; if(!measured('4i')&&Math.abs(E.v)>12) return false; } if(id==='5b.minus'&&(n<1||n>=E.v)) return false; if(id==='4f.plus'&&n<1) return false;
       const N=apply(id,E,n); if(N.v>999) return false; if(dry) return true; told[key]=1; story.push(say(B,key,n)); steps.push({id,n}); nums.push(n); E=N; if(id==='4g.by') two=true; if(id==='5c.over') rate=two?B.per2:B.per; return true; };
     if(!lend&&c.kind==='add'&&!put('4f.plus',c.b)) continue;
     if(!lend&&c.kind==='times'&&!put('4g.by',c.b)) continue;
