@@ -42,6 +42,13 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 <section class="class step" data-step="40k1">
   <h2 class="sthead"><span class="stno">40k1</span>Loosen the Goal</h2>
   <p data-pid="1ea6d4">The loop: s ← 0; i ← 0; while i ≠ n: i ← i + 1; s ← s + i. The goal is s = n(n + 1)/2. Replace the n the loop works toward by the name it moves, i, and guess I: s = i(i + 1)/2.</p>
+  <pre class="lines" data-k="ember" data-label="this step: the loop from n = 4, with the guess beside it">
+i\allowbreak \text{: }\allowbreak \ 0, 1, 2, 3, 4 @@ at the top of each turn, and at the end
+s\allowbreak \text{: }\allowbreak \ 0, 1, 3, 6, 10 @@ the running total
+i(i + 1)/2\allowbreak \text{: }\allowbreak \ 0, 1, 3, 6, 10 @@ the guess, worked out for each i
+\htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{guess }}\allowbreak \htmlClass{new}{\text{fits }}\allowbreak \htmlClass{new}{\text{every }}\allowbreak \htmlClass{new}{\text{row }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{this }}\allowbreak \htmlClass{new}{\text{run}} \quad \blacksquare @@ a reason to try proving it, and not yet a proof
+</pre>
+  <p data-pid="fd52d9">The table is guesswork of the honest kind. It can sink a guess in one row, and it cannot prove one. The three duties do the proving.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -60,6 +67,11 @@ s + (i + 1) = (i + 1)(i + 2)/2 @@ back through i ← i + 1
 i(i + 1)/2 + (i + 1) = (i + 1)(i + 2)/2 @@ it follows from I: factor out i + 1
 \htmlClass{new}{\{I \wedge i \neq n\}\ \text{body}\ \{I\}} \quad \blacksquare @@ the turn keeps I
 </pre>
+  <pre class="lines" data-k="ember" data-label="this step: start and finish">
+\text{after }\allowbreak s \leftarrow 0;\ i \leftarrow 0\allowbreak \text{: }\allowbreak \ 0 = 0 \cdot 1/2 @@ start: I holds before the first test
+I \land \neg(i \neq n)\allowbreak \text{: }\allowbreak \ s = i(i + 1)/2\allowbreak \text{ and }\allowbreak i = n @@ what the while technique hands back (40g1)
+\htmlClass{new}{s = n(n + 1)/2} \quad \blacksquare @@ finish: put n for i, by the swap axiom (0c1)
+</pre>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -71,6 +83,14 @@ i(i + 1)/2 + (i + 1) = (i + 1)(i + 2)/2 @@ it follows from I: factor out i + 1
 <section class="class step" data-step="40k3">
   <h2 class="sthead"><span class="stno">40k3</span>The Falling Number</h2>
   <p data-pid="f4d4bf">n − i falls by 1 each turn. It is a whole number only while i ≤ n, so add i ≤ n to the invariant, and check the three duties again: it starts true, each turn keeps it because the test said i ≠ n, and it ends with i = n.</p>
+  <pre class="lines" data-k="ember" data-label="this step: the falling number">
+0 \leq n\allowbreak \text{: }\allowbreak \ i \leq n\allowbreak \text{ at }\allowbreak \text{the }\allowbreak \text{start} @@ i is 0, and n is a whole number
+i \leq n \land i \neq n\allowbreak \text{ give }\allowbreak i + 1 \leq n @@ less than, on whole numbers, is at least one less (4h)
+\text{so }\allowbreak \text{the }\allowbreak \text{body }\allowbreak \text{keeps }\allowbreak i \leq n @@ it is I’s second part
+n - (i + 1) = (n - i) - 1 @@ the measure falls by 1 each turn
+\htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{loop }}\allowbreak \htmlClass{new}{\text{stops }}\allowbreak \htmlClass{new}{\text{after }}\allowbreak \htmlClass{new}{\text{exactly }}\allowbreak \htmlClass{new}{n}\allowbreak \htmlClass{new}{\text{ turns}} \quad \blacksquare @@ a whole number that starts at n and falls by 1 (40e2)
+</pre>
+  <p data-pid="5da229">Without i ≤ n the proof has a hole, and the hole is real. Start the same loop with i above n, and i climbs away from n for ever.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -82,6 +102,13 @@ i(i + 1)/2 + (i + 1) = (i + 1)(i + 2)/2 @@ it follows from I: factor out i + 1
 <section class="class step" data-step="40k4">
   <h2 class="sthead"><span class="stno">40k4</span>When a Duty Fails</h2>
   <p data-pid="dd38db">A failed duty means the guess was too weak or too strong. Too weak, and the keep or finish duty fails: add what the turn needs, as i ≤ n was added. Too strong, and the start fails: drop what the start cannot give.</p>
+  <pre class="lines" data-k="ember" data-label="this step: three guesses that fail, and where">
+s \geq 0\allowbreak \text{: }\allowbreak \text{start }\allowbreak \text{holds, }\allowbreak \text{keep }\allowbreak \text{holds, }\allowbreak \text{finish }\allowbreak \text{fails} @@ too weak: s ≥ 0 and i = n do not give the goal
+s = n(n + 1)/2\allowbreak \text{: }\allowbreak \text{start }\allowbreak \text{fails} @@ too strong: at the start s is 0
+s = i^2\allowbreak \text{: }\allowbreak \text{start }\allowbreak \text{holds, }\allowbreak \text{keep }\allowbreak \text{fails} @@ wrong: back through the body it asks i² + i + 1 = (i + 1)², true only at i = 0
+\htmlClass{new}{\text{each }}\allowbreak \htmlClass{new}{\text{failed }}\allowbreak \htmlClass{new}{\text{duty }}\allowbreak \htmlClass{new}{\text{names }}\allowbreak \htmlClass{new}{\text{what }}\allowbreak \htmlClass{new}{\text{to }}\allowbreak \htmlClass{new}{\text{mend}} \quad \blacksquare @@ weak: add; strong: drop; wrong: guess again
+</pre>
+  <p data-pid="04bcac">A guess that passes all three duties is not the only one that would. It is enough that it is one.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">

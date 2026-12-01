@@ -43,6 +43,13 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <h2 class="sthead"><span class="stno">40f1</span>The Triple</h2>
   <p data-pid="3678e0"><span data-tex-inline="\{P\}\ c\ \{Q\}">{P} c {Q}</span> says: for every state in which P holds, if c runs and stops, then Q holds in the state after. It is an every around an if (<a href="r02c.html">2c10</a>). P is the condition before and Q the condition after. For example, <span data-tex-inline="\{x = 2\}\ x \leftarrow x + 1\ \{x = 3\}">{x = 2} x ← x + 1 {x = 3}</span>.</p>
   <p data-pid="e02242">The triple says nothing about whether c stops. Stopping is proved apart, by 40e’s measure.</p>
+  <pre class="lines" data-k="ember" data-label="this step: three triples, judged">
+\{x = 2\}\ x \leftarrow x + 1\ \{x = 4\}\allowbreak \text{: }\allowbreak \text{false} @@ the state x = 2 passes the condition before and ends with x = 3
+\{x = 2\}\ x \leftarrow x + 1\ \{x > 0\}\allowbreak \text{: }\allowbreak \text{true} @@ x ends at 3, and 3 &gt; 0
+\{x \neq x\}\ c\ \{Q\}\allowbreak \text{: }\allowbreak \text{true, }\allowbreak \text{for }\allowbreak \text{any }\allowbreak \text{c }\allowbreak \text{and }\allowbreak \text{Q} @@ no state passes the condition before, so the every has nothing to fail on
+\htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{triple }}\allowbreak \htmlClass{new}{\text{is }}\allowbreak \htmlClass{new}{\text{false }}\allowbreak \htmlClass{new}{\text{only }}\allowbreak \htmlClass{new}{\text{by }}\allowbreak \htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{state }}\allowbreak \htmlClass{new}{\text{that }}\allowbreak \htmlClass{new}{\text{passes }}\allowbreak \htmlClass{new}{\text{before, }}\allowbreak \htmlClass{new}{\text{stops, }}\allowbreak \htmlClass{new}{\text{and }}\allowbreak \htmlClass{new}{\text{fails }}\allowbreak \htmlClass{new}{\text{after}} \quad \blacksquare @@ an every around an if (2c10)
+</pre>
+  <p data-pid="0923d9">The third triple is true and worthless. A condition before that nothing passes promises nothing. A triple is worth as much as its condition before is wide and its condition after is narrow.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -55,6 +62,14 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <h2 class="sthead"><span class="stno">40f2</span>Assignment, Read Backwards</h2>
   <p data-pid="4ad34f">Backwards-assignment technique: <b><span data-tex-inline="\{Q[e/x]\}\ x \leftarrow e\ \{Q\}">{Q[e/x]} x ← e {Q}</span>, where Q[e/x] is Q with e put in every gap marked x.</b></p>
   <p data-pid="9dc736">The technique runs backwards because x after the step holds what e held before (40c2). So whatever Q says of x afterwards, Q[e/x] said of e beforehand. For example, to have y > 3 after y ← x + 1, have x + 1 > 3 before, which is x > 2.</p>
+  <pre class="lines" data-k="ember" data-label="this step: the backwards-assignment technique">
+\text{take }\allowbreak \text{a }\allowbreak \text{state }\allowbreak \text{where }\allowbreak Q[e/x]\allowbreak \text{ holds, }\allowbreak \text{and }\allowbreak \text{let }\allowbreak v\allowbreak \text{ be }\allowbreak \text{the }\allowbreak \text{value }\allowbreak \text{of }\allowbreak e\allowbreak \text{ there} @@ any state that passes the condition before
+\text{after }\allowbreak x \leftarrow e\allowbreak \text{: }\allowbreak \text{x }\allowbreak \text{holds }\allowbreak v\allowbreak \text{, }\allowbreak \text{and }\allowbreak \text{every }\allowbreak \text{other }\allowbreak \text{name }\allowbreak \text{holds }\allowbreak \text{what }\allowbreak \text{it }\allowbreak \text{held} @@ the assignment technique (40c2)
+Q\allowbreak \text{, }\allowbreak \text{read }\allowbreak \text{in }\allowbreak \text{the }\allowbreak \text{state }\allowbreak \text{after, }\allowbreak \text{reads }\allowbreak \text{x }\allowbreak \text{as }\allowbreak v\allowbreak \text{ and }\allowbreak \text{every }\allowbreak \text{other }\allowbreak \text{name }\allowbreak \text{as }\allowbreak \text{before} @@ what the step did
+\text{that }\allowbreak \text{is }\allowbreak \text{what }\allowbreak Q[e/x]\allowbreak \text{ read }\allowbreak \text{in }\allowbreak \text{the }\allowbreak \text{state }\allowbreak \text{before} @@ e stood where x stands, and e was worth v
+\htmlClass{new}{Q}\allowbreak \htmlClass{new}{\text{ holds }}\allowbreak \htmlClass{new}{\text{after}} \quad \blacksquare @@ same reading, so same truth
+</pre>
+  <p data-pid="31a041">Two more, worked from the end. For {?} x ← x + 1 {x = 3}, put x + 1 for x in x = 3: the condition before is x + 1 = 3, which is x = 2. For {?} x ← 0 {x = 0}, the condition before is 0 = 0, which every state passes: the step x ← 0 makes x = 0 from any start.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -68,6 +83,31 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="1807af">Sequence technique: <b>from {P} c₁ {R} and {R} c₂ {Q}, write {P} c₁; c₂ {Q}.</b></p>
   <p data-pid="e24b59">Choice technique: <b>from {P ∧ B} c₁ {Q} and {P ∧ ¬B} c₂ {Q}, write {P} if B then c₁ else c₂ {Q}.</b></p>
   <p data-pid="ef6d5d">The first chains two promises through the middle condition R, as 1d chains ifs. The second is reason by cases (<a href="r01c.html">1c7</a>): B holds or it does not, and the branch technique of 40b1 runs the right one.</p>
+  <pre class="lines" data-k="ember" data-label="this step: the sequence technique">
+\text{take }\allowbreak \text{a }\allowbreak \text{state }\allowbreak \text{where }\allowbreak P\allowbreak \text{ holds, }\allowbreak \text{and }\allowbreak \text{say }\allowbreak c_1; c_2\allowbreak \text{ runs }\allowbreak \text{and }\allowbreak \text{stops} @@ so each part stops
+\text{after }\allowbreak c_1\allowbreak \text{, }\allowbreak R\allowbreak \text{ holds} @@ the first triple
+\text{after }\allowbreak c_2\allowbreak \text{, }\allowbreak \text{run }\allowbreak \text{from }\allowbreak \text{there, }\allowbreak Q\allowbreak \text{ holds} @@ the second triple, started where R holds
+\htmlClass{new}{\{P\}\ c_1; c_2\ \{Q\}} \quad \blacksquare @@ for every state that passes P
+</pre>
+  <pre class="lines" data-k="ember" data-label="this step: the choice technique">
+\text{take }\allowbreak \text{a }\allowbreak \text{state }\allowbreak \text{where }\allowbreak P\allowbreak \text{ holds; }\allowbreak B \lor \neg B\allowbreak \text{ there} @@ the test is true or it is not
+B\allowbreak \text{: }\allowbreak P \land B\allowbreak \text{ holds }\allowbreak \text{and }\allowbreak c_1\allowbreak \text{ runs, }\allowbreak \text{so }\allowbreak Q\allowbreak \text{ after} @@ the first triple, and the branch technique (40b1)
+\neg B\allowbreak \text{: }\allowbreak P \land \neg B\allowbreak \text{ holds }\allowbreak \text{and }\allowbreak c_2\allowbreak \text{ runs, }\allowbreak \text{so }\allowbreak Q\allowbreak \text{ after} @@ the second triple
+\htmlClass{new}{\{P\}}\allowbreak \htmlClass{new}{\text{ if }}\allowbreak \htmlClass{new}{B}\allowbreak \htmlClass{new}{\text{ then }}\allowbreak \htmlClass{new}{c_1}\allowbreak \htmlClass{new}{\text{ else }}\allowbreak \htmlClass{new}{c_2\ \{Q\}} \quad \blacksquare @@ reason by cases (1c7)
+</pre>
+  <p data-pid="68bc9e">A row of two steps, worked from the end. The goal is {x = 1} x ← x + 1; y ← 2x {y = 4}.</p>
+  <pre class="lines" data-k="ember" data-label="this step: a row, from the end">
+\{2x = 4\}\ y \leftarrow 2x\ \{y = 4\} @@ backwards-assignment (40f2) on the last step
+\{2(x + 1) = 4\}\ x \leftarrow x + 1\ \{2x = 4\} @@ backwards-assignment on the first step, with 2x = 4 as its goal
+2(x + 1) = 4\allowbreak \text{ is }\allowbreak x = 1 @@ rung 5’s solving
+\htmlClass{new}{\{x = 1\}\ x \leftarrow x + 1;\ y \leftarrow 2x\ \{y = 4\}} \quad \blacksquare @@ sequence, with 2x = 4 in the middle
+</pre>
+  <p data-pid="90f7ad">And a choice. The goal is that m ends no smaller than x and no smaller than y.</p>
+  <pre class="lines" data-k="ember" data-label="this step: a choice, both branches">
+\{x \geq y\}\ m \leftarrow x\ \{m \geq x \land m \geq y\} @@ backwards: x ≥ x ∧ x ≥ y, which x ≥ y gives
+\{\neg(x \geq y)\}\ m \leftarrow y\ \{m \geq x \land m \geq y\} @@ backwards: y ≥ x ∧ y ≥ y, which y &gt; x gives
+\htmlClass{new}{\{\top\}}\allowbreak \htmlClass{new}{\text{ if }}\allowbreak \htmlClass{new}{x \geq y}\allowbreak \htmlClass{new}{\text{ then }}\allowbreak \htmlClass{new}{m \leftarrow x}\allowbreak \htmlClass{new}{\text{ else }}\allowbreak \htmlClass{new}{m \leftarrow y\ \{m \geq x \land m \geq y\}} \quad \blacksquare @@ choice, from any start at all
+</pre>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -80,6 +120,14 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <h2 class="sthead"><span class="stno">40f4</span>Stronger Before, Weaker After</h2>
   <p data-pid="38c81d">Consequence technique: <b>if P′ ⇒ P, {P} c {Q} and Q ⇒ Q′, then {P′} c {Q′}.</b></p>
 <div class="eqline c6 lsyn" data-was="03e837" data-tex="\begin{aligned}&amp;\{x + 1 &gt; 3\}\ y \leftarrow x + 1\ \{y &gt; 3\}\\ &amp;\qquad\text{(backwards-assignment, 40f2)}\\ &amp;x &gt; 5 \Rightarrow x + 1 &gt; 3\\ &amp;\{x &gt; 5\}\ y \leftarrow x + 1\ \{y &gt; 3\}\\ &amp;\qquad\text{(consequence)}\\ &amp;\text{a stronger start, a weaker end}:\\ &amp;\qquad\text{always allowed}\end{aligned}"></div>
+  <pre class="lines" data-k="ember" data-label="this step: the consequence technique">
+\text{take }\allowbreak \text{a }\allowbreak \text{state }\allowbreak \text{where }\allowbreak P′\allowbreak \text{ holds} @@ any state that passes the new condition before
+P\allowbreak \text{ holds }\allowbreak \text{there} @@ carry the if P′ ⇒ P through (1d)
+\text{if }\allowbreak c\allowbreak \text{ runs }\allowbreak \text{and }\allowbreak \text{stops, }\allowbreak Q\allowbreak \text{ holds }\allowbreak \text{after} @@ the triple {P} c {Q}
+Q′\allowbreak \text{ holds }\allowbreak \text{after} @@ carry Q ⇒ Q′ through
+\htmlClass{new}{\{P′\}\ c\ \{Q′\}} \quad \blacksquare @@ for every such state
+</pre>
+  <p data-pid="ec37b4">Consequence is the joint between the techniques for shapes and plain arithmetic. Backwards-assignment hands back a condition such as 2(x + 1) = 4. Consequence is what lets it be read as x = 1.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">

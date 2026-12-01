@@ -43,6 +43,13 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <h2 class="sthead"><span class="stno">40i1</span>A List Is Empty or a Number in Front of a List</h2>
   <p data-pid="2bcd02">The lists of numbers are the smallest set that holds the empty list and holds h in front of t whenever it holds t (<a href="r04b.html">4b</a>). A tree is empty, or a node holding a number with two trees below it.</p>
   <p data-pid="72afd3">Smallest means every list is built in finitely many steps from the empty list. No list holds itself.</p>
+  <pre class="lines" data-k="ember" data-label="this step: the list 3, 1, 4, built">
+\text{empty} @@ the start
+4\allowbreak \text{ in }\allowbreak \text{front }\allowbreak \text{of }\allowbreak \text{empty} @@ one build
+1\allowbreak \text{ in }\allowbreak \text{front }\allowbreak \text{of }\allowbreak \text{(}\allowbreak 4\allowbreak \text{ in }\allowbreak \text{front }\allowbreak \text{of }\allowbreak \text{empty)} @@ two
+\htmlClass{new}{3}\allowbreak \htmlClass{new}{\text{ in }}\allowbreak \htmlClass{new}{\text{front }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{(}}\allowbreak \htmlClass{new}{1}\allowbreak \htmlClass{new}{\text{ in }}\allowbreak \htmlClass{new}{\text{front }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{(}}\allowbreak \htmlClass{new}{4}\allowbreak \htmlClass{new}{\text{ in }}\allowbreak \htmlClass{new}{\text{front }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{empty))}} \quad \blacksquare @@ three builds: the list 3, 1, 4
+</pre>
+  <p data-pid="4e3e41">A list is built from the back. Its front number h went on last, and the rest, t, is a list that was already there. For a tree: the node 5 over an empty tree on one side and, on the other, the node 7 over two empty trees.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -54,6 +61,19 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 <section class="class step" data-step="40i2">
   <h2 class="sthead"><span class="stno">40i2</span>Functions That Follow the Shape</h2>
   <p data-pid="680aa9">length(empty) = 0, and length(h in front of t) = 1 + length(t). The function has one line for each way a list is built, and each call is on a part. The size falls, so by 40e2 every call stops.</p>
+  <pre class="lines" data-k="ember" data-label="this step: length, on the list 3, 1, 4">
+\text{length}\allowbreak (3, 1, 4) = 1 +\allowbreak \text{ length}\allowbreak (1, 4) @@ the line for a number in front
+= 1 + (1 +\allowbreak \text{ length}\allowbreak (4)) @@ again
+= 1 + (1 + (1 +\allowbreak \text{ length(empty)}\allowbreak )) @@ again
+\htmlClass{new}{= 1 + (1 + (1 + 0)) = 3} \quad \blacksquare @@ the line for empty
+</pre>
+  <p data-pid="2a5dda">Two more functions of the same build. total(empty) = 0, and total(h in front of t) = h + total(t). append(empty, t) = t, and append(h in front of s, t) = h in front of append(s, t). Each has one line for empty and one for a number in front, and each calls itself on the part.</p>
+  <pre class="lines" data-k="ember" data-label="this step: no list is its own part">
+\text{suppose }\allowbreak s\allowbreak \text{ is }\allowbreak h\allowbreak \text{ in }\allowbreak \text{front }\allowbreak \text{of }\allowbreak s @@ to refute it
+\text{length}\allowbreak (s) = 1 +\allowbreak \text{ length}\allowbreak (s) @@ the line for a number in front
+\bot @@ no number is its own next (rung 4)
+\htmlClass{new}{\text{no }}\allowbreak \htmlClass{new}{\text{list }}\allowbreak \htmlClass{new}{\text{is }}\allowbreak \htmlClass{new}{h}\allowbreak \htmlClass{new}{\text{ in }}\allowbreak \htmlClass{new}{\text{front }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{itself}} \quad \blacksquare @@ refute
+</pre>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -67,6 +87,16 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="3b6bcf">Shape-induction technique: <b>if a claim holds of the empty list, and holds of h in front of t whenever it holds of t, then it holds of every list.</b></p>
   <p data-pid="23bc44">The set of lists with the claim holds the empty list and is closed under putting in front. The lists are the smallest such set, so all of them have the claim.</p>
 <div class="eqline c6 lsyn" data-was="0dd6e9" data-tex="\begin{aligned}&amp;\text{append}(s, t):\ s \text{ before } t\\ &amp;\text{length}(\text{append}(s, t))\\ &amp;\qquad = \text{length}(s) + \text{length}(t)\\ &amp;\text{shape-induction on } s\\ &amp;\text{empty}:\ \text{both sides are length}(t)\\ &amp;h \text{ in front of } s:\ \text{both sides gain } 1\end{aligned}"></div>
+  <pre class="lines" data-k="ember" data-label="this step: the length of an append">
+\text{claim }\allowbreak \text{of }\allowbreak s\allowbreak \text{: }\allowbreak \text{for }\allowbreak \text{every }\allowbreak t\allowbreak \text{, }\allowbreak \text{length(append}\allowbreak (s, t)) =\allowbreak \text{ length}\allowbreak (s) +\allowbreak \text{ length}\allowbreak (t) @@ the claim
+\text{length(append(empty, }\allowbreak t)) =\allowbreak \text{ length}\allowbreak (t) = 0 +\allowbreak \text{ length}\allowbreak (t) @@ empty: append’s first line, then length’s
+\text{suppose }\allowbreak \text{the }\allowbreak \text{claim }\allowbreak \text{of }\allowbreak s @@ the hypothesis, for the part
+\text{length(append(}\allowbreak h\allowbreak \text{ in }\allowbreak \text{front }\allowbreak \text{of }\allowbreak s, t)) = 1 +\allowbreak \text{ length(append}\allowbreak (s, t)) @@ append’s second line, then length’s
+= 1 +\allowbreak \text{ length}\allowbreak (s) +\allowbreak \text{ length}\allowbreak (t) @@ the hypothesis
+=\allowbreak \text{ length(}\allowbreak h\allowbreak \text{ in }\allowbreak \text{front }\allowbreak \text{of }\allowbreak s) +\allowbreak \text{ length}\allowbreak (t) @@ length’s second line, backwards
+\htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{claim }}\allowbreak \htmlClass{new}{\text{holds }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{every }}\allowbreak \htmlClass{new}{\text{list }}\allowbreak \htmlClass{new}{s} \quad \blacksquare @@ shape-induction
+</pre>
+  <p data-pid="73db22">The proof has append’s shape: two cases, and the hypothesis used exactly where append calls itself. That is why the induction runs on s and not on t. append never takes t apart.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -78,6 +108,19 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 <section class="class step" data-step="40i4">
   <h2 class="sthead"><span class="stno">40i4</span>Trees, Twice Over</h2>
 <div class="eqline c6 lsyn" data-was="689647" data-tex="\begin{aligned}&amp;n \text{ nodes}:\ n + 1 \text{ empty places below}\\ &amp;\text{empty tree}:\ 0 \text{ nodes},\ 1 \text{ place}\\ &amp;\text{a node over } n_1 \text{ and } n_2:\\ &amp;\qquad n_1 + n_2 + 1 \text{ nodes},\\ &amp;\qquad (n_1 + 1) + (n_2 + 1) \text{ places}\\ &amp;\text{shape-induction},\\ &amp;\qquad\text{two parts in the step}\end{aligned}"></div>
+  <pre class="lines" data-k="ember" data-label="this step: the tree with nodes 5 and 7">
+\text{the }\allowbreak \text{node }\allowbreak 7\allowbreak \text{ over }\allowbreak \text{two }\allowbreak \text{empty }\allowbreak \text{trees: }\allowbreak 1\allowbreak \text{ node, }\allowbreak 2\allowbreak \text{ places} @@ 0 + 0 + 1 and 1 + 1
+\text{the }\allowbreak \text{node }\allowbreak 5\allowbreak \text{ over }\allowbreak \text{an }\allowbreak \text{empty }\allowbreak \text{tree }\allowbreak \text{and }\allowbreak \text{that }\allowbreak \text{tree: }\allowbreak 2\allowbreak \text{ nodes, }\allowbreak 3\allowbreak \text{ places} @@ 0 + 1 + 1 and 1 + 2
+\htmlClass{new}{\text{places }}\allowbreak \htmlClass{new}{=}\allowbreak \htmlClass{new}{\text{ nodes }}\allowbreak \htmlClass{new}{+ 1}\allowbreak \htmlClass{new}{\text{, }}\allowbreak \htmlClass{new}{\text{both }}\allowbreak \htmlClass{new}{\text{times}} \quad \blacksquare @@ as claimed
+</pre>
+  <pre class="lines" data-k="ember" data-label="this step: places are nodes and one more">
+\text{the }\allowbreak \text{empty }\allowbreak \text{tree: }\allowbreak 0\allowbreak \text{ nodes, }\allowbreak 1\allowbreak \text{ place, }\allowbreak \text{and }\allowbreak 1 = 0 + 1 @@ the start case
+\text{suppose }\allowbreak \text{the }\allowbreak \text{two }\allowbreak \text{trees }\allowbreak \text{below }\allowbreak \text{have }\allowbreak n_1\allowbreak \text{ and }\allowbreak n_2\allowbreak \text{ nodes, }\allowbreak \text{and }\allowbreak n_1 + 1\allowbreak \text{ and }\allowbreak n_2 + 1\allowbreak \text{ places} @@ the hypothesis, for both parts
+\text{nodes: }\allowbreak n_1 + n_2 + 1 @@ the new node counts once
+\text{places: }\allowbreak (n_1 + 1) + (n_2 + 1) = (n_1 + n_2 + 1) + 1 @@ the new node fills its place and offers the places below
+\htmlClass{new}{\text{every }}\allowbreak \htmlClass{new}{\text{tree }}\allowbreak \htmlClass{new}{\text{has }}\allowbreak \htmlClass{new}{\text{one }}\allowbreak \htmlClass{new}{\text{more }}\allowbreak \htmlClass{new}{\text{place }}\allowbreak \htmlClass{new}{\text{than }}\allowbreak \htmlClass{new}{\text{nodes}} \quad \blacksquare @@ shape-induction, for trees
+</pre>
+  <p data-pid="0a9ca6">For trees the smallest-set argument of 40i3 is the same, with “a node over two trees” in place of “a number in front of a list”. A build with two parts gives a hypothesis with two parts.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">

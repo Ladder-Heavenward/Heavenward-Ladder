@@ -45,11 +45,11 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="a6b858">So the function is written once, and each call returns to its own caller, because each call left its own way back on top of the pile.</p>
   <p data-pid="eb0e6b">Say f sits in cells 50 to 59, with RET in cell 59, and the main program calls it from cell 2 and again from cell 7.</p>
   <pre class="lines" data-k="ember" data-label="this step: one function, two callers">
-2\allowbreak \text{: }\allowbreak \text{CALL }\allowbreak \text{f } @@ the pile holds 3; the counter takes 50
-59\allowbreak \text{: }\allowbreak \text{RET } @@ the pile is empty; the counter takes 3
-7\allowbreak \text{: }\allowbreak \text{CALL }\allowbreak \text{f } @@ the pile holds 8; the counter takes 50
-59\allowbreak \text{: }\allowbreak \text{RET } @@ the pile is empty; the counter takes 8
-\htmlClass{new}{\text{one }}\allowbreak \htmlClass{new}{\text{copy }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{f, }}\allowbreak \htmlClass{new}{\text{two }}\allowbreak \htmlClass{new}{\text{ways }}\allowbreak \htmlClass{new}{\text{home }} \quad \blacksquare @@ the way back is kept by the caller’s CALL, not written in f
+2\allowbreak \text{: }\allowbreak \text{CALL }\allowbreak \text{f} @@ the pile holds 3; the counter takes 50
+59\allowbreak \text{: }\allowbreak \text{RET} @@ the pile is empty; the counter takes 3
+7\allowbreak \text{: }\allowbreak \text{CALL }\allowbreak \text{f} @@ the pile holds 8; the counter takes 50
+59\allowbreak \text{: }\allowbreak \text{RET} @@ the pile is empty; the counter takes 8
+\htmlClass{new}{\text{one }}\allowbreak \htmlClass{new}{\text{copy }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{f, }}\allowbreak \htmlClass{new}{\text{two }}\allowbreak \htmlClass{new}{\text{ways }}\allowbreak \htmlClass{new}{\text{home}} \quad \blacksquare @@ the way back is kept by the caller’s CALL, not written in f
 </pre>
   <p data-pid="15cbde">The line RET is the same number both times. What differs is what the pile holds when the run reaches it.</p>
   <section class="sayback">
@@ -65,10 +65,10 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="610945">Calls nest: f calls g, and g returns before f does. <b>Returns come in the reverse order of the calls</b>, because a call cannot return until every call it made has returned. That is a pile’s order, last in and first out (<a href="r39n.html">39n1</a>).</p>
   <p data-pid="dbf632">With a single cell for the way back, g’s call would overwrite f’s, and f would never get home.</p>
   <pre class="lines" data-k="ember" data-label="this step: returns reverse calls">
-\text{f }\allowbreak \text{calls }\allowbreak \text{g: }\allowbreak \text{g’s }\allowbreak \text{way }\allowbreak \text{back }\allowbreak \text{goes }\allowbreak \text{on }\allowbreak \text{top }\allowbreak \text{of }\allowbreak \text{f’s } @@ CALL puts on top
-\text{RET }\allowbreak \text{takes }\allowbreak \text{the }\allowbreak \text{top }\allowbreak \text{address, }\allowbreak \text{and }\allowbreak \text{only }\allowbreak \text{the }\allowbreak \text{top } @@ a pile gives up only its top (39n1)
-\text{f’s }\allowbreak \text{way }\allowbreak \text{back }\allowbreak \text{is }\allowbreak \text{on }\allowbreak \text{top }\allowbreak \text{only }\allowbreak \text{after }\allowbreak \text{g’s }\allowbreak \text{is }\allowbreak \text{taken }\allowbreak \text{off } @@ last in, first out
-\htmlClass{new}{\text{g }}\allowbreak \htmlClass{new}{\text{returns }}\allowbreak \htmlClass{new}{\text{before }}\allowbreak \htmlClass{new}{\text{f }} \quad \blacksquare @@ for any two calls, one inside the other
+\text{f }\allowbreak \text{calls }\allowbreak \text{g: }\allowbreak \text{g’s }\allowbreak \text{way }\allowbreak \text{back }\allowbreak \text{goes }\allowbreak \text{on }\allowbreak \text{top }\allowbreak \text{of }\allowbreak \text{f’s} @@ CALL puts on top
+\text{RET }\allowbreak \text{takes }\allowbreak \text{the }\allowbreak \text{top }\allowbreak \text{address, }\allowbreak \text{and }\allowbreak \text{only }\allowbreak \text{the }\allowbreak \text{top} @@ a pile gives up only its top (39n1)
+\text{f’s }\allowbreak \text{way }\allowbreak \text{back }\allowbreak \text{is }\allowbreak \text{on }\allowbreak \text{top }\allowbreak \text{only }\allowbreak \text{after }\allowbreak \text{g’s }\allowbreak \text{is }\allowbreak \text{taken }\allowbreak \text{off} @@ last in, first out
+\htmlClass{new}{\text{g }}\allowbreak \htmlClass{new}{\text{returns }}\allowbreak \htmlClass{new}{\text{before }}\allowbreak \htmlClass{new}{\text{f}} \quad \blacksquare @@ for any two calls, one inside the other
 </pre>
   <pre class="lines" data-k="ember" data-label="this step: one cell for the way back">
 \text{main, }\allowbreak \text{at }\allowbreak 2\allowbreak \text{, }\allowbreak \text{calls }\allowbreak \text{f: }\allowbreak \text{the }\allowbreak \text{cell }\allowbreak \text{holds }\allowbreak 3 @@ f’s way back
@@ -94,9 +94,9 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{fact}(3) = 6} \quad \blacksquare @@ the pile is empty again
 </pre>
   <pre class="lines" data-k="ember" data-label="this step: fact(3), with the waiting written out">
-\text{fact }\allowbreak (3) = 3 \cdot\allowbreak \text{fact }\allowbreak (2) @@ fact(3) waits
-= 3 \cdot (2 \cdot\allowbreak \text{fact }\allowbreak (1)) @@ fact(2) waits
-= 3 \cdot (2 \cdot (1 \cdot\allowbreak \text{fact }\allowbreak (0))) @@ fact(1) waits
+\text{fact}\allowbreak (3) = 3 \cdot\allowbreak \text{ fact}\allowbreak (2) @@ fact(3) waits
+= 3 \cdot (2 \cdot\allowbreak \text{ fact}\allowbreak (1)) @@ fact(2) waits
+= 3 \cdot (2 \cdot (1 \cdot\allowbreak \text{ fact}\allowbreak (0))) @@ fact(1) waits
 = 3 \cdot (2 \cdot (1 \cdot 1)) @@ the start case answers
 \htmlClass{new}{= 6} \quad \blacksquare @@ three multiplications, one at each return
 </pre>
@@ -114,17 +114,17 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="9e728b">Each call of fact has its own n: 3, then 2, then 1, then 0. If they shared one cell, fact(2) would overwrite the 3 that fact(3) still needs. So each call puts its names on the pile beside its way back, and a return takes them off.</p>
   <p data-pid="184abf">Own-names technique: <b>a call’s names live on the pile with its way back, so a call changes no name of any call that is waiting for it.</b></p>
   <pre class="lines" data-k="ember" data-label="this step: the own-names technique">
-\text{a }\allowbreak \text{call }\allowbreak \text{puts }\allowbreak \text{its }\allowbreak \text{way }\allowbreak \text{back }\allowbreak \text{and }\allowbreak \text{its }\allowbreak \text{names }\allowbreak \text{on }\allowbreak \text{top }\allowbreak \text{of }\allowbreak \text{the }\allowbreak \text{pile } @@ its own part of the pile
-\text{a }\allowbreak \text{waiting }\allowbreak \text{call’s }\allowbreak \text{part }\allowbreak \text{lies }\allowbreak \text{below }\allowbreak \text{the }\allowbreak \text{top } @@ it was put on earlier
-\text{putting }\allowbreak \text{on }\allowbreak \text{and }\allowbreak \text{taking }\allowbreak \text{off }\allowbreak \text{touch }\allowbreak \text{only }\allowbreak \text{the }\allowbreak \text{top } @@ 39n1
-\text{before }\allowbreak \text{RET, }\allowbreak \text{a }\allowbreak \text{call }\allowbreak \text{takes }\allowbreak \text{off }\allowbreak \text{exactly }\allowbreak \text{what }\allowbreak \text{it }\allowbreak \text{put }\allowbreak \text{on } @@ so the pile below is as the call found it
-\htmlClass{new}{\text{no }}\allowbreak \htmlClass{new}{\text{name }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{waiting }}\allowbreak \htmlClass{new}{\text{call }}\allowbreak \htmlClass{new}{\text{changes }} \quad \blacksquare @@ whatever the call did
+\text{a }\allowbreak \text{call }\allowbreak \text{puts }\allowbreak \text{its }\allowbreak \text{way }\allowbreak \text{back }\allowbreak \text{and }\allowbreak \text{its }\allowbreak \text{names }\allowbreak \text{on }\allowbreak \text{top }\allowbreak \text{of }\allowbreak \text{the }\allowbreak \text{pile} @@ its own part of the pile
+\text{a }\allowbreak \text{waiting }\allowbreak \text{call’s }\allowbreak \text{part }\allowbreak \text{lies }\allowbreak \text{below }\allowbreak \text{the }\allowbreak \text{top} @@ it was put on earlier
+\text{putting }\allowbreak \text{on }\allowbreak \text{and }\allowbreak \text{taking }\allowbreak \text{off }\allowbreak \text{touch }\allowbreak \text{only }\allowbreak \text{the }\allowbreak \text{top} @@ 39n1
+\text{before }\allowbreak \text{RET, }\allowbreak \text{a }\allowbreak \text{call }\allowbreak \text{takes }\allowbreak \text{off }\allowbreak \text{exactly }\allowbreak \text{what }\allowbreak \text{it }\allowbreak \text{put }\allowbreak \text{on} @@ so the pile below is as the call found it
+\htmlClass{new}{\text{no }}\allowbreak \htmlClass{new}{\text{name }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{waiting }}\allowbreak \htmlClass{new}{\text{call }}\allowbreak \htmlClass{new}{\text{changes}} \quad \blacksquare @@ whatever the call did
 </pre>
   <pre class="lines" data-k="ember" data-label="this step: fact(2), with one shared n">
-\text{fact }\allowbreak (2)\allowbreak \text{sets }\allowbreak \text{n }\allowbreak \text{to }\allowbreak 2\allowbreak \text{and }\allowbreak \text{calls; }\allowbreak \text{n }\allowbreak \text{becomes }\allowbreak 1\allowbreak \text{, }\allowbreak \text{then }\allowbreak 0 @@ each call writes the one cell
-\text{fact }\allowbreak (0)\allowbreak \text{gives }\allowbreak 1 @@ the start case
-\text{fact }\allowbreak (1)\allowbreak \text{gives }\allowbreak n \cdot 1\allowbreak \text{, }\allowbreak \text{and }\allowbreak \text{n }\allowbreak \text{is }\allowbreak \text{now }\allowbreak 0\allowbreak \text{: }\allowbreak \text{it }\allowbreak \text{gives }\allowbreak 0 @@ its 1 was written over
-\htmlClass{new}{\text{fact }}\allowbreak \htmlClass{new}{(2)}\allowbreak \htmlClass{new}{\text{gives }}\allowbreak \htmlClass{new}{n \cdot 0 = 0} \quad \blacksquare @@ wrong: 2! is 2
+\text{fact}\allowbreak (2)\allowbreak \text{ sets }\allowbreak \text{n }\allowbreak \text{to }\allowbreak 2\allowbreak \text{ and }\allowbreak \text{calls; }\allowbreak \text{n }\allowbreak \text{becomes }\allowbreak 1\allowbreak \text{, }\allowbreak \text{then }\allowbreak 0 @@ each call writes the one cell
+\text{fact}\allowbreak (0)\allowbreak \text{ gives }\allowbreak 1 @@ the start case
+\text{fact}\allowbreak (1)\allowbreak \text{ gives }\allowbreak n \cdot 1\allowbreak \text{, }\allowbreak \text{and }\allowbreak \text{n }\allowbreak \text{is }\allowbreak \text{now }\allowbreak 0\allowbreak \text{: }\allowbreak \text{it }\allowbreak \text{gives }\allowbreak 0 @@ its 1 was written over
+\htmlClass{new}{\text{fact}}\allowbreak \htmlClass{new}{(2)}\allowbreak \htmlClass{new}{\text{ gives }}\allowbreak \htmlClass{new}{n \cdot 0 = 0} \quad \blacksquare @@ wrong: 2! is 2
 </pre>
   <p data-pid="96fb1e">With its own n on the pile, fact(1) finds 1 where it left it, and fact(2) finds 2.</p>
   <section class="sayback">

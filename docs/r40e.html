@@ -49,6 +49,15 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{fact}(n) = n! \text{ for every } n} \quad \blacksquare @@ induction
 </pre>
   <p data-pid="c5270a">The program’s start case is the proof’s start case, and the program’s call is the proof’s step. A recursive program and its induction have the same shape.</p>
+  <p data-pid="3f2094">A second one, with adding in the step. sum(n): if n = 0, give 0; otherwise give n + sum(n − 1). Claim: sum(n) = n(n + 1)/2.</p>
+  <pre class="lines" data-k="ember" data-label="this step: sum is right">
+\text{sum}\allowbreak (0) = 0 = 0 \cdot 1 / 2 @@ the start case, by the program
+\text{suppose }\allowbreak \text{sum}\allowbreak (k) = k(k + 1)/2 @@ the case of any k
+\text{sum}\allowbreak (k + 1) = (k + 1) +\allowbreak \text{ sum}\allowbreak (k) @@ the program’s step
+= (k + 1) + k(k + 1)/2 = (k + 1)(k + 2)/2 @@ the supposition, then a shared part pulled out
+\htmlClass{new}{\text{sum}}\allowbreak \htmlClass{new}{(n) = n(n + 1)/2}\allowbreak \htmlClass{new}{\text{ for }}\allowbreak \htmlClass{new}{\text{every }}\allowbreak \htmlClass{new}{n} \quad \blacksquare @@ induction (4c)
+</pre>
+  <p data-pid="3c86bc">Nothing about the machine entered either proof. The program was read as two sameness lines, one for the start and one for the step, and the rest was rung 4.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -61,6 +70,15 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <h2 class="sthead"><span class="stno">40e2</span>It Stops</h2>
   <p data-pid="4566c8">Each call of fact is on n − 1, a smaller whole number. A falling run of whole numbers cannot go on for ever, since the set of its values would have no least member, and <a href="r04h.html">4h</a> says every non-empty set of whole numbers has one.</p>
   <p data-pid="b68ca0">The falling-measure technique of <a href="r04l.html#bf0bc3">4l2</a>, with the calls as the moves: <b>if each call is on an input whose whole-number measure is smaller than the caller’s, then every run of calls stops.</b></p>
+  <pre class="lines" data-k="ember" data-label="this step: the falling-measure technique, for calls">
+\text{suppose }\allowbreak \text{a }\allowbreak \text{run }\allowbreak \text{of }\allowbreak \text{calls }\allowbreak \text{never }\allowbreak \text{stops} @@ to refute it
+\text{its }\allowbreak \text{measures: }\allowbreak m_0 > m_1 > m_2 > \cdots @@ each call’s measure is smaller than its caller’s
+\text{the }\allowbreak \text{set }\allowbreak \text{of }\allowbreak \text{these }\allowbreak \text{measures }\allowbreak \text{is }\allowbreak \text{not }\allowbreak \text{empty, }\allowbreak \text{so }\allowbreak \text{it }\allowbreak \text{has }\allowbreak \text{a }\allowbreak \text{least }\allowbreak \text{member }\allowbreak m_j @@ every non-empty set of whole numbers has one (4h)
+m_{j+1}\allowbreak \text{ is }\allowbreak \text{in }\allowbreak \text{the }\allowbreak \text{set, }\allowbreak \text{and }\allowbreak m_{j+1}\allowbreak \text{ is }\allowbreak \text{less }\allowbreak \text{than }\allowbreak m_j @@ the run never stops, so there is a next call
+\bot @@ clash: a member below the least member
+\htmlClass{new}{\text{every }}\allowbreak \htmlClass{new}{\text{run }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{calls }}\allowbreak \htmlClass{new}{\text{stops}} \quad \blacksquare @@ refute
+</pre>
+  <p data-pid="8e48d0">The proof also counts. A measure that starts at m and falls by at least 1 each call can fall at most m times. So fact(n) makes n calls after the first, and no more.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -73,6 +91,14 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <h2 class="sthead"><span class="stno">40e3</span>When the Measure Is Not the Input</h2>
   <p data-pid="fbc87c">gcd(a, b): if b = 0, give a; otherwise give gcd(b, r), where r is the remainder of a by b. The input is a pair, and the measure is b. It falls because a remainder is less than its divisor (<a href="r04j.html">4j</a>).</p>
 <div class="eqline c6 lsyn" data-was="bdc59f" data-tex="\begin{aligned}&amp;a = qb + r\\ &amp;d \mid b,\ d \mid r \Rightarrow d \mid a\\ &amp;d \mid a,\ d \mid b \Rightarrow d \mid r = a - qb\\ &amp;\gcd(a, b) = \gcd(b, r)\\ &amp;\gcd(a, 0) = a:\ \text{the start}\end{aligned}"></div>
+  <pre class="lines" data-k="ember" data-label="this step: gcd(48, 18), call by call">
+48 = 2 \cdot 18 + 12\allowbreak \text{: }\allowbreak \text{gcd}\allowbreak (48, 18)\allowbreak \text{ calls }\allowbreak \text{gcd}\allowbreak (18, 12) @@ b falls from 18 to 12
+18 = 1 \cdot 12 + 6\allowbreak \text{: }\allowbreak \text{it }\allowbreak \text{calls }\allowbreak \text{gcd}\allowbreak (12, 6) @@ b falls to 6
+12 = 2 \cdot 6 + 0\allowbreak \text{: }\allowbreak \text{it }\allowbreak \text{calls }\allowbreak \text{gcd}\allowbreak (6, 0) @@ b falls to 0
+\text{gcd}\allowbreak (6, 0) = 6 @@ the start case
+\htmlClass{new}{\text{gcd}}\allowbreak \htmlClass{new}{(48, 18) = 6} \quad \blacksquare @@ three calls after the first; b ran 18, 12, 6, 0
+</pre>
+  <p data-pid="d0d840">The first input does not fall at every call in general: gcd(18, 48) calls gcd(48, 18), and the first input goes up. The second input falls every time, and that is why the measure is the second input and not the pair’s first.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -85,6 +111,12 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <h2 class="sthead"><span class="stno">40e4</span>A Function With No Measure Known</h2>
   <p data-pid="ef6c46">Not every function that calls itself stops. f(n) = f(n) never does. For some functions nobody knows a measure: g(n) calls g(n/2) when n is even and g(3n + 1) when n is odd, and stops at 1. Whether it stops for every n is an old open question.</p>
   <p data-pid="8fd22a">So the falling-measure technique is a tool to use, not a test to run. Rung 41 shows that no machine can find such a measure for every program.</p>
+  <pre class="lines" data-k="ember" data-label="this step: the halve-or-triple function, from 6">
+6, 3, 10, 5, 16, 8, 4, 2, 1 @@ each input, call by call
+\text{from }\allowbreak 3\allowbreak \text{ to }\allowbreak 10\allowbreak \text{, }\allowbreak \text{and }\allowbreak \text{from }\allowbreak 5\allowbreak \text{ to }\allowbreak 16\allowbreak \text{: }\allowbreak \text{the }\allowbreak \text{input }\allowbreak \text{rises} @@ so the input is not a falling measure
+\htmlClass{new}{\text{it }}\allowbreak \htmlClass{new}{\text{stops }}\allowbreak \htmlClass{new}{\text{from }}\allowbreak \htmlClass{new}{6}\allowbreak \htmlClass{new}{\text{, }}\allowbreak \htmlClass{new}{\text{after }}\allowbreak \htmlClass{new}{\text{eight }}\allowbreak \htmlClass{new}{\text{calls}} \quad \blacksquare @@ one run, checked by running it
+</pre>
+  <p data-pid="c2d9ad">A run that stops from 6 says nothing about 7. Every start anyone has tried has reached 1, and that is a list of cases, as long as anyone likes, and not a proof.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">

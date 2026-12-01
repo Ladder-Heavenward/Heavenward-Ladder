@@ -42,6 +42,13 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 <section class="class step" data-step="40h1">
   <h2 class="sthead"><span class="stno">40h1</span>What a Name May Hold</h2>
   <p data-pid="817bf7">A type is a set of values (<a href="r02e.html">2e</a>): the whole numbers, the two truth values, the strings of letters. Writing x : number says x may hold only whole numbers. Each operation says which types it takes and which it gives: + takes two numbers and gives a number, and ∧ takes two truth values and gives one.</p>
+  <pre class="lines" data-k="ember" data-label="this step: types of expressions, from their parts">
+x : \text{number}\allowbreak \text{, }\allowbreak \text{so }\allowbreak x + 1 : \text{number} @@ + takes two numbers and gives a number
+x + 1 > 3 : \text{truth value} @@ &gt; takes two numbers and gives a truth value
+(x + 1 > 3) \land (x \neq 0) : \text{truth value} @@ ∧ takes two truth values and gives one
+\htmlClass{new}{(x > 3) + 1}\allowbreak \htmlClass{new}{\text{: }}\allowbreak \htmlClass{new}{\text{no }}\allowbreak \htmlClass{new}{\text{type}} \quad \blacksquare @@ + does not take a truth value
+</pre>
+  <p data-pid="810ab2">An expression with no type is refused. Nothing is run to find that out.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -55,6 +62,22 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="71768d">Each expression gets a type from its parts, by the lists of its operations. A step x ← e passes when e’s type is x’s type, and an if or a while passes when its test is a truth value. A program passes when every step does. The check reads each line once and never runs anything.</p>
   <p data-pid="030ba9">Type-check technique: <b>if a program passes the check and every name starts with a value of its type, then no run ever hands an operation a value outside the types it takes.</b></p>
   <p data-pid="8a775f">The proof is induction on the steps of a run. At the start every name holds a value of its type. Each step, having passed the check, works out e from values of the right types, so e’s value is of e’s type, which is x’s type. So after the step every name still holds a value of its type.</p>
+  <pre class="lines" data-k="ember" data-label="this step: the type-check technique">
+\text{claim: }\allowbreak \text{after }\allowbreak t\allowbreak \text{ steps }\allowbreak \text{of }\allowbreak \text{a }\allowbreak \text{run, }\allowbreak \text{every }\allowbreak \text{name }\allowbreak \text{holds }\allowbreak \text{a }\allowbreak \text{value }\allowbreak \text{of }\allowbreak \text{its }\allowbreak \text{type} @@ for every t
+t = 0\allowbreak \text{: }\allowbreak \text{every }\allowbreak \text{name }\allowbreak \text{starts }\allowbreak \text{with }\allowbreak \text{a }\allowbreak \text{value }\allowbreak \text{of }\allowbreak \text{its }\allowbreak \text{type} @@ given
+\text{step }\allowbreak t + 1\allowbreak \text{ is }\allowbreak x \leftarrow e\allowbreak \text{: }\allowbreak \text{each }\allowbreak \text{operation }\allowbreak \text{in }\allowbreak e\allowbreak \text{ gets }\allowbreak \text{values }\allowbreak \text{of }\allowbreak \text{the }\allowbreak \text{types }\allowbreak \text{it }\allowbreak \text{takes} @@ the check passed e, and the names hold values of their types
+\text{so }\allowbreak \text{the }\allowbreak \text{value }\allowbreak \text{of }\allowbreak e\allowbreak \text{ is }\allowbreak \text{of }\allowbreak e\allowbreak \text{’s }\allowbreak \text{type, }\allowbreak \text{which }\allowbreak \text{is }\allowbreak \text{x’s }\allowbreak \text{type} @@ the lists of the operations
+\text{after }\allowbreak \text{the }\allowbreak \text{step }\allowbreak \text{every }\allowbreak \text{name }\allowbreak \text{holds }\allowbreak \text{a }\allowbreak \text{value }\allowbreak \text{of }\allowbreak \text{its }\allowbreak \text{type} @@ assignment (40c2): only x changed
+\htmlClass{new}{\text{no }}\allowbreak \htmlClass{new}{\text{operation }}\allowbreak \htmlClass{new}{\text{is }}\allowbreak \htmlClass{new}{\text{ever }}\allowbreak \htmlClass{new}{\text{handed }}\allowbreak \htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{value }}\allowbreak \htmlClass{new}{\text{outside }}\allowbreak \htmlClass{new}{\text{its }}\allowbreak \htmlClass{new}{\text{types}} \quad \blacksquare @@ induction (4c)
+</pre>
+  <pre class="lines" data-k="ember" data-label="this step: the multiplying loop, checked">
+p, k, x : \text{number} @@ the types given to the names
+k \neq 0 : \text{truth value} @@ the test of the while passes
+p + x : \text{number}\allowbreak \text{, }\allowbreak \text{and }\allowbreak p : \text{number} @@ p ← p + x passes
+k - 1 : \text{number}\allowbreak \text{, }\allowbreak \text{and }\allowbreak k : \text{number} @@ k ← k − 1 passes
+\htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{program }}\allowbreak \htmlClass{new}{\text{passes}} \quad \blacksquare @@ four lines read, none run
+</pre>
+  <p data-pid="888896">Change one line to k ← k ≠ 0 and the check refuses it: the right side is a truth value and k is a number.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -66,6 +89,13 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 <section class="class step" data-step="40h3">
   <h2 class="sthead"><span class="stno">40h3</span>What a Check Cannot See</h2>
   <p data-pid="1ab983">The check passes x ← y / z when z holds 0: both sides are numbers. It passes a loop that never stops. So types rule out one kind of mistake, a value of the wrong kind, and leave the rest to 40f’s promises and 40e’s measures.</p>
+  <pre class="lines" data-k="ember" data-label="this step: three programs the check passes">
+x \leftarrow y / z\allowbreak \text{, }\allowbreak \text{with }\allowbreak \text{z }\allowbreak \text{holding }\allowbreak 0 @@ every type fits; the value is the trouble
+\text{while }\allowbreak k \neq 0\allowbreak \text{: }\allowbreak k \leftarrow k + 1\allowbreak \text{, }\allowbreak \text{from }\allowbreak k = 1 @@ every type fits; it never stops
+p \leftarrow p + k\allowbreak \text{ where }\allowbreak p \leftarrow p + x\allowbreak \text{ was }\allowbreak \text{meant} @@ every type fits; the answer is wrong
+\htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{type }}\allowbreak \htmlClass{new}{\text{is }}\allowbreak \htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{set, }}\allowbreak \htmlClass{new}{\text{and }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{check }}\allowbreak \htmlClass{new}{\text{knows }}\allowbreak \htmlClass{new}{\text{only }}\allowbreak \htmlClass{new}{\text{which }}\allowbreak \htmlClass{new}{\text{set}} \quad \blacksquare @@ it does not know which member
+</pre>
+  <p data-pid="9e74de">The finer the sets, the more the check sees. A type “number that is not 0” for z would refuse the first program. The price is that the check must then prove z is not 0, and that is 40f’s work.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -77,6 +107,13 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 <section class="class step" data-step="40h4">
   <h2 class="sthead"><span class="stno">40h4</span>Types Look Like Statements</h2>
   <p data-pid="d4fbb6">A type with a member is like a statement that can be shown: the member is the showing. A function from type A to type B is like an if: give it an A and it makes a B. Rung 48 makes this exact, as proofs are programs (48j).</p>
+  <pre class="lines" data-k="ember" data-label="this step: the likeness, line by line">
+\text{a }\allowbreak \text{member }\allowbreak \text{of }\allowbreak A \to B\allowbreak \text{ and }\allowbreak \text{a }\allowbreak \text{member }\allowbreak \text{of }\allowbreak A\allowbreak \text{ give }\allowbreak \text{a }\allowbreak \text{member }\allowbreak \text{of }\allowbreak B @@ a function, fed its input
+P \Rightarrow Q\allowbreak \text{ and }\allowbreak P\allowbreak \text{ give }\allowbreak Q @@ carry an if through (1d)
+\text{a }\allowbreak \text{pair, }\allowbreak \text{one }\allowbreak \text{member }\allowbreak \text{of }\allowbreak A\allowbreak \text{ and }\allowbreak \text{one }\allowbreak \text{of }\allowbreak B @@ both parts in hand, as join asks for an and (1c)
+\htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{first }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{pair }}\allowbreak \htmlClass{new}{\text{is }}\allowbreak \htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{member }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{A} \quad \blacksquare @@ keep either part
+</pre>
+  <p data-pid="81ed74">It is a likeness here and no more. Nothing on this page leans on it.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">

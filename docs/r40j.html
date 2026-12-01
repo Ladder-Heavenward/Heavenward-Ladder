@@ -42,6 +42,14 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 <section class="class step" data-step="40j1">
   <h2 class="sthead"><span class="stno">40j1</span>An Interpreter Reads a Program as Data</h2>
   <p data-pid="cf64a3">Hold the program as a tree of shapes (40i), and hold the state beside it. The interpreter looks at the shape on top, does it, and moves on: for x ← e it works out e and changes x; for a while it checks the test and either runs the body again or leaves. This is <a href="r39j.html">39j4</a>’s program as data, read by another program.</p>
+  <pre class="lines" data-k="ember" data-label="this step: an interpreter at work on k ← 2; while k ≠ 0: k ← k − 1">
+k \leftarrow 2\allowbreak \text{: }\allowbreak \text{work }\allowbreak \text{out }\allowbreak 2\allowbreak \text{; }\allowbreak \text{the }\allowbreak \text{state }\allowbreak \text{is }\allowbreak k = 2 @@ an assignment: change the state
+\text{while: }\allowbreak \text{the }\allowbreak \text{test }\allowbreak k \neq 0\allowbreak \text{ is }\allowbreak \text{true; }\allowbreak \text{run }\allowbreak \text{the }\allowbreak \text{body} @@ a while: look at the test
+k \leftarrow k - 1\allowbreak \text{: }\allowbreak \text{the }\allowbreak \text{state }\allowbreak \text{is }\allowbreak k = 1 @@ the body, an assignment
+\text{while: }\allowbreak \text{true; }\allowbreak \text{body: }\allowbreak k = 0 @@ the same shape, met again
+\htmlClass{new}{\text{while: }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{test }}\allowbreak \htmlClass{new}{\text{is }}\allowbreak \htmlClass{new}{\text{false; }}\allowbreak \htmlClass{new}{\text{move }}\allowbreak \htmlClass{new}{\text{on}} \quad \blacksquare @@ nothing is left: stop
+</pre>
+  <p data-pid="acedec">The interpreter never made an instruction number for the program. The only numbers the machine ran were the interpreter’s own.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -55,6 +63,21 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="8525be">A compiler turns each shape into 39j’s instruction numbers. An assignment becomes loads, adds and a store. An if becomes 40b1’s skip, and a while becomes 40b2’s test and jump back, each with its parts compiled inside.</p>
   <p data-pid="680a64">Compiling-keeps-runs technique: <b>if each shape, compiled from compiled parts, runs as the shape does, then every compiled program runs as its source does.</b></p>
   <p data-pid="ffe109">The proof is shape-induction (40i3) over the program. Assignments are the start case. A row, an if or a while is the step, assuming its parts compile right.</p>
+  <p data-pid="e11c05">“Runs as the shape does” means this. Start the compiled numbers with each name’s cell holding what the name holds. If the shape stops, the numbers stop, and each cell again holds what its name holds.</p>
+  <pre class="lines" data-k="ember" data-label="this step: the start case, x ← y + z">
+\text{LOAD }\allowbreak \text{y} @@ A holds y’s value
+\text{ADD }\allowbreak \text{z} @@ A holds the value of y + z, worked out from the cells as they stood
+\text{STORE }\allowbreak \text{x} @@ x’s cell holds it; no other cell changed
+\htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{cells }}\allowbreak \htmlClass{new}{\text{are }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{state }}\allowbreak \htmlClass{new}{\text{after }}\allowbreak \htmlClass{new}{x \leftarrow y + z} \quad \blacksquare @@ the assignment technique (40c2)
+</pre>
+  <pre class="lines" data-k="ember" data-label="this step: the step case for a while">
+\text{suppose }\allowbreak \text{the }\allowbreak \text{compiled }\allowbreak \text{body }\allowbreak \text{runs }\allowbreak \text{as }\allowbreak \text{the }\allowbreak \text{body }\allowbreak \text{does} @@ the hypothesis of the shape-induction
+\text{top: }\allowbreak \text{LOAD }\allowbreak \text{x; }\allowbreak \text{JZ }\allowbreak \text{end} @@ leaves exactly when x = 0 is true, as the test does
+\text{one }\allowbreak \text{turn }\allowbreak \text{of }\allowbreak \text{the }\allowbreak \text{numbers }\allowbreak \text{is }\allowbreak \text{one }\allowbreak \text{turn }\allowbreak \text{of }\allowbreak \text{the }\allowbreak \text{while, }\allowbreak \text{and }\allowbreak \text{the }\allowbreak \text{cells }\allowbreak \text{agree }\allowbreak \text{after }\allowbreak \text{it} @@ the hypothesis
+\text{the }\allowbreak \text{cells }\allowbreak \text{agree }\allowbreak \text{after }\allowbreak \text{every }\allowbreak \text{turn} @@ induction on turns (4c)
+\htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{compiled }}\allowbreak \htmlClass{new}{\text{while }}\allowbreak \htmlClass{new}{\text{runs }}\allowbreak \htmlClass{new}{\text{as }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{while }}\allowbreak \htmlClass{new}{\text{does}} \quad \blacksquare @@ they leave together, with cells that agree
+</pre>
+  <p data-pid="8f1c2e">A row and an if go the same way, with two parts in the hypothesis. So the proof is one start case and three step cases, one for each shape of 40b.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -66,6 +89,15 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 <section class="class step" data-step="40j3">
   <h2 class="sthead"><span class="stno">40j3</span>The First One Is Written Below</h2>
   <p data-pid="7a1e9e">A compiler is a program, so it can be written in the language it compiles and compile itself. But the first compiler cannot compile itself, because nothing yet runs it. It must be written in something that already runs: assembly, which 40a’s assembler turns to numbers.</p>
+  <p data-pid="6eba4f">Say the compiler’s source, in its own language, is S, and a first small compiler C₀ has been written in assembly.</p>
+  <pre class="lines" data-k="ember" data-label="this step: a compiler compiles itself">
+C_1 = C_0(S) @@ the assembly compiler compiles the source: numbers that run
+C_2 = C_1(S) @@ the new compiler compiles its own source
+\text{if }\allowbreak C_0\allowbreak \text{ is }\allowbreak \text{right, }\allowbreak C_1\allowbreak \text{ runs }\allowbreak \text{as }\allowbreak S\allowbreak \text{ says; }\allowbreak \text{then }\allowbreak C_2\allowbreak \text{ runs }\allowbreak \text{as }\allowbreak S\allowbreak \text{ says }\allowbreak \text{too} @@ compiling keeps runs (40j2), twice
+C_1\allowbreak \text{ and }\allowbreak C_2\allowbreak \text{ run }\allowbreak \text{alike, }\allowbreak \text{so }\allowbreak C_1(S) = C_2(S) @@ the same program on the same input writes the same numbers
+\htmlClass{new}{C_3 = C_2(S) = C_2} \quad \blacksquare @@ after two rounds the compiler gives itself back
+</pre>
+  <p data-pid="00e216">That last line is a check people run. Compile the compiler with itself, twice. If the second and third results differ in a single number, something in the chain is wrong.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -77,6 +109,13 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 <section class="class step" data-step="40j4">
   <h2 class="sthead"><span class="stno">40j4</span>Keep the Runs, Not the Form</h2>
   <p data-pid="a4720c">Two programs that leave the same final state from every start are the same for every purpose a run can see, though their words differ. A compiler must keep that sameness, not the words, so two right compilers may give different numbers for one program.</p>
+  <pre class="lines" data-k="ember" data-label="this step: two right translations of x ← y + z">
+\text{LOAD }\allowbreak \text{y; }\allowbreak \text{ADD }\allowbreak \text{z; }\allowbreak \text{STORE }\allowbreak \text{x} @@ y first
+\text{LOAD }\allowbreak \text{z; }\allowbreak \text{ADD }\allowbreak \text{y; }\allowbreak \text{STORE }\allowbreak \text{x} @@ z first: different numbers
+\text{both }\allowbreak \text{leave }\allowbreak y + z\allowbreak \text{ in }\allowbreak \text{x’s }\allowbreak \text{cell, }\allowbreak \text{and }\allowbreak \text{change }\allowbreak \text{no }\allowbreak \text{other }\allowbreak \text{cell} @@ adding may be done in either order (rung 4)
+\htmlClass{new}{\text{same }}\allowbreak \htmlClass{new}{\text{runs, }}\allowbreak \htmlClass{new}{\text{different }}\allowbreak \htmlClass{new}{\text{numbers}} \quad \blacksquare @@ both are right
+</pre>
+  <p data-pid="c12031">“Leaves the same final state from every start” is a sameness between programs. It holds between a program and itself, it turns about, and it chains, so it is an equivalence (5b6) and sorts programs into classes. A right compiler may return any member of the source’s class.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">

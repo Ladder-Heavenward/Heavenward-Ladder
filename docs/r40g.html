@@ -43,6 +43,15 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <h2 class="sthead"><span class="stno">40g1</span>What a Loop Keeps</h2>
   <p data-pid="f5082b">While technique: <b>from {I ∧ B} c {I}, write {I} while B do c {I ∧ ¬B}.</b></p>
   <p data-pid="c1af27">I is the invariant. If I holds before a turn and the test B passes, the body leaves I holding again. So I holds at the top of every turn, by induction on the number of turns (<a href="r04c.html">4c</a>). When the loop ends it ends because B failed, so I ∧ ¬B holds.</p>
+  <pre class="lines" data-k="ember" data-label="this step: the while technique">
+\text{claim: }\allowbreak \text{if }\allowbreak I\allowbreak \text{ holds }\allowbreak \text{at }\allowbreak \text{the }\allowbreak \text{start, }\allowbreak I\allowbreak \text{ holds }\allowbreak \text{at }\allowbreak \text{the }\allowbreak \text{top }\allowbreak \text{of }\allowbreak \text{turn }\allowbreak t @@ for every turn t the loop reaches
+\text{turn }\allowbreak 1\allowbreak \text{: }\allowbreak I\allowbreak \text{ holds} @@ it is the start
+\text{suppose }\allowbreak I\allowbreak \text{ at }\allowbreak \text{the }\allowbreak \text{top }\allowbreak \text{of }\allowbreak \text{turn }\allowbreak t\allowbreak \text{, }\allowbreak \text{and }\allowbreak \text{the }\allowbreak \text{loop }\allowbreak \text{reaches }\allowbreak \text{turn }\allowbreak t + 1 @@ the hypothesis
+\text{the }\allowbreak \text{test }\allowbreak B\allowbreak \text{ passed, }\allowbreak \text{so }\allowbreak I \land B\allowbreak \text{ held, }\allowbreak \text{and }\allowbreak \text{the }\allowbreak \text{body }\allowbreak \text{left }\allowbreak I @@ the triple {I ∧ B} c {I}
+I\allowbreak \text{ at }\allowbreak \text{the }\allowbreak \text{top }\allowbreak \text{of }\allowbreak \text{every }\allowbreak \text{turn} @@ induction (4c)
+\htmlClass{new}{\text{if }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{loop }}\allowbreak \htmlClass{new}{\text{stops, }}\allowbreak \htmlClass{new}{\text{its }}\allowbreak \htmlClass{new}{\text{last }}\allowbreak \htmlClass{new}{\text{test }}\allowbreak \htmlClass{new}{\text{failed: }}\allowbreak \htmlClass{new}{I \land \neg B} \quad \blacksquare @@ the test is the only way out (40b2)
+</pre>
+  <p data-pid="ba916f">The technique asks for a proof about one turn and pays with a claim about every turn. All the work goes into choosing I.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -60,6 +69,21 @@ p = 0,\ k = K:\ 0 + Kx = Kx @@ it holds at the start
 k = 0:\ p + 0 \cdot x = Kx @@ the test fails, so k is 0
 \htmlClass{new}{p = Kx} \quad \blacksquare @@ the loop multiplies
 </pre>
+  <pre class="lines" data-k="ember" data-label="this step: one turn, backwards through the body">
+p + kx = Kx @@ I, wanted after the body
+p + (k - 1)x = Kx @@ back through k ← k − 1 (40f2)
+(p + x) + (k - 1)x = Kx @@ back through p ← p + x
+(p + x) + (k - 1)x = p + kx @@ the spread technique of rung 4
+\htmlClass{new}{\{I \land k \neq 0\}}\allowbreak \htmlClass{new}{\text{ body }}\allowbreak \htmlClass{new}{\{I\}} \quad \blacksquare @@ consequence (40f4): I gives the line above
+</pre>
+  <pre class="lines" data-k="ember" data-label="this step: the loop from K = 3, x = 5, with what it keeps">
+p = 0,\ k = 3\allowbreak \text{: }\allowbreak \ 0 + 3 \cdot 5 = 15 @@ the start
+p = 5,\ k = 2\allowbreak \text{: }\allowbreak \ 5 + 2 \cdot 5 = 15 @@ after turn 1
+p = 10,\ k = 1\allowbreak \text{: }\allowbreak \ 10 + 1 \cdot 5 = 15 @@ after turn 2
+p = 15,\ k = 0\allowbreak \text{: }\allowbreak \ 15 + 0 = 15 @@ after turn 3; the test fails
+\htmlClass{new}{\text{p }}\allowbreak \htmlClass{new}{\text{and }}\allowbreak \htmlClass{new}{\text{k }}\allowbreak \htmlClass{new}{\text{both }}\allowbreak \htmlClass{new}{\text{change; }}\allowbreak \htmlClass{new}{p + kx}\allowbreak \htmlClass{new}{\text{ does }}\allowbreak \htmlClass{new}{\text{not}} \quad \blacksquare @@ that is what kept means
+</pre>
+  <p data-pid="134e34">The invariant says what the loop has done and what it still owes. p is the part of the product already made, and kx is the part still to come.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -72,6 +96,14 @@ k = 0:\ p + 0 \cdot x = Kx @@ the test fails, so k is 0
   <h2 class="sthead"><span class="stno">40g3</span>And It Stops</h2>
   <p data-pid="24b602">The while technique says nothing about stopping. For that, a whole number must fall each turn. Here it is k: it falls by 1 each turn, and the loop ends when it reaches 0. This is 40e’s falling-measure technique, with each turn counted as a call.</p>
   <p data-pid="0d9fa4">A falling measure with an invariant gives the whole promise: the loop stops, and when it stops the goal holds.</p>
+  <pre class="lines" data-k="ember" data-label="this step: the loop stops, after exactly K turns">
+\text{k }\allowbreak \text{is }\allowbreak \text{a }\allowbreak \text{whole }\allowbreak \text{number }\allowbreak \text{at }\allowbreak \text{the }\allowbreak \text{start: }\allowbreak k = K @@ K is a count
+\text{a }\allowbreak \text{turn }\allowbreak \text{runs }\allowbreak \text{only }\allowbreak \text{when }\allowbreak k \neq 0\allowbreak \text{, }\allowbreak \text{and }\allowbreak \text{leaves }\allowbreak k - 1\allowbreak \text{, }\allowbreak \text{a }\allowbreak \text{whole }\allowbreak \text{number} @@ a whole number that is not 0 is a next one (4c7)
+\text{k }\allowbreak \text{falls }\allowbreak \text{by }\allowbreak 1\allowbreak \text{ each }\allowbreak \text{turn} @@ so it is a falling measure (40e2)
+\text{after }\allowbreak K\allowbreak \text{ turns }\allowbreak k = 0\allowbreak \text{, }\allowbreak \text{and }\allowbreak \text{the }\allowbreak \text{test }\allowbreak \text{fails} @@ not before, since k was not 0 until then
+\htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{loop }}\allowbreak \htmlClass{new}{\text{stops, }}\allowbreak \htmlClass{new}{\text{with }}\allowbreak \htmlClass{new}{p = Kx} \quad \blacksquare @@ the measure, then the invariant
+</pre>
+  <p data-pid="2798d9">If k could start as a fraction, the test k ≠ 0 would pass for ever: one half, less 1, is never 0. The measure must be a whole number, and it is the type of 40h that will say k is one.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -83,6 +115,14 @@ k = 0:\ p + 0 \cdot x = Kx @@ the test fails, so k is 0
 <section class="class step" data-step="40g4">
   <h2 class="sthead"><span class="stno">40g4</span>Euclid’s Loop</h2>
 <div class="eqline c6 lsyn" data-was="e94813" data-tex="\begin{aligned}&amp;\text{while } b \ne 0:\\ &amp;\qquad r \leftarrow \text{remainder of } a \text{ by } b;\\ &amp;\qquad a \leftarrow b;\ b \leftarrow r\\ &amp;\text{kept}:\ \gcd(a, b) = \gcd(a_0, b_0)\\ &amp;\qquad\text{(40e3)}\\ &amp;\text{measure}:\ b,\ \text{since } r &lt; b\\ &amp;b = 0:\ \gcd(a, 0) = a\end{aligned}"></div>
+  <pre class="lines" data-k="ember" data-label="this step: Euclid’s loop from 48 and 18">
+a = 48,\ b = 18 @@ the start: the gcd is 6 (40e3)
+r = 12\allowbreak \text{: }\allowbreak \ a = 18,\ b = 12 @@ turn 1: gcd(18, 12) = 6
+r = 6\allowbreak \text{: }\allowbreak \ a = 12,\ b = 6 @@ turn 2: gcd(12, 6) = 6
+r = 0\allowbreak \text{: }\allowbreak \ a = 6,\ b = 0 @@ turn 3: gcd(6, 0) = 6; the test fails
+\htmlClass{new}{a = 6} \quad \blacksquare @@ kept all the way: the gcd; fallen all the way: b
+</pre>
+  <p data-pid="98c110">This is 40e3’s function written as a loop. The call became a turn, the start case became the failed test, and the measure did not change at all. A function that calls itself last of all can always be written so.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
