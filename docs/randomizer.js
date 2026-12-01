@@ -1830,13 +1830,13 @@ K({id:'vcount',step:'2·stat',title:'who is in either group, and who in both',ma
     why:'Either: '+a+' + '+b+' + '+c+' = '+(a+b+c)+', counting the middle once; adding the two circle totals counts it twice ('+(a+2*b+c)+'). Both is the middle, '+b+'; neither is outside both, '+d+'.'}); }});
 
 /* 3c/3d: is the shaded set inductive */
-K({id:'succ',step:'3d',steps:['3c','3d'],title:'an inductive set, drawn with its next arrows',make(){ const n=10, form=pk(['all','no0','gap','stop','evens']), k=ri(2,7);
+K({id:'succ',step:'3d',steps:['3c','3d'],title:'an inductive set, drawn with its next arrows',make(){ const n=10, form=pk(['all','no0','gap','stop','evens']), k=2*ri(0,3)+1; /* k odd: an every-other picture then breaks only after 0 and after each even number, so no option and no turned-around sibling is true of two pictures */
   const inS={all:i=>true,no0:i=>i>0,gap:i=>i!==k+1,stop:i=>i<=k,evens:i=>i%2===0}[form];
   let b=''; for(let i=0;i<n;i++){ const x=20+i*30; if(i+1<n) b+=Ln(x+8,40,x+22,40,'rg-axis',' marker-end="url(#ah)"'); b+=Ci(x,40,7,inS(i)?'rg-dot':'rg-open')+T(x,64,String(i),'rg-lab','middle'); }
   b='<defs><marker id="ah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L6 3L0 6z" class="rg-head"/></marker></defs>'+b+T(n*30+4,44,'…','rg-tag');
   const yes='yes: it holds 0 and every next', no0='no: 0 is not in it', gap=K2=>'no: '+K2+' is in it but '+(K2+1)+' is not';
   const right=form==='all'?yes:form==='no0'?no0:form==='gap'?gap(k):form==='stop'?gap(k):gap(0);
-  const o=four(right,[yes,no0,gap(k),gap(k+1),gap(0),gap(k-1)]); if(!o) return null;
+  const o=four(right,form==='evens'?[yes,no0,gap(k),gap(k+2)]:[yes,no0,gap(k),gap(k+1),gap(0),gap(k-1)]); if(!o) return null;
   return card(this,{ix:form+';'+k,links:['3c.next','3d.inductive'], fig:box(n*30+20,76,b,'numbers with next arrows, some filled'), ask:'Filled dots are in the set, and the pattern goes on past 9 as drawn'+(form==='stop'?' (nothing past '+k+')':'')+'. Is the set inductive?', right, opts:o,
     why:'A set is inductive when it holds 0 and, with any member, holds its next. '+(form==='all'?'Every dot is filled, so both hold.':right.replace(/^no: /,'Here ')+', so it is not.')}); }});
 
