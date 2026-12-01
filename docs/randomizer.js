@@ -19538,6 +19538,11 @@ SL1('2e.relist','num',(p,nm)=>'write the list of '+nm+' again in another order, 
 SL1('2f.keep','set',(p,nm)=>'sift the set '+nm+': write {x ∈ '+nm+' : x is '+COND[p.c][0]+'}',(s,p)=>sv(s.s.filter(COND[p.c][1])),'the sift-is-part technique',
   (s,p)=>{ const pass=s.s.filter(COND[p.c][1]), out=[]; for(let x=1;x<=16&&!out.length;x++) if(!s.s.includes(x)&&COND[p.c][1](x)) out.push(x); return [{why:'the members that fail the condition are kept',k:'set',s:s.s.filter(x=>!COND[p.c][1](x))},{why:'the sift is taken to add '+(out.length?ms(out[0]):'a number')+', which passes the condition but is not in the set',k:'set',s:uset(pass.concat(out))},{why:'the set is given back unsifted',k:'set',s:s.s}]; },
   (o,p,nm,nx)=>fit(nx+' = {x ∈ '+nm+' : x is '+COND[p.c][0]+'} = '+sshow(o.s),nx+', '+nm+' sifted by “'+COND[p.c][0]+'”: '+sshow(o.s)),s=>{ const cs=[0,1,2,3,4].filter(c=>{ const k=s.s.filter(COND[c][1]).length; return k>0&&k<s.s.length; }); return cs.length?{c:pick(cs)}:null; });
+/* a sift by a condition rung 2 already has: not the same as one member, or in a second listed set. It is dealt from 2f, while 2f.keep waits for 4j's even, odd and prime */
+SL1('2f.keepin','set',(p,nm)=>'sift the set '+nm+': write {x ∈ '+nm+' : '+(p.t?'x ∈ '+sshow(p.t):'x ≠ '+ms(p.k))+'}',(s,p)=>sv(s.s.filter(x=>p.t?p.t.includes(x):x!==p.k)),'the sift-is-part technique',
+  (s,p)=>{ const ok=x=>p.t?p.t.includes(x):x!==p.k, pass=s.s.filter(ok), out=p.t?p.t.filter(x=>!s.s.includes(x)):[]; for(let x=1;x<=16&&!out.length;x++) if(!s.s.includes(x)) out.push(x); return [{why:'the members that fail the condition are kept',k:'set',s:s.s.filter(x=>!ok(x))},{why:'the sift is taken to add '+ms(out[0])+', which passes the condition but is not in the set',k:'set',s:uset(pass.concat([out[0]]))},{why:'the set is given back unsifted',k:'set',s:s.s}]; },
+  (o,p,nm,nx)=>{ const c=p.t?'x ∈ '+sshow(p.t):'x ≠ '+ms(p.k); return fit(nx+' = {x ∈ '+nm+' : '+c+'} = '+sshow(o.s),nx+', '+nm+' sifted by “'+c+'”: '+sshow(o.s)); },
+  s=>{ if(s.s.length<3) return null; if(ri(0,1)){ const t=mate(s); return s.s.some(x=>!t.includes(x))&&t.some(x=>!s.s.includes(x))?{t}:null; } return {k:pick(s.s)}; });
 /* --- 2c: a world for a line (pool 2c.world) --- */
 const E=x=>x%2===0, FORMS=[['∀x E(x)',s=>s.every(E)],['∃x E(x)',s=>s.some(E)],['∀x (P(x) ⇒ ¬E(x))',s=>s.every(x=>!isPrime(x)||!E(x))],['∃x (E(x) ∧ P(x))',s=>s.some(x=>E(x)&&isPrime(x))],['∀x (E(x) ∨ P(x))',s=>s.every(x=>E(x)||isPrime(x))],['∃x (P(x) ∧ ¬E(x))',s=>s.some(x=>isPrime(x)&&!E(x))],['¬∃x (E(x) ∧ P(x))',s=>!s.some(x=>E(x)&&isPrime(x))],['∀x (E(x) ⇒ P(x))',s=>s.every(x=>!E(x)||isPrime(x))]];
 SL1('2c.world','word',(p,nm)=>'take the members of '+nm+' as a world, with E(x) for “x is even” and P(x) for “x is prime”: which of these lines is so in it? '+p.f.map(i=>FORMS[i][0]).join('; '),(s,p)=>wordv(FORMS[p.f[p.r]][0]),'the counterexample technique',
@@ -19796,7 +19801,7 @@ NL1('1·comp.settings','num',()=>'a machine has '+YOU+' switches. A hunt for a b
   (o,p,nm,nx,s)=>'each new switch doubles the settings: 2 taken '+qs(s.v)+' times, '+qs(o.v));
 NL1('1·comp.fewest','num',()=>YOU+' things must be told apart by rows of switches, no two alike. Write the fewest switches a row needs',s=>{ const n=nIn(s,3,900); return n===null?null:numv(need(n)); },'hunt for the bad row',
   s=>{ const N=iv(s), n=need(N); return [nw('one switch too few: its settings run out before the things do',n-1),nw('a switch is added that is not needed',n+1),nw('a switch is given to each pair of things',Math.ceil(N/2)),nw('a switch is given to each thing',N)]; },
-  (o,p,nm,nx,s)=>(iv(o)-1===1?'1 switch gives only ':(iv(o)-1)+' switches give only ')+pw(iv(o)-1)+' settings, too few for '+qs(s.v)+'; '+qs(o.v)+' give '+pw(iv(o))+', enough');
+  (o,p,nm,nx,s)=>{ const k=iv(o); return (k-1===1?'1 switch gives only ':(k-1)+' switches give only ')+pw(k-1)+(String(pw(k-1))==='1'?' setting':' settings')+', too few for '+qs(s.v)+'; '+qs(o.v)+(k===1?' gives ':' give ')+pw(k)+', enough'; });
 NL1('1·comp.spare','num',()=>YOU+' things are told apart by the fewest switches that will do. Count the settings left over',s=>{ const n=nIn(s,3,200); return n===null?null:numv(pw(need(n))-n); },'hunt for the bad row',
   s=>{ const N=iv(s), n=need(N); return [nw('one switch too many is used',pw(n+1)-N),nw('the settings are counted, not the ones left over',pw(n)),nw('the things are counted, not the settings left over',N),nw('the settings are taken to fit exactly',0)]; },
   (o,p,nm,nx,s)=>need(iv(s))+' switches give '+pw(need(iv(s)))+' settings; '+pw(need(iv(s)))+' − '+qs(s.v)+' = '+qs(o.v)+(iv(o)===1?' is':' are')+' left over');
@@ -20560,7 +20565,7 @@ L.push({id:'38c.world',from:'gneg',to:'word',steps:()=>['38c'],
     return b.slice(0,4).map(([nm,gt])=>({k:'word',s:nm,why:gt?'φ is true in that world as well, so it does not part G from φ':'G is not true in that world, so it is no world of G'})); },
   line:o=>'G is true and φ is false in '+o.s+'; if G reached φ, φ would be true there'});
 /* steps 2f and 6f lost their only pool, a Word Problems pool; their links are told as stories so each keeps one */
-['2f.keep','6f.saysmore','6f.process'].forEach(id=>{ const l=L.find(x=>x.id===id); if(l) l.story=true; });
+['2f.keep','2f.keepin','6f.saysmore','6f.process'].forEach(id=>{ const l=L.find(x=>x.id===id); if(l) l.story=true; });
 /* a second wrong move for the Endless floor annex links and the rent link, which carried one each: a Work chain of two such links, the
    shortest the dealer makes, could not find three wrong answers. */
 { const {Q,qa,qm,qn,qi,qs}=CH, wh=v=>v&&v.q===1?v.p:null, one=Q(1);
@@ -30782,7 +30787,7 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
     '3·comp.loop':'4j',                                                /* even and odd */
     '4e.split':'5b','2d.domain':'5b','1d.ew':'5b',                     /* negative numbers */
     '4e.back':'5c',                                                    /* fractions */
-    '2j.sift':'4j','2k.everysome':'4j','2f.keep':'4j'                               /* even, odd, prime and multiple, built at 4j */
+    '2j.sift':'4j','2k.everysome':'4j','2f.keep':'4j','2c.counter':'4j','2c.world':'4j'                               /* even, odd, prime and multiple, built at 4j */
   };
   CH.L.forEach(l=>{ const w=wait[l.id]; if(!w) return; const st=l.steps; l.steps=function(){ const s=(st.apply(l,arguments)||[]).slice(); if(!s.includes(w)) s.push(w); return s; }; l.steps0=()=>{ const s=l.steps(new Set()); return s&&s.length?s:[l.id.split('.')[0]]; }; });
 })();
