@@ -1700,10 +1700,10 @@ G.K({id:'polar',step:'21r',steps:['21c','21r'],title:'a curve by turning and rea
         why:'cos and sin never pass 1, so r never passes a; the petal tips touch the circle of radius a = '+right+'. The number of petals comes from k, not from a.'}); }
     if(ask==='petals'){ const right=String(pet), ws=uniq(right,[String(k),String(2*k),String(k+1),String(pet+2),String(k%2?2*k:k)]).slice(0,3); if(ws.length<3) return null;
       return card(this,{ix:'rose;'+k+';'+a+';'+fn+';'+tw,links:['21r.rose('+k+')','21r.count'], fig, ask:'The curve '+eq+' is drawn. How many petals does it have?', right, opts:sh([right,...ws]),
-        why:'r = cos kθ is a rose with k petals when k is odd and 2l when k is even: k = '+k+' gives '+pet+'. When k is odd, the second half-turn retraces the first half’s petals, because r turns negative and points the other way.'}); }
+        why:'r = cos kθ is a rose with k petals when k is odd and 2k when k is even: k = '+k+' gives '+pet+'. When k is odd, the second half-turn retraces the first half’s petals, because r turns negative and points the other way.'}); }
     const right=eq, ws=uniq(right,['r = '+A+fn+' '+arg(k===2?4:k-1),'r = '+A+fn+' '+arg(2*k),'r = 1 + '+fn+' '+arg(k),'r = '+A+fn+' '+arg(k+2),'r = '+A+fn+' '+arg(k+1)]).slice(0,3);
     return card(this,{ix:'roseq;'+k+';'+a+';'+fn+';'+tw,links:['21r.rose('+k+')','21r.which'], fig, ask:'Which equation draws this curve?', right, opts:sh([right,...ws]),
-      why:'It has '+pet+' petals, each reaching '+a+' from the centre and touching it. r = cos kθ has k petals for odd k and 2l for even k, so k = '+k+'. A 1 + in front would keep r from 0 except at one point and give no petals.'}); }
+      why:'It has '+pet+' petals, each reaching '+a+' from the centre and touching it. r = cos kθ has k petals for odd k and 2k for even k, so k = '+k+'. A 1 + in front would keep r from 0 except at one point and give no petals.'}); }
   if(fam==='limacon'){ const b=pk([0.75,1,1,2,3]), shape=b<1?'a dent':b===1?'a cusp (the cardioid)':'an inner loop', eq='r = 1 + '+(b===1?'':G.dec(b)+' ')+fn+' '+arg(1);
     const fig=polsvg(polar(t=>1+b*trig(1,t),0,2*Math.PI,480)), bs=v=>v===0.75?'b = ¾':'b = '+v, right=bs(b), opts=[right,...sh([0.75,1,b>1?(b===2?3:2):2,0].filter(v=>bs(v)!==right)).slice(0,3).map(bs)];
     return card(this,{ix:'lim;'+b+';'+fn+';'+tw,links:['21r.limaçon('+b+')','21r.shape'], fig, ask:'The curve is r = 1 + b '+fn+' '+arg(1)+'. Which b draws it?', right, opts:sh(opts),
@@ -7212,7 +7212,7 @@ const WA26=[
   ['What is e^(iθ), for real θ?','cos θ + i sin θ',['cos θ − i sin θ','sin θ + i cos θ','e^θ(cos 1 + i sin 1)'],'Turn-growth technique: the even pieces of the sum are the cosine sum, and the odd pieces, divided by i, are the sine sum.'],
   ['How is e^z given for every z in ℂ?','by the sum 1 + z + z²/2! + z³/3! + ⋯, which settles for every z',['as e multiplied by itself z times','by e^(a + bi) = e^a + e^(bi)','only for z on the floor'],'Σ |z|ᵏ/k! = e^|z| settles, so the plane-size technique applies.']];
 const EV26=[['π/2','i'],['π','−1'],['3π/2','−i'],['2π','1'],['π/3','1/2 + (√3/2)i'],['π/4','(1 + i)/√2'],['π/6','√3/2 + (1/2)i'],['2π/3','−1/2 + (√3/2)i'],['−π/2','−i'],['3π','−1']];
-const SM26=[['Σ iᵏ/k²',0,'The sizes are 1/k², and Σ 1/k² settles.'],['Σ (i/2)ᵏ',0,'The sizes are 1/2ᵏ, a ratio sum with ratio 1/2.'],['Σ iᵏ',1,'Every piece has size 1.'],['Σ (2j)ᵏ',1,'The pieces have sizes 2ᵏ.'],['Σ (3 + 4i)ᵏ/10ᵏ',0,'|3 + 4i| = 5, so the sizes are 1/2ᵏ, a ratio sum with ratio 1/2.'],['Σ (3 + 4i)ᵏ/5ᵏ',1,'|3 + 4i| = 5, so every piece has size 1.'],['Σ (iθ)ᵏ/k!, for a real θ',0,'The sizes are |θ|ᵏ/k!, the sum for e^|θ|.'],['Σ iᵏ/k³',0,'The sizes are 1/k³, and Σ 1/k³ settles.']];
+const SM26=[['Σ iᵏ/k²',0,'The sizes are 1/k², and Σ 1/k² settles.'],['Σ (i/2)ᵏ',0,'The sizes are 1/2ᵏ, a ratio sum with ratio 1/2.'],['Σ iᵏ',1,'Every piece has size 1.'],['Σ (2i)ᵏ',1,'The pieces have sizes 2ᵏ.'],['Σ (3 + 4i)ᵏ/10ᵏ',0,'|3 + 4i| = 5, so the sizes are 1/2ᵏ, a ratio sum with ratio 1/2.'],['Σ (3 + 4i)ᵏ/5ᵏ',1,'|3 + 4i| = 5, so every piece has size 1.'],['Σ (iθ)ᵏ/k!, for a real θ',0,'The sizes are |θ|ᵏ/k!, the sum for e^|θ|.'],['Σ iᵏ/k³',0,'The sizes are 1/k³, and Σ 1/k³ settles.']];
 QP.push({id:'26a.turn',step:'26a',label:'growth fed a turn',open:()=>measured('26a'),make(){ return writtenQ('26a.turn',WA26); }},
   );
 
@@ -7310,7 +7310,7 @@ const WI26=[
   ['Is cos³θ = cos 3θ?','no: a power of the cosine is not the cosine of a multiple; cos³θ = (3 cos θ + cos 3θ)/4',['yes','no: cos³θ = 3 cos θ','no: cos³θ = cos θ³'],'Power-to-sum technique.'],
   ['Is (cos θ + i sin θ)ⁿ = cosⁿθ + i sinⁿθ?','no: the power of a sum is not the sum of the powers; it is cos nθ + i sin nθ',['yes','no: it is n cos θ + in sin θ','no: it is cos θⁿ + i sin θⁿ'],'Many-angle technique. The middle terms of the two-term power carry the turn.'],
   ['cos θ is the floor part of e^(iθ). Is cos²θ the floor part of e^(2iθ)?','no: the floor part of a product is not the product of the floor parts; cos 2θ = cos²θ − sin²θ',['yes','no: it is the upright part of e^(2iθ)','no: e^(2iθ) has no floor part'],'Part-reading technique: multiply out first, then read the parts.'],
-  ['Is e^(iθ) + e^(−iθ) = 2i sin θ?','no: the sum is 2 cos θ; the difference is 2j sin θ',['yes','no: the sum is 2 sin θ','no: the sum is 0'],'Power-to-sum technique: cos θ = (e^(iθ) + e^(−iθ))/2 and sin θ = (e^(iθ) − e^(−iθ))/(2i).'],
+  ['Is e^(iθ) + e^(−iθ) = 2i sin θ?','no: the sum is 2 cos θ; the difference is 2i sin θ',['yes','no: the sum is 2 sin θ','no: the sum is 0'],'Power-to-sum technique: cos θ = (e^(iθ) + e^(−iθ))/2 and sin θ = (e^(iθ) − e^(−iθ))/(2i).'],
   ['How does the part-reading technique prove a fact about cos and sin?','find one complex number two ways; then the floor parts agree, and the upright parts agree',['try the fact at a few angles','draw the triangle and measure','take the slope of both sides'],'Equal pairs have equal parts.'],
   ['What is (cos θ + i sin θ)ⁿ, for a whole n?','cos nθ + i sin nθ',['cosⁿθ + i sinⁿθ','n cos θ + in sin θ','cos θⁿ + i sin θⁿ'],'Many-angle technique: multiplying adds turns.']];
 const MA26=[['cos 2θ','c² − s²',['c² + s²','2cs','2c² + 1']],['sin 2θ','2cs',['c² − s²','cs','2c²s²']],['cos 3θ','c³ − 3cs²',['c³ + 3cs²','3c²s − s³','c³ − s³']],['sin 3θ','3c²s − s³',['3c²s + s³','c³ − 3cs²','3cs − s³']],['cos 4θ','c⁴ − 6c²s² + s⁴',['c⁴ + 6c²s² + s⁴','4c³s − 4cs³','c⁴ − s⁴']],['sin 4θ','4c³s − 4cs³',['4c³s + 4cs³','c⁴ − 6c²s² + s⁴','4cs']]];
@@ -9856,7 +9856,7 @@ const WI34=[
   ['Has ⟨x | x²⟩ endlessly many members, one for each power?','no: x² is nothing, so every power is e or x',['yes','yes, one for each even power','no: it has one member'],'Presented-map technique.'],
   ['What is ⟨x, y | y⟩?','the group ⟨x⟩, the whole numbers',['the free group on x and y','the do-nothing group','the group with two members'],'Setting y to nothing leaves x alone.'],
   ['What is the loop group of the figure eight?','the free group on two letters',['the whole numbers','pairs of whole numbers','the do-nothing group'],'Gluing two circles at a point.'],
-  ['With the letters allowed to change places, what does the loop group of g tori summed become?','lists of 2h whole numbers',['lists of g whole numbers','lists of 2g − 1 whole numbers','the whole numbers'],'Turn-about-count technique.'],
+  ['With the letters allowed to change places, what does the loop group of g tori summed become?','lists of 2g whole numbers',['lists of g whole numbers','lists of 2g − 1 whole numbers','the whole numbers'],'Turn-about-count technique.'],
   ['Is a relation used only where it stands in the word?','no: it may be put in anywhere first, then cancelled',['yes','yes, at the start of the word','no: relations are never used'],'Presented-map technique.']];
 const RD34=w=>{ const o=[]; for(const c of w){ if(o.length&&o[o.length-1]===(c===c.toUpperCase()?c.toLowerCase():c.toUpperCase())) o.pop(); else o.push(c); } return o; },
   SH34=w=>w.length?w.map(c=>c===c.toUpperCase()?c.toLowerCase()+'⁻¹':c).join(' '):'e',
@@ -10708,7 +10708,7 @@ const WK40=[
   ['May the falling number be n + i, with i rising?','no: it rises; the measure must fall each turn',['yes','yes, if n is fixed','no: it must be i'],'A falling measure.'],
   ['A guess fails one duty. What next?','mend the guess and check again',['drop the loop','check it once more unchanged','assume it'],'Loosen, check, mend.'],
   ['What is named last?','the number that falls',['the invariant','the goal','the test'],'Proving a loop by hand.']];
-const MS40=[['i ← 0; while i < n: i ← i + 1','n − i'],['j ← n; while j > 0: j ← j − 1','j'],['while b ≠ 0: (a, b) ← (b, a mod b)','b'],['k ← 1; while k < n: k ← 2l','n − k']];
+const MS40=[['i ← 0; while i < n: i ← i + 1','n − i'],['j ← n; while j > 0: j ← j − 1','j'],['while b ≠ 0: (a, b) ← (b, a mod b)','b'],['k ← 1; while k < n: k ← 2k','n − k']];
 QP.push({id:'40k.byhand',step:'40k',label:'proving a loop by hand',open:()=>measured('40k'),make(){ return writtenQ('40k.byhand',WK40); }},
   );
 
@@ -11571,7 +11571,7 @@ QP.push({id:'47k.byhand',step:'47k',label:'solving cubics by hand',open:()=>meas
 /* 47l Symmetry Groups of Equations, by Hand */
 const WK46=[
   ['Is the group of x⁴ − 2 S₄, since the roots can be shuffled?','no: symmetries keep sums, so opposite corners stay opposite; it has 8',['yes','yes, 24','no: it has 4'],'Group-by-hand technique.'],
-  ['Is i ↦ 2i a symmetry of ℚ(i)?','no: i² = −1 must go to (2j)² = −4',['yes','yes, a stretch','no: there are none'],'Roots-to-roots technique.'],
+  ['Is i ↦ 2i a symmetry of ℚ(i)?','no: i² = −1 must go to (2i)² = −4',['yes','yes, a stretch','no: there are none'],'Roots-to-roots technique.'],
   ['Are ℚ(α) and ℚ(iα) the same field, for α = ⁴√2?','no: both have degree 4, and ℚ(α) is real while iα is not',['yes','yes, they have the same degree','no: they differ in degree'],'Fixed-by-hand technique.'],
   ['When is the group of an irreducible cubic A₃?','when Δ is the square of a rational number',['when Δ < 0','when Δ is odd','always'],'Square-discriminant technique.'],
   ['Δ < 0 for an irreducible cubic. What roots has it?','one real root and a flipped pair',['three real roots','no real root','a double root'],'Δ and real roots.'],
@@ -14256,9 +14256,9 @@ SL('2i.pairs','num',['2i'],(p,nm)=>'count the pairs (x, y) with x and y in '+nm,
 SL('2·stat.either','num',['2·stat'],(p,nm)=>'people are numbered; '+nm+' lists those who said yes to one question and '+sshow(p.t)+' those who said yes to the other: count who said yes to either',(s,p)=>num(uset(s.s.concat(p.t)).length),'the split-the-question technique',
   (s,p)=>{ const both=s.s.filter(x=>p.t.includes(x)).length, r=uset(s.s.concat(p.t)).length; return [{why:'the ones who said yes to both are counted twice',v:Q(s.s.length+p.t.length)},{why:'the both group is counted instead of the either group',v:Q(both)}].filter(w=>w.v.p!==r); },
   (o,p,nm,nx,s)=>{ const l='|'+nm+' ∪ '+sshow(p.t)+'| = '+s.s.length+' + '+p.t.length+' − '+s.s.filter(x=>p.t.includes(x)).length+' = '+qs(o.v); return fit('yes to either: '+l,l); },()=>({t:tset()}));
-/* 2·bio: in the tree where k has the children 2l and 2k + 1, a whole branch keeps every descendant */
+/* 2·bio: in the tree where k has the children 2k and 2k + 1, a whole branch keeps every descendant */
 const branch=(a,deep)=>{ const out=new Set(a); let fr=a.slice(); for(let g=0;g<(deep?6:1);g++){ const nx=[]; fr.forEach(k=>[2*k,2*k+1].forEach(c=>{ if(c<=15&&k>0&&!out.has(c)){ out.add(c); nx.push(c); } })); fr=nx; } return uset([...out]); };
-SL('2·bio.branch','set',['2·bio'],(p,nm)=>'in the tree where k has the children 2l and 2k + 1, add to '+nm+' every descendant of its members, up to 15',s=>{ if(!s.s.every(x=>x>=1&&x<=15)) return null; const b=branch(s.s,true); return b.length<=10?sv(b):null; },'the keep-every-descendant technique',
+SL('2·bio.branch','set',['2·bio'],(p,nm)=>'in the tree where k has the children 2k and 2k + 1, add to '+nm+' every descendant of its members, up to 15',s=>{ if(!s.s.every(x=>x>=1&&x<=15)) return null; const b=branch(s.s,true); return b.length<=10?sv(b):null; },'the keep-every-descendant technique',
   s=>[{why:'only the children are added, not their descendants',k:'set',s:branch(s.s,false)}].filter(w=>sshow(w.s)!==sshow(branch(s.s,true))),(o,p,nm,nx)=>fit(nx+', '+nm+' with every descendant up to 15: '+sshow(o.s),nx+', '+nm+' and descendants: '+sshow(o.s)));
 SL('3b.firstfalse','num',['3b'],(p,nm)=>'count 0, 1, 2, … and stop at the first number not in the set '+nm,s=>{ let k=0; while(s.s.includes(k)) k++; return num(k); },'a count ends at the first false',
   s=>{ let k=0; while(s.s.includes(k)) k++; return [{why:'the count is carried past the first false, to the number of members',v:Q(s.s.length)},{why:'the count stops at the first number in the set instead',v:Q(s.s.length?s.s[0]:0)}].filter(w=>w.v.p!==k); },
