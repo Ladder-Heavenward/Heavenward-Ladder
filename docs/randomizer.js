@@ -31405,6 +31405,9 @@ NL('5·econ2.quota',['5·econ2'],'the quota technique',(p,nm)=>'a town holds '+n
 NL('6·econ2.pivot',['6·econ2'],'the pivot technique',(p,nm)=>'a passing group holds '+nm+' votes and needs '+p.q+'; what is the most a bloc in it can hold and not be pivotal?',
   (v,p)=>{ const n=W(v); return n!==null&&n>=p.q&&n<=30?n-p.q:null; },(v,p)=>{ const n=W(v); return n===null?[]:[['the quota itself is given',p.q],['one more than the margin is given, which is pivotal',n-p.q+1],['the margin is added',n+p.q]]; },
   (a,o,p)=>'pivotal once '+qs(a)+' − b < '+p.q+': most not pivotal is '+qs(a)+' − '+p.q+' = '+qs(o),()=>({q:pick([6,7,8,9])}));
+NL('6·econ2.groups',['6·econ2'],'the stages-multiply technique',(p,nm)=>'a committee has '+nm+' blocs, and each votes yes or no as one: how many groups of yes-voters are there, the empty group counted?',
+  (v,p)=>{ const n=W(v); return n!==null&&n>=2&&n<=16?2**n:null; },(v,p)=>{ const n=W(v); return n===null?[]:[['the blocs are counted, not the groups',n],['the empty group is left out',2**n-1],['the two answers are added for each bloc, not multiplied',2*n]]; },
+  (a,o,p)=>'yes or no for each of '+qs(a)+' blocs: 2 multiplied '+qs(a)+' times, '+qs(o),()=>({}));
 NL('7·stat.positives',['7·stat'],'the count-the-positives technique',(p,nm)=>'1 person in '+nm+' is sick; the test finds every sick one and wrongly flags '+qs(p.f)+' of the well; what chance is a positive sick?',
   (v,p)=>{ const n=W(v); return n!==null&&n>=10&&n<=10000?qi(qa(one,mul(Q(n-1),p.f))):null; },(v,p)=>{ const n=W(v); return n===null?[]:[['the test’s catch rate, all of them, is given',1],['the share flagged wrongly is turned round',sub(one,p.f)],['the base rate alone is given',fr(1,n)]]; },
   (a,o,p)=>'1 sick positive against ('+qs(a)+' − 1) · '+qs(p.f)+' false: 1/(1 + '+qs(mul(sub(a,one),p.f))+') = '+qs(o),()=>({f:pick([Q(1,20),Q(1,10),Q(1,50),Q(1,100)])}));
