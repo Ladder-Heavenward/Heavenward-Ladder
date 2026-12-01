@@ -311,7 +311,7 @@ LINKS.push(
    act:c=>({lines:[['('+I(c.x)+' + '+I(c.y)+')('+I(c.x)+' − '+I(c.y)+') = '+I(c.x)+'² − '+I(c.y)+'²',null]], why:'A sum times the matching difference is the difference of the squares.'})},
   /* rung 5: fractions */
   {id:'5c.cross', step:'5c', name:'the cross-multiplying technique', kinds:['frac'], open:()=>has('5c'),
-   lic:(g,t)=>{ const m=t.match(re(TOK+' · (\\d+) = (\\d+) · '+TOK)); return !!m&&g.includes(m[1]+'/'+m[3]+' = '+m[4]+'/'+m[2]); },
+   lic:(g,t)=>{ const e=t.match(re('^'+FR+' = '+FR+'$')); if(e) return P(e[1])*+e[4]===+e[2]*P(e[3]); /* exactly when: it also licenses a true sameness of fractions */ const m=t.match(re(TOK+' · (\\d+) = (\\d+) · '+TOK)); return !!m&&g.includes(m[1]+'/'+m[3]+' = '+m[4]+'/'+m[2]); },
    act:c=>{ const p=c.p, q=c.q, r=c.p*c.k, s=c.q*c.k; return {lines:[[F(p,q)+' = '+F(r,s),'given'],[I(p)+' · '+s+' = '+q+' · '+I(r),null]], why:'Two fractions are the same exactly when their cross products are: cross-multiplying.'}; }},
   {id:'5c.scaling', step:'5c', name:'the scaling technique', kinds:['frac'], open:()=>has('5c'),
    lic:(g,t)=>{ const m=t.match(re(FR+' = '+FR)); if(!m) return false; const a=P(m[1]), b=+m[2], c=P(m[3]), d=+m[4]; return d>0&&b%d===0&&b/d>=2&&a===c*(b/d); },
@@ -1899,7 +1899,7 @@ K({id:'gears',step:'5·eng',title:'how gears change speed',make(F__){ const T__=
     why:'Meshed teeth pass one for one: '+k+' turn'+(k>1?'s':'')+' of '+a+' teeth push '+(k*a)+' teeth, which is '+(k*a)+'/'+b+' = '+right+' turns of the '+b+'-tooth gear (meshing). The bigger gear turns slower.'}); }});
 
 /* 5b and 5c: pairs on a grid name one integer (same difference) or one fraction (same ratio) */
-K({id:'pairline',step:'5c',steps:['5b','5c'],title:'pairs that name the same number',make(){ const fr=R()<0.5;
+function pairlineMake(){ const fr=!!this.fr;
   if(fr){ const g=(a,b)=>b?g(b,a%b):a, [p,q]=pk(LVC('g.pairline2',()=>LX(LRG(1,4),LRG(1,4)).filter(([p,q])=>g(p,q)===1&&new Set([frac(p,q),frac(q,p),frac(p+q,q),String(p*q),frac(p,q+1),frac(p+1,q)]).size>=4))); /* a fraction in lowest terms */ const pts=[1,2,3].map(k=>[k*p,k*q]).filter(([x,y])=>x<=9&&y<=9); if(pts.length<2) return null;
     const right=frac(p,q), o=four(right,[frac(q,p),frac(p+q,q),String(p*q),frac(p,q+1),frac(p+1,q)]); if(!o) return null;
     return card(this,{ix:'f'+p+'/'+q,links:['5c.same-fraction'], fig:svg({x:[0,9.5],y:[0,9.5],xl:'first',yl:'second',parts:[{t:'fn',f:x=>x*q/p,from:0,to:9.5,dash:1},{t:'dots',pts}],alt:'pairs on a line through 0'}),
@@ -1909,7 +1909,9 @@ K({id:'pairline',step:'5c',steps:['5b','5c'],title:'pairs that name the same num
   const right=sg(d), o=four(right,[sg(-d),sg(d+1),sg(d-1),String(pts[1][0]+pts[1][1]),sg(2*d||2)]); if(!o) return null;
   return card(this,{ix:'z'+d,links:['5b.same-difference'], fig:svg({x:[0,9.5],y:[0,9.5],xl:'first',yl:'second',parts:[{t:'fn',f:x=>x-d,from:0,to:9.5,dash:1},{t:'dots',pts}],alt:'pairs on a diagonal'}),
     ask:'Each dot is a pair (first, second) read as the integer first − second. All the dots name the same integer. Which?', right, opts:o,
-    why:'Every dot has first − second = '+right+'; pairs with the same difference lie on one diagonal (same-difference). Second − first would give the opposite, '+sg(-d)+'.'}); }});
+    why:'Every dot has first − second = '+right+'; pairs with the same difference lie on one diagonal (same-difference). Second − first would give the opposite, '+sg(-d)+'.'}); }
+K({id:'pairline',step:'5b',fr:false,title:'pairs that name the same integer',make:pairlineMake}); /* same-difference: 5b alone */
+K({id:'pairlinefr',step:'5c',steps:['5b','5c'],fr:true,title:'pairs that name the same fraction',make:pairlineMake});
 
 /* 5i: the grid of cells for (x + a)(x + b) */
 K({id:'cells',step:'5i',title:'the grid of cells for a product',make(){ const a=ri(1,6), b=ri(1,6), X=110, s=14, W=X+a*s+40, H=X+b*s+40, x0=30, y0=10;
@@ -12459,6 +12461,14 @@ Object.assign(CH,{L,SEEDS,KIND,Q,qa,qm,qn,qi,qz,qe,qint,qpow,qs,big,gcd,isq,qsqr
 /* --- the dealer --- */
 const openStep=(st,P)=>measured(st)&&(!P||P.use({open:()=>true,step:st}));
 const rungOfS=s=>{ const m=String(s).match(/^(\d+)/); return m?+m[1]:99; };
+/* fractions and negatives ahead of their page (learner read 2026-12-01): until 5d builds the negative and subtraction on ℚ, a link from before 5c takes and gives integers only;
+   x² of anything but a counting number waits for 5f (r² = r · r), and a higher power for 5i (4g's powers carried to ℚ) */
+const FRPAGE=st=>{ const r=rungOfS(st); return r<99&&(r>5||(r===5&&!/^5[ab]?$/.test(String(st)))); }, isQv=v=>!!v&&typeof v==='object'&&typeof v.p==='number'&&typeof v.q==='number';
+CH.aheadOK=(id,steps,vin,vout,ok)=>{ id=String(id).replace(/~.*$/,''); const cn=v=>!isQv(v)||(v.q===1&&v.p>=0), wh=v=>!isQv(v)||v.q===1;
+  if(/^(4g\.squared|4e\.split)$/.test(id)&&!cn(vin)&&!ok('5f')) return false;
+  if(id==='4g.cube'&&!cn(vin)&&!ok('5i')) return false;
+  if((!wh(vin)||!wh(vout))&&!ok('5d')&&!(FRPAGE(id.split('.')[0])||(steps.some(FRPAGE)&&wh(vin)&&!(isQv(vout)&&vout.p<0)))) return false;
+  return true; };
 /* the gear (Andrew 2026-11-13 21:20Z): CH.pref.links is the number of links wanted, CH.pref.terms the size of the seed (terms in its expression, rows in its table) */
 CH.pref={}; const sizeOf=v=>{ const K=v&&KIND[v.k]; return K&&K.size?K.size(v):null; };
 /* blankdraws (Andrew 2026-11-15 08:34Z: "make the laundry not have fails, blank draws"). Round 1: the dealer no longer hands a link a value it
@@ -12496,7 +12506,8 @@ function deal(P,want,terms){ if(!(P&&P.anchor)||(CH.adl&&Date.now()>CH.adl)) ret
   /* the step's link is a dead end inside its rung: the chain may run through the rungs below it (none later), the step's link first, or second after one earlier link */
   const PW=Object.assign({},P,{use:x=>rungOfS(x.step)<=rA,wide:'r'+rA}); for(const [m,w] of ws.map(w=>[1,w]).concat([[2,2],[2,3]])){ D=tryP('w'+m,Object.assign({},PW,{lendA:m}),w); if(D) return D; }
   return deal0(Object.assign({},P,{anchor:null}),want,terms); }
-function deal0(P,want,terms){ want=want||CH.pref.links||0; terms=terms||CH.pref.terms||0; const anchor=(P&&P.anchor)||null, isAm=anchor?(ISA[anchor]||(ISA[anchor]=new Map())):new Map(), isA=l=>{ let v=isAm.get(l); if(v===undefined){ try{ v=l.steps0().includes(anchor); }catch(e){ v=false; } isAm.set(l,v); } return v; }, lendA=anchor?(P.lendA||0):0; let S0A=false, needA=false;
+function deal0(P,want,terms){ if(!L.__ahead){ L.__ahead=1; L.forEach(l=>{ const a=l.act; if(typeof a!=='function') return; l.act=function(s,p){ const o=a.apply(this,arguments); if(!o) return o; let st=[]; try{ st=l.steps0?l.steps0():l.steps(); }catch(e){} return CH.aheadOK(l.id,st,s&&s.v,o&&o.v,measured)?o:null; }; }); }
+  want=want||CH.pref.links||0; terms=terms||CH.pref.terms||0; const anchor=(P&&P.anchor)||null, isAm=anchor?(ISA[anchor]||(ISA[anchor]=new Map())):new Map(), isA=l=>{ let v=isAm.get(l); if(v===undefined){ try{ v=l.steps0().includes(anchor); }catch(e){ v=false; } isAm.set(l,v); } return v; }, lendA=anchor?(P.lendA||0):0; let S0A=false, needA=false;
   const wo=P&&P.wide?WOPEN[P.wide]:null, open=wo&&wo.t>Date.now()?wo.open:L.filter(l=>{ try{ return l.steps0().every(st=>openStep(st,P)); }catch(e){ return false; } }); if(P&&P.wide&&open!==(wo&&wo.open)) WOPEN[P.wide]={t:Date.now()+2000,open}; /* the links of the rungs below, listed once every two seconds */
   const memo={}; const can=(k,m)=>{ const key=k+'|'+m; if(key in memo) return memo[key]; memo[key]=false;
     const ok=m===0?!!(KIND[k]&&KIND[k].answer!==false):open.some(l=>l.from===k&&can(l.to,m-1)); memo[key]=ok; return ok; };
@@ -30548,7 +30559,7 @@ const homeOpen=(s,P)=>{ if(WAITT[s.id]&&!open(WAITT[s.id],P)) return false; cons
 const OPENST=new WeakMap(); function walk(q0,n,P,budget,fit){ const B={n:budget||200}; let OS=P&&typeof P==='object'?OPENST.get(P):null; if(!OS||OS.n!==ST.length){ OS={n:ST.length,by:{}}; for(const s of ST) if(open(s.step,P)&&homeOpen(s,P)) (OS.by[s.in]=OS.by[s.in]||[]).push(s); if(P&&typeof P==='object') OPENST.set(P,OS); } const sts={filter:f=>(OS.by[q0.u]||[]).filter(f)}, BY=OS.by;
   const go=(q,seenU,usedId,chain,par)=>{ if(chain.length===n){ if(fit&&!fit(chain)){ B.n-=2; return null; } return chain; } if(B.n--<=0) return null;
     const prev=chain[chain.length-1]||null, cnt=u=>seenU.filter(x=>x===u).length;
-    for(const s of (chain.length===n-1&&CH.endLinks&&CH.endLinks(q,P))||shuffle((BY[q.u]||[]).filter(s=>!(q.sub&&q.sub.must&&s.law!==q.sub.must)&&!usedId.has(s.id)&&(s.ckt||cnt(s.out)<(s.in===s.out?(s.out==='plain numbers'?5:3):2))&&!(!s.ckt&&prev&&prev.s.in===s.out&&prev.s.out===s.in&&prev.s.in!==prev.s.out&&!s.back)))){ let p=null, v=null; try{ p=s.mk(q,{prev,has:u=>seenU.includes(u)||par.includes(u),chain}); if(!p) continue; v=s.f(p,q.v); }catch(e){ continue; } if(!(nice(v)||(CH.numOK&&CH.numOK(v,s.out)))) continue;
+    for(const s of (chain.length===n-1&&CH.endLinks&&CH.endLinks(q,P))||shuffle((BY[q.u]||[]).filter(s=>!(q.sub&&q.sub.must&&s.law!==q.sub.must)&&!usedId.has(s.id)&&(s.ckt||cnt(s.out)<(s.in===s.out?(s.out==='plain numbers'?5:3):2))&&!(!s.ckt&&prev&&prev.s.in===s.out&&prev.s.out===s.in&&prev.s.in!==prev.s.out&&!s.back)))){ let p=null, v=null; try{ p=s.mk(q,{prev,has:u=>seenU.includes(u)||par.includes(u),chain}); if(!p) continue; v=s.f(p,q.v); }catch(e){ continue; } if(!(nice(v)||(CH.numOK&&CH.numOK(v,s.out)))) continue; if(CH.aheadOK&&!CH.aheadOK(s.id,[s.step],q.v,v,st=>open(st,P))) continue;
       /* what the amount is an amount OF rides the walk (2026-11-29): a link may name it (p.sub), a join keeps it, any other link drops it */
       const o={v,u:s.out,sub:p.sub!==undefined?p.sub:((s.join||(s.inv&&s.inv.join)||/\.mg/.test(s.id))?(q.sub||null):null)}, r=go(o,seenU.concat([s.out]),new Set([...usedId,s.id]),chain.concat([{s,p,in:q,o}]),par.concat(s.par||[])); if(r) return r; if(B.n<=0) return null; }
     return null; };
