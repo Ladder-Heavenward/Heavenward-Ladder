@@ -20027,6 +20027,16 @@ NL1('5·econ.move','num',p=>'a shirt costs one worker '+YOU+' pies and another '
 NL1('5·econ.price','num',p=>'a shirt costs its maker '+p.a+'/'+p.b+' of a pie and costs the buyer '+YOU+' pies. Give the fake-sum price between the two costs, in pies',(s,p)=>{ const n=nIn(s,1,30); return n===null||p.a>=n*p.b?null:{k:'num',v:Q(p.a+n,p.b+1)}; },'the fake-sum-between technique',
   (s,p)=>{ const n=iv(s); return [QV('the tops and the bottoms are added the wrong way round',Q(p.b+1,p.a+n)),QV('the two costs are added as fractions',qa(Q(p.a,p.b),Q(n))),QV('the halfway number is taken',qm(qa(Q(p.a,p.b),Q(n)),Q(1,2)))]; },
   (o,p,nm,nx,s)=>'top plus top over bottom plus bottom: ('+p.a+' + '+qs(s.v)+')/('+p.b+' + 1) = '+qs(o.v)+', between '+p.a+'/'+p.b+' and '+qs(s.v),s=>{ const n=nIn(s,1,30); if(n===null) return null; const [a,b]=pick([[1,2],[2,3],[3,4],[4,5],[1,3]]); return {a,b}; });
+/* 6·econ: votes to carry a pair, the circle counted, points for places */
+NL1('6·econ.majority','num',p=>'a council of '+YOU+' members votes park against library, and no one abstains. How many votes put one above the other for the group, at the fewest?',(s,p)=>{ const n=nIn(s,5,99); return n===null?null:numv(Math.floor(n/2)+1); },'majority between two',
+  (s,p)=>{ const n=iv(s), m=Math.floor(n/2)+1; return [nw('half, rounded down, is taken: that side does not carry',Math.floor(n/2)),nw('every member is counted',n),nw('one vote more than needed is counted',m+1)]; },
+  (o,p,nm,nx,s)=>'more than half of '+qs(s.v)+': half is '+(iv(s)%2?qs(Q(iv(s),2)):String(iv(s)/2))+', so the fewest is '+qs(o.v),s=>nIn(s,5,99)===null?null:{});
+NL1('6·econ.circle','num',p=>YOU+' voters rank the park, then the library, then the pool; '+p.b+' rank the library, then the pool, then the park; '+p.c+' rank the pool, then the park, then the library. How many put the park above the library?',(s,p)=>{ const n=nIn(s,1,60); return n===null?null:numv(n+p.c); },'the circle technique',
+  (s,p)=>{ const n=iv(s); return [nw('only the first group is counted',n),nw('the second group is counted in place of the third',n+p.b),nw('the library’s side is counted',p.b)]; },
+  (o,p,nm,nx,s)=>'the first group and the third put the park above the library: '+qs(s.v)+' + '+p.c+' = '+qs(o.v),s=>{ const n=nIn(s,1,60); if(n===null) return null; let b=ri(1,9), c=ri(1,9); while(c===b||n+c===b||c===n) c=ri(1,12); return {b,c}; });
+NL1('6·econ.points','num',p=>YOU+' voters rank A, then B, then C; '+p.m+' rank B, then C, then A. On 2 points for a first place, 1 for a second and 0 for a last, how many points has B?',(s,p)=>{ const n=nIn(s,1,60); return n===null?null:numv(n+2*p.m); },'points for places',
+  (s,p)=>{ const n=iv(s); return [nw('the points are given the wrong way round',2*n+p.m),nw('each place gets 1 point',n+p.m),nw('only first places are counted',p.m)]; },
+  (o,p,nm,nx,s)=>'B is second for '+qs(s.v)+' and first for '+p.m+': '+qs(s.v)+' · 1 + '+p.m+' · 2 = '+qs(o.v),s=>{ const n=nIn(s,1,60); if(n===null) return null; let m=ri(1,9); while(m===n) m=ri(1,12); return {m}; });
 /* 5·econ2: dividing by one number, the seats left for remainders, the wasted-vote gap */
 NL1('5·econ2.divide','num',p=>'a town of '+YOU+' hundred people shares a council by one divisor, '+p.d+' hundred people a seat, rounded down. How many seats does it get?',(s,p)=>{ const n=nIn(s,2,9999); return n===null||n<p.d?null:numv(Math.floor(n/p.d)); },'dividing by one number',
   (s,p)=>{ const n=iv(s), f=Math.floor(n/p.d); return [nw('the share is rounded up',f+1),{why:'the share is not rounded',k:'num',v:Q(n,p.d)},{why:'the divisor is divided by the people',k:'num',v:Q(p.d,n)}].filter(w=>!(w.v&&w.v.q===1&&w.v.p===f)&&!(n%p.d===0&&w.why==='the share is not rounded')); },
@@ -27333,7 +27343,7 @@ const ST=[], SRC=[];
 const ENDS={'4·econ.last':'what does the first player keep?','4·bio.bits':'how many bits do the codons hold?','4·bio.codons':'how many codons is that?','16·logi.drain':'how long does the pump take?','16·logi.tap':'how much does the tank gain?','11·chem.warm':'how many grams of water can the heat warm?','11·chem.bath':'how much water does the tank hold?','16·logi.empty':'how long does the pool take to empty?','16·logi.fill':'how much does the tank gain?','7·phys.coil':'how many volts does the coil give?','7·phys.dynamo':'how many volts does the coil give?','7·phys.volts':'how many volts are across the load?','5·nav.secs':'what is the time in seconds?'};
 const cap1=s=>s.charAt(0).toUpperCase()+s.slice(1), stem=s=>s.replace(/: (find|write)[^:]*$/,''),
   /* a proof line keeps a found letter (learner read 2026-12-01: “balanced with p = 8: 80” never said it was b) */
-  stemP=s=>stem(s.replace(/: find ([A-Za-z])$/,'; $1'));
+  stemP=s=>stem(s.replace(/: find ([^:]*)$/,(m,r)=>/^[A-Za-z]$|\d| when |in hand/.test(r)?'; '+r:m));
 
 /* a station: id, step, in-unit, out-unit, the technique it cites, mk(q) -> its numbers (or null when the quantity does not suit it),
    say(p) its sentence and instruction, f(p,x) the right move, w(p,x) its wrong moves as [value, why] */
