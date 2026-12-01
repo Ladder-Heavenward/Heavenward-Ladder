@@ -16966,7 +16966,7 @@ T('5·nav.drift','a guess and its drift',p=>'a calendar’s average year is '+Ma
   (n,o,p)=>'drift = (average year − measured year) · years = '+(p.d<0?'(−'+(-p.d)+'/10000)':p.d+'/10000')+' · '+(100*W(n))+' = '+qs(o)+' days'+(p.d>0?': the calendar runs long':': the calendar runs short'),()=>({d:pick([78,-22,3,-2422])}));
 T('5·bio.allsmooth','running the cross backwards','an Rr plant is crossed with an rr plant and '+HN+' seeds are raised: find the chance that every one of them is smooth',n=>WH(n,1,10)===null?null:Q(1,Math.pow(2,W(n))),
   [['the halves are added up, not multiplied',n=>W(n)<2?null:Q(1,2*W(n))],['the chance for one seed is given for them all',n=>W(n)<2?null:Q(1,2)],['one seed is left out',n=>W(n)<2?null:Q(1,Math.pow(2,W(n)-1))],['the chance that none is smooth is taken away from 1',n=>Q(Math.pow(2,W(n))-1,Math.pow(2,W(n)))],['one seed too many is counted',n=>Q(1,Math.pow(2,W(n)+1))]],
-  (n,o)=>'each seed is a stage of its own with 2 equally likely ways, so there are 2'+SUP(W(n))+' = '+Math.pow(2,W(n))+' lists, and one is all smooth: '+qs(o));
+  (n,o)=>'each seed is a stage of its own with 2 equally likely ways, so there are 2'+SUP(W(n))+' = '+Math.pow(2,W(n))+' lists, and one is all smooth: the chance that all are smooth is '+qs(o));
 T('5·bio.carrier','the family-chart technique','two parents who do not show a trait have a child who shows it, and '+HN+' more children who do not: how many of those '+HN+' are expected to carry a hidden copy?',n=>WH(n,1,60)===null?null:Q(2*W(n),3),
   [['a half is used, as if nothing were known of them',n=>Q(W(n),2)],['the chance of showing the trait is used',n=>Q(W(n),4)],['three quarters is used, the share that do not show it',n=>Q(3*W(n),4)],['every one of them is counted as a carrier',n=>Q(W(n))]],
   (n,o)=>'both parents are Aa; of the three squares that do not show it, two are Aa: '+qs(n)+' · 2/3 = '+qs(o));
@@ -17083,7 +17083,7 @@ const sq=x=>qm(x,x), half=x=>qm(x,Q(1,2)), pm=x=>(x<0?' − '+(-x):' + '+x);
 
 T('9b.cases','the cases-function technique',p=>'f(x) is '+m(p.a)+'x for x < 0 and x'+pm(p.b)+' for x ≥ 0: find f('+HN+')',(n,p)=>n.p<0?qm(n,F(p.a)):qa(n,F(p.b)),
   [['the other case is used',(n,p)=>n.p<0?qa(n,F(p.b)):qm(n,F(p.a))],['both cases are added',(n,p)=>qa(qm(n,F(p.a)),qa(n,F(p.b)))],['the case is chosen by the sign of the answer',(n,p)=>null]],
-  (n,o,p)=>qs(n)+(n.p<0?' < 0':' ≥ 0')+', so f('+qs(n)+') = '+qs(o),()=>({a:nz(-4,4),b:nz(-6,6)}));
+  (n,o,p)=>qs(n)+(n.p<0?' < 0, where f(x) = '+m(p.a)+'x':' ≥ 0, where f(x) = x'+pm(p.b))+', so f('+qs(n)+') = '+qs(o) /* learner read: the line names the case it uses, so it can be checked */,()=>({a:nz(-4,4),b:nz(-6,6)}));
 T('9b.sift','the sift-function technique','g sends each whole number to the least even number at or above it, a function into the sift {x : x is even}: find g('+HN+')',n=>{ const z=W(n); return z===null?null:mod(z,2)?z+1:z; },
   [['the next even number above is taken even when the number is even',n=>{ const z=W(n); return mod(z,2)?z+1:z+2; }],['the even number below is taken',n=>{ const z=W(n); return mod(z,2)?z-1:z-2; }],['the number is doubled to make it even',n=>2*W(n)]],
   (n,o)=>'g('+qs(n)+') = '+qs(o)+', which passes the sift');
@@ -29920,7 +29920,7 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
       let out=null; for(const S of Ss){ for(const x of S.pts){ const o=tryf(W.act,S,PP(x)); if(o&&okv(o.v)&&o.u){ out=o.u; break; } } if(out) break; } if(!out) return;
       const made=add({id:L.id+'~'+W.id.replace(/^.*\./,''),step:fst,in:S0.xu,out,cite:tryf(W.cite)||'substitution',law:L.id,
         mk:(q,c)=>{ if(!isInt(q.v)||q.v.p<1) return null; const x=q.v.p, sb=mine(q,L); if(sb&&sb.last) return null; if(!sb&&again(c,L)) return null; let S=sb?sb.S:null; if(!S){ if(x>40) return null; S=tryf(()=>L.make()); if(!S||!S.c) return null; }
-          const o=tryf(W.act,S,PP(x)); if(!o||!okv(o.v)||o.u!==out||!nice(o.v)) return null; const p={ix:S.ix+'@'+x}; hide(p,'x',x); hide(p,'S',S); hide(p,'dealt',!sb); hide(p,'o',o); hide(p,'sub',mkSub(L,S,x,W.id,W.id)); return p; },
+          const o=tryf(W.act,S,PP(x)); if(!o||!okv(o.v)||o.u!==out||!nice(o.v)) return null; /* a story dealt in mid-walk must work on the amount handed to it: a link that gives the same whatever x is (the market's meeting price) would drop that amount */ if(!sb){ const o2=tryf(W.act,S,PP(x+1)); if(!o2||(okv(o2.v)&&qe(o2.v,o.v))) return null; } const p={ix:S.ix+'@'+x}; hide(p,'x',x); hide(p,'S',S); hide(p,'dealt',!sb); hide(p,'o',o); hide(p,'sub',mkSub(L,S,x,W.id,W.id)); return p; },
         say:p=>lead(p,W.ask(p.S,PP(p.x))),
         f:(p,x)=>{ if(!isInt(x)||x.p<0) return null; const o=tryf(W.act,p.S,PP(x.p)); return o&&okv(o.v)?o.v:null; },
         w:(p,x)=>wr(tryf(W.slips,p.S,PP(p.x)),out,p.o.v)});
