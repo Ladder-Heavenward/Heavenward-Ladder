@@ -17175,7 +17175,7 @@ TW('12c.supinf','the sup and the inf of f on A',p=>'f(x) = (x − '+HN+')² on '
 TW('12e.gapfree','the gap-free-sets technique',p=>'S is a set of reals with no gaps, holding '+HN+' and '+HN+' + '+p.a+', with inf '+HN+' and sup '+HN+' + '+p.a+': what is S?',(n,p)=>'['+qs(n)+', '+qs(qa(n,F(p.a)))+']',
   [['the ends are dropped',(n,p)=>'('+qs(n)+', '+qs(qa(n,F(p.a)))+')'],['only the two members are kept',(n,p)=>'{'+qs(n)+', '+qs(qa(n,F(p.a)))+'}'],['one end is dropped',(n,p)=>'['+qs(n)+', '+qs(qa(n,F(p.a)))+')']],
   (n,o)=>'S = '+o,()=>({a:ri(1,6)}));
-T('12·eng.push','push of a support',p=>'a beam '+p.L+' m long rests on supports at its ends and carries a load of '+HN+' N at '+p.a+' m from the left: find the push of the right support',(n,p)=>n.p>0?qm(n,Q(p.a,p.L)):null,
+T('12·eng.push','push of a support',p=>'a beam '+p.L+' m long rests on supports at its ends and carries a load of '+HN+' N at '+p.a+' m from the left; the right support pushes up: find how hard',(n,p)=>n.p>0?qm(n,Q(p.a,p.L)):null,
   [['the distances are taken the wrong way round',(n,p)=>qm(n,Q(p.L-p.a,p.L))],['the load is shared equally',(n,p)=>half(n)],['the whole load is given',n=>n]],
   (n,o,p)=>'turning about the left: R · '+p.L+' = '+qs(n)+' · '+p.a+', so R = '+qs(o)+' N',()=>{ const L=ri(4,10); return {L,a:ri(1,L-1)}; });
 T('12·comp.strings','alphabet, string and language',p=>'how many strings of length '+HN+' are there over an alphabet of '+p.k+' letters?',(n,p)=>{ const z=WH(n,1,6); return z===null?null:Math.pow(p.k,z); },
