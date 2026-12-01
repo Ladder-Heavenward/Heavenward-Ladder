@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>50·comp · Can a Machine Write a Tune?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r50stat.html">← 50·stat how often does the way back lead home?</a><a href="r50bio.html">next: 50·bio how does a listener guess the next note? →</a></p>
+  <div class="tags"><span class="tag comp">50·comp · computing</span></div>
+  <h1>Can a Machine Write a Tune?</h1>
+  <p data-pid="a2675e">Can a machine write a tune? 50x gave two tools for making runs of chords: a set of rewrites and a chance grid. This annex runs both forward as a machine would, looks at what comes out, and names what is missing.</p>
+  <p class="gesture" data-pid="2546ab">Start from home and apply the rewrites, choosing by chance which to use where. The run always closes, because the rewrites nest. Walk the chance grid instead, and the run sounds right chord to chord but need not close. Neither holds a theme.</p>
+</header>
+
+<section class="class step" data-step="50comp1">
+  <h2 class="sthead"><span class="stno">50comp1</span>Rewrites Run Forward</h2>
+  <p data-pid="e5236d">50x2 gave two rewrites. Home may become home, away, way back, home. Any chord may become its own way-back chord, then itself. A machine starts from home and applies them, choosing at each turn which to use and where.</p>
+  <pre class="lines" data-k="ember" data-label="this annex: three rewrites in a row">
+\text{home} @@ start
+\text{home, away, way back, home} @@ first rewrite
+\text{home, away, way back of way back, way back, home} @@ second rewrite on the way back
+\htmlClass{new}{\text{home, way back of away, away, way back of way back, way back, home}} @@ second rewrite on away
+  </pre>
+  <p data-pid="99333a">Every run made this way closes at home, and every borrowed way back is followed by the chord it leads to. <b>The rewrites make only runs that keep their promises,</b> since each flag opened is closed by the rewrite that opened it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp.1.1</span><span class="ph understand">understand</span>Why does every run the rewrites make close at home?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp2">
+  <h2 class="sthead"><span class="stno">50comp2</span>The Grid Run Forward</h2>
+  <p data-pid="374679">Walk 50·cb30’s grid instead: from each chord, pick the next by its column’s chances. Each step sounds like the style, since the grid was counted from it. But nothing makes the walk go home at the end, and nothing stops it circling away and way back for ever.</p>
+  <p data-pid="098523"><b>The grid gets the habits right and the shape wrong;</b> the rewrites get the shape right and leave the habits to chance. A machine that writes chords well uses both: rewrites for the frame, the grid to choose among the rewrites.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp.2.1</span><span class="ph understand">understand</span>What does the grid get right, and what can it get wrong, that the rewrites cannot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp3">
+  <h2 class="sthead"><span class="stno">50comp3</span>What Is Missing</h2>
+  <p data-pid="dbad8d">A run of chords is not yet a tune. 50o said a piece is held together by a theme and what is done to it. Neither the rewrites nor the grid remember a theme: they cannot bring back bar 1 in bar 30 changed by 50o2’s moves, because nothing in them holds bar 1.</p>
+  <p data-pid="35fe35">The machines of today learn from very many pieces and hold long stretches of what came before, and they can bring a theme back. <b>Whether what they write is a song in 50’s full sense, with promises made to a listener on purpose, is argued over;</b> the question is the one 49·comp met for words.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp.3.1</span><span class="ph understand">understand</span>Why can neither the rewrites nor the grid bring back a theme?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50comp4">
+  <h2 class="sthead"><span class="stno">50comp4</span>Moves to Watch Out For</h2>
+  <p data-pid="3c9762">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a walk on the grid always ends at home}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; nothing in the grid makes it close (50·comp.2)
+\text{a borrowed way back may be followed by any chord}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the rewrite puts the chord it leads to right after it (50·comp.1)
+\text{a run of chords is a tune}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a tune needs a theme held and changed (50·comp.3)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·comp.4.1</span><span class="ph understand">understand</span>Which move above breaks the order the second rewrite sets, and what must follow a borrowed way back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">50·comp.5.1</span><span class="tagq">do</span>Apply the first rewrite, then the second rewrite to the away chord, and write the run that comes out.</div>
+  <div class="chq"><span class="chid">50·comp.5.2</span><span class="tagq">make</span>Make a rewrite of your own for a style and run it forward three times from home.</div>
+  <div class="chq"><span class="chid">50·comp.5.3</span><span class="tagq">converse</span>Every run the rewrites make closes at home. Decide whether every run that closes at home could be made by the rewrites.</div>
+  <div class="chq"><span class="chid">50·comp.5.4</span><span class="tagq">edge</span>Say what the rewrites make if the machine never chooses to use one.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r50stat.html">← 50·stat · how often does the way back lead home?</a><a href="r50bio.html">50·bio · how does a listener guess the next note? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="311ff7">Rewrites run forward are a <b>generative grammar</b>; the walk on the grid is a <b>Markov chain</b>; today’s machines are <b>neural networks</b> trained on large bodies of music.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

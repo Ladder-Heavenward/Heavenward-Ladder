@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>49·cb41 · The Stack in the Listener</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r49cb37.html">← 49·cb37 a vowel is a spectrum</a><a href="r49cb48.html">next: 49·cb48 a language is a category →</a></p>
+  <div class="tags"><span class="tag then">49·cb41 · newsflash for 41</span></div>
+  <h1>The Stack in the Listener</h1>
+  <p data-pid="217360">How deep can a listener nest? 41g1 built a machine that only reads, and 41g3 a machine with a stack, and found a pattern only the second can check. Rung 49 found that pattern in English and a listener whose stack is shallow. This newsflash runs both machines on sentences, and finds that the depth that hurts is the count of waits open at once.</p>
+  <p class="gesture" data-pid="4fc934">Each open wait is a plate on the stack. “The cat the dog the boy owned chased ran” stacks three plates before any comes off. “The boy owned the dog that chased the cat that ran” never holds more than one. The rules allow both; the listener’s stack decides which is easy.</p>
+</header>
+
+<section class="class step" data-step="49·cb41.1">
+  <h2 class="sthead"><span class="stno">49·cb41.1</span>Waits Are Plates</h2>
+  <p data-pid="e30a8e">Read “The cat the dog the boy owned chased ran” word by word, and keep a stack of open waits.</p>
+  <pre class="lines" data-k="ember" data-label="this newsflash: the stack, word by word">
+\text{the cat} \to [\text{verb for cat}] @@ one plate
+\text{the dog} \to [\text{cat, dog}] @@ two
+\text{the boy} \to [\text{cat, dog, boy}] @@ three
+\text{owned, chased, ran} \to [\ ] @@ off last first
+\htmlClass{new}{\text{greatest depth} = 3} @@ 41g3’s stack
+  </pre>
+  <p data-pid="40cdc8"><b>The depth of a sentence, for a listener, is the most waits open at once.</b> It is the most plates the stack holds at any moment.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·cb41.1.1</span><span class="ph understand">understand</span>What is the depth of a sentence for a listener, and what is it for “the cat the dog the boy owned chased ran”?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49·cb41.2">
+  <h2 class="sthead"><span class="stno">49·cb41.2</span>Long Is Not Deep</h2>
+  <p data-pid="6f72ce">“The boy owned the dog that chased the cat that ran.” It is as long, with the same three clauses. Each wait closes almost as soon as it opens, so the stack never holds more than one plate. Any listener follows it.</p>
+  <p data-pid="f08d27">41g1’s machine that only reads can follow a sentence like this to any length, since it never has to remember more than a fixed amount. It is the nested kind, with waits piled up, that needs the stack. <b>Length costs a listener little; depth costs a great deal.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·cb41.2.1</span><span class="ph understand">understand</span>Why is “the boy owned the dog that chased the cat that ran” easy, though as long as the nested one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49·cb41.3">
+  <h2 class="sthead"><span class="stno">49·cb41.3</span>The Rules and the Listener</h2>
+  <p data-pid="6286ce">The rules of English allow any depth, so the rules need 41g3’s machine. A listener follows one nested clause with ease, two with effort, three hardly at all (49e4). So the listener is a stack machine with a stack of about two plates.</p>
+  <p data-pid="933294">That is plan and performance kept apart, as the ladder keeps them everywhere. The writing rule this ladder keeps, few clauses to a sentence, is the stack respected.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·cb41.3.1</span><span class="ph understand">understand</span>Why do the rules of English need a stack machine, and what does a listener have?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49·cb41.4">
+  <h2 class="sthead"><span class="stno">49·cb41.4</span>Moves to Watch Out For</h2>
+  <p data-pid="318d1d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a long sentence is a hard sentence}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; depth, not length (49·cb41.2)
+\text{three nested clauses break the rules}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the rules allow it; the listener cannot follow (49·cb41.3)
+\text{a machine that only reads can check any sentence}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; not nesting to any depth (49·cb41.2)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·cb41.4.1</span><span class="ph understand">understand</span>Which move above takes length for depth, and how is depth counted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">49·cb41.5.1</span><span class="tagq">do</span>Count the greatest depth of “The man the woman Joy met saw left” and of “Joy met the woman who saw the man who left”.</div>
+  <div class="chq"><span class="chid">49·cb41.5.2</span><span class="tagq">make</span>Make a sentence of at least fifteen words whose greatest depth is 1.</div>
+  <div class="chq"><span class="chid">49·cb41.5.3</span><span class="tagq">converse</span>A sentence of depth 3 is hard to follow. Decide whether every sentence that is hard to follow has depth 3 or more.</div>
+  <div class="chq"><span class="chid">49·cb41.5.4</span><span class="tagq">edge</span>Say what the depth of a sentence with no waits at all would be, and give one.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r49cb37.html">← 49·cb37 · a vowel is a spectrum</a><a href="r49cb48.html">49·cb48 · a language is a category →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ada2ef">Nesting with waits piled up is <b>centre embedding</b>; the easy kind is <b>right branching</b>. A machine with a stack is a <b>pushdown automaton</b>.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

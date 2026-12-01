@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>50·eng · Why Are the Frets Where They Are?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r50phys.html">← 50·phys why does a fifth sound smooth?</a><a href="r50time.html">next: 50·time why does the extra day come every fourth year? →</a></p>
+  <div class="tags"><span class="tag eng">50·eng · engineering</span></div>
+  <h1>Why Are the Frets Where They Are?</h1>
+  <p data-pid="76e907">Why are the frets where they are? 50d made each equal step the twelfth root of 2. A string’s pitch goes as one over its length. This annex lays the twelfth root of 2 along a string, finds each fret’s place from the nut, and shows why the frets crowd toward the body.</p>
+  <p class="gesture" data-pid="4d8520">Each fret shortens the sounding string by the same ratio, 2^(−1/12), about 0.944. So fret n stands at L(1 − 2^(−n/12)) from the nut. Equal ratios are unequal lengths, and each gap is 0.944 of the one before.</p>
+</header>
+
+<section class="class step" data-step="50eng1">
+  <h2 class="sthead"><span class="stno">50eng1</span>Where Fret n Stands</h2>
+  <p data-pid="a9275b">Halve a string and the pitch goes up an octave, 50b2. One equal step up needs the sounding length times 2<sup>−1/12</sup>. After n steps, the sounding length is L × 2<sup>−n/12</sup>, and the fret stands at what was cut off.</p>
+  <pre class="lines" data-k="ember" data-label="this annex: a string of 650 mm">
+d_n = L\,(1 - 2^{-n/12}) @@ what is cut off by fret n
+d_1 = 650\,(1 - 0.9439) \approx 36.5 \text{ mm} @@ n = 1
+d_{12} = 650\,(1 - \tfrac12) = 325 \text{ mm} @@ the octave, halfway
+\htmlClass{new}{d_{24} = 650\,(1 - \tfrac14) = 487.5 \text{ mm}} @@ two octaves, three quarters of the way
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·eng.1.1</span><span class="ph understand">understand</span>Where does fret 12 stand on a 650 mm string, and why exactly there?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50eng2">
+  <h2 class="sthead"><span class="stno">50eng2</span>Why They Crowd</h2>
+  <p data-pid="f065ff">The gap between fret n and fret n + 1 is L × 2<sup>−n/12</sup> × (1 − 2<sup>−1/12</sup>). Each gap is the one before times 2<sup>−1/12</sup>, about 0.944. So the gaps shrink by a steady share, as 38’s decay did.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>gap</th><th>length on 650 mm</th></tr>
+    <tr><th>nut to fret 1</th><td>36.5 mm</td></tr>
+    <tr><th>fret 12 to 13</th><td>18.2 mm</td></tr>
+    <tr><th>fret 23 to 24</th><td>9.7 mm</td></tr>
+  </table></div>
+  <p data-pid="4b5fe1"><b>Equal steps of pitch are equal ratios, and equal ratios laid on a length are a shrinking row of gaps.</b> The first octave takes half the string; the next takes a quarter.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·eng.2.1</span><span class="ph understand">understand</span>By what share does each gap shrink, and why do the frets crowd toward the body?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50eng3">
+  <h2 class="sthead"><span class="stno">50eng3</span>What the Frets Cannot Do</h2>
+  <p data-pid="35d158">A fret is fixed, so every note on the neck is an equal-step note. A player cannot narrow a third to make it pure, as a singer or a violinist can. The frets carry 50d’s spread error everywhere at once.</p>
+  <p data-pid="cf32d4">And pressing a string down stretches it a little, which sharpens every fretted note. Makers set the far end of the string a few millimetres back to make up for it. <b>The formula places the frets; the stretch moves the bridge.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·eng.3.1</span><span class="ph understand">understand</span>Why can a fretted instrument not play a pure third, and what does pressing do to each note?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50eng4">
+  <h2 class="sthead"><span class="stno">50eng4</span>Moves to Watch Out For</h2>
+  <p data-pid="b98fd0">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the frets should be evenly spaced}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; equal steps are equal ratios, not equal lengths (50·eng.2)
+\text{fret 12 stands at a twelfth of the string}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it halves the string (50·eng.1)
+\text{a fretted guitar plays pure thirds}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every fret is an equal-step note (50·eng.3)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·eng.4.1</span><span class="ph understand">understand</span>Which move above takes equal steps of pitch for equal steps of length, and what are they instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">50·eng.5.1</span><span class="tagq">do</span>Find where frets 5 and 7 stand on a 650 mm string, and the ratio of the sounding lengths at those frets.</div>
+  <div class="chq"><span class="chid">50·eng.5.2</span><span class="tagq">make</span>Make a fretboard for a scale of 19 equal steps to the octave, and place its first fret on a 600 mm string.</div>
+  <div class="chq"><span class="chid">50·eng.5.3</span><span class="tagq">converse</span>Equal ratios of pitch give gaps that shrink by a steady share. Decide whether gaps that shrink by a steady share always give equal ratios of pitch.</div>
+  <div class="chq"><span class="chid">50·eng.5.4</span><span class="tagq">edge</span>Say where fret 36 would stand, and why no guitar has it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r50phys.html">← 50·phys · why does a fifth sound smooth?</a><a href="r50time.html">50·time · why does the extra day come every fourth year? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d2178b">The sounding length nut to saddle is the <b>scale length</b>; setting the saddle back is <b>compensation</b>; an older shop rule placed each fret 1/17.817 of the way along the length remaining, the <b>rule of 18</b>.</p>
+  <h3>Not yet revisited</h3>
+  <p data-pid="c173e9">The rule of 18 and the practice of compensation are as described by makers; the sources are not yet revisited.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
