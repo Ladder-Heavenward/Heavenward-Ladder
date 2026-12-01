@@ -4591,7 +4591,8 @@ const pset=f=>{ const S=new Set(); String(f||'').replace(/points="([^"]*)"/g,(m,
 const near=(a,b)=>{ if(a.size<20||b.size<20) return false; let c=0; for(const x of a) if(b.has(x)) c++; return c/Math.max(a.size,b.size)>0.92; }; /* two curves that cover the same cells look the same, whatever their equations */
 const TWIDE=['knotsign','knotpokes','knotname','knotalt','knotcolours','knotprime','succ','colourmix','bestroute','cheaptree','jumps','shells','cantor','pitch','loggraph']; /* fine marks (crossings, hollow dots, small letters and weights): one picture to a row (Andrew 14:54Z) */
 const tcard=k=>{ let d=null; try{ d=k.make.call(k); }catch(e){ return null; } if(!d||!d.fig) return null; d.__sk=skel(d.ask); d.__nu=nums(d.ask); d.__vk=vkey(d.fig); d.__ps=pset(d.fig); d.__rk=d.__vk.replace(/points="[^"]*"/g,''); return d; };
-const tsibs=(L,c)=>{ const sib=[], seen=new Set([c.right]), seenF=new Set([c.__vk]); for(const d of sh(L)){ if(sib.length>=3) break; if(d===c||d.__sk!==c.__sk||seen.has(d.right)||seenF.has(d.__vk)||[c,...sib].some(x=>x.__rk===d.__rk&&near(x.__ps,d.__ps))) continue; if(d.ask!==c.ask&&d.__nu===c.__nu) continue; seen.add(d.right); seenF.add(d.__vk); sib.push(d); } return sib; }; /* Andrew 14:54Z: no two of the four pictures may look the same */
+const trk=r=>{ const p=String(r).split(/\s+\/\s+/); return p.length===2?p.sort().join(' / '):String(r); }; /* an answer that is a pair is the same pair in either order */
+const tsibs=(L,c)=>{ const sib=[], seen=new Set([trk(c.right)]), seenF=new Set([c.__vk]); for(const d of sh(L)){ if(sib.length>=3) break; if(d===c||d.__sk!==c.__sk||seen.has(trk(d.right))||seenF.has(d.__vk)||[c,...sib].some(x=>x.__rk===d.__rk&&near(x.__ps,d.__ps))) continue; if(d.ask!==c.ask&&d.__nu===c.__nu) continue; seen.add(trk(d.right)); seenF.add(d.__vk); sib.push(d); } return sib; }; /* Andrew 14:54Z: no two of the four pictures may look the same */
 function turnMake(k){ return function(){
   let L=TLIB[k.id]; const grow=n=>{ for(let i=0;i<n&&L.length<TCAP;i++){ const d=tcard(k); if(d) L.push(d); } };
   let d=null; if(!L){ L=TLIB[k.id]=[]; grow(60); } d=tcard(k);
@@ -17592,9 +17593,9 @@ T('1d.nest','boxes inside boxes',HN+' boxes are open, each inside the last: how 
 T('1d.ew','a from-here-on line as an exactly-when','a from-here-on line gives the mark ‡ the meaning “x + 2 = '+HN+'”. Read as an exactly-when, for which x is ‡ so?',n=>qa(n,Q(-2)),
   [['the 2 is added',n=>qa(n,Q(2))],['the 2 is dropped',n=>n],['the sides are swapped wrongly',n=>qa(Q(2),qn(n))]],
   (n,o)=>'‡ exactly when x + 2 = '+qs(n)+', so x = '+qs(o));
-T('1e.agree','the tables agree with the moves','P and P ⇒ Q are both T in exactly '+HN+' rows of a table, and the if-out move writes Q: in at least how many rows is Q T?',n=>WH(n,1,16),
-  [['the move is taken to promise nothing',()=>0],['one row is taken to slip',n=>W(n)-1],['Q is taken to be T in every row',n=>W(n)<16?16:null]],
-  (n,o)=>'a move run on lines T in a row gives a line T in that row: at least '+qs(o));
+T('1e.agree','the tables agree with the techs','P and P ⇒ Q are both T in exactly '+HN+' rows of a table, and carry an if through writes Q: in at least how many rows is Q T?',n=>WH(n,1,16),
+  [['the tech is taken to promise nothing',()=>0],['one row is taken to slip',n=>W(n)-1],['Q is taken to be T in every row',n=>W(n)<16?16:null]],
+  (n,o)=>'a tech run on lines T in a row gives a line T in that row: at least '+qs(o));
 T('1e.eq','= between statements','P = Q between statements, on a table with '+HN+' letters: in how many rows must P and Q agree?',n=>{ const z=WH(n,1,8); return z===null?null:Math.pow(2,z); },
   [['one row per letter is taken',n=>W(n)],['two rows per letter are taken',n=>W(n)>2?2*W(n):null],['one row is taken to be spared',n=>Math.pow(2,W(n))-1]],
   (n,o)=>'every row: 2'+'⁰¹²³⁴⁵⁶⁷⁸⁹'[W(n)]+' = '+qs(o));
@@ -17604,7 +17605,7 @@ T('1f.licence','the licence for rewriting','the piece A turns up '+HN+' times in
 TW('1f.turned','one-way rewrites in turned-about places','a technique licensed only from P to Q is used on a piece inside '+HN+' nots and no ifs: which way may it go?',n=>{ const z=WH(n,0,9); return z===null?null:ev(z)?'from P to Q: an even count of nots keeps the direction':'from Q to P: an odd count of nots turns it about'; },
   [['the nots are taken not to matter',n=>ev(W(n))?'from Q to P: an odd count of nots turns it about':'from P to Q: an even count of nots keeps the direction'],['one-way is taken as two-way',()=> 'either way'],['a not is taken to bar it',()=> 'not at all, inside a not']],
   (n,o)=>o);
-T('1f.grow','growing a statement','with P in hand, you want P wrapped in '+HN+' pairs of nots: how many times is the double-not technique read toward the wrapped side?',n=>WH(n,1,9),
+T('1f.grow','growing a statement','with P in hand, you want P wrapped in '+HN+' pairs of nots: how many times is the not-not technique read toward the wrapped side?',n=>WH(n,1,9),
   [['each not is taken as one reading',n=>2*W(n)],['one reading is taken to wrap them all',n=>W(n)>1?1:null],['the outer pair is taken as free',n=>W(n)-1]],
   (n,o)=>'one reading for each pair: '+qs(o));
 T('1f.noAisB','no A is B, every A is not B','no A is B, and '+HN+' things are A: how many of them, at least, are not B?',n=>WH(n,1,20),
@@ -19896,7 +19897,7 @@ NL1('1·phys.flips','word',()=>'a stairway light is lit, with both lever switche
   const col=t=>{ const ls=tatoms(t).sort(); return rows2.map(r=>{ const e={}; ls.forEach((l,i)=>e[l]=!!r[i]); return tval(t,e)?1:0; }).join(' '); };
   const swapAO=t=>t.v?t:t.o==='¬'?{o:'¬',a:swapAO(t.a)}:{o:t.o==='∧'?'∨':'∧',a:swapAO(t.a),b:swapAO(t.b)}, dropN=t=>t.v?t:t.o==='¬'?dropN(t.a):{o:t.o,a:dropN(t.a),b:dropN(t.b)};
   L.push({id:'1·phys.wire',from:'st',to:'word',steps:()=>['1·phys'],say:(p,nm)=>'wire '+nm+' with a bulb: a letter is an ordinary button, a denied letter a breaking button, ∧ is in a line, ∨ is side by side. Write the column the bulb shows down the rows TT, TF, FT, FF, lit as 1 and dark as 0',
-    act:s=>tatoms(s.t).length===2&&plain(s.t)?wordv(col(s.t)):null,cite:()=>'the tables agree with the moves',
+    act:s=>tatoms(s.t).length===2&&plain(s.t)?wordv(col(s.t)):null,cite:()=>'the tables agree with the techs',
     slips:s=>{ const r=col(s.t), seen=new Set([r]); return [ww('lit and dark are swapped',col({o:'¬',a:s.t})),ww('in a line and side by side are swapped',col(swapAO(s.t))),ww('a breaking button is read as an ordinary one',col(dropN(s.t))),ww('the rows are read from FF up',r.split(' ').reverse().join(' '))].filter(w=>!seen.has(w.s)&&seen.add(w.s)); },
     line:(o,p,nm)=>'the bulb is lit exactly in the rows where '+nm+' is true: '+o.s}); }
 NL1('2·bio.wholebranch','num',p=>'an ancestor has '+YOU+' children, each child has '+p.k+' children of its own, and none of those has any. Count the members of the whole branch of the ancestor',(s,p)=>{ const n=nIn(s,2,30); return n===null?null:numv(1+n+n*p.k); },'the keep-every-descendant technique',
