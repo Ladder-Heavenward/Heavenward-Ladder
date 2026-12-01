@@ -22606,14 +22606,14 @@ addC(L,G(X({u:'dollars for the pair',out:'dollars',k:'above',ask:(S,p)=>'the pai
 midsOf(L,[
  D('cancel',['read'],'meetings','meetings','4h','the less-is-adding technique',(S,p)=>p.k+' of those meetings are called off: how many are left to hold?',
    (S,p,q)=>{ const r=Sb(q.v,p.k); return pos(r)?r:null; },(S,p,q)=>P(q.v)+' − '+p.k,'meetings left',subW((S,p)=>'the '+p.k+' called off',(S,p)=>p.k),()=>({k:pick([2,3,4])})),
- D('hrs',['read','cancel'],'meetings','hours with every room busy','4j','the division-with-remainder technique','three rooms each hold one meeting an hour: how many hours do the meetings take?',
+ D('hrs',['read','cancel'],'meetings','booked hours','4j','the division-with-remainder technique','three rooms each hold one meeting an hour: how many hours do the meetings take?',
    (S,p,q)=>ce(Dv(q.v,3)),(S,p,q)=>P(q.v)+'/3, rounded up','hours of meetings',
    [['the hours are rounded down, leaving meetings out','round the hours down',(S,p,q)=>fl(Dv(q.v,3))],['the meetings are multiplied by the 3 rooms','multiply the meetings by 3',(S,p,q)=>M(q.v,3)]]),
- D('days',['hrs'],'hours with every room busy','working days','4j','the division-with-remainder technique','the office books 8 hours a day: how many days does that fill?',
+ D('days',['hrs'],'booked hours','working days','4j','the division-with-remainder technique','the office books 8 hours a day: how many days does that fill?',
    (S,p,q)=>ce(Dv(q.v,8)),(S,p,q)=>P(q.v)+'/8, rounded up','days of meetings',
    [['the days are rounded down, leaving hours out','round the days down',(S,p,q)=>fl(Dv(q.v,8))],['24 hours are used for a day','divide by 24 hours a day',(S,p,q)=>ce(Dv(q.v,24))]])]);
 addC(L,G(X({u:'working days',out:'days',k:'above',ask:(S,p)=>'the rooms are free for '+p.K+' days: how many days are spare?',ln:()=>'days spare'},LESS)),
-  G(X({u:'hours with every room busy',out:'hours',k:'above',ask:(S,p)=>'the rooms are open '+p.K+' hours this week: how many hours are spare?',ln:()=>'hours spare'},LESS)));
+  G(X({u:'booked hours',out:'hours',k:'above',ask:(S,p)=>'the rooms are open '+p.K+' hours this week: how many hours are spare?',ln:()=>'hours spare'},LESS)));
 }
 
 /* ---------- 8·phys.beats: Terry's heart ---------- */
