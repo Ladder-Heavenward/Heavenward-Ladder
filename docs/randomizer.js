@@ -519,7 +519,7 @@ const OPS=[{id:'4f.plus',step:'4f',label:'adding',word:true},{id:'4g.by',step:'4
 OPS.forEach(O=>{ O.open=()=>measured(O.step); });
 const wrapTo=(E,p)=>E.p<p?'('+E.t+')':E.t;
 function apply(id,E,n){
-  if(id==='4f.plus') return {t:E.t+' + '+n, v:E.v+n, p:1};
+  if(id==='4f.plus') return {t:(E.p===2&&!measured('4i')?'('+E.t+')':E.t)+' + '+n, v:E.v+n, p:1}; /* 4g3: until 4i settles which mark is worked first, a product inside a sum keeps its brackets */
   if(id==='5b.minus') return {t:E.t+' − '+n, v:E.v-n, p:1};
   if(id==='4g.by') return {t:wrapTo(E,2)+' · '+n, v:E.v*n, p:2};
   if(id==='4g.squared') return {t:wrapTo(E,3)+'²', v:E.v*E.v, p:3};
@@ -535,7 +535,7 @@ function drawSteps(ops,E0,count,nonneg){ const steps=[]; let E=E0; /* stragglers
     ops.forEach(O=>{ let n=null;
       if(O.id==='4f.plus') n=1+rnd(Math.max(2,top()));
       else if(O.id==='5b.minus'){ n=1+rnd(Math.max(2,top())); if(nonneg&&n>E.v) n=E.v; if(n<1) return; }
-      else if(O.id==='4g.by'){ const ns=[2,3,4,5,6,7,8,9].filter(k=>Math.abs(E.v*k)<=999); if(!ns.length) return; n=pick(ns); }
+      else if(O.id==='4g.by'){ const ns=[2,3,4,5,6,7,8,9].filter(k=>Math.abs(E.v*k)<=999&&(measured('4i')||Math.abs(E.v)<=12)); if(!ns.length) return; n=pick(ns); }
       else if(O.id==='4g.squared'){ if(Math.abs(E.v)>12||steps.some(s=>s.id===O.id)) return; }
       else if(O.id==='5c.over'){ const ds=[2,3,4,5,6,7,8,9,10].filter(d=>E.v!==0&&E.v%d===0); if(!ds.length||steps.some(s=>s.id===O.id)||last==='5e.negated') return; n=pick(ds); }
       else if(last===O.id) return;
@@ -618,7 +618,7 @@ function countQ(P,used){
     if(!steps.length) continue;
     const U=rate||(two?B.u2:B.u1), opt=(t,v,u)=>t+' = '+v+' '+unit(u,v), right=opt(E.t,E.v,U), wrong=[];
     const start=n=>({t:String(n),v:n,p:3}), take=(X,u)=>{ const o=opt(X.t,X.v,u||U); if(Number.isInteger(X.v)&&X.v>=0&&X.v<=9999&&(X.v!==E.v||u)&&o!==right&&!wrong.includes(o)) wrong.push(o); };
-    const f=flat(E.t); if(f!==null&&f!==E.v) take({t:E.t.replace(/[()]/g,''),v:f});
+    const f=measured('4i')?flat(E.t):null; if(f!==null&&f!==E.v) take({t:E.t.replace(/[()]/g,''),v:f});
     const known=OPS.filter(O=>O.word&&O.open()).map(O=>O.id); /* a wrong line uses only the changes the learner has met */
     shuffle(steps.map((x,i)=>i)).forEach(i=>shuffle(known.filter(id=>id!==steps[i].id)).forEach(swap=>take(chain(start(c.a),steps.map((x,k)=>k===i?{id:swap,n:x.n}:x)))));
     for(let i=0;i<nums.length;i++) for(let j=i+1;j<nums.length;j++) if(nums[i]!==nums[j]){ const m=nums.slice(); [m[i],m[j]]=[m[j],m[i]]; take(chain(start(m[0]),steps.map((x,k)=>({id:x.id,n:m[k+1]})))); }
@@ -12422,7 +12422,7 @@ L.push({id:'16c.area',from:'fn',to:'num',steps:()=>['16c','16f'],poly:true,make(
     return [{why:'only the top end is read',v:at(p.b)},{why:'the power is raised but not divided by',v:qa(atG(p.b),qn(atG(p.a)))}]; },
   line:(o,p,nm)=>'the area under '+nm+' from '+qs(Q(p.a))+' to '+qs(Q(p.b))+' = '+qs(o.v)});
 /* number links from floor 1: they let a calculus chain end on rung 4 or 5 */
-L.push({id:'4g.squared',from:'num',to:'num',steps:()=>['4g'],say:()=>'square the number you have',act:s=>Math.abs(s.v.p)<=999&&s.v.q<=99?{v:qm(s.v,s.v)}:null,cite:()=>'the powers-are-numbers technique',
+L.push({id:'4g.squared',from:'num',to:'num',steps:()=>['4g'],say:()=>'square the number you have',act:s=>Math.abs(s.v.p)<=(measured('4i')?999:12)&&s.v.q<=99?{v:qm(s.v,s.v)}:null,cite:()=>'the powers-are-numbers technique', /* until 4i works a product place by place, only small numbers are squared, cubed or multiplied */
   slips:s=>[{why:'squaring is taken as doubling',v:qm(s.v,Q(2))}],line:(o,p,nm,nx,s)=>'the square of '+qs(s.v)+': '+pq(s.v)+'² = '+qs(o.v)});
 L.push({id:'5c.recip',from:'num',to:'num',steps:()=>['5c'],say:()=>'take the reciprocal of the number you have',act:s=>qz(s.v)?null:{v:qi(s.v)},cite:()=>'the reciprocal technique',
   slips:s=>[{why:'the reciprocal is taken as the negative',v:qn(s.v)}],line:(o,p,nm,nx,s)=>{ const l='1/'+pq(s.v); return 'the reciprocal of '+qs(s.v)+': '+l+(l===qs(o.v)?'':' = '+qs(o.v)); }});
@@ -12677,8 +12677,8 @@ SEEDS.push(
 /* --- number links, from every floor --- */
 const NL=(id,label,cite,act,slips,line,make,extra)=>L.push(Object.assign({id,from:'num',to:'num',steps:()=>[id.split('.')[0]],say:typeof label==='function'?label:()=>label,act,cite:()=>cite,slips,line,make},extra||{}));
 NL('4f.plus',p=>'add '+p.k+' to the number you have','the sums-are-numbers technique',(s,p)=>iv(s)!==null&&iv(s)>=0?num(qa(s.v,Q(p.k))):null,(s,p)=>[{why:'adding is done as multiplying',v:qm(s.v,Q(p.k))}],(o,p,nm,nx,s)=>'the sum with '+p.k+': '+qs(s.v)+' + '+p.k+' = '+qs(o.v),()=>({k:ri(2,9)}));
-NL('4g.times',p=>'multiply the number you have by '+p.k,'the products-are-numbers technique',(s,p)=>num(qm(s.v,Q(p.k))),(s,p)=>[{why:'multiplying is done as adding',v:qa(s.v,Q(p.k))}],(o,p,nm,nx,s)=>'the product with '+p.k+': '+par(s.v)+' · '+p.k+' = '+qs(o.v),()=>({k:ri(2,9)}));
-NL('4g.cube','take the cube of the number you have','the powers-are-numbers technique',s=>Math.abs(s.v.p)<=12&&s.v.q<=5?num(qpow(s.v,3)):null,s=>[{why:'cubing is taken as tripling',v:qm(s.v,Q(3))}],(o,p,nm,nx,s)=>'the cube of '+qs(s.v)+': '+par(s.v)+'³ = '+qs(o.v));
+NL('4g.times',p=>'multiply the number you have by '+p.k,'the products-are-numbers technique',(s,p)=>!measured('4i')&&Math.abs(s.v.p)>12?null:num(qm(s.v,Q(p.k))),(s,p)=>[{why:'multiplying is done as adding',v:qa(s.v,Q(p.k))}],(o,p,nm,nx,s)=>'the product with '+p.k+': '+par(s.v)+' · '+p.k+' = '+qs(o.v),()=>({k:ri(2,9)}));
+NL('4g.cube','take the cube of the number you have','the powers-are-numbers technique',s=>Math.abs(s.v.p)<=(measured('4i')?12:5)&&s.v.q<=5?num(qpow(s.v,3)):null,s=>[{why:'cubing is taken as tripling',v:qm(s.v,Q(3))}],(o,p,nm,nx,s)=>'the cube of '+qs(s.v)+': '+par(s.v)+'³ = '+qs(o.v));
 NL('4j.rem',p=>'divide the number you have by '+p.k+' and keep the remainder','the division-with-remainder technique',(s,p)=>{ const n=iv(s); return n!==null&&n>=0?num(n%p.k):null; },(s,p)=>{ const n=iv(s); return n===null?[]:[{why:'the quotient is taken instead of the remainder',v:Q(Math.floor(n/p.k))}]; },(o,p,nm,nx,s)=>'the remainder on dividing by '+p.k+': '+qs(s.v)+' = '+p.k+' · '+Math.floor(iv(s)/p.k)+' + '+qs(o.v),()=>({k:ri(3,9)}));
 NL('4j.gcd',p=>'take the greatest common divisor of the number you have and '+p.k,'the greatest-common-divisor technique',(s,p)=>{ const n=iv(s); return n!==null&&n>0?num(gcd(n,p.k)):null; },(s,p)=>{ const n=iv(s); return n===null||n<=0?[]:[{why:'the least common multiple is taken instead',v:Q(n*p.k/gcd(n,p.k))}]; },(o,p,nm,nx,s)=>'the greatest common divisor: gcd('+qs(s.v)+', '+p.k+') = '+qs(o.v),()=>({k:pick([6,8,9,10,12,15,18,20,24,30])}));
 NL('4k.pairs','take that many things, as many as the number you have: count the ways to choose 2 of them','the choosing-counts-parts technique',s=>{ const n=iv(s); return n!==null&&n>=2&&n<=40?num(n*(n-1)/2):null; },s=>{ const n=iv(s); return n===null?[]:[{why:'the order of the two is kept, so each pair is counted twice',v:Q(n*(n-1))}]; },(o,p,nm,nx,s)=>'ways to choose 2 from '+qs(s.v)+': '+qs(s.v)+' · '+(iv(s)-1)+'/2 = '+qs(o.v));
@@ -16807,9 +16807,9 @@ const digitsum=(a,b)=>{ let r=0, p=1; while(a>0||b>0){ r+=((a%10+b%10)%10)*p; a=
 T('4f.nextplus','the next-on-the-left technique for plus',p=>'add '+p.k+' to the next one after '+HN+', as the next one after ('+HN+' + '+p.k+')',(n,p)=>WH(n,0,999)===null?null:W(n)+1+p.k,
   [['the next one is dropped',(n,p)=>W(n)+p.k],['the next one is taken twice',(n,p)=>W(n)+p.k+2],['the next one is put on '+'the '+'added number only',(n,p)=>W(n)+p.k+1===W(n)+p.k+1?W(n)+2*p.k+1:null]],
   (n,o,p)=>'S('+qs(n)+') + '+p.k+' = S('+qs(n)+' + '+p.k+') = '+qs(o),kp);
-T('4g.nexttimes','the next-on-the-left technique for times',p=>'multiply the next one after '+HN+' by '+p.k+', as '+HN+' · '+p.k+' + '+p.k,(n,p)=>WH(n,0,999)===null?null:(W(n)+1)*p.k,
+T('4g.nexttimes','the next-on-the-left technique for times',p=>'multiply the next one after '+HN+' by '+p.k+', as ('+HN+' · '+p.k+') + '+p.k,(n,p)=>WH(n,0,measured('4i')?999:12)===null?null:(W(n)+1)*p.k,
   [['the 1 is added after multiplying',(n,p)=>W(n)*p.k+1],['the extra '+'b is dropped',(n,p)=>W(n)*p.k],['the next one is taken of the product as well',(n,p)=>(W(n)+1)*p.k+1]],
-  (n,o,p)=>'S('+qs(n)+') · '+p.k+' = '+qs(n)+' · '+p.k+' + '+p.k+' = '+qs(o),kp);
+  (n,o,p)=>'S('+qs(n)+') · '+p.k+' = ('+qs(n)+' · '+p.k+') + '+p.k+' = '+qs(o),kp);
 T('4i.columns','multiplying in columns',p=>'multiply '+HN+' by '+(10*p.a+p.b)+' in columns: by '+p.b+', then by '+p.a+' with a 0 written on the right',(n,p)=>WH(n,1,999)===null?null:W(n)*(10*p.a+p.b),
   [['the 0 on the right is forgotten in the second row',(n,p)=>W(n)*(p.a+p.b)],['only the last digit is multiplied',(n,p)=>W(n)*p.b],['the rows are taken away instead of added',(n,p)=>Math.abs(W(n)*10*p.a-W(n)*p.b)]],
   (n,o,p)=>qs(n)+' · '+(10*p.a+p.b)+' = '+qs(n)+' · '+p.b+' + '+qs(n)+' · '+p.a+'0 = '+qs(o),()=>({a:ri(1,9),b:ri(1,9)}));
