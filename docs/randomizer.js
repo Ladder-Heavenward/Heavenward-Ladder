@@ -16811,6 +16811,7 @@ const cmpSl=[['the order is read the wrong way round',(a,b)=>qc(a,b)===0?null:CM
 /* Part 2: rungs 4 to 9 and their annexes, numbers and words */
 const qpw=(a,k)=>{ if(k<0) return null; let r=Q(1); for(let i=0;i<k;i++) r=qm(r,a); return big(r)?null:r; };
 const SUP=n=>String(n).replace(/-/g,'⁻').split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]||c).join('');
+const LOWN=n=>n===1?'':String(n).split('').map(c=>'₀₁₂₃₄₅₆₇₈₉'[+c]).join(''), FORM=(c,hh)=>'C'+LOWN(c)+'H'+LOWN(hh);
 const D=(x,k)=>{ const t=(Math.round(x*Math.pow(10,k))/Math.pow(10,k)).toFixed(k); return t.replace('-','−'); };
 const SCI=(x,s)=>{ if(!(x>0)||!isFinite(x)) return null; const t=x.toExponential(s-1).split('e'); return t[0]+' × 10'+SUP(+t[1]); };
 const WH=(n,lo,hi)=>{ const z=W(n); return z!==null&&z>=lo&&z<=hi?z:null; };
@@ -16929,6 +16930,23 @@ T('5·cb2.pow','powers of classes of remainders',p=>'work out ['+HN+']'+SUP(p.k)
 TW('5·chem.units','units balance',p=>HN+' g of '+p.s[0]+', at '+p.s[1]+' g a mole: how much, with its unit?',(n,p)=>n.p>0?qs(qm(n,Q(1,p.s[1])))+' mol':null,
   [['the grams are multiplied by the mass of a mole',(n,p)=>qs(qm(n,F(p.s[1])))+' mol'],['the unit is not changed',(n,p)=>qs(qm(n,Q(1,p.s[1])))+' g'],['the fraction is turned over',(n,p)=>qs(qm(qi(n),F(p.s[1])))+' mol']],
   (n,o,p)=>qs(n)+' g ÷ '+p.s[1]+' g/mol = '+o,()=>({s:pick([['water',18],['carbon',12],['neon',20],['oxygen gas',32],['methane',16]])}));
+/* 5·chem: balancing, the formula mass, scientific notation, smoke back to fuel, the chart's gap counts (learner read 2026-12-01: the pool had none of them) */
+T('5·chem.balance','the law that mass is kept',p=>'the change p '+p.f[0]+' + b O₂ → c CO₂ + d H₂O is balanced with p = '+HN+': find b',(n,p)=>{ const z=WH(n,1,60); return z===null||(z*p.f[2])%p.f[1]?null:z*p.f[2]/p.f[1]; },
+  [['the oxygen atoms are counted, not the O₂ molecules',(n,p)=>2*W(n)*p.f[2]/p.f[1]],['the oxygen that leaves in the water is left out',(n,p)=>W(n)*p.f[3]/p.f[1]],['the least whole-number b is given, whatever p is',(n,p)=>W(n)===p.f[1]?null:p.f[2]],['b is taken to be p',n=>W(n)]],
+  (n,o,p)=>'with p = '+qs(n)+': c = '+W(n)*p.f[3]/p.f[1]+' and d = '+W(n)*p.f[4]/p.f[1]+', so 2b = 2 · '+W(n)*p.f[3]/p.f[1]+' + '+W(n)*p.f[4]/p.f[1]+', and b = '+qs(o),()=>({f:pick([['CH₄',1,2,1,2],['C₂H₆',2,7,4,6],['C₃H₈',1,5,3,4],['C₂H₄',1,3,2,2],['C₄H₁₀',2,13,8,10]])}));
+T('5·chem.fmass','formula mass','a molecule holds '+HN+' carbon atoms and 2 · '+HN+' + 2 hydrogen atoms: find its formula mass in daltons, with C 12 and H 1',n=>{ const z=WH(n,2,12); return z===null?null:14*z+2; },
+  [['the two end hydrogens are left out',n=>14*W(n)],['every atom is taken as 1 Da',n=>3*W(n)+2],['hydrogen is taken as 2 Da, the mass of H₂',n=>16*W(n)+4],['only the carbon is weighed',n=>12*W(n)]],
+  (n,o)=>qs(n)+' · 12 + '+(2*W(n)+2)+' · 1 = '+qs(o)+' Da');
+TW('5·chem.sci','scientific notation','write '+HN+' in scientific notation',n=>{ const z=WH(n,10,99999); if(z===null) return null; const d=String(z), m=(d[0]+'.'+d.slice(1)).replace(/\.?0+$/,''); return m+' · 10'+SUP(d.length-1); },
+  [['two digits are left before the point',n=>{ const d=String(W(n)); if(d.length<3) return null; const m=(d.slice(0,2)+'.'+d.slice(2)).replace(/\.?0+$/,''); return m+' · 10'+SUP(d.length-2); }],['the power counts the digits, not the places moved',n=>{ const d=String(W(n)), m=(d[0]+'.'+d.slice(1)).replace(/\.?0+$/,''); return m+' · 10'+SUP(d.length); }],
+   ['the point is moved the other way',n=>{ const d=String(W(n)), m=(d[0]+'.'+d.slice(1)).replace(/\.?0+$/,''); return m+' · 10'+SUP(-(d.length-1)); }],['the power is one too few',n=>{ const d=String(W(n)), m=(d[0]+'.'+d.slice(1)).replace(/\.?0+$/,''); return d.length<3?null:m+' · 10'+SUP(d.length-2); }]],
+  (n,o)=>'one digit other than 0 before the point, and the point moved '+(String(W(n)).length-1)+(String(W(n)).length===2?' place: ':' places: ')+qs(n)+' = '+o);
+TW('5·chem.smoke','the law that mass is kept',p=>'one molecule of a fuel of carbon and hydrogen burns to '+HN+' CO₂ and '+HN+(p.k?' + 1':'')+' H₂O: write the fuel’s formula',(n,p)=>{ const z=WH(n,1,9); return z===null||(z===1&&!p.k)?null:FORM(z,2*(z+p.k)); },
+  [['the hydrogens are not doubled: each water holds two',(n,p)=>FORM(W(n),W(n)+p.k)],['the carbons are doubled, as the hydrogens are',(n,p)=>FORM(2*W(n),2*(W(n)+p.k))],['the oxygen of the smoke is kept in the fuel',(n,p)=>FORM(W(n),2*(W(n)+p.k))+'O'+LOWN(3*W(n)+p.k)],['the two counts are swapped',(n,p)=>p.k?FORM(W(n)+p.k,2*W(n)):null]],
+  (n,o,p)=>'carbon: one in each CO₂, so '+qs(n)+'; hydrogen: two in each water, so 2 · '+(W(n)+p.k)+': '+o,()=>({k:ri(0,1)}));
+T('5·chem.gaps','the table sorts the atoms','along a row of the chart the gap counts run 1, 2, 3, 4, 3, 2, 1, none: how many gaps has the atom in column '+HN+' of the eight?',n=>{ const z=WH(n,1,8); return z===null?null:[1,2,3,4,3,2,1,0][z-1]; },
+  [['the count is taken to keep rising with the column',n=>W(n)>4?W(n):null],['the count is taken from the wrong end of the row',n=>[0,1,2,3,4,3,2,1][W(n)-1]],['every column is given four',n=>W(n)===4?null:4],['one gap too many',n=>[1,2,3,4,3,2,1,0][W(n)-1]+1]],
+  (n,o)=>'column '+qs(n)+' of 1, 2, 3, 4, 3, 2, 1, none: '+qs(o));
 T('5·chem.mass','the law that mass is kept',p=>HN+' molecules of methane burn: CH₄ + 2 O₂ → CO₂ + 2 H₂O. How many oxygen atoms come out?',n=>WH(n,1,999)===null?null:4*W(n),
   [['only the oxygen in CO₂ is counted',n=>2*W(n)],['the water is counted once',n=>3*W(n)],['the O₂ molecules are counted, not their atoms',n=>2*W(n)+1]],
   (n,o)=>qs(n)+' · (2 + 2 · 1) = '+qs(o)+' atoms out, as '+qs(o)+' went in');
@@ -29914,11 +29932,12 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
           w:(p,x)=>{ const y=fit(p,x); return p.t.concat([NONE]).filter(n=>n!==y).map(n=>[enc(n),n===NONE?'one measure is taken to rule every line out, though one line fits both':n===p.a?'the ohms fit '+n+', and the mass in a cubic metre is not checked':n===p.b?'the mass in a cubic metre fits '+n+', and the ohms are not checked':'the line for '+n+' fits neither measure']); }}); } }
     /* joins: a number names an amount of a unit that has a starting story; an amount's unit is set aside */
     const RANGE={}, rangeOf=s=>{ if(RANGE[s.id]) return RANGE[s.id]; let lo=Infinity, hi=0; for(let k=0;k<8;k++){ const m=tryf(()=>s.mk()); if(m&&okv(m.v)){ const f=m.v.p/m.v.q; lo=Math.min(lo,f); hi=Math.max(hi,f); } } return RANGE[s.id]=[lo/3,hi*3]; };
+    const SUBOF={}, subOf=s=>{ if(s.id in SUBOF) return SUBOF[s.id]; const seen=new Set(); for(let k=0;k<4;k++){ const m=tryf(()=>s.mk()); seen.add(m&&typeof m.sub==='string'?m.sub:''); } const one=seen.size===1?[...seen][0]:''; return SUBOF[s.id]=one||null; };
     /* the last two islands (Andrew: an island is joined by naming what KIND of thing its count is): nothing on the web hands them an amount, so a plain number does */
     ['wobbles','units of red passing'].forEach(u=>{ if(!byU[u]&&ST.some(s=>s.in===u)) byU[u]=[]; });
     Object.keys(byU).forEach(u=>{ const ss=byU[u], step=(ss.length?ss.map(s=>s.step):ST.filter(s=>s.in===u).map(s=>s.step)).reduce((a,b)=>rg(b)<rg(a)?b:a), st=rg(step)<4?'4f':step, idA='n~as~'+u, idO='n~of~'+u;
       if(!ids.has(idA)){ ids.add(idA); ST.push({id:idA,step:st,in:NU,out:u,cite:'naming what a number counts',join:1,num:1,
-        mk:q=>{ if(!isInt(q.v)||q.v.p<2) return null; const f=q.v.p; if(!ss.length) return f<=200?{src:''}:null; const op=ss.filter(s=>opn(s.step)&&!s.law); for(const s of shuffle(op)){ const r=rangeOf(s); if(f>=r[0]&&f<=r[1]) return {src:s.id}; } return null; },
+        mk:q=>{ if(!isInt(q.v)||q.v.p<2) return null; const f=q.v.p; if(!ss.length) return f<=200?{src:''}:null; const op=ss.filter(s=>opn(s.step)&&!s.law); for(const s of shuffle(op)){ const r=rangeOf(s); if(f>=r[0]&&f<=r[1]){ const sb=subOf(s); return sb?{src:s.id,sub:sb}:{src:s.id}; } } return null; }, /* the story named in the words also names the stuff: it rides the walk, so the next link cannot take the amount as another substance */
         say:(p)=>{ const s=ss.find(x=>x.id===p.src); return 'the number in hand is taken as that many '+u+(s?', in '+s.label:'')+': say the amount with its unit'; },
         f:(p,x)=>x, w:()=>[]}); }
       if(!ids.has(idO)){ ids.add(idO); ST.push({id:idO,step:st,in:u,out:NU,cite:'naming what a number counts',join:1,num:1,
