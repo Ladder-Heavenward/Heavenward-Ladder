@@ -17638,7 +17638,7 @@ T('2i.plus','the least-transitive technique','r = {(1, 2), (2, 3), …, ('+HN+' 
   (n,o)=>'r⁺ holds (i, j) for every i < j: '+qs(n)+' · '+qs(qa(n,Q(-1)))+' / 2 = '+qs(o));
 T('2j.simp','simplifying by techniques',p=>'A has '+HN+' members and B has '+p.k+', sharing none: drive A ∩ (A ∪ B) to its simplest set and count its members',n=>WH(n,1,30),
   [['B is kept',(n,p)=>W(n)+p.k],['A is dropped',(n,p)=>p.k],['A ∩ B is taken',()=>0]],
-  (n,o)=>'A ∩ (A ∪ B) = A, by absorption: '+qs(o),()=>({k:ri(1,9)}));
+  (n,o)=>'A ∩ (A ∪ B) = A, by absorb: '+qs(o),()=>({k:ri(1,9)}));
 T('2j.onecond','a condition fixes at most one set','c holds x exactly when x is a whole number from 1 to '+HN+', and so does d: how many sets do c and d name between them?',n=>WH(n,1,30)===null?null:1,
   [['c and d are taken as two sets',()=>2],['each member is taken as a set',n=>W(n)>2?W(n):null],['no set is taken to be fixed',()=>0]],
   (n,o)=>'a condition fixes at most one set, so c is d: '+qs(o));
@@ -19569,17 +19569,17 @@ NL1('4i.readas','num',p=>'read the digits of '+YOU+', as they stand, as a numera
 NL1('2i.equal','num',p=>'the pairs (x, '+YOU+') and ('+p.k+', y) are the same pair: write 10 · x + y',(s,p)=>{ const n=iv(s); return n===null||n<0||n>99||n===p.k?null:numv(10*p.k+n); },'the equal-pairs technique',
   (s,p)=>{ const n=iv(s); return [nw('left is matched with right: x is taken as the number in hand and y as '+p.k,10*n+p.k),nw('x and y are taken as the same',11*p.k),nw('x and y are taken as the same',11*n)]; },
   (o,p,nm,nx,s)=>'(x, '+qs(s.v)+') = ('+p.k+', y) gives x = '+p.k+' and y = '+qs(s.v)+', so 10 · x + y = '+qs(o.v),()=>({k:ri(1,9)}));
-const RELS=[['a divides b',(a,b)=>a!==0&&b%a===0],['a + b is even',(a,b)=>(a+b)%2===0],['a and b are at most 1 apart',(a,b)=>Math.abs(a-b)<=1],['a + b is a member of the set',null],['a is less than b',(a,b)=>a<b],['a · b is at most 12',(a,b)=>a*b<=12]];
+const RELS=[['x divides y',(a,b)=>a!==0&&b%a===0],['x + y is even',(a,b)=>(a+b)%2===0],['x and y are at most 1 apart',(a,b)=>Math.abs(a-b)<=1],['x + y is a member of the set',null],['x is less than y',(a,b)=>a<b],['x · y is at most 12',(a,b)=>a*b<=12]];
 const PROPS=[['turn back on itself: is every member related to itself',(S,r)=>{ const x=S.find(a=>!r(a,a)); return x===undefined?null:'('+ms(x)+', '+ms(x)+') is missing'; }],
   ['read the same both ways',(S,r)=>{ for(const a of S) for(const b of S) if(r(a,b)&&!r(b,a)) return '('+ms(a)+', '+ms(b)+') is there and ('+ms(b)+', '+ms(a)+') is not'; return null; }],
   ['carry across: whenever (x, y) and (y, z) are there, is (x, z)',(S,r)=>{ for(const a of S) for(const b of S) for(const c of S) if(r(a,b)&&r(b,c)&&!r(a,c)) return '('+ms(a)+', '+ms(b)+') and ('+ms(b)+', '+ms(c)+') are there and ('+ms(a)+', '+ms(c)+') is not'; return null; }]];
 const relOf=(S,i)=>i===3?((a,b)=>S.includes(a+b)):RELS[i][1];
-SL1('2i.relation','word',(p,nm)=>'on the set '+nm+' take the relation R of the pairs (a, b) where '+RELS[p.i][0]+'. Does R '+PROPS[p.k][0]+'?',(s,p)=>{ const w=PROPS[p.k][1](s.s,relOf(s.s,p.i)); return wordv(w?'no: '+w:'yes'); },'in, and part of: the test',
+SL1('2i.relation','word',(p,nm)=>'on the set '+nm+' take the relation r of the pairs (x, y) where '+RELS[p.i][0]+'. Does r '+PROPS[p.k][0]+'?',(s,p)=>{ const w=PROPS[p.k][1](s.s,relOf(s.s,p.i)); return wordv(w?'no: '+w:'yes'); },'three properties',
   (s,p)=>{ const r=relOf(s.s,p.i), w=PROPS[p.k][1](s.s,r), out=[]; if(w) out.push(ww('the missing pair is overlooked','yes'));
     else { const S=s.s; out.push(ww('a pair is called missing that is there','no: ('+ms(S[0])+', '+ms(S[0])+') is missing')); }
-    PROPS.forEach((P,j)=>{ if(j!==p.k){ const v=P[1](s.s,r); if(v) out.push(ww('that is the witness against another property: R does not '+P[0].replace(/:.*$/,''),'no: '+v)); } });
+    PROPS.forEach((P,j)=>{ if(j!==p.k){ const v=P[1](s.s,r); if(v) out.push(ww('that is the witness against another property: r does not '+P[0].replace(/:.*$/,''),'no: '+v)); } });
     out.push(ww('a property of a relation is taken to need a pair for every two members','no: not every pair of members is in R')); return out; },
-  (o,p,nm)=>fit('R on '+nm+', the pairs where '+RELS[p.i][0]+', checked pair by pair: '+o.s,'R on '+nm+': '+o.s),s=>s.s.length>=3&&s.s.length<=5&&s.s.every(x=>x>=0)?{i:rnd(RELS.length),k:rnd(3)}:null);
+  (o,p,nm)=>fit('r on '+nm+', the pairs where '+RELS[p.i][0]+', checked pair by pair: '+o.s,'r on '+nm+': '+o.s),s=>s.s.length>=3&&s.s.length<=5&&s.s.every(x=>x>=0)?{i:rnd(RELS.length),k:rnd(3)}:null);
 /* --- 3e: members, and members of members (pool 3e.type) --- */
 SL1('3e.pairup','num',(p,nm)=>'gather the set '+nm+' and the set '+sshow(p.t)+' into the set {'+nm+', '+sshow(p.t)+'}: count its members',()=>numv(2),'two sizes of truth, again',
   (s,p)=>[nw('the members of its members are counted',s.s.length+p.t.length),nw('the members of the merge are counted',uset(s.s.concat(p.t)).length),nw('only the first set’s members are counted',s.s.length),nw('the two sets and their members are counted together',s.s.length+p.t.length+2)].filter(w=>w.v.p!==2),
@@ -30787,7 +30787,7 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
     '3·comp.loop':'4j',                                                /* even and odd */
     '4e.split':'5b','2d.domain':'5b','1d.ew':'5b',                     /* negative numbers */
     '4e.back':'5c',                                                    /* fractions */
-    '2j.sift':'4j','2k.everysome':'4j','2f.keep':'4j','2c.counter':'4j','2c.world':'4j'                               /* even, odd, prime and multiple, built at 4j */
+    '2j.sift':'4j','2k.everysome':'4j','2f.keep':'4j','2c.counter':'4j','2c.world':'4j','2i.relation':'4j'                               /* even, odd, prime and multiple, built at 4j */
   };
   CH.L.forEach(l=>{ const w=wait[l.id]; if(!w) return; const st=l.steps; l.steps=function(){ const s=(st.apply(l,arguments)||[]).slice(); if(!s.includes(w)) s.push(w); return s; }; l.steps0=()=>{ const s=l.steps(new Set()); return s&&s.length?s:[l.id.split('.')[0]]; }; });
 })();
