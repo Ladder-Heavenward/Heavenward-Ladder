@@ -17816,7 +17816,7 @@ TW('7e.classes','the same-or-sharing-nothing technique',p=>'under sameness by re
   (n,o)=>o,()=>({k:pick([3,4,5,7,10,15,12])}));
 T('7f.layout','the four-part layout','a proof by collision supposes at line 1 and reaches the collision at line '+HN+': on which line is the conclusion, with its move?',n=>{ const z=WH(n,2,40); return z===null?null:z+1; },
   [['the collision is taken as the conclusion',n=>W(n)],['the conclusion is put first',()=>1],['a spare line is put between',n=>W(n)+2]],
-  (n,o)=>'supposition, ordinary moves, collision, conclusion: line '+qs(o));
+  (n,o)=>'supposed at line 1, collision at line '+qs(n)+', so the conclusion, with its move, at line '+qs(o));
 T('7·cb4.pairs','the finite-order-on-every-part technique','X has '+HN+' members, and finite-order builds a well-order ≼ on it: how many pairs x ≼ y are there?',n=>{ const z=WH(n,1,30); return z===null?null:z*(z+1)/2; },
   [['every pair is counted',n=>W(n)*W(n)],['x ≼ x is left out',n=>W(n)>1?W(n)*(W(n)-1)/2:null],['only the members are counted',n=>W(n)>1?W(n):null]],
   (n,o)=>'a well-order on '+qs(n)+' members lines them up: '+qs(n)+' · '+qs(qa(n,Q(1)))+' / 2 = '+qs(o));
