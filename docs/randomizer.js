@@ -12368,7 +12368,7 @@ const slope=(t,slip)=>{ const U=new Set(); const r=simp(d(t,slip,U)); return {t:
 const ri=(a,b)=>a+rnd(b-a+1), nz=(a,b)=>{ let v=0; while(v===0) v=ri(a,b); return v; };
 const lin=(a,b)=>simp(A(M(N(a),X),N(b)));
 const FSEEDS=[
-  {id:'5i.factored',step:'5i',label:'a product of straight factors, multiplied out',name:'the grid-of-cells technique',make(F__){ const [r,s,k,a]=F__||[ri(-3,3),ri(-3,3),Math.random()<0.4?ri(-2,2):null,pick([1,1,2,-1])];
+  {id:'5i.factored',step:'5i',label:'a product of straight factors, multiplied out',name:'the grid-of-cells technique',make(F__){ const [r,s,k,a]=F__||[ri(-3,3),ri(-3,3),Math.random()<0.2?0:null,pick([1,1,2,-1])]; /* learner read: 5i factors quadratics, so a third factor is only x itself, pulled out first */
     let t=M(N(a),A(X,N(-r)),A(X,N(-s))); if(k!==null) t=M(t,A(X,N(-k))); return {t:simp(t),ix:[a,r,s,k===null?'':k].join(','),pts:[r,s,k===null?r+s:k,0,1,-1]}; }},
   {id:'9g.polys',step:'9g',label:'polynomials',name:'the leading-term technique',make(F__){ const c=F__||(n=>Array.from({length:n+1},(_,i)=>Q(i===n?nz(-2,2):ri(-4,4))))(pick([2,3,3,4])), n=c.length-1;
     return {t:fromPoly(c),ix:c.map(qs).join(','),pts:[0,1,-1,2,-2]}; }},
@@ -12575,7 +12575,7 @@ function rerun(D,at,slip){ let cur=norm(slip); for(let i=at+1;i<D.chain.length;i
 const negEarly=v=>{ try{ return !measured('5b')&&/^\s*[−-]\s*\d/.test(String(vshow(v))); }catch(e){ return false; } };
 function wrongs(D){ const out=[]; D.chain.forEach((c,i)=>{ (c.L.slips(c.in,c.p)||[]).map(norm).forEach(sl=>{ if(!sl||!sl.k) return; const v=rerun(D,i,sl); if(v&&v.k===D.out.k&&KIND[v.k].ok(v)&&!veq(v,D.out)&&!negEarly(v)) out.push({v,at:i,why:sl.why}); }); }); return out; }
 /* the name each link reads and the name it gives: slopes add a prime, a new function takes the next letter; other kinds keep their own letters */
-function names(D){ const out=[]; const LET={fn:'fgkrst',mat:'ABCDE',perm:'στρπκ',cx:'zwζξη',vec:'uvpqy',num:'nmjk',seq:'abcd',set:'STUVW',word:'ωθφψ',st:'φψχθλ'}, ix={}; let nm=(LET[D.sd.val.k]||'f')[0]; ix[D.sd.val.k]=0;
+function names(D){ const out=[]; const LET={fn:'fgkrst',mat:'ABCDE',perm:'στρπκ',cx:'zwζξη',vec:'uvpqy',num:'nmjk',seq:'abcd',set:'STUVW',word:'ωθφψ',st:'ABCDE'} /* a particular statement is named as 0a names one (A); φ stays “any test”, as 2f2 says (learner read) */, ix={}; let nm=(LET[D.sd.val.k]||'f')[0]; ix[D.sd.val.k]=0;
   /* the i-th letter of a kind; past the end of its letters, the first letter with a subscript, so a new value never takes an old name */
   const let_=(k,i,d)=>{ const s=[...(LET[k]||d)]; return i<s.length?s[i]:s[0]+'₁₂₃₄₅₆₇₈₉'[Math.min(i-s.length,8)]; };
   D.chain.forEach(c=>{ let nx=nm; if(c.L.id==='13d.slope') nx=nm.endsWith('″')?let_('fn',++ix.fn,'f'):nm.endsWith('′')?nm.slice(0,-1)+'″':nm+'′';
@@ -14028,7 +14028,7 @@ const YOU='the number you have';
 const st=t=>({k:'st',t});
 const SH=t=>tshow(t);
 const P_=s=>tparse(s);
-KIND.st={show:v=>SH(v.t), seed:(v,nm)=>'the statement '+(nm||'φ')+': '+SH(v.t), ok:v=>!!v.t&&SH(v.t).length<=33&&SH(v.t).indexOf('¬¬¬')<0};
+KIND.st={show:v=>SH(v.t), seed:(v,nm)=>'the statement '+(nm||'A')+': '+SH(v.t), ok:v=>!!v.t&&SH(v.t).length<=33&&SH(v.t).indexOf('¬¬¬')<0};
 const LETS=['P','Q','R'];
 const fresh=s=>relabel(P_(s),(()=>{ const L3=shuffle(LETS.slice()); return {P:L3[0],Q:L3[1],R:L3[2]}; })());
 /* the marks of a statement, and its main mark */
@@ -14217,7 +14217,7 @@ const T={
   '21g.waves':()=>{ const o=[]; LX(['sin','cos'],N3,LRG(-2,2),[[0,0.6],[1,0.4]]).forEach(([f,a,w,mm])=>{ const m=mm[0], q=mm[1]/60; o.push([[f,a,w,m,0,0],q*0.65]); N(-4,4).forEach(k=>o.push([[f,a,w,m,0,k],q*0.175/8])); N3.forEach(k=>o.push([[f,a,w,m,k,0],q*0.175/6])); }); return o; },
   '13h.bkdouble':()=>{ const o=[]; N3.forEach(a=>LRG(-4,4).filter(v=>v!==a&&v!==-a).forEach(b=>o.push([[a,b],1]))); return o; },
   '14d.bkcubics':()=>LX(LRG(-4,2),[1,2,3]).map(t=>[t,1]),
-  '5i.factored':()=>LX(R7,R7,[null,-2,-1,0,1,2],[1,2,-1]).map(t=>[t,(t[2]===null?0.6:0.08)*(t[3]===1?0.5:0.25)]),
+  '5i.factored':()=>LX(R7,R7,[null,0],[1,2,-1]).map(t=>[t,(t[2]===null?0.8:0.2)*(t[3]===1?0.5:0.25)]),
   '13d.bkpolys':()=>{ const o=[], A=N(-4,4), B=N(-6,6); LRG(5,13).forEach(e=>o.push([[1,1,1,0,e],1/9])); LX(A,B).forEach(([a,b])=>{ o.push([[a,b,1,1],1/96]); o.push([[a,b,1,5],1/96]); });
     LX(A,B,N3).forEach(([a,b,c])=>{ o.push([[a,b,c,2],1/576]); o.push([[a,b,c,6],1/576]); }); A.forEach(a=>o.push([[a,1,1,3],1/8])); N3.forEach(c=>o.push([[1,1,c,4],1/6])); LX(A,[2,3,4],[2,3,4]).forEach(([a,d,p])=>o.push([[a,1,1,7,0,d,p],1/72])); return o; },
   '13h.bkpows':()=>{ const o=[]; [0,1,2,3,4].forEach(k=>o.push([[k,1,2],1])); [2,4,5].forEach(q=>o.push([[5,1,2,q],1/3])); [1,4,9].forEach(c=>{ o.push([[6,c,2],1/3]); o.push([[7,c,2],1/3]); [2,3,4,5].forEach(m=>o.push([[8,c,m],1/12])); }); return o; },
