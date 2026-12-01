@@ -16729,7 +16729,7 @@ TW('8a.order','order on the reals',p=>'where does '+HN+' lie against '+qs(p.a)+'
   (n,o,p)=>'in order: '+o,()=>{ const a=ri(-6,2); return {a:Q(a),b:Q(a+ri(2,6))}; });
 T('8a.cutfr','the cut of a fraction','count the counting numbers 1, 2, 3, … in the cut of '+HN+' (the fractions below it)',n=>n.p>0&&qce(n)-1<=40?qce(n)-1:null,
   [['the number itself is counted in its cut',n=>qfl(n)===qce(n)-1?null:qfl(n)],['the cut is taken to hold the next whole number up',n=>qce(n)]],
-  (n,o)=>'counting numbers below '+qs(n)+': '+qs(o));
+  (n,o)=>'counting numbers 1, 2, 3, … below '+qs(n)+': '+qs(o));
 T('8a.noleast','the no-least-above technique',p=>'find the fraction halfway between '+HN+' and '+HN+' + 1/'+p.k,(n,p)=>qa(n,Q(1,2*p.k)),
   [['the upper end is given, which is not closer',(n,p)=>qa(n,Q(1,p.k))],['the number itself is given, which is not above it',n=>n]],
   (n,o,p)=>'halfway between '+qs(n)+' and '+qs(qa(n,Q(1,p.k)))+': '+qs(o),kp);
