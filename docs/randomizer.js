@@ -1954,7 +1954,7 @@ K({id:'payoff',step:'7·econ',title:'the stuck pair in a payoff table',make(){ f
     for(let r=0;r<2;r++) for(let c=0;c<2;c++) bd+=T(145+c*110,60+r*50,P[2*r+c][0]+' , '+P[2*r+c][1],'rg-tag','middle');
     const right=name(nash[0]), all=[[0,0],[0,1],[1,0],[1,1]].map(name), o=four(right,all); if(!o) return null;
     return card(this,{ix:P.map(p=>p.join('')).join('.'),links:['7·econ.stuck-pair'], fig:box(320,140,bd,'a two by two payoff table'), ask:'Each cell gives (Joy’s gain, Mike’s gain). Which pair of choices is stuck: neither does better by changing alone?', right, opts:o,
-      why:'In '+right.toLowerCase()+', Joy changing alone drops her from '+P[2*nash[0][0]+nash[0][1]][0]+' to '+P[2*(1-nash[0][0])+nash[0][1]][0]+', and Mike changing alone drops him from '+P[2*nash[0][0]+nash[0][1]][1]+' to '+P[2*nash[0][0]+1-nash[0][1]][1]+'. In each other cell one of them gains by switching.'}); }
+      why:'In the cell “'+right+'”, Joy changing alone drops her from '+P[2*nash[0][0]+nash[0][1]][0]+' to '+P[2*(1-nash[0][0])+nash[0][1]][0]+', and Mike changing alone drops him from '+P[2*nash[0][0]+nash[0][1]][1]+' to '+P[2*nash[0][0]+1-nash[0][1]][1]+'. In each other cell one of them gains by switching.'}); }
   return null; }});
 
 /* ================= Floor 2 ================= */
@@ -3862,7 +3862,7 @@ K({id:'boxat',step:'3b',title:'where □P is so',make(){
   const nm=i=>'uvwz'[i], right=nm(yes[0]), o=sh(['u','v','w','z']);
   return card(this,{ix:S.map(e=>e.join('')).join('.')+';'+P.map(Number).join(''),links:['3b.box'],fig:wdraw(n,S,P),
     ask:'P is so in the filled worlds and not in the open ones; arrows say which world sees which. In which world is □P so?',right,opts:o,
-    why:'□P is so in a world when P is so in every world it sees. '+[0,1,2,3].map(i=>nm(i)+' sees '+(sees(i).length?sees(i).map(nm).join(', '):'nothing')+(box[i]?': all filled':': '+nm(sees(i).find(j=>!P[j]))+' is open')).join('; ')+'.'}); }});
+    why:'□P is so in a world when P is so in every world it sees. '+[0,1,2,3].map(i=>nm(i)+' sees '+(sees(i).length?sees(i).map(nm).join(', '):'nothing')+(box[i]?(sees(i).length?': all filled':', so there is none to be open'):': '+nm(sees(i).find(j=>!P[j]))+' is open')).join('; ')+'.'}); }});
 
 /* ---------- one-way graphs (42n) ---------- */
 const LAY=[[30,110],[110,40],[110,180],[200,40],[200,180],[290,110]];
