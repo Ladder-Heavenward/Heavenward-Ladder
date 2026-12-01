@@ -18164,7 +18164,7 @@ SK.push({id:'f1.answers',area:'f1',label:'every answer of an equation',
 
 /* 6. an even number, by cases on even or odd: two case boxes, each with a fresh name */
 SK.push({id:'f1.evencases',area:'f1',label:'an even number, by cases',
-  vals(){ const B=2*ri(0,10)+1, E=ri(1,30), [n,m]=shuf(['n','m','p','q']).slice(0,2), K=pk(['k','j','r']); return {B,E,n,m,K,nl:ri(20,99),ndx:1+R(2),ix:[B,E,n,m,K].join(',')}; },
+  vals(){ const B=2*ri(0,10)+1, E0=ri(1,30), E=2*E0===B+1?E0+1:E0, [n,m]=shuf(['n','m','p','q']).slice(0,2), K=pk(['k','j','r']); return {B,E,n,m,K,nl:ri(20,99),ndx:1+R(2),ix:[B,E,n,m,K].join(',')}; },
   build(v,sl){ const o=mk(), {B,E,n,m,K}=v, h=(B+1)/2, cross=sl==='cross'?2:4, hh=sl==='half'?B+1+E:h+E;
     const Bn=B===1?n:B+' · '+n, def=m+' = '+n+' · '+n+' + '+Bn+' + '+(2*E);
     o.g('a',def); o.g('b',(B+1)+' = 2 · '+h); o.g('c',(2*E)+' = 2 · '+E);
@@ -19167,7 +19167,7 @@ const p2digits=d=>{ let m=0; d.B.Rw.forEach(r=>(String(r.t).match(/\d+/g)||[]).f
 function p2card(P,used){ const pref=CH.pref||{}, opt={open:p2open(P),used:q=>!!(used&&used['cp2:'+q.skel+'['+q.ix+']#'+q.kind]),stop:()=>!!(CH.dl&&Date.now()>CH.dl)};
   if(pref.links) opt.rows=11+pref.links; if(pref.terms) opt.score=d=>Math.abs(p2digits(d)-pref.terms);
   const c=P2.deal(opt); if(!c) return null;
-  const box=c.rows.some(r=>r[2]>0), goal=String(c.goal).replace(/^./,x=>x.toUpperCase());
+  const box=c.rows.some(r=>r[2]>0), goal=String(c.goal).replace(/^[a-z](?=[a-z])/,x=>x.toUpperCase());
   const story='Goal: '+goal+'. Givens: '+c.givens.join('; ')+'.'+(box?' Rows marked │ stand inside a box, under its supposition.':'');
   const lines=c.rows.map(r=>['│ '.repeat(r[2])+r[0],r[1]]), index='cp2:'+c.skel+'['+c.ix+']#'+c.kind;
   const lead=/^row \d+$/.test(c.right)?'It is '+c.right+'. ':'It is “'+c.right+'”. ';
@@ -19732,13 +19732,13 @@ const cv=(a,o,b,why)=>Object.assign({k:'cond',a,o,b},why?{why}:{}), exact=o=>o==
 KIND.cond={show:cS,seed:v=>'the line '+cS(v)+', which conforms',ok:v=>Math.abs(v.a)<=400&&Math.abs(v.b)<=400};
 SEEDS.push({id:'5a.conforms',step:'5a',kind:'cond',label:'a line that conforms to its operator',make(){ const o=pick(['=','≠','<','≤']), a=ri(1,8), b=o==='='?a:o==='≤'&&Math.random()<0.4?a:a+ri(1,5); return {val:cv(a,o,b),ix:a+o+b}; }});
 const CL=(id,say,act,cite,slips,line,make)=>L.push({id,from:'cond',to:'cond',rename:false,steps:()=>['5a'],say,act:(s,p)=>s.a===0&&s.b===0?null:act(s,p),cite,slips:(s,p)=>slips(s,p).filter(w=>cS(w)!==cS(act(s,p))),line,make});
-CL('5a.turn',()=>'turn the line about, so that its sides change places and it still conforms',s=>cv(s.b,cTURN[s.o],s.a),o=>exact(o.o)?(o.o==='='?'the turn-about technique':'the turn-about technique for not-same'):'the less-is-adding technique',
-  s=>[cv(s.b,s.o,s.a,'the sides change places and the sign is not turned'),cv(s.a,cTURN[s.o],s.b,'the sign is turned and the sides stay where they were')],
+CL('5a.turn',()=>'turn the line about, so that its sides change places and it still conforms',s=>cv(s.b,cTURN[s.o],s.a),o=>exact(o.o)?(o.o==='='?'the turn-about technique':'the turn-about technique for not-same'):'what > and ≥ mean',
+  s=>[cv(s.b,s.o,s.a,'the sides change places and the sign is not turned'),cv(s.a,cTURN[s.o],s.b,'the sign is turned and the sides stay where they were')].filter(w=>!cOK[w.o](w.a,w.b)),
   (o,p,nm,nx,s)=>cS(s)+' turned about'+(exact(s.o)?'':', the sign turned with it')+': '+cS(o));
-CL('5a.addsame',p=>'add '+p.k+' to both sides',(s,p)=>cv(s.a+p.k,s.o,s.b+p.k),o=>exact(o.o)?'the cancel technique for plus':'the keep-order technique for plus',
+CL('5a.addsame',p=>'add '+p.k+' to both sides',(s,p)=>cv(s.a+p.k,s.o,s.b+p.k),o=>o.o==='='?'the swap axiom':o.o==='≠'?'the cancel technique for plus':'the keep-order technique for plus',
   (s,p)=>[cv(s.a+p.k,s.o,s.b,'only the left side is added to'),cv(s.a,s.o,s.b+p.k,'only the right side is added to'),cv(s.a*p.k,s.o,s.b*p.k,'both sides are multiplied')],
   (o,p,nm,nx,s)=>cS(s)+' with '+p.k+' added to both sides: '+cS(o),()=>({k:ri(2,6)}));
-CL('5a.timessame',p=>'multiply both sides by '+p.k,(s,p)=>cv(s.a*p.k,s.o,s.b*p.k),o=>exact(o.o)?'the cancel technique for times':'the keep-order technique for times',
+CL('5a.timessame',p=>'multiply both sides by '+p.k,(s,p)=>cv(s.a*p.k,s.o,s.b*p.k),o=>o.o==='='?'the swap axiom':o.o==='≠'?'the cancel technique for times':'the keep-order technique for times',
   (s,p)=>[cv(s.a*p.k,s.o,s.b,'only the left side is multiplied'),cv(s.a,s.o,s.b*p.k,'only the right side is multiplied'),cv(s.a+p.k,s.o,s.b+p.k,'both sides are added to')],
   (o,p,nm,nx,s)=>cS(s)+' with both sides multiplied by '+p.k+': '+cS(o),s=>Math.abs(s.a)<=40&&Math.abs(s.b)<=40?{k:ri(2,5)}:null);
 CL('5a.timeszero',()=>'multiply both sides by 0, and write the line that conforms between the new sides: keep the sign if it still conforms, and write = if it does not',s=>cv(0,cOK[s.o](0,0)?s.o:'=',0),()=>'the times-zero technique',
