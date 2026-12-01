@@ -14249,7 +14249,7 @@ SL('2j.sift','set',['2j','2f'],(p,nm)=>'sift the set '+nm+' by “'+CC[p.c][0]+'
   (o,p,nm,nx)=>fit(nx+' = {x ∈ '+nm+' : '+CC[p.c][0]+'} = '+sshow(o.s),nx+', '+nm+' sifted: '+sshow(o.s)),()=>({c:rnd(CC.length)}));
 SL('2h.parts','num',['2h'],(p,nm)=>'count the subsets of the set '+nm,s=>s.s.length<=8?num(1<<s.s.length):null,'keep or drop',
   s=>{ const n=s.s.length; return [{why:'keep or drop is added member by member instead of doubled',v:Q(2*n)},{why:'the empty set is left out',v:Q((1<<n)-1)},{why:'the members are squared instead of doubled',v:Q(n*n)}].filter(w=>w.v.p!==(1<<n)); },
-  (o,p,nm,nx,s)=>'the subsets of '+nm+': |𝒫('+nm+')| = 2'+sup(s.s.length)+' = '+qs(o.v));
+  (o,p,nm,nx,s)=>'the subsets of '+nm+', the list doubled once for each of its '+s.s.length+(s.s.length===1?' member':' members')+': '+qs(o.v));
 SL('2i.pairs','num',['2i'],(p,nm)=>'count the pairs (a, b) with a and b in '+nm,s=>num(s.s.length*s.s.length),'the products-exist technique',
   s=>{ const n=s.s.length; return [{why:'order is ignored and a member is never paired with itself',v:Q(n*(n-1)/2)},{why:'a member is never paired with itself',v:Q(n*(n-1))},{why:'the counts are added instead of multiplied',v:Q(2*n)}].filter(w=>w.v.p!==n*n); },
   (o,p,nm,nx,s)=>'the pairs from '+nm+': |'+nm+' × '+nm+'| = '+s.s.length+' · '+s.s.length+' = '+qs(o.v));
@@ -19526,7 +19526,7 @@ SL1('2g.tip','set',(p,nm)=>'put the set '+nm+' in a family with '+sshow(p.a)+' a
 const subsets=a=>{ const out=[[]]; a.forEach(x=>out.slice().forEach(t=>out.push(t.concat([x])))); return out; };
 SL1('2h.missing','set',(p,nm)=>'take u, the three least members of '+nm+'; here are the subsets of u, one short: '+p.kept.map(sshow).join(', ')+'. Write the missing subset',(s,p)=>sv(p.gone),'keep or drop',
   (s,p)=>shuffle(p.kept.slice()).slice(0,3).map(k=>({why:'that subset is already on the list',k:'set',s:k})),
-  (o,p,nm,nx)=>fit('of the eight subsets of the three least members of '+nm+', the one not listed: '+nx+' = '+sshow(o.s),nx+', the missing subset: '+sshow(o.s)),s=>{ if(s.s.length<3) return null; const all=shuffle(subsets(s.s.slice(0,3))); return {gone:all[0],kept:all.slice(1)}; });
+  (o,p,nm,nx)=>nx+', the subset of the three least members of '+nm+' that is missing from '+p.kept.map(sshow).join(', ')+': '+sshow(o.s),s=>{ if(s.s.length<3) return null; const all=shuffle(subsets(s.s.slice(0,3))); return {gone:all[0],kept:all.slice(1)}; });
 SL1('2h.withleast','num',(p,nm)=>'count the subsets of the set '+nm+' that keep its least member',s=>s.s.length>=1&&s.s.length<=8?numv(1<<(s.s.length-1)):null,'keep or drop',
   s=>[{why:'every subset is counted, kept or dropped',v:Q(1<<s.s.length)},{why:'only the other members are counted, not the subsets',v:Q(s.s.length-1)},{why:'the empty set is counted in as well',v:Q((1<<(s.s.length-1))+1)}].map(w=>Object.assign({k:'num'},w)),
   (o,p,nm)=>'the subsets of '+nm+' that keep its least member, the others kept or dropped: '+qs(o.v));
