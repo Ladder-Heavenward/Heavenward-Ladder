@@ -22276,7 +22276,7 @@ midsOf(L,[
    (S,p,q)=>{ const r=Sb(q.v,Q(1,2)); return pos(r)?r:null; },(S,p,q)=>P(q.v)+' − 1/2','under the keel in a trough',
    [['the swell is added instead of taken away','add the 1/2 foot of swell',(S,p,q)=>A(q.v,Q(1,2))],
     ['the whole swell, up and down, 1 foot, is taken off','take a whole foot off for the swell',(S,p,q)=>Sb(q.v,1)]]),
- D('risen',['read'],'feet','feet risen','4h','the less-is-adding technique',(S)=>'at low tide the gauge read '+S.c[0]+' feet: how far has the water risen?',
+ D('risen',['read'],'feet','feet risen','4h','the less-is-adding technique',(S)=>'at low tide the gauge read '+S.c[0]+(+S.c[0]===1||(S.c[0]&&S.c[0].p===1&&S.c[0].q===1)?' foot':' feet')+': how far has the water risen?', /* not “1 feet” */
    (S,p,q)=>Sb(q.v,S.c[0]),(S,p,q)=>P(q.v)+' − '+S.c[0],'the rise since low tide',
    [['the low-tide reading is added','add the low-tide reading to the gauge',(S,p,q)=>A(q.v,S.c[0])],
     ['the gauge reading is taken as the rise','take the gauge reading as the rise',(S,p,q)=>q.v]]),
