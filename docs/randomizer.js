@@ -30786,6 +30786,7 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
     '35h.dust':'35i',
     '3·comp.loop':'4j',                                                /* even and odd */
     '4c.odds':'4j',                                                    /* adding (4f), squares (4g) and the word odd (4j) */
+    '4d.repeat':'4g',                                                  /* doubling a number k times is multiplying by a power of 2, built at 4g */
     '4e.split':'5b','2d.domain':'5b','1d.ew':'5b',                     /* negative numbers */
     '4e.back':'5c',                                                    /* fractions */
     '2j.sift':'4j','2k.everysome':'4j','2f.keep':'4j','2c.counter':'4j','2c.world':'4j','2i.relation':'4j'                               /* even, odd, prime and multiple, built at 4j */

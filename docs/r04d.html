@@ -176,7 +176,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="c81d8a">In words, the recursion technique: <b>take any set A, any member u of A, and any function g from A to itself. There is exactly one function f from the numbers to A with f(0) = u and, for every number n, f(S(n)) = g(f(n)).</b></p>
   <p data-pid="1bdeb5">The start says where f begins; the step g says how to get each value from the one before. From here on, “step” also names the function g of a definition by repeating. 4c's step of an induction, a statement, keeps its name there, and what the step belongs to says which.</p>
   <p data-pid="396b3d">Its accepted name is the recursion theorem, and defining by repeating is called definition by recursion.</p>
-  <div class="eqline" data-tex="\begin{aligned}&\textbf{Recursion technique:}\\ &\text{from } A \text{ a set},\ \ a \in A,\ \ g : A \to A,\\ &\text{you may write: exactly one } f : \mathbb N \to A \text{ has}\\ &\quad f(0) = a\\ &\quad \land\; \forall n \in \mathbb N\;\; f(S(n)) = g(f(n))\end{aligned}"></div>
+  <div class="eqline" data-tex="\begin{aligned}&\textbf{Recursion technique:}\\ &\text{from } A \text{ a set},\ \ u \in A,\ \ g : A \to A,\\ &\text{you may write: exactly one } f : \mathbb N \to A \text{ has}\\ &\quad f(0) = u\\ &\quad \land\; \forall n \in \mathbb N\;\; f(S(n)) = g(f(n))\end{aligned}"></div>
   <p data-pid="638af9">Example: A = {cat, dog}, the start is cat, and g swaps cat and dog. Then f(0) = cat, f(1) = dog and f(2) = cat.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;f(0) = \text{cat},\ f(1) = \text{dog},\ f(2) = \text{cat}\end{aligned}"></div>
   <section class="slides" id="sl8"><div class="eyebrow">The slides · the recursion technique · ← → keys work</div></section>
@@ -390,17 +390,17 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <h2 class="sthead"><span class="stno">4d19</span>Moves to Watch Out For</h2>
   <pre class="lines" data-k="check" data-label="this step: moves to watch out for">
 f(S(n)) = g(f(S(n))) @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a step must use the value before, f(n), not the value being defined. This line is a condition f may or may not meet, not a definition; recursion does not apply
-\text{define } f \text{ on } I \text{ by } f(0) = a,\ f(S(x)) = g(f(x)) @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; cargo is never reached: f({1}) is not fixed by these lines. recursion is a technique about ℕ
+\text{define } f \text{ on } I \text{ by } f(0) = u,\ f(S(x)) = g(f(x)) @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; cargo is never reached: f({1}) is not fixed by these lines. recursion is a technique about ℕ
 S : \mathbb N \to \mathbb N\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; S is a mark on any set, not a set of pairs. The function is s = {(n, S(n)) : n ∈ ℕ}; s(n) and S(n) name the same number
 f(x) \text{ for } x \notin A @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the line for f(x) names a value only for an input. f({1}) means nothing when f takes ℕ to A
 \{(\text{cat}, \text{owl}), (\text{cat}, \text{bat})\} : \{\text{cat}\} \to B @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; cat has both owl and bat as outputs. A relation, not a function
 \text{start and step in words, with no set } A @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; recursion needs A, and g : A → A. The layers show what happens when no A is to be had
-f(0) = a,\ g \text{ given, so } f(2) = g(a) @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a step short: f(1) = g(a), and f(2) = g(g(a)). Unfold with a move to each line
+f(0) = u,\ g \text{ given, so } f(2) = g(u) @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a step short: f(1) = g(u), and f(2) = g(g(u)). Unfold with a move to each line
   </pre>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
-      <li><span class="qid">4d19.1</span><span class="ph understand">understand</span>Why is “f(S(n)) = g(f(S(n)))” not a definition by recursion? <br>Why is “define f on I by f(0) = a, f(S(x)) = g(f(x))” a move to watch out for?</li>
+      <li><span class="qid">4d19.1</span><span class="ph understand">understand</span>Why is “f(S(n)) = g(f(S(n)))” not a definition by recursion? <br>Why is “define f on I by f(0) = u, f(S(x)) = g(f(x))” a move to watch out for?</li>
     </ol>
   </section>
 </section>
@@ -478,8 +478,8 @@ f \subseteq h,\ \text{ and likewise } h \subseteq f @@ prove an if; speak of eve
   <p>The pairs in every closed set make a closed set, and it is a part of every closed set.</p>
   <pre class="lines" data-k="ember" data-label="4d: the smallest-closed-set technique, f ∈ C and ∀h ∈ C (f ⊆ h)">
 h \in C,\ \ p \in f \;\Rightarrow\; p \in h @@ ﹀ the sift; use the every with h; carry through: f ⊆ h, as lies-below was
-(0, a) \in \mathbb N \times A,\ \ h \in C \Rightarrow (0, a) \in h @@ zero-is-a-number and a ∈ A; each closed h holds (0, a)
-\htmlClass{new}{(0, a) \in f} @@ speak of everything; join; ︿ the sift
+(0, u) \in \mathbb N \times A,\ \ h \in C \Rightarrow (0, u) \in h @@ zero-is-a-number and a ∈ A; each closed h holds (0, u)
+\htmlClass{new}{(0, u) \in f} @@ speak of everything; join; ︿ the sift
 \text{assume } (n, y) \in f @@ aiming at the step part
 \qquad (S(n), g(y)) \in \mathbb N \times A @@ as for ℕ × A above: next-of-a-number, and g takes A to A
 \qquad h \in C \Rightarrow (n, y) \in h \Rightarrow (S(n), g(y)) \in h @@ ﹀ the sift; h's step part
@@ -490,9 +490,9 @@ f \subseteq \mathbb N \times A,\ \text{ so } \htmlClass{new}{f \in C} \quad \bla
 <section class="paid" data-from="r04d.html" data-step="4d">
   <h4>4d · Existence: the smallest closed set of pairs</h4>
   <p>Every pair of f is the starting pair, or was made by the step from a pair of f.</p>
-  <pre class="lines" data-k="ember" data-label="4d: the where-each-pair-comes-from technique, p ∈ f ⇒ p = (0, a) ∨ ∃m ∃w ((m, w) ∈ f ∧ p = (S(m), g(w)))">
-\begin{aligned}f' = \{p \in f :\ &p = (0, a)\\ &\lor \exists m\,\exists w\,((m, w) \in f \land p = (S(m), g(w)))\}\end{aligned} @@ a sift of f
-(0, a) \in f',\ \text{ by the left option} @@ the smallest-closed-set technique; the self-sameness axiom; add an option; ︿ the sift
+  <pre class="lines" data-k="ember" data-label="4d: the where-each-pair-comes-from technique, p ∈ f ⇒ p = (0, u) ∨ ∃m ∃w ((m, w) ∈ f ∧ p = (S(m), g(w)))">
+\begin{aligned}f' = \{p \in f :\ &p = (0, u)\\ &\lor \exists m\,\exists w\,((m, w) \in f \land p = (S(m), g(w)))\}\end{aligned} @@ a sift of f
+(0, u) \in f',\ \text{ by the left option} @@ the smallest-closed-set technique; the self-sameness axiom; add an option; ︿ the sift
 (n, y) \in f' \Rightarrow (n, y) \in f @@ ﹀ the sift; keep first
 \qquad \Rightarrow (S(n), g(y)) \in f,\ \text{ passing by the right option} @@ the smallest-closed-set technique; show an example with n and y; add an option
 \qquad \Rightarrow (S(n), g(y)) \in f' @@ ︿ the sift
@@ -506,7 +506,7 @@ f' \subseteq f \subseteq \mathbb N \times A,\ \text{ so } f' \in C @@ the sift-i
   <pre class="lines" data-k="ember" data-label="4d: the step for “no input has two”, ψ(n) ⇒ ψ(S(n))">
 \text{let } n \in \mathbb N;\ \ \text{assume } \psi(n) @@ the step opens: the induction hypothesis
 \qquad \text{assume } (S(n), y) \in f \land (S(n), z) \in f @@ aiming at ψ(S(n))
-\qquad \begin{aligned}&(S(n), y) = (0, a)\\ &\lor\; \exists m\,\exists w\,\big((m, w) \in f \land (S(n), y) = (S(m), g(w))\big)\end{aligned} @@ the where-each-pair-comes-from technique
+\qquad \begin{aligned}&(S(n), y) = (0, u)\\ &\lor\; \exists m\,\exists w\,\big((m, w) \in f \land (S(n), y) = (S(m), g(w))\big)\end{aligned} @@ the where-each-pair-comes-from technique
 \qquad\quad \text{left: } S(n) = 0,\ \ \bot @@ the equal-pairs technique; the next-never-empty technique; clash
 \qquad\quad \text{right, call them } m, w:\ S(n) = S(m),\ y = g(w) @@ use the somes; the equal-pairs technique
 \qquad\qquad \htmlClass{new}{n = m},\ \text{ so } (n, w) \in f @@ the different-nexts technique; the swap axiom
@@ -522,7 +522,7 @@ f' \subseteq f \subseteq \mathbb N \times A,\ \text{ so } f' \in C @@ the sift-i
   <h4>4d · Exactly One</h4>
   <p>Two functions on the numbers with the same start and the same step are the same function.</p>
   <pre class="lines" data-k="ember" data-label="4d: the recursion technique, the uniqueness part">
-f(0) = a = f'(0) @@ the start, for each: the base
+f(0) = u = f'(0) @@ the start, for each: the base
 \text{let } n \in \mathbb N;\ \ \text{assume } f(n) = f'(n) @@ the step opens
 \qquad f(S(n)) = g(f(n)) @@ f's step
 \qquad \phantom{f(S(n))} = g(\htmlClass{new}{f'(n)}) @@ the swap axiom, with the hypothesis
@@ -680,10 +680,10 @@ stepper('#sl7',[
   {k:'ember',kl:'the same-outputs technique',t:col2([PW('Suppose f(x) = h(x) at every input x.'),'given'],[PW('Let p = (x, y) be a pair in f.'),'chase a pair'],[PW('Then y = f(x), so y = h(x).'),'reading f(x); the given every'],[PW('So p ∈ h.'),'reading h(x)'],[PN('The same is true the other way, so f = h.'),'each way; double-inclusion']),n:` Functions with the same outputs at every input are the same set: the same-members axiom, for functions.`}
 ],{title:'The slides · the same-outputs technique · ← → keys work'});
 stepper('#sl8',[
-  {k:'ember',kl:'the recursion technique',t:R`\begin{gathered}\text{from } a \in A,\ g : A \to A,\ \text{ write: exactly one}\\ f : \mathbb N \to A,\ \ f(0) = a,\ \ f(S(n)) = ${N}{g(f(n))}\end{gathered}`,n:`A start and a step fix exactly one function on the numbers. Uniqueness is an induction; existence needs a set, and the lines alone are not a set.`}
+  {k:'ember',kl:'the recursion technique',t:R`\begin{gathered}\text{from } u \in A,\ g : A \to A,\ \text{ write: exactly one}\\ f : \mathbb N \to A,\ \ f(0) = u,\ \ f(S(n)) = ${N}{g(f(n))}\end{gathered}`,n:`A start and a step fix exactly one function on the numbers. Uniqueness is an induction; existence needs a set, and the lines alone are not a set.`}
 ],{title:'The slides · the recursion technique · ← → keys work'});
 stepper('#sl10a',[
-  {k:'ember',kl:'closed',t:R`(0, a) \in h\;\;\land\;\; (n, y) \in h \Rightarrow ${N}{(S(n), g(y))} \in h`,n:`A set of pairs from ℕ × A is closed when it holds the start pair and the step never leads out of it: a base part and a step part, as with “inductive”.`}
+  {k:'ember',kl:'closed',t:R`(0, u) \in h\;\;\land\;\; (n, y) \in h \Rightarrow ${N}{(S(n), g(y))} \in h`,n:`A set of pairs from ℕ × A is closed when it holds the start pair and the step never leads out of it: a base part and a step part, as with “inductive”.`}
 ],{title:'The slides · closed · ← → keys work'});
 stepper('#sl10b',[
   {k:'ember',kl:'C and the intersection',t:col2([PW('Let C hold the closed subsets of ℕ × A.'),'2f\'s 𝒫, sifted'],[PW('ℕ × A is itself closed, so it is in C.'),'zero-is-a-number, next-of-a-number, g takes A to A'],[PN('Let f hold the pairs that are in every closed set.'),'a sift of ℕ × A']),n:`The closed sets are gathered by sifting all the subsets of ℕ × A. ℕ × A is one of them, too big to be a function. Keep what every closed set holds.`}
@@ -692,23 +692,23 @@ stepper('#sl11',[
   {k:'ember',kl:'the smallest-closed-set technique',t:R`f \text{ is closed};\qquad \text{from } h \text{ closed, write } ${N}{f \subseteq h}`,n:` The smallest closed set, as ℕ was the smallest inductive set: each closed set holds the start pair and carries every pair it holds forward, so f does too.`}
 ],{title:'The slides · the smallest-closed-set technique · ← → keys work'});
 stepper('#sl12',[
-  {k:'ember',kl:'the where-each-pair-comes-from technique',t:R`\text{from } p \in f,\ \text{ write } p = (0, a) \;\lor\; ${N}{p = (S(m), g(w))},\ (m, w) \in f`,n:` Every pair of f is the start pair or came by the step. Sift f by this, show the sift is closed, and smallest-closed-set puts f inside it: 4c's zero-or-a-next, for pairs.`}
+  {k:'ember',kl:'the where-each-pair-comes-from technique',t:R`\text{from } p \in f,\ \text{ write } p = (0, u) \;\lor\; ${N}{p = (S(m), g(w))},\ (m, w) \in f`,n:` Every pair of f is the start pair or came by the step. Sift f by this, show the sift is closed, and smallest-closed-set puts f inside it: 4c's zero-or-a-next, for pairs.`}
 ],{title:'The slides · the where-each-pair-comes-from technique · ← → keys work'});
 stepper('#sl13a',[
-  {k:'ember',kl:'every input has an output',t:R`(0, a) \in f;\qquad (n, y) \in f \Rightarrow (S(n), g(y)) \in f`,n:`By induction on n: φ(n) is ∃y ((n, y) ∈ f). Base: the start pair. Step: the step part of smallest-closed-set.`}
+  {k:'ember',kl:'every input has an output',t:R`(0, u) \in f;\qquad (n, y) \in f \Rightarrow (S(n), g(y)) \in f`,n:`By induction on n: φ(n) is ∃y ((n, y) ∈ f). Base: the start pair. Step: the step part of smallest-closed-set.`}
 ],{title:'The slides · every input has an output · ← → keys work'});
 stepper('#sl13b',[
-  {k:'ember',kl:'no input has two: base',t:col2([PW('Suppose (0, y) ∈ f.'),'supposed'],[PW('If it is the start pair, then y = a.'),'where-each-pair-comes-from, first case; equal-pairs'],[PW('If it came by the step, then 0 = S(m). That clashes.'),'the other case; equal-pairs; next-never-empty'],[PN('So y = a.'),'by cases']),n:`A pair of f with input 0 can only be the start pair: the step never lands on input 0, since 0 is nobody's next.`}
+  {k:'ember',kl:'no input has two: base',t:col2([PW('Suppose (0, y) ∈ f.'),'supposed'],[PW('If it is the start pair, then y = u.'),'where-each-pair-comes-from, first case; equal-pairs'],[PW('If it came by the step, then 0 = S(m). That clashes.'),'the other case; equal-pairs; next-never-empty'],[PN('So y = u.'),'by cases']),n:`A pair of f with input 0 can only be the start pair: the step never lands on input 0, since 0 is nobody's next.`}
 ],{title:'The slides · no input has two: base · ← → keys work'});
 stepper('#sl13c',[
   {k:'ember',kl:'no input has two: step',t:col2([PW('Suppose (S(n), y) ∈ f.'),'supposed'],[PW('It came by the step, from some (m, w) ∈ f.'),'where-each-pair-comes-from'],[PW('So S(n) = S(m), and y = g(w).'),'equal-pairs'],[PN('So n = m, and (n, w) ∈ f.'),'the different-nexts technique'],[PW('Likewise, suppose (S(n), z) ∈ f.'),'supposed'],[PW('Then z = g(w′), with (n, w′) ∈ f.'),'the same moves']),n:`Both pairs with input S(n) came by the step from pairs with input n, because S is one-to-one.`},
   {k:'ember',kl:'no input has two: step',t:col2([PK('So w = w′.'),'the induction hypothesis ψ(n)'],[PW('So y = g(w) = g(w′) = z.'),'swap; turn-about; chain']),n:` The hypothesis makes the earlier values agree, so the later ones agree. If different numbers shared a next one, this would fail: one-to-one is what defining by repeating needs.`}
 ],{title:'The slides · no input has two: step · ← → keys work'});
 stepper('#sl14',[
-  {k:'ember',kl:'the defining lines',t:R`\begin{gathered}(0, a) \in f \Rightarrow f(0) = a\\ (n, f(n)) \in f \Rightarrow (S(n), g(f(n))) \in f\\ \Rightarrow ${N}{f(S(n)) = g(f(n))}\end{gathered}`,n:`With f a function, the start pair and the step part of smallest-closed-set read off as the defining lines, through the line for f(x).`}
+  {k:'ember',kl:'the defining lines',t:R`\begin{gathered}(0, u) \in f \Rightarrow f(0) = u\\ (n, f(n)) \in f \Rightarrow (S(n), g(f(n))) \in f\\ \Rightarrow ${N}{f(S(n)) = g(f(n))}\end{gathered}`,n:`With f a function, the start pair and the step part of smallest-closed-set read off as the defining lines, through the line for f(x).`}
 ],{title:'The slides · the defining lines · ← → keys work'});
 stepper('#sl15',[
-  {k:'ember',kl:'uniqueness',t:col2([PW('Base: f(0) = a = f′(0).'),'the start'],[PN('Step: suppose f(n) = f′(n).'),'supposed: the induction hypothesis'],[PW('Then f(S(n)) = g(f(n)) = g(f′(n)) = f′(S(n)).'),'the steps; the hypothesis'],[PW('So f and f′ agree at every number.'),'the induction technique'],[PW('So f = f′.'),'the same-outputs technique']),n:` Recursion is proved. From here on a start and a step define a function, and it may be named.`}
+  {k:'ember',kl:'uniqueness',t:col2([PW('Base: f(0) = u = f′(0).'),'the start'],[PN('Step: suppose f(n) = f′(n).'),'supposed: the induction hypothesis'],[PW('Then f(S(n)) = g(f(n)) = g(f′(n)) = f′(S(n)).'),'the steps; the hypothesis'],[PW('So f and f′ agree at every number.'),'the induction technique'],[PW('So f = f′.'),'the same-outputs technique']),n:` Recursion is proved. From here on a start and a step define a function, and it may be named.`}
 ],{title:'The slides · uniqueness · ← → keys work'});
 stepper('#sl16',[
   {k:'ember',kl:'doubling',t:col2([PW('d(1) is d(S(0)), which is S(S(d(0))).'),'1 names S(0); the step'],[PN('That is S(S(0)), which is 2.'),'the start; the names'],[PN('d(2) is S(S(d(1))), which is S(S(2)), which is 4.'),'the step; the names']),n:`Start 0, step n ↦ S(S(n)). Each value comes from the one before, one move to each row. 4f gives this function a shorter description.`}
