@@ -71,7 +71,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="78f4a0">Example: the gcd algorithm of 4j12, part by part.</p>
   <pre class="lines" data-k="ember" data-label="this step: the gcd algorithm as an algorithm">
 \text{state: } (u, b) \text{, a pair of numbers} @@ the state
-\text{start: } (a, b) @@ the two numbers given
+\text{start: } (v, w) @@ the two numbers given
 \text{stop test: } b = 0 @@ settled, by settled-order
 \text{move: } (u, b) \mapsto (b, r),\ \ u = b \cdot q + r,\ \ r \lt b @@ division-with-remainder (4j7); used only when b ≠ 0
 \text{output: } u @@ read off at the stop
@@ -126,18 +126,18 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <p data-pid="3274c2">The accepted name for a kept statement is an <b>invariant</b>. From here on the ladder uses that word.</p>
   <pre class="lines" data-k="ember" data-label="this step: the gcd algorithm is right">
-P(u, b):\ u, b \text{ have the same common divisors as } a, b @@ the invariant
-P(a, b) @@ true at the start
+P(u, b):\ u, b \text{ have the same common divisors as } v, w @@ the invariant
+P(v, w) @@ true at the start
 P(u, b) \Rightarrow P(b, r) @@ split-keeps-divisors: u, b and b, r share their common divisors
-\text{at the stop } (g, 0):\ \text{common divisors of } a, b = \text{divisors of } g @@ everything divides 0
-\htmlClass{new}{g = \gcd(a, b)} \quad \blacksquare @@ divisor-not-past: each divisor of g is at most g, when g ≠ 0
+\text{at the stop } (g, 0):\ \text{common divisors of } v, w = \text{divisors of } g @@ everything divides 0
+\htmlClass{new}{g = \gcd(v, w)} \quad \blacksquare @@ divisor-not-past: each divisor of g is at most g, when g ≠ 0
   </pre>
   <p data-pid="7cf55d">So the algorithm has a measure, b, and an invariant, P. The measure says it stops. The invariant says what it gives.</p>
   <aside class="nature">
     <div class="eyebrow">Anexact, yet rigorous · loose, then locked</div>
     <p data-pid="d2e68a">2g set out a principle of the second kind of care: things are made in two steps, a loose gathering and then a lock. An algorithm is made the same way. First comes the loose gathering. The same moves are run on input after input, by habit, and the answers come out right nearly every time. Adding in columns was a habit long before it was a recipe. Then the gathering locks. A measure and an invariant fix it: every run stops, and every answer is right.</p>
     <p data-pid="000a25"><b>Describe both steps: what runs were gathered, under what loose condition, and what proof locked them.</b></p>
-    <p data-pid="1e2dbc">The lock has a price, and it can be read without watching a single run. Each move lowers the measure by at least one, so a run from a start with measure m takes at most m moves. The gcd algorithm on (a, b) takes at most b divisions, whatever a is.</p>
+    <p data-pid="1e2dbc">The lock has a price, and it can be read without watching a single run. Each move lowers the measure by at least one, so a run from a start with measure m takes at most m moves. The gcd algorithm on (v, w) takes at most w divisions, whatever v is.</p>
     <p data-pid="7fe7b5">Unlocking runs the steps backward. Change one move, and the proofs can fail while the runs still look right. In between sits a real state: a recipe that has worked on every input tried, with no lock found yet.</p>
     <p class="bait" data-pid="dbfe34">The recipe of 4l.6.5 has stopped on every start anyone has tried. Is it loose, or locked?</p>
   </aside>
