@@ -16947,6 +16947,21 @@ TW('5·chem.smoke','the law that mass is kept',p=>'one molecule of a fuel of car
 T('5·chem.gaps','the table sorts the atoms','along a row of the chart the gap counts run 1, 2, 3, 4, 3, 2, 1, none: how many gaps has the atom in column '+HN+' of the eight?',n=>{ const z=WH(n,1,8); return z===null?null:[1,2,3,4,3,2,1,0][z-1]; },
   [['the count is taken to keep rising with the column',n=>W(n)>4?W(n):null],['the count is taken from the wrong end of the row',n=>[0,1,2,3,4,3,2,1][W(n)-1]],['every column is given four',n=>W(n)===4?null:4],['one gap too many',n=>[1,2,3,4,3,2,1,0][W(n)-1]+1]],
   (n,o)=>'column '+qs(n)+' of 1, 2, 3, 4, 3, 2, 1, none: '+qs(o));
+T('5·chem2.moles','the molarity technique',p=>HN+' litres of a solution at '+p.c+' mol/L are poured out: how many moles of solute are in them?',(n,p)=>WH(n,2,99)===null?null:W(n)*p.c,
+  [['the litres are added to the molarity',(n,p)=>W(n)+p.c],['the molarity alone is given, as if it were the moles',(n,p)=>p.c],['the litres alone are given',(n,p)=>W(n)],['the litres are counted twice',(n,p)=>2*W(n)*p.c]],
+  (n,o,p)=>'litres times molarity gives back the moles: '+qs(n)+' L · '+p.c+' mol/L = '+qs(o)+' mol',()=>({c:pick([2,3,4,5,6])}));
+T('5·chem2.dilute','the dilution technique',p=>HN+' litres of a solution at '+p.c+' mol/L are to be diluted to '+(p.c/p.d)+' mol/L: how many litres of water are added?',(n,p)=>WH(n,1,99)===null?null:W(n)*(p.d-1),
+  [['the new litres are given, not the water added',(n,p)=>W(n)*p.d],['the moles are given',(n,p)=>W(n)*p.c===W(n)*p.d?null:W(n)*p.c],['the old litres are added on, not taken off',(n,p)=>W(n)*(p.d+1)],['the old litres are divided by the new molarity',(n,p)=>W(n)%(p.c/p.d)?null:W(n)/(p.c/p.d)]],
+  (n,o,p)=>'the moles stay: '+qs(n)+' · '+p.c+' = '+(W(n)*p.c)+' mol; at '+(p.c/p.d)+' mol/L they fill '+(W(n)*p.c)+' ÷ '+(p.c/p.d)+' = '+(W(n)*p.d)+' L; water added: '+(W(n)*p.d)+' − '+qs(n)+' = '+qs(o)+' L',()=>pick([{c:6,d:2},{c:6,d:3},{c:8,d:2},{c:8,d:4},{c:9,d:3},{c:12,d:4},{c:10,d:5},{c:4,d:2}]));
+T('5·chem2.mix','the solution-mixing technique',p=>'1 litre of a solution at '+HN+' mol/L is mixed with '+(p.u===1?'1 litre':p.u+' litres')+' of the same solute at '+HN+' + '+((p.u+1)*p.k)+' mol/L: find the molarity of the mixture, in mol/L',(n,p)=>WH(n,1,99)===null?null:W(n)+p.u*p.k,
+  [['the two molarities are added',(n,p)=>2*W(n)+(p.u+1)*p.k],['the moles are added and never divided by the litres',(n,p)=>W(n)+p.u*(W(n)+(p.u+1)*p.k)],['halfway is taken, though the litres are not equal',(n,p)=>p.u===2&&(3*p.k)%2===0?W(n)+3*p.k/2:null],['the stronger solution alone is counted',(n,p)=>W(n)+(p.u+1)*p.k],['the weaker solution alone is counted',(n,p)=>W(n)]],
+  (n,o,p)=>'moles: 1 · '+qs(n)+' + '+p.u+' · '+(W(n)+(p.u+1)*p.k)+' = '+(W(n)+p.u*(W(n)+(p.u+1)*p.k))+'; litres: 1 + '+p.u+' = '+(1+p.u)+'; '+(W(n)+p.u*(W(n)+(p.u+1)*p.k))+' ÷ '+(1+p.u)+' = '+qs(o)+' mol/L',()=>({u:ri(1,2),k:ri(1,3)}));
+T('5·chem2.milli','the smaller-unit technique','a solution is '+HN+' mol/L: write that molarity in mmol/L',n=>WH(n,1,999)===null?null:1000*W(n),
+  [['the unit is changed and the number kept',n=>W(n)],['a hundred is used for the thousand',n=>100*W(n)],['the thousand is used twice',n=>1000000*W(n)],['ten is used for the thousand',n=>10*W(n)]],
+  (n,o)=>'a thousand millimoles make a mole, so the number is a thousand times larger: '+qs(n)+' mol/L = '+qs(o)+' mmol/L');
+TW('5·chem2.weaker','the smaller-unit technique','one solution is '+HN+' mmol/L and another is 1 mol/L: which is the stronger?',n=>{ const z=WH(n,2,5000); return z===null?null:z<1000?'the one at 1 mol/L, which is 1000 mmol/L':z===1000?'neither: 1000 mmol/L is 1 mol/L':'the one at '+z+' mmol/L, as 1 mol/L is 1000 mmol/L'; },
+  [['the numbers are compared with the units left off',n=>W(n)<1000?'the one at '+W(n)+' mmol/L, as '+W(n)+' is more than 1':null],['the smaller unit is taken for the weaker solution, whatever the number',n=>W(n)>=1000?'the one at 1 mol/L, as a mole is more than a millimole':null],['the two are taken as the same solution',n=>W(n)===1000?null:'neither: they are the same strength'],['a mole is taken as a hundred millimoles',n=>W(n)<1000?'the one at '+W(n)+' mmol/L, as 1 mol/L is 100 mmol/L':'neither: 1 mol/L is 100 mmol/L'],['a mole is taken as a million millimoles',n=>W(n)>1000?'the one at 1 mol/L, which is 1000000 mmol/L':null]],
+  (n,o)=>'1 mol/L · 1000 = 1000 mmol/L, set beside '+qs(n)+' mmol/L: '+o);
 T('5·chem.mass','the law that mass is kept',p=>HN+' molecules of methane burn: CH₄ + 2 O₂ → CO₂ + 2 H₂O. How many oxygen atoms come out?',n=>WH(n,1,999)===null?null:4*W(n),
   [['only the oxygen in CO₂ is counted',n=>2*W(n)],['the water is counted once',n=>3*W(n)],['the O₂ molecules are counted, not their atoms',n=>2*W(n)+1]],
   (n,o)=>qs(n)+' · (2 + 2 · 1) = '+qs(o)+' atoms out, as '+qs(o)+' went in');
@@ -29753,7 +29768,7 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
   /* a close's own test also asks whether its steps are open; here the link's step does that, so the test is run with that part set aside */
   const fitsC=(C,S,q,last,ctx)=>{ const st=C.steps; C.steps=[]; try{ return !!C.fits(S,q,last,ctx,null); }catch(e){ return false; } finally{ C.steps=st; } };
   const isRead=l=>l==='9a.read'||l==='5g.put'||/\.own$/.test(l||'');
-  const lead=(p,ask)=>p.dealt?p.S.story+' '+cap(ask):ask;
+  const lead=(p,ask)=>p.dealt?p.S.story+(/\b[A-Za-z]\([a-z]\) = /.test(p.S.story)?' The amount handed on is taken as what that formula gives.':'')+' '+cap(ask):ask; /* learner read 2026-12-01: a story dealt in mid-walk shows its formula with no filling, so say what the amount in hand stands for */
   /* a walk that has left a story does not start the same story again under another name */
   const again=(c,L)=>!!(c&&c.chain&&c.chain.some(e=>e.s&&e.s.law===L.id));
   /* some laws are added by parts of the file that come after this one, so the links are made at the first deal, once (CH.lawWeb() makes them at once, for the map and the tests) */
