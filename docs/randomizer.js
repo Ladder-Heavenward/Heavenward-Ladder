@@ -14416,7 +14416,7 @@ L.push({id:'2k.everysome',from:'set',to:'st',steps:()=>['2k','2c'],say:(p,nm)=>'
     if(s.s.includes(1)&&!Sm) out.push({why:'1 is taken as prime',k:'st',t:{o:'∧',a:lit('P',E),b:lit('Q',true)}});
     out.push({why:'the two are joined with or, not and',k:'st',t:{o:'∨',a:lit('P',E),b:lit('Q',Sm)}}); return out; },
   line:(o,p,nm,nx,s)=>{ const odd=s.s.find(x=>x%2!==0), pr=s.s.find(isPrime); const a=odd!==undefined?ms(odd)+' is odd':'all are even', b=pr!==undefined?ms(pr)+' is prime':'none is prime';
-    return fit(nx+' for '+nm+': '+SH(o.t)+', as '+a+' and '+b,nx+' for '+nm+': '+SH(o.t)); }});
+    const w=' (P: every member is even; Q: some member is prime)'; return fit(nx+' for '+nm+w+': '+SH(o.t)+', as '+a+' and '+b,nx+' for '+nm+w+': '+SH(o.t)); }});
 /* 7·logi: meetings of three hours starting at the members; the most going on at once is reached at a start */
 const busy=(a,len)=>a.reduce((m,x)=>Math.max(m,a.filter(y=>y<=x&&x<y+len).length),0);
 SL('7·logi.rooms','num',['7·logi'],(p,nm)=>'each member of the set '+nm+' is the start hour of a meeting three hours long: how many rooms are needed?',s=>s.s.length?num(busy(s.s,3)):null,'the room-count technique',
