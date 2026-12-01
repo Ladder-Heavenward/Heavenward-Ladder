@@ -1803,10 +1803,10 @@ K({id:'rows',step:'1g',title:'rows against letters',make(){ const n=ri(3,7), bac
   const top=Math.pow(2,n), fig=svg({x:[0,n+0.5],y:[0,top*1.1],sx:1,sy:top/8,lx:1,ly:top/4,xl:'letters',yl:'rows',parts:[{t:'dots',pts},{t:'dots',pts:[[n,top]],open:1},{t:'text',at:[n,top],s:'?',dx:6,dy:4}],alt:'rows of a table against letters'});
   if(back){ const right=String(n), o=four(right,[String(n+1),String(n-1),String(top/2),String(2*n)]); if(!o) return null;
     return card(this,{ix:n+';b',links:['1g.double'], fig, ask:'A table has '+top+' rows, one for each way of marking its letters T or F. How many letters does it have?', right, opts:o,
-      why:'Each letter doubles the rows: 2, 4, 8, … and 2 multiplied by itself '+n+' times is '+top+'. So '+n+' letters.'}); }
+      why:'Each letter doubles the rows: 2, 4, 8, and so on. Doubling '+n+' times, starting from one row, comes to '+top+'. So '+n+' letters.'}); }
   const right=String(top), o=four(right,[String(2*n),String(n*n),String(top/2),String(top+2),String(2*top)]); if(!o) return null;
   return card(this,{ix:String(n),links:['1g.double'], fig, ask:'The dots show how many rows a table needs for each number of letters. How many rows for '+n+' letters?', right, opts:o,
-    why:'Each new letter can be T or F in every old row, so the rows double: 2^'+n+' = '+top+'. Adding 2 each time would give '+(2*n)+'; that is not the pattern.'}); }});
+    why:'Each new letter can be T or F in every old row, so the rows double: '+Array.from({length:n},(_,k)=>Math.pow(2,k+1)).join(', ')+'. Adding 2 each time would give '+(2*n)+'; that is not the pattern.'}); }});
 
 /* 2i: pairs in order, a shaded grid */
 K({id:'grid',step:'2i',steps:['2i'],title:'a set of pairs on a grid',make(){ const A=[1,2,3,4].slice(0,ri(3,4)), B=['a','b','c','d'].slice(0,ri(3,4));
