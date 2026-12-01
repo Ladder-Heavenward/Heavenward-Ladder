@@ -29685,13 +29685,15 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
   let BASEU=null; const RATE=/^(a|an|per|each|every|for each|in a|in an|in every|squared|times|above|below|over|under|more|less|short|to spare|left|spare)\b| (a|an|per|each|every) /;
   const NOFOLD=new Set(['minutes of longitude']) /* minutes of angle, not of time */, fold=u=>{ if(!u||BASEU.has(u)||NOFOLD.has(u)) return [u,null]; let b=null; BASEU.forEach(x=>{ if(u.startsWith(x+' ')&&(!b||x.length>b.length)) b=x; }); if(!b) return [u,null]; const rest=u.slice(b.length+1); return RATE.test(rest)?[u,null]:[b,rest]; };
   const ids=new Set(ST.map(s=>s.id)), add=o=>{ if(ids.has(o.id)) return false; ids.add(o.id); const fi=fold(o.in), fo=fold(o.out);
-    if(fi[1]||fo[1]){ o.in0=o.in; o.out0=o.out; o.in=fi[0]; o.out=fo[0]; const m0=o.mk; o.mk=(q,c)=>{ const t=q.sub&&q.sub.tag; if(fi[1]&&t&&t!==fi[1]) return null; const p=m0(Object.assign({},q,{u:o.in0}),c); if(!p) return p;
+    if(fi[1]||fo[1]){ o.in0=o.in; o.out0=o.out; o.in=fi[0]; o.out=fo[0]; const m0=o.mk; o.mk=(q,c)=>{ const t=q.sub&&q.sub.tag; if(fi[1]&&t&&t!==fi[1]) return null; if(fi[1]&&!t&&o.law) return null; /* a story's link that takes a tagged amount (steps saved) does not take a bare one (steps) */ const p=m0(Object.assign({},q,{u:o.in0}),c); if(!p) return p;
         p.sub=p.sub?Object.assign(p.sub,{tag:fo[1]||null}):(fo[1]?{tag:fo[1],toString:()=>fo[1]}:null); return p; }; }
     ST.push(o); return true; };
   /* a close's own test also asks whether its steps are open; here the link's step does that, so the test is run with that part set aside */
   const fitsC=(C,S,q,last,ctx)=>{ const st=C.steps; C.steps=[]; try{ return !!C.fits(S,q,last,ctx,null); }catch(e){ return false; } finally{ C.steps=st; } };
   const isRead=l=>l==='9a.read'||l==='5g.put'||/\.own$/.test(l||'');
   const lead=(p,ask)=>p.dealt?p.S.story+' '+cap(ask):ask;
+  /* a walk that has left a story does not start the same story again under another name */
+  const again=(c,L)=>!!(c&&c.chain&&c.chain.some(e=>e.s&&e.s.law===L.id));
   /* some laws are added by parts of the file that come after this one, so the links are made at the first deal, once (CH.lawWeb() makes them at once, for the map and the tests) */
   let made0=false; const build=()=>{ if(made0) return; made0=true; const LW=CH.LAWS||[], WLs=CH.WL||[];
   BASEU=new Set(); ST.forEach(s=>{ if(!/\.mg/.test(s.id)&&!s.inv){ BASEU.add(s.in); BASEU.add(s.out); } }); SRC.forEach(s=>BASEU.add(s.u));
@@ -29700,7 +29702,7 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
     WLs.forEach(W=>{ if(W.from!=='law'||W.best||(W.area&&!S0.area)) return; const fst=top([L.step,(W.steps||[])[0]]); const PP=x=>W.area?{a:0,b:x,x}:{x};
       let out=null; for(const S of Ss){ for(const x of S.pts){ const o=tryf(W.act,S,PP(x)); if(o&&okv(o.v)&&o.u){ out=o.u; break; } } if(out) break; } if(!out) return;
       const made=add({id:L.id+'~'+W.id.replace(/^.*\./,''),step:fst,in:S0.xu,out,cite:tryf(W.cite)||'substitution',law:L.id,
-        mk:(q,c)=>{ if(!isInt(q.v)||q.v.p<1) return null; const x=q.v.p, sb=mine(q,L); if(sb&&sb.last) return null; let S=sb?sb.S:null; if(!S){ if(x>40) return null; S=tryf(()=>L.make()); if(!S||!S.c) return null; }
+        mk:(q,c)=>{ if(!isInt(q.v)||q.v.p<1) return null; const x=q.v.p, sb=mine(q,L); if(sb&&sb.last) return null; if(!sb&&again(c,L)) return null; let S=sb?sb.S:null; if(!S){ if(x>40) return null; S=tryf(()=>L.make()); if(!S||!S.c) return null; }
           const o=tryf(W.act,S,PP(x)); if(!o||!okv(o.v)||o.u!==out||!nice(o.v)) return null; const p={ix:S.ix+'@'+x}; hide(p,'x',x); hide(p,'S',S); hide(p,'dealt',!sb); hide(p,'o',o); hide(p,'sub',mkSub(L,S,x,W.id,W.id)); return p; },
         say:p=>lead(p,W.ask(p.S,PP(p.x))),
         f:(p,x)=>{ if(!isInt(x)||x.p<0) return null; const o=tryf(W.act,p.S,PP(x.p)); return o&&okv(o.v)?o.v:null; },
@@ -29710,7 +29712,7 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
     (L.mids||[]).forEach(M=>{ if(typeof M.u!=='string') return; let out=null;
       for(const S of Ss){ for(const k of [12,6,60,100,5,2,1,24]){ const q={v:Q(k),u:M.u}, p=tryf(M.make,S,[],q); if(!p) continue; const o=tryf(M.act,S,p,q); if(o&&okv(o.v)&&o.u){ out=o.u; break; } } if(out) break; } if(!out) return;
       const made=add({id:L.id+'~'+M.id.replace(/^m:/,''),step:top([L.step].concat(M.steps||[])),in:M.u,out,cite:tryf(M.cite)||'',law:L.id,
-        mk:(q,c)=>{ const sb=mine(q,L); let S=sb?sb.S:null; if(sb){ const af=M.after||[]; if(!(af.includes(sb.last)||(af.includes('read')&&isRead(sb.last)))) return null; } else { S=tryf(()=>L.make()); if(!S) return null; }
+        mk:(q,c)=>{ const sb=mine(q,L); if(!sb&&again(c,L)) return null; let S=sb?sb.S:null; if(sb){ const af=M.after||[]; if(!(af.includes(sb.last)||(af.includes('read')&&isRead(sb.last)))) return null; } else { S=tryf(()=>L.make()); if(!S) return null; }
           const m=tryf(M.make,S,[],q); if(!m) return null; const o=tryf(M.act,S,m,q); if(!o||!okv(o.v)||o.u!==out||!nice(o.v)) return null;
           const p={ix:S.ix}; hide(p,'S',S); hide(p,'m',m); hide(p,'dealt',!sb); hide(p,'o',o); hide(p,'sub',mkSub(L,S,sb?sb.x:undefined,sb?sb.first:null,M.id)); return p; },
         say:p=>lead(p,M.ask(p.S,p.m)),
@@ -29722,7 +29724,7 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
     (L.close||[]).forEach((C,i)=>{ [...units].forEach((u,j)=>{ let out=null;
         for(const S of Ss){ for(const last of lasts.concat([null])){ const ctx={x:S.pts[0],first:lasts[0]||null,chain:[]}; for(const k of [12,60,100,5,24,2]){ const q={v:Q(k),u}; if(!fitsC(C,S,q,last,ctx)) break; const m=tryf(C.make,S,q,ctx); if(!m) continue; const o=tryf(C.act,S,m,q); if(o&&okv(o.v)&&o.u){ out=o.u; break; } } if(out) break; } if(out) break; } if(!out) return;
         add({id:L.id+'~c'+i+(j?'~'+j:''),step:top([L.step].concat(C.steps||[])),in:u,out,cite:tryf(C.cite)||'',law:L.id,
-          mk:(q,c)=>{ const sb=mine(q,L); let S=sb?sb.S:null; if(!S){ S=tryf(()=>L.make()); if(!S) return null; } const ctx=sb&&sb.first?{x:sb.x,first:sb.first,chain:[]}:{first:null,chain:[]};
+          mk:(q,c)=>{ const sb=mine(q,L); if(!sb&&again(c,L)) return null; let S=sb?sb.S:null; if(!S){ S=tryf(()=>L.make()); if(!S) return null; } const ctx=sb&&sb.first?{x:sb.x,first:sb.first,chain:[]}:{first:null,chain:[]};
             if(!fitsC(C,S,q,sb?sb.last:null,ctx)) return null; const m=tryf(C.make,S,q,ctx); if(!m) return null; const o=tryf(C.act,S,m,q); if(!o||!okv(o.v)||o.u!==out||!nice(o.v)||(qe(o.v,q.v)&&o.u===q.u)) return null;
             const p={ix:S.ix,K:m.K}; hide(p,'S',S); hide(p,'m',m); hide(p,'dealt',!sb); hide(p,'o',o); hide(p,'sub',null); return p; },
           say:p=>lead(p,C.ask(p.S,p.m)),
