@@ -29802,9 +29802,9 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
     (CH.L||[]).forEach(l=>{ if(l.from!=='num'||l.to!=='num'||ids.has(l.id+'~n')) return; let sts=tryf(()=>l.steps0?l.steps0():l.steps(new Set()))||[]; if(!sts.length) return;
       const step=sts.reduce((a,b)=>rg(b)>rg(a)?b:a), rest=sts.filter(x=>x!==step); let cite=null;
       for(const n of [6,4,12,3,10,2,8,5,9,7,20,30,1]){ if(cite) break; const s={k:'num',v:Q(n)}, p=tryf(()=>l.make?l.make(s):{}); if(!p) continue; const o=tryf(()=>l.act(s,p)); if(!o) continue; cite=tryf(()=>l.cite(o,p)); }
-      cite=cite||tryf(()=>l.cite({k:'num',v:Q(2)},{})); if(!cite) return; ids.add(l.id+'~n');
+      cite=cite||tryf(()=>l.cite({k:'num',v:Q(2)},{})); if(!cite) return; ids.add(l.id+'~n'); /* a link whose technique depends on how it was dealt (4m: “and then more” adds, “lots of” multiplies) names its technique card by card */ const cset=new Set(); for(let i=0;i<12;i++){ const s6={k:'num',v:Q(6)}, p6=tryf(()=>l.make?l.make(s6):{}); if(!p6) continue; const o6=tryf(()=>l.act(s6,p6)); if(!o6) continue; const c6=tryf(()=>l.cite(o6,p6)); if(c6) cset.add(String(c6)); } const citeP=cset.size>1?(p,x)=>{ const sx={k:'num',v:x}, ox=tryf(()=>l.act(sx,p)), cx=ox&&tryf(()=>l.cite(ox,p)); return cx?String(cx):null; }:null;
       const run=(p,x)=>{ const o=tryf(()=>l.act({k:'num',v:x},p)); return o&&(o.k===undefined||o.k==='num')&&okv(o.v)?o.v:null; };
-      ST.push({id:l.id+'~n',step,in:NU,out:NU,cite:String(cite),num:1,
+      ST.push({id:l.id+'~n',step,in:NU,out:NU,cite:String(cite),citeP,num:1,
         mk:q=>{ if(rest.some(x=>!opn(x))) return null; const s={k:'num',v:q.v}, p0=tryf(()=>l.make?l.make(s):{}); if(!p0) return null; const v=run(p0,q.v); if(!v||!okN(v)||qe(v,q.v)) return null; return p0; },
         say:(p,q)=>{ const t=String(l.say(p,HN,{k:'num',v:q.v})).replace(/the number in hand(?=[\p{L}(])/gu,'the number in hand · '); return /^(?![aAI] )\p{L}[₀-₉′″]*(?=[\s(]|$)|^(?=[^\x00-\x7F])\p{L}|^[AI](?= [=∈])/u.test(t)?'here '+t:t; },
         f:(p,x)=>run(p,x),
@@ -30578,7 +30578,7 @@ function endAsk(D){ const c=D.chain[D.chain.length-1]; if(ENDS[c.s.id]) return '
 function trainCard(P,used){ { const D=trainDeal(P,D=>trainWrongs(D).length>=(D.out.u==='judgements'?1:3)&&!(used&&used['ct:'+tag(D).join('.')])); if(!D) return null; const W=trainWrongs(D);
     const plain=w=>!(isInt(D.out.v)&&!isInt(w.q.v)), pk3=shuffle(W.filter(plain)).concat(shuffle(W.filter(w=>!plain(w)))).slice(0,3), right=say(D.out);
     const sd=D.src.id+'['+(D.m.ix||qs(D.m.v))+']', lk=D.chain.map(c=>c.s.id+'['+Object.values(c.p).map(x=>x&&x.p!==undefined?qs(x):x).join(',')+']').join('+'), index='ct:'+sd+'.'+lk;
-    const cap1=s=>s.charAt(0).toUpperCase()+s.slice(1), lines=D.chain.map((c,i)=>[(i+1)+'. '+cap1(c.s.say(c.p,c.in)).replace(/([^?.!])$/,'$1.'),c.s.cite]);
+    const cap1=s=>s.charAt(0).toUpperCase()+s.slice(1), lines=D.chain.map((c,i)=>[(i+1)+'. '+cap1(c.s.say(c.p,c.in)).replace(/([^?.!])$/,'$1.'),(c.s.citeP&&c.s.citeP(c.p,c.in.v)||c.s.cite)]);
     return {index,a3:[sd,lk,DASH],step:D.src.step,steps:[...new Set([D.src.step,...D.chain.map(c=>c.s.step)])],chain:true,train:true,fig:D.m.fig||undefined,story:D.m.story+' Start from '+ends(D).start+'; end at '+ends(D).end+'.',lines,
       ask:'Work the steps in order, each on the amount the one before it hands on. '+endAsk(D),right,opts:shuffle([right,...pk3.map(w=>say(w.q))]),lead:'It is '+right+'. ',
       why:(D.m.why?D.m.why+' ':'')+D.chain.map((c,i)=>'step '+(i+1)+': '+say(c.in)+' gives '+say(c.o)).join('; ')+'. '+pk3.map(w=>say(w.q)+(w.at<0?' comes from the story’s own steps, where ':' comes from step '+(w.at+1)+', where ')+w.why+'.').join(' ')}; }
@@ -30589,7 +30589,7 @@ const tag=D=>{ const sd=D.src.id+'['+(D.m.ix||qs(D.m.v))+']', lk=D.chain.map(c=>
 function trainWork(P,used){ { const D=trainDeal(P,D=>trainWrongs(D).length>=3&&!(used&&used['ctw:'+tag(D).join('.')])); if(!D) return null; const W=trainWrongs(D);
     const plain=w=>!(isInt(D.out.v)&&!isInt(w.q.v)), pk3=shuffle(W.filter(plain)).concat(shuffle(W.filter(w=>!plain(w)))).slice(0,3), right=say(D.out), [sd,lk]=tag(D), index='ctw:'+sd+'.'+lk;
     return {index,a3:[sd,lk,DASH],step:D.src.step,steps:[...new Set([D.src.step,...D.chain.map(c=>c.s.step)])],chain:true,train:true,fig:D.m.fig||undefined,
-      lines:[[(D.m.sub&&D.m.sub.must&&D.m.story)?D.m.story.replace(/\.$/,''):say(D.q0),'the seed: '+D.src.label]].concat(D.chain.map((c,i)=>[(i+1)+'. '+c.s.say(c.p,c.in),c.s.cite])),ask:'Carry the seed through the links in order. What comes out?',right,opts:shuffle([right,...pk3.map(w=>say(w.q))]),lead:'It is '+right+'. ',
+      lines:[[(D.m.sub&&D.m.sub.must&&D.m.story)?D.m.story.replace(/\.$/,''):say(D.q0),'the seed: '+D.src.label]].concat(D.chain.map((c,i)=>[(i+1)+'. '+c.s.say(c.p,c.in),(c.s.citeP&&c.s.citeP(c.p,c.in.v)||c.s.cite)])),ask:'Carry the seed through the links in order. What comes out?',right,opts:shuffle([right,...pk3.map(w=>say(w.q))]),lead:'It is '+right+'. ',
       why:D.chain.map((c,i)=>say(c.in)+' gives '+say(c.o)).join('; ')+'. '+pk3.map(w=>say(w.q)+' comes from link '+(w.at+1)+', where '+w.why+'.').join(' ')}; }
   return null; }
 /* every wrong move that can be planted in the walk and carried down the rest of it */
@@ -30599,7 +30599,7 @@ function trainPlans(D,used){ const n=D.chain.length, cand=[], [sd,lk]=tag(D);
 function trainProof(P,used){ const keep=CH.pref; if(!(keep&&keep.links>=3)) CH.pref=Object.assign({},keep||{},{links:pk([3,3,4,5])});
   try{ const D=trainDeal(P,D=>D.chain.length>=3&&trainPlans(D,used).length>0,3); if(!D) return null; const n=D.chain.length, cand=trainPlans(D,used);
       const whole=cand.filter(c=>c.vals.every(v=>v.q===1)), B=pk(whole.length?whole:cand), val=j=>j<B.i?D.chain[j].o.v:B.vals[j-B.i], [sd,lk]=tag(D), index='ctp:'+sd+'.'+lk+'#'+(B.i+2);
-      const lines=[[cap1(D.m.story.replace(/\.$/,'')),'given']].concat(D.chain.map((c,j)=>[cap1(stem(c.s.say(c.p,c.in)))+': '+say({v:val(j),u:c.o.u}),c.s.cite]));
+      const lines=[[cap1(D.m.story.replace(/\.$/,'')),'given']].concat(D.chain.map((c,j)=>[cap1(stem(c.s.say(c.p,c.in)))+': '+say({v:val(j),u:c.o.u}),(c.s.citeP&&c.s.citeP(c.p,c.in.v)||c.s.cite)]));
       const all=lines.map((_,j)=>'line '+(j+1)), right='line '+(B.i+2), opts=shuffle([right,...shuffle(all.filter(x=>x!==right)).slice(0,3)]).sort((a,b)=>parseInt(a.slice(5))-parseInt(b.slice(5)));
       return {index,a3:[sd,lk,DASH],step:D.src.step,steps:[...new Set([D.src.step,...D.chain.map(c=>c.s.step)])],stack:true,chain:true,train:true,fig:D.m.fig||undefined,lines,
         ask:'One line does not follow from what it cites. Which line is the bad line?',right,opts,lead:'The bad line is '+right+'. ',
@@ -30647,7 +30647,7 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
   function mixCard(P,used){ const wantK=Math.random()<0.35; for(let tries=0;tries<3;tries++){ const M=mixDeal(P,wantK); if(!M) return null; const W=mixWrongs(M); if(W.length<3) continue;
       const D=M.D, nl=D.chain.length, sd=D.L0.id+'['+D.S.ix+']', lk=D.chain.map(c=>c.W.id).join('+')+'>'+M.web.map(c=>c.s.id+'['+Object.values(c.p).map(x=>x&&x.p!==undefined?qs(x):x).join(',')+']').join('+'), index='cmx:'+sd+'.'+lk;
       if(used&&used[index]) continue;
-      const lines=D.chain.map((c,i)=>[(i+1)+'. '+c.W.ask(D.S,c.p),c.W.cite()]).concat(M.web.map((c,i)=>[(nl+i+1)+'. '+up(c.s.say(c.p,c.in))+'.',c.s.cite]));
+      const lines=D.chain.map((c,i)=>[(i+1)+'. '+c.W.ask(D.S,c.p),c.W.cite()]).concat(M.web.map((c,i)=>[(nl+i+1)+'. '+up(c.s.say(c.p,c.in))+'.',(c.s.citeP&&c.s.citeP(c.p,c.in.v)||c.s.cite)]));
       if(lines.some(l=>!l[0]||!l[1]||l[0].length>130)) continue;
       const whole=isInt(M.out.v), plain=w=>!(whole&&!isInt(w.q.v)), pk3=shuffle(W.filter(plain)).concat(shuffle(W.filter(w=>!plain(w)))).slice(0,3), right=say(M.out);
       const E=ends({chain:M.web,q0:D.out});
@@ -30686,7 +30686,7 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
         if(W.length<3) continue;
         const pk3=shuffle(W.filter(w=>w.why==='the chain’s own slip, carried on')).slice(0,2); for(const w of shuffle(W)) if(pk3.length<3&&!pk3.includes(w)) pk3.push(w);
         const right=say(out), index='cwsa:'+q.index.replace(/^cws:/,'')+'>'+src.id+'>'+ch.map(c=>c.s.id).join('+'); if(used&&used[index]) continue;
-        const k0=(q.lines||[]).length, lines=(q.lines||[]).concat(ch.map((c,i)=>[(k0+i+1)+'. '+up(c.s.say(c.p,c.in))+'.',c.s.cite]));
+        const k0=(q.lines||[]).length, lines=(q.lines||[]).concat(ch.map((c,i)=>[(k0+i+1)+'. '+up(c.s.say(c.p,c.in))+'.',(c.s.citeP&&c.s.citeP(c.p,c.in.v)||c.s.cite)]));
         return Object.assign({},q,{index,a3:[q.a3[0],q.a3[1]+'>'+src.id,DASH],steps:[...new Set([...(q.steps||[q.step]),src.step,...ch.map(c=>c.s.step)])],activated:true,
           story:q.story+' Then the number that comes out is taken as that many '+src.u+', in '+src.label+'.',lines,
           ask:'Work the chain to its number, give it its unit, and carry it on through the steps. '+endAsk({chain:ch}).replace(/^In the end, what is (.*)\?$/,(m,a)=>'In the end, find '+a+'.'),
