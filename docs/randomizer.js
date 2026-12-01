@@ -19933,7 +19933,7 @@ NL1('3·comp.signal','word',p=>'a crossing signal is run by a loop: while x is a
 NL1('4·crypt.letter','word',p=>'the letters are numbered from a as 0 to z as 25. Take the letter whose number is '+YOU+' and shift it by '+p.k+': write the letter that comes out',(s,p)=>{ const n=nIn(s,0,25); return n===null?null:wordv(ABAX[(n+p.k)%26]); },'the shifts-add technique',
   (s,p)=>{ const n=iv(s); return [ww('the count starts at the letter itself, so it lands one too far',ABAX[(n+p.k+1)%26]),ww('the shift is counted back instead of on',ABAX[(n+26-p.k)%26]),ww('the count lands one short',ABAX[(n+p.k+25)%26]),ww('the key itself is read as the letter',ABAX[p.k%26])]; },
   (o,p,nm,nx,s)=>qs(s.v)+' + '+p.k+' = '+(iv(s)+p.k)+', whose remainder by 26 is '+((iv(s)+p.k)%26)+', the letter '+o.s,()=>({k:ri(1,25)}));
-NL1('4·crypt.note','word',p=>'a note was made by shifting every letter of a word by '+YOU+', and it reads “'+p.c+'”. Write the word',(s,p)=>wordv(p.w),'the key-back technique',
+NL1('4·crypt.note','word',p=>'a note was made by shifting every letter of a word by '+YOU+', and it reads “'+p.c+'”. Write the word',(s,p)=>{ const k=nIn(s,1,25); return k===null?null:wordv(SHAXc(p.c,26-k)); },'the key-back technique',
   (s,p)=>{ const k=iv(s); return [ww('the note is shifted on by the key again, not back',SHAXc(p.c,k)),ww('the word is shifted by twice the key',SHAXc(p.w,(2*k)%26||1)),ww('the key back is taken one too small',SHAXc(p.w,25)),ww('the key back is taken one too large',SHAXc(p.w,1))]; },
   (o,p,nm,nx,s)=>'the key back from '+qs(s.v)+' is '+(26-iv(s))+', since they add to 26; shifted by it, “'+p.c+'” becomes '+o.s,s=>{ const k=nIn(s,1,25); if(k===null||k===13) return null; const w=pick(['salmon','ferry','harbor','orchard','cedar','tide','island','summit','river','lantern']); return {w,c:SHAXc(w,k)}; });
 { const CR=[['Rr','Rr',{wrinkled:1,smooth:3,Rr:2}],['Rr','rr',{wrinkled:2,smooth:2,Rr:2}],['RR','Rr',{smooth:4,Rr:2}],['RR','rr',{smooth:4,Rr:4}]];
@@ -22236,7 +22236,7 @@ midsOf(L,[
  D('letter',['undo'],'places forward to undo','letter number',['4·crypt'],TQ,(S,p)=>'a coded letter is number '+p.n+' (A = 0): which number does the undo turn it into?',
    (S,p,q)=>Q((p.n+q.v.p)%26),(S,p,q)=>'remainder of '+p.n+' + '+P(q.v)+' by 26','the letter decoded',
    [['the wheel is not wrapped round',(S,p)=>'add the undo shift to '+p.n,(S,p,q)=>A(q.v,p.n)],['the undo is taken away instead of added',(S,p)=>'take the undo shift away from '+p.n,(S,p,q)=>Q(((p.n-q.v.p)%26+26)%26)]],()=>({n:ri(3,22)}))]);
-addC(L,G(X({u:'letter number',out:'letters',k:25,ask:()=>'Z is number 25: how many letters before Z is the decoded letter?',ln:()=>'letters before Z',pos:true},own('4·crypt',TQ))));
+addC(L,G(X({u:'letter number',out:'letters',k:25,ask:()=>'Z is number 25: how many letters before Z is that letter?',ln:()=>'letters before Z',pos:true},own('4·crypt',TQ))));
 midsOf(L,[D('enc',['wheel'],'places on the wheel','letter number',['4·crypt'],TQ,(S,p)=>'the plain letter is number '+p.n+' (A = 0): which number does the coded letter have?',
    (S,p,q)=>Q((p.n+q.v.p)%26),(S,p,q)=>'remainder of '+p.n+' + '+P(q.v)+' by 26','the letter coded',
    [['the wheel is not wrapped round',(S,p)=>'add the shift to '+p.n,(S,p,q)=>A(q.v,p.n)],['the shift is taken away instead of added',(S,p)=>'take the shift away from '+p.n,(S,p,q)=>Q(((p.n-q.v.p)%26+26)%26)]],()=>({n:ri(3,22)}))]);
@@ -27179,7 +27179,7 @@ const WHO=W2.WHO||['Joy','Evita','Sarah','Claire','Randy','Jean','Terry','Mike']
 const SING={'moles of oxygen':'mole of oxygen','moles of hydrogen':'mole of hydrogen','grams of propane':'gram of propane','kilojoules of heat':'kilojoule of heat','kilojoules of work':'kilojoule of work',kilowatts:'kilowatt',watts:'watt',horsepower:'horsepower',
   'turns a minute':'turn a minute','radians a second':'radian a second',volts:'volt',amps:'amp','litres a minute':'litre a minute',litres:'litre',minutes:'minute',seconds:'second',hours:'hour',newtons:'newton',kilopascals:'kilopascal',joules:'joule',
   'metres a second':'metre a second','kilometres an hour':'kilometre an hour','grams of ice':'gram of ice','grams of water':'gram of water','grams of glucose':'gram of glucose','grams of glucose built':'gram of glucose built','watts drawn':'watt drawn','kilojoules of waste heat':'kilojoule of waste heat','kilograms of water':'kilogram of water','moles of oxygen an hour':'mole of oxygen an hour','kilowatt-hours':'kilowatt-hour',cents:'cent','grams of hydrogen':'gram of hydrogen','grams of oxygen':'gram of oxygen','moles of water':'mole of water',ohms:'ohm','centimetres of string':'centimetre of string','pea pods':'pea pod','pea seeds':'pea seed','short plants expected':'short plant expected','tall plants expected':'tall plant expected','hours of light':'hour of light','hours of running':'hour of running','minutes of running':'minute of running',ohms:'ohm',metres:'metre'};
-let say=q=>qs(q.v)+' '+(isInt(q.v)&&Math.abs(q.v.p)===1?(SING[q.u]||q.u):q.u);
+let say=q=>q.u==='letter number'?'letter number '+qs(q.v):qs(q.v)+' '+(isInt(q.v)&&Math.abs(q.v.p)===1?(SING[q.u]||q.u):q.u);
 const wide=s=>(String(s).match(/\d+/g)||[]).some(x=>x.length>5);
 let nice=v=>v&&v.p>0&&!big(v)&&v.q<=12&&v.p<=60000;
 /* Andrew 2026-11-16 17:01Z: "If the rate is 2 moles an hour, then the input variable the student uses to start work is hours."
@@ -29796,7 +29796,7 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
           mk:()=>{ if(!t.st.every(opn)) return null; for(let k=0;k<3;k++){ const b=tryf(()=>WS.mk(t,null)); if(!b||!b.R||!b.R.s||!b.story||!b.ask) continue; const r=pq(b.R.s); if(!r||!okv(r.v)) continue;
               const web=r.u&&UN.has(r.u)&&r.u!==NU&&r.u!==WU, u=web?r.u:NU; if(web?!nice(r.v):!okN(r.v)) continue;
               const wr=[]; (b.W||[]).forEach(w=>{ const x=w&&w.s?pq(w.s):null; if(x&&x.u===r.u&&okv(x.v)&&(web?x.v.p>0:true)&&!qe(x.v,r.v)) wr.push([x.v,w.why]); });
-              return {v:r.v,u,story:b.story+' '+b.ask+(r.u&&!web?' The number of '+r.u+' is carried on as a plain number.':' The answer is carried on.'),start:'the answer to the story’s question',wr,ix:String(b.ix),why:String(b.why||'')}; }
+              return {v:r.v,u,story:b.story+' '+b.ask+(r.u&&!web?(r.v.q===1&&r.v.p===1?' The answer is carried on as a plain number.':' The number of '+r.u+' is carried on as a plain number.'):' The answer is carried on.'),start:'the answer to the story’s question',wr,ix:String(b.ix),why:String(b.why||'')}; }
             return null; }}); }); }
     /* links: number to number */
     (CH.L||[]).forEach(l=>{ if(l.from!=='num'||l.to!=='num'||ids.has(l.id+'~n')) return; let sts=tryf(()=>l.steps0?l.steps0():l.steps(new Set()))||[]; if(!sts.length) return;
@@ -30593,7 +30593,7 @@ function trainWork(P,used){ { const D=trainDeal(P,D=>trainWrongs(D).length>=3&&!
   return null; }
 /* every wrong move that can be planted in the walk and carried down the rest of it */
 function trainPlans(D,used){ const n=D.chain.length, cand=[], [sd,lk]=tag(D);
-  D.chain.forEach((c,i)=>{ if(used&&used['ctp:'+sd+'.'+lk+'#'+(i+2)]) return; let ws=[]; try{ ws=c.s.w(c.p,c.in.v)||[]; }catch(e){} ws.forEach(([v,why])=>{ if(!v||!(v.p>0)||wide(qs(v))||v.q>12) return; const vals=[v]; for(let j=i+1;j<n;j++){ const d=D.chain[j]; let o=null; try{ o=d.s.f(d.p,vals[vals.length-1]); }catch(e){} if(!o||!(o.p>0)||wide(qs(o))||o.q>60) return; vals.push(o); }
+  D.chain.forEach((c,i)=>{ if(used&&used['ctp:'+sd+'.'+lk+'#'+(i+2)]) return; let ws=[]; try{ ws=c.s.w(c.p,c.in.v)||[]; }catch(e){} ws.forEach(([v,why])=>{ if(!v||!(v.p>0)||wide(qs(v))||v.q>12) return; const vals=[v]; for(let j=i+1;j<n;j++){ const d=D.chain[j]; /* a later line whose words name the true amount in hand would not follow from the planted one: no plant there */ const tin=qs(d.in.v); if(tin!==qs(vals[vals.length-1])){ let tx=''; try{ tx=String(d.s.say(d.p,d.in)); }catch(e){} if(new RegExp('(^|[^0-9.])'+tin.replace(/[^0-9A-Za-z]/g,'\\$&')+'([^0-9]|$)').test(tx)) return; } let o=null; try{ o=d.s.f(d.p,vals[vals.length-1]); }catch(e){} if(!o||!(o.p>0)||wide(qs(o))||o.q>60) return; vals.push(o); }
       if(say({v,u:c.o.u})!==say(c.o)) cand.push({i,why,vals}); }); }); return cand; }
 function trainProof(P,used){ const keep=CH.pref; if(!(keep&&keep.links>=3)) CH.pref=Object.assign({},keep||{},{links:pk([3,3,4,5])});
   try{ const D=trainDeal(P,D=>D.chain.length>=3&&trainPlans(D,used).length>0,3); if(!D) return null; const n=D.chain.length, cand=trainPlans(D,used);
