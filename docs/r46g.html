@@ -42,6 +42,13 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 <section class="class step" data-step="46g1">
   <h2 class="sthead"><span class="stno">46g1</span>What Agreement Asks</h2>
   <p data-pid="a3e1ed">Each machine proposes a value. Three demands: every machine that decides decides the same value; the value decided was proposed by someone; and every machine that does not crash decides in the end.</p>
+  <pre class="lines" data-k="ember" data-label="this step: the demands, on three machines">
+\text{proposals: }\allowbreak 4\allowbreak \text{, }\allowbreak 7\allowbreak \text{, }\allowbreak 7 @@ one from each machine
+\text{all }\allowbreak \text{decide }\allowbreak 7\allowbreak \text{: }\allowbreak \text{allowed. }\allowbreak \text{All }\allowbreak \text{decide }\allowbreak 4\allowbreak \text{: }\allowbreak \text{allowed} @@ any proposed value will do; it need not be the commonest
+\text{all }\allowbreak \text{decide }\allowbreak 5\allowbreak \text{: }\allowbreak \text{not }\allowbreak \text{allowed} @@ nobody proposed 5
+\htmlClass{new}{\text{two }}\allowbreak \htmlClass{new}{\text{decide }}\allowbreak \htmlClass{new}{7}\allowbreak \htmlClass{new}{\text{ and }}\allowbreak \htmlClass{new}{\text{one }}\allowbreak \htmlClass{new}{\text{decides }}\allowbreak \htmlClass{new}{4}\allowbreak \htmlClass{new}{\text{: }}\allowbreak \htmlClass{new}{\text{not }}\allowbreak \htmlClass{new}{\text{allowed}} \quad \blacksquare @@ they differ
+</pre>
+  <p data-pid="37a96f">The first two demands say nothing bad ever happens. The third says something good happens in the end. 46g3 shows it is the third that cannot be promised.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -55,6 +62,28 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="1bc367">Majority-overlap technique: <b>of n machines, any two sets each holding more than n/2 of them share at least one machine.</b></p>
 <div class="eqline c6 lsyn" data-was="838a17" data-tex="\begin{aligned}&amp;\text{their sizes add to more than } n\\ &amp;\text{only } n \text{ machines to go round}\\ &amp;\qquad\text{(4k)}\end{aligned}"></div>
   <p data-pid="77f7cb">So if a majority has accepted a value, any later majority contains a machine that knows it. Working methods use this as follows. A leader tags each attempt with a number, its ballot, higher than any used before. It first asks a majority what they have accepted. It must then propose the value from the highest ballot it hears of. Finally it asks a majority to accept. Two leaders cannot have different values chosen, because their majorities meet. Leaders can also be elected: time is cut into numbered terms, each machine gives at most one vote in a term, and a machine with votes from a majority leads for that term. For the same reason there is at most one leader a term.</p>
+  <pre class="lines" data-k="ember" data-label="this step: the majority-overlap technique">
+|S| > n/2\allowbreak \text{ and }\allowbreak |T| > n/2\allowbreak \text{: }\allowbreak \ |S| + |T| > n @@ add
+|S \cup T| \leq n @@ there are only n machines
+|S \cap T| = |S| + |T| - |S \cup T| > 0 @@ a machine in both is counted twice in the sum (4k)
+n = 5\allowbreak \text{: }\allowbreak \text{two }\allowbreak \text{sets }\allowbreak \text{of }\allowbreak 3\allowbreak \text{ share }\allowbreak \text{at }\allowbreak \text{least }\allowbreak 3 + 3 - 5 = 1 @@ a majority of 5 is 3
+\htmlClass{new}{n = 4}\allowbreak \htmlClass{new}{\text{: }}\allowbreak \htmlClass{new}{\text{two }}\allowbreak \htmlClass{new}{\text{sets }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{3}\allowbreak \htmlClass{new}{\text{ share }}\allowbreak \htmlClass{new}{\text{at }}\allowbreak \htmlClass{new}{\text{least }}\allowbreak \htmlClass{new}{2}\allowbreak \htmlClass{new}{\text{; }}\allowbreak \htmlClass{new}{\text{two }}\allowbreak \htmlClass{new}{\text{sets }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{2}\allowbreak \htmlClass{new}{\text{ may }}\allowbreak \htmlClass{new}{\text{share }}\allowbreak \htmlClass{new}{\text{none}} \quad \blacksquare @@ half is not a majority
+</pre>
+  <p data-pid="2152c8">The method needs one more rule to be safe, and the proof below uses it: a machine that has answered a ballot accepts nothing from a lower ballot afterwards.</p>
+  <pre class="lines" data-k="ember" data-label="this step: a chosen value stays chosen">
+\text{a }\allowbreak \text{majority }\allowbreak Q\allowbreak \text{ accepted }\allowbreak \text{the }\allowbreak \text{value }\allowbreak v\allowbreak \text{ at }\allowbreak \text{ballot }\allowbreak b @@ v is chosen
+\text{claim: }\allowbreak \text{every }\allowbreak \text{ballot }\allowbreak b′ > b\allowbreak \text{ proposes }\allowbreak v @@ by induction on b′
+\text{the }\allowbreak \text{leader }\allowbreak \text{of }\allowbreak b′\allowbreak \text{ heard }\allowbreak \text{from }\allowbreak \text{a }\allowbreak \text{majority }\allowbreak Q′\allowbreak \text{; }\allowbreak \text{some }\allowbreak \text{machine }\allowbreak m\allowbreak \text{ is }\allowbreak \text{in }\allowbreak Q\allowbreak \text{ and }\allowbreak \text{in }\allowbreak Q′ @@ majority-overlap
+m\allowbreak \text{ accepted }\allowbreak v\allowbreak \text{ at }\allowbreak b\allowbreak \text{ before }\allowbreak \text{it }\allowbreak \text{answered }\allowbreak b′ @@ after answering b′ it would have refused b
+\text{so }\allowbreak \text{the }\allowbreak \text{leader }\allowbreak \text{hears }\allowbreak \text{of }\allowbreak \text{a }\allowbreak \text{ballot }\allowbreak b″\allowbreak \text{ with }\allowbreak b \leq b″ < b′\allowbreak \text{, }\allowbreak \text{and }\allowbreak \text{the }\allowbreak \text{highest }\allowbreak \text{such }\allowbreak \text{proposed }\allowbreak v @@ b itself, or the hypothesis
+\htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{leader }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{b′}\allowbreak \htmlClass{new}{\text{ must }}\allowbreak \htmlClass{new}{\text{propose }}\allowbreak \htmlClass{new}{v} \quad \blacksquare @@ the rule: the value from the highest ballot heard of
+</pre>
+  <pre class="lines" data-k="ember" data-label="this step: one leader a term">
+\text{suppose }\allowbreak \text{two }\allowbreak \text{leaders }\allowbreak \text{in }\allowbreak \text{one }\allowbreak \text{term} @@ to refute it
+\text{each }\allowbreak \text{has }\allowbreak \text{votes }\allowbreak \text{from }\allowbreak \text{a }\allowbreak \text{majority; }\allowbreak \text{some }\allowbreak \text{machine }\allowbreak \text{is }\allowbreak \text{in }\allowbreak \text{both} @@ majority-overlap
+\text{that }\allowbreak \text{machine }\allowbreak \text{voted }\allowbreak \text{twice }\allowbreak \text{in }\allowbreak \text{one }\allowbreak \text{term} @@ against the rule
+\htmlClass{new}{\bot}\allowbreak \htmlClass{new}{\text{: }}\allowbreak \htmlClass{new}{\text{at }}\allowbreak \htmlClass{new}{\text{most }}\allowbreak \htmlClass{new}{\text{one }}\allowbreak \htmlClass{new}{\text{leader }}\allowbreak \htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{term}} \quad \blacksquare @@ refute
+</pre>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -67,6 +96,16 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <h2 class="sthead"><span class="stno">46g3</span>No Fixed Method Always Decides</h2>
   <p data-pid="203e52"><b>In the model without bounds, if even one machine may crash, no fixed method meets all three demands in every run.</b> This footing states the claim and the shape of its proof, which is long; the full proof is held in trust, and is not on the Ladder.</p>
   <p data-pid="e4cc5f">Call a state open when runs from it can still end in either value. Some start state is open, by a row of starts that differ in one machine’s proposal, together with 46b3: that machine may be the one that crashes. From an open state, a message can always be held back long enough that the next state is open again. Slow-or-dead is what makes the holding back look like a crash. So a run exists that stays open for ever, and never decides.</p>
+  <p data-pid="4acedf">One part of the proof is short enough to give whole: that some start is open.</p>
+  <pre class="lines" data-k="ember" data-label="this step: some start is open">
+\text{starts }\allowbreak s_0, s_1, \ldots, s_n\allowbreak \text{: }\allowbreak \text{in }\allowbreak s_j\allowbreak \text{ the }\allowbreak \text{first }\allowbreak j\allowbreak \text{ machines }\allowbreak \text{propose }\allowbreak 1\allowbreak \text{ and }\allowbreak \text{the }\allowbreak \text{rest }\allowbreak \text{propose }\allowbreak 0 @@ neighbours differ in one machine’s proposal
+s_0\allowbreak \text{ can }\allowbreak \text{only }\allowbreak \text{decide }\allowbreak 0\allowbreak \text{, }\allowbreak \text{and }\allowbreak s_n\allowbreak \text{ can }\allowbreak \text{only }\allowbreak \text{decide }\allowbreak 1 @@ the value decided was proposed
+\text{suppose }\allowbreak \text{no }\allowbreak \text{start }\allowbreak \text{is }\allowbreak \text{open: }\allowbreak \text{each }\allowbreak \text{can }\allowbreak \text{decide }\allowbreak \text{only }\allowbreak \text{one }\allowbreak \text{value} @@ to refute it
+\text{somewhere }\allowbreak s_j\allowbreak \text{ decides }\allowbreak 0\allowbreak \text{ and }\allowbreak s_{j+1}\allowbreak \text{ decides }\allowbreak 1 @@ the row starts at 0 and ends at 1
+\text{they }\allowbreak \text{differ }\allowbreak \text{only }\allowbreak \text{in }\allowbreak \text{machine }\allowbreak j + 1\allowbreak \text{; }\allowbreak \text{let }\allowbreak \text{it }\allowbreak \text{crash }\allowbreak \text{at }\allowbreak \text{once, }\allowbreak \text{in }\allowbreak \text{both} @@ one crash is allowed
+\text{the }\allowbreak \text{other }\allowbreak \text{machines }\allowbreak \text{have }\allowbreak \text{the }\allowbreak \text{same }\allowbreak \text{views }\allowbreak \text{in }\allowbreak \text{both }\allowbreak \text{runs, }\allowbreak \text{and }\allowbreak \text{must }\allowbreak \text{decide, }\allowbreak \text{and }\allowbreak \text{decide }\allowbreak \text{the }\allowbreak \text{same} @@ same-view (46b2); the third demand
+\htmlClass{new}{\bot}\allowbreak \htmlClass{new}{\text{: }}\allowbreak \htmlClass{new}{\text{some }}\allowbreak \htmlClass{new}{\text{start }}\allowbreak \htmlClass{new}{\text{is }}\allowbreak \htmlClass{new}{\text{open}} \quad \blacksquare @@ refute
+</pre>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">

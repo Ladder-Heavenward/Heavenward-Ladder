@@ -44,6 +44,12 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="4b19a8">The internet is a network of networks. Every machine on it, or every link a machine has, carries one number, and the whole design rests on the number having a fixed width: 32 bits in the older protocol, 128 in the newer. A 32-bit number has 2³² values, which is 4,294,967,296; a 128-bit number has 2¹²⁸, about 3.4 × 10³⁸.</p>
   <p data-pid="464bf3">People do not read 32 bits at a glance, so the number is written in groups. The 32-bit form is four groups of 8 bits, each written in decimal and separated by dots: 192.0.2.17. The 128-bit form is eight groups of 16 bits, each written in hexadecimal and separated by colons: 2001:0db8:0000:0000:0000:0000:0000:0001. The grouping is for the eye. The machine sees one number.</p>
   <p data-pid="171d57">Fixed-width technique: <b>a written number of fixed width can be read back whatever is left out of it, as long as what is left out can be counted from the width.</b> The next footing spends this.</p>
+  <pre class="lines" data-k="ember" data-label="this step: four groups, one number">
+192.0.2.17 @@ four groups of 8 bits
+192 \cdot 2^{24} + 0 \cdot 2^{16} + 2 \cdot 2^{8} + 17 @@ each group is a digit in base 256 (4i)
+= 3{,}221{,}225{,}472 + 0 + 512 + 17 @@ worked out
+\htmlClass{new}{= 3{,}221{,}226{,}001} \quad \blacksquare @@ the one number the machine sees
+</pre>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -58,6 +64,18 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="1f2bbf">Here is why the double colon can be read back. There are always eight groups. The written form shows some of them, say s. Then the double colon stands for exactly 8 − s groups of zeros, and nothing is lost. In 2001:db8::1 three groups show, so the colon stands for five.</p>
   <p data-pid="8d1cd6">And here is why it may appear only once. Suppose two double colons stood for k missing groups between them. The k could be split as 1 and k − 1, or 2 and k − 2, and so on: k − 1 ways, every one a different address. One double colon has one reading; two have many. So appearing once is proved from the fixed width, and is not a convention.</p>
   <p data-pid="42c342">The accepted written form adds three choices so that every address has one spelling: the double colon stands for the longest run, the first if two are equal, and never for a single zero group, which is written 0. Letters are lower case. The 32-bit form has no such technique, since 192.0.2.0 is short already.</p>
+  <pre class="lines" data-k="ember" data-label="this step: one double colon, read back">
+2001{:}\text{db8}{::}1\allowbreak \text{ shows }\allowbreak \text{three }\allowbreak \text{groups} @@ 2001, db8 and 1
+8 - 3 = 5\allowbreak \text{ groups }\allowbreak \text{are }\allowbreak \text{missing} @@ the width is always eight
+\text{they }\allowbreak \text{all }\allowbreak \text{stand }\allowbreak \text{where }\allowbreak \text{the }\allowbreak \text{double }\allowbreak \text{colon }\allowbreak \text{is} @@ there is one place to put them
+\htmlClass{new}{2001{:}\text{db8}{:}0{:}0{:}0{:}0{:}0{:}1} \quad \blacksquare @@ one reading
+</pre>
+  <pre class="lines" data-k="ember" data-label="this step: two double colons, read back">
+2001{::}5{::}1\allowbreak \text{ shows }\allowbreak \text{three }\allowbreak \text{groups; }\allowbreak \text{five }\allowbreak \text{are }\allowbreak \text{missing} @@ the same count
+\text{one }\allowbreak \text{zero }\allowbreak \text{group }\allowbreak \text{at }\allowbreak \text{the }\allowbreak \text{first }\allowbreak \text{double }\allowbreak \text{colon }\allowbreak \text{and }\allowbreak \text{four }\allowbreak \text{at }\allowbreak \text{the }\allowbreak \text{second; }\allowbreak \text{or }\allowbreak \text{two }\allowbreak \text{and }\allowbreak \text{three; }\allowbreak \text{or }\allowbreak \text{three }\allowbreak \text{and }\allowbreak \text{two; }\allowbreak \text{or }\allowbreak \text{four }\allowbreak \text{and }\allowbreak \text{one} @@ every split of 5 into two parts
+\text{four }\allowbreak \text{different }\allowbreak \text{addresses} @@ k − 1 readings, with k = 5
+\htmlClass{new}{\text{no }}\allowbreak \htmlClass{new}{\text{one }}\allowbreak \htmlClass{new}{\text{reading}} \quad \blacksquare @@ so the second double colon is refused
+</pre>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -71,6 +89,18 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="16a78e">A router cannot hold a line for every machine in the world. So the number is cut at a chosen bit. The first p bits are the prefix, which names a network; the rest name a machine within it. The cut is written after a slash: 192.0.2.0/24 is every address whose first 24 bits are those of 192.0.2.0, which is 256 addresses, 192.0.2.0 to 192.0.2.255. A prefix of length p covers 2³²⁻ᵖ addresses, or 2¹²⁸⁻ᵖ in the longer form.</p>
   <p data-pid="124371">The cut gives the number a shape that counting alone does not. Every machine on one network shares one prefix, so a router far away needs one line for all of them: where to send anything beginning 192.0.2. A network can be cut again at a deeper bit, so that one prefix holds many smaller ones, each a prefix in its own right. The lines a router holds are prefixes, never single machines, unless a prefix is all 128 or all 32 bits long.</p>
   <p data-pid="e1e70f">Two prefixes either nest or are disjoint. If one address lies in both, the shorter is a beginning of the longer, so the longer lies wholly within the shorter. That is the fact that makes the next footing's technique well defined.</p>
+  <pre class="lines" data-k="ember" data-label="this step: a prefix, counted">
+198.51.100.0/22\allowbreak \text{: }\allowbreak \text{the }\allowbreak \text{first }\allowbreak 22\allowbreak \text{ bits }\allowbreak \text{are }\allowbreak \text{fixed} @@ the prefix
+32 - 22 = 10\allowbreak \text{ bits }\allowbreak \text{are }\allowbreak \text{free} @@ the machine’s part
+\htmlClass{new}{2^{10} = 1024}\allowbreak \htmlClass{new}{\text{ addresses}} \quad \blacksquare @@ from 198.51.100.0 to 198.51.103.255
+</pre>
+  <pre class="lines" data-k="ember" data-label="this step: two prefixes nest or are disjoint">
+\text{prefixes }\allowbreak P\allowbreak \text{ and }\allowbreak Q\allowbreak \text{, }\allowbreak \text{of }\allowbreak \text{lengths }\allowbreak p \leq q\allowbreak \text{, }\allowbreak \text{and }\allowbreak \text{an }\allowbreak \text{address }\allowbreak x\allowbreak \text{ in }\allowbreak \text{both} @@ suppose they share one
+\text{the }\allowbreak \text{first }\allowbreak p\allowbreak \text{ bits }\allowbreak \text{of }\allowbreak x\allowbreak \text{ are }\allowbreak P\allowbreak \text{’s, }\allowbreak \text{and }\allowbreak \text{the }\allowbreak \text{first }\allowbreak q\allowbreak \text{ bits }\allowbreak \text{of }\allowbreak x\allowbreak \text{ are }\allowbreak Q\allowbreak \text{’s} @@ what being in a prefix means
+\text{so }\allowbreak \text{the }\allowbreak \text{first }\allowbreak p\allowbreak \text{ bits }\allowbreak \text{of }\allowbreak Q\allowbreak \text{ are }\allowbreak P\allowbreak \text{’s} @@ they are the first p bits of x
+\text{every }\allowbreak \text{address }\allowbreak \text{in }\allowbreak Q\allowbreak \text{ begins }\allowbreak \text{with }\allowbreak Q\allowbreak \text{’s }\allowbreak \text{bits, }\allowbreak \text{and }\allowbreak \text{so }\allowbreak \text{with }\allowbreak P\allowbreak \text{’s} @@ p ≤ q
+\htmlClass{new}{Q}\allowbreak \htmlClass{new}{\text{ lies }}\allowbreak \htmlClass{new}{\text{wholly }}\allowbreak \htmlClass{new}{\text{inside }}\allowbreak \htmlClass{new}{P} \quad \blacksquare @@ nest, or share nothing
+</pre>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -84,6 +114,18 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="f12a2d">A message is cut into packets. Each packet carries a header and a load. The header holds the source number, the destination number, the length, a hop count, and a few marks; the load is whatever the layer above wrote. Each router reads only the destination. It looks through its lines for the prefixes the destination matches and chooses the longest, which is the most specific; it passes the packet to the next hop that line names; and it lowers the hop count by one. A packet whose count reaches 0 is thrown away, so that a loop between routers cannot carry a packet for ever.</p>
   <p data-pid="78fab0">Longest-prefix technique: <b>send toward the next hop of the longest prefix the destination matches; a more specific line beats a shorter one.</b> The prefix of length 0 matches everything and is the default route, used when nothing longer matches. By 46a3 the matching prefixes nest, so the longest is unique, and the technique always names one hop.</p>
   <p data-pid="0567be">Notice what no router knows: the path. Each knows a next hop, and the path is the sum of choices no one sees whole. And notice what the protocol promises: that each router will try. A packet may be lost, delayed, delivered twice, or delivered after one sent later. This is best effort, and it is exactly the model of 46b. Everything a machine can rely on beyond it is built above, in 46d's handshakes and 46e's counters.</p>
+  <pre class="lines" data-k="ember" data-label="this step: three lines, three packets">
+\text{lines: }\allowbreak 0.0.0.0/0\allowbreak \text{ to }\allowbreak \text{hop }\allowbreak \text{A; }\allowbreak \ 192.0.2.0/24\allowbreak \text{ to }\allowbreak \text{hop }\allowbreak \text{B; }\allowbreak \ 192.0.2.128/25\allowbreak \text{ to }\allowbreak \text{hop }\allowbreak \text{C} @@ a router’s whole table
+\text{to }\allowbreak 192.0.2.200\allowbreak \text{: }\allowbreak \text{all }\allowbreak \text{three }\allowbreak \text{match; }\allowbreak \text{the }\allowbreak \text{longest }\allowbreak \text{is }\allowbreak /25 @@ hop C
+\text{to }\allowbreak 192.0.2.5\allowbreak \text{: }\allowbreak /0\allowbreak \text{ and }\allowbreak /24\allowbreak \text{ match; }\allowbreak \text{the }\allowbreak \text{longest }\allowbreak \text{is }\allowbreak /24 @@ hop B: the first bit after the 24 is 0, so /25 does not match
+\text{to }\allowbreak 198.51.100.7\allowbreak \text{: }\allowbreak \text{only }\allowbreak /0\allowbreak \text{ matches} @@ hop A, the default
+\htmlClass{new}{\text{one }}\allowbreak \htmlClass{new}{\text{hop }}\allowbreak \htmlClass{new}{\text{for }}\allowbreak \htmlClass{new}{\text{each }}\allowbreak \htmlClass{new}{\text{packet}} \quad \blacksquare @@ the matches nest (46a3), so one is longest
+</pre>
+  <pre class="lines" data-k="ember" data-label="this step: a loop, and the hop count">
+\text{router }\allowbreak R\allowbreak \text{ sends }\allowbreak \text{the }\allowbreak \text{packet }\allowbreak \text{to }\allowbreak S\allowbreak \text{, }\allowbreak \text{and }\allowbreak S\allowbreak \text{ sends }\allowbreak \text{it }\allowbreak \text{back }\allowbreak \text{to }\allowbreak R @@ two tables that disagree
+\text{the }\allowbreak \text{count }\allowbreak \text{starts }\allowbreak \text{at }\allowbreak 64\allowbreak \text{ and }\allowbreak \text{falls }\allowbreak \text{by }\allowbreak 1\allowbreak \text{ at }\allowbreak \text{each }\allowbreak \text{hop} @@ a falling whole number (40e2)
+\htmlClass{new}{\text{after }}\allowbreak \htmlClass{new}{64}\allowbreak \htmlClass{new}{\text{ hops }}\allowbreak \htmlClass{new}{\text{it }}\allowbreak \htmlClass{new}{\text{is }}\allowbreak \htmlClass{new}{0}\allowbreak \htmlClass{new}{\text{, }}\allowbreak \htmlClass{new}{\text{and }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{packet }}\allowbreak \htmlClass{new}{\text{is }}\allowbreak \htmlClass{new}{\text{thrown }}\allowbreak \htmlClass{new}{\text{away}} \quad \blacksquare @@ the loop cannot hold it for ever
+</pre>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">

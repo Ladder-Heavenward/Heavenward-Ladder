@@ -54,6 +54,18 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <h2 class="sthead"><span class="stno">46l2</span>Three Conditions</h2>
   <p data-pid="4ee9a9">Converge technique: <b>if merge is associative, commutative and idempotent, then two copies that have merged the same set of updates, in any order and with any repeats, hold the same state.</b></p>
   <p data-pid="9e18d6">Associative and commutative make the result of merging a list depend only on what is in it and how often (<a href="r44a.html">44a</a>). Idempotent, x ⊔ x = x as x ∨ x = x in <a href="r44l.html">44l</a>, makes how often not matter. So the state depends only on the set.</p>
+  <pre class="lines" data-k="ember" data-label="this step: the converge technique">
+\text{a }\allowbreak \text{copy’s }\allowbreak \text{state }\allowbreak \text{is }\allowbreak \text{the }\allowbreak \text{merge }\allowbreak \text{of }\allowbreak \text{the }\allowbreak \text{updates }\allowbreak \text{it }\allowbreak \text{has }\allowbreak \text{seen, }\allowbreak \text{in }\allowbreak \text{the }\allowbreak \text{order }\allowbreak \text{they }\allowbreak \text{came} @@ with repeats
+\text{any }\allowbreak \text{order }\allowbreak \text{and }\allowbreak \text{any }\allowbreak \text{grouping }\allowbreak \text{give }\allowbreak \text{the }\allowbreak \text{same }\allowbreak \text{result} @@ associative and commutative (44a)
+\text{so }\allowbreak \text{bring }\allowbreak \text{equal }\allowbreak \text{updates }\allowbreak \text{side }\allowbreak \text{by }\allowbreak \text{side: }\allowbreak x \sqcup x = x @@ idempotent: a repeat adds nothing
+\text{the }\allowbreak \text{state }\allowbreak \text{is }\allowbreak \text{the }\allowbreak \text{merge }\allowbreak \text{of }\allowbreak \text{the }\allowbreak \text{set }\allowbreak \text{of }\allowbreak \text{updates, }\allowbreak \text{each }\allowbreak \text{once} @@ order and repeats are gone
+\htmlClass{new}{\text{same }}\allowbreak \htmlClass{new}{\text{set, }}\allowbreak \htmlClass{new}{\text{same }}\allowbreak \htmlClass{new}{\text{state}} \quad \blacksquare @@ two copies agree
+</pre>
+  <pre class="lines" data-k="ember" data-label="this step: larger-of, on two copies">
+\text{copy }\allowbreak \text{1 }\allowbreak \text{sees }\allowbreak 3\allowbreak \text{, }\allowbreak \text{then }\allowbreak 5\allowbreak \text{, }\allowbreak \text{then }\allowbreak 3\allowbreak \text{ again: }\allowbreak \ \max(\max(3, 5), 3) = 5 @@ one order, with a repeat
+\text{copy }\allowbreak \text{2 }\allowbreak \text{sees }\allowbreak 5\allowbreak \text{, }\allowbreak \text{then }\allowbreak 3\allowbreak \text{: }\allowbreak \ \max(5, 3) = 5 @@ another order
+\htmlClass{new}{\text{both }}\allowbreak \htmlClass{new}{\text{hold }}\allowbreak \htmlClass{new}{5} \quad \blacksquare @@ the set is {3, 5} for both
+</pre>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -66,6 +78,25 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <h2 class="sthead"><span class="stno">46l3</span>Counters and Sets</h2>
   <p data-pid="81d727">A count that only grows: each machine holds a list with one entry per machine, adds only to its own entry, and merges by taking the larger entry place by place. Larger-of is associative, commutative and idempotent. The value is the sum of the entries.</p>
   <p data-pid="b23b61">A set that only grows merges by union, which also keeps the three conditions. Taking things out needs care: a removed item is kept on a second set of removals, so a late copy of its adding cannot bring it back.</p>
+  <pre class="lines" data-k="ember" data-label="this step: larger-of keeps the three conditions">
+\max(x, \max(y, z)) = \max(\max(x, y), z) @@ both are the largest of the three
+\max(x, y) = \max(y, x) @@ the larger does not depend on the order
+\max(x, x) = x @@ idempotent
+\htmlClass{new}{\text{place }}\allowbreak \htmlClass{new}{\text{by }}\allowbreak \htmlClass{new}{\text{place, }}\allowbreak \htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{list }}\allowbreak \htmlClass{new}{\text{keeps }}\allowbreak \htmlClass{new}{\text{them }}\allowbreak \htmlClass{new}{\text{too}} \quad \blacksquare @@ each place on its own
+</pre>
+  <pre class="lines" data-k="ember" data-label="this step: a count on two machines">
+\text{A }\allowbreak \text{counts }\allowbreak \text{two: }\allowbreak (2, 0)\allowbreak \text{. }\allowbreak \text{B }\allowbreak \text{counts }\allowbreak \text{one: }\allowbreak (0, 1) @@ each adds to its own entry only
+\text{merge: }\allowbreak (2, 1)\allowbreak \text{; }\allowbreak \text{the }\allowbreak \text{value }\allowbreak \text{is }\allowbreak 3 @@ larger-of, place by place
+\text{A’s }\allowbreak \text{list }\allowbreak \text{arrives }\allowbreak \text{again: }\allowbreak (2, 1) \sqcup (2, 0) = (2, 1) @@ a repeat changes nothing
+\htmlClass{new}{\text{merging }}\allowbreak \htmlClass{new}{\text{by }}\allowbreak \htmlClass{new}{\text{adding }}\allowbreak \htmlClass{new}{\text{instead: }}\allowbreak \htmlClass{new}{(2, 1) + (2, 0) = (4, 1)}\allowbreak \htmlClass{new}{\text{, }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{value }}\allowbreak \htmlClass{new}{5} \quad \blacksquare @@ wrong: the two were counted twice
+</pre>
+  <p data-pid="8ed1be">Only one machine ever writes entry i. So two values of entry i are an earlier and a later value of one growing count, and the larger is the later. That is why taking the larger loses nothing.</p>
+  <pre class="lines" data-k="ember" data-label="this step: taking out, and a late copy">
+\text{added: }\allowbreak \{x\}\allowbreak \text{; }\allowbreak \text{removed: }\allowbreak \{x\} @@ x was put in, then taken out
+\text{a }\allowbreak \text{late }\allowbreak \text{copy }\allowbreak \text{of }\allowbreak \text{“add }\allowbreak x\allowbreak \text{” }\allowbreak \text{arrives: }\allowbreak \text{added }\allowbreak \text{is }\allowbreak \text{still }\allowbreak \{x\} @@ union is idempotent
+\text{the }\allowbreak \text{set }\allowbreak \text{is }\allowbreak \text{added }\allowbreak \text{less }\allowbreak \text{removed: }\allowbreak \text{empty} @@ x does not come back
+\htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{price: }}\allowbreak \htmlClass{new}{x}\allowbreak \htmlClass{new}{\text{ can }}\allowbreak \htmlClass{new}{\text{never }}\allowbreak \htmlClass{new}{\text{be }}\allowbreak \htmlClass{new}{\text{put }}\allowbreak \htmlClass{new}{\text{in }}\allowbreak \htmlClass{new}{\text{again}} \quad \blacksquare @@ unless each adding carries a fresh name
+</pre>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -77,6 +108,12 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 <section class="class step" data-step="46l4">
   <h2 class="sthead"><span class="stno">46l4</span>Text Is Harder</h2>
   <p data-pid="e0ee3a">In a shared text, “put x at place 5” means something else once another edit has put a letter at place 2. One answer shifts each edit’s places by the edits it meets, and its techniques must be right for every order, which is hard to get right. The other gives every letter a lasting name between its neighbours, so places never shift and the three conditions can hold again.</p>
+  <pre class="lines" data-k="ember" data-label="this step: two edits to “cat”">
+\text{edit }\allowbreak \text{1: }\allowbreak \text{put }\allowbreak \text{“h” }\allowbreak \text{after }\allowbreak \text{place }\allowbreak 1\allowbreak \text{: }\allowbreak \text{“chat”} @@ made on one copy
+\text{edit }\allowbreak \text{2: }\allowbreak \text{put }\allowbreak \text{“s” }\allowbreak \text{after }\allowbreak \text{place }\allowbreak 3\allowbreak \text{: }\allowbreak \text{“cats”} @@ made apart, on another
+\text{edit }\allowbreak \text{2 }\allowbreak \text{applied }\allowbreak \text{after }\allowbreak \text{edit }\allowbreak \text{1, }\allowbreak \text{as }\allowbreak \text{written: }\allowbreak \text{“chast”} @@ place 3 is not where it was
+\htmlClass{new}{\text{shifted }}\allowbreak \htmlClass{new}{\text{by }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{one }}\allowbreak \htmlClass{new}{\text{letter }}\allowbreak \htmlClass{new}{\text{edit }}\allowbreak \htmlClass{new}{\text{1 }}\allowbreak \htmlClass{new}{\text{put }}\allowbreak \htmlClass{new}{\text{before }}\allowbreak \htmlClass{new}{\text{it: }}\allowbreak \htmlClass{new}{\text{place }}\allowbreak \htmlClass{new}{4}\allowbreak \htmlClass{new}{\text{: }}\allowbreak \htmlClass{new}{\text{“chats”}} \quad \blacksquare @@ what both writers meant
+</pre>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">

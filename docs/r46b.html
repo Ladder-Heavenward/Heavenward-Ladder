@@ -43,6 +43,13 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <h2 class="sthead"><span class="stno">46b1</span>The Model</h2>
   <p data-pid="1c49ab">There are n machines joined by links. Each machine follows its own program, as in rung 40. A message sent may arrive after any delay, may be lost, and may arrive after a message sent later. There is no clock that all machines share.</p>
   <p data-pid="b80d6e">A machine’s view is its own state and the list of messages it has received so far. Its next move is a function of its view and of nothing else.</p>
+  <pre class="lines" data-k="ember" data-label="this step: one machine’s view, in a short run">
+\text{A }\allowbreak \text{sends }\allowbreak m_1\allowbreak \text{ to }\allowbreak \text{B, }\allowbreak \text{then }\allowbreak m_2\allowbreak \text{ to }\allowbreak \text{B} @@ two messages, in that order
+m_2\allowbreak \text{ arrives; }\allowbreak \text{then }\allowbreak m_1\allowbreak \text{ arrives} @@ the model allows any order
+\text{B’s }\allowbreak \text{view: }\allowbreak \text{its }\allowbreak \text{state, }\allowbreak \text{and }\allowbreak \text{the }\allowbreak \text{list }\allowbreak m_2, m_1 @@ what B has received, as it came
+\htmlClass{new}{\text{A’s }}\allowbreak \htmlClass{new}{\text{view: }}\allowbreak \htmlClass{new}{\text{its }}\allowbreak \htmlClass{new}{\text{state, }}\allowbreak \htmlClass{new}{\text{and }}\allowbreak \htmlClass{new}{\text{an }}\allowbreak \htmlClass{new}{\text{empty }}\allowbreak \htmlClass{new}{\text{list}} \quad \blacksquare @@ A does not know that either arrived
+</pre>
+  <p data-pid="76d4c2">A view holds no line that says “the other machine received this”. Whatever a machine believes about the others, it has worked out from its own list.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -55,6 +62,13 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <h2 class="sthead"><span class="stno">46b2</span>Runs That Look the Same</h2>
   <p data-pid="225faa">Same-view technique: <b>if two runs give a machine the same view, the machine makes the same move in both.</b></p>
   <p data-pid="73cbf8">Its move is a function of its view (46b1), and a function gives one value for one input (9a). So any argument that a machine must act differently in two runs must first show that its views differ.</p>
+  <pre class="lines" data-k="ember" data-label="this step: the same-view technique, and its turn-about">
+\text{move }\allowbreak = g(\text{view}) @@ 46b1
+\text{view }\allowbreak \text{in }\allowbreak \text{run }\allowbreak X\allowbreak =\allowbreak \text{ view }\allowbreak \text{in }\allowbreak \text{run }\allowbreak Y @@ given
+\text{move }\allowbreak \text{in }\allowbreak X\allowbreak =\allowbreak \text{ move }\allowbreak \text{in }\allowbreak Y @@ a function gives one value for one input (9a)
+\htmlClass{new}{\text{turned }}\allowbreak \htmlClass{new}{\text{about }}\allowbreak \htmlClass{new}{\text{and }}\allowbreak \htmlClass{new}{\text{denied: }}\allowbreak \htmlClass{new}{\text{different }}\allowbreak \htmlClass{new}{\text{moves, }}\allowbreak \htmlClass{new}{\text{so }}\allowbreak \htmlClass{new}{\text{different }}\allowbreak \htmlClass{new}{\text{views}} \quad \blacksquare @@ the form every proof on this rung uses
+</pre>
+  <p data-pid="d6b1c0">Every impossibility on this rung has one shape. Find two runs in which some machine has the same view. Show that the demands want different moves from it in the two. Then no program can give them.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -67,6 +81,13 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <h2 class="sthead"><span class="stno">46b3</span>Slow or Dead</h2>
   <p data-pid="3432a1"><b>When delays have no bound, no machine can tell a crashed machine from a slow one.</b> Take any run in which B has crashed, and stop it at any moment. Now take the run in which B is alive but every message B sent is still on its way. A has received the same messages in both, so by the same-view technique it acts the same in both.</p>
   <p data-pid="a177f1">So any technique of the form “if B has not answered, B is dead” is wrong in some run. Waiting longer only moves the moment.</p>
+  <pre class="lines" data-k="ember" data-label="this step: slow or dead, as two runs">
+\text{run }\allowbreak X\allowbreak \text{: }\allowbreak \text{B }\allowbreak \text{crashes }\allowbreak \text{at }\allowbreak \text{time }\allowbreak t @@ it sends nothing after t
+\text{run }\allowbreak Y\allowbreak \text{: }\allowbreak \text{B }\allowbreak \text{does }\allowbreak \text{not }\allowbreak \text{crash, }\allowbreak \text{and }\allowbreak \text{every }\allowbreak \text{message }\allowbreak \text{it }\allowbreak \text{sends }\allowbreak \text{after }\allowbreak t\allowbreak \text{ is }\allowbreak \text{still }\allowbreak \text{on }\allowbreak \text{its }\allowbreak \text{way }\allowbreak \text{at }\allowbreak \text{time }\allowbreak T @@ the model allows any delay
+\text{up }\allowbreak \text{to }\allowbreak \text{time }\allowbreak T\allowbreak \text{, }\allowbreak \text{A }\allowbreak \text{has }\allowbreak \text{received }\allowbreak \text{the }\allowbreak \text{same }\allowbreak \text{messages }\allowbreak \text{in }\allowbreak X\allowbreak \text{ and }\allowbreak \text{in }\allowbreak Y @@ those B sent before t that have arrived
+\text{A’s }\allowbreak \text{view }\allowbreak \text{at }\allowbreak T\allowbreak \text{ is }\allowbreak \text{the }\allowbreak \text{same }\allowbreak \text{in }\allowbreak \text{both, }\allowbreak \text{so }\allowbreak \text{its }\allowbreak \text{move }\allowbreak \text{is }\allowbreak \text{the }\allowbreak \text{same} @@ the same-view technique (46b2)
+\htmlClass{new}{\text{this }}\allowbreak \htmlClass{new}{\text{holds }}\allowbreak \htmlClass{new}{\text{for }}\allowbreak \htmlClass{new}{\text{every }}\allowbreak \htmlClass{new}{T} \quad \blacksquare @@ so there is no moment at which A can tell
+</pre>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -79,6 +100,14 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <h2 class="sthead"><span class="stno">46b4</span>Bounds Change the Model</h2>
   <p data-pid="d81137">If every message arrives within a known time d, and every machine takes its steps at a known pace, then silence for longer than d means a crash. That is a different model, with bounds. Real networks lie between the two: the bounds usually hold, and sometimes do not.</p>
   <p data-pid="b608e7">The rest of the rung says which model each technique needs, because a technique proved with bounds can fail without them.</p>
+  <pre class="lines" data-k="ember" data-label="this step: with a bound, silence means a crash">
+\text{every }\allowbreak \text{message }\allowbreak \text{arrives }\allowbreak \text{within }\allowbreak \text{time }\allowbreak d\allowbreak \text{, }\allowbreak \text{and }\allowbreak \text{a }\allowbreak \text{live }\allowbreak \text{machine }\allowbreak \text{answers }\allowbreak \text{at }\allowbreak \text{once} @@ the model with bounds
+\text{A }\allowbreak \text{asks }\allowbreak \text{B }\allowbreak \text{at }\allowbreak \text{time }\allowbreak 0 @@ one message
+\text{if }\allowbreak \text{B }\allowbreak \text{is }\allowbreak \text{alive: }\allowbreak \text{the }\allowbreak \text{question }\allowbreak \text{arrives }\allowbreak \text{by }\allowbreak d\allowbreak \text{, }\allowbreak \text{and }\allowbreak \text{the }\allowbreak \text{answer }\allowbreak \text{by }\allowbreak 2d @@ two messages, each within d
+\text{no }\allowbreak \text{answer }\allowbreak \text{by }\allowbreak 2d\allowbreak \text{: }\allowbreak \text{B }\allowbreak \text{is }\allowbreak \text{not }\allowbreak \text{alive} @@ turn about and deny
+\htmlClass{new}{\text{here }}\allowbreak \htmlClass{new}{\text{A }}\allowbreak \htmlClass{new}{\text{can }}\allowbreak \htmlClass{new}{\text{tell}} \quad \blacksquare @@ the two runs of 46b3 now give A different views at time 2d
+</pre>
+  <p data-pid="32cead">The proof of 46b3 breaks at exactly one row: “every message is still on its way at time T” is no longer allowed once T passes 2d.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
