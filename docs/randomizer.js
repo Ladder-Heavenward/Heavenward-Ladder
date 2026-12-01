@@ -4609,7 +4609,7 @@ function turnMake(k){ return function(){
   const links=(c.a3&&c.a3[1]?c.a3[1].split('+'):[]).concat(['turn']);
   return {index:'g:turn·'+c.index.slice(2), a3:['g.turn·'+c.a3[0].slice(2),links.join('+'),'–'], step:k.step, steps:k.steps||[k.step], lines:[], kind:'graph',
     fig:'', html, wide, right, opts:LET.slice(), ask:'Turned around: '+c.ask+' The answer is '+c.right+'. In which picture?',
-    why:'In '+right+' the answer is '+c.right+'. '+c.why+' In the other pictures the same question gives '+sib.map(s=>s.tw&&c.tw?s.tw(c.tk):s.right).join(', ')+'.'}; }; }
+    why:'In '+right+' the answer is '+c.right+'. '+c.why+' In the other pictures the same question gives '+sib.map(s=>s.tw&&c.tw?s.tw(c.tk):s.right).join('; ')+'.'}; }; }
 /* kinds whose question changes with every picture so that no three siblings share it (t4 sweep, 2026-11-14): no twin */
 const NOTWIN=['pairsoff','chartfor','lineso','witness','worldfor','openpairs','openline','passreach','whichgrid','hill','gline','pie','stemplot','margin','residplot','area3','impltan','keepdrop','slopeat·recip','mvt','column','landing','slopepic','wave4','specsum','composed','ivt','taylor','sphere','isfn','overfit','heat','waveeq','huecircle','colourfade',
   /* part F (2026-11-15): kinds whose siblings rarely share a question */ 'swing','fewcolours','layers','square','commit','uphill','boxat','matching','treelen','knotcolours','uprightcase',
@@ -19862,6 +19862,10 @@ NL1('6a.gather','num',()=>'the line is x + n · x, with n '+YOU+'. Write x as x 
 NL1('6a.disguise','num',p=>'with n '+YOU+', write '+p.a+'/n + 1/n² as one fraction over n², multiplying the first by n/n, a free 1 in disguise: write the top',(s,p)=>{ const n=iv(s); return n===null||n<2||n>40?null:numv(p.a*n+1); },'the fractions-of-rationals technique',
   (s,p)=>{ const n=iv(s); return [nw('the tops are added as they stand, without the free n/n',p.a+1),nw('the 1 of 1/n² is dropped',p.a*n),nw('the top of 1/n² is multiplied by n as well',p.a*n+n)]; },
   (o,p,nm,nx,s)=>p.a+'/'+qs(s.v)+' · '+qs(s.v)+'/'+qs(s.v)+' = '+(p.a*iv(s))+'/'+(iv(s)*iv(s))+', and '+(p.a*iv(s))+'/'+(iv(s)*iv(s))+' + 1/'+(iv(s)*iv(s))+' = '+qs(o.v)+'/'+(iv(s)*iv(s)),()=>({a:ri(1,5)}));
+/* --- 6d: a support, counted by keep or drop (pool 6d.swaps) --- */
+NL1('6d.swaps','num',p=>'in the sock world a set has '+(p.a===1?'the first pair':'the first '+p.a+' pairs')+' as its support. A swap may touch any of the first n pairs, with n '+YOU+'. Count the swaps of those n pairs that surely leave the set in place',(s,p)=>{ const n=iv(s); return n===null||n<=p.a||n-p.a>10?null:numv(2**(n-p.a)); },'keep or drop',
+  (s,p)=>{ const n=iv(s); return [nw('every swap of the n pairs is counted, the support forgotten',2**n),nw('the swaps of the support are counted instead',2**p.a),nw('the pairs off the support are counted, not the swaps',n-p.a)]; },
+  (o,p,nm,nx,s)=>'a swap off the support leaves the set in place; each of the '+(iv(s)-p.a)+' pairs off it is swapped or not: 2 taken '+(iv(s)-p.a)+' times, '+qs(o.v),()=>({a:ri(1,3)}));
 /* --- statements: boxes, free moves, a proof as a move, contradiction, stages (pools 3a.output, 3a.box, 6a.price, 7a.move, 7f.which, 7b.when, 2a.cases) --- */
 const tS=t=>tshow(t), stv=t=>({k:'st',t}), spare=s=>{ const u=tatoms(s.t); return shuffle(['P','Q','R','S']).filter(x=>!u.includes(x)); }, lf=x=>({v:x}), NOT=t=>({o:'¬',a:t}), BIN=(o,a,b)=>({o,a,b});
 const TL=(id,say,act0,cite,slips,line,make)=>{ const act=(s,p)=>{ try{ if(make&&make!==oneSpare&&!make(s)) return null; const r=act0(s,p); return r&&r.t&&(r.t.v||r.t.o)?r:null; }catch(e){ if(e&&e.over) throw e; return null; } }; L.push({id,from:'st',to:'st',steps:()=>[id.split('.')[0]],say,act,cite:()=>cite,make,line,slips:(s,p)=>{ const a0=act(s,p); if(!a0) return []; const r=tS(a0.t), seen=new Set([r]); return slips(s,p).filter(w=>{ const x=tS(w.t); if(seen.has(x)) return false; seen.add(x); return true; }).map(w=>Object.assign({k:'st'},w)); }}); };
