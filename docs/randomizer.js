@@ -17810,7 +17810,7 @@ T('7e.cases','split on any statement','f(t) is t if P, and −t if ¬P, and noth
   (n,o)=>'case P: |'+qs(n)+'|; case ¬P: |'+qs(qn(n))+'|; either way '+qs(o));
 T('7e.define','defining by cases on any statement','t is '+HN+' if '+HN+' is even, and '+HN+' + 3 if not: find t',n=>{ const z=WH(n,-40,40); return z===null?null:ev(z)?z:z+3; },
   [['the cases are swapped',n=>ev(W(n))?W(n)+3:W(n)],['both cases are taken',n=>2*W(n)+3],['the 3 is taken in every case',n=>W(n)+3===(ev(W(n))?W(n):W(n)+3)?null:W(n)+3],['the 3 is taken away',n=>W(n)-3],['the number is doubled',n=>2*W(n)]],
-  (n,o)=>(ev(W(n))?qs(n)+' is even':qs(n)+' is odd')+', so t = '+qs(o));
+  (n,o)=>'t is the number if it is even, and the number + 3 if not: '+(ev(W(n))?qs(n)+' is even':qs(n)+' is odd')+', so t = '+qs(o));
 TW('7e.classes','the same-or-sharing-nothing technique',p=>'under sameness by remainder after dividing by 5: the class of '+HN+' and the class of '+HN+' + '+p.k+': the same, or sharing nothing?',(n,p)=>WH(n,-40,40)===null?null:p.k%5===0?'the same: they differ by a multiple of 5':'sharing nothing: they differ by '+p.k+', not a multiple of 5',
   [['every two classes are taken to overlap',()=> 'sharing some members, not all'],['the answer is turned',(n,p)=>p.k%5===0?'sharing nothing: they are different numbers':'the same: every class meets every other'],['only equal numbers are taken to share a class',(n,p)=>p.k%5===0?'sharing nothing: they are different numbers':'the same: both are whole numbers']],
   (n,o)=>o,()=>({k:pick([3,4,5,7,10,15,12])}));
