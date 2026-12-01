@@ -18068,7 +18068,7 @@ SK.push({id:'f3.greatest',area:'f3',label:'the greatest value on a closed interv
     o.g('a','f(x) = '+fs); o.g('b','the interval is '+I); o.g('d','f(0) = '+sg(d),1); o.g('e','f′(0) = '+sg(B),1);
     o.r('f',0,'f(x) = '+fs,'given',['g:a']);
     o.r('fp',0,'f′(x) = '+fps,'the polynomial-slope technique',['f'],{f:['the candidates technique','the flat-top technique','the highest-and-lowest technique']});
-    o.r('fc',0,'f′(x) = 3 · '+fct(r1)+' · '+fct(r2),'the spread technique on ℚ, with the complete-ordered-field technique',['fp'],{nofoot:1});
+    o.r('fc',0,'f′(x) = 3 · '+fct(r1)+' · '+fct(r2),'the spread technique on ℝ',['fp'],{nofoot:1});
     o.r('ct',0,'f is continuous on '+I,'the slope-means-no-gap technique',['fp','g:b'],{f:['the candidates technique','the in-between-value technique','the flat-top technique']});
     o.r('sup',1,'suppose f′(t) = 0','suppose');
     o.r('z',1,'3 · '+fct(r1).replace('x','t')+' · '+fct(r2).replace('x','t')+' = 0','substitution',['fc','sup'],{f:['the zero-product technique','the flat-top technique','the polynomial-slope technique']});
@@ -18333,7 +18333,7 @@ SK.push({id:'f2.gapbound',area:'f2',label:'a gap bounded near a point',
     o.r('tr',1,'|'+xp(x,w)+'| = |('+xm(x,w)+') + '+(2*w<0?'('+sg(2*w)+')':2*w)+'| ≤ '+gap+' + '+(2*W),'the triangle technique',['g:b'],{f:['the size-of-a-product technique','the unpack-the-bars technique','the sandwich technique']});
     o.r('ad',1,gap+' + '+(2*W)+' ≤ 1 + '+(2*W)+' = '+K,'the order-and-arithmetic-agree technique',['sup'],{f:['the triangle technique','the unpack-the-bars technique','the at-most-is-a-partial-order technique on ℝ']});
     o.r('tw',1,'|'+xp(x,w)+'| ≤ '+K,'the at-most-is-a-partial-order technique on ℝ',['tr','ad'],{f:['the order-and-arithmetic-agree technique','the triangle technique','the sandwich technique']});
-    o.r('mb',1,'|'+x+'² − '+(w*w)+'| ≤ '+K+' · '+gap,'the complete-ordered-field technique',['sp','tw'],{f:['the size-of-a-product technique','the triangle technique','the square-never-negative technique']});
+    o.r('mb',1,'|'+x+'² − '+(w*w)+'| ≤ '+K+' · '+gap,'the order-and-arithmetic-agree technique',['sp','tw'],{f:['the size-of-a-product technique','the triangle technique','the square-never-negative technique']});
     o.r('if',0,'if '+gap+' ≤ 1, then |'+x+'² − '+(w*w)+'| ≤ '+K+' · '+gap,'prove an if',[['span','sup','mb']],{f:['carry an if through','bounding a gap','speak of everything by speaking of anything']});
     o.r('x0',0,'|x₀ − '+par(w)+'| = |−'+qs(e)+'| = '+qs(e)+', which is at most 1','the size-of-a-negative technique',['g:a'],{f:['the size-of-a-product technique','the unpack-the-bars technique','the triangle technique']});
     o.r('cr',0,'|x₀² − '+(w*w)+'| ≤ '+K+' · '+qs(e)+' = '+qs(Bd),'carry an if through',['if','x0'],{f:['prove an if','bounding a gap','the triangle technique'],bad:sl==='add'});
@@ -18471,7 +18471,7 @@ SK.push({id:'f3.area',area:'f3',label:'an area as a change, with a floor',
     o.r('sup',1,'suppose '+sg(p)+' ≤ t ≤ '+sg(q),'suppose');
     o.r('cs',1,g+'(t) = '+(a===1?'':a+' · ')+'('+xm('t',h)+')²'+(k?(k>0?' + ':' − ')+Math.abs(k):''),'completing the sameness',['g'],{f:['reading the completed form','the square-of-a-sum technique','the polynomial-slope technique']});
     o.r('sq',1,'('+xm('t',h)+')² ≥ 0','the square-never-negative technique',[],{f:['the positive-product technique on ℝ','completing the sameness','the order-and-arithmetic-agree technique']});
-    o.r('ge',1,g+'(t) ≥ '+sg(k),'the complete-ordered-field technique',['cs','sq'],{f:['the square-never-negative technique','the smaller-function-smaller-area technique','reading the completed form']});
+    o.r('ge',1,g+'(t) ≥ '+sg(k),'the order-and-arithmetic-agree technique',['cs','sq'],{f:['the square-never-negative technique','the smaller-function-smaller-area technique','reading the completed form']});
     o.r('if',0,'if '+sg(p)+' ≤ t ≤ '+sg(q)+', then '+g+'(t) ≥ '+sg(k),'prove an if',[['span','sup','ge']],{f:['carry an if through','speak of everything by speaking of anything','the average-height technique']});
     o.r('fl',0,I+' ≥ '+par(k)+' · '+(q-p)+' = '+sg(K),'the smaller-function-smaller-area technique',['in','if'],{f:['the area-bound technique','the average-height technique','the areas-scale technique']});
     o.r('ch',0,I+' = '+G+'('+sg(q)+') − '+G+'('+sg(p)+')','the area-is-a-change technique',['Gp','ct'],{f:['the area-slope technique','the split-in-any-order technique','the antiderivative-exists technique']});
