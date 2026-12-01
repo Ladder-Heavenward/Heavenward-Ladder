@@ -31815,7 +31815,7 @@ function build(mode){
 
 /* ===== Laundry 6 (Andrew 2026-11-11 13:10Z): pools named in words, a tree closed to the floor level, and a score =====
    Pools are switched by rung, and a floor's switch moves all its rungs; inside a rung each pool unlocks with its step. */
-const FLOORS=[[1,'Logic',0,7],[2,'Analysis',8,11],[3,'Derivation',12,16],[4,'Geometry',17,21],[5,'Statistics',22,30],[6,'Mathematics',31,38],[7,'Advanced',39,48]];
+const FLOORS=[[1,'Logic',0,7],[2,'Analysis',8,11],[3,'Derivation',12,16],[4,'Geometry',17,21],[5,'Statistics',22,30],[6,'Mathematics',31,38],[7,'Advanced',39,50]];
 function floorOf(r){ const L=window.LADMAP; if(L) for(const [f,rs] of L) if(rs.some(x=>x[0]===r)) return f; const F=FLOORS.find(F=>r>=F[2]&&r<=F[3]); return F?F[0]:8; }
 const floorName=f=>{ const F=FLOORS.find(F=>F[0]===f); return F?F[1]:'Endless'; };
 const cap1=s=>{ s=String(s); return s.charAt(0).toUpperCase()+s.slice(1); };
@@ -31844,7 +31844,7 @@ const countsLine=()=>{ const k=get('rand:rightk',{}), t=get('rand:right',0); ret
 function nLinks(q){ const by=poolBy(); const l=(q.a3||[])[1]; if(!l||l===DASH) return 0; if(q.chain) return String(l).split('+').length;
   return String(l).split('+').filter(x=>{ const P=by[x.replace(/[\[?#].*$/,'')]; return !!P&&(LINKS.includes(P)||OPS.includes(P)); }).length; }
 function bonus(){ const off=get('rand:off',{}), st=new Set(); [...SEEDS,...toggled(),...BANK].forEach(P=>{ const r=rungOf(P.step); if(!off['rung:'+r]&&P.open()) st.add(P.step); });
-  let b=0; st.forEach(s=>{ b+=Math.min(rungOf(s),49)/100; }); return b; } /* steps above rung 48 (the infinity series) count as 49 */
+  let b=0; st.forEach(s=>{ b+=Math.min(rungOf(s),51)/100; }); return b; } /* steps above rung 50 (the infinity series) count as 51 */
 const mult=()=>Math.round((1+bonus()/100)*100)/100;
 const fmt2=x=>String(Math.round(x*100)/100);
 const treeOpen={};
@@ -32004,7 +32004,7 @@ Object.assign(window.LadderRandomizer,{stickPlan,stickDraw,stickWith,stickBuild,
    A stray is a question dealt off the settings: from a rung switched off, or with another link number, or another seed size.
    Strays come as a Poisson stream, at the rate chosen here, so many a day on average. */
 const GEARD={links:2,terms:2,lp:0.025,ll:0.025,lt:0.025}; /* gear5 (Andrew 2026-11-15 13:19Z, 13:30Z): links and terms are levels 0-4 (very low to very high), medium before they unlock */
-const GEARU={links:'7a',terms:'16a',lp:'30a',ll:'39a',lt:'48a'}, GEARR={links:7,terms:16,lp:30,ll:39,lt:48};
+const GEARU={links:'7a',terms:'16a',lp:'30a',ll:'39a',lt:'48a'}, GEARR={links:7,terms:16,lp:30,ll:39,lt:50};
 /* the median each level stands for, by kind of question, and the range the bell may reach */
 const GEARM={work:{links:[2,2.5,3,4,5],lr:[2,5],terms:[1,2,3,4,5],tr:[1,5]},proof:{links:[3,3.5,4,4.5,5],lr:[3,5],terms:[1,2,3,4,5],tr:[1,5]},word:{links:[2,2.5,3,4,5],lr:[2,5],terms:[1,1.5,2,3,4],tr:[1,5]}};
 const GEARS=0.9; /* the bell's spread, in steps */

@@ -4018,7 +4018,7 @@ function foldAllButton(){ const box=document.querySelector('.rungs'); if(!box||b
     [8,'ℝ √ | sup inf'],[9,'∘ ↦ f⁻¹'],[10,'ε δ lim → ∞'],[13,'Δ f′ dy/dx'],[15,'∫ dx'],[17,'∠ △ ∥ ⊥'],[19,'π ° r²'],
     [22,'sin cos e ln'],[26,'∂ ∇ ×'],[31,'ℂ i ≅ ⊕'],[38,'⊗ ℵ ⊢ ⊨'],[44,'λ ⟶ ⟹']];
   function rung(){ if(CFG.rung!=null) return +CFG.rung; var m=/(?:^|\/)(?:r(\d\d)|floor(\d)|(inf|sky))/.exec(location.pathname); if(!m) return 0;
-    if(m[3]) return 99; if(m[2]) return [0,7,11,16,21,30,37,48][+m[2]]||0; return +m[1]; }
+    if(m[3]) return 99; if(m[2]) return [0,7,11,16,21,30,37,50][+m[2]]||0; return +m[1]; }
   function pool(){ var n=rung(), out=[]; POOL.forEach(function(r){ if(r[0]<=n) out=out.concat(r[1].split(' ')); }); return out; }
   var css='#idle-layer{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .9s ease}'
    +'#idle-layer.on{opacity:1}#idle-layer.off{transition:opacity .25s ease;opacity:0}'
