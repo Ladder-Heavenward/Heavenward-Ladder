@@ -27331,7 +27331,9 @@ let nice=v=>v&&v.p>0&&!big(v)&&v.q<=12&&v.p<=60000;
    multiplies by a stated factor can also be walked back: from what it gives to what it took. The backward links are made below, by BACK. */
 const ST=[], SRC=[];
 const ENDS={'4·econ.last':'what does the first player keep?','4·bio.bits':'how many bits do the codons hold?','4·bio.codons':'how many codons is that?','16·logi.drain':'how long does the pump take?','16·logi.tap':'how much does the tank gain?','11·chem.warm':'how many grams of water can the heat warm?','11·chem.bath':'how much water does the tank hold?','16·logi.empty':'how long does the pool take to empty?','16·logi.fill':'how much does the tank gain?','7·phys.coil':'how many volts does the coil give?','7·phys.dynamo':'how many volts does the coil give?','7·phys.volts':'how many volts are across the load?','5·nav.secs':'what is the time in seconds?'};
-const cap1=s=>s.charAt(0).toUpperCase()+s.slice(1), stem=s=>s.replace(/: (find|write)[^:]*$/,'');
+const cap1=s=>s.charAt(0).toUpperCase()+s.slice(1), stem=s=>s.replace(/: (find|write)[^:]*$/,''),
+  /* a proof line keeps a found letter (learner read 2026-12-01: “balanced with p = 8: 80” never said it was b) */
+  stemP=s=>stem(s.replace(/: find ([A-Za-z])$/,'; $1'));
 
 /* a station: id, step, in-unit, out-unit, the technique it cites, mk(q) -> its numbers (or null when the quantity does not suit it),
    say(p) its sentence and instruction, f(p,x) the right move, w(p,x) its wrong moves as [value, why] */
@@ -30745,7 +30747,7 @@ function trainPlans(D,used){ const n=D.chain.length, cand=[], [sd,lk]=tag(D);
 function trainProof(P,used){ const keep=CH.pref; if(!(keep&&keep.links>=3)) CH.pref=Object.assign({},keep||{},{links:pk([3,3,4,5])});
   try{ const D=trainDeal(P,D=>D.chain.length>=3&&trainPlans(D,used).length>0,3); if(!D) return null; const n=D.chain.length, cand=trainPlans(D,used);
       const whole=cand.filter(c=>c.vals.every(v=>v.q===1)), B=pk(whole.length?whole:cand), val=j=>j<B.i?D.chain[j].o.v:B.vals[j-B.i], [sd,lk]=tag(D), index='ctp:'+sd+'.'+lk+'#'+(B.i+2);
-      const lines=[[cap1(D.m.story.replace(/\.$/,'')),'given']].concat(D.chain.map((c,j)=>[cap1(stem(c.s.say(c.p,c.in)))+': '+say({v:val(j),u:c.o.u}),(c.s.citeP&&c.s.citeP(c.p,c.in.v)||c.s.cite)]));
+      const lines=[[cap1(D.m.story.replace(/\.$/,'')),'given']].concat(D.chain.map((c,j)=>[cap1(stemP(c.s.say(c.p,c.in)))+': '+say({v:val(j),u:c.o.u}),(c.s.citeP&&c.s.citeP(c.p,c.in.v)||c.s.cite)]));
       const all=lines.map((_,j)=>'line '+(j+1)), right='line '+(B.i+2), opts=shuffle([right,...shuffle(all.filter(x=>x!==right)).slice(0,3)]).sort((a,b)=>parseInt(a.slice(5))-parseInt(b.slice(5)));
       return {index,a3:[sd,lk,DASH],step:D.src.step,steps:[...new Set([D.src.step,...D.chain.map(c=>c.s.step)])],stack:true,chain:true,train:true,fig:D.m.fig||undefined,lines,
         ask:'One line does not follow from what it cites. Which line is the bad line?',right,opts,lead:'The bad line is '+right+'. ',
