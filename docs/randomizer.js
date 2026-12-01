@@ -394,6 +394,9 @@ const QP=[
 ];
 
 /* The check: which techniques license the marked line, from the lines above it. */
+/* two technique names one word apart are not offered as each other's wrong cite (learner read 2026-12-01: cross-multiplying beside ratios-cross-multiply) */
+const TWINN=[['the cross-multiplying technique','the ratios-cross-multiply technique','the compare-by-cross-multiplying technique'],['the add-a-sameness technique','the adding-keeps-answers technique'],['the multiplying-keeps-answers technique','the multiply-a-sameness technique']];
+function twinNames(a,b){ return TWINN.some(g=>g.includes(a)&&g.includes(b)); }
 function licensers(lines){ const g=lines.filter(x=>x[1]).map(x=>x[0]), t=lines.find(x=>!x[1])[0]; return LINKS.filter(L=>L.lic(g,t)).map(L=>L.name); }
 
 /* Strays: now and then a question from an open pool the learner switched off; each question has the same small chance (gear: lp), never counted by day (Andrew 2026-11-15 13:19Z). */
@@ -495,7 +498,7 @@ function proofQ0(P,used){ const okS=P.seeds.filter(s=>proofSeedOk(P,s)); if(!okS
     for(const j of shuffle(der.slice())){ const orig=lines[j].t, L=lines[j].L, others=lines.filter((x,i)=>i!==j).map(x=>x.t);
       /* (a) the line stands, and cites a technique that does not license it */
       const lic=(X,t)=>{ try{ return !!X.lic(others,t); }catch(e){ return true; } };
-      const wrongs=shuffle(P.openL.filter(X=>X.name!==L.name&&!lic(X,orig))), near=wrongs.filter(X=>X.kinds.some(k=>L.kinds.includes(k))), X=near[0]||wrongs[0];
+      const wrongs=shuffle(P.openL.filter(X=>X.name!==L.name&&!lic(X,orig)&&!twinNames(X.name,L.name))), near=wrongs.filter(X=>X.kinds.some(k=>L.kinds.includes(k))), X=near[0]||wrongs[0];
       if(X&&Math.random()<0.6){ const ids=der.map(i=>lines[i].L.id), index='p:'+s.id+c.ix+'.'+ids.join('+')+'#'+ids.indexOf(L.id)+'@'+X.id;
         if(!used[index]){ const names=c.kind==='names';
           return {index, a3:[names?s.id:s.id+c.ix, ids.join('+'), names?'places'+c.ix:DASH], step:L.step, steps:[...new Set(der.map(i=>lines[i].L.step))], stack:true,
