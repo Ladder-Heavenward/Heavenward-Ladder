@@ -13022,7 +13022,7 @@ L.push({id:'16f.antiadd',from:'fn',to:'fn',steps:()=>['16f'],make:GPOW,
   line:(o,p,nm,nx,s)=>antiL(nm+plusT(gp(p)),s.t)+show(o.t)});
 /* a function after itself */
 L.push({id:'9b.self',from:'fn',to:'fn',steps:()=>['9b'],
-  say:(p,nm)=>'write '+nm+' after itself: '+nm+'('+nm+'(x))', act:s=>{ const r=rat(s.t); if(!r||pdeg(r[0])>2||pdeg(r[1])>2) return null; const c=rat(sub(s.t,s.t)); if(!c) return null; const o=ratTree(...c); return fshort(o)?fnv(o):null; },
+  say:(p,nm)=>'write '+nm+' after itself: '+nm+'('+nm+'(x))', act:s=>{ const r=rat(s.t); if(!r||pdeg(r[0])>2||pdeg(r[1])>0) return null; /* a pole of f is a hole of f after itself that the cancelled form hides */ const c=rat(sub(s.t,s.t)); if(!c) return null; const o=ratTree(...c); return fshort(o)?fnv(o):null; },
   cite:()=>'the composite-is-a-function technique',
   slips:s=>{ const r=rat(s.t); if(!r) return []; const sq=rred([pmul(r[0],r[0]),pmul(r[1],r[1])]); return sq?[{why:'the function is multiplied by itself instead of done twice',t:ratTree(...sq)}]:[]; },
   line:(o,p,nm)=>nm+' after itself: '+nm+'('+nm+'(x)) = '+show(o.t)});
@@ -21177,7 +21177,7 @@ law('7·phys.lamps','lamps in series on a battery',()=>{ const a=ri(2,6), b=ri(1
   [In(X({u:'yu',out:'amps',k:()=>pick([12,24,60,120]),ask:(S,p)=>'the battery gives '+p.K+' volts: what current flows?',ln:()=>'current'},own('7·phys','the proportion law')))]);
 law('7·phys.ohm','a wire and its voltage',()=>{ const r=ri(2,9); return {c:[0,r],early:1,story:'For the heating wire in '+who()+'’s kettle, a current of I amps needs V(I) = '+r+'I volts.',
   f:'V',x:'I',xu:'amps',yu:'volts',rate:'ohms',area:null,pts:[2,3,4,5]}; },
-  [G(X({u:'yu',k:()=>pick([60,120,240]),ask:(S,p)=>'the supply gives '+p.K+' volts round the loop: how many volts drop across the rest of it?',ln:()=>'the drop on the rest'},own('7·phys','the loop law')))]);
+  [G(X({u:'yu',k:()=>pick([60,120,240]),ask:(S,p)=>'the wire takes the volts in hand, and the supply gives '+p.K+' volts round the loop: how many volts drop across the rest of it?',ln:()=>'the drop on the rest'},own('7·phys','the loop law')))]);
 law('7·econ.promise','a promise kept round after round',()=>{ const a=ri(2,5); return {c:[0,a],early:1,story:'Two stall keepers in '+at()+' each earn '+a+' points a round while both keep quiet: over n rounds keeping the promise is worth K(n) = '+a+'n points.',
   f:'K',x:'n',xu:'rounds',yu:'points',rate:'points a round',area:null,pts:[4,5,8,10]}; },
   [O(X({u:'yu',k:'below',ask:(S,p)=>'telling on the other now gains '+p.K+' points once: by how many points does keeping it win?',ln:()=>'margin for keeping it'},own('7·econ','a promise that holds')))]);
