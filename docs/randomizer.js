@@ -30823,7 +30823,7 @@ const tag=D=>{ const sd=D.src.id+'['+(D.m.ix||qs(D.m.v))+']', lk=D.chain.map(c=>
 function trainWork(P,used){ { const D=trainDeal(P,D=>trainWrongs(D).length>=3&&!(used&&used['ctw:'+tag(D).join('.')])); if(!D) return null; const W=trainWrongs(D);
     const plain=w=>!(isInt(D.out.v)&&!isInt(w.q.v)), pk3=shuffle(W.filter(plain)).concat(shuffle(W.filter(w=>!plain(w)))).slice(0,3), right=say(D.out), [sd,lk]=tag(D), index='ctw:'+sd+'.'+lk;
     return {index,a3:[sd,lk,DASH],step:D.src.step,steps:[...new Set([D.src.step,...D.chain.map(c=>c.s.step)])],chain:true,train:true,fig:D.m.fig||undefined,
-      lines:[[(D.m.sub&&D.m.sub.must&&D.m.story)?D.m.story.replace(/\.$/,''):say(D.q0),'the seed: '+D.src.label]].concat(D.chain.map((c,i)=>[(i+1)+'. '+c.s.say(c.p,c.in),(c.s.citeP&&c.s.citeP(c.p,c.in.v)||c.s.cite)])),ask:'Carry the seed through the links in order. What comes out?',right,opts:shuffle([right,...pk3.map(w=>say(w.q))]),lead:'It is '+right+'. ',
+      lines:[[(D.m.story&&((D.m.sub&&D.m.sub.must)||D.src.head))?D.m.story.replace(/\.$/,''):say(D.q0),'the seed: '+D.src.label]] /* learner read: a seed whose head was folded into a number shows that head, so its label ("shifted odd powers") names what is written */.concat(D.chain.map((c,i)=>[(i+1)+'. '+c.s.say(c.p,c.in),(c.s.citeP&&c.s.citeP(c.p,c.in.v)||c.s.cite)])),ask:'Carry the seed through the links in order. What comes out?',right,opts:shuffle([right,...pk3.map(w=>say(w.q))]),lead:'It is '+right+'. ',
       why:D.chain.map((c,i)=>say(c.in)+' gives '+say(c.o)).join('; ')+'. '+pk3.map(w=>say(w.q)+' comes from link '+(w.at+1)+', where '+w.why+'.').join(' ')}; }
   return null; }
 /* every wrong move that can be planted in the walk and carried down the rest of it */
