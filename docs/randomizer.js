@@ -14250,9 +14250,9 @@ SL('2j.sift','set',['2j','2f'],(p,nm)=>'sift the set '+nm+' by “'+CC[p.c][0]+'
 SL('2h.parts','num',['2h'],(p,nm)=>'count the subsets of the set '+nm,s=>s.s.length<=8?num(1<<s.s.length):null,'keep or drop',
   s=>{ const n=s.s.length; return [{why:'keep or drop is added member by member instead of doubled',v:Q(2*n)},{why:'the empty set is left out',v:Q((1<<n)-1)},{why:'the members are squared instead of doubled',v:Q(n*n)}].filter(w=>w.v.p!==(1<<n)); },
   (o,p,nm,nx,s)=>'the subsets of '+nm+', the list doubled once for each of its '+s.s.length+(s.s.length===1?' member':' members')+': '+qs(o.v));
-SL('2i.pairs','num',['2i'],(p,nm)=>'count the pairs (a, b) with a and b in '+nm,s=>num(s.s.length*s.s.length),'the products-exist technique',
+SL('2i.pairs','num',['2i'],(p,nm)=>'count the pairs (x, y) with x and y in '+nm,s=>num(s.s.length*s.s.length),'the products-exist technique',
   s=>{ const n=s.s.length; return [{why:'order is ignored and a member is never paired with itself',v:Q(n*(n-1)/2)},{why:'a member is never paired with itself',v:Q(n*(n-1))},{why:'the counts are added instead of multiplied',v:Q(2*n)}].filter(w=>w.v.p!==n*n); },
-  (o,p,nm,nx,s)=>'the pairs from '+nm+': |'+nm+' × '+nm+'| = '+s.s.length+' · '+s.s.length+' = '+qs(o.v));
+  (o,p,nm,nx,s)=>{ const n=s.s.length, e=n===1?' entry':' entries'; return 'the pairs from '+nm+', one for each of '+n+' left'+e+' with each of '+n+' right'+e+': '+qs(o.v); });
 SL('2·stat.either','num',['2·stat'],(p,nm)=>'people are numbered; '+nm+' lists those who said yes to one question and '+sshow(p.t)+' those who said yes to the other: count who said yes to either',(s,p)=>num(uset(s.s.concat(p.t)).length),'the split-the-question technique',
   (s,p)=>{ const both=s.s.filter(x=>p.t.includes(x)).length, r=uset(s.s.concat(p.t)).length; return [{why:'the ones who said yes to both are counted twice',v:Q(s.s.length+p.t.length)},{why:'the both group is counted instead of the either group',v:Q(both)}].filter(w=>w.v.p!==r); },
   (o,p,nm,nx,s)=>{ const l='|'+nm+' ∪ '+sshow(p.t)+'| = '+s.s.length+' + '+p.t.length+' − '+s.s.filter(x=>p.t.includes(x)).length+' = '+qs(o.v); return fit('yes to either: '+l,l); },()=>({t:tset()}));
