@@ -22945,10 +22945,10 @@ midsOf(L,[
    (S,p,q)=>A(q.v,p.k),(S,p,q)=>P(q.v)+' + '+p.k,'ticks at the reading',addW((S,p)=>'the '+p.k+' ticks',(S,p)=>p.k),()=>({k:pick([2,5,7])})),
  D('pairs',['read','more'],'ticks','pairs of ticks','4j','the division-with-remainder technique','the machine reads in twos: how many whole pairs of ticks?',
    (S,p,q)=>fl(Dv(q.v,2)),(S,p,q)=>'whole part of '+P(q.v)+'/2','whole pairs',[['a lone tick is counted as a pair','count a lone tick as a pair',(S,p,q)=>ce(Dv(q.v,2))],['the ticks are doubled','double the ticks',(S,p,q)=>M(q.v,2)]]),
- D('state',['pairs'],'pairs of ticks','state','12·comp',TQ,'the machine keeps the pairs’ remainder by 3: which state is it in?',
+ D('as the machine’s state',['pairs'],'pairs of ticks','as the machine’s state','12·comp',TQ,'the machine keeps the pairs’ remainder by 3: which state is it in?',
    (S,p,q)=>Q(q.v.p%3),(S,p,q)=>'remainder of '+P(q.v)+' by 3','the state',[['the whole threes are given','count the whole threes',(S,p,q)=>fl(Dv(q.v,3))],['the remainder by 2 is taken','take the remainder by 2',(S,p,q)=>Q(q.v.p%2)]])]);
-addC(L,Md(X({u:'pairs of ticks',out:'state',k:3,ask:()=>'the machine reports the pairs’ remainder by 3: what does it report?',ln:()=>'the machine’s report'},own('12·comp',TQ))),
-  cl('cust',X({u:'state',out:'state',k:1,pos:false,f:(S,p,q)=>Q((q.v.p+1)%3),ex:(S,p,q)=>'remainder of '+P(q.v)+' + 1 by 3',ask:()=>'one more pair comes in: which state is it in then?',ln:()=>'the next state',
+addC(L,Md(X({u:'pairs of ticks',out:'as the machine’s state',k:3,ask:()=>'the machine reports the pairs’ remainder by 3: what does it report?',ln:()=>'the machine’s report'},own('12·comp',TQ))),
+  cl('cust',X({u:'as the machine’s state',out:'as the machine’s state',k:1,pos:false,f:(S,p,q)=>Q((q.v.p+1)%3),ex:(S,p,q)=>'remainder of '+P(q.v)+' + 1 by 3',ask:()=>'one more pair comes in: which state is it in then?',ln:()=>'the next state',
     xs:(S,p,q)=>[{why:'the state is not wrapped round',v:A(q.v,1)},{why:'the state is moved back instead of on',v:Q((q.v.p+2)%3)},{why:'a single tick is taken to move it',v:q.v}]},own('12·comp',TQ))));
 }
 
@@ -29941,7 +29941,7 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
     (L.close||[]).forEach((C,i)=>{ [...units].forEach((u,j)=>{ let out=null;
         for(const S of Ss){ for(const last of lasts.concat([null])){ const ctx={x:S.pts[0],first:lasts[0]||null,chain:[]}; for(const k of [12,60,100,5,24,2]){ const q={v:Q(k),u}; if(!fitsC(C,S,q,last,ctx)) break; const m=tryf(C.make,S,q,ctx); if(!m) continue; const o=tryf(C.act,S,m,q); if(o&&okv(o.v)&&o.u){ out=o.u; break; } } if(out) break; } if(out) break; } if(!out) return;
         add({id:L.id+'~c'+i+(j?'~'+j:''),step:top([L.step].concat(C.steps||[])),in:u,out,cite:tryf(C.cite)||'',law:L.id,
-          mk:(q,c)=>{ const sb=mine(q,L); if(!sb&&again(c,L)) return null; let S=sb?sb.S:null; if(!S){ S=tryf(()=>L.make()); if(!S||dangles(S)) return null; } const ctx=sb&&sb.first?{x:sb.x,first:sb.first,chain:[]}:{first:null,chain:[]};
+          mk:(q,c)=>{ const sb=mine(q,L); if(!sb&&again(c,L)) return null; /* the story's question is asked of what the law gives, never of the starting amount, even where both share a unit (a lever's load and effort are both newtons) */ if(sb&&!sb.last) return null; let S=sb?sb.S:null; if(!S){ S=tryf(()=>L.make()); if(!S||dangles(S)) return null; } const ctx=sb&&sb.first?{x:sb.x,first:sb.first,chain:[]}:{first:null,chain:[]};
             if(!fitsC(C,S,q,sb?sb.last:null,ctx)) return null; const m=tryf(C.make,S,q,ctx); if(!m) return null; const o=tryf(C.act,S,m,q); if(!o||!okv(o.v)||o.u!==out||!nice(o.v)||(qe(o.v,q.v)&&o.u===q.u)) return null;
             const p={ix:S.ix,K:m.K}; hide(p,'S',S); hide(p,'m',m); hide(p,'dealt',!sb); hide(p,'o',o); hide(p,'sub',null); return p; },
           say:p=>lead(p,C.ask(p.S,p.m)),
@@ -30806,7 +30806,7 @@ function trainWrongs(D){ const out=[]; /* a starting story told with steps of it
 const ENDN={'11·chem.warm':'the water the heat can warm','11·chem.bath':'the water the tank holds','16·logi.empty':'the time the pool takes to empty','16·logi.fill':'what the tank gains','16·logi.drain':'the time the pump takes','16·logi.tap':'what the tank gains','7·phys.coil':'the volts the coil gives','7·phys.dynamo':'the volts the coil gives','7·phys.volts':'the volts across the load','5·nav.secs':'the time'};
 function ends(D){ const c0=D.chain[0], c=D.chain[D.chain.length-1], s=c.s.say(c.p,c.in), m=/: (?:find|write) ([^:]*)$/.exec(s);
   const start=D.m.start||(c0.s.brings?c0.s.brings(c0.p):(D.q0.u==='plain numbers'?'the number '+say(D.q0):'the '+say(D.q0))), noun=c.s.inv?'the '+c.s.out:(ENDN[c.s.id]||(m&&!/^how /.test(m[1])?m[1].replace(/,? in [a-z ]+$/,''):'what the last step gives'));
-  return {start,end:c.o.u==='plain numbers'?'what the last step gives, a plain number':c.o.u==='judgements'?'the judgement the last step asks for':c.o.u==='fits'?'what the last step finds to fit':c.s.inv?noun:(n=>n.endsWith(' '+c.o.u)?n:n+(/^(?:on|at|per|of) /.test(c.o.u)?', ':', in ')+c.o.u)(noun.replace(/^its /,'the '))}; }
+  return {start,end:c.o.u==='plain numbers'?'what the last step gives, a plain number':c.o.u==='judgements'?'the judgement the last step asks for':c.o.u==='fits'?'what the last step finds to fit':c.s.inv?noun:(n=>n.endsWith(' '+c.o.u)?n:n+(/^(?:on|at|per|of|as) /.test(c.o.u)?', ':', in ')+c.o.u)(noun.replace(/^its /,'the '))}; }
 function endAsk(D){ const c=D.chain[D.chain.length-1]; if(ENDS[c.s.id]) return 'In the end, '+ENDS[c.s.id]; const s=c.s.say(c.p,c.in), m=/: (?:find|write) ([^:]*)$/.exec(s); if(!m){ const mq=/(?:: |, |\. )((?:how|what|which|where|when) [^:.?]*\?)$/i.exec(s); return mq?'In the end, '+mq[1].charAt(0).toLowerCase()+mq[1].slice(1):'What does the last step come to?'; } const x=m[1]; return /^how /.test(x)?'In the end, '+x+'?':'In the end, what is '+x+'?'; }
 function trainCard(P,used){ { const D=trainDeal(P,D=>trainWrongs(D).length>=(D.out.u==='judgements'?1:3)&&!(used&&used['ct:'+tag(D).join('.')])); if(!D) return null; const W=trainWrongs(D);
     const plain=w=>!(isInt(D.out.v)&&!isInt(w.q.v)), pk3=shuffle(W.filter(plain)).concat(shuffle(W.filter(w=>!plain(w)))).slice(0,3), right=say(D.out);
