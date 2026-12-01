@@ -12957,10 +12957,10 @@ L.push({id:'13h.fpslope',from:'fn',to:'fn',steps:()=>['13h'],
 /* links as given: put the function into an outer one, and the slope of one function against another */
 const OUT=[['3(u + u²)',u=>M(N(3),A(u,P(u,2)))],['1/u²',u=>P(u,-2)],['√(1 + u)',u=>P(A(N(1),u),Q(1,2))],['(1 + u)²',u=>P(A(N(1),u),2)],['1/√(1 + u)',u=>P(A(N(1),u),Q(-1,2))],['1/(3 + 4u)',u=>P(A(N(3),M(N(4),u)),-1)],['u⁵',u=>P(u,5)]];
 L.push({id:'9b.outer',from:'fn',to:'fn',steps:()=>['9b'],make:()=>({k:rnd(OUT.length)}),
-  say:(p,nm)=>'put '+nm+' into g(u) = '+OUT[p.k][0]+': write g('+nm+'(x))', act:(s,p)=>{ if(show(s.t).length>14) return null; const t=simp(OUT[p.k][1](s.t)); return fshort(t)?fnv(t):null; },
+  say:(p,nm)=>'put '+nm+' inside the outer function u ↦ '+OUT[p.k][0]+': put '+nm+'(x) in for u', /* not g(u): g also names results */ act:(s,p)=>{ if(show(s.t).length>14) return null; const t=simp(OUT[p.k][1](s.t)); return fshort(t)?fnv(t):null; },
   cite:()=>'the composite-is-a-function technique',
-  slips:(s,p)=>{ const t=sub(s.t,OUT[p.k][1](X)); return fshort(t)?[{why:'the order is turned: g is put into the function instead',t}]:[]; },
-  line:(o,p,nm)=>'putting '+nm+' into g(u) = '+OUT[p.k][0]+': '+show(o.t)});
+  slips:(s,p)=>{ const t=sub(s.t,OUT[p.k][1](X)); return fshort(t)?[{why:'the order is turned: the outer function is put inside instead',t}]:[]; },
+  line:(o,p,nm)=>'putting '+nm+' inside u ↦ '+OUT[p.k][0]+': '+show(o.t)});
 L.push({id:'13e.against',from:'fn',to:'fn',steps:U=>['13e',...Ust(U)],make:()=>({k:pick1([2,3])}),
   say:(p,nm)=>'with z = x'+sup(p.k)+', take the slope of '+nm+' against z', act:(s,p)=>{ const d=slope(s.t); const t=simp(M(d.t,P(M(N(p.k),P(X,p.k-1)),-1))); return fshort(t)?{k:'fn',t,U:new Set([...d.U,'chain'])}:null; },
   cite:()=>'the chain technique for slopes',
