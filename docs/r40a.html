@@ -48,6 +48,13 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 100 \cdot 1 + 91 = 191 @@ the instruction-number technique of 39j1, run backwards
 \htmlClass{new}{\text{LOAD } 91 \text{ is } 191} \quad \blacksquare @@ one line, one number
 </pre>
+  <p data-pid="d9395c">The table of seven words runs both ways. No two words share a digit, so a digit names one word, and an instruction number reads back as exactly one line.</p>
+  <pre class="lines" data-k="ember" data-label="this step: a number, as a line">
+392 = 3 \cdot 100 + 92 @@ the one split by 100 (4i7): d = 3, n = 92
+d = 3\allowbreak \text{: }\allowbreak \text{STORE } @@ the table, read from digit to word
+\htmlClass{new}{392}\allowbreak \htmlClass{new}{\text{is }}\allowbreak \htmlClass{new}{\text{STORE }}\allowbreak \htmlClass{new}{92} \quad \blacksquare @@ one number, one line
+</pre>
+  <p data-pid="5695a6">So writing in words loses nothing and adds nothing. The words are for the reader, and the machine still gets 392.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -68,6 +75,15 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \text{done: STOP} @@ cell 9: 000
 </pre>
   <p data-pid="4d2394">A label is not a line. It takes no cell. It names the address of the line it stands before.</p>
+  <p data-pid="80d01e">The names and labels are kept in a table, each beside its number. Each has one number, so the table is a function (9a) from names and labels to addresses.</p>
+  <pre class="lines" data-k="ember" data-label="this step: the table for 39j3’s program">
+\text{x }\allowbreak \mapsto 90\allowbreak \text{, }\allowbreak \text{count }\allowbreak \mapsto 91\allowbreak \text{, }\allowbreak \text{product }\allowbreak \mapsto 92\allowbreak \text{, }\allowbreak \text{one }\allowbreak \mapsto 93 @@ names: the writer chooses the cells
+\text{top }\allowbreak \mapsto 0 @@ a label: no line stands before top
+\text{done }\allowbreak \mapsto 9 @@ nine lines stand before done
+\text{JZ }\allowbreak \text{done }\allowbreak \text{is }\allowbreak 100 \cdot 5 + 9 = 509 @@ word-for-number (40a1), with done read from the table
+\htmlClass{new}{\text{JMP }}\allowbreak \htmlClass{new}{\text{top }}\allowbreak \htmlClass{new}{\text{is }}\allowbreak \htmlClass{new}{100 \cdot 6 + 0 = 600} \quad \blacksquare @@ the same, with top
+</pre>
+  <p data-pid="f513a0">A name’s number is chosen. A label’s number is counted. Whoever writes the program never needs to know that done is 9.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -81,6 +97,16 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="06cf92"><b>Turning words back into numbers takes two passes.</b> The first pass counts lines and gives each label the count of lines before it. The second pass replaces each word by its digit and each name or label by its number.</p>
   <p data-pid="45108b">Two-pass technique: <b>the first pass fixes one address for each label, and the second turns each line into one number; so the assembled program is fixed by the words, and it runs exactly as the numbers it names would.</b></p>
   <p data-pid="d02afc">Each line becomes one number by the word-for-number technique, and each label one address, because the count of lines before a place is one number. So the assembler is a function from lists of lines to lists of numbers (9a). It is a program too, and <a href="r39j.html">39j4</a> said a program may read another as data. This one reads a program and writes one.</p>
+  <p data-pid="1a56e4">Why two passes and not one? The line JZ done stands in cell 1, and done is not met until cell 9. One pass would reach the jump before it knew where the jump goes. So the first pass only counts, and the second writes.</p>
+  <pre class="lines" data-k="ember" data-label="this step: the two-pass technique">
+\text{pass }\allowbreak \text{1: }\allowbreak \text{a }\allowbreak \text{label }\allowbreak \mapsto\allowbreak \text{the }\allowbreak \text{count }\allowbreak \text{of }\allowbreak \text{lines }\allowbreak \text{before }\allowbreak \text{it } @@ one count, so one address
+\text{line }\allowbreak i\allowbreak \text{sits }\allowbreak \text{in }\allowbreak \text{cell }\allowbreak i @@ lines go into cells in order from cell 0, and i lines stand before line i
+\text{a }\allowbreak \text{jump }\allowbreak \text{to }\allowbreak \text{a }\allowbreak \text{label }\allowbreak \text{goes }\allowbreak \text{to }\allowbreak \text{the }\allowbreak \text{line }\allowbreak \text{the }\allowbreak \text{label }\allowbreak \text{stands }\allowbreak \text{before } @@ the label’s address is that line’s cell
+\text{pass }\allowbreak \text{2: }\allowbreak \text{word }\allowbreak \mapsto d\allowbreak \text{, }\allowbreak \text{name }\allowbreak \text{or }\allowbreak \text{label }\allowbreak \mapsto n\allowbreak \text{, }\allowbreak \text{line }\allowbreak \mapsto 100d + n @@ word-for-number (40a1), with the table of 40a2
+\text{the }\allowbreak \text{words }\allowbreak \text{fix }\allowbreak \text{one }\allowbreak \text{list }\allowbreak \text{of }\allowbreak \text{numbers } @@ each line gives one number
+\htmlClass{new}{\text{same }}\allowbreak \htmlClass{new}{\text{list, }}\allowbreak \htmlClass{new}{\text{same }}\allowbreak \htmlClass{new}{\text{run }} \quad \blacksquare @@ the fetch-run technique (39j2)
+</pre>
+  <p data-pid="93450d">Run it on the ten lines of 40a2. The first pass counts 0 to 9 and writes top = 0 and done = 9 in the table. The second pass writes 191, 509, 192, 290, 392, 191, 493, 391, 600, 000. That is 39j3’s program, cell for cell.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -93,6 +119,14 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <h2 class="sthead"><span class="stno">40a4</span>Moving a Line Moves No Label</h2>
   <p data-pid="af79dd">Put one new line near the top of 39j3’s program. In numbers, every jump to a cell past it must be found and changed by hand. In words, nothing is changed: run the assembler again, and the first pass hands every label its new address.</p>
   <p data-pid="398aea">That is the point of the names. A jump says where it goes by what is there, not by how far down it is, and the count is worked out each time.</p>
+  <p data-pid="840371">Say the product should start at 0 whatever cell 92 held before. Two new lines go in front of top, with zero a name for cell 94, which holds 0.</p>
+  <pre class="lines" data-k="ember" data-label="this step: two lines added, assembled again">
+\text{LOAD }\allowbreak \text{zero; }\allowbreak \text{STORE }\allowbreak \text{product } @@ the new lines, in cells 0 and 1: 194, 392
+\text{top }\allowbreak \mapsto 2\allowbreak \text{, }\allowbreak \text{done }\allowbreak \mapsto 11 @@ pass 1: two more lines stand before each label
+\text{JZ }\allowbreak \text{done }\allowbreak \text{is }\allowbreak 511\allowbreak \text{; }\allowbreak \text{JMP }\allowbreak \text{top }\allowbreak \text{is }\allowbreak 602 @@ pass 2: the same words, new numbers
+\htmlClass{new}{\text{no }}\allowbreak \htmlClass{new}{\text{word }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{old }}\allowbreak \htmlClass{new}{\text{ten }}\allowbreak \htmlClass{new}{\text{lines }}\allowbreak \htmlClass{new}{\text{changed }} \quad \blacksquare @@ only the counts did
+</pre>
+  <p data-pid="343332">In numbers, 509 had to become 511 and 600 had to become 602. A jump that is missed gives a program that still runs and gives a wrong answer without complaint. In words there is no jump to miss.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
