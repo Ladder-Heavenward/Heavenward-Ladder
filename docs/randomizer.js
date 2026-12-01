@@ -17630,8 +17630,8 @@ TW('2d.outin','givens from the outside in, goals from the inside out','given ∀
 TW('2e.inpart','in, and part of: the test','s = {1, …, '+HN+'}: is {1, 2} in s, or part of s?',n=>{ const z=WH(n,1,20); return z===null?null:z>=2?'part of s, and not in s':'neither in s nor part of s'; },
   [['in and part of are taken as one',n=>W(n)>=2?'in s, and part of s':'part of s, and in s'],['the list is taken to hold sets',n=>W(n)>=2?'in s, and not part of s':'in s, since 1 is'],['part of is taken to need every member',()=> 'neither: s has more members']],
   (n,o)=>'with s = {1, …, '+qs(n)+'}, in asks if {1, 2} is on the list; part of asks if its members all are: '+o);
-TW('2g.licence','the licence column, for sets','the set sameness A ∩ B = B ∩ A is used on a piece inside '+HN+' complements: may it be used, and which way?',n=>WH(n,0,9)===null?null:'yes, either way: a two-way sameness is licensed in every place',
-  [['complements are taken to bar it',()=> 'no: complements turn it about'],['the count is taken to matter',n=>ev(W(n))?'only one way, as the count is even':'only one way, as the count is odd'],['only the outside is taken as licensed',()=> 'only outside every complement']],
+TW('2g.licence','the licence column, for sets','the set sameness A ∩ B = B ∩ A is used on a piece that stands after '+HN+' ∖ marks, each inside the one before: may it be used, and which way?',n=>WH(n,0,9)===null?null:'yes, either way: a two-way sameness is licensed in every place',
+  [['a ∖ is taken to bar it',()=> 'no: a ∖ turns it about'],['the count is taken to matter',n=>ev(W(n))?'only one way, as the count is even':'only one way, as the count is odd'],['only the outside is taken as licensed',()=> 'only outside every ∖']],
   (n,o)=>'the set techniques inherit 1f’s licence column: '+o);
 T('2i.plus','the least-transitive technique','r = {(1, 2), (2, 3), …, ('+HN+' − 1, '+HN+')} on {1, …, '+HN+'}: how many pairs are in r⁺?',n=>{ const z=WH(n,2,30); return z===null?null:z*(z-1)/2; },
   [['r is taken as already transitive',n=>W(n)-1],['every pair is taken',n=>W(n)*W(n)],['each pair is counted both ways',n=>W(n)*(W(n)-1)]],
@@ -19521,7 +19521,7 @@ SL1('2g.leftover','set',(p,nm)=>'take the members of the set '+nm+' left over wh
   (o,p,nm,nx)=>fit('the members left over '+nx+' = '+nm+' ∖ '+sshow(p.t)+' = '+sshow(o.s),nx+' = '+nm+' ∖ '+sshow(p.t)+' = '+sshow(o.s),nx+': '+sshow(o.s)),s=>{ if(s.s.length<3) return null; const t=mate(s); return s.s.some(x=>!t.includes(x))?{t}:null; });
 SL1('2g.tip','set',(p,nm)=>'put the set '+nm+' in a family with '+sshow(p.a)+' and '+sshow(p.b)+', and tip the family out: write ⋃{'+nm+', '+sshow(p.a)+', '+sshow(p.b)+'}',(s,p)=>sv(s.s.concat(p.a,p.b)),'the merge-membership technique',
   (s,p)=>[{why:'only what is in every member of the family is kept',k:'set',s:s.s.filter(x=>p.a.includes(x)&&p.b.includes(x))},{why:'the last member of the family is left out',k:'set',s:uset(s.s.concat(p.a))},{why:'the set in hand is left out of its own family',k:'set',s:uset(p.a.concat(p.b))}],
-  (o,p,nm,nx)=>fit(nx+' = ⋃{'+nm+', '+sshow(p.a)+', '+sshow(p.b)+'} = '+sshow(o.s),nx+', the family tipped out: '+sshow(o.s)),s=>s.s.length<=5?{a:mate(s),b:uset([ri(1,14),ri(1,14)])}:null);
+  (o,p,nm,nx)=>fit(nx+' = ⋃{'+nm+', '+sshow(p.a)+', '+sshow(p.b)+'} = '+sshow(o.s),nx+': '+nm+', '+sshow(p.a)+' and '+sshow(p.b)+' tipped out: '+sshow(o.s),nx+', the family tipped out: '+sshow(o.s)),s=>s.s.length<=5?{a:mate(s),b:uset([ri(1,14),ri(1,14)])}:null);
 /* --- 2h: keep or drop (pools 2h.power, 2h.missing) --- */
 const subsets=a=>{ const out=[[]]; a.forEach(x=>out.slice().forEach(t=>out.push(t.concat([x])))); return out; };
 SL1('2h.missing','set',(p,nm)=>'take u, the three least members of '+nm+'; here are the subsets of u, one short: '+p.kept.map(sshow).join(', ')+'. Write the missing subset',(s,p)=>sv(p.gone),'keep or drop',
@@ -19533,7 +19533,7 @@ SL1('2h.withleast','num',(p,nm)=>'count the subsets of the set '+nm+' that keep 
 /* --- 2e: a set is known by its members (pool 2e.same) --- */
 SL1('2e.relist','num',(p,nm)=>'write the list of '+nm+' again in another order, with '+ms(p.x)+' on it twice: count the members of the set that list names',s=>numv(s.s.length),'the double-inclusion technique',
   s=>[{why:'the repeat is counted as a new member',v:Q(s.s.length+1)},{why:'the repeated member is dropped altogether',v:Q(s.s.length-1)},{why:'the set itself is counted as one of its members',v:Q(s.s.length+2)}].filter(w=>w.v.p>0).map(w=>Object.assign({k:'num'},w)),
-  (o,p,nm)=>'the list of '+nm+' in a new order with '+ms(p.x)+' twice names '+nm+' itself, of '+qs(o.v)+' members',s=>s.s.length>=2?{x:pick(s.s)}:null);
+  (o,p,nm)=>'the list of '+nm+' in a new order with '+ms(p.x)+' twice names '+nm+' itself, of '+qs(o.v)+(qs(o.v)==='1'?' member':' members'),s=>s.s.length>=2?{x:pick(s.s)}:null);
 /* --- 2f: a sift (pool 2f.sift) --- */
 SL1('2f.keep','set',(p,nm)=>'sift the set '+nm+': write {x ∈ '+nm+' : x is '+COND[p.c][0]+'}',(s,p)=>sv(s.s.filter(COND[p.c][1])),'the sift-is-part technique',
   (s,p)=>{ const pass=s.s.filter(COND[p.c][1]), out=[]; for(let x=1;x<=16&&!out.length;x++) if(!s.s.includes(x)&&COND[p.c][1](x)) out.push(x); return [{why:'the members that fail the condition are kept',k:'set',s:s.s.filter(x=>!COND[p.c][1](x))},{why:'the sift is taken to add '+(out.length?ms(out[0]):'a number')+', which passes the condition but is not in the set',k:'set',s:uset(pass.concat(out))},{why:'the set is given back unsifted',k:'set',s:s.s}]; },
