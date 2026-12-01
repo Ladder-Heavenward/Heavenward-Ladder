@@ -19862,7 +19862,7 @@ NL1('6a.gather','num',()=>'the line is x + n · x, with n '+YOU+'. Write x as x 
   (o,p,nm,nx,s)=>'x · 1 + '+qs(s.v)+' · x = (1 + '+qs(s.v)+') · x = '+qs(o.v)+' · x');
 NL1('6a.disguise','num',p=>'with n '+YOU+', write '+p.a+'/n + 1/n² as one fraction over n², multiplying the first by n/n, a free 1 in disguise: write the top',(s,p)=>{ const n=iv(s); return n===null||n<2||n>40?null:numv(p.a*n+1); },'the fractions-of-rationals technique',
   (s,p)=>{ const n=iv(s); return [nw('the tops are added as they stand, without the free n/n',p.a+1),nw('the 1 of 1/n² is dropped',p.a*n),nw('the top of 1/n² is multiplied by n as well',p.a*n+n)]; },
-  (o,p,nm,nx,s)=>p.a+'/'+qs(s.v)+' · '+qs(s.v)+'/'+qs(s.v)+' = '+(p.a*iv(s))+'/'+(iv(s)*iv(s))+', and '+(p.a*iv(s))+'/'+(iv(s)*iv(s))+' + 1/'+(iv(s)*iv(s))+' = '+qs(o.v)+'/'+(iv(s)*iv(s)),()=>({a:ri(1,5)}));
+  (o,p,nm,nx,s)=>p.a+'/'+qs(s.v)+' · '+qs(s.v)+'/'+qs(s.v)+' = '+(p.a*iv(s))+'/'+(iv(s)*iv(s))+', and '+(p.a*iv(s))+'/'+(iv(s)*iv(s))+' + 1/'+(iv(s)*iv(s))+' = '+qs(o.v)+'/'+(iv(s)*iv(s))+': the top is '+qs(o.v),()=>({a:ri(1,5)}));
 /* --- 6d: a support, counted by keep or drop (pool 6d.swaps) --- */
 NL1('6d.swaps','num',p=>'in the sock world a set has '+(p.a===1?'the first pair':'the first '+p.a+' pairs')+' as its support. A swap may touch any of the first n pairs, with n '+YOU+'. Count the swaps of those n pairs that surely leave the set in place',(s,p)=>{ const n=iv(s); return n===null||n<=p.a||n-p.a>10?null:numv(2**(n-p.a)); },'keep or drop',
   (s,p)=>{ const n=iv(s); return [nw('every swap of the n pairs is counted, the support forgotten',2**n),nw('the swaps of the support are counted instead',2**p.a),nw('the pairs off the support are counted, not the swaps',n-p.a)]; },
