@@ -14297,8 +14297,8 @@ SL('7c.search','num',['7c'],(p,nm)=>'search the set '+nm+' member by member: cou
 SL('7e.split','set',['7e'],(p,nm)=>'split the set '+nm+' by '+sshow(p.t)+' and keep the part outside it',(s,p)=>sv(s.s.filter(x=>!p.t.includes(x))),'the splits-by-any-set technique',
   (s,p)=>[{why:'the part inside is kept instead',k:'set',s:s.s.filter(x=>p.t.includes(x))},{why:'the other set is taken away the wrong way round',k:'set',s:p.t.filter(x=>!s.s.includes(x))}].filter(w=>sshow(w.s)!==sshow(s.s.filter(x=>!p.t.includes(x)))),
   (o,p,nm,nx)=>fit('the part outside: '+nx+' = '+nm+' ∖ '+sshow(p.t)+' = '+sshow(o.s),nx+' = '+nm+' ∖ '+sshow(p.t)+' = '+sshow(o.s),'the part of '+nm+' outside: '+sshow(o.s)),()=>({t:tset()}));
-SL('6e.place','num',['6e'],(p,nm)=>'line the members of '+nm+' up from least to greatest: which place does '+ms(p.x)+' take?',(s,p)=>{ const i=s.s.indexOf(p.x); return i<0?null:num(i+1); },'the finite-order technique',
-  (s,p)=>{ const i=s.s.indexOf(p.x); if(i<0) return []; return [{why:'the places are counted from the greatest down',v:Q(s.s.length-i)},{why:'the places are counted from 0',v:Q(i)}].filter(w=>w.v.p!==i+1); },
+SL('6e.place','num',['6e'],(p,nm)=>'line the members of '+nm+' up from least to greatest, at places 0, 1, 2, and on, as a matching with a number places them: which place does '+ms(p.x)+' take?',(s,p)=>{ const i=s.s.indexOf(p.x); return i<0?null:num(i); },'the finite-order technique',
+  (s,p)=>{ const i=s.s.indexOf(p.x); if(i<0) return []; return [{why:'the places are counted from the greatest down',v:Q(s.s.length-1-i)},{why:'the places are counted from 1, not from 0',v:Q(i+1)}].filter(w=>w.v.p!==i); },
   (o,p,nm)=>'lined up least first, '+ms(p.x)+' is in place '+qs(o.v)+' of '+nm,cur=>cur&&cur.s&&cur.s.length>=2?{x:pick(cur.s)}:null);
 /* --- number to set --- */
 const NS=(id,steps,say,act,cite,slips,line)=>L.push({id,from:'num',to:'set',steps:()=>steps,say,act,cite:()=>cite,slips,line});
