@@ -31772,6 +31772,8 @@ if(W2){ const {X,own,LAWS,at,qq,num:wn}=W2;
     [C('times',X({u:'yu',k:Q(3,2),ask:()=>'what is its energy head, depth plus v²/2g?',ln:()=>'energy head, 3/2 of the depth',
       w:['the depth is divided by 3/2','3/2 is added'],xs:(S,p,q)=>[N('the speed head is left out',q.v),N('the speed head is taken as the depth',qm(q.v,Q(2)))]},own('20·eng2','the least-energy depth technique')))]);
 }
+/* the links above came after the step lists were set (line 27240), so they had none and no deal ever opened them: give them theirs */
+L.forEach(l=>{ if(!l.steps0) l.steps0=()=>{ try{ const s=l.steps(new Set()); return s&&s.length?s:[l.id.split('.')[0]]; }catch(e){ return [l.id.split('.')[0]]; } }; });
 })();
 /* ===== end of gap2 chains ===== */
 
