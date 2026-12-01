@@ -14161,7 +14161,7 @@ L.push({id:'4e.opening',from:'st',to:'word',steps:()=>['4e'],say:(p,nm)=>'take '
 /* --- number to statement --- */
 const isPrime=n=>{ if(n<2) return false; for(let d=2;d*d<=n;d++) if(n%d===0) return false; return true; };
 const lit=(x,yes)=>yes?{v:x}:{o:'¬',a:{v:x}};
-L.push({id:'4j.evenprime',from:'num',to:'st',steps:()=>['4j'],say:()=>'let P say “'+YOU+' is even” and Q say “it is prime”; write P or ¬P, and Q or ¬Q, joined by and',
+L.push({id:'4j.evenprime',from:'num',to:'st',steps:()=>['4j'],say:()=>'let P say “'+YOU+' is even” and Q say “it is prime”; write whichever of P and ¬P is so, and whichever of Q and ¬Q is so, joined by and',
   act:s=>{ const n=iv(s); if(n===null||n<1||n>999) return null; return st({o:'∧',a:lit('P',n%2===0),b:lit('Q',isPrime(n))}); },cite:()=>'the even-or-odd technique',
   slips:s=>{ const n=iv(s); if(n===null||n<1) return []; const E=n%2===0, Pr=isPrime(n), out=[];
     if(n===1) out.push({why:'1 is taken as prime',k:'st',t:{o:'∧',a:lit('P',E),b:lit('Q',true)}});
@@ -14306,7 +14306,7 @@ L.push({id:'5i.zeros',from:'fn',to:'set',steps:()=>['5i','5k'],poly:true,say:(p,
 /* ---------- numbers: the floor 1 steps not yet linked ---------- */
 const NL=(id,steps,say,act,cite,slips,line,make)=>L.push({id,from:'num',to:'num',steps:()=>steps,say:typeof say==='function'?say:()=>say,act,cite:()=>cite,slips,line,make});
 const W=(n,lo,hi)=>n!==null&&n>=lo&&n<=hi;
-NL('3·comp.loop',['3·comp'],p=>'start a loop at '+YOU+', each pass taking x to the remainder of x² + 1 on dividing by '+p.k+': count the values before one comes back',(s,p)=>{ const n=iv(s); if(!W(n,0,99)) return null; const seen=[]; let x=n%p.k; while(!seen.includes(x)){ seen.push(x); x=(x*x+1)%p.k; } return num(seen.length); },'the back-again technique',
+NL('3·comp.loop',['3·comp'],p=>'start a loop at '+YOU+', each pass taking x to the remainder of x² + 1 on dividing by '+p.k+': count the values before one comes back',(s,p)=>{ const n=iv(s); if(!W(n,0,99)||n>=p.k) return null; /* the start is below the divisor, so the loop's first value is the number in hand as it stands */ const seen=[]; let x=n%p.k; while(!seen.includes(x)){ seen.push(x); x=(x*x+1)%p.k; } return num(seen.length); },'the back-again technique',
   (s,p)=>{ const n=iv(s); if(!W(n,0,99)) return []; const seen=[]; let x=n%p.k; while(!seen.includes(x)){ seen.push(x); x=(x*x+1)%p.k; } const sq=[]; let y=n%p.k; while(!sq.includes(y)){ sq.push(y); y=(y*y)%p.k; }
     return [{why:'the value that comes back is counted a second time',v:Q(seen.length+1)},{why:'the start is left out of the count',v:Q(seen.length-1)},{why:'each pass squares but does not add 1',v:Q(sq.length)}].filter(w=>w.v.p!==seen.length); },
   (o,p,nm,nx,s)=>fit('from '+(iv(s)%p.k)+', x → x² + 1 (mod '+p.k+'): '+qs(o.v)+' value'+(qe(o.v,Q(1))?'':'s')+' before a repeat',qs(o.v)+' value'+(qe(o.v,Q(1))?'':'s')+' before one comes back (mod '+p.k+')'),()=>({k:pick([7,9,11,13])}));
@@ -14385,7 +14385,7 @@ NL('7·phys.parallel',['7·phys'],p=>'take '+YOU+' as a resistance in ohms and p
 NL('7·crypt.cheat',['7·crypt'],'a cheat faces as many rounds as '+YOU+', each passed by chance one time in two: what is her chance of passing them all?',s=>{ const n=iv(s); return W(n,1,10)?num(Q(1,1<<n)):null; },"the cheat's-chance technique",
   s=>{ const n=iv(s); if(!W(n,1,10)) return []; return [{why:'the halves are added instead of multiplied',v:Q(n,2)},{why:'the chance is taken as 1 in twice the rounds',v:Q(1,2*n)}].filter(w=>!qe(w.v,Q(1,1<<n))); },(o,p,nm,nx,s)=>'her chance over '+iv(s)+' round'+(iv(s)===1?'':'s')+': (1/2)'+sup(iv(s))+' = '+qs(o.v));
 /* 2k: every and some, read on a listed set; a some-not is the denial of an every */
-L.push({id:'2k.everysome',from:'set',to:'st',steps:()=>['2k','2c'],say:(p,nm)=>'let P say “every member of '+nm+' is even” and Q say “some member of '+nm+' is prime”; write P or ¬P, and Q or ¬Q, joined by and',
+L.push({id:'2k.everysome',from:'set',to:'st',steps:()=>['2k','2c'],say:(p,nm)=>'let P say “every member of '+nm+' is even” and Q say “some member of '+nm+' is prime”; write whichever of P and ¬P is so, and whichever of Q and ¬Q is so, joined by and',
   act:s=>s.s.length?st({o:'∧',a:lit('P',s.s.every(x=>x%2===0)),b:lit('Q',s.s.some(isPrime))}):null,cite:()=>'the crossing links',
   slips:s=>{ if(!s.s.length) return []; const E=s.s.every(x=>x%2===0), Sm=s.s.some(isPrime), anyE=s.s.some(x=>x%2===0), allP=s.s.every(isPrime), out=[];
     if(anyE!==E) out.push({why:'the every is read as a some: one even member is taken to settle it',k:'st',t:{o:'∧',a:lit('P',anyE),b:lit('Q',Sm)}});
@@ -20632,13 +20632,13 @@ Object.keys(E).forEach(step=>QP.push({id:step+'.claims.proof',step,mode:'proof',
    written as its contrapositive, a not over an and/or is carried inside. The technique's name is withheld; the other three choices are
    techniques of the same step, then of the same rung. ===== */
 (function(){
-const CLS=['jkmnpqrst','fgh','bcuvwxyz','BDEFGHJKLMPSTUVWXY'], isP=c=>c>=0xE000&&c<0xE100;
+const CLS=['jkmnpqrst','fgh','bcuvwxyz','BDEFGHJKLMPTUVWXY'], isP= /* S is left out: from 3c on it is the next-one mark, S(n), and a renamed proof must not write V(q) for it */ c=>c>=0xE000&&c<0xE100;
 const other=c=>c===c.toLowerCase()?c.toUpperCase():c.toLowerCase();
 CH.footVary=function(p){ const ren=p[5], fix=p[6], mp={};
   CLS.forEach(cl=>{ const mine=[...ren].filter(c=>cl.includes(c)); if(!mine.length) return;
     const cand=shuffle([...cl].filter(c=>mine.includes(c)||(!fix.includes(c)&&!fix.includes(other(c))&&!ren.includes(other(c)))));
     mine.forEach((c,i)=>{ mp[c]=cand[i]; }); });
-  const sub=s=>{ let o=''; for(let i=0;i<s.length;i++){ const c=s.charCodeAt(i); o+=isP(c)?mp[String.fromCharCode(c-0xE000)]:s[i]; } return o; };
+  const sub=s=>{ let o=''; for(let i=0;i<s.length;i++){ const c=s.charCodeAt(i); o+=isP(c)?(mp[String.fromCharCode(c-0xE000)]||String.fromCharCode(c-0xE000)):s[i]; } return o; };
   const pickv=[]; const rows=p[4].map(([vs,cite])=>{ const k=vs.length>1&&Math.random()<0.6?1+rnd(vs.length-1):0; pickv.push(k); return [sub(vs[k]),sub(cite)]; });
   return {rows,key:pickv.join('')+'|'+Object.keys(mp).map(c=>c+mp[c]).join('')}; };
 CH.footInit=function(){ const F=window.LADDER_FOOTPROOFS; if(CH.footDone||!F) return; CH.footDone=true;
