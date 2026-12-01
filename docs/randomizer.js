@@ -14059,7 +14059,7 @@ const PAD=/^(again|absorb|units|notnot)$/, cc=s=>(s.match(/[⊤⊥]/g)||[]).leng
 const okRw=(a,b,id)=>{ const A=SH(a), B=SH(b); if(B.length>33||B.indexOf('¬¬¬')>=0) return false; if(B.length>A.length&&PAD.test(id)) return false;
   if(cc(B)>cc(A)&&!/^(clash|eitherway)$/.test(id)) return false; if(cc(B)>cc(A)&&B.length>A.length) return false; return B.length<=A.length+13; };
 const rwOf=(t,R)=>trew(t,R.rule).filter(r=>okRw(t,r.t,R.id));
-L.push({id:'1f.rw',from:'st',to:'st',steps:()=>['1f'],make:cur=>{ for(const R of shuffle(rules().slice())){ const rs=rwOf(cur.t,R); if(rs.length===1) return {r:R.id}; } return null; },
+L.push({id:'1f.rw',from:'st',to:'st',steps:()=>['1f'],make:cur=>{ for(const R of shuffle(rules().slice())){ const rs=rwOf(cur.t,R); if(rs.length===1&&trew(cur.t,R.rule).length===1) return {r:R.id}; } return null; },
   say:(p,nm)=>'rewrite '+nm+' by '+rules().find(R=>R.id===p.r).name+', in the one place it fits', act:(s,p)=>{ const rs=rwOf(s.t,rules().find(R=>R.id===p.r)); return rs.length?st(rs[0].t):null; },
   cite:(o,p)=>rules().find(R=>R.id===p.r).name,
   slips:(s,p)=>{ const rs=rwOf(s.t,rules().find(R=>R.id===p.r)); if(!rs.length) return []; return stSlips(rs[0].t).slice(0,3).map(w=>({why:'in the rewrite '+w.why,k:'st',t:w.t})); },
@@ -19794,10 +19794,10 @@ NL1('1·comp.settings','num',()=>'a machine has '+YOU+' switches. A hunt for a b
   (o,p,nm,nx,s)=>'each new switch doubles the settings: 2 taken '+qs(s.v)+' times, '+qs(o.v));
 NL1('1·comp.fewest','num',()=>YOU+' things must be told apart by rows of switches, no two alike. Write the fewest switches a row needs',s=>{ const n=nIn(s,3,900); return n===null?null:numv(need(n)); },'hunt for the bad row',
   s=>{ const N=iv(s), n=need(N); return [nw('one switch too few: its settings run out before the things do',n-1),nw('a switch is added that is not needed',n+1),nw('a switch is given to each pair of things',Math.ceil(N/2)),nw('a switch is given to each thing',N)]; },
-  (o,p,nm,nx,s)=>(iv(o)-1)+' switches give only '+pw(iv(o)-1)+' settings, too few for '+qs(s.v)+'; '+qs(o.v)+' give '+pw(iv(o))+', enough');
+  (o,p,nm,nx,s)=>(iv(o)-1===1?'1 switch gives only ':(iv(o)-1)+' switches give only ')+pw(iv(o)-1)+' settings, too few for '+qs(s.v)+'; '+qs(o.v)+' give '+pw(iv(o))+', enough');
 NL1('1·comp.spare','num',()=>YOU+' things are told apart by the fewest switches that will do. Count the settings left over',s=>{ const n=nIn(s,3,200); return n===null?null:numv(pw(need(n))-n); },'hunt for the bad row',
   s=>{ const N=iv(s), n=need(N); return [nw('one switch too many is used',pw(n+1)-N),nw('the settings are counted, not the ones left over',pw(n)),nw('the things are counted, not the settings left over',N),nw('the settings are taken to fit exactly',0)]; },
-  (o,p,nm,nx,s)=>need(iv(s))+' switches give '+pw(need(iv(s)))+' settings; '+pw(need(iv(s)))+' − '+qs(s.v)+' = '+qs(o.v)+' are left over');
+  (o,p,nm,nx,s)=>need(iv(s))+' switches give '+pw(need(iv(s)))+' settings; '+pw(need(iv(s)))+' − '+qs(s.v)+' = '+qs(o.v)+(iv(o)===1?' is':' are')+' left over');
 /* gridsheat owed: annex 27·comp and 28·chem links (2026-11-20) */
 NL1('27·comp.area','num',p=>'a shape of area '+YOU+' is moved by the grid ['+p.a+' '+p.b+'; '+p.c+' '+p.d+']. Write the area of the moved shape',(s,p)=>numv(iv(s)*Math.abs(p.a*p.d-p.b*p.c)),'the area-factor technique',
   (s,p)=>{ const n=iv(s), det=p.a*p.d-p.b*p.c; return [nw('the two products are added, not taken apart',n*Math.abs(p.a*p.d+p.b*p.c)),nw('only the product of the corner entries is used',n*Math.abs(p.a*p.d)),nw('the grid is taken to keep area',n),nw('the determinant’s size is added to the area',n+Math.abs(det)),nw('the determinant’s sign is kept on the area',n*det)].filter(w=>w.v.p>0); },
