@@ -17645,7 +17645,7 @@ T('2j.onecond','a condition fixes at most one set','c holds x exactly when x is 
 
 /* rung 3 */
 TW('3b.box','necessarily and possibly','P holds in '+HN+' of 6 worlds: which of □P and ◇P are so?',n=>{ const z=WH(n,0,6); return z===null?null:z===6?'□P and ◇P':z>0?'◇P, and not □P':'neither □P nor ◇P'; },
-  [['□ and ◇ are swapped',n=>W(n)===6?'◇P, and not □P':W(n)>0?'□P, and not ◇P':'□P, and not ◇P'],['one world is taken as enough for both',n=>W(n)>0&&W(n)<6?'□P and ◇P':'◇P, and not □P'],['every world is taken to be needed for both',n=>W(n)===6?'neither □P nor ◇P':'neither □P nor ◇P, as some world fails']],
+  [['□ and ◇ are swapped',n=>W(n)===6?'◇P, and not □P':W(n)>0?'□P, and not ◇P':'□P, and not ◇P'],['one world is taken as enough for both',n=>W(n)>0&&W(n)<6?'□P and ◇P':'◇P, and not □P'],['every world is taken to be needed for both',n=>W(n)===6?'neither □P nor ◇P':W(n)===0?'□P and ◇P':'neither □P nor ◇P, as some world fails']],
   (n,o)=>o);
 T('3b.notposs','necessary gives not possibly not','P is necessary across '+HN+' worlds: in how many of them is ¬P?',n=>WH(n,1,20)===null?null:0,
   [['one world is taken as an exception',()=>1],['¬P is taken to hold where P does',n=>W(n)],['all but one are taken',n=>W(n)>1?W(n)-1:null]],
