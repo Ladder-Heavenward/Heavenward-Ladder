@@ -4594,7 +4594,7 @@ const pset=f=>{ const S=new Set(); String(f||'').replace(/points="([^"]*)"/g,(m,
 const near=(a,b)=>{ if(a.size<20||b.size<20) return false; let c=0; for(const x of a) if(b.has(x)) c++; return c/Math.max(a.size,b.size)>0.92; }; /* two curves that cover the same cells look the same, whatever their equations */
 const TWIDE=['knotsign','knotpokes','knotname','knotalt','knotcolours','knotprime','succ','colourmix','bestroute','cheaptree','jumps','shells','cantor','pitch','loggraph']; /* fine marks (crossings, hollow dots, small letters and weights): one picture to a row (Andrew 14:54Z) */
 const tcard=k=>{ let d=null; try{ d=k.make.call(k); }catch(e){ return null; } if(!d||!d.fig) return null; d.__sk=skel(d.ask); d.__nu=nums(d.ask); d.__vk=vkey(d.fig); d.__ps=pset(d.fig); d.__rk=d.__vk.replace(/points="[^"]*"/g,''); return d; };
-const trk=r=>{ const p=String(r).split(/\s+\/\s+/); return p.length===2?p.sort().join(' / '):String(r); }; /* an answer that is a pair is the same pair in either order */
+const trk=r=>{ const t=String(r); if(/^[PQR¬∧∨()\s]+$/.test(t)&&/[PQR]/.test(t)){ try{ return 'tt:'+G.col(G.tp(t),['P','Q','R']).join(''); }catch(e){} } /* two statements with the same table are one answer: R ∨ P and P ∨ R */ const p=t.split(/\s+\/\s+/); return p.length===2?p.sort().join(' / '):t; }; /* an answer that is a pair is the same pair in either order */
 const tsibs=(L,c)=>{ const sib=[], seen=new Set([trk(c.right)]), seenF=new Set([c.__vk]); for(const d of sh(L)){ if(sib.length>=3) break; if(d===c||d.__sk!==c.__sk||seen.has(trk(d.right))||seenF.has(d.__vk)||[c,...sib].some(x=>x.__rk===d.__rk&&near(x.__ps,d.__ps))) continue; if(d.ask!==c.ask&&d.__nu===c.__nu) continue; seen.add(trk(d.right)); seenF.add(d.__vk); sib.push(d); } return sib; }; /* Andrew 14:54Z: no two of the four pictures may look the same */
 function turnMake(k){ return function(){
   let L=TLIB[k.id]; const grow=n=>{ for(let i=0;i<n&&L.length<TCAP;i++){ const d=tcard(k); if(d) L.push(d); } };
@@ -16855,6 +16855,28 @@ T('5h.clear','clearing fractions from an equation',p=>'solve x/'+p.a+' + x/'+p.b
 T('5i.pow','powers of a rational',p=>'raise '+HN+' to the power '+p.k,(n,p)=>{ const r=qpw(n,p.k); return r; },
   [['the power is read as times',(n,p)=>qm(n,F(p.k))],['one factor too few is taken',(n,p)=>qpw(n,p.k-1)],['only the top is raised',(n,p)=>Q(Math.pow(n.p,p.k),n.q)]],
   (n,o,p)=>par(n)+SUP(p.k)+' = '+qs(o),()=>({k:ri(2,3)}));
+/* 5i factoring and expanding, asked of the number in hand (2026-12-01: the 5i pool had no card that expands to a coefficient, factors, or factors to solve) */
+T('5i.middle','the sum-and-product technique',p=>'expand (x + '+HN+')(x + '+p.k+') by the grid and collect the like terms: give the coefficient of x',(n,p)=>{ const z=WH(n,1,40); return z===null?null:z+p.k; },
+  [['the number cell is given, not the middle cells',(n,p)=>W(n)*p.k],['one middle cell is left out',n=>W(n)],['the other middle cell is left out',(n,p)=>p.k]],
+  (n,o,p)=>'the middle cells are '+qs(n)+'x and '+p.k+'x, and '+qs(n)+'x + '+p.k+'x = '+qs(o)+'x',()=>({k:ri(2,9)}));
+T('5i.numterm','the sum-and-product technique',p=>'expand (x + '+HN+')(x + '+p.k+') by the grid: give the term with no x in it',(n,p)=>{ const z=WH(n,1,40); return z===null?null:z*p.k; },
+  [['the two numbers are added, as for the middle term',(n,p)=>W(n)+p.k],['only one of the two numbers is kept',n=>W(n)],['the number cell is doubled, like a middle cell',(n,p)=>2*W(n)*p.k]],
+  (n,o,p)=>'the number cell is '+qs(n)+' · '+p.k+' = '+qs(o),()=>({k:ri(2,9)}));
+T('5i.other','the sum-and-product technique',p=>'the sum x² + '+p.s+'x + q is factored as (x + '+HN+')(x + n), with n a whole number: find n',(n,p)=>{ const z=WH(n,1,p.s-1); return z===null?null:p.s-z; },
+  [['the middle coefficient is taken as the product',(n,p)=>p.s%W(n)===0?p.s/W(n):null],['the two are added, not one taken from the other',(n,p)=>p.s+W(n)],['the middle coefficient itself is given',(n,p)=>p.s]],
+  (n,o,p)=>'the two numbers add to the middle coefficient: '+qs(n)+' + n = '+p.s+', so n = '+qs(o),()=>({s:ri(12,60)}));
+T('5i.headsq','the difference-of-squares technique',p=>'work ('+p.t+' + '+HN+')('+p.t+' − '+HN+') as a difference of squares',(n,p)=>{ const z=WH(n,1,9); return z===null?null:p.t*p.t-z*z; },
+  [['the squares are added',(n,p)=>p.t*p.t+W(n)*W(n)],['the lesser number is not squared',(n,p)=>p.t*p.t-W(n)],['the middle cells are kept, as for a square',(n,p)=>p.t*p.t-2*p.t*W(n)+W(n)*W(n)]],
+  (n,o,p)=>'('+p.t+' + '+qs(n)+')('+p.t+' − '+qs(n)+') = '+p.t+'² − '+qs(n)+'² = '+p.t*p.t+' − '+W(n)*W(n)+' = '+qs(o),()=>({t:pick([20,30,40,50,100])}));
+TW('5i.facdiff','the difference-of-squares technique','factor x² − ('+HN+')²',n=>{ const z=WH(n,1,40); return z===null?null:'(x + '+z+')(x − '+z+')'; },
+  [['it is taken for the square of a difference',n=>'(x − '+W(n)+')²'],['it is taken for the square of a sum',n=>'(x + '+W(n)+')²'],['x is brought out, though the number term has no x',n=>'x(x − '+W(n)*W(n)+')']],
+  (n,o)=>'x² − '+W(n)*W(n)+' is a square less a square, so it is '+o);
+TW('5i.facsq','the square-of-a-sum technique','factor x² + (2 · '+HN+')x + ('+HN+')²',n=>{ const z=WH(n,2,40); return z===null?null:'(x + '+z+')²'; },
+  [['it is taken for a difference of squares',n=>'(x + '+W(n)+')(x − '+W(n)+')'],['the middle coefficient is squared whole',n=>'(x + '+2*W(n)+')²'],['the last term is put in the bracket unrooted',n=>'(x + '+W(n)*W(n)+')²']],
+  (n,o)=>'the ends are squares, x² and '+W(n)+'², and the middle is twice their product, 2 · '+W(n)+' · x, so it is '+o);
+TW('5i.solve','the zero-product technique',p=>'solve (x − '+HN+')(x + '+p.k+') = 0 and give the solution set',(n,p)=>{ const z=WH(n,1,40); return z===null?null:'{−'+p.k+', '+z+'}'; },
+  [['the sign in the second factor is kept',(n,p)=>W(n)===p.k?null:'{'+Math.min(W(n),p.k)+', '+Math.max(W(n),p.k)+'}'],['both signs are turned',(n,p)=>'{−'+W(n)+', '+p.k+'}'],['only the first factor is set to 0',n=>'{'+W(n)+'}'],['the number terms are multiplied instead',(n,p)=>'{−'+W(n)*p.k+'}']],
+  (n,o,p)=>'x − '+qs(n)+' = 0 or x + '+p.k+' = 0, so the solution set is '+o,()=>({k:ri(1,9)}));
 T('5j.inverse','direct and inverse proportion',p=>'y is inversely proportional to x, and y = '+HN+' when x = '+p.a+': find y when x = '+p.b,(n,p)=>qm(n,Q(p.a,p.b)),
   [['y is taken as directly proportional',(n,p)=>qm(n,Q(p.b,p.a))],['y is taken as not changing',n=>n],['the change in x is added to y',(n,p)=>qa(n,F(p.b-p.a))]],
   (n,o,p)=>'xy = '+p.a+' · '+par(n)+', so y = '+qs(qm(n,F(p.a)))+' ÷ '+p.b+' = '+qs(o),()=>{ const a=ri(2,6); let b=ri(2,8); if(b===a) b++; return {a,b}; });
