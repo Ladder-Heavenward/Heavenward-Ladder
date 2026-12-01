@@ -16595,7 +16595,7 @@ const mkS=(sl,k)=>(s,p)=>sl.map(([why,g])=>{ let v=null; try{ v=g(s.v,p); }catch
 const T=(id,cite,say,f,sl,line,make,extra)=>L.push(Object.assign({id,from:'num',to:'num',steps:()=>[id.split('.')[0]],say:typeof say==='function'?say:()=>say,
   act:(s,p)=>{ const r=f(s.v,p); return r==null?null:num(F(r)); },cite:()=>cite,slips:mkS(sl,'num'),line:(o,p,nm,nx,s)=>line(s.v,o.v,p),make},extra||{}));
 const TW=(id,cite,say,f,sl,line,make,extra)=>L.push(Object.assign({id,from:'num',to:'word',steps:()=>[id.split('.')[0]],say:typeof say==='function'?say:()=>say,
-  act:(s,p)=>{ const r=f(s.v,p); return r==null?null:{k:'word',s:String(r)}; },cite:()=>cite,slips:mkS(sl,'word'),line:(o,p,nm,nx,s)=>line(s.v,o.s,p),make},extra||{}));
+  act:(s,p)=>{ const r=f(s.v,p); return r==null?null:{k:'word',s:String(r)}; },cite:()=>cite,slips:mkS(sl,'word'),line:(o,p,nm,nx,s)=>{ const t=line(s.v,o.s,p); /* a line that is only the answer also says what was asked */ return t===o.s?(typeof say==='function'?say(p):say).split(HN).join(qs(s.v))+' '+t:t; },make},extra||{}));
 const k9=()=>({k:nz(-9,9)}), kp=()=>({k:ri(2,9)}), kab=()=>({a:nz(-6,6),b:nz(-6,6)}), fq=()=>{ const b=ri(2,6); let a=nz(-7,7); if(a%b===0) a+=1; return {a,b,r:Q(a,b)}; };
 const sgnW=v=>qz(v)?'zero':v.p>0?'positive':'negative', cmpW=(a,b)=>{ const c=qc(a,b); return c<0?'less':c>0?'greater':'equal'; };
 const OTH=(w,all)=>all.filter(x=>x!==w), m=x=>qs(Q(x));
@@ -16800,7 +16800,7 @@ const mkS=(sl,k)=>(s,p)=>sl.map(([why,g])=>{ let v=null; try{ v=g(s.v,p); }catch
 const T=(id,cite,say,f,sl,line,make,extra)=>L.push(Object.assign({id,from:'num',to:'num',steps:()=>[id.split('.')[0]],say:typeof say==='function'?say:()=>say,
   act:(s,p)=>{ const r=f(s.v,p); return r==null?null:num(F(r)); },cite:()=>cite,slips:mkS(sl,'num'),line:(o,p,nm,nx,s)=>line(s.v,o.v,p),make},extra||{}));
 const TW=(id,cite,say,f,sl,line,make,extra)=>L.push(Object.assign({id,from:'num',to:'word',steps:()=>[id.split('.')[0]],say:typeof say==='function'?say:()=>say,
-  act:(s,p)=>{ const r=f(s.v,p); return r==null?null:{k:'word',s:String(r)}; },cite:()=>cite,slips:mkS(sl,'word'),line:(o,p,nm,nx,s)=>line(s.v,o.s,p),make},extra||{}));
+  act:(s,p)=>{ const r=f(s.v,p); return r==null?null:{k:'word',s:String(r)}; },cite:()=>cite,slips:mkS(sl,'word'),line:(o,p,nm,nx,s)=>{ const t=line(s.v,o.s,p); /* a line that is only the answer also says what was asked */ return t===o.s?(typeof say==='function'?say(p):say).split(HN).join(qs(s.v))+' '+t:t; },make},extra||{}));
 const k9=()=>({k:nz(-9,9)}), kp=()=>({k:ri(2,9)}), kab=()=>({a:nz(-6,6),b:nz(-6,6)}), fq=()=>{ const b=ri(2,6); let a=nz(-7,7); if(a%b===0) a+=1; return {a,b,r:Q(a,b)}; };
 const sgnW=v=>qz(v)?'zero':v.p>0?'positive':'negative', cmpW=(a,b)=>{ const c=qc(a,b); return c<0?'less':c>0?'greater':'equal'; };
 const OTH=(w,all)=>all.filter(x=>x!==w), m=x=>qs(Q(x));
@@ -17010,7 +17010,7 @@ const mkS=(sl,k)=>(s,p)=>sl.map(([why,g])=>{ let v=null; try{ v=g(s.v,p); }catch
 const T=(id,cite,say,f,sl,line,make,extra)=>L.push(Object.assign({id,from:'num',to:'num',steps:()=>[id.split('.')[0]],say:typeof say==='function'?say:()=>say,
   act:(s,p)=>{ const r=f(s.v,p); return r==null?null:num(F(r)); },cite:()=>cite,slips:mkS(sl,'num'),line:(o,p,nm,nx,s)=>line(s.v,o.v,p),make},extra||{}));
 const TW=(id,cite,say,f,sl,line,make,extra)=>L.push(Object.assign({id,from:'num',to:'word',steps:()=>[id.split('.')[0]],say:typeof say==='function'?say:()=>say,
-  act:(s,p)=>{ const r=f(s.v,p); return r==null?null:{k:'word',s:String(r)}; },cite:()=>cite,slips:mkS(sl,'word'),line:(o,p,nm,nx,s)=>line(s.v,o.s,p),make},extra||{}));
+  act:(s,p)=>{ const r=f(s.v,p); return r==null?null:{k:'word',s:String(r)}; },cite:()=>cite,slips:mkS(sl,'word'),line:(o,p,nm,nx,s)=>{ const t=line(s.v,o.s,p); /* a line that is only the answer also says what was asked */ return t===o.s?(typeof say==='function'?say(p):say).split(HN).join(qs(s.v))+' '+t:t; },make},extra||{}));
 const k9=()=>({k:nz(-9,9)}), kp=()=>({k:ri(2,9)}), kab=()=>({a:nz(-6,6),b:nz(-6,6)}), fq=()=>{ const b=ri(2,6); let a=nz(-7,7); if(a%b===0) a+=1; return {a,b,r:Q(a,b)}; };
 const sgnW=v=>qz(v)?'zero':v.p>0?'positive':'negative', cmpW=(a,b)=>{ const c=qc(a,b); return c<0?'less':c>0?'greater':'equal'; };
 const OTH=(w,all)=>all.filter(x=>x!==w), m=x=>qs(Q(x));
@@ -17236,7 +17236,7 @@ const mkS=(sl,k)=>(s,p)=>sl.map(([why,g])=>{ let v=null; try{ v=g(s.v,p); }catch
 const T=(id,cite,say,f,sl,line,make,extra)=>L.push(Object.assign({id,from:'num',to:'num',steps:()=>[id.split('.')[0]],say:typeof say==='function'?say:()=>say,
   act:(s,p)=>{ const r=f(s.v,p); return r==null?null:num(F(r)); },cite:()=>cite,slips:mkS(sl,'num'),line:(o,p,nm,nx,s)=>line(s.v,o.v,p),make},extra||{}));
 const TW=(id,cite,say,f,sl,line,make,extra)=>L.push(Object.assign({id,from:'num',to:'word',steps:()=>[id.split('.')[0]],say:typeof say==='function'?say:()=>say,
-  act:(s,p)=>{ const r=f(s.v,p); return r==null?null:{k:'word',s:String(r)}; },cite:()=>cite,slips:mkS(sl,'word'),line:(o,p,nm,nx,s)=>line(s.v,o.s,p),make},extra||{}));
+  act:(s,p)=>{ const r=f(s.v,p); return r==null?null:{k:'word',s:String(r)}; },cite:()=>cite,slips:mkS(sl,'word'),line:(o,p,nm,nx,s)=>{ const t=line(s.v,o.s,p); /* a line that is only the answer also says what was asked */ return t===o.s?(typeof say==='function'?say(p):say).split(HN).join(qs(s.v))+' '+t:t; },make},extra||{}));
 const k9=()=>({k:nz(-9,9)}), kp=()=>({k:ri(2,9)}), kab=()=>({a:nz(-6,6),b:nz(-6,6)}), fq=()=>{ const b=ri(2,6); let a=nz(-7,7); if(a%b===0) a+=1; return {a,b,r:Q(a,b)}; };
 const sgnW=v=>qz(v)?'zero':v.p>0?'positive':'negative', cmpW=(a,b)=>{ const c=qc(a,b); return c<0?'less':c>0?'greater':'equal'; };
 const OTH=(w,all)=>all.filter(x=>x!==w), m=x=>qs(Q(x));
@@ -17451,7 +17451,7 @@ const mkS=(sl,k)=>(s,p)=>sl.map(([why,g])=>{ let v=null; try{ v=g(s.v,p); }catch
 const T=(id,cite,say,f,sl,line,make,extra)=>L.push(Object.assign({id,from:'num',to:'num',steps:()=>[id.split('.')[0]],say:typeof say==='function'?say:()=>say,
   act:(s,p)=>{ const r=f(s.v,p); return r==null?null:num(F(r)); },cite:()=>cite,slips:mkS(sl,'num'),line:(o,p,nm,nx,s)=>line(s.v,o.v,p),make},extra||{}));
 const TW=(id,cite,say,f,sl,line,make,extra)=>L.push(Object.assign({id,from:'num',to:'word',steps:()=>[id.split('.')[0]],say:typeof say==='function'?say:()=>say,
-  act:(s,p)=>{ const r=f(s.v,p); return r==null?null:{k:'word',s:String(r)}; },cite:()=>cite,slips:mkS(sl,'word'),line:(o,p,nm,nx,s)=>line(s.v,o.s,p),make},extra||{}));
+  act:(s,p)=>{ const r=f(s.v,p); return r==null?null:{k:'word',s:String(r)}; },cite:()=>cite,slips:mkS(sl,'word'),line:(o,p,nm,nx,s)=>{ const t=line(s.v,o.s,p); /* a line that is only the answer also says what was asked */ return t===o.s?(typeof say==='function'?say(p):say).split(HN).join(qs(s.v))+' '+t:t; },make},extra||{}));
 const k9=()=>({k:nz(-9,9)}), kp=()=>({k:ri(2,9)}), kab=()=>({a:nz(-6,6),b:nz(-6,6)}), fq=()=>{ const b=ri(2,6); let a=nz(-7,7); if(a%b===0) a+=1; return {a,b,r:Q(a,b)}; };
 const sgnW=v=>qz(v)?'zero':v.p>0?'positive':'negative', cmpW=(a,b)=>{ const c=qc(a,b); return c<0?'less':c>0?'greater':'equal'; };
 const OTH=(w,all)=>all.filter(x=>x!==w), m=x=>qs(Q(x));
@@ -17599,7 +17599,7 @@ const mkS=(sl,k)=>(s,p)=>sl.map(([why,g])=>{ let v=null; try{ v=g(s.v,p); }catch
 const T=(id,cite,say,f,sl,line,make,extra)=>L.push(Object.assign({id,from:'num',to:'num',steps:()=>[id.split('.')[0]],say:typeof say==='function'?say:()=>say,
   act:(s,p)=>{ const r=f(s.v,p); return r==null?null:num(F(r)); },cite:()=>cite,slips:mkS(sl,'num'),line:(o,p,nm,nx,s)=>line(s.v,o.v,p),make},extra||{}));
 const TW=(id,cite,say,f,sl,line,make,extra)=>L.push(Object.assign({id,from:'num',to:'word',steps:()=>[id.split('.')[0]],say:typeof say==='function'?say:()=>say,
-  act:(s,p)=>{ const r=f(s.v,p); return r==null?null:{k:'word',s:String(r)}; },cite:()=>cite,slips:mkS(sl,'word'),line:(o,p,nm,nx,s)=>line(s.v,o.s,p),make},extra||{}));
+  act:(s,p)=>{ const r=f(s.v,p); return r==null?null:{k:'word',s:String(r)}; },cite:()=>cite,slips:mkS(sl,'word'),line:(o,p,nm,nx,s)=>{ const t=line(s.v,o.s,p); /* a line that is only the answer also says what was asked */ return t===o.s?(typeof say==='function'?say(p):say).split(HN).join(qs(s.v))+' '+t:t; },make},extra||{}));
 const k9=()=>({k:nz(-9,9)}), kp=()=>({k:ri(2,9)}), kab=()=>({a:nz(-6,6),b:nz(-6,6)}), fq=()=>{ const b=ri(2,6); let a=nz(-7,7); if(a%b===0) a+=1; return {a,b,r:Q(a,b)}; };
 const sgnW=v=>qz(v)?'zero':v.p>0?'positive':'negative', cmpW=(a,b)=>{ const c=qc(a,b); return c<0?'less':c>0?'greater':'equal'; };
 const OTH=(w,all)=>all.filter(x=>x!==w), m=x=>qs(Q(x));
@@ -17854,7 +17854,7 @@ SK.push({id:'f1.oddsum',area:'f1',label:'an odd number from an even sum',
     b.r('ne',0,x+' is not even','refute',[['span','sup','bot']],{f:['clash','prove an if','reason by cases']});
     b.r('eo',0,x+' is even or '+x+' is odd','the even-or-odd technique',[],{f:['add an option','reason by cases','the odd-times-odd technique']});
     b.r('goal',0,x+' is odd','the remaining-option technique',['eo','ne'],{f:['keep either part','reason by cases','refute']});
-    b.box('sup','bot','ne','refute',[{t:x+' is even',tag:'sup'},{t:s+' is not even',tag:'bare'},{t:x+' is not odd',tag:'otherden'}]);
+    b.box('sup','bot','ne','refute',[{t:x+' is even',tag:'sup'},{t:s+' is odd',tag:'bare'},{t:x+' is not odd',tag:'otherden'}]);
     b.plant({at:'ne',on:[['span','sup','sn']],reason:'cond',why:'refute needs ⊥ reached inside the box, and rows #sup to #sn stop before row #bot reaches it'});
     b.plant({at:'so',c:'use a some',reason:'back',why:'use a some opens a some that is already held; row #so builds one from row #sf, and that is show an example'});
     b.slip('half','sq','the 2 of '+x+' = 2 · '+K+' is counted once: '+x+' · '+x+' is 2 · '+K+' · 2 · '+K+', which is 4 · '+K+' · '+K);
