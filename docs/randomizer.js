@@ -20857,8 +20857,10 @@ Object.keys(E).forEach(step=>QP.push({id:step+'.claims.proof',step,mode:'proof',
 const CLS=['jkmnpqrst','fgh','bcuvwxyz','BDEFGHJKLMPTUVWXY'], isP= /* S is left out: from 3c on it is the next-one mark, S(n), and a renamed proof must not write V(q) for it */ c=>c>=0xE000&&c<0xE100;
 const other=c=>c===c.toLowerCase()?c.toUpperCase():c.toLowerCase();
 CH.footVary=function(p){ const ren=p[5], fix=p[6], mp={};
+  /* learner read: a letter that carries a slope mark (u′) names a function, so it is never renamed to x, y or z, the letters of inputs */
+  const raw=p[4].map(([vs,cite])=>vs.join(' ')+' '+cite).join(' '), isFn=c=>raw.includes(String.fromCharCode(0xE000+c.charCodeAt(0))+"'")||raw.includes(String.fromCharCode(0xE000+c.charCodeAt(0))+'′');
   CLS.forEach(cl=>{ const mine=[...ren].filter(c=>cl.includes(c)); if(!mine.length) return;
-    const cand=shuffle([...cl].filter(c=>mine.includes(c)||(!fix.includes(c)&&!fix.includes(other(c))&&!ren.includes(other(c)))));
+    const fnHere=mine.some(isFn), cand=shuffle([...cl].filter(c=>mine.includes(c)||(!(fnHere&&'xyz'.includes(c))&&!fix.includes(c)&&!fix.includes(other(c))&&!ren.includes(other(c)))));
     mine.forEach((c,i)=>{ mp[c]=cand[i]; }); });
   const sub=s=>{ let o=''; for(let i=0;i<s.length;i++){ const c=s.charCodeAt(i); o+=isP(c)?(mp[String.fromCharCode(c-0xE000)]||String.fromCharCode(c-0xE000)):s[i]; } return o; };
   const pickv=[]; const rows=p[4].map(([vs,cite])=>{ const k=vs.length>1&&Math.random()<0.6?1+rnd(vs.length-1):0; pickv.push(k); return [sub(vs[k]),sub(cite)]; });
