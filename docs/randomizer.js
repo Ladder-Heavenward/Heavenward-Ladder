@@ -2130,7 +2130,7 @@ K({id:'extreme',step:'12c',title:'where the top is reached',make(F__){ const T__
   const right='x = '+sg(Math.round(bx)), o=four(right,['x = '+sg(a),'x = '+sg(b),...zs.map(z=>'x = '+sg(z)),'x = 0','x = '+sg(Math.round((a+b)/2)),'x = '+sg(-Math.round(bx))]); if(!o) return null;
   return card(this,{ix:zs.join(',')+';'+a+','+b,links:['12c.highest-and-lowest','14a.candidates'], fig:svg({x:[-4.5,4.5],y:[-4.5,4.5],xl:'x',yl:'y',parts:[{t:'fn',f,from:-4.5,to:4.5,dash:1},{t:'fn',f,from:a,to:b},{t:'dots',pts:[[a,f(a)],[b,f(b)]]}],alt:'a curve on a closed interval'}),
     ask:'The curve is taken only from x = '+sg(a)+' to x = '+sg(b)+' (solid). Where on that stretch is it highest?', right, opts:o,
-    why:'A continuous curve on a closed stretch reaches a top (highest-and-lowest). It is at a flat point inside or at an end: compare them and the highest is at '+right+'.'}); }});
+    why:'A continuous curve on a closed stretch reaches a top (highest-and-lowest). It is where the curve turns inside the stretch, or at an end: compare them and the highest is at '+right+'.'}); }});
 
 /* 12e: bisection */
 K({id:'bisect',step:'12e',title:'halving to trap a root',make(F__){ const T__=F__||LPICK(this,'g.bisect',()=>LX(LRG(-4,-1),[4,8],[2,3]).filter(([a,w])=>a+w<=4.5),false); if(!T__) return null; const a0=T__[0], b0=a0+T__[1], r=a0+(b0-a0)*(0.05+0.9*R()), n=T__[2], f=x=>(x-r)*0.6; let a=a0,b=b0; for(let i=0;i<n;i++){ const m=(a+b)/2; if(f(a)*f(m)<=0) b=m; else a=m; }
@@ -13668,9 +13668,11 @@ LINK({id:'11e.gluea',from:'fn',to:'num',steps:()=>['11e'],pt:true,make:()=>({k:n
   slips:(s,p)=>{ const f=ev(s.t,p.x); if(!f||qz(p.x)) return []; return [{why:'the gap is not divided by '+qs(p.x),v:qsub(f,Q(p.k))},{why:'the two pieces are taken away the wrong way round',v:qd(qsub(Q(p.k),f),p.x)},{why:'the '+p.k+' is added instead of taken away',v:qd(qa(f,Q(p.k)),p.x)}]; },
   line:(o,p,nm,nx,s)=>'gap-free glue of '+nm+' at '+qs(p.x)+': a = ('+qs(ev(s.t,p.x))+' − '+par(Q(p.k))+')/'+par(p.x)+' = '+qs(o.v)});
 /* 12a: traps where the sign changes */
+/* learner read 2026-12-01: a quotient's sign can change at a pole, where nothing is trapped, so the trap count takes only curves with no division by x */
+const noPoleW=t=>{ if(!t||typeof t!=='object') return true; if(t.t==='^'&&t.e&&t.e.p<0) return false; return (t.a||[]).every(noPoleW)&&noPoleW(t.b)&&(t.t==='^'||!t.e||noPoleW(t.e)); };
 const readsW=t=>{ const r=[]; for(let x=-4;x<=4;x++){ const v=ev(t,Q(x)); if(!v||qz(v)) return null; r.push(v.p>0?1:-1); } return r; };
 LINK({id:'12a.traps',from:'fn',to:'num',steps:()=>['12a','11d'],say:(p,nm)=>'count the traps [k, k + 1], k = −4, …, 3, at whose ends '+nm+' has opposite signs',
-  act:s=>{ const r=readsW(s.t); if(!r) return null; let c=0; for(let i=0;i<8;i++) if(r[i]!==r[i+1]) c++; return num(c); },cite:()=>'the in-between-value technique',
+  act:s=>{ const r=noPoleW(s.t)?readsW(s.t):null; if(!r) return null; let c=0; for(let i=0;i<8;i++) if(r[i]!==r[i+1]) c++; return num(c); },cite:()=>'the in-between-value technique',
   slips:s=>{ const r=readsW(s.t); if(!r) return []; return [{why:'only the signs at −4 and 4 are compared',v:Q(r[0]!==r[8]?1:0)},{why:'the whole numbers with a negative reading are counted instead of the changes',v:Q(r.filter(x=>x<0).length)}]; },
   line:(o,p,nm)=>'traps from −4 to 4 where '+nm+' changes sign: '+qs(o.v)});
 /* 13j: a slope through three layers */
@@ -18095,7 +18097,7 @@ SK.push({id:'f3.powind',area:'f3',label:'a power bound by induction',
     o.r('pn',1,'(1 + h)ⁿ⁺¹ = (1 + h)ⁿ · (1 + h)','the power-of-a-next technique',[],{f:['the power-zero technique','the spread technique on ℚ','the keep-order technique for times on ℚ']});
     o.r('kt',1,'(1 + h)ⁿ · (1 + h) ≥ (1 + n · h) · (1 + h)','the keep-order technique for times on ℚ',['hp','sup'],{f:['the keep-order technique for plus on ℚ','the power-of-a-next technique','the spread technique on ℚ']});
     o.r('sp',1,'(1 + n · h) · (1 + h) = 1 + (n + 1) · h'+(sl==='cross'?'':' + n · h²'),'the spread technique on ℚ',[],{f:['the keep-order technique for times on ℚ','the power-of-a-next technique','the positive-product technique on ℚ'],bad:sl==='cross'});
-    o.r('nh',1,'n · h² is at least 0','the positive-product technique on ℚ',['hp'],{f:['the keep-order technique for plus on ℚ','the power-zero technique','the spread technique on ℚ']});
+    o.r('nh',1,'n · h² is at least 0','the positive-product technique on ℚ, with the anything-times-zero technique when n = 0',['hp'],{f:['the keep-order technique for plus on ℚ','the power-zero technique','the spread technique on ℚ']});
     o.r('kp',1,'1 + (n + 1) · h + n · h² ≥ 1 + (n + 1) · h','the keep-order technique for plus on ℚ',['nh'],{f:['the keep-order technique for times on ℚ','the positive-product technique on ℚ','the power-of-a-next technique']});
     o.r('st',1,'(1 + h)ⁿ⁺¹ ≥ 1 + (n + 1) · h','the chain technique for less on ℚ',['pn','kt','sp','kp'],{f:['the keep-order technique for plus on ℚ','the squares-keep-order technique on ℚ','proof by induction']});
     o.r('if',0,'the claim at n ⇒ the claim at n + 1','prove an if',[['span','sup','st']],{f:['carry an if through','proof by induction','reason by cases']});
@@ -19864,7 +19866,7 @@ NL1('6a.disguise','num',p=>'with n '+YOU+', write '+p.a+'/n + 1/n² as one fract
   (s,p)=>{ const n=iv(s); return [nw('the tops are added as they stand, without the free n/n',p.a+1),nw('the 1 of 1/n² is dropped',p.a*n),nw('the top of 1/n² is multiplied by n as well',p.a*n+n)]; },
   (o,p,nm,nx,s)=>p.a+'/'+qs(s.v)+' · '+qs(s.v)+'/'+qs(s.v)+' = '+(p.a*iv(s))+'/'+(iv(s)*iv(s))+', and '+(p.a*iv(s))+'/'+(iv(s)*iv(s))+' + 1/'+(iv(s)*iv(s))+' = '+qs(o.v)+'/'+(iv(s)*iv(s))+': the top is '+qs(o.v),()=>({a:ri(1,5)}));
 /* --- 6d: a support, counted by keep or drop (pool 6d.swaps) --- */
-NL1('6d.swaps','num',p=>'in the sock world a set has '+(p.a===1?'the first pair':'the first '+p.a+' pairs')+' as its support. A swap may touch any of the first n pairs, with n '+YOU+'. Count the swaps of those n pairs that surely leave the set in place',(s,p)=>{ const n=iv(s); return n===null||n<=p.a||n-p.a>10?null:numv(2**(n-p.a)); },'keep or drop',
+NL1('6d.swaps','num',p=>'in the sock world a set has '+(p.a===1?'the first pair':'the first '+p.a+' pairs')+' as its support. A swap may touch any of the first n pairs, with n '+YOU+'. Count the ways of choosing which of those n pairs to swap (each swapped or left) that surely leave the set in place',(s,p)=>{ const n=iv(s); return n===null||n<=p.a||n-p.a>10?null:numv(2**(n-p.a)); },'keep or drop',
   (s,p)=>{ const n=iv(s); return [nw('every swap of the n pairs is counted, the support forgotten',2**n),nw('the swaps of the support are counted instead',2**p.a),nw('the pairs off the support are counted, not the swaps',n-p.a)]; },
   (o,p,nm,nx,s)=>'a swap off the support leaves the set in place; each of the '+(iv(s)-p.a)+' pairs off it is swapped or not: 2 taken '+(iv(s)-p.a)+' times, '+qs(o.v),()=>({a:ri(1,3)}));
 /* --- statements: boxes, free moves, a proof as a move, contradiction, stages (pools 3a.output, 3a.box, 6a.price, 7a.move, 7f.which, 7b.when, 2a.cases) --- */
@@ -29785,7 +29787,7 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
   const WRITER=new WeakSet(); /* a step that writes the amount in a named unit: its answer is shown in that unit, so it never takes an SI amount */
   const trap=(D,out)=>{ const o=D.out; if(!o||nice0(o.v)) return; const k=D.chain.length-1; for(const f of [1000,1/1000]){ const v=qm(o.v,f>1?Q(1000):Q(1,1000)), q={v,u:o.u}; if(!best(v,o.u)) continue; if(say(q)!==say(o)&&!out.some(x=>say(x.q)===say(q))) out.push({q,at:k,why:'the front part is moved one step the wrong way, a thousand times too '+(f>1?'big':'small')}); } };
   const done=new Set(); const ensure=()=>{ if(done.size===ST.length+SRC.length) return; for(const s of ST){ if(done.has(s)) continue; done.add(s); const r=rungS(s.step), m0=s.mk, f0=s.f;
-      const wr=/: write /.test(String(s.say)); if(wr) WRITER.add(s);
+      const wr=/: write /.test(String(s.say))||/changing units/.test(String(s.cite))||CONV.has(s.id); if(wr) WRITER.add(s); /* a change of units is answered in the unit it asks for (learner read: “how many kilowatts” keyed 133.6 watts) */
       /* the card's level is the highest rung the walk has reached so far (its seed, then each link), not only this link's own */
       s.mk=function(q,c){ let m=Math.max(r,BASER); if(c&&c.chain) for(const x of c.chain) m=Math.max(m,rungS(x.s.step)); LAST=m; RUNG=wr?0:m; SIU=s.out; return m0.apply(this,arguments); };
       s.f=function(){ RUNG=wr?0:Math.max(r,LAST); SIU=s.out; return f0.apply(this,arguments); }; }
