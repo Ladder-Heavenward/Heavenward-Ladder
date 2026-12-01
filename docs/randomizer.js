@@ -12594,7 +12594,7 @@ const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const ownName=v=>{ try{ const t=KIND[v.k]&&KIND[v.k].seed?String(KIND[v.k].seed(v,'')):''; const m=t.match(/^([\p{Lu}\p{Ll}ωθφψηℓ])(?=\s*(?:\(|=|:))/u); return m?m[1]:''; }catch(e){ return ''; } };
 function callIt(D,NM){ const says=D.chain.map((c,i)=>c.L.say(c.p,NM[i][0],c.in));
   D.chain.forEach((c,i)=>{ if(c.o.k==='num'||c.o.k==='word') return; const LK=new Set(['fn','mat','perm','cx','vec','seq','set','st']), cands=[ownName(c.o),LK.has(c.o.k)&&NM[i][1]!==NM[i][0]?NM[i][1]:''].filter((x,j,a)=>x&&a.indexOf(x)===j);
-    for(const nx of cands){ const up=/^\p{Lu}$/u.test(nx), rx=new RegExp('(^|[^\\p{L}′″∂])'+esc(nx)+(up?'(?=$|[^\\p{L}′″₀-₉]|\\p{L}(?!\\p{L}))':'(?![\\p{L}′″₀-₉])'),'u'), def=new RegExp(esc(nx)+'(?:\\([^)]*\\))?(?:\\s*=| is )','u');
+    for(const nx of cands){ const up=/^\p{Lu}$/u.test(nx), rx=new RegExp('(^|[^\\p{L}′″∂])'+esc(nx)+(up?'(?=$|[^\\p{L}′″₀-₉]|\\p{L}(?!\\p{L}))':'(?![\\p{L}′″₀-₉])'),'u'), def=new RegExp('(?<!(?:of|set) )'+esc(nx)+'(?:\\([^)]*\\))?(?:\\s*=| is )','u');
       const j=says.slice(i+1).findIndex(s=>rx.test(s)); if(j<0) continue;
       if(!def.test(says[i+1+j])){ says[i]=/\?$/.test(says[i])?says[i]+' Call the result '+nx+'.':says[i]+'; call the result '+nx; break; } } });
   /* the number in hand written before a letter or a bracket is multiplied by it */
