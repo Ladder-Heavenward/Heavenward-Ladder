@@ -17797,7 +17797,7 @@ T('6·logi.number','a technique that picks by a number','seats '+HN+', '+HN+' + 
 /* rung 7 */
 T('7a.cite','cite the proofs, do not unpack',p=>'a proof takes '+p.k+' lines, and later lines use it '+HN+' times: citing, not unpacking, how many lines of its work are written?',(n,p)=>WH(n,2,9)===null?null:p.k,
   [['it is unpacked each time',(n,p)=>p.k*W(n)],['the uses are counted',n=>W(n)],['the uses are added on',(n,p)=>p.k+W(n)]],
-  (n,o)=>'the work is done once and every later line borrows it: '+qs(o),()=>({k:ri(6,20)}));
+  (n,o,p)=>'a proof of '+p.k+' lines, cited '+qs(n)+' times and never unpacked, is written once: '+qs(o)+' lines',()=>({k:ri(6,20)}));
 TW('7b.kind','constructive and classical proofs',p=>'a proof uses '+HN+' ors, and '+(p.c?'one of them is cited from either-way':'every one of them was earned')+': which kind of proof is it?',(n,p)=>WH(n,1,9)===null?null:p.c?'classical: it cites either-way':'constructive: every or it uses was earned',
   [['the kinds are swapped',(n,p)=>p.c?'constructive: one cited or is allowed':'classical: it uses ors'],['the count is taken to decide',n=>W(n)>1?'classical: it uses more than one or':'constructive: it uses one or'],['the kinds are taken as one',()=> 'both: every proof is both']],
   (n,o)=>o,()=>({c:Math.random()<0.5}));
@@ -26654,7 +26654,7 @@ add({id:'5stat.gamble',fl:1,st:['5·stat'],make(){
       return {ix:'v,'+[n,k,c,w].join(','),story:'A wheel at the '+place+' fair has '+n+' equal sections, '+k+' of them gold. A spin costs '+nm(c,'dollar','dollars')+' and pays '+w+' dollars when it stops on gold; the cost is not handed back.',
         lines:[['list the payout of a spin on gold and on any other section','the expected-values-add technique'],['find the expected payout of one spin, the cost taken off','the expected-values-add technique']],ask:'What is one spin worth on average?',
         R:{s:qs(E)+' dollars a spin',v:fl(E)},W:[W(qs(Q(w*k,n))+' dollars a spin','the cost of the spin is left out',w*k/n),W(qs(Q((w-c)*k,n))+' dollars a spin','the cost is taken off on gold, and the loss on the other sections is left out',(w-c)*k/n),W(qs(Q(w-2*c,2))+' dollars a spin','winning and losing are taken as equally likely, though the sections decide that',(w-2*c)/2)],
-        re:(k*(w-c)+(n-k)*(-c))/n,why:'A spin gains '+(w-c)+' dollars with chance '+qs(Q(k,n))+' and loses '+c+' otherwise: E X = '+w+' · '+qs(Q(k,n))+' − '+c+' = '+qs(E)+' dollars.'}; }
+        re:(k*(w-c)+(n-k)*(-c))/n,why:'A spin gains '+(w-c)+' dollar'+(w-c===1?'':'s')+' with chance '+qs(Q(k,n))+' and loses '+c+' otherwise: E X = '+w+' · '+qs(Q(k,n))+' − '+c+' = '+qs(E)+' dollars.'}; }
     return {ix:'r,'+[n,k,c,w].join(','),story:'A wheel at the '+place+' fair has '+n+' equal sections, '+k+' of them gold. A spin costs '+nm(c,'dollar','dollars')+' and pays '+w+' dollars on gold. '+who()+' works out that E X = '+qs(E)+' dollars a spin.',
       lines:[['check E X: the gain on gold and the loss elsewhere, each weighed by its chance','the expected-values-add technique']],ask:'What does E X = '+qs(E)+' dollars say?',
       R:{s:'Over many spins it gains about '+qs(E)+' dollars a spin; one spin can still lose'},W:[W('Every spin gains '+qs(E)+' dollars','a gamble with E X above 0 is read as always winning; it wins only on average over the cases'),W('Some spin pays exactly '+qs(E)+' dollars','the mean is taken to be one of the values; the payouts are '+(w-c)+' and −'+c),W('Half the spins win, since E X is above 0','the chance of gold is '+qs(Q(k,n))+', fixed by the sections; E X says nothing of a half')],
@@ -27379,7 +27379,7 @@ T('23·eng.shaft','23·eng','radians a second','watts','the turn-power technique
 /* --- 5·eng: gears --- */
 const GEAR=[[12,36],[36,12],[15,45],[20,40],[40,20],[18,24],[24,18],[10,50],[30,20],[16,48]];
 ['turns a minute','radians a second'].forEach((u,i)=>T('5·eng.mesh'+(i?'r':''),'5·eng',u,u,'direct and inverse proportion',q=>{ const g=pk(GEAR.filter(g=>nice(qm(q.v,Q(g[0],g[1]))))); return g?{a:g[0],b:g[1]}:null; },
-  p=>'the shaft carries a gear of '+p.a+' teeth, which drives a gear of '+p.b+' teeth: find the turning rate of the driven gear',
+  p=>'a gear of '+p.a+' teeth turns at that rate and drives a gear of '+p.b+' teeth: find the turning rate of the driven gear',
   (p,x)=>qm(x,Q(p.a,p.b)),(p,x)=>[[qm(x,Q(p.b,p.a)),'the ratio of teeth is turned over: the gear with more teeth turns slower'],[qa(x,Q(p.a-p.b)),'the difference in teeth is added'],[qm(x,Q(p.a)),'the driven gear’s teeth are left out']]));
 /* --- 12·phys: a coil in a magnet --- */
 T('7·phys.coil','7·phys','radians a second','volts','direct and inverse proportion',q=>{ const k=pk([Q(1,2),Q(1,4),Q(2),Q(3),Q(1,5)].filter(k=>{ const v=qm(q.v,k); return nice(v)&&qf(v)<=480; })); return k?{k}:null; },p=>'the shaft spins a coil that gives '+(p.k.q===1?say({v:p.k,u:'volts'})+' for each radian a second':say({v:Q(p.k.p),u:'volts'})+' for every '+p.k.q+' radians a second')+': find the volts',
