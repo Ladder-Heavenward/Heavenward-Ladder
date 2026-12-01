@@ -14275,7 +14275,7 @@ SL('2·stat.either','num',['2·stat'],(p,nm)=>'people are numbered; '+nm+' lists
   (o,p,nm,nx,s)=>{ const l='|'+nm+' ∪ '+sshow(p.t)+'| = '+s.s.length+' + '+p.t.length+' − '+s.s.filter(x=>p.t.includes(x)).length+' = '+qs(o.v); return fit('yes to either: '+l,l); },()=>({t:tset()}));
 /* 2·bio: in the tree where k has the children 2k and 2k + 1, a whole branch keeps every descendant */
 const branch=(a,deep)=>{ const out=new Set(a); let fr=a.slice(); for(let g=0;g<(deep?6:1);g++){ const nx=[]; fr.forEach(k=>[2*k,2*k+1].forEach(c=>{ if(c<=15&&k>0&&!out.has(c)){ out.add(c); nx.push(c); } })); fr=nx; } return uset([...out]); };
-SL('2·bio.branch','set',['2·bio'],(p,nm)=>'in the tree where k has the children 2k and 2k + 1, add to '+nm+' every descendant of its members, up to 15',s=>{ if(!s.s.every(x=>x>=1&&x<=15)) return null; const b=branch(s.s,true); return b.length<=10?sv(b):null; },'the keep-every-descendant technique',
+SL('2·bio.branch','set',['2·bio'],(p,nm)=>'in the tree where 1 has the children 2 and 3, 2 has 4 and 5, 3 has 6 and 7, and so on in reading order, add to '+nm+' every descendant of its members, up to 15',s=>{ if(!s.s.every(x=>x>=1&&x<=15)) return null; const b=branch(s.s,true); return b.length<=10?sv(b):null; },'the keep-every-descendant technique',
   s=>[{why:'only the children are added, not their descendants',k:'set',s:branch(s.s,false)}].filter(w=>sshow(w.s)!==sshow(branch(s.s,true))),(o,p,nm,nx)=>fit(nx+', '+nm+' with every descendant up to 15: '+sshow(o.s),nx+', '+nm+' and descendants: '+sshow(o.s)));
 SL('3b.firstfalse','num',['3b'],(p,nm)=>'ask of 1, then of 2, then of 3, and on: “is it in the set '+nm+'?” Stop at the first false, and count the trues',s=>{ let k=1; while(s.s.includes(k)) k++; return num(k-1); },'a count ends at the first false',
   s=>{ let k=1; while(s.s.includes(k)) k++; const m=k-1; return [{why:'the count is carried past the first false, to the number of members',v:Q(s.s.length)},{why:'the number where the answer came out false is given, not the count of trues',v:Q(k)},{why:'the least member is given, not the count of trues',v:Q(s.s.length?s.s[0]:0)}].filter((w,i,a)=>w.v.p!==m&&a.findIndex(x=>x.v.p===w.v.p)===i); },
@@ -17706,7 +17706,7 @@ T('1d.ew','a from-here-on line as an exactly-when','a from-here-on line gives th
   (n,o)=>'‡ exactly when x + 2 = '+qs(n)+', so x = '+qs(o));
 T('1e.agree','the tables agree with the techs','P and P ⇒ Q are both T in exactly '+HN+' rows of a table, and carry an if through writes Q: in at least how many rows is Q T?',n=>WH(n,1,16),
   [['the tech is taken to promise nothing',()=>0],['one row is taken to slip',n=>W(n)-1],['Q is taken to be T in every row',n=>W(n)<16?16:null]],
-  (n,o)=>'a tech run on lines T in a row gives a line T in that row: at least '+qs(o));
+  (n,o)=>'in each of the '+qs(n)+' rows where P and P ⇒ Q are T, the tech gives Q T: at least '+qs(o));
 T('1e.eq','= between statements','P = Q between statements, on a table with '+HN+' letters: in how many rows must P and Q agree?',n=>{ const z=WH(n,1,8); return z===null?null:Math.pow(2,z); },
   [['one row per letter is taken',n=>W(n)],['two rows per letter are taken',n=>W(n)>2?2*W(n):null],['one row is taken to be spared',n=>Math.pow(2,W(n))-1]],
   (n,o)=>'every row: 2'+'⁰¹²³⁴⁵⁶⁷⁸⁹'[W(n)]+' = '+qs(o));
@@ -17732,7 +17732,7 @@ TW('2d.domain','say the domain first','is ∃x (x + '+HN+' = 0) so?',n=>{ const 
   (n,o)=>o);
 T('2d.reach','a sign reaches as far as its brackets','(∀x P(x, x)) ∧ Q(x): inside the brackets x is written '+HN+' times, and once after them: how many of those x does the ∀ bind?',n=>WH(n,1,9),
   [['the ∀ is taken to reach the whole line',n=>W(n)+1],['only the first x is taken as bound',n=>W(n)>1?1:null],['the outside x is taken to unbind them',()=>0]],
-  (n,o)=>'the ∀ reaches only as far as its brackets: '+qs(o),null,{say:()=>'in (∀x …) ∧ Q(x), x is written '+HN+' times inside the brackets and once after them: how many of those x does the ∀ bind?'});
+  (n,o)=>'the ∀ reaches only as far as its brackets, so it binds the '+qs(n)+' x inside and not the one after: '+qs(o),null,{say:()=>'in (∀x …) ∧ Q(x), x is written '+HN+' times inside the brackets and once after them: how many of those x does the ∀ bind?'});
 TW('2d.outin','givens from the outside in, goals from the inside out','given ∀x (P(x) ⇒ Q(x)) and P('+HN+'): which mark of the first given is used first?',n=>'the ∀: take x as '+qs(n)+', then use the if',
   [['the inner mark is taken first',()=> 'the if, then the ∀'],['the second given is taken to stand alone',n=>'neither: P('+qs(n)+') gives Q('+qs(n)+') by itself'],['the givens are taken as a goal',()=> 'the if: build it last']],
   (n,o)=>'use a given by its main mark first: '+o);
@@ -17742,9 +17742,9 @@ TW('2e.inpart','in, and part of: the test','s = {1, …, '+HN+'}: is {1, 2} in s
 TW('2g.licence','the licence column, for sets','the set sameness A ∩ B = B ∩ A is used on a piece that stands after '+HN+' ∖ marks, each inside the one before: may it be used, and which way?',n=>WH(n,0,9)===null?null:'yes, either way: a two-way sameness is licensed in every place',
   [['a ∖ is taken to bar it',()=> 'no: a ∖ turns it about'],['the count is taken to matter',n=>ev(W(n))?'only one way, as the count is even':'only one way, as the count is odd'],['only the outside is taken as licensed',()=> 'only outside every ∖']],
   (n,o)=>'the set techniques inherit 1f’s licence column: '+o);
-T('2i.plus','the least-transitive technique','r = {(1, 2), (2, 3), …, ('+HN+' − 1, '+HN+')} on {1, …, '+HN+'}: how many pairs are in r⁺?',n=>{ const z=WH(n,2,30); return z===null?null:z*(z-1)/2; },
+T('2i.plus','the least-transitive technique','r = {(1, 2), (2, 3), …, ('+HN+' − 1, '+HN+')} on {1, …, '+HN+'}: how many pairs are in r⁺?',n=>{ const z=WH(n,2,5); return z===null?null:z*(z-1)/2; },
   [['r is taken as already transitive',n=>W(n)-1],['every pair is taken',n=>W(n)*W(n)],['each pair is counted both ways',n=>W(n)*(W(n)-1)]],
-  (n,o)=>'r⁺ holds (i, j) for every i < j: '+qs(n)+' · '+qs(qa(n,Q(-1)))+' / 2 = '+qs(o));
+  (n,o)=>{ const z=W(n), ps=[]; for(let i=1;i<=z;i++) for(let j=i+1;j<=z;j++) ps.push('('+i+', '+j+')'); return 'r⁺ holds (i, j) for every i < j: '+ps.join(', ')+', which is '+qs(o)+' pairs'; }); /* listed, not n(n − 1)/2: no times before rung 4 */
 T('2j.simp','simplifying by techniques',p=>'A has '+HN+' members and B has '+p.k+', sharing none: drive A ∩ (A ∪ B) to its simplest set and count its members',n=>WH(n,1,30),
   [['B is kept',(n,p)=>W(n)+p.k],['A is dropped',(n,p)=>p.k],['A ∩ B is taken',()=>0]],
   (n,o)=>'A ∩ (A ∪ B) = A, by absorb: '+qs(o),()=>({k:ri(1,9)}));
@@ -19675,9 +19675,9 @@ NL1('4i.readas','num',p=>'read the digits of '+YOU+', as they stand, as a numera
   (s,p)=>{ const n=iv(s), d=String(n).split('').map(Number); return [nw('the digits are added',d.reduce((a,x)=>a+x,0)),nw('the digits are read from the right',d.slice().reverse().reduce((a,x)=>a*p.b+x,0)),nw('the numeral is read in tens as before',n),nw('each digit is multiplied by the base once only',d.reduce((a,x,i)=>a+(i<d.length-1?x*p.b:x),0))]; },
   (o,p,nm,nx,s)=>'the digits of '+qs(s.v)+' read in base '+p.b+', multiplying by '+p.b+' and adding the next digit: '+qs(o.v),s=>{ const n=iv(s); if(n===null||n<10) return null; const m=Math.max(...String(n).split('').map(Number)); const bs=[5,6,7,8,9].filter(b=>b>m); return bs.length?{b:pick(bs)}:null; });
 /* --- 2i: equal pairs; what a small relation has (pools 2i.equal, 2i.product, 2i.whichhave) --- */
-NL1('2i.equal','num',p=>'the pairs (x, '+YOU+') and ('+p.k+', y) are the same pair: write 10 · x + y',(s,p)=>{ const n=iv(s); return n===null||n<0||n>99||n===p.k?null:numv(10*p.k+n); },'the equal-pairs technique',
-  (s,p)=>{ const n=iv(s); return [nw('left is matched with right: x is taken as the number in hand and y as '+p.k,10*n+p.k),nw('x and y are taken as the same',11*p.k),nw('x and y are taken as the same',11*n)]; },
-  (o,p,nm,nx,s)=>'(x, '+qs(s.v)+') = ('+p.k+', y) gives x = '+p.k+' and y = '+qs(s.v)+', so 10 · x + y = '+qs(o.v),()=>({k:ri(1,9)}));
+NL1('2i.equal','num',p=>'the pairs (x, '+YOU+') and ('+p.k+', y) are the same pair: write the numeral of the digit x followed by the digit y',(s,p)=>{ const n=iv(s); return n===null||n<0||n>9||n===p.k?null:numv(10*p.k+n); },'the equal-pairs technique',
+  (s,p)=>{ const n=iv(s); return [nw('left is matched with right: x is taken as the number in hand and y as '+p.k,n?10*n+p.k:null),nw('x and y are taken as the same',11*p.k),nw('x and y are taken as the same',11*n)]; },
+  (o,p,nm,nx,s)=>'(x, '+qs(s.v)+') = ('+p.k+', y) gives x = '+p.k+' and y = '+qs(s.v)+', so the digits x, y read '+qs(o.v),()=>({k:ri(1,9)})); /* learner read: no times or plus before rung 4 */
 const RELS=[['x divides y',(a,b)=>a!==0&&b%a===0],['x + y is even',(a,b)=>(a+b)%2===0],['x and y are at most 1 apart',(a,b)=>Math.abs(a-b)<=1],['x + y is a member of the set',null],['x is less than y',(a,b)=>a<b],['x · y is at most 12',(a,b)=>a*b<=12]];
 const PROPS=[['turn back on itself: is every member related to itself',(S,r)=>{ const x=S.find(a=>!r(a,a)); return x===undefined?null:'('+ms(x)+', '+ms(x)+') is missing'; }],
   ['read the same both ways',(S,r)=>{ for(const a of S) for(const b of S) if(r(a,b)&&!r(b,a)) return '('+ms(a)+', '+ms(b)+') is there and ('+ms(b)+', '+ms(a)+') is not'; return null; }],
@@ -20063,9 +20063,9 @@ NL1('1·phys.flips','word',()=>'a stairway light is lit, with both lever switche
     act:s=>tatoms(s.t).length===2&&plain(s.t)?wordv(col(s.t)):null,cite:()=>'the tables agree with the techs',
     slips:s=>{ const r=col(s.t), seen=new Set([r]); return [ww('lit and dark are swapped',col({o:'¬',a:s.t})),ww('in a line and side by side are swapped',col(swapAO(s.t))),ww('a breaking button is read as an ordinary one',col(dropN(s.t))),ww('the rows are read from FF up',r.split(' ').reverse().join(' '))].filter(w=>!seen.has(w.s)&&seen.add(w.s)); },
     line:(o,p,nm)=>'the bulb is lit exactly in the rows where '+nm+' is true: '+o.s}); }
-NL1('2·bio.wholebranch','num',p=>'an ancestor has '+YOU+' children, each child has '+p.k+' children of its own, and none of those has any. Count the members of the whole branch of the ancestor',(s,p)=>{ const n=nIn(s,2,30); return n===null?null:numv(1+n+n*p.k); },'the keep-every-descendant technique',
+NL1('2·bio.wholebranch','num',p=>'an ancestor has '+YOU+' children, each child has '+p.k+' children of its own, and none of those has any. Count the members of the whole branch of the ancestor',(s,p)=>{ const n=nIn(s,2,4); return n===null?null:numv(1+n+n*p.k); },'the keep-every-descendant technique',
   (s,p)=>{ const n=iv(s); return [nw('the ancestor is left out of its own branch',n+n*p.k),nw('only the children are kept: a whole branch never lets a descendant out',1+n),nw('the children are left out and their children kept',1+n*p.k),nw('one child’s children are counted for all',1+n+p.k)]; },
-  (o,p,nm,nx,s)=>'the ancestor, its '+qs(s.v)+' children and their '+qs(s.v)+' · '+p.k+' children: '+qs(o.v),()=>({k:ri(2,4)}));
+  (o,p,nm,nx,s)=>'the ancestor, its '+qs(s.v)+' children, and '+p.k+' more under each of those children, counted one by one: '+qs(o.v),()=>({k:ri(2,3)})); /* small enough to count, with no times before rung 4 */
 /* a shore walk, sifted by features (pool 2·bio.word) */
 const wS=v=>v.a.map(i=>ANAX[i][0]).join(', '), FK=Object.keys(FTAX), wpass=(v,f)=>v.a.filter(i=>ANAX[i][1][f]);
 KIND.walk={show:v=>v.a.length?wS(v):'none of them',seed:v=>'a shore walk that meets '+wS(v),ok:v=>v.a.length>=1,words:true};
