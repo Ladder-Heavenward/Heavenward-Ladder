@@ -14353,7 +14353,7 @@ NL('4·stat.heads',['4·stat'],p=>'toss as many coins as '+YOU+': count the ways
 NL('4·crypt.keyback',['4·crypt'],'take '+YOU+' as a shift key: find the key that shifts back',s=>{ const n=iv(s); return W(n,1,25)?num(26-n):null; },'the key-back technique',
   s=>{ const n=iv(s); if(!W(n,1,25)) return []; return [{why:'the key back is taken from 25 instead of 26',v:Q(25-n)},{why:'the same key is used again, as if it undid itself',v:Q(n)}].filter(w=>w.v.p!==26-n); },
   (o,p,nm,nx,s)=>'the key back for the shift '+qs(s.v)+': '+qs(s.v)+' + '+qs(o.v)+' = 26');
-NL('4·crypt.shifts',['4·crypt'],p=>'take '+YOU+' as a shift and follow it with a shift by '+p.k+': what one shift does both?',(s,p)=>{ const n=iv(s); return W(n,1,25)?num((n+p.k)%26):null; },'the shifts-add technique',
+NL('4·crypt.shifts',['4·crypt'],p=>'take '+YOU+' as a shift of the 26 letters and follow it with a shift by '+p.k+': what one shift, from 0 to 25, does both?',(s,p)=>{ const n=iv(s); return W(n,1,25)?num((n+p.k)%26):null; },'the shifts-add technique',
   (s,p)=>{ const n=iv(s); if(!W(n,1,25)) return []; const r=(n+p.k)%26; return [{why:'the remainder by 26 is not taken',v:Q(n+p.k)},{why:'the second shift is taken away instead of added',v:Q(((n-p.k)%26+26)%26)}].filter(w=>w.v.p!==r); },
   (o,p,nm,nx,s)=>fit('one shift for '+qs(s.v)+' then '+p.k+': '+qs(s.v)+' + '+p.k+' leaves '+qs(o.v)+' on dividing by 26','shifts '+qs(s.v)+' then '+p.k+': '+qs(s.v)+' + '+p.k+' leaves '+qs(o.v)+' on dividing by 26'),()=>({k:ri(3,25)}));
 NL('5d.spread',['5d'],p=>'with x the number you have, work '+p.k+' · (x + '+p.m+') by spreading',(s,p)=>num(qm(Q(p.k),qa(s.v,Q(p.m)))),'the spread technique on ℚ',
@@ -17090,7 +17090,7 @@ T('9c.oneone','the one-to-ones-compose technique',p=>'f(x) = x'+pm(p.a)+' and g(
   (n,o,p)=>'g(f('+qs(n)+')) = '+p.k+' · '+par(qa(n,F(p.a)))+' = '+qs(o),()=>({a:nz(-6,6),k:ri(2,5)}));
 T('9c.onto','the ontos-compose technique',p=>'f(x) = x'+pm(p.a)+' and g(x) = '+p.k+'x are onto ℚ: find the x with (g ∘ f)(x) = '+HN,(n,p)=>qa(qm(n,Q(1,p.k)),F(-p.a)),
   [['the undoing is done in the wrong order',(n,p)=>qm(qa(n,F(-p.a)),Q(1,p.k))],['g is undone by multiplying',(n,p)=>qa(qm(n,F(p.k)),F(-p.a))],['f is undone by adding',(n,p)=>qa(qm(n,Q(1,p.k)),F(p.a))]],
-  (n,o,p)=>'f(x) = '+qs(n)+' ÷ '+p.k+', so x = '+qs(o),()=>({a:nz(-6,6),k:ri(2,5)}));
+  (n,o,p)=>'with f(x) = x'+pm(p.a)+' and g(x) = '+p.k+'x, g(f(x)) = '+qs(n)+' gives f(x) = '+qs(n)+' ÷ '+p.k+', so x = '+qs(o),()=>({a:nz(-6,6),k:ri(2,5)}));
 T('9d.inverse','f inverse',p=>'f(x) = '+m(p.a)+'x'+pm(p.b)+': find f⁻¹('+HN+')',(n,p)=>qm(qa(n,F(-p.b)),Q(1,p.a)),
   [['f is applied instead',(n,p)=>qa(qm(n,F(p.a)),F(p.b))],['the shift is undone by adding',(n,p)=>qm(qa(n,F(p.b)),Q(1,p.a))],['1 ÷ f is taken',(n,p)=>{ const v=qa(qm(n,F(p.a)),F(p.b)); return qz(v)?null:qi(v); }]],
   (n,o,p)=>'swap the pairs: '+p.a+'y'+pm(p.b)+' = '+qs(n)+', y = '+qs(o),()=>({a:ri(2,5),b:nz(-9,9)}));
