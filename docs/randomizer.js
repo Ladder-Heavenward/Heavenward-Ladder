@@ -16701,7 +16701,7 @@ T('5d.square','the square-is-positive technique on ℤ',p=>'square '+HN+' and ad
 T('5d.lessq','less than for rationals',p=>'take the lesser of '+HN+' and '+qs(p.r),(n,p)=>qe(n,p.r)?null:qmn(n,p.r),
   [['the greater is taken',(n,p)=>qmx(n,p.r)],['the one with the lesser top is taken',(n,p)=>n.p<p.r.p?n:p.r],['the one with the lesser bottom is taken',(n,p)=>n.q<p.r.q?n:p.r]],
   (n,o,p)=>'the lesser of '+qs(n)+' and '+qs(p.r)+': '+qs(o),fq);
-TW('5d.agree','the order-agrees technique',p=>'from '+HN+' < m, where m is '+HN+' + '+p.d+', add '+par(F(p.k))+' to both sides',(n,p)=>qs(qa(n,F(p.k)))+' < '+qs(qa(n,F(p.d+p.k))),
+TW('5d.agree','the keep-order technique for plus on ℚ',p=>'from '+HN+' < m, where m is '+HN+' + '+p.d+', add '+par(F(p.k))+' to both sides',(n,p)=>qs(qa(n,F(p.k)))+' < '+qs(qa(n,F(p.d+p.k))),
   [['the order is turned when a negative is added',(n,p)=>p.k<0?qs(qa(n,F(p.k)))+' > '+qs(qa(n,F(p.d+p.k))):null],['only one side is moved',(n,p)=>qs(qa(n,F(p.k)))+' < '+qs(qa(n,F(p.d)))]],
   (n,o,p)=>'adding '+par(F(p.k))+' keeps the order: '+o,()=>({d:ri(1,5),k:nz(-6,6)}));
 TW('5d.settled','the settled-order technique on ℚ',p=>'put '+HN+', '+qs(p.a)+' and '+qs(p.b)+' in order, least first',(n,p)=>{ const v=[n,p.a,p.b]; if(qe(n,p.a)||qe(n,p.b)||qe(p.a,p.b)) return null; return v.slice().sort((x,y)=>qc(x,y)).map(qs).join(' < '); },
@@ -30803,6 +30803,7 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
     '4e.fail':'4h',                                                    /* x² > x: squares are 4g's and more-than is 4h's */
     '4e.split':'5b','2d.domain':'5b','1d.ew':'5b',                     /* negative numbers */
     '4e.back':'5c',                                                    /* fractions */
+    '5d.agree':'5f',                                                   /* adding the same to both sides of < is keep-order for plus on ℚ, proved at 5f */
     '2j.sift':'4j','2k.everysome':'4j','2f.keep':'4j','2c.counter':'4j','2c.world':'4j','2i.relation':'4j'                               /* even, odd, prime and multiple, built at 4j */
   };
   CH.L.forEach(l=>{ const w=wait[l.id]; if(!w) return; const st=l.steps; l.steps=function(){ const s=(st.apply(l,arguments)||[]).slice(); if(!s.includes(w)) s.push(w); return s; }; l.steps0=()=>{ const s=l.steps(new Set()); return s&&s.length?s:[l.id.split('.')[0]]; }; });
