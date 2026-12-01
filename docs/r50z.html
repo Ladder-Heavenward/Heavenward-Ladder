@@ -108,6 +108,12 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{After }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{cue, }}\allowbreak \htmlClass{new}{\text{“cold” }}\allowbreak \htmlClass{new}{\text{is }}\allowbreak \htmlClass{new}{\text{most }}\allowbreak \htmlClass{new}{\text{likely }}\allowbreak \htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{manner.}} @@ the lean technique
   </pre>
   <section class="slides" id="sl1"><div class="eyebrow">The slides · the reckoning · ← → keys work</div></section>
+  <!--gwid 50z3--><section class="pic gwid">
+    <div class="eyebrow">The picture · the reckoning, with weights and fits you choose</div>
+    <div class="panels">
+    <div class="panel"><canvas id="w50zv"></canvas><div class="kn"><span class="m">fit, sense 1</span><input type="range" id="w50za" min="0" max="5" step="0.5" value="1"><output id="w50zao"></output></div><div class="kn"><span class="m">fit, sense 2</span><input type="range" id="w50zb" min="0" max="5" step="0.5" value="3"><output id="w50zbo"></output></div><div class="kn"><span class="m">fit, sense 3</span><input type="range" id="w50zc" min="0" max="5" step="0.5" value="3"><output id="w50zco"></output></div><div class="cap">Three senses of a word, starting at 1/2, 1/3 and 1/6 (made-up numbers). Gold: before the cue. Ember: after, each weight times its fit, scaled to add to 1.</div><div class="verdict" id="w50zd"></div></div>
+  </div>
+  </section><!--/gwid 50z3-->
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -246,6 +252,16 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 
 </div>
 <script src="rung.js"></script>
+<!--gwjs 50z3--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const W0=[1/2,1/3,1/6];
+const P=plane($('w50zv'),{x:[-0.2,3.2],y:[0,1.05],grid:0.25,aspect:0.5,draw:P=>{ P.axes(); const F=['a','b','c'].map(k=>+$('w50z'+k).value); const m=W0.map((w,i)=>w*F[i]); const s=m.reduce((a,b)=>a+b,0)||1; const N=m.map(x=>x/s);
+  W0.forEach((w,i)=>{ P.poly([[i+0.1,0],[i+0.45,0],[i+0.45,w],[i+0.1,w]],'--gold','rgba(200,160,40,0.35)',1); P.poly([[i+0.55,0],[i+0.9,0],[i+0.9,N[i]],[i+0.55,N[i]]],'--ember','rgba(200,90,40,0.35)',1); P.text('sense '+(i+1),i+0.5,-0.0,'--muted','center',11); });
+  ['a','b','c'].forEach((k,i)=>$('w50z'+k+'o').textContent=F[i]);
+  $('w50zd').textContent='After the cue: '+N.map(x=>f(x,3)).join(', ')+'. '+(s===0?'No sense fits: the weights cannot be scaled.':'Most likely: sense '+(N.indexOf(Math.max(...N))+1)+'.'); }});
+['a','b','c'].forEach(k=>$('w50z'+k).oninput=()=>P.redraw()); P.redraw();
+})();
+</script><!--/gwjs 50z3-->
 <script>
 (function(){
 const {tex,col,stepper,plane}=Rung;
