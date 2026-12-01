@@ -16909,13 +16909,13 @@ TW('5·cb2.parity','even and odd integers',p=>'is '+HN+' + '+par(F(p.k))+' even 
   (n,o)=>o,k9);
 T('5·cb2.add','adding classes of remainders',p=>'work out ['+HN+'] + ['+p.k+'] for remainders on division by '+p.m+', as a remainder from 0 to '+(p.m-1),(n,p)=>W(n)===null?null:mod(W(n)+p.k,p.m),
   [['the class is not brought down to a remainder',(n,p)=>W(n)+p.k===mod(W(n)+p.k,p.m)?null:W(n)+p.k],['the classes are multiplied',(n,p)=>mod(W(n)*p.k,p.m)],['the second is taken away',(n,p)=>mod(W(n)-p.k,p.m)]],
-  (n,o,p)=>'['+qs(n)+'] + ['+p.k+'] = ['+qs(qa(n,F(p.k)))+'] = ['+qs(o)+']',()=>({m:ri(3,9),k:ri(1,8)}));
+  (n,o,p)=>'on division by '+p.m+', ['+qs(n)+'] + ['+p.k+'] = ['+qs(qa(n,F(p.k)))+'] = ['+qs(o)+']',()=>({m:ri(3,9),k:ri(1,8)}));
 T('5·cb2.mul','multiplying classes of remainders',p=>'work out ['+HN+'] · ['+p.k+'] for remainders on division by '+p.m+', as a remainder from 0 to '+(p.m-1),(n,p)=>W(n)===null?null:mod(W(n)*p.k,p.m),
   [['the class is not brought down to a remainder',(n,p)=>W(n)*p.k===mod(W(n)*p.k,p.m)?null:W(n)*p.k],['the classes are added',(n,p)=>mod(W(n)+p.k,p.m)],['only the first is brought down before multiplying, and the product is left',(n,p)=>mod(W(n),p.m)*p.k===mod(W(n)*p.k,p.m)?null:mod(W(n),p.m)*p.k]],
-  (n,o,p)=>'['+qs(n)+'] · ['+p.k+'] = ['+qs(qm(n,F(p.k)))+'] = ['+qs(o)+']',()=>({m:ri(3,9),k:ri(2,8)}));
+  (n,o,p)=>'on division by '+p.m+', ['+qs(n)+'] · ['+p.k+'] = ['+qs(qm(n,F(p.k)))+'] = ['+qs(o)+']',()=>({m:ri(3,9),k:ri(2,8)}));
 T('5·cb2.pow','powers of classes of remainders',p=>'work out ['+HN+']'+SUP(p.k)+' for remainders on division by '+p.m+', as a remainder from 0 to '+(p.m-1),(n,p)=>WH(n,-30,30)===null?null:powm(W(n),p.k,p.m),
   [['the power is read as times',(n,p)=>mod(W(n)*p.k,p.m)],['the power is taken of the divisor',(n,p)=>mod(W(n),Math.pow(p.m,1))===powm(W(n),p.k,p.m)?null:mod(W(n),p.m)],['one factor too few is taken',(n,p)=>powm(W(n),p.k-1,p.m)]],
-  (n,o,p)=>'['+qs(n)+']'+SUP(p.k)+' = ['+qs(o)+']',()=>({m:ri(3,9),k:ri(2,4)}));
+  (n,o,p)=>'on division by '+p.m+', ['+qs(n)+']'+SUP(p.k)+' = ['+qs(o)+']',()=>({m:ri(3,9),k:ri(2,4)}));
 TW('5·chem.units','units balance',p=>HN+' g of '+p.s[0]+', at '+p.s[1]+' g a mole: how much, with its unit?',(n,p)=>n.p>0?qs(qm(n,Q(1,p.s[1])))+' mol':null,
   [['the grams are multiplied by the mass of a mole',(n,p)=>qs(qm(n,F(p.s[1])))+' mol'],['the unit is not changed',(n,p)=>qs(qm(n,Q(1,p.s[1])))+' g'],['the fraction is turned over',(n,p)=>qs(qm(qi(n),F(p.s[1])))+' mol']],
   (n,o,p)=>qs(n)+' g ÷ '+p.s[1]+' g/mol = '+o,()=>({s:pick([['water',18],['carbon',12],['neon',20],['oxygen gas',32],['methane',16]])}));
