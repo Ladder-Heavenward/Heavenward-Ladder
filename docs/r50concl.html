@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Song Makes Promises and Keeps Them</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+.pic .panels{grid-template-columns:1fr 1fr}
+@media (max-width:760px){.pic .panels{grid-template-columns:1fr}}
+.panel{align-content:start;min-width:0}
+.pic .eqbox{font-size:.92rem;white-space:normal;overflow-x:auto}
+@media (max-width:520px){.pic .eqbox{font-size:.8rem}}
+.rows .row.wide{grid-template-columns:minmax(0,1fr)} .rows .row.wide .n{max-width:none;padding-left:10px;border-left:2px solid var(--grid)}
+@media (max-width:520px){.rows .row .m{font-size:.9rem}.eqline{font-size:.9rem}}
+.kn{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;font-size:.88rem}
+.kn input{width:100%} .kn output{font-family:var(--mono);font-size:.82rem;min-width:4.2em;text-align:right}
+.verdict{font-size:.95rem;padding:6px 10px;border-left:3px solid var(--grid);background:var(--sand);border-radius:0 4px 4px 0}
+.verdict.win{border-left-color:var(--teal)} .verdict.lose{border-left-color:var(--ember)}
+.lbl{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin:4px 0 -4px}
+table.tt td.l{text-align:left}
+.cl-lock{display:none;border-left:3px solid var(--gold);background:var(--sand);padding:10px 14px;border-radius:0 4px 4px 0;max-width:66ch}
+body.cl-locked .cl-lock{display:block} body.cl-locked .cl-body{display:none}
+.cl-lock button{margin-top:6px;font-size:.8rem}
+.claim{border:1px solid var(--grid);border-left:4px solid var(--teal);background:var(--card);border-radius:0 6px 6px 0;padding:10px 16px;max-width:66ch}
+.claim p{margin:.4em 0}
+ul.cl-adds{max-width:66ch;padding-left:1.1em} ul.cl-adds li{margin:.5em 0}
+ul.cl-adds .cl-w{display:none;color:var(--muted);font-style:italic}
+ul.cl-adds li.cl-wait .cl-t{display:none} ul.cl-adds li.cl-wait .cl-w{display:inline}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r50concl.html">← 50concl a song makes promises and keeps them</a><a href="floor7concl.html">next: F7·∎ what the advanced floor shows →</a></p>
+  <div class="tags"><span class="tag concl">50·∎ · conclusion</span></div>
+  <h1>A Song Makes Promises and Keeps Them</h1>
+  <p class="gesture" data-pid="cef156">A piece is a function of time, met one value at a time. Each guess it leads its listener to make is a flag, kept, put off or denied, and every part of the theory says which flag is open and what would close it.</p>
+</header>
+
+<section class="class">
+  <div class="eyebrow">The conclusion · the rung's claim, in full, and its proof</div>
+  <div class="cl-lock"><p>This page opens once every question on <a href="r50u.html">50u</a> is ticked. The claim below is proved from the steps of this rung, so it waits for them.</p><button type="button" class="cl-peek">reviewing the ladder? open it anyway</button></div>
+  <div class="cl-body">
+  <h3>What the rung set out to show</h3>
+  <p data-pid="b4e03e">The survey of <a href="r50.html">rung 50</a> asked what the climber’s English, and then a song, stood on. The proof steps, <a href="r50a.html">50a</a>, <a href="r50b.html">50b</a>, <a href="r50c.html">50c</a>, <a href="r50d.html">50d</a>, <a href="r50e.html">50e</a>, <a href="r50f.html">50f</a>, <a href="r50g.html">50g</a>, <a href="r50h.html">50h</a>, <a href="r50i.html">50i</a>, <a href="r50j.html">50j</a>, <a href="r50k.html">50k</a>, <a href="r50l.html">50l</a>, <a href="r50m.html">50m</a>, <a href="r50n.html">50n</a>, <a href="r50o.html">50o</a>, <a href="r50p.html">50p</a>, <a href="r50q.html">50q</a>, <a href="r50r.html">50r</a>, <a href="r50s.html">50s</a>, <a href="r50t.html">50t</a>, <a href="r50u.html">50u</a>, each proved one part. This page puts the claim together.</p>
+  <h3>The claim, in full</h3>
+  <div class="claim">
+  <p data-pid="a9da0e"><b>A piece of music is a run of guesses, each one opened and then kept, put off, or denied on purpose.</b> Every part of the theory of music is a way of saying which guess is open and what would close it.</p>
+  <table class="tt" data-pid="2592ca"><thead><tr><th>The flag</th><th>What opens it</th><th>What closes it</th><th>Step</th></tr></thead><tbody><tr><td>of pitch</td><td>a rough gap</td><td>a smooth one</td><td>50b, 50j</td></tr><tr><td>of tuning</td><td>a key far from where the error was housed</td><td>nothing; it is carried</td><td>50d</td></tr><tr><td>of key</td><td>any note away from home</td><td>home</td><td>50e</td></tr><tr><td>of chords</td><td>the way back</td><td>the home chord</td><td>50i</td></tr><tr><td>of doubt</td><td>a key withheld</td><td>the key given back</td><td>50k</td></tr><tr><td>of time</td><td>a note held past its share</td><td>the time given back inside the phrase</td><td>50l</td></tr><tr><td>of the bar</td><td>weight on a weak place</td><td>weight on the strong place</td><td>50m</td></tr><tr><td>of form</td><td>two themes in two keys</td><td>both themes at home</td><td>50o</td></tr><tr><td>of rhyme</td><td>the first line's last sound</td><td>its partner</td><td>50q</td></tr><tr><td>of the line</td><td>a line end inside a group</td><td>the group's end</td><td>50s</td></tr><tr><td>of regret</td><td>an against-fact “if”</td><td>nothing; it stays up</td><td>50t</td></tr><tr><td>of the chorus</td><td>a verse that moves the place</td><td>the same words, meaning more</td><td>50u</td></tr></tbody></table>
+  <p data-pid="6f466e">Five techniques carry the weight: a close needs a holder (50a4); no stack of fifths lands on a stack of octaves (50d1); a chord's job has three gaps (50i2); the weight of a place is its count of 2s (50m2); and borrowing leaves a phrase its length (50l3).</p>
+  <p data-pid="d12835">The rung kept three kinds of statement apart on every page. Techniques were proved. Laws were measured, and had a range and exceptions. Practices were agreed by a style, and breaking one was legal, with a cost. And it was rigorous throughout about a thing that cannot be exact: no tuning is in tune, a near rhyme is at distance one, and a mist is exact about what it withholds.</p>
+  </div>
+  <h3>The Proof</h3>
+  <p data-pid="c33696">Each part below is a technique already proved on a step of this rung, or a practice or law named there. The proof cites them by name and joins them.</p>
+  <pre class="lines" data-k="ember" data-label="flags and gaps">
+\text{a close heard as a close had a holder} @@ the held-flag technique (50a)
+\text{gaps laid end to end multiply their ratios} @@ the stacking technique (50b)
+\text{two counts, one not a whole multiple of the other: the error is heaped or spread} @@ the two-repairs and long-clock techniques (50c)
+\htmlClass{new}{\text{no stack of pure fifths equals a stack of octaves, and the equal step is no fraction}} \quad \blacksquare @@ the no-return and equal-step techniques (50d)
+  </pre>
+  <pre class="lines" data-k="ember" data-label="keys and chords">
+\text{the set of notes does not give the key} @@ the set-is-not-key technique (50e)
+\text{seven places spread as evenly round twelve as twelve allows} @@ the even-spread technique (50f)
+\text{major and minor hold the same three gaps in the other order} @@ the mirror technique (50g)
+\text{each voice moves to the nearest note of the next chord} @@ the least-travel practice (50h)
+\text{a chord’s job is a claim with three gaps} @@ the three-gap technique (50i)
+\text{six is the only gap that is its own mirror} @@ the own-mirror technique (50j)
+\htmlClass{new}{\text{with the key withheld, no close is heard as a close}} \quad \blacksquare @@ the no-flag technique (50k)
+  </pre>
+  <pre class="lines" data-k="ember" data-label="time and the bar">
+\text{a piece at another speed keeps every ratio of its lengths} @@ the same-piece technique (50l)
+\text{borrowing leaves a phrase its length in beats} @@ the borrowing technique (50l)
+\text{the weight of a place is its count of 2s} @@ the weight technique (50m)
+\text{a swell adds a neighbour on either side of each partial} @@ the swell technique (50n)
+\htmlClass{new}{\text{each move of a theme can be undone, and two in a row are undone last first}} \quad \blacksquare @@ the undo technique (50o)
+  </pre>
+  <pre class="lines" data-k="ember" data-label="words on notes">
+\text{stressed syllables on the places of high count} @@ the setting practice (50p)
+\text{rhyme sorts the line endings into classes} @@ the scheme technique (50q)
+\text{two texts with one string of weak and strong share every tune} @@ the text-swap technique (50r)
+\text{a line end inside a group leaves a wait open across it} @@ the run-on technique (50s)
+\text{the words of a song make no claim until a place is supplied} @@ the empty-place technique (50t)
+\htmlClass{new}{\text{the verses are a run and the choruses a set with one member}} \quad \blacksquare @@ the verse-and-chorus technique (50u)
+  </pre>
+  <h3>What the rest of the rung adds</h3>
+  <p data-pid="491e50">Each step and annex after the proof steps adds a line to the claim. A line appears here once you have finished its page.</p>
+  <ul class="cl-adds">
+    <li data-after="r50v" data-pid="769098"><b><a href="r50v.html">50v marks about the music</a></b>: <span class="cl-t">some sounds in a piece are about the piece, and say where its flags are.</span><span class="cl-w">its line appears when you finish it.</span></li>
+    <li data-after="r50w" data-pid="d5d874"><b><a href="r50w.html">50w made on the spot</a></b>: <span class="cl-t">a piece made on the spot is one whose maker hears each flag when the listener does.</span><span class="cl-w">its line appears when you finish it.</span></li>
+    <li data-after="r50x" data-pid="799dfd"><b><a href="r50x.html">50x chords in a run</a></b>: <span class="cl-t">a run of chords is a walk on a map, and borrowed ways back close in the order of brackets.</span><span class="cl-w">its line appears when you finish it.</span></li>
+    <li data-after="r50y" data-pid="6ed230"><b><a href="r50y.html">50y rhythms in a run</a></b>: <span class="cl-t">a rhythm and a scale are one ring at two speeds, and two counts close at their least common multiple, or never.</span><span class="cl-w">its line appears when you finish it.</span></li>
+    <li data-after="r50z" data-pid="a7bf48"><b><a href="r50z.html">50z how a song leans on a word</a></b>: <span class="cl-t">a song shifts the weight a listener sets on each sense of a word, and the shift outlasts the song.</span><span class="cl-w">its line appears when you finish it.</span></li>
+    <li data-after="r50aa" data-pid="aab1d5"><b><a href="r50aa.html">50aa moves to check for a whole song</a></b>: <span class="cl-t">eighteen moves to check in any song, and what a sung translation must give up.</span><span class="cl-w">its line appears when you finish it.</span></li>
+  </ul>
+  <h3>The ladder’s claim</h3>
+  <p data-pid="e9e913">The first footing of the first step laid this down:</p>
+  <blockquote class="verse" data-pid="95448d">Possibility axiom: it is possible to represent any statement, or anything that happens, in a logical system.</blockquote>
+  <p data-pid="4099a0">0a1 said that nothing proves it, and that without it no foreclosure could ever be completed. That was a flag. It was opened on the first page and held open for fifty rungs. Every rung since has been heard against it.</p>
+  <p data-pid="51fd75">This rung answers it with the hardest case in reach. Few would have called music a statement. On this ladder it is one: a function of time, written in the marks that began with a = a, with its flags named and its closes proved.</p>
+  <p data-pid="0905ba">That does not prove the axiom. An axiom is laid down and never argued, and one case does not prove an “any”. The flag is kept in the way 50a4 says a flag is kept: by someone who held it from the start, hearing it answered.</p>
+  <p data-pid="c9fd26">Two things were learned in the answering.</p>
+  <p data-pid="ab547b">It is possible to symbolize anything in logic, and what is symbolized in logic only matters if it reflects real life. A tuning worked out on paper that the ear turns away from is free of clash and worth nothing. That is why this rung measured as often as it proved.</p>
+  <p data-pid="1f31f2">And the function, once written, is still met one value at a time by someone guessing the next. Writing it down did not end the guessing. It gave the guessing something exact to be about.</p>
+  <p data-pid="8e4838"><b>The possibility isn't lost when it is symbolized, it is turned into induction, into an expression of reality.</b></p>
+  </div>
+</section>
+
+<nav class="nextrung"><a href="r50concl.html">← 50concl · a song makes promises and keeps them</a><a href="floor7concl.html">F7·∎ · what the advanced floor shows →</a></nav>
+</div>
+
+<script src="rung.js"></script>
+<script>
+(function(){
+  const need="r50u";
+  let p={}; try{ p=JSON.parse(LS.getItem('pages:done')||'{}')||{}; }catch(e){}
+  let peek=false; try{ peek=sessionStorage.getItem('cl:peek')==='1'; }catch(e){}
+  const done=k=>!!(p[k]&&p[k].v);
+  function apply(){
+    const open=peek||done(need);
+    document.body.classList.toggle('cl-locked',!open);
+    document.querySelectorAll('ul.cl-adds li[data-after]').forEach(li=>li.classList.toggle('cl-wait',!(peek||done(li.dataset.after))));
+    if(open&&done(need)){ const me=(window.ladderPage?ladderPage():(location.pathname.split('/').pop()||'').replace(/\.html?$/,''));
+      if(window.MarksSync&&MarksSync.reportPage) MarksSync.reportPage(me,true,true,true,false);
+      else { try{ p[me]={v:true,a:true,o:true,h:false,t:Date.now()}; LS.setItem('pages:done',JSON.stringify(p)); }catch(e){} } }
+  }
+  const b=document.querySelector('.cl-peek'); if(b) b.addEventListener('click',()=>{ peek=true; try{ sessionStorage.setItem('cl:peek','1'); }catch(e){} apply(); });
+  apply();
+  try{ if(window.MarksSync&&MarksSync.pages) MarksSync.pages().then(q=>{ if(q){ p=Object.assign({},p,q); apply(); } },()=>{}); }catch(e){}
+})();
+</script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

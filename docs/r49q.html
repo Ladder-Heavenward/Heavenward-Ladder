@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Counting a Language</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+.pic .panels{grid-template-columns:1fr}
+.panel{align-content:start;min-width:0}
+.kn{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;font-size:.88rem}
+.kn input{width:100%} .kn output{font-family:var(--mono);font-size:.82rem;min-width:4.2em;text-align:right}
+.verdict{font-size:.95rem;padding:6px 10px;border-left:3px solid var(--grid);background:var(--sand);border-radius:0 4px 4px 0}
+table.tt td,table.tt th{text-align:left}
+blockquote.verse{margin:10px 0 10px 18px;padding:4px 12px;border-left:3px solid var(--grid);font-style:italic}
+.play{font:inherit;font-size:.85rem;padding:3px 10px;border:1px solid var(--grid);border-radius:4px;background:var(--card);color:var(--ink);cursor:pointer}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r49p.html">← 49p sound change by rewrites</a><a href="r49r.html">next: 49r rules that describe and rules that are taught →</a></p>
+  <div class="tags"><span class="tag tech">49q · technique</span></div>
+  <h1>Counting a Language</h1>
+  <p data-pid="162e02">A text can be counted with no thought for what it says. The counts come out the same shape in every language tried, and they explain two things the rung has already met.</p>
+  <p class="gesture" data-pid="63e96e"><b>In any long text a few words do most of the work: a word's count falls in near even ratio as its place in the list of commonest words rises.</b></p>
+</header>
+
+<section class="class step" data-step="49q1">
+  <h2 class="sthead"><span class="stno">49q1</span>The Commonest Words</h2>
+  <p data-pid="cbfc84">Count every word in a long English text and list them, commonest first. “The” is about one word in fifteen. “Of” comes about half as often. “And” comes about a third as often as “the”. Far down the list, about half of all the different words turn up exactly once.</p>
+  <p data-pid="7ab004"><b>Law:</b> the word in place n of the list turns up about 1/n times as often as the first.</p>
+  <p data-pid="d4b5ac">It is a law in the ladder's sense: measured, wide, and not exact. It is 9e5's one-over-x curve, and on a grid with a logarithm on both sides it is close to a straight line.</p>
+  <pre class="lines" data-k="ember" data-label="worked case: the commonest-word law">
+\text{a }\allowbreak \text{long }\allowbreak \text{text }\allowbreak \text{of }\allowbreak \text{100,000 }\allowbreak \text{words; }\allowbreak \text{the }\allowbreak \text{commonest }\allowbreak \text{word }\allowbreak \text{comes }\allowbreak \text{7,000 }\allowbreak \text{times} @@ the start of the list
+\text{place }\allowbreak \text{2: }\allowbreak \text{about }\allowbreak 7000 / 2 = 3500 @@ the law: 1/n of the first
+\text{place }\allowbreak \text{7: }\allowbreak \text{about }\allowbreak 7000 / 7 = 1000 @@ the same
+\htmlClass{new}{\text{place }}\allowbreak \htmlClass{new}{\text{100: }}\allowbreak \htmlClass{new}{\text{about }}\allowbreak \htmlClass{new}{7000 / 100 = 70}\allowbreak \htmlClass{new}{\text{, }}\allowbreak \htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{share }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{70/100000 = 0.07\%} @@ about, since the law is measured and not exact
+  </pre>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · the commonest words · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49q1.1</span><span class="ph understand">understand</span>What does the commonest-word law say about the word in place n? <br>Why is it a law in the ladder’s sense and not a technique?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49q2">
+  <h2 class="sthead"><span class="stno">49q2</span>Short, Common, Irregular</h2>
+  <p data-pid="476ed8">The top of the list in English: the, of, and, to, a, in, is, I, it, that. All short. 49d4 found the irregular verbs there too. So three facts are one fact. <b>The words used most are the shortest and the least regular,</b> because use wears a word down and use keeps a worn form alive.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49q2.1</span><span class="ph understand">understand</span>Why are the words used most the shortest and the least regular? <br>Which three facts does the footing say are one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49q3">
+  <h2 class="sthead"><span class="stno">49q3</span>Guessing the Next Letter</h2>
+  <p data-pid="6075ed">After “q” in English the next letter is almost sure. After “t” it is open. Write down, for each letter, the chance of each next letter. That is 30p1's chance grid, with letters for states.</p>
+  <p data-pid="3f2724">The grid measures how much of a text a reader could guess without seeing it. For English that is a large share: “Mst ppl cn rd ths sntnc.” A text carries more marks than it needs, and the surplus is what lets a smudged or noisy message be read, as 37k7 found for a signal partly lost.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49q3.1</span><span class="ph understand">understand</span>What does a chance grid for letters measure? <br>Why does a text carry more marks than it needs, and what is the surplus for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">49q.4.1</span><span class="tagq">do</span><span class="givens"><span class="gtx">In a text of 60,000 words the commonest word comes 4,000 times.</span></span>By the law, about how often do the words in places 2, 5 and 20 come?</div>
+  <div class="chq"><span class="chid">49q.4.2</span><span class="tagq">undo</span><span class="givens"><span class="gtx">The word in place 10 of a list comes 300 times.</span></span>About how often does the first come? <br>What is its share if the text has 50,000 words?</div>
+  <div class="chq"><span class="chid">49q.4.3</span><span class="tagq">bend</span>Run the law down to place one million. <br>Add up the shares. <br>Say why the law must fail somewhere, using what 17d showed about adding up 1/n.</div>
+  <div class="chq"><span class="chid">49q.4.4</span><span class="tagq">build</span>Take any page of this ladder and count its twenty commonest words. <br>Set the counts beside 1/n and say where the page departs from the law, and why a page of lessons might.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r49p.html">← 49p · sound change by rewrites</a><a href="r49r.html">49r · rules that describe and rules that are taught →</a></nav>
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>The accepted names</h3>
+  <p data-pid="fac2b4">The law is <i>Zipf's law</i>, after George Zipf, who published it widely in the 1930s and 1940s. That common words are short is his <i>law of abbreviation</i>. The surplus in a text is its <i>redundancy</i>, measured for English by Claude Shannon around 1950.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script>
+(function(){
+const {tex,col,stepper,plane}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'ember',kl:"place 1",t:R`c_1`,n:"The commonest word."},
+  {k:'ember',kl:"place n",t:R`c_n \approx c_1 / n`,n:"About 1/n as often."},
+  {k:'ember',kl:"so",t:R`\htmlClass{new}{\log c_n \approx \log c_1 - \log n}`,n:"Nearly straight on a log grid."}
+],{title:"The slides · the commonest words · ← → keys work"});
+})();
+</script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

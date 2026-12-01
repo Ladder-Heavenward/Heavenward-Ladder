@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rhythms in a Run</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+.pic .panels{grid-template-columns:1fr}
+.panel{align-content:start;min-width:0}
+.kn{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;font-size:.88rem}
+.kn input{width:100%} .kn output{font-family:var(--mono);font-size:.82rem;min-width:4.2em;text-align:right}
+.verdict{font-size:.95rem;padding:6px 10px;border-left:3px solid var(--grid);background:var(--sand);border-radius:0 4px 4px 0}
+table.tt td,table.tt th{text-align:left}
+blockquote.verse{margin:10px 0 10px 18px;padding:4px 12px;border-left:3px solid var(--grid);font-style:italic}
+.play{font:inherit;font-size:.85rem;padding:3px 10px;border:1px solid var(--grid);border-radius:4px;background:var(--card);color:var(--ink);cursor:pointer}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r50x.html">← 50x chords in a run</a><a href="r50z.html">next: 50z how a song leans on a word →</a></p>
+  <div class="tags"><span class="tag tech">50y · technique</span></div>
+  <h1>Rhythms in a Run</h1>
+  <p data-pid="d8f221">50m gave a bar its weights. This step sets hits in the bar, runs two counts at once, and finds that a rhythm and a scale are one thing at two speeds.</p>
+  <p class="gesture" data-pid="545b8e"><b>A rhythm is some hits set in the places of a ring, and two counts running together come back into step after their least common multiple.</b></p>
+</header>
+
+<section class="class step" data-step="50y1">
+  <h2 class="sthead"><span class="stno">50y1</span>Hits on a Ring</h2>
+  <p data-pid="73e508">A bar that repeats is a ring. A pattern is k hits in n places. 50f2's even-spread technique sets them as evenly as n allows.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>k hits in n places</th><th>Places</th><th>Steps</th></tr>
+    <tr><td>3 in 8</td><td>0, 2, 5</td><td>2, 3, 3</td></tr>
+    <tr><td>5 in 8</td><td>0, 1, 3, 4, 6</td><td>1, 2, 1, 2, 2</td></tr>
+    <tr><td>7 in 12</td><td>0, 1, 3, 5, 6, 8, 10</td><td>1, 2, 2, 1, 2, 2, 2</td></tr>
+  </table></div>
+  <p data-pid="5c425b">The last row is 50f2's scale. Seven notes in twelve hours and seven hits in twelve places are the same ring. Played slowly it is a rhythm. Played some hundreds of times faster, by 37i3, each hit is a wave and the ring is a set of pitches. <b>Rhythm and scale are one object at two speeds.</b></p>
+  <pre class="lines" data-k="ember" data-label="worked case: three hits in eight places">
+\text{3 }\allowbreak \text{does }\allowbreak \text{not }\allowbreak \text{divide }\allowbreak \text{8: }\allowbreak \text{steps }\allowbreak \text{of }\allowbreak \text{3 }\allowbreak \text{and }\allowbreak \text{2 }\allowbreak \text{only} @@ as evenly as eight allows
+\text{steps }\allowbreak \text{3, }\allowbreak \text{3, }\allowbreak \text{2; }\allowbreak \text{places }\allowbreak \text{0, }\allowbreak \text{3, }\allowbreak \text{6} @@ the hits
+\htmlClass{new}{\text{Turn }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{ring }}\allowbreak \htmlClass{new}{\text{by }}\allowbreak \htmlClass{new}{\text{one }}\allowbreak \htmlClass{new}{\text{hit }}\allowbreak \htmlClass{new}{\text{and }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{steps }}\allowbreak \htmlClass{new}{\text{read }}\allowbreak \htmlClass{new}{\text{3, }}\allowbreak \htmlClass{new}{\text{2, }}\allowbreak \htmlClass{new}{\text{3: }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{same }}\allowbreak \htmlClass{new}{\text{ring.}} @@ a ring has no first place
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50y1.1</span><span class="ph understand">understand</span>How are k hits set in n places as evenly as n allows? <br>Why are rhythm and scale the same ring?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50y2">
+  <h2 class="sthead"><span class="stno">50y2</span>Two Counts at Once</h2>
+  <p data-pid="33db4c">37i2 set three against two. In general:</p>
+  <p data-pid="6b361f"><b>Meeting technique:</b> a count of p and a count of q, started together, next fall together after a number of places equal to their least common multiple. If p and q share no divisor but 1, they fall together nowhere before that.</p>
+  <p data-pid="c98132">Three against two meet after 6. Four against three meet after 12. Until they meet, a flag is open, and the bar line where they meet is its close.</p>
+  <p data-pid="fe55b9">This is 50c with whole numbers. Three against two closes after six. Days against years never close. Between them lie the counts that close only after a long while: nineteen years against 235 moons is two counts with one very long bar.</p>
+  <pre class="lines" data-k="ember" data-label="worked case: the meeting technique">
+\text{a }\allowbreak \text{count }\allowbreak \text{of }\allowbreak \text{5 }\allowbreak \text{against }\allowbreak \text{a }\allowbreak \text{count }\allowbreak \text{of }\allowbreak \text{3} @@ started together
+\text{5 }\allowbreak \text{and }\allowbreak \text{3 }\allowbreak \text{share }\allowbreak \text{no }\allowbreak \text{divisor }\allowbreak \text{but }\allowbreak \text{1; }\allowbreak \text{their }\allowbreak \text{least }\allowbreak \text{common }\allowbreak \text{multiple }\allowbreak \text{is }\allowbreak \text{15} @@ by 4j
+\text{So }\allowbreak \text{they }\allowbreak \text{next }\allowbreak \text{fall }\allowbreak \text{together }\allowbreak \text{at }\allowbreak \text{place }\allowbreak \text{15, }\allowbreak \text{and }\allowbreak \text{nowhere }\allowbreak \text{before.} @@ the meeting technique
+\htmlClass{new}{\text{A }}\allowbreak \htmlClass{new}{\text{count }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{4 }}\allowbreak \htmlClass{new}{\text{against }}\allowbreak \htmlClass{new}{\text{6 }}\allowbreak \htmlClass{new}{\text{shares }}\allowbreak \htmlClass{new}{\text{2, }}\allowbreak \htmlClass{new}{\text{and }}\allowbreak \htmlClass{new}{\text{meets }}\allowbreak \htmlClass{new}{\text{at }}\allowbreak \htmlClass{new}{\text{12, }}\allowbreak \htmlClass{new}{\text{not }}\allowbreak \htmlClass{new}{\text{24.}} @@ the second half fails when a divisor is shared
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50y2.1</span><span class="ph understand">understand</span>When do a count of p and a count of q next fall together? <br>Why is the bar line where they meet a close?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50y3">
+  <h2 class="sthead"><span class="stno">50y3</span>Two Counts Close in Speed</h2>
+  <p data-pid="1c8c5e">Two players clap, one at 120 a minute and one at 121. They do not sound like two counts. They sound like one count that falls slowly apart and comes slowly together, once a minute. 37d3 heard the same thing between two tones and called it beats.</p>
+  <p data-pid="1a17c2">Let two players start one pattern together, with one a hair faster. They slide out of step, pass through every offset in turn, and come back together. Each offset is a new rhythm that neither is playing.</p>
+  <pre class="lines" data-k="ember" data-label="worked case: two claps close in speed">
+\text{one }\allowbreak \text{at }\allowbreak \text{90 }\allowbreak \text{a }\allowbreak \text{minute, }\allowbreak \text{one }\allowbreak \text{at }\allowbreak \text{92} @@ a hair apart
+\text{the }\allowbreak \text{gap }\allowbreak \text{grows }\allowbreak \text{by }\allowbreak 92 - 90 = 2\allowbreak \text{ claps }\allowbreak \text{a }\allowbreak \text{minute} @@ the difference
+\text{so }\allowbreak \text{they }\allowbreak \text{come }\allowbreak \text{back }\allowbreak \text{together }\allowbreak \text{every }\allowbreak \text{half }\allowbreak \text{minute} @@ $1 \div 2$
+\htmlClass{new}{\text{heard }}\allowbreak \htmlClass{new}{\text{as }}\allowbreak \htmlClass{new}{\text{one }}\allowbreak \htmlClass{new}{\text{count }}\allowbreak \htmlClass{new}{\text{falling }}\allowbreak \htmlClass{new}{\text{apart }}\allowbreak \htmlClass{new}{\text{and }}\allowbreak \htmlClass{new}{\text{closing }}\allowbreak \htmlClass{new}{\text{twice }}\allowbreak \htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{minute}} @@ beats, in time
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50y3.1</span><span class="ph understand">understand</span>Why do two counts close in speed sound like one count falling apart? <br>Which effect of 37d3 is the same thing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50y4">
+  <h2 class="sthead"><span class="stno">50y4</span>Bars in Groups</h2>
+  <p data-pid="ecdd8b">Bars group as beats do: in twos, fours and eights. Number the bars from 0 and 50m2's count of 2s gives each bar its weight. Phrases end and fills fall where the count is about to be high (50v1).</p>
+  <p data-pid="109a03">A rhythm moves on by keeping its ring and changing its hits: thin it, fill it, turn it round the ring by one place, or double its speed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50y4.1</span><span class="ph understand">understand</span>How do bars get their weight? <br>What are the ways a rhythm moves on while keeping its ring?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">50y.5.1</span><span class="tagq">do</span>Use the even-spread technique for 5 hits in 16 places and 4 hits in 12. <br>Give places and steps.</div>
+  <div class="chq"><span class="chid">50y.5.2</span><span class="tagq">undo</span><span class="givens"><span class="gtx">Two counts fall together every 20 places and nowhere between. One is a count of 4 and the other is odd.</span></span>What is the other?</div>
+  <div class="chq"><span class="chid">50y.5.3</span><span class="tagq">bend</span><span class="givens"><span class="gtx">A count of 4 against a count of 6.</span></span>After how many places do they meet? <br>Do they fall together anywhere else in the bar? <br>Say how that differs from 4 against 3.</div>
+  <div class="chq"><span class="chid">50y.5.4</span><span class="tagq">build</span>Take the pattern 3 in 8. <br>Turn it round the ring by one place, three times, and clap each. <br>Then clap the first against the last and say after how many places they agree.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r50x.html">← 50x · chords in a run</a><a href="r50z.html">50z · how a song leans on a word →</a></nav>
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>The accepted names</h3>
+  <p data-pid="beef0e">Two counts at once are a <i>polyrhythm</i>. Evenly spread patterns are <i>Euclidean rhythms</i>. Sliding out of step and back is <i>phasing</i>. The grouping of bars is <i>hypermetre</i>.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
