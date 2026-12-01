@@ -14154,7 +14154,7 @@ const SAYMARK={'∧':'∧, an and','∨':'∨, an or','⇒':'⇒, an if','⇔':'
 const mmSlips=t=>{ const ms_=marksLeft(t), m=mainMark(t), out=[]; if(ms_.length) out.push({why:'the first mark read from the left is taken as the main mark',m:ms_[0]},{why:'the last mark read from the left is taken as the main mark',m:ms_[ms_.length-1]});
   if(t.a&&t.a.o) out.push({why:'the main mark is looked for inside the left bracket',m:t.a.o}); if(t.b&&t.b.o) out.push({why:'the main mark is looked for inside the right bracket',m:t.b.o}); return out.filter(w=>w.m!==m); };
 L.push({id:'2d.main',from:'st',to:'word',steps:()=>['2d'],say:(p,nm)=>'name the main mark of the statement '+nm,act:s=>({k:'word',s:SAYMARK[mainMark(s.t)]}),cite:()=>'main mark first, then inward',
-  slips:s=>mmSlips(s.t).map(w=>({why:w.why,k:'word',s:SAYMARK[w.m]})),line:(o,p,nm)=>'the main mark of '+nm+': '+o.s});
+  slips:s=>mmSlips(s.t).map(w=>({why:w.why,k:'word',s:SAYMARK[w.m]})),line:(o,p,nm,nm2,cur)=>'the main mark of '+(cur&&cur.t?tshow(cur.t):nm)+': '+o.s});
 const OPEN={'⇒':'suppose the left side, reach the right','∧':'prove each part on its own','∨':'prove one of the two options','¬':'suppose what is denied, reach ⊥','⇔':'prove an if each way','a letter':'no opening: it is a letter'};
 L.push({id:'4e.opening',from:'st',to:'word',steps:()=>['4e'],say:(p,nm)=>'take '+nm+' as a goal to prove: what do its opening lines do?',act:s=>({k:'word',s:OPEN[mainMark(s.t)]}),cite:()=>"reading the goal's outermost mark",
   slips:s=>mmSlips(s.t).map(w=>({why:w.why.replace('main mark','outermost mark'),k:'word',s:OPEN[w.m]})),line:(o,p,nm,nx,s)=>s.t.v?nm+' as a goal: '+o.s:fit('the goal '+nm+', outermost mark '+mainMark(s.t)+': '+o.s,nm+' as a goal, '+mainMark(s.t)+': '+o.s)});
@@ -17615,7 +17615,7 @@ T('1f.noAisB','no A is B, every A is not B','no A is B, and '+HN+' things are A:
   (n,o)=>'every A is not B: '+qs(o));
 
 /* rung 2 */
-TW('2c.ifand','every goes with if, some goes with and',p=>'on a domain of '+HN+' things, write “'+(p.e?'every':'some')+' A is B”',n=>WH(n,1,20)===null?null:'',
+TW('2c.ifand','every goes with if, some goes with and',p=>'among '+HN+' things, write “'+(p.e?'every':'some')+' A is B”',n=>WH(n,1,20)===null?null:'',
   [['the wrong joining word is used',(n,p)=>p.e?'∀x (A(x) ∧ B(x))':'∃x (A(x) ⇒ B(x))'],['the wrong sign is used',(n,p)=>p.e?'∃x (A(x) ⇒ B(x))':'∀x (A(x) ∧ B(x))'],['both are swapped',(n,p)=>p.e?'∃x (A(x) ∧ B(x))':'∀x (A(x) ⇒ B(x))']],
   (n,o,p)=>'“'+(p.e?'every':'some')+' A is B”: '+o,()=>({e:Math.random()<0.5}),{act:(s,p)=>WH(s.v,1,20)===null?null:{k:'word',s:p.e?'∀x (A(x) ⇒ B(x))':'∃x (A(x) ∧ B(x))'}});
 TW('2d.domain','say the domain first','is ∃x (x + '+HN+' = 0) so?',n=>{ const z=W(n); if(z===null||z<1||z>40) return null; return 'not settled until the domain is said: so on ℤ, not so on ℕ'; },
@@ -19678,7 +19678,7 @@ const senWrong=v=>{ const R=senMarks(v), body=R.body, alt=o=>({o,a:body.a,b:body
 const senLink=(id,test,cite)=>L.push({id,from:'sen',to:'word',steps:()=>[id.split('.')[0]],say:()=>'write the sentence in marks',act:s=>test(s)?wordv(mshow(senMarks(s))):null,cite:()=>cite,slips:s=>senWrong(s),line:(o,p,nm,nx,s)=>fit('“'+senWords(s)+'” in marks: '+o.s,'in marks: '+o.s)});
 senLink('2c.inmarks',s=>s.kd<2&&!s.neg&&!s.inn,'every goes with if, some goes with and');
 senLink('2d.inmarks',s=>!(s.kd<2&&!s.neg&&!s.inn),'main mark first, then inward');
-L.push({id:'2c.swapsize',from:'sen',to:'sen',steps:()=>['2c'],rename:false,say:(p,nm,s)=>'swap “'+(s.kd===0?'every':'some')+'” for “'+(s.kd===0?'some':'every')+'” in the sentence',act:s=>s.kd<2&&!s.neg&&!s.inn?Object.assign({},s,{kd:1-s.kd}):null,cite:()=>'two sizes of truth',
+L.push({id:'2c.swapsize',from:'sen',to:'sen',steps:()=>['2c'],rename:false,say:(p,nm,s)=>'swap “'+(s.kd===0?'every':'some')+'” for “'+(s.kd===0?'some':'every')+'” in the sentence',act:s=>s.kd<2&&!s.neg&&!s.inn?Object.assign({},s,{kd:1-s.kd}):null,cite:()=>'every A is B; some A is B',
   slips:s=>[Object.assign({},s,{kd:2,why:'“no” is written instead'}),Object.assign({},s,{neg:true,why:'the sentence is denied instead: “not '+(s.kd===0?'every':'some')+'” is another claim'}),Object.assign({},s,{why:'the sentence is left as it was'})],
   line:(o,p,nm,nx,s)=>'with '+(s.kd===0?'some for every':'every for some')+': “'+senWords(o)+'”'});
 L.push({id:'2d.deny',from:'sen',to:'sen',steps:()=>['2d'],rename:false,say:()=>'put “It is not so that” in front of the sentence',act:s=>!s.neg&&!s.inn&&s.kd!==2?Object.assign({},s,{neg:true}):null,cite:()=>'a sign reaches as far as its brackets',
