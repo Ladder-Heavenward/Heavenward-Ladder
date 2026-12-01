@@ -22301,7 +22301,7 @@ const story=(S,re)=>{ const m=S.story.match(re); return m?m.slice(1).map(Number)
   const ab=S=>story(S,/(\d+) people say yes to the ferry and (\d+) say yes/);
 midsOf(L,[
  D('one',['read'],'people','people with one yes',ST,TQ,(S,p)=>p.x+' said yes to both: how many said yes to just one of the two?',
-   (S,p,q)=>Sb(q.v,p.x),(S,p,q)=>P(q.v)+' − '+p.x,'yes to just one',subW((S,p)=>'the '+p.x+' who said yes to both',(S,p)=>p.x),xX),
+   (S,p,q)=>Sb(q.v,p.x),(S,p,q)=>P(q.v)+' − '+p.x,'yes to just one',subW((S,p)=>'the '+p.x+' who said yes to both',(S,p)=>p.x),(S,ch,q)=>Number.isInteger(num(q.v))?xX(S,ch):null),
  D('ferry',['one'],'people with one yes','people for the ferry alone',ST,TQ,(S,p)=>p.b+' of them backed the bridge alone: how many backed the ferry alone?',
    (S,p,q)=>{ const r=Sb(q.v,p.b); return pos(r)?r:null; },(S,p,q)=>P(q.v)+' − '+p.b,'the ferry alone',subW((S,p)=>'the '+p.b+' for the bridge alone',(S,p)=>p.b),
    (S,ch)=>{ const v=ab(S), x=X0(ch); return v&&v[1]-x>0?{x,b:v[1]-x}:null; }),
@@ -22310,7 +22310,7 @@ midsOf(L,[
  D('none',['read'],'people','people with no yes',ST,TQ,(S,p)=>p.k+' came to the meeting: how many said yes to neither?',
    (S,p,q)=>{ const r=Sb(Q(p.k),q.v); return pos(r)?r:null; },(S,p,q)=>p.k+' − '+P(q.v),'yes to neither',
    [['those with a yes are added to the meeting','add those with a yes to the '+'meeting',(S,p,q)=>A(q.v,p.k)],['those with a yes are taken as saying no to both','take those with a yes as the ones with neither',(S,p,q)=>q.v]],
-   (S,ch,q)=>({k:num(q.v)+ri(3,15)}))]);
+   (S,ch,q)=>{ const v=num(q.v); return Number.isInteger(v)&&v>=0?{k:v+ri(3,15)}:null; })]);
 addC(L,G(X({u:'people for the ferry alone',out:'leaflets',k:'above',ask:(S,p)=>'the ferry club has '+p.K+' leaflets, one for each: how many are left over?',ln:()=>'leaflets left over'},own(ST,TQ))),
   G(X({u:'backers of the ferry',out:'backers',k:'above',ask:(S,p)=>'the ferry runs once it has '+p.K+' backers: how many more does it need?',ln:()=>'backers still needed'},own(ST,TQ))),
   O(X({u:'people with no yes',out:'people',k:(S,q)=>num(q.v)>1?Q(ri(1,num(q.v)-1)):null,ask:(S,p)=>p.K+' of them left before the vote: how many stayed?',ln:()=>'stayed for the vote'},own(ST,TQ))));
