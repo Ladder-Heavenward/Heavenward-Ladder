@@ -12425,7 +12425,7 @@ L.push({id:'16c.area',from:'fn',to:'num',steps:()=>['16c','16f'],poly:true,make(
     return [{why:'only the top end is read',v:at(p.b)},{why:'the power is raised but not divided by',v:qa(atG(p.b),qn(atG(p.a)))}]; },
   line:(o,p,nm)=>'the area under '+nm+' from '+qs(Q(p.a))+' to '+qs(Q(p.b))+' = '+qs(o.v)});
 /* number links from floor 1: they let a calculus chain end on rung 4 or 5 */
-L.push({id:'4g.squared',from:'num',to:'num',steps:()=>['4g'],say:()=>'square the number you have',act:s=>Math.abs(s.v.p)<=(measured('4i')?999:12)&&s.v.q<=99?{v:qm(s.v,s.v)}:null,cite:()=>'the powers-are-numbers technique', /* until 4i works a product place by place, only small numbers are squared, cubed or multiplied */
+L.push({id:'4g.squared',from:'num',to:'num',steps:()=>['4g'],say:()=>'square the number you have',act:s=>Math.abs(s.v.p)<=(measured('4i')?999:12)&&s.v.q<=99?{v:qm(s.v,s.v)}:null,cite:o=>o&&o.v&&o.v.q>1?'the square of a rational':'the powers-are-numbers technique', /* 5f5: for a rational, r² is 5f's line r · r; 4g's powers are of numbers (5f8) */ /* until 4i works a product place by place, only small numbers are squared, cubed or multiplied */
   slips:s=>[{why:'squaring is taken as doubling',v:qm(s.v,Q(2))}],line:(o,p,nm,nx,s)=>'the square of '+qs(s.v)+': '+pq(s.v)+'² = '+qs(o.v)});
 L.push({id:'5c.recip',from:'num',to:'num',steps:()=>['5c'],say:()=>'take the reciprocal of the number you have',act:s=>qz(s.v)?null:{v:qi(s.v)},cite:()=>'the reciprocal technique',
   slips:s=>[{why:'the reciprocal is taken as the negative',v:qn(s.v)}],line:(o,p,nm,nx,s)=>{ const l='1/'+pq(s.v); return 'the reciprocal of '+qs(s.v)+': '+l+(l===qs(o.v)?'':' = '+qs(o.v)); }});
