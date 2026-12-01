@@ -106,7 +106,7 @@ while x is a colour of the signal:
   <p data-pid="54e2b3">The run is green, yellow, red, green, and there it is back where it started. The test looks only at x, and the body looks only at x. So from green, the loop does exactly what it did the last time it was at green. It makes yellow, then red, then green, again and again.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;\text{green} \to \text{yellow} \to \text{red} \to \text{green}\end{aligned}"></div>
   <p data-pid="c12544">Back-again technique: <b>a loop whose test and body look only at x, and that comes back to a value it had, runs forever.</b> Here is why. When the loop was at that value before, it went on, so the test was true there. Now it is at the same value, so the test is true again, and the body makes the same next value. From there it repeats what it did, and comes back again.</p>
-  <p data-pid="42c895">So there are two ways to run forever. The signal comes back, round and round. The next-one loop of 3·comp2 goes on and never comes back. A loop that comes back is easy to catch: hold a list of the values it has had, and stop when one turns up again. A loop that never comes back makes a new value on every pass, and the list never helps.</p>
+  <p data-pid="42c895">So there are two ways to run forever. The signal comes back, round and round. The next-one loop of 3comp2 goes on and never comes back. A loop that comes back is easy to catch: hold a list of the values it has had, and stop when one turns up again. A loop that never comes back makes a new value on every pass, and the list never helps.</p>
   <section class="slides" id="sl3"><div class="eyebrow">The slides · back again · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
@@ -156,7 +156,7 @@ while u ≠ ∅: pick a member c of u;
     <div class="eyebrow">Anexact, yet rigorous · the universe, gathering</div>
     <p data-pid="7908a0">Watch a loop run, and every watch ends. You see that it has not stopped yet, and never that it will not. 3d found the same of the universe: the technique for the next cell can be written down, and the finished collection never turns up.</p>
     <p data-pid="251fa9"><b>Watching can show that a loop stops, and only an argument can show that it does not.</b></p>
-    <p data-pid="03bb46">So a claim that a loop runs forever is never seen. It is argued, as 3·comp2 argued it, by speaking of every pass at once.</p>
+    <p data-pid="03bb46">So a claim that a loop runs forever is never seen. It is argued, as 3comp2 argued it, by speaking of every pass at once.</p>
     <p class="bait" data-pid="174879">A machine at a lab has run a loop for a year without stopping. What would it take to know it never will?</p>
   </aside>
   <section class="slides" id="sl5"><div class="eyebrow">The slides · nobody can always tell · ← → keys work</div></section>
@@ -189,14 +189,14 @@ while u ≠ ∅: pick a member c of u;
 <section class="class step" data-step="3comp7">
   <h2 class="sthead"><span class="stno">3comp7</span>The Loop’s Promise</h2>
   <p data-pid="8674cb">A loop that stops because its work shrinks (3comp4) is half of what a programmer checks. The other half is a promise: a statement true before the first pass that each pass keeps true. By the next-one technique (3c), it is still true when the loop stops, and then it says the answer is right.</p>
-  <pre class="lines" data-k="ember" data-label="this page: the common-factor loop on 1071 and 462">
-\text{each pass: } (a, b) \to (b,\ \text{what is left of } a \text{ after taking out every } b) @@ 
-(1071, 462) \to (462, 147) \to (147, 21) \to (21, 0) @@ three passes
-\text{promise: the common factors of } a, b \text{ never change} @@ kept by every pass
-\text{count: } b \text{ falls } 462, 147, 21, 0 @@ whole numbers that fall must stop
-\htmlClass{new}{b = 0:\ \text{the common factors of } (21, 0) \text{ are those of } 21,\ \text{so the answer is } 21} @@ 
+  <pre class="lines" data-k="ember" data-label="this page: the deck loop, with the cars ashore">
+\text{start: } u \text{ is the deck set } d,\ v \text{ is } \varnothing @@ v holds the cars ashore
+\text{each pass: pick } c \in u;\ u \text{ becomes } u \setminus \{c\},\ v \text{ becomes } v \cup \{c\} @@ the body of 3comp4, with one move more
+\text{promise: } u \cup v = d @@ true at the start, d ∪ ∅ = d; kept by every pass, since c leaves u and joins v
+\text{stops: } u = \varnothing @@ the shrinking-work technique (3comp4)
+\htmlClass{new}{\varnothing \cup v = d,\ \text{so } v = d:\ \text{every car is ashore}} @@ the promise and the stopping test, together
   </pre>
-  <p data-pid="3e055b">Loop-promise technique: <b>to prove a loop right, name a promise that holds before it starts and that each pass keeps; to prove it stops, name a whole-number count that falls every pass. When it stops, the promise and the stopping condition together give the answer.</b> Shown in a run: the loop on 1071 and 462 stops after the three passes counted here and returns 21, and 21 divides both, 1071 = 51 · 21 and 462 = 22 · 21.</p>
+  <p data-pid="3e055b">Loop-promise technique: <b>to prove a loop right, name a promise that holds before it starts and that each pass keeps; to prove it stops, name work that shrinks every pass. When it stops, the promise and the stopping test together give the answer.</b> Shown in a run: from {van, truck, bike} the passes might give u = {truck, bike} with v = {van}, then {bike} with {van, truck}, then ∅ with {van, truck, bike}. Before every pass, u ∪ v is the whole deck. 4j runs the same two checks on a loop over numbers, where the work that shrinks is a count that falls.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
