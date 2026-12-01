@@ -31231,8 +31231,8 @@ NL('37j.order',['37j'],'the order technique',(p,nm)=>nm+' rewrites are to be run
   v=>{ const n=W(v); return n!==null&&n>=2&&n<=7?fac(n):null; },v=>{ const n=W(v); return n===null||n<2?[]:[['only the two ways round are counted',2],['each rewrite is taken to come first or not, 2 for each',2**n],['the rewrites are squared',n*n]]; },
   (a,o)=>'orders of '+qs(a)+' rewrites: '+qs(a)+'! = '+qs(o));
 NL('3·comp2.most',['3·comp2'],'the pairing technique',(p,nm)=>'A has '+nm+' members; at least how many must be in B for “most A are B”?',
-  v=>{ const n=W(v); return n!==null&&n>=2&&n<=999?Math.floor(n/2)+1:null; },v=>{ const n=W(v); return n===null||n<2?[]:[['half is taken as enough, though a tie is not most',n%2?null:n/2],['every member is asked for, as with “every”',n],['one member is taken as enough, as with “some”',1]]; },
-  (a,o)=>'more inside than outside: '+qs(a)+' halved, rounded down, plus 1 = '+qs(o));
+  /* small amounts only: at rung 3 the answer is found by pairing off, not by halving (division is rung 4's) */ v=>{ const n=W(v); return n!==null&&n>=2&&n<=12?Math.floor(n/2)+1:null; },v=>{ const n=W(v); return n===null||n<2||n>12?[]:[['half is taken as enough, though a tie is not most',n%2?null:n/2],['every member is asked for, as with “every”',n],['one member is taken as enough, as with “some”',1]]; },
+  (a,o)=>'more inside than outside: of '+qs(a)+', '+qs(o)+' inside pair off the '+(W(a)-W(o))+' outside, with at least one left over');
 NL('4·econ2.wasted',['4·econ2'],'the wasted-vote technique',(p,nm)=>'a group of 5 votes, needing 3 to win, splits '+nm+' for X; how many of X’s votes are wasted?',
   v=>{ const x=W(v); return x!==null&&x>=0&&x<=5?(x>=3?x-3:x):null; },v=>{ const x=W(v); return x===null||x<0||x>5?[]:[['the winning votes are all counted as wasted',x>=3?x:null],['the other side’s votes are counted',5-x],['the votes past half, 2.5, are counted',x>=3?Q(2*x-5,2):null],['a losing side’s votes are taken as not wasted',x<3?0:null],['the votes short of 3 are counted',x<3?3-x:null]]; },
   (a,o)=>(W(a)>=3?'X wins: '+qs(a)+' − 3 = '+qs(o):'X loses: all '+qs(o)+' wasted'));
