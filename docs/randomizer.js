@@ -17617,7 +17617,7 @@ T('1f.noAisB','no A is B, every A is not B','no A is B, and '+HN+' things are A:
 /* rung 2 */
 TW('2c.ifand','every goes with if, some goes with and',p=>'on a domain of '+HN+' things, write “'+(p.e?'every':'some')+' A is B”',n=>WH(n,1,20)===null?null:'',
   [['the wrong joining word is used',(n,p)=>p.e?'∀x (A(x) ∧ B(x))':'∃x (A(x) ⇒ B(x))'],['the wrong sign is used',(n,p)=>p.e?'∃x (A(x) ⇒ B(x))':'∀x (A(x) ∧ B(x))'],['both are swapped',(n,p)=>p.e?'∃x (A(x) ∧ B(x))':'∀x (A(x) ⇒ B(x))']],
-  (n,o)=>o,()=>({e:Math.random()<0.5}),{act:(s,p)=>WH(s.v,1,20)===null?null:{k:'word',s:p.e?'∀x (A(x) ⇒ B(x))':'∃x (A(x) ∧ B(x))'}});
+  (n,o,p)=>'“'+(p.e?'every':'some')+' A is B”: '+o,()=>({e:Math.random()<0.5}),{act:(s,p)=>WH(s.v,1,20)===null?null:{k:'word',s:p.e?'∀x (A(x) ⇒ B(x))':'∃x (A(x) ∧ B(x))'}});
 TW('2d.domain','say the domain first','is ∃x (x + '+HN+' = 0) so?',n=>{ const z=W(n); if(z===null||z<1||z>40) return null; return 'not settled until the domain is said: so on ℤ, not so on ℕ'; },
   [['ℕ is taken as the domain',()=> 'not so: no number added to it gives 0'],['ℤ is taken as the domain',()=> 'so: its negative works'],['it is taken to be so on every domain',()=> 'so on ℤ and on ℕ']],
   (n,o)=>o);
@@ -19790,7 +19790,7 @@ NL1('0·crypt.codename','num',p=>YOU+' friends sit at lunch. All but '+p.k+' of 
   (o,p,nm,nx,s)=>'only those who hold the key, the sameness of “'+p.nm+'” and '+p.th+', can swap: '+qs(s.v)+' − '+p.k+' = '+qs(o.v),s=>{ const n=nIn(s,4,60); return n===null?null:{k:ri(1,n-2),nm:pick(['Bluebird','Lantern','Marigold','Kestrel','Pebble']),th:pick(['the surprise party','the school play','the camping trip','the bake sale'])}; });
 NL1('0·crypt.turns','num',p=>'take this row of '+YOU+' samenesses: '+p.row.join(', ')+'. Count the lines the turn-about technique must write before the row chains from '+p.a+' to '+p.z,(s,p)=>numv(p.k),'the turn-about technique',
   (s,p)=>{ const n=iv(s); return [nw('every sameness is turned about, also those that already run the right way',n),nw('the ones that already run the right way are counted',n-p.k),nw('the chain itself is counted as a turn-about',p.k+1)]; },
-  (o,p)=>'each sameness written the wrong way round needs one turn-about before the chain technique can run: '+qs(o.v),s=>{ const n=nIn(s,2,5); if(n===null) return null; const Ls=shuffle(NMAX0.slice()).slice(0,n+1), row=[]; let k=0; for(let i=0;i<n;i++){ const t=Math.random()<0.5; if(t) k++; row.push(t?Ls[i+1]+' = '+Ls[i]:Ls[i]+' = '+Ls[i+1]); } return {row,k,a:Ls[0],z:Ls[n]}; });
+  (o,p)=>'in the row '+p.row.join(', ')+', each sameness written the wrong way round needs one turn-about before the chain technique can run from '+p.a+' to '+p.z+': '+qs(o.v),s=>{ const n=nIn(s,2,5); if(n===null) return null; const Ls=shuffle(NMAX0.slice()).slice(0,n+1), row=[]; let k=0; for(let i=0;i<n;i++){ const t=Math.random()<0.5; if(t) k++; row.push(t?Ls[i+1]+' = '+Ls[i]:Ls[i]+' = '+Ls[i+1]); } return {row,k,a:Ls[0],z:Ls[n]}; });
 NL1('1·comp.settings','num',()=>'a machine has '+YOU+' switches. A hunt for a bad setting must try every one: count the settings',s=>{ const n=nIn(s,2,10); return n===null?null:numv(pw(n)); },'hunt for the bad row',
   s=>{ const n=iv(s); return [nw('the switches are doubled once, not each in turn',2*n),nw('the switches are multiplied by themselves',n*n),nw('a doubling is left out',pw(n-1)),nw('the setting with every switch off is left out',pw(n)-1)]; },
   (o,p,nm,nx,s)=>'each new switch doubles the settings: 2 taken '+qs(s.v)+' times, '+qs(o.v));
