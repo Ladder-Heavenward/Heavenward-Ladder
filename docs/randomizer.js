@@ -204,7 +204,7 @@ LINKS.push(
   {id:'3a.neither', step:'3a', name:'the neither technique', kinds:['names'], open:()=>has('3a'),
    lic:(g,t)=>{ const m=t.match(/^\((.*)\) ∧ \((.*)\)$/); return !!m&&m[1].includes(' ≠ ')&&m[2].includes(' ≠ ')&&g.includes('¬(('+m[1].replace(' ≠ ',' = ')+') ∨ ('+m[2].replace(' ≠ ',' = ')+'))'); },
    act:c=>({lines:[['¬(('+c.l+' = '+c.n+') ∨ ('+c.r+' = '+c.n+'))','given'],['('+c.l+' ≠ '+c.n+') ∧ ('+c.r+' ≠ '+c.n+')',null]], why:'Line 1 denies that either option holds, so each one fails: neither.'})},
-  {id:'1c.onlyone', step:'1c', name:'the only-one technique', kinds:['names'], open:()=>has('1c'),
+  {id:'3a.onlyone', step:'3a', name:'the only-one technique', kinds:['names'], open:()=>has('3a'),
    lic:(g,t)=>{ const p=t.split(' ≠ '); if(p.length!==2) return false; const Q=p[0]+' = '+p[1]; return g.some(x=>{ const m=x.match(/^\((.*)\) ⊕ \((.*)\)$/); return m&&((m[2]===Q&&g.includes(m[1]))||(m[1]===Q&&g.includes(m[2]))); }); },
    act:c=>({lines:[['('+c.l+' = '+c.r+') ⊕ ('+c.l+' = '+c.n+')','given'],[c.l+' = '+c.r,'given'],[c.l+' ≠ '+c.n,null]], why:'Exactly one of the two holds, line 2 says the first does, so the second does not: only-one.'})},
   /* rung 4: powers */
@@ -14079,8 +14079,8 @@ L.push({id:'1f.pushnot',from:'st',to:'st',steps:()=>['1f'],say:(p,nm)=>'put a no
 L.push({id:'1c.option',from:'st',to:'st',steps:()=>['1c'],make:cur=>({x:pick(['P','Q','R'])}),say:(p,nm)=>'add the option '+p.x+' to '+nm+', joined by or on the right',
   act:(s,p)=>st({o:'∨',a:s.t,b:{v:p.x}}),cite:()=>'add an option',
   slips:(s,p)=>[{why:'the option is joined with and, as if it were held too',k:'st',t:{o:'∧',a:s.t,b:{v:p.x}}}].filter(w=>!tequiv(w.t,{o:'∨',a:s.t,b:{v:p.x}})),line:(o,p,nm,nx)=>fit(nx+', '+nm+' with the option '+p.x+': '+SH(o.t),nx+', with the option '+p.x+': '+SH(o.t))});
-L.push({id:'1c.keep',from:'st',to:'st',steps:()=>['1c'],make:cur=>cur.t.o==='∧'?{side:pick(['left','right'])}:null,say:(p,nm)=>nm+' is an and: keep its '+p.side+' part',
-  act:(s,p)=>s.t.o==='∧'?st(p.side==='left'?s.t.a:s.t.b):null,cite:()=>'keep either part',
+L.push({id:'1c.keep',from:'st',to:'st',steps:()=>['1c'],make:cur=>cur.t.o==='∧'?{side:pick(['first','second'])}:null,say:(p,nm)=>nm+' is an and: keep its '+p.side+' part',
+  act:(s,p)=>s.t.o==='∧'?st(p.side==='first'?s.t.a:s.t.b):null,cite:()=>'keep either part',
   slips:(s,p)=>{ if(s.t.o!=='∧') return []; const keep=p.side==='left'?s.t.a:s.t.b, other=p.side==='left'?s.t.b:s.t.a; const out=[{why:'the '+(p.side==='left'?'right':'left')+' part is kept instead',k:'st',t:other}];
     if(keep.o==='∧'||keep.o==='∨'||keep.o==='⇒') out.push({why:'the main mark is misread, and only part of the '+p.side+' side is kept',k:'st',t:keep.a}); return out.filter(w=>SH(w.t)!==SH(keep)); },line:(o,p,nm,nx)=>fit(nx+', the '+p.side+' part of '+nm+': '+SH(o.t),nx+': '+SH(o.t))});
 /* nodraws 0a (Andrew 2026-11-21 22:22Z: "a statement can take a statement so there's a way to write that"): rung 0 had no link that takes
