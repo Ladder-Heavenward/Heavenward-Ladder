@@ -22736,7 +22736,7 @@ midsOf(L,[
    (S,p,q)=>{ const r=Sb(q.v,p.k); return pos(r)?r:null; },(S,p,q)=>P(q.v)+' − '+p.k,'left after the gift',subW((S,p)=>'the '+p.k+' dollars',(S,p)=>p.k),()=>({k:pick([5,10,15])})),
  D('coins',['read','spend'],'dollars','quarters','5j','changing units is multiplying by one','it is all in quarters, 4 to a dollar: how many quarters?',
    (S,p,q)=>M(q.v,4),(S,p,q)=>P(q.v)+' · 4','quarters in the jar',[['the dollars are divided by 4','divide the dollars by 4',(S,p,q)=>Dv(q.v,4)],['10 quarters are counted to a dollar','multiply the dollars by 10',(S,p,q)=>M(q.v,10)]]),
- D('rolls',['coins'],'quarters','full rolls of quarters','4j','the division-with-remainder technique','the bank wants rolls of 40 quarters: how many full rolls can he make?',
+ D('rolls',['coins'],'quarters','full rolls of quarters','4j','the division-with-remainder technique','the bank wants rolls of 40 quarters: how many full rolls can be made?',
    (S,p,q)=>{ const r=fl(Dv(q.v,40)); return pos(r)?r:null; },(S,p,q)=>'whole part of '+P(q.v)+'/40','full rolls',
    [['a part roll is counted as full','count a part roll as full',(S,p,q)=>ce(Dv(q.v,40))],['the quarters are multiplied by 40','multiply the quarters by 40',(S,p,q)=>M(q.v,40)]])]);
 addC(L,Tm(X({u:'full rolls of quarters',out:'dollars',k:10,ask:()=>'each roll is worth 10 dollars: how many dollars go to the bank?',ln:()=>'dollars in full rolls'},MQ)),
