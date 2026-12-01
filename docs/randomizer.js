@@ -1994,7 +1994,7 @@ K({id:'boxplot',step:'8·stat',title:'a dot plot and its five numbers',make(){ c
 
 /* 9a/9c: an arrow diagram: a function? one-to-one? onto? */
 K({id:'arrows',step:'9c',steps:['9a','9c'],title:'an arrow diagram between two sets',make(){ const na=ri(3,4), nb=ri(3,4), A=['1','2','3','4'].slice(0,na), B=['a','b','c','d'].slice(0,nb); const ar=[];
-  A.forEach((x,i)=>{ const r=R(); if(r<0.08) return; ar.push([i,rn(nb)]); if(r>0.93) ar.push([i,rn(nb)]); });
+  A.forEach((x,i)=>{ const r=R(); if(r<0.08) return; const j=rn(nb); ar.push([i,j]); if(r>0.93) ar.push([i,(j+1+rn(nb-1))%nb]); }); /* a second arrow goes to another output: two arrows on one pair draw as one */
   const outs=A.map((_,i)=>ar.filter(a=>a[0]===i).map(a=>a[1])), fn=outs.every(o=>new Set(o).size===1&&o.length===1)||outs.every(o=>o.length>=1&&new Set(o).size===1&&o.length===1);
   const isF=outs.every(o=>o.length===1), hit=B.map((_,j)=>ar.filter(a=>a[1]===j).length), oo=isF&&hit.every(h=>h<=1), onto=isF&&hit.every(h=>h>=1);
   const lab=!isF?'not a function':oo&&onto?'a function, one-to-one and onto':oo?'a function, one-to-one, not onto':onto?'a function, onto, not one-to-one':'a function, neither one-to-one nor onto';
