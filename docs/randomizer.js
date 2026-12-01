@@ -18377,7 +18377,7 @@ SK.push({id:'f2.inverse',area:'f2',label:'the inverse of a straight function',
 
 /* 4. a cubic with one real zero: the factor technique, then a prove-an-if box closes off every other zero */
 SK.push({id:'f2.factor',area:'f2',label:'the only real zero of a cubic',
-  vals(){ const r=pk([-5,-4,-3,-2,-1,1,2,3,4,5]), u=ri(-6,6), v=pk([...Array(20)].map((_,i)=>i+1).filter(v=>u*u<4*v)), p=pk(['p','q']), t=pk(['t','s']); if(u*u>=4*v) return null; const A=u-r, B=v-u*r, C=-v*r; return {r,u,v,A,B,C,p,t,ndx:1+R(2),ix:[r,u,v,p,t].join(',')}; },
+  vals(){ const r=pk([-5,-4,-3,-2,-1,1,2,3,4,5]), u=ri(-6,6), v=pk([...Array(20)].map((_,i)=>i+1).filter(v=>u*u<4*v)), p=pk(['p','f']), t=pk(['t','s']); /* not q: q names the quotient */ if(u*u>=4*v) return null; const A=u-r, B=v-u*r, C=-v*r; return {r,u,v,A,B,C,p,t,ndx:1+R(2),ix:[r,u,v,p,t].join(',')}; },
   build(v,sl){ const o=mk(), {r,u,v:w,A,B,C,p,t}=v, u2=sl==='div'?A-r:u, poly3=x=>sumT([[1,x+'³'],[A,x+'²'],[B,x],[C,'']]), q=(x,uu)=>sumT([[1,x+'²'],[uu,x],[w,'']]);
     const D=qa(Q(w),qn(Q(u2*u2,4))), terms=[r**3,A*r*r,B*r,C];
     o.g('a',p+'(x) = '+poly3('x')); o.g('b','the leading coefficient of '+p+' is 1'); o.g('d',p+'(0) = '+sg(C),1); o.g('e',p+' has degree 3',1);
