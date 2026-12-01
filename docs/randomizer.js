@@ -31776,6 +31776,69 @@ if(W2){ const {X,own,LAWS,at,qq,num:wn}=W2;
 L.forEach(l=>{ if(!l.steps0) l.steps0=()=>{ try{ const s=l.steps(new Set()); return s&&s.length?s:[l.id.split('.')[0]]; }catch(e){ return [l.id.split('.')[0]]; } }; });
 })();
 /* ===== end of gap2 chains ===== */
+/* ===== rungs 49-50 chains (ladder-work/r4950/laundry/chains4950.js; Andrew 2026-12-01 19:52Z "Questions, laundry everything").
+   One link for each technique or law of rungs 49 and 50 that turns a number into a number. Every answer is an exact fraction.
+   Spliced after the gap2 chains block, in its own markers. ===== */
+(function(){
+const {L,Q,qs,qa,qm,qn,qi}=CH;
+const num=v=>({k:'num',v:typeof v==='number'?Q(v):v});
+const W=v=>v&&v.q===1?v.p:null;
+const toQ=r=>r==null||r===false?null:typeof r==='number'?(Number.isInteger(r)&&Math.abs(r)<=99999?Q(r):null):r;
+const NL=(id,st,cite,say,f,sl,line,make)=>L.push({id,from:'num',to:'num',steps:()=>st,make,say:typeof say==='function'?say:()=>say,
+  act:(s,p)=>{ const r=toQ(f(s.v,p)); return r?num(r):null; },cite:()=>cite,
+  slips:(s,p)=>{ const r=toQ(f(s.v,p)); return (sl?sl(s.v,p)||[]:[]).map(([why,x])=>({why,v:toQ(x)})).filter(w=>w.v&&!(r&&w.v.p===r.p&&w.v.q===r.q)); },
+  line:(o,p,nm,nx,s)=>line(s.v,o.v,p,nm)});
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const one=Q(1), sub=(a,b)=>qa(a,qn(b));
+const md=(a,m)=>((a%m)+m)%m;
+const gcd=(a,b)=>{ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; };
+const v2=n=>{ let k=0; while(n%2===0){ n/=2; k++; } return k; };
+const pos=(v,m)=>v.p>0&&v.q<=12&&v.p<=(m||99)*v.q;
+const RAT=[[Q(3,2),'a fifth, 3/2'],[Q(4,3),'a fourth, 4/3'],[Q(5,4),'a major third, 5/4'],[Q(6,5),'a minor third, 6/5'],[Q(9,8),'a step, 9/8']];
+
+NL('49b.doubling',['49b'],'the doubling technique',(p,nm)=>'a language tells its sounds apart by '+nm+' yes-or-no questions; at most how many sounds can it hold apart?',
+  v=>{ const n=W(v); return n!==null&&n>=1&&n<=10?2**n:null; },v=>{ const n=W(v); return n===null||n<1?[]:[['the questions are doubled, not the sounds',2*n],['the questions are squared',n*n],['one is taken off for the empty answer',2**n-1]]; },
+  (a,o)=>'each question doubles the count: 2 multiplied '+qs(a)+' times, '+qs(o));
+NL('49q.place',['49q'],'the commonest-words law',(p,nm)=>'in a long text the commonest word comes '+p.F+' times; about how often does the word in place '+nm+' come?',
+  (v,p)=>{ const n=W(v); return n!==null&&n>=1&&n<=1000?Q(p.F,n):null; },(v,p)=>{ const n=W(v); return n===null?[]:[['the place is taken from the count',p.F-n],['the count is divided by the place squared',Q(p.F,n*n)],['the place is multiplied in',p.F*n]]; },
+  (a,o,p)=>p.F+' × 1/'+qs(a)+' = '+qs(o),()=>({F:pick([1200,2400,3600,6000])}));
+NL('50b.stack',['50b'],'the stacking technique',(p,nm)=>'lay a gap of ratio '+nm+' end to end with '+p.t+'; give the ratio of the whole',
+  (v,p)=>pos(v,4)?qm(v,p.r):null,(v,p)=>[['the ratios are added',qa(v,p.r)],['the second gap is taken off, not laid on',qm(v,qi(p.r))]],
+  (a,o,p)=>qs(a)+' × '+qs(p.r)+' = '+qs(o),()=>{ const [r,t]=pick(RAT); return {r,t}; });
+NL('50b.fold',['50b'],'the octave law',(p,nm)=>'fold the gap of ratio '+nm+' into one octave, between 1 and 2, by halving or doubling',
+  v=>{ if(!(v.p>0&&v.q<=64&&v.p<=64*v.q)) return null; let r=v; let k=0; while(r.p>2*r.q&&k<12){ r=qm(r,Q(1,2)); k++; } while(r.p<r.q&&k<12){ r=qm(r,Q(2)); k++; } return r; },
+  v=>{ if(!(v.p>0)) return []; return [['it is halved once only',qm(v,Q(1,2))],['it is doubled once only',qm(v,Q(2))]]; },
+  (a,o)=>qs(a)+' halved or doubled until it lies from 1 to 2: '+qs(o));
+NL('50c.long',['50c'],'the long-clock technique',(p,nm)=>'a chooser picks group lengths '+p.a+', '+p.b+' and '+nm+' in turn; give the length of the whole clock',
+  (v,p)=>{ const n=W(v); return n!==null&&n>=1&&n<=12?p.a+p.b+n:null; },(v,p)=>{ const n=W(v); return n===null?[]:[['the places are counted, not their lengths',3],['the lengths are multiplied',p.a*p.b*n],['only the last length is taken',n]]; },
+  (a,o,p)=>p.a+' + '+p.b+' + '+qs(a)+' = '+qs(o),()=>({a:pick([2,3]),b:pick([2,3])}));
+NL('50f.spread',['50f'],'the even-spread technique',(p,nm)=>'set '+nm+' marks as evenly as can be on a ring of '+p.n+' places, mark 0 at place 0; give the place of mark '+p.j,
+  (v,p)=>{ const k=W(v); return k!==null&&k>p.j&&k<p.n?Math.floor(p.j*p.n/k):null; },(v,p)=>{ const k=W(v); return k===null||k<=p.j||k>=p.n?[]:[['the whole part is rounded up',Math.ceil(p.j*p.n/k)],['the ring and the marks are swapped',Math.floor(p.j*k/p.n)||null]]; },
+  (a,o,p)=>'the whole part of '+p.j+' × '+p.n+' / '+qs(a)+': '+qs(o),()=>({n:pick([8,12,16]),j:pick([2,3])}));
+NL('50g.flip',['50g'],'the mirror technique',(p,nm)=>'flip the clock of twelve, sending hour h to hour −h; where does hour '+nm+' go?',
+  v=>{ const h=W(v); return h!==null&&h>=0&&h<=11?md(-h,12):null; },v=>{ const h=W(v); return h===null?[]:[['the hour is kept, as if a flip moved nothing',h||null],['the flip is taken as a turn by six',md(h+6,12)]]; },
+  (a,o)=>'−'+qs(a)+' on the clock of twelve is '+qs(o));
+NL('50j.mirror',['50j'],'the own-mirror technique',(p,nm)=>'on a clock of '+nm+' hours, which gap is the same going up as going down?',
+  v=>{ const n=W(v); return n!==null&&n>=4&&n<=40&&n%2===0?n/2:null; },v=>{ const n=W(v); return n===null||n%2?[]:[['six is given, as on twelve',n===12?null:6],['the whole clock is given',n]]; },
+  (a,o)=>'g = '+qs(a)+' − g, so 2g = '+qs(a)+' and g = '+qs(o));
+NL('50l.seconds',['50l'],'the same-piece technique',(p,nm)=>'a piece of '+nm+' beats is played at '+p.s+' beats a minute; how many seconds does it last?',
+  (v,p)=>{ const n=W(v); return n!==null&&n>=1&&n<=999?Q(60*n,p.s):null; },(v,p)=>{ const n=W(v); return n===null?[]:[['the answer is left in minutes',Q(n,p.s)],['the speed is multiplied in',n*p.s]]; },
+  (a,o,p)=>qs(a)+' beats ÷ '+p.s+' a minute × 60 = '+qs(o)+' seconds',()=>({s:pick([60,72,80,90,96,120])}));
+NL('50m.weight',['50m'],'the weight technique',(p,nm)=>'in a bar of sixteen places cut by halving, give the weight of place '+nm+', its count of 2s',
+  v=>{ const n=W(v); return n!==null&&n>=1&&n<=15?v2(n):null; },v=>{ const n=W(v); return n===null||n<1||n>15?[]:[['the place is halved once and stopped',n%2?null:n/2],['the count of 2s is taken from 16',n%2?null:4-v2(n)]]; },
+  (a,o)=>qs(a)+' = 2^'+qs(o)+' × an odd number');
+NL('50n.swell',['50n'],'the swell technique',(p,nm)=>'a tone at '+p.f+' trembles in loudness '+nm+' times a second; give the neighbour partial just above it',
+  (v,p)=>{ const s=W(v); return s!==null&&s>=1&&s<=40?p.f+s:null; },(v,p)=>{ const s=W(v); return s===null?[]:[['the neighbour below is given',p.f-s],['the tremble is doubled',p.f+2*s],['the product is taken',p.f*s]]; },
+  (a,o,p)=>p.f+' + '+qs(a)+' = '+qs(o),()=>({f:pick([220,300,440,500])}));
+NL('50y.meet',['50y'],'the meeting technique',(p,nm)=>'a count of '+nm+' runs against a count of '+p.q+', both started together; after how many places do they next fall together?',
+  (v,p)=>{ const n=W(v); return n!==null&&n>=2&&n<=16?n*p.q/gcd(n,p.q):null; },(v,p)=>{ const n=W(v); return n===null||n<2?[]:[['the product is given though they share a divisor',gcd(n,p.q)>1?n*p.q:null],['the counts are added',n+p.q]]; },
+  (a,o,p)=>'least common multiple of '+qs(a)+' and '+p.q+': '+qs(o),()=>({q:pick([2,3,4,6])}));
+NL('50z.lean',['50z'],'the lean technique',(p,nm)=>'a word has two senses, weighed '+nm+' and the rest; a verse fits them as '+p.a+' and '+p.b+'; give the first sense’s new weight',
+  (v,p)=>v.p>0&&v.p<v.q&&v.q<=20?qm(qm(v,Q(p.a)),qi(qa(qm(v,Q(p.a)),qm(sub(one,v),Q(p.b))))):null,
+  (v,p)=>v.p>0&&v.p<v.q?[['the weights are multiplied and not scaled back to 1',qm(v,Q(p.a))],['the starting weight is left out',Q(p.a,p.a+p.b)]]:[],
+  (a,o,p)=>qs(a)+' × '+p.a+' against '+qs(sub(one,a))+' × '+p.b+', scaled to add to 1: '+qs(o),()=>({a:pick([1,2,3]),b:pick([2,3,4,5])}));
+})();
+/* ===== end of rungs 49-50 chains ===== */
 
 for(let i=QP.length-1;i>=0;i--) if(qmode(QP[i])==='read') QP.splice(i,1); /* the Understanding pools now live in the crosswalk (rgraph) */
 const toggled=()=>[...LINKS,...QP,...OPS,...MOVES];
