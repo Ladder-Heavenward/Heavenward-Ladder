@@ -16879,7 +16879,7 @@ TW('5i.facsq','the square-of-a-sum technique','factor x² + (2 · '+HN+')x + ('+
 TW('5i.solve','the zero-product technique',p=>'solve (x − '+HN+')(x + '+p.k+') = 0 and give the solution set',(n,p)=>{ const z=WH(n,1,40); return z===null?null:'{−'+p.k+', '+z+'}'; },
   [['the sign in the second factor is kept',(n,p)=>W(n)===p.k?null:'{'+Math.min(W(n),p.k)+', '+Math.max(W(n),p.k)+'}'],['both signs are turned',(n,p)=>'{−'+W(n)+', '+p.k+'}'],['only the first factor is set to 0',n=>'{'+W(n)+'}'],['the number terms are multiplied instead',(n,p)=>'{−'+W(n)*p.k+'}']],
   (n,o,p)=>'x − '+qs(n)+' = 0 or x + '+p.k+' = 0, so the solution set is '+o,()=>({k:ri(1,9)}));
-T('5j.inverse','direct and inverse proportion',p=>'y is inversely proportional to x, and y = '+HN+' when x = '+p.a+': find y when x = '+p.b,(n,p)=>qm(n,Q(p.a,p.b)),
+T('5j.inverse','direct and inverse proportion',p=>'y is inversely proportional to x, and y = '+HN+' when x = '+p.a+': find y when x = '+p.b,(n,p)=>qz(n)?null:qm(n,Q(p.a,p.b)),
   [['y is taken as directly proportional',(n,p)=>qm(n,Q(p.b,p.a))],['y is taken as not changing',n=>n],['the change in x is added to y',(n,p)=>qa(n,F(p.b-p.a))]],
   (n,o,p)=>'xy = '+p.a+' · '+par(n)+', so y = '+qs(qm(n,F(p.a)))+' ÷ '+p.b+' = '+qs(o),()=>{ const a=ri(2,6); let b=ri(2,8); if(b===a) b++; return {a,b}; });
 /* 5j2's missing term, direct proportion beside inverse, and 5j5's unit chain (2026-12-01: the pool had no card for them) */
@@ -16907,6 +16907,16 @@ T('5·stat.given','chance given that',p=>'of '+HN+' equally likely cases, '+p.b+
 TW('5·cb2.parity','even and odd integers',p=>'is '+HN+' + '+par(F(p.k))+' even or odd?',(n,p)=>{ const z=W(n); if(z===null) return null; const s=z+p.k; return m(s)+' is '+(mod(s,2)?'odd':'even'); },
   [['the parity is turned',(n,p)=>{ const s=W(n)+p.k; return m(s)+' is '+(mod(s,2)?'even':'odd'); }],['the sum is out by one',(n,p)=>{ const s=W(n)+p.k+1; return m(s)+' is '+(mod(s,2)?'odd':'even'); }],['the second number is taken away',(n,p)=>{ const s=W(n)-p.k; return s===W(n)+p.k?null:m(s)+' is '+(mod(s,2)?'odd':'even'); }]],
   (n,o)=>o,k9);
+/* 5·cb2: the partition's three parts, and the well-defined test (learner read 2026-12-01: the pool had neither) */
+TW('5·cb2.parts','a partition and its pieces',p=>'is {{'+p.q[0]+', '+p.q[1]+'}, {'+p.q[2]+(p.t?'':', '+p.q[3])+', '+HN+'}, {'+p.q[4]+'}} a partition of {0, 1, 2, 3, 4}?',(n,p)=>{ const z=WH(n,0,4); if(z===null) return null;
+    if(z===p.q[2]||(!p.t&&z===p.q[3])) return p.t?'no: (ii) fails, '+p.q[3]+' is in no piece':'yes: (i), (ii) and (iii) all hold'; if(p.t&&z===p.q[3]) return 'yes: (i), (ii) and (iii) all hold'; return p.t?null:'no: (iii) fails, two pieces share '+z+' and differ'; },
+  [['the pieces are not checked against each other',()=>'yes: (i), (ii) and (iii) all hold'],['a shared member is seen where there is none',(n,p)=>'no: (iii) fails, two pieces share '+p.q[2]+' and differ'],['a member is thought left out',(n,p)=>'no: (ii) fails, '+p.q[4]+' is in no piece'],['a piece of one member is taken for an empty one',()=>'no: (i) fails, a piece has no member']],
+  (n,o,p)=>'the pieces {'+p.q[0]+', '+p.q[1]+'}, {'+[...new Set([p.q[2]].concat(p.t?[]:[p.q[3]],[W(n)]))].join(', ')+'} and {'+p.q[4]+'}, against {0, 1, 2, 3, 4}: '+o,()=>({q:shuffle([0,1,2,3,4]),t:ri(0,1)}));
+TW('5·cb2.welldef','the well-defined-function technique',p=>'on the classes of remainders on division by '+HN+', is “the remainder of the member on dividing by '+p.d+'” well defined?',(n,p)=>{ const z=WH(n,2,12); if(z===null) return null;
+    return z%p.d===0?'yes: two members of a class differ by a multiple of '+z+', and '+p.d+' divides '+z:'no: 0 and '+z+' share a class and leave 0 and '+(z%p.d); },
+  [['each member having one remainder is taken for the members agreeing',(n,p)=>W(n)%p.d===0?null:'yes: each member leaves exactly one remainder on dividing by '+p.d],['many members in a class is taken for a clash',()=>'no: a class has many members, so no one value can be picked'],
+   ['one pair that agrees is taken for a proof',(n,p)=>W(n)%p.d===0?null:'yes: 0 and '+W(n)*p.d+' share a class and both leave 0'],['the two divisors are turned about',(n,p)=>W(n)%p.d===0&&W(n)!==p.d?'no: '+W(n)+' does not divide '+p.d:null],['a pair that differs is seen where there is none',(n,p)=>W(n)%p.d===0?'no: 0 and '+W(n)+' share a class and leave 0 and 1':null]],
+  (n,o,p)=>'the remainder by '+p.d+', tried on the classes of remainders by '+qs(n)+': '+o,()=>({d:ri(2,6)}));
 T('5·cb2.add','adding classes of remainders',p=>'work out ['+HN+'] + ['+p.k+'] for remainders on division by '+p.m+', as a remainder from 0 to '+(p.m-1),(n,p)=>W(n)===null?null:mod(W(n)+p.k,p.m),
   [['the class is not brought down to a remainder',(n,p)=>W(n)+p.k===mod(W(n)+p.k,p.m)?null:W(n)+p.k],['the classes are multiplied',(n,p)=>mod(W(n)*p.k,p.m)],['the second is taken away',(n,p)=>mod(W(n)-p.k,p.m)]],
   (n,o,p)=>'on division by '+p.m+', ['+qs(n)+'] + ['+p.k+'] = ['+qs(qa(n,F(p.k)))+'] = ['+qs(o)+']',()=>({m:ri(3,9),k:ri(1,8)}));
