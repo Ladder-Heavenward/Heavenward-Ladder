@@ -13042,7 +13042,7 @@ SEEDS.push(
   {id:'1e.bkpairs',step:'1e',kind:'st',label:'statements with a regrouping or a spreading to test',make(){ const k=rnd(BK1eP.length), t=freshS(BK1eP[k]); return t?{val:stv(t),ix:String(k)}:null; }},
   {id:'1e.bkargs',step:'1e',kind:'st',label:'arguments, written as one if: the givens joined by and, then the foot',make(){ const k=rnd(BK1eA.length); try{ return {val:stv(argTree(BK1eA[k][0],BK1eA[k][1],shuffle(['P','Q','R']))),ix:String(k)}; }catch(e){ return null; } }},
   {id:'1e.bklists',step:'1e',kind:'st',label:'lists of statements, joined by and',make(){ const k=rnd(BK1eS.length); try{ return {val:stv(andOf(BK1eS[k].map(s=>tparse(relab(s,['P','Q','R']))))),ix:String(k)}; }catch(e){ return null; } }},
-  ...['1d','7f'].map(st=>({id:st+'.bkclaims',step:st,kind:'st',label:'claims of proofs in boxes, written as one if',make(){ const k=rnd(BKCL[st].length); try{ return {val:stv(argTree(BKCL[st][k][0],BKCL[st][k][1],shuffle(['P','Q','R']))),ix:String(k)}; }catch(e){ return null; } }}))
+  ...['1d','7f'].map(st=>({id:st+'.bkclaims',step:st,kind:'st',label:st==='1d'?'claims of proofs, written as one if':'claims of proofs in boxes, written as one if',make(){ const k=rnd(BKCL[st].length); try{ return {val:stv(argTree(BKCL[st][k][0],BKCL[st][k][1],shuffle(['P','Q','R']))),ix:String(k)}; }catch(e){ return null; } }}))
 );
 /* a wrong reading of one mark, for the slips */
 function ev2(t,env,mode){ if(t.v) return t.v==='⊤'?true:t.v==='⊥'?false:!!env[t.v]; if(t.o==='¬') return !ev2(t.a,env,mode); const a=ev2(t.a,env,mode), b=ev2(t.b,env,mode);
@@ -19942,7 +19942,7 @@ TL('3a.turndeny',(p,nm)=>'turn '+nm+' about and deny both ends',s=>stv(BIN('⇒'
   (o,p,nm,nx)=>'the denial of the far end of '+nm+' first, then the denial of the near end: '+nx+' is '+tS(o.t),s=>s.t.o==='⇒'&&tS(s.t).length<=22?{}:null);
 TL('1c.remaining',(p,nm)=>'the row '+tS(NOT(p.side?s0b(p):s0a(p)))+' is in hand as well. Write the option of '+nm+' that remains',(s,p)=>stv(p.side?s.t.a:s.t.b),'the remaining-option technique',
   (s,p)=>[{why:'the option that was denied is written',t:p.side?s.t.b:s.t.a},{why:'the remaining option is denied too',t:NOT(p.side?s.t.a:s.t.b)},{why:'the or is written again: nothing has been taken away',t:s.t}],
-  (o,p,nm,nx)=>'one option of '+nm+' is denied, so the other remains: '+nx+' is '+tS(o.t),s=>s.t.o==='∨'&&tS(s.t.a)!==tS(s.t.b)?{side:rnd(2),_a:s.t.a,_b:s.t.b}:null);
+  (o,p,nm,nx,s)=>tS(NOT(s&&s.t&&s.t.o==='∨'?(p.side?s.t.b:s.t.a):(p.side?s0b(p):s0a(p))))+' is in hand, so one option of '+nm+' is denied and the other remains: '+nx+' is '+tS(o.t),s=>s.t.o==='∨'&&tS(s.t.a)!==tS(s.t.b)?{side:rnd(2),_a:s.t.a,_b:s.t.b}:null);
 function s0a(p){ return p._a; } function s0b(p){ return p._b; }
 TL('3a.notnotin',(p,nm)=>'put two nots on '+nm,s=>stv(NOT(NOT(s.t))),'the not-not-in technique',
   s=>[{why:'one not is put on: that is the denial',t:NOT(s.t)},{why:'the row is left as it was',t:s.t}],(o,p,nm,nx)=>nm+' holds, so its denial clashes with it: '+nx+' is '+tS(o.t),s=>s.t.o!=='¬'&&tS(s.t).length<=20?{}:null);
@@ -30777,7 +30777,7 @@ CH.wordCard=function(P,used){ if(Math.random()<CH.train.SHARE*reach(P)){ const q
     '27d.grid':'27n','27f.swapped':'27n',                              /* the middle sum, built at 27n */
     '35h.dust':'35i',
     '3·comp.loop':'4j',                                                /* even and odd */
-    '4e.split':'5b','2d.domain':'5b',                                  /* negative numbers */
+    '4e.split':'5b','2d.domain':'5b','1d.ew':'5b',                     /* negative numbers */
     '4e.back':'5c',                                                    /* fractions */
     '2j.sift':'4j','2k.everysome':'4j','2f.keep':'4j'                               /* even, odd, prime and multiple, built at 4j */
   };
