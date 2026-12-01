@@ -16947,6 +16947,9 @@ TW('5·chem.smoke','the law that mass is kept',p=>'one molecule of a fuel of car
 T('5·chem.gaps','the table sorts the atoms','along a row of the chart the gap counts run 1, 2, 3, 4, 3, 2, 1, none: how many gaps has the atom in column '+HN+' of the eight?',n=>{ const z=WH(n,1,8); return z===null?null:[1,2,3,4,3,2,1,0][z-1]; },
   [['the count is taken to keep rising with the column',n=>W(n)>4?W(n):null],['the count is taken from the wrong end of the row',n=>[0,1,2,3,4,3,2,1][W(n)-1]],['every column is given four',n=>W(n)===4?null:4],['one gap too many',n=>[1,2,3,4,3,2,1,0][W(n)-1]+1]],
   (n,o)=>'column '+qs(n)+' of 1, 2, 3, 4, 3, 2, 1, none: '+qs(o));
+T('5·nav.drift','a guess and its drift',p=>'a calendar’s average year is '+Math.abs(p.d)+' ten-thousandths of a day '+(p.d>0?'longer':'shorter')+' than the measured year: find its drift after '+HN+' centuries, in days, with a minus sign if the calendar runs short',(n,p)=>WH(n,1,40)===null?null:Q(p.d*W(n),100),
+  [['the sign is turned: long is taken for short',(n,p)=>Q(-p.d*W(n),100)],['a century is counted as ten years',(n,p)=>Q(p.d*W(n),1000)],['the drift of one year is given for each century',(n,p)=>Q(p.d*W(n),10000)],['a century is counted as a thousand years',(n,p)=>Q(p.d*W(n),10)]],
+  (n,o,p)=>'drift = (average year − measured year) · years = '+(p.d<0?'(−'+(-p.d)+'/10000)':p.d+'/10000')+' · '+(100*W(n))+' = '+qs(o)+' days'+(p.d>0?': the calendar runs long':': the calendar runs short'),()=>({d:pick([78,-22,3,-2422])}));
 T('5·bio.allsmooth','running the cross backwards','an Rr plant is crossed with an rr plant and '+HN+' seeds are raised: find the chance that every one of them is smooth',n=>WH(n,1,10)===null?null:Q(1,Math.pow(2,W(n))),
   [['the halves are added up, not multiplied',n=>W(n)<2?null:Q(1,2*W(n))],['the chance for one seed is given for them all',n=>W(n)<2?null:Q(1,2)],['one seed is left out',n=>W(n)<2?null:Q(1,Math.pow(2,W(n)-1))],['the chance that none is smooth is taken away from 1',n=>Q(Math.pow(2,W(n))-1,Math.pow(2,W(n)))],['one seed too many is counted',n=>Q(1,Math.pow(2,W(n)+1))]],
   (n,o)=>'each seed is a stage of its own with 2 equally likely ways, so there are 2'+SUP(W(n))+' = '+Math.pow(2,W(n))+' lists, and one is all smooth: '+qs(o));
@@ -29774,7 +29777,7 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
   /* a close's own test also asks whether its steps are open; here the link's step does that, so the test is run with that part set aside */
   const fitsC=(C,S,q,last,ctx)=>{ const st=C.steps; C.steps=[]; try{ return !!C.fits(S,q,last,ctx,null); }catch(e){ return false; } finally{ C.steps=st; } };
   const isRead=l=>l==='9a.read'||l==='5g.put'||/\.own$/.test(l||'');
-  const lead=(p,ask)=>p.dealt?p.S.story+(/\b[A-Za-z]\([a-z]\) = /.test(p.S.story)?' The amount handed on is taken as what that formula gives.':'')+' '+cap(ask):ask; /* learner read 2026-12-01: a story dealt in mid-walk shows its formula with no filling, so say what the amount in hand stands for */
+  const lead=(p,ask,afterRead)=>p.dealt?p.S.story+(afterRead&&/\b[A-Za-z]\([a-z]\) = /.test(p.S.story)?' The amount handed on is taken as what that formula gives.':'')+' '+cap(ask):ask; /* learner read 2026-12-01: a story dealt in at a step that follows its reading shows the formula with no filling, so say what the amount in hand stands for (not at the reading itself, where the amount is the filling) */
   /* a walk that has left a story does not start the same story again under another name */
   const again=(c,L)=>!!(c&&c.chain&&c.chain.some(e=>e.s&&e.s.law===L.id));
   /* some laws are added by parts of the file that come after this one, so the links are made at the first deal, once (CH.lawWeb() makes them at once, for the map and the tests) */
@@ -29798,7 +29801,7 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
         mk:(q,c)=>{ const sb=mine(q,L); if(!sb&&again(c,L)) return null; let S=sb?sb.S:null; if(sb){ const af=M.after||[]; if(!(af.includes(sb.last)||(af.includes('read')&&isRead(sb.last)))) return null; } else { S=tryf(()=>L.make()); if(!S) return null; }
           const m=tryf(M.make,S,[],q); if(!m) return null; const o=tryf(M.act,S,m,q); if(!o||!okv(o.v)||o.u!==out||!nice(o.v)) return null;
           const p={ix:S.ix}; hide(p,'S',S); hide(p,'m',m); hide(p,'dealt',!sb); hide(p,'o',o); hide(p,'sub',mkSub(L,S,sb?sb.x:undefined,sb?sb.first:null,M.id)); return p; },
-        say:p=>lead(p,M.ask(p.S,p.m)),
+        say:p=>lead(p,M.ask(p.S,p.m),(M.after||[]).includes('read')),
         f:(p,x)=>{ const o=tryf(M.act,p.S,p.m,{v:x,u:M.u}); return o&&okv(o.v)&&o.u===out?o.v:null; },
         w:(p,x)=>wr(tryf(M.slips,p.S,p.m,{v:x,u:M.u}),out,p.o.v)});
       if(made&&tryf(M.cite)){ units.add(M.u); units.add(out); lasts.push(M.id); } });
@@ -29968,7 +29971,7 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
     /* dead ends (Andrew 2026-11-29 22:46Z: "can we break those dead ends back into the web?"): a unit that nothing leads out of gets a way out. A one-word unit hands on its bare number; a unit of several words whose head is a unit of the web ("square units within", "empty boxes") hands its amount on as that plain unit. Rates and units led by a number word are left alone. */
     { const ENDU=new Set(['judgements','fits',NU,'*']), outs={}, all=new Set(); ST.forEach(s=>{ if(s.in!==s.out&&!ENDU.has(s.out)&&!s.end&&!s.ckt) (outs[s.in]=outs[s.in]||new Set()).add(s.out); if(!s.ckt) all.add(s.out); }); const nOut=u=>outs[u]?outs[u].size:0; /* a unit of several words with one way out is a strand: it gets the plain way out too */
       const NOT=/\b(hundred|thousand|million|billion|dozen|hundredths|thousandths|millionths|tenths|squared|per|each|a|an)\b/; let nd=0;
-      const SKIP=new Set(['kilonewton metres','clerk days','token hours','cubic centimetres','degrees Fahrenheit','Fahrenheit degrees risen','weeks in 100','watt hours']); /* a product of two units, or a unit of another size, is not its last word */
+      const SKIP=new Set(['kilonewton metres','clerk days','token hours','cubic centimetres','degrees Fahrenheit','Fahrenheit degrees risen','weeks in 100','watt hours','minutes of longitude']); /* a product of two units, or a unit of another size, is not its last word */
       [...all].forEach(u=>{ if(nOut(u)>1||ENDU.has(u)||SKIP.has(u)||ids.has('n~of~'+u)) return; const w=u.split(' '); let g=null;
         if(w.length===1){ if(nOut(u)) return; g=NU; } else if(!NOT.test(u)){ const c=[w.slice(0,2).join(' '),w[0]].concat(w.length<=3&&!/ of /.test(u)?[w.slice(-2).join(' '),w[w.length-1]]:[]); g=c.find(x=>x!==u&&nOut(x)>1&&!(outs[u]&&outs[u].has(x))&&!/^(micro|milli|kilo|mega)?watts$/.test(x))||null; /* no plain power: power leads to power only through a transformer (Andrew 21:27Z) */ }
         if(!g) return; const id=(g===NU?'n~of~':'n~plain~')+u; if(ids.has(id)) return; ids.add(id); nd++;
