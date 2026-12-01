@@ -3266,7 +3266,7 @@ function signMake(){ const rs=sh([-4,-3,-2,-1,0,1,2,3,4]).slice(0,ri(2,3)).sort(
 
 /* ---------- 4·stat: a two-way table drawn as segmented bars ---------- */
 const GROUPS=[['phone','tablet'],['walk','bus'],['tea','coffee'],['left-handed','right-handed']], ROWSN=[['grade 9','grade 10'],['morning','evening'],['town','country']];
-function twowayMake(){ const [c1,c2]=pk(GROUPS), [g1,g2]=pk(ROWSN), a=ri(2,9)*5, b=ri(2,9)*5, c=ri(2,9)*5, d=ri(2,9)*5, what=pk(['cell','total','share','col']);
+function twowayMake(){ const [c1,c2]=pk(GROUPS), [g1,g2]=pk(ROWSN), a=ri(2,9)*5, b=ri(2,9)*5, c=ri(2,9)*5, d=ri(2,9)*5, what=pk(this.whats);
   const W=320, H=200, X0=70, sc=130/Math.max(a+b,c+d); let bd='';
   [[g1,a,b],[g2,c,d]].forEach(([g,p,q],i)=>{ const y=30+i*70; bd+=T(X0-6,y+22,g,'rg-lab','end')+Re(X0,y,p*sc*1.3,34,'rg-bar')+Re(X0+p*sc*1.3,y,q*sc*1.3,34,'rg-shade')+T(X0+p*sc*0.65,y+22,String(p),'rg-tag','middle')+T(X0+p*sc*1.3+q*sc*0.65,y+22,String(q),'rg-tag','middle'); });
   bd+=Re(X0,170,14,12,'rg-bar')+T(X0+18,180,c1,'rg-lab')+Re(X0+110,170,14,12,'rg-shade')+T(X0+128,180,c2,'rg-lab');
@@ -3276,7 +3276,7 @@ function twowayMake(){ const [c1,c2]=pk(GROUPS), [g1,g2]=pk(ROWSN), a=ri(2,9)*5,
   else if(what==='share'){ ask='Among '+g1+', what share chose '+c1+'?'; right=frac(a,a+b); ws=[frac(a,a+c),frac(a,a+b+c+d),frac(b,a+b),frac(a,b),frac(c,c+d),frac(a+b,a+b+c+d)]; why='Within the '+g1+' bar only: '+a+' out of '+a+' + '+b+' = '+(a+b)+', so '+right+'. Dividing by the '+c1+' total answers a different question.'; }
   else { ask='Of those who chose '+c2+', what share were '+g2+'?'; right=frac(d,b+d); ws=[frac(d,c+d),frac(d,a+b+c+d),frac(b,b+d),frac(c,a+c),frac(b+d,a+b+c+d),frac(d,b)]; why='Now the whole is the '+c2+' column: '+b+' + '+d+' = '+(b+d)+'. Of those, '+d+' are '+g2+': '+right+'. The '+g2+' bar alone gives '+frac(d,c+d)+', the other way round.'; }
   const o=four(right,ws); if(!o) return null;
-  return card(this,{ix:[c1,g1,a,b,c,d,what].join(','),links:['4·stat.two-way','4·stat.two-ways-to-the-total'].concat(what==='share'||what==='col'?['5b.share']:[]),fig:box(W,H,bd,'two segmented bars, one for each group'),ask,right,opts:o,why}); }
+  return card(this,{ix:[c1,g1,a,b,c,d,what].join(','),links:['4·stat.two-way','4·stat.two-ways-to-the-total'].concat(what==='share'||what==='col'?['5h.share']:[]),fig:box(W,H,bd,'two segmented bars, one for each group'),ask,right,opts:o,why}); }
 
 /* ---------- 4·stat: how many ways n coins show k heads, drawn as bars ---------- */
 const CH=(n,k)=>{ let c=1; for(let i=1;i<=k;i++) c=c*(n-i+1)/i; return Math.round(c); };
@@ -3439,7 +3439,8 @@ function orbFig(key,n){ const S=SHAPES[key], l=S.l, rad=n-l-1, C=110, Rm=82, W=2
 
 K({id:'trigwave',step:'21i',steps:['10f','21c','21i'],title:'tan and its cousins: period and breaks',make:trigMake});
 K({id:'signchart',step:'8g',steps:['8g'],title:'a sign chart from the factors',make:signMake});
-K({id:'twoway',step:'4·stat',steps:['4·stat','5b'],title:'a two-way table as segmented bars',make:twowayMake});
+K({id:'twoway',step:'4·stat',whats:['cell','total'],title:'a two-way table as segmented bars',make:twowayMake});
+K({id:'twowayshare',step:'4·stat',steps:['4·stat','5h'],whats:['share','col'],title:'a share read from a two-way table',make:twowayMake}); /* a share is a fraction in lowest terms: 5h1 */
 K({id:'coinbars',step:'4·stat',steps:['4·stat'],title:'ways for each count of heads',make:binomMake});
 K({id:'residplot',step:'13·stat',steps:['13·stat'],title:'what a residual plot says',make:residMake});
 K({id:'halfplane',step:'18g',steps:['8g','18g'],title:'the shaded side of a line',make:halfMake});
