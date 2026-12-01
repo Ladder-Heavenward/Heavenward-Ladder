@@ -14133,12 +14133,12 @@ L.push({id:'1g.rows',from:'st',to:'num',steps:()=>['1g','4k'],say:(p,nm)=>'count
 /* 2·comp: a machine reading left first stops early */
 function reads(t,env,full){ let n=0; const go=u=>{ if(u.v){ if('⊤⊥'.indexOf(u.v)<0) n++; return u.v==='⊤'?true:u.v==='⊥'?false:!!env[u.v]; }
     if(u.o==='¬') return !go(u.a); const a=go(u.a);
-    if(!full){ if(u.o==='∧'&&!a) return false; if(u.o==='∨'&&a) return true; if(u.o==='⇒'&&!a) return true; }
+    if(!full){ if(u.o==='∧'&&!a) return false; if(u.o==='∨'&&a) return true; }
     const b=go(u.b); return u.o==='∧'?a&&b:u.o==='∨'?a||b:u.o==='⇒'?!a||b:a===b; }; go(t); return n; }
-L.push({id:'2·comp.reads',from:'st',to:'num',steps:()=>['2·comp'],make:()=>({row:pick(['T','F'])}),say:(p,nm)=>'in the row where every letter is '+p.row+', count the letters a machine reading '+nm+' left first must look at',
+L.push({id:'2·comp.reads',from:'st',to:'num',steps:()=>['2·comp'],make:()=>({row:pick(['T','F'])}),say:(p,nm)=>'in the row where every letter is '+p.row+', count the times a machine reading '+nm+' left first reads a letter, stopping early only where the stop-early technique lets it',
   act:(s,p)=>{ const env={}; tatoms(s.t).forEach(v=>env[v]=p.row==='T'); return num(reads(s.t,env)); },cite:()=>'the stop-early technique',
-  slips:(s,p)=>{ const env={}; tatoms(s.t).forEach(v=>env[v]=p.row==='T'); const r=reads(s.t,env); return [{why:'it never stops early: every letter is read',v:Q(reads(s.t,env,true))},{why:'the different letters are counted, not the places read',v:Q(tatoms(s.t).length)}].filter(w=>w.v.p!==r); },
-  line:(o,p,nm)=>'letters read in '+nm+', reading left first, all '+p.row+': '+qs(o.v)});
+  slips:(s,p)=>{ const env={}; tatoms(s.t).forEach(v=>env[v]=p.row==='T'); const r=reads(s.t,env); return [{why:'it never stops early: every letter is read',v:Q(reads(s.t,env,true))},{why:'the different letters are counted, not the times one is read',v:Q(tatoms(s.t).length)}].filter(w=>w.v.p!==r); },
+  line:(o,p,nm)=>'times a letter is read in '+nm+', reading left first, all '+p.row+': '+qs(o.v)});
 /* 4·comp: the mark of a statement in one row, worked with products and sums */
 function mark(t,env,slip){ if(t.v) return t.v==='⊤'?1:t.v==='⊥'?0:env[t.v]; if(t.o==='¬'){ const a=mark(t.a,env,slip); return slip==='not'?a:1-a; }
   const a=mark(t.a,env,slip), b=mark(t.b,env,slip); if(t.o==='∧') return slip==='and'?a+b:a*b; if(t.o==='∨') return slip==='or'?a+b:a+b-a*b;
@@ -26406,7 +26406,7 @@ add({id:'2stat.regions',fl:1,st:['2·stat'],make(){
     Ws=[W(st(both),'the union is read as yes to both, which is h ∩ k'),W(st(excl),'the or is read as one or the other but not both, which drops the both region'),W(st(neither),'the union and what the roster has left over are swapped')]; }
   else if(ask==='both'){ ph='in both groups'; R=st(both); line='sift the members who said yes to the first question and the second'; cite='sifting by a compound condition'; expl='both is the intersection h ∩ k';
     Ws=[W(st(either),'both is read as either, the union h ∪ k'),W(st(excl),'the people in exactly one group are taken for both'),W(st(h),'only the first question is sifted')]; }
-  else if(ask==='neither'){ ph='in neither group'; R=st(neither); line='sift from the roster the members not in h and not in k'; cite='not-through for or'; expl='neither is the roster less the union, r ∖ (h ∪ k), which is (r ∖ h) ∩ (r ∖ k)';
+  else if(ask==='neither'){ ph='in neither group'; R=st(neither); line='sift from the roster the members not in h and not in k'; cite='the not-through rewrite for or'; expl='neither is the roster less the union, r ∖ (h ∪ k), which is (r ∖ h) ∩ (r ∖ k)';
     Ws=[W(st(notBoth),'(r ∖ h) ∪ (r ∖ k) is taken, which is not both, not neither'),W(st(notH),'only h is taken from the roster'),W(st(notK),'only k is taken from the roster')]; }
   else { ph='in k only'; R=st(onlyk); line='take from k the members who are also in h'; cite='sifting by a compound condition'; expl='k only is k ∖ h: the both region goes out with h';
     Ws=[W(st(k),'the both region is left in k'),W(st(set(x=>x===1)),'the groups are swapped: that is h ∖ k'),W(st(excl),'the people in exactly one group are taken, from h as well as k')]; }
