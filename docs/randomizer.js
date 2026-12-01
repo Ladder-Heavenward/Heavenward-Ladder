@@ -326,7 +326,9 @@ LINKS.push(
    lic:(g,t)=>{ const m=t.match(re(FR+' < '+FR)); return !!m&&g.includes(m[1]+' · '+m[4]+' < '+m[2]+' · '+m[3]); },
    act:c=>{ let [p,q,r,s]=[c.p,c.q,c.r,c.s]; if(p*s===q*r) r=r+1; if(p*s>q*r) [p,q,r,s]=[r,s,p,q]; return {lines:[[I(p)+' · '+s+' < '+q+' · '+I(r),'given'],[F(p,q)+' < '+F(r,s),null]], why:'With positive bottoms, the cross products decide which fraction is less.'}; }},
   {id:'5j.ratio', step:'5j', name:'the ratios-cross-multiply technique', kinds:['frac'], open:()=>has('5j'),
-   lic:(g,t)=>{ const m=t.match(re(TOK+' · (\\d+) = (\\d+) · '+TOK)); return !!m&&g.includes(m[1]+' : '+m[3]+' = '+m[4]+' : '+m[2]); },
+   lic:(g,t)=>{ const m=t.match(re(TOK+' · (\\d+) = (\\d+) · '+TOK)); if(m&&g.includes(m[1]+' : '+m[3]+' = '+m[4]+' : '+m[2])) return true;
+     /* the technique's last part: p : b = c : d exactly when p/b = c/d, so the fractions' sameness follows from the given ratio too */
+     const f=t.match(re(FR+' = '+FR)); return !!f&&(g.includes(f[1]+' : '+f[2]+' = '+f[3]+' : '+f[4])||g.includes(f[3]+' : '+f[4]+' = '+f[1]+' : '+f[2])); },
    act:c=>{ const p=c.p, q=c.q, r=c.p*c.k, s=c.q*c.k; return {lines:[[I(p)+' : '+q+' = '+I(r)+' : '+s,'given'],[I(p)+' · '+s+' = '+q+' · '+I(r),null]], why:'Two ratios agree exactly when their cross products do.'}; }}
 );
 ['4f.pluszero','4f.zeroplus','4f.plusone','4f.plusnext','4g.timeszero','4g.timesnext','4g.powerzero'].forEach(id=>{ const L=LINKS.find(x=>x.id===id); if(L) L.kinds=NUM; });
@@ -16880,6 +16882,16 @@ TW('5i.solve','the zero-product technique',p=>'solve (x − '+HN+')(x + '+p.k+')
 T('5j.inverse','direct and inverse proportion',p=>'y is inversely proportional to x, and y = '+HN+' when x = '+p.a+': find y when x = '+p.b,(n,p)=>qm(n,Q(p.a,p.b)),
   [['y is taken as directly proportional',(n,p)=>qm(n,Q(p.b,p.a))],['y is taken as not changing',n=>n],['the change in x is added to y',(n,p)=>qa(n,F(p.b-p.a))]],
   (n,o,p)=>'xy = '+p.a+' · '+par(n)+', so y = '+qs(qm(n,F(p.a)))+' ÷ '+p.b+' = '+qs(o),()=>{ const a=ri(2,6); let b=ri(2,8); if(b===a) b++; return {a,b}; });
+/* 5j2's missing term, direct proportion beside inverse, and 5j5's unit chain (2026-12-01: the pool had no card for them) */
+T('5j.missing','the ratios-cross-multiply technique',p=>'find x in the proportion '+p.a+' : '+p.b+' = x : '+HN,(n,p)=>qz(n)?null:qm(n,Q(p.a,p.b)),
+  [['the cross products are set up the wrong way round',(n,p)=>qm(n,Q(p.b,p.a))],['the difference is kept the same, not the ratio',(n,p)=>qa(n,F(p.a-p.b))],['the two known parts are multiplied and the third left out',(n,p)=>F(p.a*p.b)]],
+  (n,o,p)=>p.a+' · '+par(n)+' = '+p.b+'x, so x = '+qs(o),()=>{ const a=ri(2,9); let b=ri(2,9); if(b===a) b++; return {a,b}; });
+T('5j.direct','direct and inverse proportion',p=>'y is directly proportional to x, and y = '+HN+' when x = '+p.a+': find y when x = '+p.b,(n,p)=>qz(n)?null:qm(n,Q(p.b,p.a)),
+  [['y is taken as inversely proportional',(n,p)=>qm(n,Q(p.a,p.b))],['y is taken as not changing',n=>n],['the change in x is added to y',(n,p)=>qa(n,F(p.b-p.a))]],
+  (n,o,p)=>'y/x = '+par(n)+'/'+p.a+' stays fixed, so y = '+par(qm(n,Q(1,p.a)))+' · '+p.b+' = '+qs(o),()=>{ const a=ri(2,6); let b=ri(2,8); if(b===a) b++; return {a,b}; });
+T('5j.chain','changing units is multiplying by one','a car goes at '+HN+' km/h: give the bare number of its speed in m/s, by a chain of ones',n=>n.p>0?qm(n,Q(5,18)):null,
+  [['both ones are upside down',n=>qm(n,Q(18,5))],['the hour is changed to minutes only',n=>qm(n,Q(50,3))],['the kilometres are left unchanged',n=>qm(n,Q(1,3600))]],
+  (n,o)=>par(n)+' · 1000/3600 = '+qs(o)+' m/s');
 TW('5j.qty','quantity and unit',p=>'write '+HN+' '+p.u[0]+' in '+p.u[1],(n,p)=>n.p>0?qs(qm(n,F(p.u[2])))+' '+p.u[3]:null,
   [['the number is divided instead of multiplied',(n,p)=>qs(qm(n,Q(1,p.u[2])))+' '+p.u[3]],['the unit is changed but the number kept',(n,p)=>qs(n)+' '+p.u[3]],['the factor is taken a power of ten too small',(n,p)=>qs(qm(n,Q(p.u[2],10)))+' '+p.u[3]]],
   (n,o,p)=>qs(n)+' '+p.u[0]+' = '+o,()=>({u:pick([['metres','centimetres',100,'cm'],['kilograms','grams',1000,'g'],['hours','minutes',60,'min'],['litres','millilitres',1000,'mL']])}));
