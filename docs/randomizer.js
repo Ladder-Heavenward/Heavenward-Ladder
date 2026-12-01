@@ -1898,7 +1898,7 @@ K({id:'gears',step:'5·eng',title:'how gears change speed',make(F__){ const T__=
   const ra=a*1.6+8, rb=b*1.6+8, W=ra+rb+60, H=Math.max(ra,rb)*2+30, bd=gear(ra+20,H/2,a,ra)+gear(ra*2+rb+32,H/2,b,rb);
   const right=dec(k*a/b), o=four(right,[dec(k*b/a),String(k),String(k*a),dec(k*a/b+1),dec(k*b/a+1)]); if(!o) return null;
   return card(this,{ix:[a,b,k].join(','),links:['5·eng.meshing'], tk:k, tw:kk=>dec(kk*a/b), fig:box(W,H,bd,'two meshing gears'), ask:'The left gear turns '+k+' time'+(k>1?'s':'')+'. How many times does the right gear turn?', right, opts:o,
-    why:'Meshed teeth pass one for one: '+k+' turn'+(k>1?'s':'')+' of '+a+' teeth push '+(k*a)+' teeth, which is '+(k*a)+'/'+b+' = '+right+' turns of the '+b+'-tooth gear (meshing). The bigger gear turns slower.'}); }});
+    why:'Meshed teeth pass one for one: '+k+' turn'+(k>1?'s':'')+' of '+a+' teeth push'+(k>1?'':'es')+' '+(k*a)+' teeth, which is '+(k*a)+'/'+b+' = '+right+' turn'+(right==='1'?'':'s')+' of the '+b+'-tooth gear (meshing). The bigger gear turns slower.'}); }});
 
 /* 5b and 5c: pairs on a grid name one integer (same difference) or one fraction (same ratio) */
 function pairlineMake(){ const fr=!!this.fr;
