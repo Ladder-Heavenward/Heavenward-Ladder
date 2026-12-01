@@ -13674,7 +13674,7 @@ LINK({id:'11e.gluea',from:'fn',to:'num',steps:()=>['11e'],pt:true,make:()=>({k:n
 /* learner read 2026-12-01: a quotient's sign can change at a pole, where nothing is trapped, so the trap count takes only curves with no division by x */
 const noPoleW=t=>{ if(!t||typeof t!=='object') return true; if(t.t==='^'&&t.e&&t.e.p<0) return false; return (t.a||[]).every(noPoleW)&&noPoleW(t.b)&&(t.t==='^'||!t.e||noPoleW(t.e)); };
 const readsW=t=>{ const r=[]; for(let x=-4;x<=4;x++){ const v=ev(t,Q(x)); if(!v||qz(v)) return null; r.push(v.p>0?1:-1); } return r; };
-LINK({id:'12a.traps',from:'fn',to:'num',steps:()=>['12a','11d'],say:(p,nm)=>'count the traps [k, k + 1], k = −4, …, 3, at whose ends '+nm+' has opposite signs',
+LINK({id:'12a.traps',from:'fn',to:'num',steps:()=>['12a','11d'],say:(p,nm)=>{ const k=nm==='k'?'n':'k'; /* learner read: the trap's counter never shares a letter with the function */ return 'count the traps ['+k+', '+k+' + 1], '+k+' = −4, …, 3, at whose ends '+nm+' has opposite signs'; },
   act:s=>{ const r=noPoleW(s.t)?readsW(s.t):null; if(!r) return null; let c=0; for(let i=0;i<8;i++) if(r[i]!==r[i+1]) c++; return num(c); },cite:()=>'the in-between-value technique',
   slips:s=>{ const r=readsW(s.t); if(!r) return []; return [{why:'only the signs at −4 and 4 are compared',v:Q(r[0]!==r[8]?1:0)},{why:'the whole numbers with a negative reading are counted instead of the changes',v:Q(r.filter(x=>x<0).length)}]; },
   line:(o,p,nm)=>'traps from −4 to 4 where '+nm+' changes sign: '+qs(o.v)});
@@ -14685,7 +14685,7 @@ NL('11·crypt.keylen',p=>'one stretch of cipher text repeats '+HN+' letters apar
 
 /* ================= rung 12: the in-between value ================= */
 const firstTrap=(t,down)=>{ const ks=down?[3,2,1,0,-1,-2,-3,-4]:[-4,-3,-2,-1,0,1,2,3]; for(const k of ks){ const a=ev(t,Q(k)), b=ev(t,Q(k+1)); if(!a||!b) return null; /* learner read: a zero at a whole number on the way leaves no first trap to name */ if(sgn(a)===0) return null; if(sgn(a)*sgn(b)<0) return k; } return null; };
-LINK({id:'12a.change',from:'fn',to:'num',steps:()=>['12a'],say:(p,nm)=>'counting up from x = −4, find the first [k, k + 1] where '+nm+' changes sign, and give k',act:s=>{ const k=firstTrap(s.t); return k===null?null:num(k); },cite:()=>'the in-between-value technique',
+LINK({id:'12a.change',from:'fn',to:'num',steps:()=>['12a'],say:(p,nm)=>{ const k=nm==='k'?'n':'k'; return 'counting up from x = −4, find the first ['+k+', '+k+' + 1] where '+nm+' changes sign, and give '+k; },act:s=>{ const k=firstTrap(s.t); return k===null?null:num(k); },cite:()=>'the in-between-value technique',
   slips:s=>{ const out=[], k=firstTrap(s.t,true); if(k!==null) out.push({why:'the search counts down from 4 instead of up from −4',v:Q(k)}); const j=firstTrap(slope(s.t).t); if(j!==null) out.push({why:'the sign change of the slope is found instead of the function’s',v:Q(j)}); const k0=firstTrap(s.t); if(k0!==null) out.push({why:'the right end of the trap is given',v:Q(k0+1)}); return out; },
   line:(o,p,nm)=>nm+' first changes sign on ['+qs(o.v)+', '+qs(qa(o.v,Q(1)))+'], so k = '+qs(o.v)});
 LINK({id:'12b.bound',from:'fn',to:'num',steps:()=>['12b'],poly:true,say:(p,nm)=>'bound the size of '+nm+' on [−1, 1] by the sizes of its coefficients',act:s=>{ const c=PC(s); return deg(c)>=1?num(c.reduce((r,v)=>qa(r,qabs(v)),Q(0))):null; },cite:()=>'the polynomial-bound technique',
@@ -14698,7 +14698,7 @@ LINK({id:'12c.max',from:'fn',to:'num',steps:()=>['12c','14a'],poly:true,make:()=
 NW('12d.qhole','say whether y² = '+HN+' has a fraction answer y, and give every one','the no-in-between-over-ℚ technique',s=>{ if(s.v.p<0) return null; const r=qsqrt(s.v); return word(r?(qz(r)?'y = 0 only':'y = '+qs(r)+' or y = '+qs(qn(r))):'no fraction answer'); },
   s=>{ const r=qsqrt(s.v); const out=[{why:'the square root is taken as half',k:'word',s:'y = '+qs(qm(s.v,Q(1,2)))+' or y = '+qs(qn(qm(s.v,Q(1,2))))}]; if(r&&!qz(r)) out.push({why:'the negative answer is lost',k:'word',s:'y = '+qs(r)+' only'}); return out; },(o,p,nm,nx,s)=>'fraction answers of y² = '+qs(s.v)+': '+o.s);
 const bisect=(t,k,n,wrong)=>{ let a=Q(k), b=Q(k+1); for(let i=0;i<n;i++){ const m=qm(qa(a,b),Q(1,2)), fm=ev(t,m), fa=ev(t,a); if(!fm||!fa) return null; if(qz(fm)) return {z:m}; const left=sgn(fa)*sgn(fm)<0; if(left!==!!wrong) b=m; else a=m; } return {a,b,m:qm(qa(a,b),Q(1,2))}; };
-LINK({id:'12e.bisect',from:'fn',to:'num',steps:()=>['12e','12a'],make:()=>({n:ri(2,3)}),say:(p,nm)=>'take the first sign-change trap [k, k + 1] of '+nm+' from x = −4 up, halve it '+p.n+' times, and give the middle of what is left',
+LINK({id:'12e.bisect',from:'fn',to:'num',steps:()=>['12e','12a'],make:()=>({n:ri(2,3)}),say:(p,nm)=>'take the first sign-change trap ['+(nm==='k'?'n, n':'k, k')+' + 1] of '+nm+' from x = −4 up, halve it '+p.n+' times, and give the middle of what is left',
   act:(s,p)=>{ const k=firstTrap(s.t); if(k===null) return null; const r=bisect(s.t,k,p.n); return r?(r.z?num(r.z):Object.assign(num(r.m),{tr:r})):null; },cite:()=>'the halving-traps technique',
   slips:(s,p)=>{ const k=firstTrap(s.t); if(k===null) return []; const w=bisect(s.t,k,p.n,true), f=bisect(s.t,k,p.n-1); return [w&&{why:'the half where the signs agree is kept',v:w.z||w.m},f&&{why:'the trap is halved one time too few',v:f.z||f.m}].filter(Boolean); },
   line:(o,p,nm)=>o.tr?'after '+p.n+' halvings the trap is ['+qs(o.tr.a)+', '+qs(o.tr.b)+'], with middle '+qs(o.v):'a middle hits the zero x = '+qs(o.v)});
@@ -17723,7 +17723,7 @@ TW('1b.closed','what a line inside a box may cite','a box runs from line 3 to li
   (n,o)=>o);
 T('1b.blame','the blame for the totally false','suppositions are open at lines 2, 5 and '+HN+', none closed; ⊥ appears below them all: which line takes the blame?',n=>WH(n,6,40),
   [['the first supposition is blamed',()=>2],['the middle supposition is blamed',()=>5],['the line of ⊥ is blamed',n=>W(n)+1]],
-  (n,o)=>'the blame falls on the latest supposition still open: line '+qs(o));
+  (n,o)=>'with suppositions open at lines 2, 5 and '+qs(n)+', the blame falls on the latest still open: line '+qs(o) /* learner read: the check line names its input */);
 T('1d.nest','boxes inside boxes',HN+' boxes are open, each inside the last: how many closings come before the column reaches the margin?',n=>WH(n,1,9),
   [['the outer box is taken to close the rest',()=>1],['the innermost is taken to close with the foot',n=>W(n)>1?W(n)-1:null],['each box is taken to close twice',n=>2*W(n)]],
   (n,o)=>'innermost first, one closing for each of the '+qs(n)+' boxes: '+qs(o));
@@ -27423,7 +27423,7 @@ const cap1=s=>s.charAt(0).toUpperCase()+s.slice(1), stem=s=>s.replace(/: (find|w
 const T=(id,step,i,o,cite,mk,sayf,f,w,x)=>ST.push(Object.assign({id,step,in:i,out:o,cite,mk,say:sayf,f,w},x||{}));
 const times=(k,x)=>qm(x,k), over=(k,x)=>qd(x,k);
 /* --- 5·chem and 11·chem: what burning takes and frees --- */
-T('11·chem.o2heat','11·chem','moles of oxygen','kilojoules of heat','units balance',()=>({k:Q(444)}),()=>'a generator takes up that oxygen burning propane, which frees about 444 kilojoules of heat for each mole of oxygen: find the heat freed',
+T('11·chem.o2heat','11·chem','moles of oxygen','kilojoules of heat','units balance',()=>({k:Q(444)}),()=>'the oxygen feeds a generator burning propane, which frees about 444 kilojoules of heat for each mole of oxygen: find the heat freed',
   (p,x)=>times(p.k,x),(p,x)=>[[over(p.k,x),'the oxygen is divided by 444 instead of multiplied'],[qa(x,p.k),'444 is added to the moles'],[times(Q(2220),x),'the heat for a whole mole of propane, 2220, is used for each mole of oxygen']]);
 T('11·chem.h2heat','11·chem','moles of hydrogen','kilojoules of heat','units balance',()=>({k:Q(286)}),()=>'burning hydrogen frees about 286 kilojoules of heat for each mole of hydrogen: find the heat freed',
   (p,x)=>times(p.k,x),(p,x)=>[[over(p.k,x),'the hydrogen is divided by 286 instead of multiplied'],[times(Q(572),x),'the heat for two moles of hydrogen, 572, is used for each mole'],[qa(x,p.k),'286 is added to the moles']]);
@@ -28941,7 +28941,7 @@ Object.assign(SING,{'tonnes of propellant at the pad':'tonne of propellant at th
   T('21·chem2.sheet','21·chem2','joules','square metres of new surface','the surface technique',(q,c)=>q.v.p<=5*q.v.q&&nice(qm(q.v,Q(20)))?{}:null,()=>'that energy is spent blowing a film of soapy water whose surface costs a twentieth of a joule for each square metre: find the surface it can make',
     (p,x)=>qm(x,Q(20)),(p,x)=>[[qd(x,Q(20)),'the energy is multiplied by the price, not divided by it'],[qm(x,Q(10)),'the price is taken as a tenth'],[x,'the joules are taken as square metres']]);
   /* 43·chem, 41·bio, 43·bio */
-  T('43·chem.o2','43·chem','moles of oxygen','kilojoules of heat','the oxygen technique',(q,c)=>nice(qm(q.v,Q(400)))?{}:null,()=>'a fuel of carbon and hydrogen takes up that oxygen as it burns, and such fuels give about 400 kilojoules for each mole of oxygen taken up: find the heat given out',
+  T('43·chem.o2','43·chem','moles of oxygen','kilojoules of heat','the oxygen technique',(q,c)=>nice(qm(q.v,Q(400)))?{}:null,()=>'the oxygen is taken up by a fuel of carbon and hydrogen as it burns, and such fuels give about 400 kilojoules for each mole of oxygen taken up: find the heat given out',
     (p,x)=>qm(x,Q(400)),(p,x)=>[[qd(x,Q(400)),'the oxygen is divided by 400'],[qm(x,Q(200)),'the 400 is shared between the two atoms of the oxygen molecule'],[qa(x,Q(400)),'400 is added to the moles']]);
   T('43·chem.gas','43·chem','kilograms of ammonium nitrate','moles of gas','the blasting technique',(q,c)=>nice(qm(q.v,Q(75,2)))?{}:null,()=>'a kilogram of it is 12.5 moles, and each mole breaks into three moles of gas: find the gas it makes',
     (p,x)=>qm(x,Q(75,2)),(p,x)=>[[qm(x,Q(25,2)),'the moles of the solid are given, without the three of gas for each'],[qm(x,Q(3)),'the kilograms are not turned into moles'],[qm(x,Q(25,6)),'the moles are divided by three']]);
