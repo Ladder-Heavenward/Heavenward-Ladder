@@ -1943,12 +1943,13 @@ K({id:'rooms',step:'7·logi',title:'how many rooms the meetings need',make(){ co
     why:'Slide a line across the hours and count the bars it cuts: at most '+best+' at once, so '+best+' rooms are needed, and giving each meeting the first free room never needs more (first-free-room). One room per meeting ('+n+') wastes rooms.'}); }});
 
 /* 7·econ: the stuck pair in a payoff table */
-K({id:'payoff',step:'7·econ',title:'the stuck pair in a payoff table',make(){ for(let t=0;t<1;t++){ const P=[[ri(0,9),ri(0,9)],[ri(0,9),ri(0,9)],[ri(0,9),ri(0,9)],[ri(0,9),ri(0,9)]]; /* cells: [A row][B col] = P[2r+c] = [A's, B's] */
+K({id:'payoff',step:'7·econ',title:'the stuck pair in a payoff table',make(){ for(let t=0;t<20;t++){ const P=[[ri(0,9),ri(0,9)],[ri(0,9),ri(0,9)],[ri(0,9),ri(0,9)],[ri(0,9),ri(0,9)]]; /* cells: [A row][B col] = P[2r+c] = [A's, B's] */
     { /* stragglers: the stuck pair is chosen first and the numbers are set round it: each player does strictly worse by moving off it, and the cell across is not stuck too */ const r=rn(2), c=rn(2), N=P[2*r+c], U=P[2*(1-r)+c], V=P[2*r+1-c], D=P[2*(1-r)+1-c];
       const up=(X,Y,k)=>{ if(X[k]<Y[k]){ const t=X[k]; X[k]=Y[k]; Y[k]=t; } if(X[k]===Y[k]){ if(X[k]<9) X[k]+=ri(1,Math.min(3,9-X[k])); else Y[k]-=ri(1,3); } }; up(N,U,0); up(N,V,1);
       if(D[0]>V[0]&&D[1]>U[1]){ if(R()<0.5){ const t=D[0]; D[0]=V[0]; V[0]=t; } else { const t=D[1]; D[1]=U[1]; U[1]=t; } } }
     const nash=[]; for(let r=0;r<2;r++) for(let c=0;c<2;c++){ const a=P[2*r+c][0], b=P[2*r+c][1]; if(a>=P[2*(1-r)+c][0]&&b>=P[2*r+1-c][1]&&a!==P[2*(1-r)+c][0]&&b!==P[2*r+1-c][1]) nash.push([r,c]); }
-    if(nash.length!==1) continue; const mv=['keep quiet','tell'], name=([r,c])=>'Joy '+(r?'tells':'keeps quiet')+', Mike '+(c?'tells':'keeps quiet');
+    /* the page's stuck allows a tie (7·econ.7.2): no other cell may be stuck with a tie either */ const weak=[0,1,2,3].filter(i=>{ const r=i>>1, c=i&1; return P[i][0]>=P[2*(1-r)+c][0]&&P[i][1]>=P[2*r+1-c][1]; }).length;
+    if(nash.length!==1||weak!==1) continue; const mv=['keep quiet','tell'], name=([r,c])=>'Joy '+(r?'tells':'keeps quiet')+', Mike '+(c?'tells':'keeps quiet');
     let bd=Re(90,30,220,100,'rg-uni')+Ln(200,30,200,130,'rg-grid')+Ln(90,80,310,80,'rg-grid')+T(145,22,'Mike: '+mv[0],'rg-lab','middle')+T(255,22,'Mike: '+mv[1],'rg-lab','middle')+T(84,60,'Joy: '+mv[0],'rg-lab','end')+T(84,110,'Joy: '+mv[1],'rg-lab','end');
     for(let r=0;r<2;r++) for(let c=0;c<2;c++) bd+=T(145+c*110,60+r*50,P[2*r+c][0]+' , '+P[2*r+c][1],'rg-tag','middle');
     const right=name(nash[0]), all=[[0,0],[0,1],[1,0],[1,1]].map(name), o=four(right,all); if(!o) return null;
