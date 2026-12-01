@@ -287,14 +287,32 @@ c_3 \le x \lt c_3 + 0.001 @@ the digit technique (8·cb5): each cut-off loses be
   </section>
 </section>
 
+<section class="class step" data-step="8comp10">
+  <h2 class="sthead"><span class="stno">8comp10</span>Negative Numbers in Eight Switches</h2>
+  <p data-pid="9b73ad">The adder of 4comp6 drops the carry out of its last column. Use that. In eight bits, call the number with the top bit 1 negative: flip every bit of x and add one, and you get the pattern that, added to x, gives 0 with the carry dropped.</p>
+  <pre class="lines" data-k="ember" data-label="this page: eight bits">
+3 = 00000011 \to \text{flip } 11111100 \to +1:\ 11111101 = -3 @@ 
+5 + (-3):\ 00000101 + 11111101 = 1\,00000010 \to 2 @@ carry dropped
+\text{range: } -128 \text{ to } 127 @@ top bit is the sign
+\htmlClass{new}{127 + 1:\ 01111111 + 00000001 = 10000000 = -128} @@ two positives, a negative result
+  </pre>
+  <p data-pid="c51c54">Flip-and-add technique: <b>to make −x in a fixed count of bits, flip every bit of x and add one; the same adder then subtracts. Overflow has happened exactly when two numbers of the same sign add to a result of the other sign.</b> Shown on a chip: an eight-bit adder given 127 and 1 shows 10000000, which the chip reads as −128, and its overflow light comes on.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·comp.10.1</span><span class="ph understand">understand</span>How is −3 written in eight bits, and how can you tell that 127 + 1 has overflowed?</li>
+    </ol>
+  </section>
+</section>
+
 <section class="challenge themeend">
   <div class="eyebrow">Standing questions · there if you want them</div>
   <h2>Standing questions</h2>
   <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
-  <div class="chq"><span class="chid">8·comp.10.1</span><span class="tagq">build</span>Build machines and bounds of your own.<ol class="parts" type="a"><li><span class="givens"><span data-tex-inline="s = 8"></span></span>Choose a fraction with 3, 5 or 7 at the bottom. <br>Find its numeral in twos, its kept number, and its error against the half-gap bound.</li><li><span class="givens"><span data-tex-inline="v/b \text{ in lowest terms}"></span></span>Prove that v/b has an ending numeral in twos exactly when b is a power of 2.</li><li><span class="givens"><span data-tex-inline="\text{A machine cuts } x \gt 0 \text{ off}"></span> <span data-tex-inline="\text{at its last bit, instead of rounding.}"></span></span>Find the bound in place of half-gap, and prove it.</li><li><span class="givens"><span data-tex-inline="a, b, c \text{ reals};\ \ u = 2^{-s}"></span></span>Bound st(st(st(a) + st(b)) + st(c)) − (a + b + c), every line licensed.</li></ol></div>
-  <div class="chq"><span class="chid">8·comp.10.2</span><span class="tagq">edge</span><span class="givens"><span data-tex-inline="s = 5;\ \ k \ge -10 \text{ only};"></span> <span data-tex-inline="x = \tfrac{1}{1000}"></span></span>Find st(x). <br>Does half-gap hold?</div>
-  <div class="chq"><span class="chid">8·comp.10.3</span><span class="tagq">converse</span><span class="givens"><span data-tex-inline="y \text{ is a kept number},"></span> <span data-tex-inline="|y - x| \le 2^{-s}\,|x|"></span></span>Must y be st(x)?</div>
-  <div class="chq"><span class="chid">8·comp.10.4</span><span class="tagq">seam</span>A credit union in Victoria keeps every balance as a whole number of cents. A laboratory in Corvallis stores every reading as a 53-bit kept number. One programmer calls the first way wasted effort; another calls the second careless. How should a machine keep a number?</div>
+  <div class="chq"><span class="chid">8·comp.11.1</span><span class="tagq">build</span>Build machines and bounds of your own.<ol class="parts" type="a"><li><span class="givens"><span data-tex-inline="s = 8"></span></span>Choose a fraction with 3, 5 or 7 at the bottom. <br>Find its numeral in twos, its kept number, and its error against the half-gap bound.</li><li><span class="givens"><span data-tex-inline="v/b \text{ in lowest terms}"></span></span>Prove that v/b has an ending numeral in twos exactly when b is a power of 2.</li><li><span class="givens"><span data-tex-inline="\text{A machine cuts } x \gt 0 \text{ off}"></span> <span data-tex-inline="\text{at its last bit, instead of rounding.}"></span></span>Find the bound in place of half-gap, and prove it.</li><li><span class="givens"><span data-tex-inline="a, b, c \text{ reals};\ \ u = 2^{-s}"></span></span>Bound st(st(st(a) + st(b)) + st(c)) − (a + b + c), every line licensed.</li></ol></div>
+  <div class="chq"><span class="chid">8·comp.11.2</span><span class="tagq">edge</span><span class="givens"><span data-tex-inline="s = 5;\ \ k \ge -10 \text{ only};"></span> <span data-tex-inline="x = \tfrac{1}{1000}"></span></span>Find st(x). <br>Does half-gap hold?</div>
+  <div class="chq"><span class="chid">8·comp.11.3</span><span class="tagq">converse</span><span class="givens"><span data-tex-inline="y \text{ is a kept number},"></span> <span data-tex-inline="|y - x| \le 2^{-s}\,|x|"></span></span>Must y be st(x)?</div>
+  <div class="chq"><span class="chid">8·comp.11.4</span><span class="tagq">seam</span>A credit union in Victoria keeps every balance as a whole number of cents. A laboratory in Corvallis stores every reading as a 53-bit kept number. One programmer calls the first way wasted effort; another calls the second careless. How should a machine keep a number?</div>
 </section>
 <div class="themecert themeend"></div>
 <nav class="nextrung"><a href="r08bio.html">← 8·bio · how many must be immune to stop a spread?</a><a href="r08concl.html">8·∎ · conclusion →</a></nav>
@@ -314,7 +332,7 @@ c_3 \le x \lt c_3 + 0.001 @@ the digit technique (8·cb5): each cut-off loses be
 </section>
 </div>
 
-<script>/* 0.3.80 Phase B: old tick ids on this page -> new */window.LADDER_MVX={"q:8·comp.4.1": "c:8·comp.9.1", "q:8·comp.4.2": "c:8·comp.9.2", "q:8·comp.4.3": "c:8·comp.9.3", "q:8·comp.4.4": "c:8·comp.9.4"};</script>
+<script>/* 0.3.80 Phase B: old tick ids on this page -> new */window.LADDER_MVX={"q:8·comp.4.1": "c:8·comp.11.1", "q:8·comp.4.2": "c:8·comp.11.2", "q:8·comp.4.3": "c:8·comp.11.3", "q:8·comp.4.4": "c:8·comp.11.4"};</script>
 <script src="rung.js"></script>
 <script>
 (function(){
