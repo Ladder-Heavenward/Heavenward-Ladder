@@ -16891,14 +16891,14 @@ TW('5i.solve','the zero-product technique',p=>'solve (x − '+HN+')(x + '+p.k+')
   (n,o,p)=>'x − '+qs(n)+' = 0 or x + '+p.k+' = 0, so the solution set is '+o,()=>({k:ri(1,9)}));
 T('5j.inverse','direct and inverse proportion',p=>'y is inversely proportional to x, and y = '+HN+' when x = '+p.a+': find y when x = '+p.b,(n,p)=>qz(n)?null:qm(n,Q(p.a,p.b)),
   [['y is taken as directly proportional',(n,p)=>qm(n,Q(p.b,p.a))],['y is taken as not changing',n=>n],['the change in x is added to y',(n,p)=>qa(n,F(p.b-p.a))]],
-  (n,o,p)=>'xy = '+p.a+' · '+par(n)+', so y = '+qs(qm(n,F(p.a)))+' ÷ '+p.b+' = '+qs(o),()=>{ const a=ri(2,6); let b=ri(2,8); if(b===a) b++; return {a,b}; });
+  (n,o,p)=>'y = '+qs(n)+' at x = '+p.a+', so xy = '+p.a+' · '+par(n)+' = '+qs(qm(n,F(p.a)))+'; at x = '+p.b+', y = '+qs(qm(n,F(p.a)))+' ÷ '+p.b+' = '+qs(o),()=>{ const a=ri(2,6); let b=ri(2,8); if(b===a) b++; return {a,b}; });
 /* 5j2's missing term, direct proportion beside inverse, and 5j5's unit chain (2026-12-01: the pool had no card for them) */
 T('5j.missing','the ratios-cross-multiply technique',p=>'find x in the proportion '+p.a+' : '+p.b+' = x : '+HN,(n,p)=>qz(n)?null:qm(n,Q(p.a,p.b)),
   [['the cross products are set up the wrong way round',(n,p)=>qm(n,Q(p.b,p.a))],['the difference is kept the same, not the ratio',(n,p)=>qa(n,F(p.a-p.b))],['the two known parts are multiplied and the third left out',(n,p)=>F(p.a*p.b)]],
   (n,o,p)=>p.a+' · '+par(n)+' = '+p.b+'x, so x = '+qs(o),()=>{ const a=ri(2,9); let b=ri(2,9); if(b===a) b++; return {a,b}; });
 T('5j.direct','direct and inverse proportion',p=>'y is directly proportional to x, and y = '+HN+' when x = '+p.a+': find y when x = '+p.b,(n,p)=>qz(n)?null:qm(n,Q(p.b,p.a)),
   [['y is taken as inversely proportional',(n,p)=>qm(n,Q(p.a,p.b))],['y is taken as not changing',n=>n],['the change in x is added to y',(n,p)=>qa(n,F(p.b-p.a))]],
-  (n,o,p)=>'y/x = '+par(n)+'/'+p.a+' stays fixed, so y = '+par(qm(n,Q(1,p.a)))+' · '+p.b+' = '+qs(o),()=>{ const a=ri(2,6); let b=ri(2,8); if(b===a) b++; return {a,b}; });
+  (n,o,p)=>'y = '+qs(n)+' at x = '+p.a+', so y/x = '+par(n)+'/'+p.a+' stays fixed; at x = '+p.b+', y = '+par(qm(n,Q(1,p.a)))+' · '+p.b+' = '+qs(o),()=>{ const a=ri(2,6); let b=ri(2,8); if(b===a) b++; return {a,b}; });
 T('5j.chain','changing units is multiplying by one','a car goes at '+HN+' km/h: give the bare number of its speed in m/s, by a chain of ones',n=>n.p>0?qm(n,Q(5,18)):null,
   [['both ones are upside down',n=>qm(n,Q(18,5))],['the hour is changed to minutes only',n=>qm(n,Q(50,3))],['the kilometres are left unchanged',n=>qm(n,Q(1,3600))]],
   (n,o)=>par(n)+' · 1000/3600 = '+qs(o)+' m/s');
@@ -17113,7 +17113,7 @@ TW('9·crypt.xor','⊕ on lists of bits',p=>'m is '+HN+' written as 6 bits; k = 
   (n,o,p)=>W(n).toString(2).padStart(6,'0')+' ⊕ '+p.k+' = '+o,()=>({k:pick(['101101','110010','011011','100110','010101','111000'])}));
 T('10c.prod','sums, products and quotients of functions',p=>'f(x) = x²'+pm(p.a)+' and g(x) = '+m(p.b)+'x: find (fg)('+HN+')',(n,p)=>qm(qa(sq(n),F(p.a)),qm(F(p.b),n)),
   [['the sum is taken',(n,p)=>qa(qa(sq(n),F(p.a)),qm(F(p.b),n))],['one is put inside the other',(n,p)=>qa(sq(qm(F(p.b),n)),F(p.a))],['only the inputs are multiplied',(n,p)=>qm(n,n)]],
-  (n,o,p)=>'f('+qs(n)+') · g('+qs(n)+') = '+qs(qa(sq(n),F(p.a)))+' · '+qs(qm(F(p.b),n))+' = '+qs(o),()=>({a:nz(-5,5),b:nz(-3,3)}));
+  (n,o,p)=>'with f(x) = x²'+pm(p.a)+' and g(x) = '+m(p.b)+'x, f('+qs(n)+') · g('+qs(n)+') = '+qs(qa(sq(n),F(p.a)))+' · '+qs(qm(F(p.b),n))+' = '+qs(o),()=>({a:nz(-5,5),b:nz(-3,3)}));
 T('10f.onex','the one-over-x-far-out technique',p=>'find the limit of '+HN+' + '+p.k+'/x as x → ∞',n=>n,
   [['the far-out term is kept',(n,p)=>qa(n,F(p.k))],['the number is lost and the fraction kept',(n,p)=>p.k],['the limit is taken as 0',n=>qz(n)?null:0]],
   (n,o,p)=>p.k+'/x → 0, so the limit is '+qs(o),kp);
@@ -17698,7 +17698,7 @@ T('1b.blame','the blame for the totally false','suppositions are open at lines 2
   (n,o)=>'the blame falls on the latest supposition still open: line '+qs(o));
 T('1d.nest','boxes inside boxes',HN+' boxes are open, each inside the last: how many closings come before the column reaches the margin?',n=>WH(n,1,9),
   [['the outer box is taken to close the rest',()=>1],['the innermost is taken to close with the foot',n=>W(n)>1?W(n)-1:null],['each box is taken to close twice',n=>2*W(n)]],
-  (n,o)=>'innermost first, one closing for each box: '+qs(o));
+  (n,o)=>'innermost first, one closing for each of the '+qs(n)+' boxes: '+qs(o));
 T('1d.ew','a from-here-on line as an exactly-when','a from-here-on line gives the mark ‡ the meaning “x + 2 = '+HN+'”. Read as an exactly-when, for which x is ‡ so?',n=>qa(n,Q(-2)),
   [['the 2 is added',n=>qa(n,Q(2))],['the 2 is dropped',n=>n],['the sides are swapped wrongly',n=>qa(Q(2),qn(n))]],
   (n,o)=>'‡ exactly when x + 2 = '+qs(n)+', so x = '+qs(o));
@@ -19405,7 +19405,7 @@ NL({id:'11f.whole',from:'num',to:'num',steps:()=>['11f'],make:()=>({al:pk(AL)}),
 NL({id:'11f.share',from:'num',to:'num',steps:()=>['11f'],make:()=>({al:pk(AL)}),say:(p,nm)=>'find the share x′ left of '+nm+' after its whole steps of '+qs(p.al)+', with 0 ≤ x′ < '+qs(p.al),
   act:(s,p)=>num(qsub(s.v,qm(Q(flo(qd(s.v,p.al))),p.al))), cite:()=>'the whole-steps technique',
   slips:(s,p)=>{ const k=flo(qd(s.v,p.al)), r=qsub(s.v,qm(Q(k),p.al)); return [{why:'what is still missing to the next step is taken',v:qsub(p.al,r)},{why:'one step too many is taken off',v:qsub(r,p.al)},{why:'the number of whole steps is given instead of the share',v:Q(k)}]; },
-  line:(o,p,nm)=>'the share left of '+nm+': '+qs(o.v)});
+  line:(o,p,nm)=>'the share left of '+nm+' after its whole steps of '+qs(p.al)+' are taken off: '+qs(o.v)});
 /* a total whose end and inside both hold x: G(x) = ∫₀^(xᵏ) t · xᵐ dt = x^(m+2k)/2 */
 NL({id:'30d.endinside',from:'num',to:'num',steps:()=>['30d'],make:()=>({m:pk([1,3]),k:pk([1,2])}),
   say:(p,nm)=>'find G′('+nm+') for G(x) = ∫₀^('+(p.k===1?'x':'x'+sup(p.k))+') t · '+(p.m===1?'x':'x'+sup(p.m))+' dt',
@@ -21396,7 +21396,7 @@ law('2·comp.cond','tests before the then part',()=>{ const a=ri(2,4), b=ri(1,3)
   f:'T',x:'n',xu:'comparisons',yu:'steps',rate:'steps per comparison',area:null,pts:[2,3,4,5,6]}; },
   [Tm(X({u:'yu',out:'nanoseconds',k:()=>pick([2,3,5]),ask:(S,p)=>'each step takes '+p.K+' nanoseconds: how long does the check take?',ln:()=>'time for the check'},MQ))]);
 law('7·then.power','a power of 3 past so many digits',()=>({c:[0,3],early:1,story:'By the digits-of-a-power technique, 3 to the power m(k) = 3k has more than k digits.',f:'m',x:'k',xu:'digits',yu:'multiplications',rate:'multiplications per digit',area:null,pts:[10,20,40,60,100]}),
-  [Pr(X({u:'yu',out:'minutes',k:()=>pick([2,3,5]),ask:(S,p)=>'Joy does '+p.K+' multiplications by 3 a minute, from 1: how many minutes to reach that power?',ln:()=>'minutes of work'},MQ))]);
+  [Pr(X({u:'yu',out:'minutes',k:()=>pick([2,3,5]),ask:(S,p)=>'Joy does '+p.K+' of these multiplications a minute, from 1: how many minutes to reach that power?',ln:()=>'minutes of work'},MQ))]);
 law('30·econ.drift','a drift against a wobble',()=>{ const k=pick([2,3,4]); return {c:[0,Q(1,k)],story:'A fund at '+at()+' drifts up D(t) = t/'+k+' dollars over t days, while its wobble over t days is √t dollars.',f:'D',x:'t',xu:'days',yu:'dollars',rate:'dollars a day',area:null,pts:[16,36,64,100,144]}; },
   [O(X({u:'yu',k:(S,q,c)=>{ const r=qsqrt(Q(c.x)); return r; },when:hasX,ask:(S,p)=>'by how many dollars does the drift stand above the wobble over those days?',ln:()=>'drift above the wobble',w:[null,'the wobble is added to the drift'],
     xs:(S,p,q)=>[{why:'the wobble is taken to grow like t, not √t',v:qa(q.v,qn(Q(p.ctx.x)))}]},own('30·econ','the drift-and-width technique')))]);
@@ -30759,7 +30759,7 @@ function trainPlans(D,used){ const n=D.chain.length, cand=[], [sd,lk]=tag(D);
 function trainProof(P,used){ const keep=CH.pref; if(!(keep&&keep.links>=3)) CH.pref=Object.assign({},keep||{},{links:pk([3,3,4,5])});
   try{ const D=trainDeal(P,D=>D.chain.length>=3&&trainPlans(D,used).length>0,3); if(!D) return null; const n=D.chain.length, cand=trainPlans(D,used);
       const whole=cand.filter(c=>c.vals.every(v=>v.q===1)), B=pk(whole.length?whole:cand), val=j=>j<B.i?D.chain[j].o.v:B.vals[j-B.i], [sd,lk]=tag(D), index='ctp:'+sd+'.'+lk+'#'+(B.i+2);
-      const lines=[[(t=>/^\p{L}[₀-₉′]*(?:\(| =|:|ₙ)/u.test(t)?t:cap1(t))(D.m.story.replace(/\.$/,'')),'given']] /* a story that opens on f(x) keeps its small f */.concat(D.chain.map((c,j)=>[cap1(stemP(c.s.say(c.p,c.in)))+': '+say({v:val(j),u:c.o.u}),(c.s.citeP&&c.s.citeP(c.p,c.in.v)||c.s.cite)]));
+      const lines=[[(t=>/^\p{L}[₀-₉′]*(?:\(| =|:|ₙ)/u.test(t)?t:cap1(t))(D.m.story.replace(/\.$/,'')),'given']] /* a story that opens on f(x) keeps its small f */.concat(D.chain.map((c,j)=>[cap1(stemP(c.s.say(c.p,c.in)))+': '+(CH.trainSI&&(CH.trainSI.CONV.has(c.s.id)||/changing units/.test(String(c.s.cite)))?CH.trainSI.say0:say)({v:val(j),u:c.o.u}) /* a change of units shows the amount in the unit it changed to (learner read: “a thousand metres: 4 kilometres”) */,(c.s.citeP&&c.s.citeP(c.p,c.in.v)||c.s.cite)]));
       const all=lines.map((_,j)=>'line '+(j+1)), right='line '+(B.i+2), opts=shuffle([right,...shuffle(all.filter(x=>x!==right)).slice(0,3)]).sort((a,b)=>parseInt(a.slice(5))-parseInt(b.slice(5)));
       return {index,a3:[sd,lk,DASH],step:D.src.step,steps:[...new Set([D.src.step,...D.chain.map(c=>c.s.step)])],stack:true,chain:true,train:true,fig:D.m.fig||undefined,lines,
         ask:'One line does not follow from what it cites. Which line is the bad line?',right,opts,lead:'The bad line is '+right+'. ',
