@@ -17697,7 +17697,7 @@ T('0a.rewrite',"the techniques for rewriting a sentence's claims",'a sentence ma
   (n,o)=>'one sentence for each claim: '+qs(o));
 T('0a.marks','the way we bring marks in','a line uses '+HN+' new marks: how many lines giving what they mean must come before it?',n=>WH(n,1,9),
   [['marks are taken to explain themselves',()=>0],['one line is taken to bring them all in',n=>W(n)>1?1:null],['the line itself is taken to bring in its last mark',n=>W(n)-1]],
-  (n,o)=>'no mark is written until a line has given what it means: '+qs(o));
+  (n,o)=>'a line with '+qs(n)+' new mark'+(W(n)===1?'':'s')+' waits for one line apiece, since no mark is written until a line has given what it means: '+qs(o) /* learner read: the check line names its input */);
 T('0b.trust','foreclosure',HN+' things are caught in one loop; each is held in trust, flagged where it is first used: how many are finished later?',n=>WH(n,2,9),
   [['the first is taken as already finished',n=>W(n)-1],['the loop is taken as one thing',()=>1],['nothing is taken to need finishing',()=>0]],
   (n,o)=>'every thing in the loop is held in trust and finished later: '+qs(o));
@@ -29943,6 +29943,7 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
         add({id:L.id+'~c'+i+(j?'~'+j:''),step:top([L.step].concat(C.steps||[])),in:u,out,cite:tryf(C.cite)||'',law:L.id,
           mk:(q,c)=>{ const sb=mine(q,L); if(!sb&&again(c,L)) return null; /* the story's question is asked of what the law gives, never of the starting amount, even where both share a unit (a lever's load and effort are both newtons) */ if(sb&&!sb.last) return null; let S=sb?sb.S:null; if(!S){ S=tryf(()=>L.make()); if(!S||dangles(S)) return null; } const ctx=sb&&sb.first?{x:sb.x,first:sb.first,chain:[]}:{first:null,chain:[]};
             if(!fitsC(C,S,q,sb?sb.last:null,ctx)) return null; const m=tryf(C.make,S,q,ctx); if(!m) return null; const o=tryf(C.act,S,m,q); if(!o||!okv(o.v)||o.u!==out||!nice(o.v)||(qe(o.v,q.v)&&o.u===q.u)) return null;
+            /* learner read: a story dealt fresh for its question must be used by it; a question that works only on the amount in hand ("at that speed, how many metres in 5 more seconds?") would print a law it never reads */ if(!sb){ let used=false, tried=0; for(let i=0;i<8&&!used;i++){ const S2=tryf(()=>L.make()); if(!S2||S2.ix===S.ix) continue; const m2=tryf(C.make,S2,q,ctx), o2=m2&&tryf(C.act,S2,Object.assign({},m2,{K:m.K}),q); if(!o2||!okv(o2.v)) continue; tried++; if(!qe(o2.v,o.v)) used=true; } if(!used&&tried) return null; }
             const p={ix:S.ix,K:m.K}; hide(p,'S',S); hide(p,'m',m); hide(p,'dealt',!sb); hide(p,'o',o); hide(p,'sub',null); return p; },
           say:p=>lead(p,C.ask(p.S,p.m)),
           f:(p,x)=>{ const o=tryf(C.act,p.S,p.m,{v:x,u}); return o&&okv(o.v)&&o.u===out?o.v:null; },
