@@ -2033,7 +2033,7 @@ K({id:'ends',step:'9g',title:'reading a polynomial or rational graph',make(){ if
 /* 9h: steps that add, steps that multiply */
 K({id:'seqs',step:'9h',title:'a sequence that adds or multiplies',make(F__){ const u0=R()<0.5, T__=F__||LPICK(this,'g.seqs'+(u0?'m':'a'),()=>u0?LX([true],[1,2,3,64,81,96],[2,3,0.5]):LX([false],LRG(-5,10),[-3,-2,2,3,4,5])); if(!T__) return null; const [mul,a,d]=T__; const t=[0,1,2,3,4].map(n=>mul?a*Math.pow(d,n):a+n*d);
   if(t.some(x=>Math.abs(x)>100||!Number.isInteger(x*2))) return null; const nx=mul?a*Math.pow(d,5):a+5*d, lo=Math.min(...t,nx,0), hi=Math.max(...t,nx);
-  const fig=svg({x:[-0.5,5.5],y:[lo-(hi-lo)*0.1,hi+(hi-lo)*0.1],sx:1,sy:(hi-lo)/8||1,lx:1,ly:(hi-lo)/4||1,xl:'n',yl:'term',parts:[{t:'dots',pts:t.map((v,i)=>[i,v])},{t:'dots',pts:[[5,nx]],open:1}],alt:'the first terms of a sequence'});
+  const fig=svg({x:[-0.5,5.5],y:[lo-(hi-lo)*0.1,hi+(hi-lo)*0.1],sx:1,sy:(hi-lo)/8||1,lx:1,ly:(hi-lo)/4||1,xl:'n',yl:'term',parts:[{t:'dots',pts:t.map((v,i)=>[i,v])}],alt:'the first terms of a sequence'});
   const right=dec(nx), o=four(right,mul?[dec(t[4]+(t[4]-t[3])),dec(t[4]*d*d),dec(t[4]+d),dec(nx+1)]:[dec(t[4]*2),dec(nx+d),dec(nx-1),dec(t[4]+1)]); if(!o) return null;
   return card(this,{ix:(mul?'g':'a')+a+','+d,links:[mul?'9h.steps-that-multiply':'9h.steps-that-add'], fig, ask:'The dots are the first five terms (n = 0 to 4). What is the next term, at n = 5?', right, opts:o,
     why:mul?'Each term is '+(d===0.5?'half':d+' times')+' the one before (steps that multiply): '+t.map(dec).join(', ')+', so next '+right+'. Adding the last gap would treat it as steps that add.':'Each term is the one before '+(d>0?'plus '+d:'minus '+(-d))+' (steps that add): '+t.map(dec).join(', ')+', so next '+right+'.'}); }});
@@ -17719,7 +17719,7 @@ T('1f.grow','growing a statement','with P in hand, you want P wrapped in '+HN+' 
   (n,o)=>'one reading for each pair: '+qs(o));
 T('1f.noAisB','no A is B, every A is not B','no A is B, and '+HN+' things are A: how many of them, at least, are not B?',n=>WH(n,1,20),
   [['no A is B is read as saying nothing of these',()=>0],['one is taken as the example',n=>W(n)>1?1:null],['one is taken to slip',n=>W(n)-1]],
-  (n,o)=>'every A is not B: '+qs(o));
+  (n,o)=>'no A is B, and '+qs(n)+' things are A: every A is not B, so '+qs(o)+' are not B');
 
 /* rung 2 */
 TW('2c.ifand','every goes with if, some goes with and',p=>'among '+HN+' things, write “'+(p.e?'every':'some')+' A is B”',n=>WH(n,1,20)===null?null:'',
@@ -20176,7 +20176,7 @@ NL('8i.complete','word',()=>'complete the sameness for x² + 2n · x, with n '+Y
   (o,p,nm,nx,s)=>'half of 2 · '+qs(s.v)+' goes in the bracket and its square comes off: '+o.s);
 NL('8i.strangers','word',p=>'squaring both sides of √(x + '+p.c+') = '+(p.d?'x − '+p.d:'x')+' gives two candidates, x = '+ms(p.o)+' and x = n, with n '+YOU+'. Which of them answer the line itself?',(s,p)=>iv(s)===null?null:wordv('x = '+iv(s)+' only'),'check after squaring',
   (s,p)=>[ww('the stranger is kept and the answer thrown out','x = '+ms(p.o)+' only'),ww('both are kept: squaring let in a stranger, and the check was not made','both'),ww('both are thrown out, though one passes the check','neither')],
-  (o,p,nm,nx,s)=>'put back into the line: at x = '+ms(p.o)+' the right side is '+ms(p.o-p.d)+', below 0, and a root is never negative; at x = '+qs(s.v)+' both sides are '+(iv(s)-p.d)+'. So '+o.s,
+  (o,p,nm,nx,s)=>'put back into √(x + '+p.c+') = '+(p.d?'x − '+p.d:'x')+': at x = '+ms(p.o)+' the right side is '+ms(p.o-p.d)+', below 0, and a root is never negative; at x = '+qs(s.v)+' both sides are '+(iv(s)-p.d)+'. So '+o.s,
   s=>{ const n=nIn(s,3,200); if(n===null) return null; const ok=[2,3,4,5,6].filter(m=>m<=n&&m*m-n>=-n&&n-m>=0); if(!ok.length) return null; const m=pick(ok), d=n-m, c=m*m-n, o=2*d+1-n; if(c===0||o===n||o+c<0) return null; return {c:c<0?'('+ms(c)+')':c,d,o}; });
 /* 9d: a function as a table (pool 9d.table) */
 NL('9d.table','word',p=>'a table sends each of '+YOU+' inputs to one of '+p.m+' outputs. '+(p.inj?'No two inputs share an output.':'Every output is used.')+' Which is f: one-to-one, onto, both or neither?',(s,p)=>{ const n=iv(s); return wordv(n===p.m?'one-to-one and onto':p.inj?'one-to-one and not onto':'onto and not one-to-one'); },'the two-forms-of-one-to-one technique',
