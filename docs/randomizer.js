@@ -21132,7 +21132,7 @@ ownRead('4·comp.ripple','the ripple technique',(S,p)=>'count the gate delays fo
 law('4·crypt.shift','a shift that grows each day',()=>{ const a=ri(3,9), b=ri(1,9); return {c:[b,a],early:1,story:who()+' shifts a secret note’s alphabet by '+b+' on day 0 and by '+a+' more each day after: on day d the total shift is s(d) = '+sp([b,a],'d')+' places.',
   f:'s',x:'d',xu:'days',yu:'places',rate:'places a day',area:null,pts:[3,4,5,6,7]}; },
   [Md(X({u:'yu',k:26,ask:()=>'a shift acts on 26 letters: what shift from 0 to 25 does the same job?',ln:()=>'the shift that does the same job'},own('4·crypt','the shifts-add technique')))]);
-ownRead('4·crypt.shift','the shifts-add technique',(S,p)=>'add up the shifts made by day '+p.x,(o,S,p)=>'the total shift on day '+p.x+': s('+p.x+') = '+qs(o.v)+' '+o.u);
+ownRead('4·crypt.shift','the shifts-add technique',(S,p)=>'give the total shift on day '+p.x+', the shifts so far added into one',(o,S,p)=>'the total shift on day '+p.x+': s('+p.x+') = '+qs(o.v)+' '+o.u);
 law('5·chem.burn','hydrogen burnt to water',()=>{ const a=ri(1,5)*2; return {c:[0,a],early:1,story:'Hydrogen runs into a burner at '+at()+' at '+a+' moles a minute: after t minutes n(t) = '+a+'t moles have gone in. It burns by 2H₂ + O₂ → 2H₂O.',
   f:'n',x:'t',xu:'minutes',yu:'moles of hydrogen',rate:'moles a minute, per minute',area:null,pts:[2,3,5,10]}; },
   [Pr(X({u:'yu',out:'moles of oxygen',k:2,ask:()=>'how many moles of oxygen does that hydrogen take, by the balanced change?',ln:()=>'oxygen taken',
