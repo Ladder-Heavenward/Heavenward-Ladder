@@ -14233,7 +14233,7 @@ const tset=()=>uset(Array.from({length:ri(2,4)},()=>ri(1,12)));
 const SL=(id,to,steps,say,act,cite,slips,line,make)=>L.push({id,from:'set',to,steps:()=>steps,say,act,cite:()=>cite,slips,line,make});
 SL('2e.size','num',['2e'],(p,nm)=>'count the members of the set '+nm,s=>num(s.s.length),'two sizes of truth, again',
   s=>[{why:'the set itself is counted as one of its members',v:Q(s.s.length+1)},{why:'the greatest member is read as the count',v:Q(s.s.length?s.s[s.s.length-1]:0)},{why:'the members are added instead of counted',v:Q(s.s.reduce((a,b)=>a+b,0))}].filter(w=>w.v.p!==s.s.length),
-  (o,p,nm)=>'the members of '+nm+', counted: |'+nm+'| = '+qs(o.v));
+  (o,p,nm)=>'the members of '+nm+', counted: '+qs(o.v));
 SL('2c.counter','num',['2c'],(p,nm)=>'test “every member of '+nm+' is even”: give the least member that fails it',s=>{ const f=s.s.filter(x=>x%2!==0); return f.length?num(f[0]):null; },'the counterexample technique',
   s=>{ const f=s.s.filter(x=>x%2!==0), e=s.s.filter(x=>x%2===0); const out=[]; if(e.length) out.push({why:'an example is given instead of a counterexample',v:Q(e[0])}); if(f.length>1) out.push({why:'the greatest failing member is given, not the least',v:Q(f[f.length-1])}); out.push({why:'the failures are counted instead of shown',v:Q(f.length)}); return out.filter(w=>!f.length||w.v.p!==f[0]); },
   (o,p,nm)=>'the least odd member of '+nm+', failing “even”: '+qs(o.v));
@@ -17629,7 +17629,7 @@ TW('2d.outin','givens from the outside in, goals from the inside out','given ∀
   (n,o)=>'use a given by its main mark first: '+o);
 TW('2e.inpart','in, and part of: the test','s = {1, …, '+HN+'}: is {1, 2} in s, or part of s?',n=>{ const z=WH(n,1,20); return z===null?null:z>=2?'part of s, and not in s':'neither in s nor part of s'; },
   [['in and part of are taken as one',n=>W(n)>=2?'in s, and part of s':'part of s, and in s'],['the list is taken to hold sets',n=>W(n)>=2?'in s, and not part of s':'in s, since 1 is'],['part of is taken to need every member',()=> 'neither: s has more members']],
-  (n,o)=>'in asks if it is on the list; part of asks if its members all are: '+o);
+  (n,o)=>'with s = {1, …, '+qs(n)+'}, in asks if {1, 2} is on the list; part of asks if its members all are: '+o);
 TW('2g.licence','the licence column, for sets','the set sameness A ∩ B = B ∩ A is used on a piece inside '+HN+' complements: may it be used, and which way?',n=>WH(n,0,9)===null?null:'yes, either way: a two-way sameness is licensed in every place',
   [['complements are taken to bar it',()=> 'no: complements turn it about'],['the count is taken to matter',n=>ev(W(n))?'only one way, as the count is even':'only one way, as the count is odd'],['only the outside is taken as licensed',()=> 'only outside every complement']],
   (n,o)=>'the set techniques inherit 1f’s licence column: '+o);
