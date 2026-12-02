@@ -17213,7 +17213,7 @@ TW('14g.bends','bends up and bends down',p=>'f(x) = '+HN+'x²'+pm(p.b)+'x: does 
   (n,o)=>o,()=>({b:nz(-5,5)}));
 T('14g.three','the three-slopes technique',p=>'f(x) = x²; s = '+HN+', x = s + 1, t = s + 3: find the chord slope m(s, t)',n=>qa(qm(F(2),n),F(3)),
   [['m(s, x) is given',n=>qa(qm(F(2),n),F(1))],['m(x, t) is given',n=>qa(qm(F(2),n),F(4))],['the rise is not divided by the run',n=>qa(qm(F(6),n),F(9))]],
-  (n,o)=>'m(s, t) = s + t = '+qs(o));
+  (n,o)=>'on f(x) = x², s = '+qs(n)+' and t = s + 3: m(s, t) = s + t = '+qs(o));
 T('14·chem.stiff','the stiffness of a bond',p=>'V(r) = '+HN+'(r − r*)²'+pm(p.c)+': find the stiffness k = V″(r*)',n=>n.p>0?qm(F(2),n):null,
   [['the coefficient is given without doubling',n=>n],['the coefficient is halved',n=>half(n)],['V(r*) is given',(n,p)=>p.c]],
   (n,o)=>'V″ = 2 · '+par(n)+' = '+qs(o),()=>({c:ri(-9,-1)}));
