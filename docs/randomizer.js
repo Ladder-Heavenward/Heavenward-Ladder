@@ -19483,9 +19483,10 @@ NL({id:'21n.arch',from:'num',to:'num',steps:()=>['21n'],make:()=>({m:2+rnd(3)}),
   act:(s,p)=>s.v.p>0?num(qm(s.v,Q(2,p.m))):null, cite:()=>'the wave-totals technique',
   slips:(s,p)=>[{why:'the cosine is taken to run from 1 to 0, not to −1',v:qm(s.v,Q(1,p.m))},{why:'the inner slope multiplies instead of dividing',v:qm(s.v,Q(2*p.m))},{why:'the arch is taken twice as wide',v:qm(s.v,Q(4,p.m))}],
   line:(o,p,nm)=>'the area under one arch: '+qs(o.v)});
+const OVPI=v=>v.q===1?qs(v)+'/π':qs(Q(v.p))+'/('+v.q+'π)' /* learner read 2026-12-02: 273/2/π read as two slashes; now 273/(2π) */;
 NL({id:'21n.archavg',from:'num',to:'word',steps:()=>['21n'],say:(p,nm)=>'find the average height of y = '+nm+' sin x over one arch, from 0 to π',
-  act:s=>s.v.p>0?word(qs(qm(Q(2),s.v))+'/π'):null, cite:()=>'the wave-totals technique',
-  slips:s=>[{why:'the area is not divided by the width π',s:qs(qm(Q(2),s.v))},{why:'the area is taken as the height times 1',s:qs(s.v)+'/π'},{why:'the average is taken as half the top',s:qs(qm(Q(1,2),s.v))}].map(x=>({k:'word',s:x.s,why:x.why})),
+  act:s=>s.v.p>0?word(OVPI(qm(Q(2),s.v))):null, cite:()=>'the wave-totals technique',
+  slips:s=>[{why:'the area is not divided by the width π',s:qs(qm(Q(2),s.v))},{why:'the area is taken as the height times 1',s:OVPI(s.v)},{why:'the average is taken as half the top',s:qs(qm(Q(1,2),s.v))}].map(x=>({k:'word',s:x.s,why:x.why})),
   line:(o,p,nm)=>'the average height: '+o.s});
 
 /* ================= B. new kinds ================= */
@@ -27663,7 +27664,7 @@ T('18·econ.flinch','18·econ','units sold a day','units sold a day','the elasti
   (p,x)=>qm(x,qa(Q(1),qn(qm(p.e,Q(p.p,100))))),(p,x)=>[[qm(x,qa(Q(1),qm(p.e,Q(p.p,100)))),'the sales are taken to rise with the price'],[qm(x,qa(Q(1),Q(-p.p,100))),'the flinch is taken as one for one'],[qm(x,qm(p.e,Q(p.p,100))),'the drop is given, not the sales left']]);
 T('10·logi.loads','10·logi','units sold a day','trips a day','the truck-count technique',(q,cx)=>{ const c=pk([20,25,40,50,100,200].filter(c=>{ const v=qd(q.v,Q(c)); return isInt(v)&&v.p>=2&&v.p<=60; })); return c?{c}:null; },p=>'each truckload carries '+p.c+' units to the shops: find the trips a day',
   (p,x)=>qd(x,Q(p.c)),(p,x)=>[[qm(x,Q(p.c)),'the units are multiplied by the load instead of divided'],[qm(qd(x,Q(p.c)),Q(2)),'out and back are counted as two trips'],[qa(qd(x,Q(p.c)),Q(1)),'an extra trip is added for a part load that is not there']]);
-T('10·logi.trucks','10·logi','trips a day','trucks','the truck-count technique',q=>{ const o=pk([[2,8],[3,12],[2,10],[4,8],[3,9],[4,12],[5,10]].filter(([h,H])=>{ const v=qd(qm(q.v,Q(h)),Q(H)); return isInt(v)&&v.p>=1&&v.p<=60; })); return o?{h:o[0],H:o[1]}:null; },p=>'each trip takes '+p.h+' hours and each truck works '+p.H+' hours a day: find the trucks the route needs',
+T('10·logi.trucks','10·logi','trips a day','trucks','the truck-count technique',q=>{ const o=pk([[2,8],[3,12],[2,10],[4,8],[3,9],[4,12],[5,10]].filter(([h,H])=>{ const v=qd(qm(q.v,Q(h)),Q(H)); return isInt(v)&&v.p>=1&&v.p<=60; })); return o?{h:o[0],H:o[1]}:null; },p=>'the route is planned afresh: each trip now takes '+p.h+' hours and each truck works '+p.H+' hours a day: find the trucks the route needs' /* learner read 2026-12-02: after a depot story that named 3 hours a trip, “each trip takes 4 hours” clashed with it */,
   (p,x)=>qd(qm(x,Q(p.h)),Q(p.H)),(p,x)=>[[qd(qm(x,Q(p.H)),Q(p.h)),'the hours are turned over'],[qm(x,Q(p.h)),'the truck’s working day is left out'],[x,'one truck is taken for each trip']]);
 T('13·econ.fleet','13·econ','trucks','dollars','the next-one technique',q=>{ const o=pk([[100,150],[200,200],[500,250],[300,300],[200,180]].filter(([F,k])=>nice(qa(Q(F),qm(q.v,Q(k)))))); return o?{F:o[0],k:o[1]}:null; },p=>'the yard costs '+p.F+' dollars a day whatever runs, and each truck '+p.k+' dollars a day more: find the day’s cost',
   (p,x)=>qa(Q(p.F),qm(x,Q(p.k))),(p,x)=>[[qm(x,Q(p.k)),'the yard’s fixed cost is left out'],[qm(x,Q(p.F+p.k)),'the fixed cost is charged again for every truck'],[Q(p.F+p.k),'only one truck is counted']]);
