@@ -16853,7 +16853,7 @@ T('4k.ends','the choose-ends technique',p=>p.past?'find entry '+HN+' + '+p.k+' o
   (n,o,p)=>(p.past?'past the end of row '+qs(n)+' every entry is ':'the last entry of row '+qs(n)+' is ')+qs(o),()=>({past:pick([true,false]),k:ri(1,4)}));
 T('4k.firstoff','the first-term-off technique','the sum 1 + 2 + … + ('+HN+' + 1) is its first term plus the sum of the rest: what is the rest?',n=>{ const z=WH(n,1,40); return z===null?null:(z+1)*(z+2)/2-1; },
   [['the first term is kept in the rest',n=>(W(n)+1)*(W(n)+2)/2],['the last term is taken off instead of the first',n=>(W(n)+1)*(W(n)+2)/2-(W(n)+1)],['the rest is taken to have one more term',n=>(W(n)+2)*(W(n)+3)/2-1]],
-  (n,o)=>'1 + (2 + … + '+(W(n)+1)+'), and the rest is '+qs(o));
+  (n,o)=>'1 + ('+(W(n)+1===2?'2':W(n)+1===3?'2 + 3':'2 + … + '+(W(n)+1))+'), and the rest is '+qs(o));
 TW('5g.ansset','unknown, answers and answer set','find the answer set of x · x = ('+HN+')²',n=>qz(n)?null:'{'+qs(qmn(n,qn(n)))+', '+qs(qmx(n,qn(n)))+'}',
   [['only one answer is kept',n=>'{'+qs(qmx(n,qn(n)))+'}'],['the square is given as the answer',n=>'{'+qs(qm(n,n))+'}'],['the answer set is taken as empty',()=> '∅']],
   (n,o)=>'x · x = '+qs(qm(n,n))+' has answer set '+o);
@@ -17274,7 +17274,7 @@ T('16k.side','the side-by-side axiom for volume',p=>'two solids of volumes '+HN+
   (n,o,p)=>qs(n)+' + '+p.k+' = '+qs(o),()=>({k:ri(2,20)}));
 T('16·eng.balance','the balance of forces and the balance of moments',p=>'a beam held still by two supports carries loads of '+HN+' N and '+p.k+' N: what do the two pushes add to?',(n,p)=>n.p>0?qa(n,F(p.k)):null,
   [['only the first load is counted',n=>n],['the loads are taken away',(n,p)=>qa(n,F(-p.k))],['the total is shared, each push given',(n,p)=>half(qa(n,F(p.k)))]],
-  (n,o)=>'up equals down: '+qs(o)+' N',()=>({k:ri(5,60)}));
+  (n,o,p)=>'up equals down: '+qs(n)+' + '+p.k+' = '+qs(o)+' N',()=>({k:ri(5,60)}));
 T('16·eng.shear','shear and bending moment',p=>'the left support pushes up '+HN+' N and the beam carries '+p.w+' N per m: find the shear at x = '+p.x+' m',(n,p)=>qa(n,F(-p.w*p.x)),
   [['the load is added',(n,p)=>qa(n,F(p.w*p.x))],['the load alone is given',(n,p)=>p.w*p.x],['the load is taken per piece, not per metre',(n,p)=>qa(n,F(-p.w))]],
   (n,o,p)=>'V = '+qs(n)+' − '+p.w+' · '+p.x+' = '+qs(o)+' N',()=>({w:ri(2,9),x:ri(2,5)}));
