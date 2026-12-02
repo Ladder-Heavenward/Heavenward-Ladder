@@ -19158,7 +19158,7 @@ const VERD={cite:'outside the plan',cond:'outside the plan',back:'outside the pl
 const BT={bare:'no: it writes a row that stood only under the supposition',turned:'no: the if runs the wrong way',sup:'no: it writes the supposition itself, not its denial',
   otherden:'no: it denies a statement the box never supposed',and:'no: a box that supposes and reaches gives an if, not an and',skip:'no: it writes the whole every, which also needs the base',
   ifonly:'no: reason by cases writes what both cases reached, not an if',both:'no: the cases are options, never both at once',
-  coll:'no: it claims what the box reached beyond what the box supposed',some:'no: what the box reached for anything gives an every, not a some',
+  coll:'no: it claims what the box reached beyond what the box supposed',some:'no: it puts a “some” on the letter the box let be anything, where that letter takes an “every”',
   named:'no: it writes the result for one named thing, where the box let the letter be anything',onecase:'no: it writes what one case reached as if that case were the only one'};
 const BTV={bare:'closed',skip:'closed',coll:'coll',onecase:'coll'};
 const CK={refute:'refute writes the denial of what the box supposed, once the box has reached ⊥','prove an if':'prove an if writes the if from what the box supposed to what it reached',
