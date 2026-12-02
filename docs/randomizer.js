@@ -17225,7 +17225,7 @@ TW('14·logi.pool','pooling the stock','two like stores each hold a safety stock
   (n,o)=>'2 · '+qs(n)+' ÷ √2 = '+o);
 T('15a.upper','the lower sum and the upper sum',p=>'f(x) = x on [0, '+HN+'], cut into '+p.k+' equal pieces: find the upper sum',(n,p)=>n.p>0?qm(sq(n),Q(p.k+1,2*p.k)):null,
   [['the lower sum is given',(n,p)=>qm(sq(n),Q(p.k-1,2*p.k))],['the area is given',n=>half(sq(n))],['each box is taken one width too wide',(n,p)=>qm(sq(n),Q(p.k+1,p.k))]],
-  (n,o,p)=>'boxes of width '+qs(qm(n,Q(1,p.k)))+' with heights at the right ends: '+qs(o),()=>({k:ri(2,6)}));
+  (n,o,p)=>'f(x) = x on [0, '+qs(n)+'], boxes of width '+qs(qm(n,Q(1,p.k)))+' with heights at the right ends: '+qs(o),()=>({k:ri(2,6)}));
 T('15c.lowerint','the lower integral and the upper integral','find the lower integral of f(x) = x on [0, '+HN+']',n=>n.p>0?half(sq(n)):null,
   [['the square is not halved',n=>sq(n)],['the length is given',n=>n],['one lower sum is given, not their sup',n=>qm(sq(n),Q(1,4))]],
   (n,o)=>'the lower sums rise to '+qs(o));
