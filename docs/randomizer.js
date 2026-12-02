@@ -17220,8 +17220,9 @@ T('14·chem.stiff','the stiffness of a bond',p=>'V(r) = '+HN+'(r − r*)²'+pm(p
 T('14·econ.grow','the grower’s technique',p=>'a grower’s cost of q tonnes is q²'+pm(p.a)+'q; the price is '+HN+': how much does it make?',(n,p)=>qc(n,F(p.a))>0?half(qa(n,F(-p.a))):null,
   [['the halving is forgotten',(n,p)=>qa(n,F(-p.a))],['the price is set equal to the cost itself',(n,p)=>null],['the a is added',(n,p)=>half(qa(n,F(p.a)))]],
   (n,o,p)=>'price = slope of cost: '+qs(n)+' = 2q'+pm(p.a)+', q = '+qs(o),()=>({a:ri(1,9)}));
-TW('14·logi.pool','pooling the stock','two like stores each hold a safety stock of '+HN+' crates: how much do they hold when merged into one?',n=>n.p>0?qs(n)+'√2 crates':null,
-  [['the stocks are added',n=>qs(qm(F(2),n))+' crates'],['the merged store is taken to need one store’s stock',n=>qs(n)+' crates'],['the stock is taken to halve',n=>qs(n)+'/√2 crates']],
+const rt2p=n=>(n.p===1?'':String(n.p))+'√2'+(n.q===1?'':'/'+n.q);
+TW('14·logi.pool','pooling the stock','two like stores each hold a safety stock of '+HN+' crates: how much do they hold when merged into one?',n=>n.p>0?rt2p(n)+' crates':null,
+  [['the stocks are added',n=>qs(qm(F(2),n))+' crates'],['the merged store is taken to need one store’s stock',n=>qs(n)+' crates'],['the stock is taken to halve',n=>rt2p(qm(n,Q(1,2)))+' crates']],
   (n,o)=>'2 · '+qs(n)+' ÷ √2 = '+o);
 T('15a.upper','the lower sum and the upper sum',p=>'f(x) = x on [0, '+HN+'], cut into '+p.k+' equal pieces: find the upper sum',(n,p)=>n.p>0?qm(sq(n),Q(p.k+1,2*p.k)):null,
   [['the lower sum is given',(n,p)=>qm(sq(n),Q(p.k-1,2*p.k))],['the area is given',n=>half(sq(n))],['each box is taken one width too wide',(n,p)=>qm(sq(n),Q(p.k+1,p.k))]],
