@@ -13698,7 +13698,7 @@ LINK({id:'14a.least',from:'fn',to:'num',steps:()=>['14a','14b'],poly:true,make:(
 /* 14c: the average slope */
 LINK({id:'14c.avgslope',from:'fn',to:'num',steps:()=>['14c'],pt:true,make:()=>({w:ri(1,3)}),
   say:(p,nm)=>'find the average slope of '+nm+' over ['+qs(p.x)+', '+qs(qa(p.x,Q(p.w)))+']',
-  act:(s,p)=>{ const a=ev(s.t,p.x), b=ev(s.t,qa(p.x,Q(p.w))); if(!a||!b) return null; const v=qd(qsub(b,a),Q(p.w)); return okN(v)?num(v):null; },cite:()=>'the average-slope technique',
+  act:(s,p)=>{ const a=ev(s.t,p.x), b=ev(s.t,qa(p.x,Q(p.w))); if(!a||!b) return null; for(let i=1;i<60;i++) if(!ev(s.t,qa(p.x,Q(p.w*i,60)))) return null; /* learner read: no average slope across a break in f (a zero of its bottom) */ const v=qd(qsub(b,a),Q(p.w)); return okN(v)?num(v):null; },cite:()=>'the average-slope technique',
   slips:(s,p)=>{ const a=ev(s.t,p.x), b=ev(s.t,qa(p.x,Q(p.w))); if(!a||!b) return []; const d=sl(s.t,p.x), out=[]; if(okN(d)) out.push({why:'the slope at the left end is taken instead of the average',v:d}); if(p.w>1) out.push({why:'the change is not divided by the width '+p.w,v:qsub(b,a)}); out.push({why:'the readings are taken away the wrong way round',v:qd(qsub(a,b),Q(p.w))}); return out; },
   line:(o,p,nm)=>'average slope of '+nm+' over ['+qs(p.x)+', '+qs(qa(p.x,Q(p.w)))+']: '+qs(o.v)});
 /* 15a, 15b: a lower or upper sum on equal pieces */
