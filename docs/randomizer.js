@@ -20909,7 +20909,7 @@ const below=q=>{ const s=mag(q); const f=Math.ceil(num(q)/s)-ri(1,2); return f>0
 const SING={boxes:'box',stretches:'stretch',inches:'inch'};
 const PLW=/^(breaks|courses|packs|vials|inhalers|cases|electronvolts|rungs|micrometres|nanometres|milliseconds|microwatts|microjoules|millijoules|kilojoules|millilitres|microcoulombs|cents|ohms|hours|minutes|seconds|days|weeks|years|months|points|places|ticks|units|metres|litres|dollars|newtons|joules|watts|degrees|trucks|orbitals|faces|bonds|ways|members|flips|beats|octaves|steps|levels|moles|grams|kilograms|kilometres|millimetres|centimetres|kilopascals|kilonewtons|picojoules|millivolts|volts|amps|seats|sightings|tours|rounds|messages|copies|senders|lines|mistakes|bits|crates|bags|fish|coins|settings|atoms|electrons|links|samples|readings|decibels|matches|unknowns|comparisons|assignments|seedlings|misprints|tokens|passes|changes|moves|remainders|thousandths|gaps|plates|knots|feet|waits|boxes|stretches|inches|trees|forms|species|nanoseconds|milliseconds|microseconds|attoseconds|tiles|spikes|cells|delays|millimoles|micromoles|wavelengths|rabbits|voles)$/;
 const NOTPL=/^(as|is|its|this|was|has|times|always|less|across|plus|minus|species|fish|series|glass|gas|mass|lens|bus|thus|news|physics|its)$/;
-const one=u=>{ const w=u.split(' '); let i=w.findIndex(x=>PLW.test(x));
+const one=u=>{ const w=u.split(' '); if(/^(hundred|thousand|million|billion|dozen)$/.test(w[0])) return u; /* learner read 2026-12-02: 1 thousand bottles, not 1 thousand bottle */ let i=w.findIndex(x=>PLW.test(x));
   if(i<0){ i=w.findIndex(x=>/^[a-z]{3,}s$/.test(x)&&!/ss$/.test(x)&&!NOTPL.test(x)); if(i<0) return u; const x=w[i]; w[i]=/(ch|sh|x|ss)es$/.test(x)?x.slice(0,-2):/[^aeiou]ies$/.test(x)?x.slice(0,-3)+'y':x.slice(0,-1); return w.join(' '); } const x=w[i]; w[i]=SING[x]||(x==='feet'?'foot':x==='species'?x:x==='fish'?x:x==='copies'?'copy':x.replace(/s$/,'')); return w.join(' '); };
 const say=q=>qs(q.v)+' '+(q.v.q===1&&Math.abs(q.v.p)===1?one(q.u):q.u);
 
@@ -29959,7 +29959,7 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
       return {v:Q(x),story:S.story+' Here '+S.x+' = '+x+'.',sub:Object.assign(mkSub(L,S,x,null,null),{must:L.id,tag:fold(S0.xu)[1]})}; }}); });
   ST.forEach(s=>{ if(s.cite==='') s.cite='the story’s own step'; });
   /* one of each new unit: '1 packet', '1 seat to sell' */
-  const NOTP=/^(as|is|its|this|was|has|times|always|less|across|plus|minus|species|fish|series|glass|gas|mass|lens|bus|thus|news|physics)$/, one1=u=>{ const w=u.split(' '), i=w.findIndex(x=>/^[a-z]{3,}s$/.test(x)&&!/ss$/.test(x)&&!NOTP.test(x)); if(i<0) return u; const x=w[i]; w[i]=x==='feet'?'foot':/(ch|sh|x|ss)es$/.test(x)?x.slice(0,-2):/[^aeiou]ies$/.test(x)?x.slice(0,-3)+'y':x.slice(0,-1); return w.join(' '); };
+  const NOTP=/^(as|is|its|this|was|has|times|always|less|across|plus|minus|species|fish|series|glass|gas|mass|lens|bus|thus|news|physics)$/, one1=u=>{ const w=u.split(' '), i=w.findIndex(x=>/^[a-z]{3,}s$/.test(x)&&!/ss$/.test(x)&&!NOTP.test(x)); if(i<0||/^(hundred|thousand|million|billion|dozen)$/.test(w[0])) return u; const x=w[i]; w[i]=x==='feet'?'foot':/(ch|sh|x|ss)es$/.test(x)?x.slice(0,-2):/[^aeiou]ies$/.test(x)?x.slice(0,-3)+'y':x.slice(0,-1); return w.join(' '); };
   ST.forEach(s=>{ if(!s.law) return; [s.in,s.out].forEach(u=>{ if(!(u in SING)) SING[u]=one1(u); }); });
   HOME=null; };
   /* THE OLD KINDS CLEARED (Andrew 18:28Z: "and then have their original kind cleared"): a story-with-a-law card, plain (cw) or with a step blank (cwm), is no longer
