@@ -24303,7 +24303,7 @@ map('25·now.escape',[
    ask:(S,p)=>'and one step more: where is it after four steps?',lab:()=>'z₄',
    xs:(S,p,q)=>[['c is left out',qm(q.v,q.v),'square it, without adding c'],['it is doubled instead of squared',qa(qm(q.v,Q(2)),Q(p.c)),(S2,p2)=>'double it and add '+p2.c]]},T('25·now','the escape technique'))],
  ['bound',Y({af:['read','m:escape.z3','m:escape.z4'],u:'units',out:'times the bound',kd:'d',k:2,
-   ask:()=>'escape is proved once the run passes 2: how many times 2 is it?',lab:()=>'times the bound',
+   ask:()=>'the run now stands at the number in hand, and escape is proved once the run passes 2: how many times 2 is it?'/* learner read 2026-12-02 (28p card 28): the law story names z₂(c) = c² + c, so say what the amount in hand is */,lab:()=>'times the bound',
    w:[['the run is doubled','times 2: double it'],null],xs:(S,p,q)=>[['the bound is taken as 4',qm(q.v,Q(1,4)),'divide by 4']]},T('25·now','the escape technique'))]]);
 addClose('25·now.escape',[O(X({u:'times the bound',k:1,ask:()=>'take away the one bound it had to reach: by how many times the bound has the run gone past it?'/* learner read 2026-12-02 (26·cb24 card 23): read as the times-the-bound again */,ln:()=>'times past the bound'},own('25·now','the escape technique')))]);
 
