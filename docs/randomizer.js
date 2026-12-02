@@ -14426,7 +14426,7 @@ L.push({id:'2k.everysome',from:'set',to:'st',steps:()=>['2k','2c'],say:(p,nm)=>'
 const busy=(a,len)=>a.reduce((m,x)=>Math.max(m,a.filter(y=>y<=x&&x<y+len).length),0);
 SL('7·logi.rooms','num',['7·logi'],(p,nm)=>'each member of the set '+nm+' is the start hour of a meeting three hours long: how many rooms are needed?',s=>s.s.length?num(busy(s.s,3)):null,'the room-count technique',
   s=>{ const r=busy(s.s,3); return [{why:'every meeting is given a room of its own',v:Q(s.s.length)},{why:'a meeting that ends at an hour is taken to clash with one that starts then',v:Q(busy(s.s,4))},{why:'the meetings are counted at one moment only, the first start',v:Q(s.s.filter(y=>y<=s.s[0]&&s.s[0]<y+3).length)}].filter(w=>w.v.p!==r); },
-  (o,p,nm)=>'meetings at the hours in '+nm+', at most '+qs(o.v)+' at once: '+qs(o.v)+' room'+(qe(o.v,Q(1))?'':'s'));
+  (o,p,nm)=>'meetings three hours long from the hours in '+nm+', at most '+qs(o.v)+' at once: '+qs(o.v)+' room'+(qe(o.v,Q(1))?'':'s'));
 /* 4k: the arrangements of 1, 2, 3, 4 listed in dictionary order come in blocks of 3! = 6 by the first number, then 2 by the second; the one in place n is a shuffle */
 const ARR=(()=>{ const out=[], go=(pre,rest)=>{ if(!rest.length){ out.push(pre); return; } rest.forEach((x,i)=>go(pre.concat([x]),rest.filter((_,j)=>j!==i))); }; go([],[1,2,3,4]); return out; })();
 L.push({id:'4k.arrange',from:'num',to:'perm',steps:()=>['4k'],say:()=>'list the arrangements of 1, 2, 3, 4 in dictionary order, 1234 first; write the one whose place in the list is '+YOU+', as a shuffle',
