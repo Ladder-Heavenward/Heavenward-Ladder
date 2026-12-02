@@ -13749,7 +13749,11 @@ LINK({id:'16d.square',from:'fn',to:'num',steps:()=>['16d','16c'],poly:true,make:
   line:(o,p,nm)=>'area under 2x · '+nm+'(x² + 1), 0 to '+p.a+', as u from 1 to '+(p.a*p.a+1)+': '+qs(o.v)});
 /* 23a: a coefficient of the matching polynomial at 0 */
 const ORD=['','first','second','third','fourth'];
-const nthAt0=(t,n)=>{ let u=t; for(let i=0;i<n;i++){ u=slope(u).t; if(show(u).length>220) return null; } return ev(u,Q(0)); };
+/* learner read 2026-12-02: a log or root of something not positive at 0 has no match there (r23a cards 8 and 9 took log of −24); same test as 23a.match's smooth0 */
+const ok0=t=>{ if(!t||t.t==='n'||t.t==='x') return true; if(t.a&&Array.isArray(t.a)) return t.a.every(ok0);
+  if(t.t==='^'){ if(t.e.q!==1||t.e.p<0){ const b=ev(t.b,Q(0)); if(!b||b.p<=0&&t.e.q!==1||qz(b)) return false; } return ok0(t.b); }
+  if(t.t==='f'){ if(t.f==='log'){ const a=ev(t.a,Q(0)); if(!a||a.p<=0) return false; } return ok0(t.a); } return true; };
+const nthAt0=(t,n)=>{ if(!ok0(t)) return null; let u=t; for(let i=0;i<n;i++){ u=slope(u).t; if(show(u).length>220) return null; } return ev(u,Q(0)); };
 LINK({id:'23a.coeffn',from:'fn',to:'num',steps:()=>['23a','13d'],make:()=>({n:ri(2,4)}),
   say:(p,nm)=>'find the coefficient of x'+supn(p.n)+' in the matching polynomial of '+nm+' at 0',
   act:(s,p)=>{ const d=nthAt0(s.t,p.n); if(!d) return null; const v=qd(d,Q(fact(p.n))); return okN(v)&&!qz(v)?num(v):null; },cite:()=>'the match technique',
