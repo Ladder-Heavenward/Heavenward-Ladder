@@ -17081,9 +17081,9 @@ const WH=(n,lo,hi)=>{ const z=W(n); return z!==null&&z>=lo&&z<=hi?z:null; };
 const mod=(a,m)=>((a%m)+m)%m;
 const sq=x=>qm(x,x), half=x=>qm(x,Q(1,2)), pm=x=>(x<0?' − '+(-x):' + '+x);
 
-T('9b.cases','the cases-function technique',p=>'f(x) is '+m(p.a)+'x for x < 0 and x'+pm(p.b)+' for x ≥ 0: find f('+HN+')',(n,p)=>n.p<0?qm(n,F(p.a)):qa(n,F(p.b)),
+T('9b.cases','the cases-function technique',p=>'s(x) is '+m(p.a)+'x for x < 0 and x'+pm(p.b)+' for x ≥ 0: find s('+HN+')',(n,p)=>n.p<0?qm(n,F(p.a)):qa(n,F(p.b)),
   [['the other case is used',(n,p)=>n.p<0?qa(n,F(p.b)):qm(n,F(p.a))],['both cases are added',(n,p)=>qa(qm(n,F(p.a)),qa(n,F(p.b)))],['the case is chosen by the sign of the answer',(n,p)=>null]],
-  (n,o,p)=>qs(n)+(n.p<0?' < 0, where f(x) = '+m(p.a)+'x':' ≥ 0, where f(x) = x'+pm(p.b))+', so f('+qs(n)+') = '+qs(o) /* learner read: the line names the case it uses, so it can be checked */,()=>({a:nz(-4,4),b:nz(-6,6)}));
+  (n,o,p)=>qs(n)+(n.p<0?' < 0, where s(x) = '+m(p.a)+'x':' ≥ 0, where s(x) = x'+pm(p.b))+', so s('+qs(n)+') = '+qs(o) /* learner read: the line names the case it uses, so it can be checked; s, not f, so it never clashes with a seed's f */,()=>({a:nz(-4,4),b:nz(-6,6)}));
 T('9b.sift','the sift-function technique','g sends each whole number to the least even number at or above it, a function into the sift {x : x is even}: find g('+HN+')',n=>{ const z=W(n); return z===null?null:mod(z,2)?z+1:z; },
   [['the next even number above is taken even when the number is even',n=>{ const z=W(n); return mod(z,2)?z+1:z+2; }],['the even number below is taken',n=>{ const z=W(n); return mod(z,2)?z-1:z-2; }],['the number is doubled to make it even',n=>2*W(n)]],
   (n,o)=>'g('+qs(n)+') = '+qs(o)+', which passes the sift');
