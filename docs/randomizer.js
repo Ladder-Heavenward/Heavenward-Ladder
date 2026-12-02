@@ -17236,7 +17236,7 @@ T('15e.swap','integrals with the bounds equal or swapped',p=>'∫ from '+p.a+' t
 TW('15e.parts','the positive part and the negative part',p=>'f(x) = x − '+HN+': find f⁺ and f⁻ at x = '+HN+' − '+p.d,(n,p)=>'f⁺ = 0, f⁻ = '+p.d,
   [['the parts are swapped',(n,p)=>'f⁺ = '+p.d+', f⁻ = 0'],['f⁻ is given with its sign',(n,p)=>'f⁺ = 0, f⁻ = −'+p.d],['both are taken as f',(n,p)=>'f⁺ = −'+p.d+', f⁻ = −'+p.d]],
   (n,o)=>'f is negative there, so '+o,()=>({d:ri(1,6)}));
-T('15e.partsint','the parts-integrable technique',p=>'∫ f⁺ = '+HN+' and ∫ f⁻ = '+p.k+' on [u, v]: find ∫ f',(n,p)=>qa(n,F(-p.k)),
+T('15e.partsint','the parts-integrable technique',p=>'∫ f⁺ = '+HN+' and ∫ f⁻ = '+p.k+' on [u, v]: find ∫ f',(n,p)=>qc(n,F(0))<0?null:qa(n,F(-p.k)), /* ∫ f⁺ is never negative */
   [['the parts are added',(n,p)=>qa(n,F(p.k))],['the difference is taken the other way',(n,p)=>qa(F(p.k),qn(n))],['only the positive part is kept',n=>n]],
   (n,o,p)=>'∫ f = ∫ f⁺ − ∫ f⁻ = '+qs(n)+' − '+p.k+' = '+qs(o),kp);
 T('15h.strip','a tagged partition and its strip sum','f(x) = '+HN+'x on [0, 2], pieces [0, 1] and [1, 2], tagged at their right ends: find the strip sum',n=>qm(F(3),n),
