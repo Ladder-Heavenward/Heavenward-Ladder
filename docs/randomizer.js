@@ -14817,7 +14817,7 @@ NL('15d.underx','take the area under y = x from x = 0 to x = '+HN,'the area-unde
 LINK({id:'15e.scale',from:'fn',to:'num',steps:()=>['15e'],poly:true,make:()=>({k:pick([2,3,-2,4]),a:ri(-1,1),w:ri(1,2)}),say:(p,nm)=>'take the area under '+(p.k<0?'−'+(-p.k):p.k)+nm+'(x) from '+qs(Q(p.a))+' to '+qs(Q(p.a+p.w)),
   act:(s,p)=>{ const v=qm(Q(p.k),areaC(PC(s),Q(p.a),Q(p.a+p.w))); return ok(v)?num(v):null; },cite:()=>'the areas-scale technique',
   slips:(s,p)=>{ const c=PC(s), A0=areaC(c,Q(p.a),Q(p.a+p.w)); return [{why:'the factor is added to the area instead of multiplying it',v:qa(A0,Q(p.k))},{why:'the ends are scaled by '+qs(Q(p.k))+' instead of the heights',v:areaC(c,Q(p.k*p.a),Q(p.k*(p.a+p.w)))}]; },
-  line:(o,p,nm)=>'area under '+(p.k<0?'−'+(-p.k):p.k)+nm+' = '+par(Q(p.k))+' · (area under '+nm+') = '+qs(o.v)});
+  line:(o,p,nm)=>'from '+qs(Q(p.a))+' to '+qs(Q(p.a+p.w))+', area under '+(p.k<0?'−'+(-p.k):p.k)+nm+' = '+par(Q(p.k))+' · (area under '+nm+') = '+qs(o.v)});
 LINK({id:'15f.avg',from:'fn',to:'num',steps:()=>['15f'],poly:true,make:()=>({a:ri(-1,1),w:pick([2,3,4])}),say:(p,nm)=>'find the average height of '+nm+' on ['+qs(Q(p.a))+', '+qs(Q(p.a+p.w))+']',
   act:(s,p)=>{ const v=qm(areaC(PC(s),Q(p.a),Q(p.a+p.w)),Q(1,p.w)); return ok(v)?num(v):null; },cite:()=>'the average-height technique',
   slips:(s,p)=>{ const c=PC(s); return [{why:'the area is not divided by the width',v:areaC(c,Q(p.a),Q(p.a+p.w))},{why:'the two end heights are averaged instead',v:qm(qa(evp(c,Q(p.a)),evp(c,Q(p.a+p.w))),Q(1,2))}]; },
