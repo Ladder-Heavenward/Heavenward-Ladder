@@ -18382,7 +18382,7 @@ SK.push({id:'f2.gapbound',area:'f2',label:'a gap bounded near a point',
 
 /* 3. a straight function and its inverse: one box for one-to-one, one for onto */
 SK.push({id:'f2.inverse',area:'f2',label:'the inverse of a straight function',
-  vals(){ const a=pk([-9,-8,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8,9]), b=ri(-12,12), c=pk([...Array(41)].map((_,i)=>i-20).filter(c=>a*c+b!==0)), f=pk(['f','g','h']); if(a*c+b===0) return null; return {a,b,c,f,ndx:1+R(2),ix:[a,b,c,f].join(',')}; },
+  vals(){ const a=pk([-9,-8,-7,-6,-5,-4,-3,-2,2,3,4,5,6,7,8,9]), b=pk([...Array(25)].map((_,i)=>i-12).filter(b=>b!==0)), c=pk([...Array(41)].map((_,i)=>i-20).filter(c=>a*c+b!==0)), f=pk(['f','g','h']); /* learner read 2026-12-02: b = 0 gave an adding row that changed nothing */ if(a*c+b===0) return null; return {a,b,c,f,ndx:1+R(2),ix:[a,b,c,f].join(',')}; },
   build(v,sl){ const o=mk(), {a,b,c,f}=v, fx=(t)=>sumT([[a,t],[b,'']]), inv=t=>'('+xm(t,b)+')/'+par(a), val=Q(sl==='sign'?c+b:c-b,a), rec=Q(1,a*c+b);
     o.g('a',f+'(x) = '+fx('x')+', at every real x'); o.g('b',sg(a)+' ≠ 0'); o.g('d',f+'(0) = '+sg(b),1); o.g('e',f+'(1) = '+sg(a+b),1);
     o.r('def',0,f+'(x) = '+fx('x')+', at every real x','given',['g:a']);
