@@ -2122,7 +2122,7 @@ K({id:'ivt',step:'12a',title:'where a root must be',make(){ const z=ri(-3,2)+pk(
   const k=Math.floor(z), right='between '+sg(k)+' and '+sg(k+1); const cells=xs.map((x,i)=>[x,Math.round(ys[i]*10)/10]); if(cells.some(p=>p[1]===0)) return null;
   const o=four(right,[k-1,k+1,k+2,k-2].filter(a=>a>=-4&&a<4).map(a=>'between '+sg(a)+' and '+sg(a+1))); if(!o) return null;
   return card(this,{ix:z+';'+c.map(v=>v.toFixed(2)).join(','),links:['12a.in-between-value'], fig:svg({x:[-4.5,4.5],y:[-4.5,4.5],xl:'x',yl:'y',parts:[{t:'dots',pts:cells.filter(p=>Math.abs(p[1])<=4.5)}],alt:'values of a continuous function at whole numbers'}),
-    ask:'Only the values at whole numbers are drawn; the function is continuous. Between which two must it cross 0 '+(z<0?'first':'')+'?', right:right, opts:o,
+    ask:'Only the values at whole numbers are drawn; the function is continuous. Between which two must it cross 0'+(z<0?' first':'')+'?', right:right, opts:o,
     why:'At '+sg(k)+' the value is '+dec(pval(c,k))+' and at '+sg(k+1)+' it is '+dec(pval(c,k+1))+': opposite signs. A continuous curve cannot skip 0 between them (in-between-value).'}); }});
 
 /* 12c: the top on a closed interval: inside or at an end */
