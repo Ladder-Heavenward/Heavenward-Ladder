@@ -2354,7 +2354,7 @@ function slopeMake(seedName){ return function(){ const S=SEEDS[seedName].make(),
       why:'The slope of √u is 1/(2√u), which grows without bound as u heads to 0: at the starting point x = '+half(S.h)+' the tangent is upright, angle π/2, with no slope at all. Everywhere else the curve is less steep.'}); }
   if(seedName==='sin'){ const ks=S.A===1?[1,0,-1,0.5,-0.5]:[2,0,-2,1,-1], k=pk(ks), xs=[]; for(let i=0;i<24;i++){ const x=i*Math.PI/12; if(Math.abs(S.d(x)-k)<1e-9) xs.push(i); }
     if(!xs.length||xs.length>2) return null; const pi=i=>{ const g=(a,b)=>b?g(b,a%b):a, d=g(i,12)||12; const p=i/d, q=12/d; return i===0?'0':(p===1?'':p)+'π'+(q===1?'':'/'+q); };
-    const right=xs.map(i=>'x = '+pi(i)).join(' and '), wr=a=>a.map(i=>'x = '+pi(i)).join(' and '), o=four(right,[wr(xs.map(i=>(i+6)%24)),wr(xs.map(i=>(i+3)%24)),wr(xs.map(i=>(24-i)%24)),wr(xs.slice(0,1)),wr([0,12])]); if(!o) return null;
+    const right=xs.map(i=>'x = '+pi(i)).join(' and '), wr=a=>[...new Set(a)].sort((u,v)=>u-v).map(i=>'x = '+pi(i)).join(' and '), o=four(right,[wr(xs.map(i=>(i+6)%24)),wr(xs.map(i=>(i+3)%24)),wr(xs.map(i=>(24-i)%24)),wr(xs.slice(0,1)),wr([0,12])]); if(!o) return null;
     return card(this,{ix:S.ix+';'+k,links:S.links.concat(['21g.slope-of-'+S.fn,'13d.slope='+half(k)]), fig:svg({x:[0,2*Math.PI],y:[-2.5,2.5],sx:Math.PI/2,sy:1,lx:Math.PI,ly:1,xl:'x',yl:'y',parts:[{t:'fn',f:S.f,from:0,to:2*Math.PI,n:200}],alt:'a sine curve'}),
       ask:'The curve '+S.s+' is drawn for 0 ≤ x < 2π. Where is its slope '+half(k)+'?', right, opts:o,
       why:'The slope of '+S.fn+' x is '+(S.fn==='sin'?'cos x':M+'sin x')+(S.A>1?', times '+S.A:'')+'. It equals '+half(k)+' at '+right+'. Where the curve itself is '+half(k)+' is a different question.'}); }
