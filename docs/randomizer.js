@@ -13340,7 +13340,7 @@ GL({id:'27l.undo3',to:'grid',steps:()=>['27l'],say:(p,nm)=>'find the undo of '+g
 GL({id:'27b.free3',to:'word',steps:()=>['27b','27e'],say:(p,nm)=>'read the rows of '+gn(nm)+' as a list of vectors: is it free?',act:s=>word(grank(s.m)===s.m.length?'free':'not free'),cite:()=>'the nonzero-det technique',
   slips:s=>{ const f=grank(s.m)===s.m.length; return [{why:f?'a 0 entry is taken as a sign that the rows are not free':'rows that are not stretches of one another are taken to be free',k:'word',s:f?'not free':'free'}]; },
   line:(o,p,nm)=>'the rows of '+gn(nm)+': '+o.s});
-const mixW=(a,b)=>'row 3 = '+[[a,'row 1'],[b,'row 2']].filter(x=>!qz(x[0])).map(([k,v],i)=>(i?(k.p<0?' − ':' + '):(k.p<0?'−':''))+(qe(qabs(k),Q(1))?'':qs(qabs(k))+'·')+v).join('');
+const mixW=(a,b)=>'row 3 = '+([[a,'row 1'],[b,'row 2']].filter(x=>!qz(x[0])).map(([k,v],i)=>(i?(k.p<0?' − ':' + '):(k.p<0?'−':''))+(qe(qabs(k),Q(1))?'':qs(qabs(k))+'·')+v).join('')||'0'); /* learner read 33nav: a zero row printed as "row 3 = " */
 const mixC=m=>{ if(m.length!==3) return null; const top=[m[0],m[1]]; if(grank(top)<2) return null; const r=grref(gT(m)); if(r.rank!==2) return null; const A=gT(top); /* solve a·u + b·v = w on two free coordinates */
   for(const [i,j] of [[0,1],[0,2],[1,2]]){ const S=[[A[i][0],A[i][1]],[A[j][0],A[j][1]]]; if(qz(gdet(S))) continue; const c=gmul(ginv(S),[[m[2][i]],[m[2][j]]]); const a=c[0][0], b=c[1][0]; if(m[2].every((x,k)=>qe(x,qa(qm(a,m[0][k]),qm(b,m[1][k]))))) return [a,b]; } return null; };
 GL({id:'27b.mixof',to:'word',steps:()=>['27b'],say:(p,nm)=>'write row 3 of '+gn(nm)+' as a mix of rows 1 and 2',act:s=>{ const c=mixC(s.m); return c?word(mixW(...c)):null; },cite:()=>'the spare-vector technique',
