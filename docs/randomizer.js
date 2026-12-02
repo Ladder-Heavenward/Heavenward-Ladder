@@ -14745,7 +14745,7 @@ LINK({id:'13k.nearby',from:'fn',to:'fn',steps:()=>['13k'],pt:true,say:(p,nm)=>'w
   act:(s,p)=>{ const v=ev(s.t,p.x), d=sl(s.t,p.x); if(!ok(v)||!ok(d)) return null; return fnv(A(M(N(d),A(X,N(qn(p.x)))),N(v))); },cite:()=>'the nearby-line-error technique',
   slips:(s,p)=>{ const v=ev(s.t,p.x), d=sl(s.t,p.x), d0=sl(s.t,Q(0)); if(!v||!d) return []; const out=[{why:'the line is put through (0, '+qs(v)+') instead of ('+qs(p.x)+', '+qs(v)+')',t:simp(A(M(N(d),X),N(v)))}]; if(d0) out.push({why:'the slope is read at 0 instead of '+qs(p.x),t:simp(A(M(N(d0),A(X,N(qn(p.x)))),N(v)))}); return out; },
   line:(o,p,nm,nx)=>'the nearby line of '+nm+' at x = '+qs(p.x)+': '+nx+'(x) = '+show(o.t)});
-LINK({id:'13l.invslope',from:'fn',to:'num',steps:()=>['13l'],pt:true,say:(p,nm,s)=>'find the slope of the inverse of '+nm+' at the point where '+nm+' sends '+qs(p.x),
+LINK({id:'13l.invslope',from:'fn',to:'num',steps:()=>['13l'],pt:true,say:(p,nm,s)=>'find the slope of the inverse of '+nm+' at the point '+nm+'('+qs(p.x)+'), where '+nm+' sends '+qs(p.x),
   act:(s,p)=>{ const d=sl(s.t,p.x); return d&&!qz(d)&&ok(qi(d))?num(qi(d)):null; },cite:()=>'the inverse-slope technique',
   slips:(s,p)=>{ const d=sl(s.t,p.x); return d&&!qz(d)?[{why:'the slope of '+'the function itself is given',v:d},{why:'the inverse’s slope is taken as minus the reciprocal',v:qn(qi(d))}]:[]; },line:(o,p,nm)=>'the slope of the inverse of '+nm+' there: 1/'+nm+'′('+qs(p.x)+') = '+qs(o.v)});
 LINK({id:'13m.newton',from:'fn',to:'num',steps:()=>['13m'],pt:true,say:(p,nm)=>'take one tangent step for '+nm+'(x) = 0 from x = '+qs(p.x),
