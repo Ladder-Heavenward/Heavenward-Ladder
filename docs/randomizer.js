@@ -16795,7 +16795,7 @@ TW('8d.ratreal','a rational names a real',HN+': name the real it stands for, as 
   [['the cut is taken to hold the number',n=>'the fractions at or below '+qs(n)],['the fractions above are taken',n=>'the fractions above '+qs(n)]],(n,o)=>qs(n)+' names the real '+o);
 TW('8d.complete','the no-holes-system technique',p=>'the list '+HN+' − 1, '+HN+' − 1/2, '+HN+' − 1/4, … is bounded above: what does having no holes give?',(n,p)=>'a least upper bound, '+qs(n),
   [['the bound is taken as a member of the list',(n,p)=>'a greatest member, '+qs(n)],['the first member is taken as the bound',(n,p)=>'a least upper bound, '+qs(qa(n,Q(-1)))]],(n,o)=>'the list '+par(n)+' − 1, '+par(n)+' − 1/2, '+par(n)+' − 1/4, … is bounded above; by no holes: '+o /* learner read 2026-12-02: the line named no list */);
-TW('8d.noholes','the no-holes-system technique',p=>'between '+HN+' and '+HN+' + 1/'+m(p.k)+', name a number the system has',(n,p)=>qs(qa(n,Q(1,2*p.k))),
+TW('8d.noholes','the no-holes-system technique',p=>'between '+HN+' and '+HN+' + 1/'+m(p.k)+', name the number halfway, which the system has', /* learner read 2026-12-02: any number between was right, so an upstream slip landed inside the gap (26a card 86) */(n,p)=>qs(qa(n,Q(1,2*p.k))),
   [['an end is named, which is not between',(n,p)=>qs(n)],['the gap is taken as a hole with nothing in it',()=> 'none']],(n,o,p)=>'between '+qs(n)+' and '+qs(qa(n,Q(1,p.k)))+': '+o,kp);
 
 for(let i=L0;i<L.length;i++){ const l=L[i]; ['act','slips','make','say','line','cite'].forEach(k=>{ const f=l[k]; if(typeof f!=='function') return; l[k]=function(){ try{ const r=f.apply(this,arguments);
@@ -19486,7 +19486,7 @@ NL({id:'28l.rim',from:'num',to:'word',steps:()=>['28l'],make:()=>({i:rnd(3)}),sa
 NL({id:'21n.arch',from:'num',to:'num',steps:()=>['21n'],make:()=>({m:2+rnd(3)}),say:(p,nm)=>'find the area under one arch of y = '+nm+' sin '+p.m+'x, from 0 to π/'+p.m,
   act:(s,p)=>s.v.p>0?num(qm(s.v,Q(2,p.m))):null, cite:()=>'the wave-totals technique',
   slips:(s,p)=>[{why:'the cosine is taken to run from 1 to 0, not to −1',v:qm(s.v,Q(1,p.m))},{why:'the inner slope multiplies instead of dividing',v:qm(s.v,Q(2*p.m))},{why:'the arch is taken twice as wide',v:qm(s.v,Q(4,p.m))}],
-  line:(o,p,nm)=>'the area under one arch: '+qs(o.v)});
+  line:(o,p,nm)=>'the area under one arch of sin '+p.m+'x, times the number in hand: '+qs(o.v)}); /* learner read 2026-12-02: the line hid the 2x or 3x, so a bad line could not be checked (26b card 39) */
 const OVPI=v=>v.q===1?qs(v)+'/π':qs(Q(v.p))+'/('+v.q+'π)' /* learner read 2026-12-02: 273/2/π read as two slashes; now 273/(2π) */;
 NL({id:'21n.archavg',from:'num',to:'word',steps:()=>['21n'],say:(p,nm)=>'find the average height of y = '+nm+' sin x over one arch, from 0 to π',
   act:s=>s.v.p>0?word(OVPI(qm(Q(2),s.v))):null, cite:()=>'the wave-totals technique',
