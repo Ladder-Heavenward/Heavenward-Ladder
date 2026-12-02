@@ -31799,13 +31799,13 @@ const RAT=[[Q(3,2),'a fifth, 3/2'],[Q(4,3),'a fourth, 4/3'],[Q(5,4),'a major thi
 NL('49b.doubling',['49b'],'the doubling technique',(p,nm)=>'a language tells its sounds apart by '+nm+' yes-or-no questions; at most how many sounds can it hold apart?',
   v=>{ const n=W(v); return n!==null&&n>=1&&n<=10?2**n:null; },v=>{ const n=W(v); return n===null||n<1?[]:[['the questions are doubled, not the sounds',2*n],['the questions are squared',n*n],['one is taken off for the empty answer',2**n-1]]; },
   (a,o)=>'each question doubles the count: 2 multiplied '+qs(a)+' times, '+qs(o));
-NL('49q.place',['49q'],'the commonest-words law',(p,nm)=>'in a long text the commonest word comes '+p.F+' times; about how often does the word in place '+nm+' come?',
+NL('49q.place',['49q'],'the one-over-place technique',(p,nm)=>'in a long text the commonest word comes '+p.F+' times; about how often does the word in place '+nm+' come?',
   (v,p)=>{ const n=W(v); return n!==null&&n>=1&&n<=1000?Q(p.F,n):null; },(v,p)=>{ const n=W(v); return n===null?[]:[['the place is taken from the count',p.F-n],['the count is divided by the place squared',Q(p.F,n*n)],['the place is multiplied in',p.F*n]]; },
   (a,o,p)=>p.F+' × 1/'+qs(a)+' = '+qs(o),()=>({F:pick([1200,2400,3600,6000])}));
 NL('50b.stack',['50b'],'the stacking technique',(p,nm)=>'lay a gap of ratio '+nm+' end to end with '+p.t+'; give the ratio of the whole',
   (v,p)=>pos(v,4)?qm(v,p.r):null,(v,p)=>[['the ratios are added',qa(v,p.r)],['the second gap is taken off, not laid on',qm(v,qi(p.r))]],
   (a,o,p)=>qs(a)+' × '+qs(p.r)+' = '+qs(o),()=>{ const [r,t]=pick(RAT); return {r,t}; });
-NL('50b.fold',['50b'],'the octave law',(p,nm)=>'fold the gap of ratio '+nm+' into one octave, between 1 and 2, by halving or doubling',
+NL('50b.fold',['50b'],'the folding technique',(p,nm)=>'fold the gap of ratio '+nm+' into one octave, between 1 and 2, by halving or doubling',
   v=>{ if(!(v.p>0&&v.q<=64&&v.p<=64*v.q)) return null; let r=v; let k=0; while(r.p>2*r.q&&k<12){ r=qm(r,Q(1,2)); k++; } while(r.p<r.q&&k<12){ r=qm(r,Q(2)); k++; } return r; },
   v=>{ if(!(v.p>0)) return []; return [['it is halved once only',qm(v,Q(1,2))],['it is doubled once only',qm(v,Q(2))]]; },
   (a,o)=>qs(a)+' halved or doubled until it lies from 1 to 2: '+qs(o));
@@ -31838,38 +31838,38 @@ NL('50z.lean',['50z'],'the lean technique',(p,nm)=>'a word has two senses, weigh
   (v,p)=>v.p>0&&v.p<v.q?[['the weights are multiplied and not scaled back to 1',qm(v,Q(p.a))],['the starting weight is left out',Q(p.a,p.a+p.b)]]:[],
   (a,o,p)=>qs(a)+' × '+p.a+' against '+qs(sub(one,a))+' × '+p.b+', scaled to add to 1: '+qs(o),()=>({a:pick([1,2,3]),b:pick([2,3,4,5])}));
 /* links for the rung 49-50 call backs and annexes (spliced into chains4950.js before its closing line) */
-NL('49·eng.cuts',['49·eng'],'the cut count',(p,nm)=>'a run of '+nm+' sounds has a place between each two, each cut or not; how many ways are there to cut it into words?',
+NL('49·eng.cuts',['49·eng'],'the cutting technique',(p,nm)=>'a run of '+nm+' sounds has a place between each two, each cut or not; how many ways are there to cut it into words?',
   v=>{ const n=W(v); return n!==null&&n>=2&&n<=14?2**(n-1):null; },v=>{ const n=W(v); return n===null||n<2?[]:[['the places are taken to be as many as the sounds',2**n],['the places are counted, not the cuts',n-1],['each place is counted twice and added',2*(n-1)]]; },
   (a,o)=>qs(a)+' sounds, '+(W(a)-1)+(W(a)===2?' place':' places')+', 2 to the '+(W(a)-1)+': '+qs(o));
-NL('49·phys.peak',['49·phys'],'the closed-pipe rule',(p,nm)=>'a pipe closed at one end, '+p.L+' cm long, with sound at 350 m/s; give its peak number '+nm+' in Hz',
+NL('49·phys.peak',['49·phys'],'the closed-pipe technique',(p,nm)=>'a pipe closed at one end, '+p.L+' cm long, with sound at 350 m/s; give its peak number '+nm+' in Hz',
   (v,p)=>{ const k=W(v); return k!==null&&k>=1&&k<=5?qm(Q(2*k-1),p.b):null; },(v,p)=>{ const k=W(v); return k===null||k<1?[]:[['every multiple is taken, not only the odd ones',qm(Q(k),p.b)],['the even multiple is taken',qm(Q(2*k),p.b)]]; },
   (a,o,p)=>'(2 × '+qs(a)+' − 1) × 350 / (4 × '+p.L+'/100) = '+qs(o),()=>pick([{L:'14',b:Q(625)},{L:'17.5',b:Q(500)},{L:'25',b:Q(350)},{L:'35',b:Q(250)}]));
-NL('49·stat.marks',['49·stat'],'the −log₂ p length',(p,nm)=>'a word is said with chance '+nm+'; how many marks of 0 and 1 is it best given?',
+NL('49·stat.marks',['49·stat'],'the mark-length technique',(p,nm)=>'a word is said with chance '+nm+'; how many marks of 0 and 1 is it best given?',
   v=>{ if(v.p!==1||v.q<2||v.q>1024||(v.q&(v.q-1))) return null; return v2(v.q); },v=>{ if(v.p!==1||v.q<2||(v.q&(v.q-1))) return []; return [['the chance is turned over, not logged',v.q],['one mark too many is given',v2(v.q)+1]]; },
   (a,o)=>'−log₂ '+qs(a)+' = '+qs(o));
-NL('49·time.shared',['49·time'],'the shared-share rule',(p,nm)=>'each of two languages keeps a share '+qs(p.r)+' of a word list every thousand years; they split '+nm+' thousand years ago; what share do they still hold in common?',
+NL('49·time.shared',['49·time'],'the shared-share technique',(p,nm)=>'each of two languages keeps a share '+qs(p.r)+' of a word list every thousand years; they split '+nm+' thousand years ago; what share do they still hold in common?',
   (v,p)=>{ const t=W(v); if(t===null||t<1||t>2) return null; let r=one; for(let i=0;i<2*t;i++) r=qm(r,p.r); return r; },
   (v,p)=>{ const t=W(v); if(t===null||t<1||t>2) return []; let r=one; for(let i=0;i<t;i++) r=qm(r,p.r); return [['one language’s loss only is counted',r],['the share is multiplied by the time',qm(p.r,Q(2*t))]]; },
   (a,o,p)=>qs(p.r)+' to the power 2 × '+qs(a)+' = '+qs(o),()=>({r:pick([Q(9,10),Q(4,5)])}));
-NL('49·comp.cols',['49·comp'],'the grid-size count',(p,nm)=>'a machine knows '+p.V+' words and looks back '+nm+' words; how many columns does its chance grid need?',
+NL('49·comp.cols',['49·comp'],'the grid-size technique',(p,nm)=>'a machine knows '+p.V+' words and looks back '+nm+' words; how many columns does its chance grid need?',
   (v,p)=>{ const n=W(v); return n!==null&&n>=1&&n<=4&&p.V**n<=99999?p.V**n:null; },(v,p)=>{ const n=W(v); return n===null||n<1?[]:[['the words are multiplied by the look-back',p.V*n],['the look-back is added',p.V+n]]; },
   (a,o,p)=>p.V+' to the power '+qs(a)+' = '+qs(o),()=>({V:pick([10,20,26])}));
-NL('50·eng.octfret',['50·eng'],'the fret rule',(p,nm)=>'a string of '+p.L+' mm; fret 12 × '+nm+' cuts off how many mm from the nut?',
+NL('50·eng.octfret',['50·eng'],'the fret technique',(p,nm)=>'a string of '+p.L+' mm; fret 12 × '+nm+' cuts off how many mm from the nut?',
   (v,p)=>{ const k=W(v); return k!==null&&k>=1&&k<=4?qm(Q(p.L),sub(one,Q(1,2**k))):null; },(v,p)=>{ const k=W(v); return k===null||k<1?[]:[['the sounding length is given, not what is cut off',Q(p.L,2**k)],['each octave is taken as half the string',k<=2?qm(Q(p.L),Q(k,2)):null]]; },
   (a,o,p)=>p.L+' × (1 − 1/2 to the '+qs(a)+') = '+qs(o),()=>({L:pick([600,640,650])}));
-NL('50·time.year',['50·time'],'the leap rule',(p,nm)=>'a calendar adds '+nm+' of a leap day a year on average; how long is its average year in days?',
+NL('50·time.year',['50·time'],'the leap-day technique',(p,nm)=>'a calendar adds '+nm+' of a leap day a year on average; how long is its average year in days?',
   v=>v.p>0&&v.p<v.q&&v.q<=400?qa(Q(365),v):null,v=>v.p>0&&v.p<v.q?[['a whole leap day is added every year',366],['the share is multiplied in, not added',qm(Q(365),v)]]:[],
   (a,o)=>'365 + '+qs(a)+' = '+qs(o));
-NL('50·bio.surprise',['50·bio'],'the surprise measure',(p,nm)=>'a listener gave the next note chance '+nm+'; what is its surprise?',
+NL('50·bio.surprise',['50·bio'],'the surprise technique',(p,nm)=>'a listener gave the next note chance '+nm+'; what is its surprise?',
   v=>{ if(v.p!==1||v.q<1||v.q>1024||(v.q&(v.q-1))) return null; return v2(v.q); },v=>{ if(v.p!==1||v.q<2||(v.q&(v.q-1))) return []; return [['the chance itself is taken as the surprise',v],['the chance is turned over, not logged',v.q]]; },
   (a,o)=>'−log₂ '+qs(a)+' = '+qs(o));
-NL('50·cb43.flip',['50·cb43'],'the flip about n',(p,nm)=>'on the clock of twelve, flip about hour '+p.n+', sending h to '+p.n+' − h; where does hour '+nm+' go?',
+NL('50·cb43.flip',['50·cb43'],'the flip-about-n technique',(p,nm)=>'on the clock of twelve, flip about hour '+p.n+', sending h to '+p.n+' − h; where does hour '+nm+' go?',
   (v,p)=>{ const h=W(v); return h!==null&&h>=0&&h<12?md(p.n-h,12):null; },(v,p)=>{ const h=W(v); return h===null||h<0||h>=12?[]:[['it is slid, not flipped',md(h+p.n,12)||null],['the flip is about 0',md(-h,12)||null]]; },
   (a,o,p)=>p.n+' − '+qs(a)+' on the clock: '+qs(o),()=>({n:pick([2,5,7])}));
-NL('50·cb21.beats',['50·cb21'],'the swell of two near notes',(p,nm)=>'notes at '+p.f+' and '+nm+' sound together; how many times a second does the sound swell?',
+NL('50·cb21.beats',['50·cb21'],'the beating technique',(p,nm)=>'notes at '+p.f+' and '+nm+' sound together; how many times a second does the sound swell?',
   (v,p)=>{ const g=W(v); return g!==null&&g!==p.f&&Math.abs(g-p.f)<=12?Math.abs(g-p.f):null; },(v,p)=>{ const g=W(v); return g===null?[]:[['half the gap is taken',Q(Math.abs(g-p.f),2)],['the halfway note is taken',Q(g+p.f,2)]]; },
   (a,o,p)=>'|'+qs(a)+' − '+p.f+'| = '+qs(o),()=>({f:pick([220,440,330])}));
-NL('50·cb3.next',['50·cb3'],'the round’s next',(p,nm)=>'a round has '+p.n+' lines, the last going back to the first; what line comes after line '+nm+'?',
+NL('50·cb3.next',['50·cb3'],'the round-song technique',(p,nm)=>'a round has '+p.n+' lines, the last going back to the first; what line comes after line '+nm+'?',
   (v,p)=>{ const k=W(v); return k!==null&&k>=1&&k<=p.n?(k===p.n?1:k+1):null; },(v,p)=>{ const k=W(v); return k===null||k<1||k>p.n?[]:[['the round is taken to end',k===p.n?p.n+1:null],['the line is its own next',k]]; },
   (a,o,p)=>'line '+qs(a)+' of '+p.n+': next is '+qs(o),()=>({n:pick([3,4,6])}));
 })();
