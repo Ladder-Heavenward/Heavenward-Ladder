@@ -12530,7 +12530,7 @@ function deal0(P,want,terms){ if(!L.__ahead){ L.__ahead=1; L.forEach(l=>{ const 
   const sizeOk=sd=>!terms||sizeOf(sd.val)===null||sizeOf(sd.val)===terms;
   /* the links that take the value in hand and can still end the chain in `left` more links */
   const cands=(cur,sd,prev,left)=>{ const out=[];
-    for(const l of open){ if(l.from!==cur.k||(needA&&!isA(l))) continue; if(!can(l.to,left)||(prev&&l.id===prev.id&&l.from===l.to&&l.id!=='13d.slope')||(l.poly&&!toPoly(cur.t))) continue;
+    for(const l of open){ if(l.from!==cur.k||(needA&&!isA(l))||(sd.only&&l.from==='fn'&&!sd.only.includes(l.id))) continue; if(!can(l.to,left)||(prev&&l.id===prev.id&&l.from===l.to&&l.id!=='13d.slope')||(l.poly&&!toPoly(cur.t))) continue;
       let p=null, o=null; try{ p=l.make?l.make(cur):{}; if(p===null) continue;
         if(l.pt){ for(const x of shuffle((sd.pts||[0,1,-1,2]).slice())){ p.x=Q(x); o=norm(l.act(cur,p)); if(o&&KIND[o.k]&&KIND[o.k].ok(o)) break; o=null; } }
         else { o=norm(l.act(cur,p)); if(o&&!(KIND[o.k]&&KIND[o.k].ok(o))) o=null; }
@@ -13204,7 +13204,7 @@ SEEDS.push({id:'9f.bkformulas',step:'9f',kind:'fn',label:'sums and composites of
   const sq=u=>P(u,Q(1,2)), rx=A(N(r*r),M(N(-1),P(X,2)));
   if(k===0) t=sq(rx); else if(k===1) t=A(sq(rx),sq(A(P(X,2),N(-r*r)))); else if(k===2){ if(a===b||a===-b) return null; t=A(P(lin(1,-a),-1),P(lin(1,-b),-1)); }
   else if(k===3){ if(a===b) return null; t=A(sq(lin(-1,a)),sq(lin(1,-b))); } else { const PR=[[5,4],[5,3],[13,12],[13,5],[10,8],[10,6],[5,5],[5,7]], [R,c]=F__?PR[F__[4]]:pick1(PR); t=sq(A(N(c),M(N(-1),sq(A(N(R*R),M(N(-1),P(X,2))))))); }
-  return {val:fnv(t),ix:k+':'+r+','+a+','+b,pts:[0,1]}; }});
+  return {val:fnv(t),ix:k+':'+r+','+a+','+b,pts:[0,1],only:k===1?['9f.natdomain']:undefined}; }}); /* learner read 2026-12-02: √(r² − x²) + √(x² − r²) is named only at ±r, so it has no slope there: it feeds the natural-domain link alone */
 L.push({id:'9f.natdomain',from:'fn',to:'word',steps:()=>['9f'],say:(p,nm)=>'find the natural domain of '+nm+': every x where it is named',
   act:s=>{ const S=domSet(s.t); if(!S) return null; const w=setText(S); return w==='every real x'||w.length>44?null:word(w); }, cite:()=>'the composite-domain technique',
   slips:s=>{ const S=domSet(s.t); if(!S) return []; const r=setText(S), out=[]; const t2=domSet(s.t,true); if(t2) out.push({why:'the ends are left out, as if a root needed what is above 0',k:'word',s:setText(t2)});
