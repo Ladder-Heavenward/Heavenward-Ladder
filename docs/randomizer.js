@@ -23711,7 +23711,7 @@ map('19·comp.places',[
  ['merge',Y({af:['read'],u:'places',out:'places',kd:'x',k:2,
    ask:()=>'a second birder makes as many changes on her own copy, then the copies merge: how many places at most?',lab:()=>'places after the merge',
    w:[['the moves are halved as if shared','two copies are merged: halve the places'],['2 places are added','two copies are merged: add 2']]},SCL)],
- ['swaps',Y({af:['read','m:places.merge'],u:'places',out:'swaps',kd:'d',k:2,
+ ['swaps',Y({af:['read','m:places.merge'],u:'places',out:'swaps',kd:'d',k:(S,p,q)=>num(q.v)%2===0?2:null, /* an odd count of places would give half a swap */
    ask:()=>'each swap of neighbours moves two sightings one place each: at most how many swaps?',lab:()=>'swaps at most',
    w:[['the places are doubled','each swap moves two sightings: double the places'],null],xs:(S,p,q)=>[['each swap is taken to move one sighting',q.v,'each swap moves two sightings: one swap a place']]},QTY)],
  ['time',Y({af:['m:places.swaps'],u:'swaps',out:'microseconds',kd:'x',k:()=>pick([2,3,5]),
