@@ -15207,7 +15207,7 @@ const rperm=()=>{ const p=[1,2,3,4]; for(let i=3;i>0;i--){ const j=rnd(i+1); [p[
 gl('19b.power','perm','perm',{mk:()=>({k:pick([2,3])}),say:(p,s,nm)=>'do the shuffle '+nm+' '+(p.k===2?'twice':'three times')+' in a row',f:(s,p)=>{ let q=s.slice(); for(let i=1;i<p.k;i++) q=pc(s,q); return q; },
   w:(s,p)=>{ let q=s.slice(); for(let i=2;i<p.k;i++) q=pc(s,q); return [['the shuffle is done one time too few',q]]; },cite:'the powers technique',ln:(s,p,r,nm,nx)=>nx+' = '+nm+(p.k===2?'²':'³')+', '+nm+' done '+(p.k===2?'twice':'three times')+': '+r});
 gl('19c.undress','perm','perm',{mk:()=>({t:rperm()}),say:(p,s,nm)=>'undo the move “'+nm+', then t”, where t is the shuffle '+pshow(p.t),f:(s,p)=>pc(pinv(s),pinv(p.t)),
-  w:(s,p)=>[['the two undos are done in the same order, not reversed',pc(pinv(p.t),pinv(s))]],cite:'the undress-in-reverse technique',ln:(s,p,r,nm,nx)=>nx+', the undo of '+nm+' then t: '+nm+'⁻¹t⁻¹ = '+r});
+  w:(s,p)=>[['the two undos are done in the same order, not reversed',pc(pinv(p.t),pinv(s))]],cite:'the undress-in-reverse technique',ln:(s,p,r,nm,nx)=>nx+', the undo of '+nm+' then t, with t = '+pshow(p.t)+': '+nm+'⁻¹t⁻¹ = '+r});
 gl('19d.copies','perm','num',{say:(p,s,nm)=>'count the copies of the part-group made by '+nm+' that fill the 24 shuffles of 1 to 4',f:s=>Q(24/pord(s)),
   w:s=>[['the order of the shuffle is given in place of 24 divided by it',Q(pord(s))]],cite:'the part-divides-whole technique',ln:(s,p,r,nm)=>'copies of the part-group of '+nm+', order '+pord(s)+': 24/'+pord(s)+' = '+r});
 nl('19e.half',{say:(p,x,nm)=>'count the even shuffles of '+nm+' things',f:x=>{ const n=wh(x); return n!==null&&n>=2&&n<=7?Q(fact(n)/2):null; },
@@ -15215,7 +15215,7 @@ nl('19e.half',{say:(p,x,nm)=>'count the even shuffles of '+nm+' things',f:x=>{ c
 nl('19f.sym',{say:(p,x,nm)=>'count the symmetries of a regular polygon with '+nm+' corners',f:x=>{ const n=wh(x); return n!==null&&n>=3&&n<=30?Q(2*n):null; },
   w:x=>[['only the turns are counted, not the flips',x],wh(x)<=6?['every shuffle of the corners is counted',Q(fact(wh(x)))]:null],cite:'the place-then-count technique',ln:(x,p,r)=>'the symmetries of a regular '+qs(x)+'-gon: 2 · '+qs(x)+' = '+r});
 gl('19·crypt.machine','perm','perm',{say:(p,s,nm)=>'wire the rotor '+nm+' through the turn-back R: 1↔2, 3↔4, and back through '+nm+'; find the machine’s shuffle',
-  f:s=>pc(pinv(s),pc([2,1,4,3],s)),w:s=>[['the wiring is passed the wrong way round, rotor then undo',pc(s,pc([2,1,4,3],pinv(s)))]],cite:'the through-and-back technique',ln:(s,p,r,nm,nx)=>nx+', the machine’s shuffle '+nm+'⁻¹R'+nm+': '+r});
+  f:s=>pc(pinv(s),pc([2,1,4,3],s)),w:s=>[['the wiring is passed the wrong way round, rotor then undo',pc(s,pc([2,1,4,3],pinv(s)))]],cite:'the through-and-back technique',ln:(s,p,r,nm,nx)=>nx+', the machine’s shuffle '+nm+'⁻¹R'+nm+', with R: 1↔2, 3↔4: '+r});
 nl('19·chem.class',{mk:()=>({k:pick([2,3,4,6])}),say:(p,x,nm)=>'a molecule has '+nm+' symmetry moves, and '+p.k+' of them keep one placement; find the size of its class',
   f:(x,p)=>{ const n=wh(x); return n!==null&&n>p.k&&n<=120&&n%p.k===0?Q(n/p.k):null; },w:(x,p)=>[['the moves are multiplied by the keepers instead of divided',qm(x,Q(p.k))]],cite:'the class-times-keepers technique',ln:(x,p,r)=>'the size of the class: '+par(x)+'/'+p.k+' = '+r});
 nl('19·bio.coins',{mk:()=>({m:rint(1,3),c:rint(2,6)}),say:(p,x,nm)=>'a drop of '+nm+' units is banked in steps of at most '+p.m+' coins worth '+p.c+' each; find the fewest steps',
@@ -17229,7 +17229,7 @@ T('15a.upper','the lower sum and the upper sum',p=>'f(x) = x on [0, '+HN+'], cut
   (n,o,p)=>'f(x) = x on [0, '+qs(n)+'], boxes of width '+qs(qm(n,Q(1,p.k)))+' with heights at the right ends: '+qs(o),()=>({k:ri(2,6)}));
 T('15c.lowerint','the lower integral and the upper integral','find the lower integral of f(x) = x on [0, '+HN+']',n=>n.p>0?half(sq(n)):null,
   [['the square is not halved',n=>sq(n)],['the length is given',n=>n],['one lower sum is given, not their sup',n=>qm(sq(n),Q(1,4))]],
-  (n,o)=>'the lower sums rise to '+qs(o));
+  (n,o)=>'for f(x) = x on [0, '+qs(n)+'], the lower sums rise to '+qs(o));
 T('15e.swap','integrals with the bounds equal or swapped',p=>'∫ from '+p.a+' to '+HN+' of 2x dx is c: find ∫ from '+HN+' to '+p.a+' of 2x dx',(n,p)=>qa(F(p.a*p.a),qn(sq(n))),
   [['the sign is not turned',(n,p)=>qa(sq(n),F(-p.a*p.a))],['swapping is taken to give 0',(n,p)=>qe(sq(n),F(p.a*p.a))?null:0],['the bounds are added',(n,p)=>qa(sq(n),F(p.a*p.a))]],
   (n,o,p)=>'swapping turns the sign: '+p.a*p.a+' − '+par(sq(n))+' = '+qs(o),()=>({a:ri(1,6)}));
