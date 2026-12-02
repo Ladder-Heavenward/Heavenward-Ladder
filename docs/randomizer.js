@@ -13331,7 +13331,7 @@ GL({id:'27l.reach',to:'word',steps:()=>['27l'],say:(p,nm)=>'with right sides yâ‚
 const lowW=(m,skip)=>{ const lead=r=>r.findIndex(x=>!qz(x)); const L1=m.map(lead); for(let i=0;i<m.length;i++){ const c=L1[i]; if(c<0) continue;
     if(skip!=='stretch'&&!qe(m[i][c],Q(1))) return 'not yet: a stretch of row '+(i+1)+' is still to do'; if(skip!=='swap'&&i>0&&L1[i-1]>=0&&c<L1[i-1]) return 'not yet: a swap of rows is still to do';
     if(skip!=='clear'&&m.some((r,j)=>j!==i&&!qz(r[c]))) return 'not yet: a clearing above or below a lead is still to do'; } return 'in lowest terms'; };
-GL({id:'27l.islowest',to:'word',steps:()=>['27l'],say:(p,nm)=>'say whether '+gn(nm)+' is in lowest terms, and if not, which move is still to do',act:s=>word(lowW(s.m)),cite:()=>'the grid-lowest-terms technique',
+GL({id:'27l.islowest',to:'word',steps:()=>['27l'],say:(p,nm)=>'say whether '+gn(nm)+' is in lowest terms, and if not, which move is still to do',act:s=>{ const R=lowW(s.m), k=R.includes('stretch')?'stretch':R.includes('swap')?'swap':R.includes('clear')?'clear':''; return k&&lowW(s.m,k)!=='in lowest terms'?null:word(R); },cite:()=>'the grid-lowest-terms technique',
   slips:s=>{ const R=lowW(s.m); return [['stretch','a lead other than 1 is let pass'],['swap','a lead to the left of the lead above it is let pass'],['clear','an entry beside a lead in its column is let pass']].map(([k,why])=>({why,k:'word',s:lowW(s.m,k)})).filter(w=>w.s!==R); },
   line:(o,p,nm)=>gn(nm)+': '+o.s});
 GL({id:'27l.undo3',to:'grid',steps:()=>['27l'],say:(p,nm)=>'find the undo of '+gn(nm)+' by row moves on ['+gn(nm)+' | I]',act:s=>{ if(!gsq(s.m)||s.m.length<3) return null; const v=ginv(s.m); return v?{k:'grid',m:v}:null; },cite:()=>'the undo-by-rows technique',
