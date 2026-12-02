@@ -21397,8 +21397,8 @@ law('30·nav.fix','a fix that loses trust',()=>{ const a=ri(1,3)*2, b=ri(1,3)*2;
   f:'S',x:'t',xu:'minutes',yu:'square metres',rate:'square metres a minute',area:null,pts:[1,2,3,4]}; },
   [Cu(X({u:'yu',k:()=>pick([4,6,12]),f:(S,p,q)=>qm(qm(q.v,p.k),qi(qa(q.v,p.k))),ex:(S,p,q)=>'1/(1/'+par(q.v)+' + 1/'+p.K+')',ask:(S,p)=>'a fresh fix with spread '+p.K+' square metres comes in: what is the spread of the best combination?',ln:()=>'spread of the best fix',
     xs:(S,p,q)=>[{why:'the spreads are added',v:qa(q.v,p.k)},{why:'the spreads are averaged',v:qm(qa(q.v,p.k),Q(1,2))},{why:'the old spread is dropped for the new one',v:p.k}]},own('30·nav','the trusts-add technique')))]);
-law('30·logi.groups','seats and travellers in groups',()=>{ const a=ri(2,6); return {c:[a,Q(1,10)],story:'Single travellers on a route out of '+at()+' leave a spread of W(n) = n/10 + '+a+' seats in the count that show, for n tickets sold.',f:'W',x:'n',xu:'tickets',yu:'seats',rate:'seats per ticket',area:null,pts:[50,100,150,200,250,300]}; },
-  [Tm(X({u:'yu',k:2,ask:()=>'they now travel in groups of 4 that show together: what is the spread?',ln:()=>'spread for groups',w:['the spread is halved','2 is added'],xs:(S,p,q)=>[{why:'the spread is multiplied by 4 instead of √4',v:qm(q.v,Q(4))}]},own('30·logi','the groups-widen technique')))]);
+law('30·logi.groups','seats and travellers in groups',()=>{ const a=ri(2,6); return {c:[a,Q(1,10)],story:'Single travellers on a route out of '+at()+' leave a spread width of W(n) = n/10 + '+a+' seats in the count that show, for n tickets sold.',f:'W',x:'n',xu:'tickets',yu:'seats',rate:'seats per ticket',area:null,pts:[50,100,150,200,250,300]}; },
+  [Tm(X({u:'yu',k:2,ask:()=>'they now travel in groups of 4 that show together: what is the spread width?',ln:()=>'spread width for groups',w:['the spread width is halved','2 is added'],xs:(S,p,q)=>[{why:'the spread width is multiplied by 4 instead of √4',v:qm(q.v,Q(4))}]},own('30·logi','the groups-widen technique')))]);
 
 /* ---------- floor 6 ---------- */
 law('31·logi.wait','a queue at one counter',()=>{ const mu=pick([10,12,20]); return {c:[2,Q(1,2)],mu,story:'At a post office in '+at()+', people come at λ(h) = h/2 + 2 a minute, h hours after opening; one counter serves '+mu+' a minute.',f:'λ',x:'h',xu:'hours',yu:'people a minute',rate:'people a minute, per hour',area:null,pts:[2,4,6,8,10]}; },
@@ -25212,26 +25212,26 @@ Z(L,Cu(X({u:'of the weight',out:'metres east',k:()=>pick([10,20,40]),f:(S,p,q)=>
 /* ---------- 30·logi.groups: seats and travellers; more tickets, seats held back, seats to sell, takings ---------- */
 { const L='30·logi.groups', GW='the groups-widen technique';
 map(L,[
- ['more',{u:'seats',out:'seats',st:'30·logi',cite:'the one-more-ticket technique',mk:()=>({d:pick([20,50,100])}),
-   ask:(S,p)=>p.d+' more tickets are sold: what is the spread of seats now?',
-   f:(v,S,p)=>qa(v,qm(cq(S.c[1]),R(p.d))),ex:(V,S,p)=>V+' + '+qs(cq(S.c[1]))+' · '+p.d,ln:'spread with more tickets',
-   w:[['the tickets are added as seats',(S,p)=>'add the '+p.d+' tickets to the spread',(v,S,p)=>add(v,p.d)],
-      ['the new tickets are taken alone',(S,p)=>'find the spread of the '+p.d+' new tickets alone',(v,S,p)=>qm(cq(S.c[1]),R(p.d))]]}],
+ ['more',{u:'seats',out:'seats',st:'30·logi',cite:'substitution',mk:()=>({d:pick([20,50,100])}),
+   ask:(S,p)=>p.d+' more tickets are sold: by the law, what is the spread width of seats now?',
+   f:(v,S,p)=>qa(v,qm(cq(S.c[1]),R(p.d))),ex:(V,S,p)=>V+' + '+qs(cq(S.c[1]))+' · '+p.d,ln:'spread width with more tickets',
+   w:[['the tickets are added as seats',(S,p)=>'add the '+p.d+' tickets to the spread width',(v,S,p)=>add(v,p.d)],
+      ['the new tickets are taken alone',(S,p)=>'find the spread width of the '+p.d+' new tickets alone',(v,S,p)=>qm(cq(S.c[1]),R(p.d))]]}],
  ['hold',{after:['read','more'],u:'seats',out:'seats held back',st:'30·logi',cite:GW,
-   ask:()=>'the planner holds back two spreads of seats for no-shows that do turn up: how many seats?',
+   ask:()=>'the planner holds back two spread widths of seats for no-shows that do turn up: how many seats?',
    f:v=>mul(v,2),ex:V=>'2 · '+V,ln:'seats held back',
-   w:[['one spread is held back','hold back one spread of seats',v=>v],
-      ['the spread is halved','hold back half a spread',v=>dv(v,2)]]}],
+   w:[['one spread width is held back','hold back one spread width of seats',v=>v],
+      ['the spread width is halved','hold back half a spread width',v=>dv(v,2)]]}],
  ['sell',{after:['hold'],u:'seats held back',out:'seats to sell',st:'5j',cite:LESS.cite,mk:()=>({k:pick([80,100,120])}),
    ask:(S,p)=>'the coach has '+p.k+' seats: how many are left to sell?',
    f:(v,S,p)=>qa(R(p.k),qn(v)),ex:(V,S,p)=>p.k+' − '+V,ln:'seats to sell',
    w:[['the subtraction is turned round',(S,p)=>'take the '+p.k+' seats from the seats held back',(v,S,p)=>sub(v,p.k)],
       ['the seats held back are added',(S,p)=>'add the seats held back to the '+p.k,(v,S,p)=>add(v,p.k)]]}],
  ['sellone',{after:['read','more'],u:'seats',out:'seats to sell',st:'30·logi',cite:GW,mk:()=>({k:pick([80,100,120])}),
-   ask:(S,p)=>'the coach has '+p.k+' seats and two spreads are held back: how many are left to sell?',
+   ask:(S,p)=>'the coach has '+p.k+' seats and two spread widths are held back: how many are left to sell?',
    f:(v,S,p)=>qa(R(p.k),qn(mul(v,2))),ex:(V,S,p)=>p.k+' − 2 · '+V,ln:'seats to sell',
-   w:[['one spread is held back',(S,p)=>'take one spread from the '+p.k+' seats',(v,S,p)=>qa(R(p.k),qn(v))],
-      ['the seats held back are added',(S,p)=>'add two spreads to the '+p.k+' seats',(v,S,p)=>add(mul(v,2),p.k)]]}]]);
+   w:[['one spread width is held back',(S,p)=>'take one spread width from the '+p.k+' seats',(v,S,p)=>qa(R(p.k),qn(v))],
+      ['the seats held back are added',(S,p)=>'add two spread widths to the '+p.k+' seats',(v,S,p)=>add(mul(v,2),p.k)]]}]]);
 Z(L,Tm(X({u:'seats to sell',out:'dollars',k:()=>pick([20,25,40]),ask:(S,p)=>'each seat sells for '+p.K+' dollars: what are the takings if they all sell?',ln:()=>'takings'},MQ)));
 }
 /* ---------- 31·logi.wait: a queue at one counter; later in the day, how busy, people in line, room in the hall ---------- */
