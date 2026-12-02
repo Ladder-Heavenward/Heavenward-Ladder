@@ -2103,12 +2103,12 @@ K({id:'breaks',step:'11f',steps:['11e','11f'],title:'where a glued graph breaks'
 K({id:'heating',step:'11·chem',title:'a heating curve and its flat stretches',make(){ const sub=pk([['water',0,100],['ethanol',-114,78],['a wax',40,300],['a metal',230,600]]), [nm,Tm,Tb]=sub, T0=Tm-ri(2,4)*Math.ceil((Tb-Tm)/10/5)*5-10, T1=Tb+20;
   const q1=ri(2,4), l1=ri(3,6), q2=ri(4,8), l2=ri(8,16), q3=2, pts=[[0,T0],[q1,Tm],[q1+l1,Tm],[q1+l1+q2,Tb],[q1+l1+q2+l2,Tb],[q1+l1+q2+l2+q3,T1]], X1=pts[5][0];
   const what=pk(['boil','melt','len']); const fig=svg({x:[0,X1+1],y:[T0-10,T1+10],sx:2,sy:(T1-T0)/6,lx:4,ly:Math.round((T1-T0)/3/10)*10||10,xl:'heat added, kJ',yl:'°C',parts:[{t:'line',pts}],alt:'temperature against heat added'});
-  let right, o, ask; if(what==='boil'){ right=Tb+' °C'; o=four(right,[Tm+' °C',T1+' °C',(Tb+Tm)/2+' °C',T0+' °C']); ask='At what temperature does it boil?'; }
-  else if(what==='melt'){ right=Tm+' °C'; o=four(right,[Tb+' °C',T0+' °C',(Tm+10)+' °C',T1+' °C']); ask='At what temperature does it melt?'; }
+  let right, o, ask; if(what==='boil'){ right=C(Tb); o=four(right,[C(Tm),C(T1),C((Tb+Tm)/2),C(T0)]); ask='At what temperature does it boil?'; }
+  else if(what==='melt'){ right=C(Tm); o=four(right,[C(Tb),C(T0),C((Tm+10)),C(T1)]); ask='At what temperature does it melt?'; }
   else { right=l2+' kJ'; o=four(right,[l1+' kJ',(q1+l1+q2+l2)+' kJ',(q1+l1+q2)+' kJ',(l2+q2)+' kJ']); ask='How much heat goes into boiling it all away, while its temperature stands still?'; }
   if(!o) return null;
   return card(this,{ix:[nm,q1,l1,q2,l2,what].join(','),links:['11·chem.plateau','11a.continuity'], fig, ask:'Heat is added to '+nm+' at a steady rate; its temperature is drawn. '+ask, right, opts:o,
-    why:'The flat stretches are where the heat goes into changing state, not into warming: melting at '+Tm+' °C (for '+l1+' kJ), boiling at '+Tb+' °C (for '+l2+' kJ). The curve never jumps, but it can stand still.'}); }});
+    why:'The flat stretches are where the heat goes into changing state, not into warming: melting at '+C(Tm)+' (for '+l1+' kJ), boiling at '+C(Tb)+' (for '+l2+' kJ). The curve never jumps, but it can stand still.'}); }});
 
 
 /* ================= Floor 3 ================= */
@@ -2445,7 +2445,7 @@ const plane=(parts,alt,w)=>svg(Object.assign({},w||W9,{parts,alt}));
 /* 17a: ln x as the area under 1/t */
 K({id:'lnarea',step:'17a',title:'the log as an area',make(){ const a=pk([1,1,2,3,4]), b=ri(Math.max(2,a+1),8); const LX=pk([8.5,b+1,10]), LY=pk([2.5,1.6,4]), A=Math.log(b/a), right=a===1?'ln '+b:'ln '+b+' − ln '+a+' = ln '+frac(b,a);
   const shade=[[a,0]]; for(let t=a;t<=b+1e-9;t+=(b-a)/30) shade.push([t,1/t]); shade.push([b,0],[a,0]);
-  const o=four(right,[a===1?'ln '+(b-1):'ln '+(b-a),a===1?'1/'+b:'ln '+(b*a),a===1?'ln '+(b+1):'ln '+b,a===1?String(b-1):'1/'+a+' − 1/'+b]); if(!o) return null;
+  const o=four(right,[a===1?'ln '+(b-1):'ln '+((b-a)*a===b?b+a:b-a),a===1?'1/'+b:'ln '+(b*a),a===1?'ln '+(b+1):'ln '+b,a===1?String(b-1):'1/'+a+' − 1/'+b]); if(!o) return null;
   return card(this,{ix:a+','+b,links:['17a.log-as-area'], fig:plane([{t:'fn',f:t=>1/t,from:1/LY,to:LX},{t:'line',pts:shade,k:'b'}],'the curve 1/t with an area outlined',{x:[0,LX],y:[0,LY],sx:1,sy:0.5,lx:1,ly:0.5,xl:'t',yl:'1/t'}),
     ask:'The outlined area lies under y = 1/t from t = '+a+' to t = '+b+'. Which number is it? (≈ '+dec(r2(A))+')', right, opts:o,
     why:'ln x is the area under 1/t from 1 to x (log-as-area). '+(a===1?'So this area is ln '+b+'.':'From '+a+' to '+b+' is the area to '+b+' less the area to '+a+': ln '+b+' − ln '+a+', which is ln('+b+'/'+a+').')}); }});
