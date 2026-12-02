@@ -17217,7 +17217,7 @@ T('14g.three','the three-slopes technique',p=>'f(x) = x²; s = '+HN+', x = s + 1
 T('14·chem.stiff','the stiffness of a bond',p=>'V(r) = '+HN+'(r − r*)²'+pm(p.c)+': find the stiffness k = V″(r*)',n=>n.p>0?qm(F(2),n):null,
   [['the coefficient is given without doubling',n=>n],['the coefficient is halved',n=>half(n)],['V(r*) is given',(n,p)=>p.c]],
   (n,o)=>'V″ = 2 · '+par(n)+' = '+qs(o),()=>({c:ri(-9,-1)}));
-T('14·econ.grow','the grower’s technique',p=>'a grower’s cost of q tonnes is q²'+pm(p.a)+'q; the price is '+HN+': how much does it make?',(n,p)=>qc(n,F(p.a))>0?half(qa(n,F(-p.a))):null,
+T('14·econ.grow','the grower’s technique',p=>'a grower’s cost of q tonnes is q²'+pm(p.a)+'q; the price is '+HN+': how many tonnes does it make?',(n,p)=>qc(n,F(p.a))>0?half(qa(n,F(-p.a))):null,
   [['the halving is forgotten',(n,p)=>qa(n,F(-p.a))],['the price is set equal to the cost itself',(n,p)=>null],['the a is added',(n,p)=>half(qa(n,F(p.a)))]],
   (n,o,p)=>'price = slope of cost: '+qs(n)+' = 2q'+pm(p.a)+', q = '+qs(o),()=>({a:ri(1,9)}));
 const rt2p=n=>(n.p===1?'':String(n.p))+'√2'+(n.q===1?'':'/'+n.q);
