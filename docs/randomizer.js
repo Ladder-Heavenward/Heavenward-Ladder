@@ -1751,7 +1751,7 @@ function logsvg(S){ const W=320, H=230, ml=42, mr=12, mt=12, mb=30, pw=W-ml-mr, 
 G.K({id:'loggraph',step:'17·then',steps:['17h','17·then'],title:'a straight line on log paper',make(){
   if(R()<0.55){ const [g,y0,T]=pk(LVC('rg.loggraph',()=>LX([2,3,4,5,10,0.5,0.1],[1,2,3,5,10,20,50,100,1000],[3,4,5]).filter(([g,y0,T])=>{ const ys=[...Array(T+1).keys()].map(t=>y0*Math.pow(g,t)), lo=Math.floor(Math.log10(Math.min(...ys))-1e-9), hi=Math.ceil(Math.log10(Math.max(...ys))+1e-9); return hi-lo<=5&&hi-lo>=1; }))) /* points that fit one to five decades */, ys=[...Array(T+1).keys()].map(t=>y0*Math.pow(g,t));
     const lo=Math.floor(Math.log10(Math.min(...ys))-1e-9), hi=Math.ceil(Math.log10(Math.max(...ys))+1e-9); if(hi-lo>5||hi-lo<1) return null;
-    const gs=v=>v===0.5?'½':v===0.1?'1/10':String(v), right='×'+gs(g)+' each step', inv=g>=1?'×'+gs(1/g===0.5?0.5:1/g)+' each step':'×'+(1/g)+' each step';
+    const gs=v=>v===0.5?'½':v===0.1?'1/10':(v<1&&Math.abs(1/v-Math.round(1/v))<1e-9)?'1/'+Math.round(1/v):String(v), right='×'+gs(g)+' each step', inv=g>=1?'×'+gs(1/g===0.5?0.5:1/g)+' each step':'×'+gs(1/g)+' each step';
     const ws=uniq(right,[inv,'×'+gs(g*g)+' each step',(g>=1?'+':M)+dec(Math.abs(y0*g-y0))+' each step','×'+(g>=1?g+1:2)+' each step']).slice(0,3); if(ws.length<3) return null;
     return card(this,{ix:'semi;'+g+';'+y0+';'+T,links:['17·then.semilog','17h.factor('+gs(g)+')'], fig:logsvg({x:[0,T],y:[lo,hi],yl:'y (log scale)',xl:'t',lines:[{pts:ys.map((y,t)=>[t,y])}],dots:ys.map((y,t)=>[t,y]),alt:'points on semi-log paper'}),
       ask:'The y-axis is a log scale: each line up is ten times the one below. The points lie on a straight line. How does y change from one t to the next?', right, opts:sh([right,...ws]),
