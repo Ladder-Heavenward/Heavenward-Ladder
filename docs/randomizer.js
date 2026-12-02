@@ -20203,7 +20203,7 @@ NL1('11·chem2.cogrc','num',()=>'take '+YOU+' as moles of nickel leaving as nick
 { const pick=a=>a[Math.floor(Math.random()*a.length)], nI=(s,a,b)=>{ const n=iv(s); return n!==null&&n>=a&&n<=b?n:null; }, DG='ACGU', cod=n=>DG[Math.floor(n/16)]+DG[Math.floor(n/4)%4]+DG[n%4];
 NL1('9·chem2.gaps','num',p=>'a molecule has '+YOU+' carbons, '+p.h+' fewer hydrogens than a chain with every bond single would hold, and no nitrogen or halogen. Count its rings and double bonds',(s,p)=>{ const n=nI(s,1,30); return n===null||p.h>2*n+2?null:numv(p.h/2); },'the gap count',
   (s,p)=>[nw('the missing hydrogens are not halved',p.h),nw('one ring is added for the chain’s two ends',p.h/2+1),nw('the full count 2C + 2 is given',2*iv(s)+2)],
-  (o,p,nm,nx,s)=>'each ring or double bond uses two hydrogens: '+p.h+'/2 = '+qs(o.v),()=>({h:pick([2,4,6,8])}));
+  (o,p,nm,nx,s)=>qs(s.v)+' carbons, '+p.h+' hydrogens short of a full chain; each ring or double bond uses two hydrogens: '+p.h+'/2 = '+qs(o.v),()=>({h:pick([2,4,6,8])})); /* learner read 2026-12-02: the line now shows the carbons it was handed (25·chem2 card 30) */
 NL1('9·chem2.number','num',p=>'an OH sits on carbon '+YOU+' of a chain of '+p.m+' carbons, counted from the left. Number the chain from the end nearest the OH: which number does its carbon take?',(s,p)=>{ const n=nI(s,1,p.m); return n===null||2*n===p.m+1?null:numv(Math.min(n,p.m+1-n)); },'the lowest-numbers technique',
   (s,p)=>{ const n=iv(s); return [nw('the count is kept from the left whatever the end',n),nw('the far end is counted from',Math.max(n,p.m+1-n)),nw('the chain’s length less the place is taken',p.m-n)].filter(w=>w.v.p>0); },
   (o,p,nm,nx,s)=>'from the left it is '+qs(s.v)+', from the right '+(p.m+1-iv(s))+': the lower, '+qs(o.v),()=>({m:ri(4,9)}));
@@ -29012,7 +29012,7 @@ Object.assign(SING,{'tonnes of propellant at the pad':'tonne of propellant at th
     p=>'that is the width of '+p.name+' holding back still water '+mt(p.h)+' deep; the pressure grows evenly from 0 at the top to '+(10*p.h)+' kilopascals at the bottom, and the push is the width times the area under the pressure, taken down the depth: find the push in kilonewtons',
     p=>'still water '+mt(p.h)+' deep pushes that hard on '+p.name+'; the pressure grows evenly from 0 at the top to '+(10*p.h)+' kilopascals at the bottom, and the push is the width times the area under the pressure, taken down the depth: find the width in metres');
   /* 15·eng3: a switched voltage averages to its on-share */
-  G('15·eng3.on','15·eng3',PC,V,'the duty-average technique',[['a 12 volt car battery',12],['a 48 volt supply',48],['a 400 volt supply',400]].map(([name,v])=>({k:Q(v,100),name,alt:Q(100,v),why:'the share is divided by the input'})),
+  G('15·eng3.on','15·eng3',PC,V,'the duty-average technique',[['a 12 volt car battery',12],['a 48 volt supply',48],['a 400 volt supply',400]].map(([name,v])=>({k:Q(v,100),name,alt:Q(100,v),why:'the share is divided by the input',imax:100})), /* learner read 2026-12-02: a switch cannot be on for more than the whole cycle (25·phys card 0 had 12500 percent) */
     p=>'a switch joins '+p.name+' to a motor for that share of each cycle, and a voltage switched on for the share D of each cycle averages to D times the input: find the average voltage',
     p=>'a switch joins '+p.name+' to a motor for a share of each cycle, and the motor sees that voltage on average; a voltage switched on for the share D of each cycle averages to D times the input: find the share as a percent');
   /* 16·eng2: the wall of a pipe under pressure */
@@ -29036,8 +29036,8 @@ Object.assign(SING,{'tonnes of propellant at the pad':'tonne of propellant at th
     p=>p.name+' with a steady heater settles that far above the outside; it leaks '+p.l+' watts for each kelvin it is warmer than outside, and it settles at the outside temperature plus P/λ: find the heater’s power in watts');
   /* 25·eng: a cable carrying a level deck */
   G('25·eng.deck','25·eng',N,KN,'the even-deck technique',[['a footbridge',40,5],['a rope bridge',20,1],['a great hanging bridge',1000,100],['a pipe bridge',60,3]].map(([name,L,s])=>({k:Q(L,8000*s),name,L,s,alt:Q(L,4000*s),why:'the load is taken as standing at the middle'})),
-    p=>'that is the whole weight of the level deck of '+p.name+' '+p.L+' metres long, hung evenly from a cable that sags '+mt(p.s)+', so each metre carries q with qL equal to that weight, and the cable’s across pull is qL²/(8s): find the across pull in kilonewtons',
-    p=>'that is the across pull in the cable of '+p.name+' '+p.L+' metres long, whose level deck hangs evenly from a cable that sags '+mt(p.s)+'; each metre carries q, the whole weight is qL, and the across pull is qL²/(8s): find the whole weight of the deck in newtons');
+    p=>'that is the whole weight of the level deck of '+p.name+' '+p.L+' metres long, hung evenly from a cable that sags '+mt(p.s)+', so each metre carries q with qL equal to that weight, and the cable’s across pull is qL²/(8s): find the across pull', /* learner read 2026-12-02: the unit is left to the answer, which may come out in newtons (25·eng card 7) */
+    p=>'that is the across pull in the cable of '+p.name+' '+p.L+' metres long, whose level deck hangs evenly from a cable that sags '+mt(p.s)+'; each metre carries q, the whole weight is qL, and the across pull is qL²/(8s): find the whole weight of the deck');
   /* 36·eng: a hot panel */
   G('36·eng.hotk','36·eng',K_,PC,'the hot-panel technique',[{k:Q(2,5),max:16,alt:Q(5,2),why:'the kelvin are divided by the loss for each'}],
     p=>'the cells of a silicon solar panel run that far above 25 °C, and the panel loses 0.4 percent of its rated power for each degree above 25 °C: find the percent of its rated power lost',
