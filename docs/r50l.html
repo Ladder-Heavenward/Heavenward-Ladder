@@ -94,9 +94,9 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <section class="slides" id="sl1"><div class="eyebrow">The slides · borrowed time · ← → keys work</div></section>
   <!--gwid 50l3--><section class="pic gwid">
-    <div class="eyebrow">The picture · borrow time, and give it back</div>
+    <div class="eyebrow">The picture · borrow time, and give it back, across two bars</div>
     <div class="panels">
-    <div class="panel"><canvas id="w50lv"></canvas><div class="kn"><span class="m">held</span><input type="range" id="w50lk" min="1" max="2" step="0.05" value="1.5"><output id="w50lko"></output></div><button type="button" class="play" id="w50lp">▶ play the phrase</button><div class="cap">Gold: four notes of one beat each, as written. Ember: the first held, the next two hurried to give the time back. The phrase still ends on beat 4.</div><div class="verdict" id="w50ld"></div></div>
+    <div class="panel"><div class="chips" id="w50lc"></div><canvas id="w50lv"></canvas><div class="kn"><span class="m">held note</span><input type="range" id="w50ls" min="1" max="7" step="1" value="3"><output id="w50lso"></output></div><div class="kn"><span class="m">held by (beats)</span><input type="range" id="w50lk" min="0.25" max="1.5" step="0.25" value="0.5"><output id="w50lko"></output></div><div class="kn"><span class="m">paid back over (notes)</span><input type="range" id="w50lm" min="1" max="5" step="1" value="3"><output id="w50lmo"></output></div><button type="button" class="play" id="w50lp">▶ play with the keeper</button><div class="cap">Two bars of four beats. Ink ticks: the keeper’s beat, never changing. Gold: eight notes as written, one beat each. Ember: as sung, one note held and the next few hurried. The bottom line is the account: how far the singer is behind the keeper. It climbs while time is borrowed, falls while it is paid back, and a teal dot marks where it is square again.</div><div class="verdict" id="w50ld"></div></div>
   </div>
   </section><!--/gwid 50l3-->
   <section class="sayback">
@@ -172,12 +172,37 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 <!--gwjs 50l3--><script>
 (function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
 const AC=()=>{ if(!window.__lac) window.__lac=new (window.AudioContext||window.webkitAudioContext)(); return window.__lac; };
-const tone=(freqs,dur,gap)=>{ const a=AC(), t0=a.currentTime+0.03; freqs.forEach((fr,i)=>{ const st=t0+(gap||0)*i; const o=a.createOscillator(), g=a.createGain(); o.type='triangle'; o.frequency.value=fr; g.gain.setValueAtTime(0,st); g.gain.linearRampToValueAtTime(0.18/Math.max(1,gap?1:freqs.length),st+0.02); g.gain.exponentialRampToValueAtTime(0.0008,st+dur); o.connect(g).connect(a.destination); o.start(st); o.stop(st+dur+0.05); }); };
-const P=plane($('w50lv'),{x:[-0.1,4.2],y:[0,2.2],grid:1,aspect:0.42,draw:P=>{ const h=+$('w50lk').value, r=(2-(h-1))/2, L=[h,r,r,1]; let t=0;
-  for(let i=0;i<4;i++){ P.poly([[i,1.3],[i+0.94,1.3],[i+0.94,1.9],[i,1.9]],'--gold','rgba(200,160,40,0.3)',1); }
-  L.forEach(l=>{ P.poly([[t,0.3],[t+l-0.06,0.3],[t+l-0.06,0.9],[t,0.9]],'--ember','rgba(200,90,40,0.25)',1); t+=l; });
-  $('w50lko').textContent=f(h,2); $('w50ld').textContent=L.map(x=>f(x,2)).join(' + ')+' = '+f(L.reduce((a,b)=>a+b),2)+' beats: the total stands.'; }});
-$('w50lk').oninput=()=>P.redraw(); $('w50lp').onclick=()=>{ const h=+$('w50lk').value, r=(2-(h-1))/2, L=[h,r,r,1], a=AC(); let t=a.currentTime+0.05; [392,440,494,523.25].forEach((fr,i)=>{ const o=a.createOscillator(),g=a.createGain(); o.type='triangle'; o.frequency.value=fr; g.gain.setValueAtTime(0.15,t); g.gain.exponentialRampToValueAtTime(0.001,t+L[i]*0.5); o.connect(g).connect(a.destination); o.start(t); o.stop(t+L[i]*0.5); t+=L[i]*0.5; }); }; P.redraw();
+const note=(fr,t,d,v,type)=>{ const a=AC(), o=a.createOscillator(), g=a.createGain(); o.type=type||'triangle'; o.frequency.value=fr; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v||0.16,t+0.015); g.gain.exponentialRampToValueAtTime(0.0008,t+Math.max(0.05,d)); o.connect(g).connect(a.destination); o.start(t); o.stop(t+d+0.05); };
+const tone=(freqs,dur,gap)=>{ const t0=AC().currentTime+0.04; freqs.forEach((fr,i)=>note(fr,t0+(gap||0)*i,dur,0.17/Math.max(1,gap?1:freqs.length))); };
+const gcd=(a,b)=>{ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; };
+const chips=(host,names,cur,fn)=>{ names.forEach(([k,t])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; if(k===cur) b.className='on'; b.onclick=()=>{ [...host.children].forEach(z=>z.classList.toggle('on',z===b)); fn(k); }; host.appendChild(b); }); };
+const xy=(i,n)=>{ const a=Math.PI/2-i*2*Math.PI/(n||12); return [Math.cos(a),Math.sin(a)]; };
+let mode='back';
+const sung=()=>{ const s=+$('w50ls').value-1, h=+$('w50lk').value, m=mode==='back'?+$('w50lm').value:0; const L=Array(8).fill(1); L[s]+=h; let paid=0, last=s;
+  for(let j=1;j<=m&&s+j<8;j++){ L[s+j]-=h/m; paid+=h/m; last=s+j; } return {s,h,m,L,paid,last}; };
+const P=plane($('w50lv'),{x:[-1.45,9.15],y:[-0.15,3.05],grid:0,aspect:0.62,draw:P=>{ const {s,h,m,L,paid,last}=sung();
+  [0,4,8].forEach(b=>P.line(b,-0.1,b,2.95,'--muted',1.2,[4,3])); P.text('bar 1',2,2.92,'--muted','center',11); P.text('bar 2',6,2.92,'--muted','center',11);
+  P.text('keeper',-1.4,2.5,'--muted','left',11); P.text('written',-1.4,1.95,'--muted','left',11); P.text('sung',-1.4,1.3,'--muted','left',11); P.text('behind',-1.4,0.45,'--muted','left',11);
+  for(let b=0;b<=8;b++) P.line(b,2.38,b,(b%4===0)?2.7:2.58,'--ink',b%4===0?2.4:1.4);
+  for(let i=0;i<8;i++) P.poly([[i+0.03,1.78],[i+0.95,1.78],[i+0.95,2.18],[i+0.03,2.18]],'--gold','rgba(200,160,40,0.28)',1);
+  let t=0; const on=[]; L.forEach((l,i)=>{ on.push(t); const hot=i===s||(i>s&&i<=last&&m>0); P.poly([[t+0.03,1.12],[t+l-0.05,1.12],[t+l-0.05,1.52],[t+0.03,1.52]],'--ember',hot?'rgba(200,90,40,0.45)':'rgba(200,90,40,0.18)',1); t+=l; }); on.push(t);
+  const Y=d=>0.12+d*0.62; P.line(0,Y(0),9,Y(0),'--grid',1); const pts=[]; for(let i=0;i<=8;i++){ const d=on[i]-i; pts.push([i,Y(d)]); } P.poly(pts,'--ember',null,2.2,false);
+  pts.forEach(([x,y],i)=>P.dot(x,y,'--ember',2.6));
+  let sq=-1; for(let i=s+1;i<=8;i++) if(Math.abs(on[i]-i)<1e-9){ sq=i; break; }
+  if(sq>=0){ P.dot(sq,Y(0),'--teal',6); P.text('square',sq,Y(0)+0.16,'--teal','center',11); }
+  const owe4=on[4]-4, end=on[8];
+  $('w50lso').textContent=s+1; $('w50lko').textContent=f(h,2); $('w50lmo').textContent=mode==='back'?m:'none';
+  let v='Note '+(s+1)+' is held '+f(h,2)+' beat longer: '+f(h,2)+' borrowed. ';
+  if(mode!=='back') v+='Nothing is paid back, so every later note comes late and the phrase ends at beat '+f(end,2)+' and not 8. That is slowing down, not borrowing.';
+  else { const n=last-s; v+=(n===1?'Note '+(last+1)+' is ':'Notes '+(s+2)+' to '+(last+1)+' are each ')+f(h/m,3)+' beat shorter'+(n<m?' (only '+n+' notes are left, so '+f(h-paid,3)+' beat is never paid back)':'')+'. ';
+    v+=(owe4>1e-9?'At the bar line the singer is still '+f(owe4,3)+' beat behind: the debt is carried into bar 2. ':'Bar 1 closes square. ');
+    v+=sq>=0?'The account is square at beat '+sq+', and the phrase ends on beat '+f(end,2)+'.':'The phrase ends at beat '+f(end,2)+', late.'; }
+  $('w50ld').textContent=v; }});
+chips($('w50lc'),[['back','paid back'],['never','never paid back']],mode,k=>{ mode=k; P.redraw(); });
+['s','k','m'].forEach(k=>$('w50l'+k).oninput=()=>P.redraw());
+$('w50lp').onclick=()=>{ const {L}=sung(), a=AC(), B=0.5, t0=a.currentTime+0.08; const mel=[392,440,494,523.25,587.33,523.25,494,440];
+  for(let b=0;b<=8;b++) note(b%4===0?1760:1320,t0+b*B,0.05,b%4===0?0.08:0.05,'square');
+  let t=t0; L.forEach((l,i)=>{ note(mel[i],t,l*B*0.95,0.17); t+=l*B; }); }; P.redraw();
 })();
 </script><!--/gwjs 50l3-->
 <script>

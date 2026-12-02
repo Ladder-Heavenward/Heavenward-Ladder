@@ -109,9 +109,9 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <section class="slides" id="sl1"><div class="eyebrow">The slides · the reckoning · ← → keys work</div></section>
   <!--gwid 50z3--><section class="pic gwid">
-    <div class="eyebrow">The picture · the reckoning, with weights and fits you choose</div>
+    <div class="eyebrow">The picture · the reckoning, cue by cue, with weights and fits you choose</div>
     <div class="panels">
-    <div class="panel"><canvas id="w50zv"></canvas><div class="kn"><span class="m">fit, sense 1</span><input type="range" id="w50za" min="0" max="5" step="0.5" value="1"><output id="w50zao"></output></div><div class="kn"><span class="m">fit, sense 2</span><input type="range" id="w50zb" min="0" max="5" step="0.5" value="3"><output id="w50zbo"></output></div><div class="kn"><span class="m">fit, sense 3</span><input type="range" id="w50zc" min="0" max="5" step="0.5" value="3"><output id="w50zco"></output></div><div class="cap">Three senses of a word, starting at 1/2, 1/3 and 1/6 (made-up numbers). Gold: before the cue. Ember: after, each weight times its fit, scaled to add to 1.</div><div class="verdict" id="w50zd"></div></div>
+    <div class="panel"><canvas id="w50zv"></canvas><div class="lbl">How well each sense fits the first verse</div><div class="kn"><span class="m">season</span><input type="range" id="w50za1" min="0" max="5" step="1" value="3"><output id="w50za1o"></output></div><div class="kn"><span class="m">drop</span><input type="range" id="w50za2" min="0" max="5" step="1" value="2"><output id="w50za2o"></output></div><div class="kn"><span class="m">other</span><input type="range" id="w50za3" min="0" max="5" step="1" value="1"><output id="w50za3o"></output></div><div class="lbl">How well each sense fits the last verse</div><div class="kn"><span class="m">season</span><input type="range" id="w50zb1" min="0" max="5" step="1" value="1"><output id="w50zb1o"></output></div><div class="kn"><span class="m">drop</span><input type="range" id="w50zb2" min="0" max="5" step="1" value="3"><output id="w50zb2o"></output></div><div class="kn"><span class="m">other</span><input type="range" id="w50zb3" min="0" max="5" step="1" value="2"><output id="w50zb3o"></output></div><div class="cap">“Fall” in a song, with the page’s made-up numbers to start: season 5/10, drop 4/10, other 1/10. Three groups of bars: before any cue, after the first verse, after the last. At each cue every weight is multiplied by its fit and the weights are scaled to add to 1 again. Set a fit to 0 to rule a sense out.</div><div class="verdict" id="w50zd"></div></div>
   </div>
   </section><!--/gwid 50z3-->
   <section class="sayback">
@@ -254,12 +254,18 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 <script src="rung.js"></script>
 <!--gwjs 50z3--><script>
 (function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
-const W0=[1/2,1/3,1/6];
-const P=plane($('w50zv'),{x:[-0.2,3.2],y:[0,1.05],grid:0.25,aspect:0.5,draw:P=>{ P.axes(); const F=['a','b','c'].map(k=>+$('w50z'+k).value); const m=W0.map((w,i)=>w*F[i]); const s=m.reduce((a,b)=>a+b,0)||1; const N=m.map(x=>x/s);
-  W0.forEach((w,i)=>{ P.poly([[i+0.1,0],[i+0.45,0],[i+0.45,w],[i+0.1,w]],'--gold','rgba(200,160,40,0.35)',1); P.poly([[i+0.55,0],[i+0.9,0],[i+0.9,N[i]],[i+0.55,N[i]]],'--ember','rgba(200,90,40,0.35)',1); P.text('sense '+(i+1),i+0.5,-0.0,'--muted','center',11); });
-  ['a','b','c'].forEach((k,i)=>$('w50z'+k+'o').textContent=F[i]);
-  $('w50zd').textContent='After the cue: '+N.map(x=>f(x,3)).join(', ')+'. '+(s===0?'No sense fits: the weights cannot be scaled.':'Most likely: sense '+(N.indexOf(Math.max(...N))+1)+'.'); }});
-['a','b','c'].forEach(k=>$('w50z'+k).oninput=()=>P.redraw()); P.redraw();
+const W0=[5,4,1], NM=['season','drop','other'];
+const run=()=>{ const F1=[1,2,3].map(i=>+$('w50za'+i).value), F2=[1,2,3].map(i=>+$('w50zb'+i).value); const m1=W0.map((w,i)=>w*F1[i]), m2=m1.map((w,i)=>w*F2[i]); return {F1,F2,m1,m2}; };
+const fr=(v,s)=>s?v+'/'+s:'—';
+const P=plane($('w50zv'),{x:[-0.2,9.2],y:[-0.14,1.08],grid:0,labels:false,aspect:0.5,draw:P=>{ const {m1,m2}=run(); const G=[[W0,'before'],[m1,'after verse 1'],[m2,'after the last']];
+  P.line(-0.1,0,9.1,0,'--muted',1.2);
+  G.forEach(([m,t],g)=>{ const s=m.reduce((a,b)=>a+b,0); m.forEach((v,i)=>{ const x=g*3+i*0.85+0.2, h=s?v/s:0; P.poly([[x,0],[x+0.7,0],[x+0.7,h],[x,h]],['--gold','--ember','--teal'][i],['rgba(200,160,40,0.4)','rgba(200,90,40,0.4)','rgba(40,140,140,0.4)'][i],1); P.text(fr(v,s),x+0.35,h+0.03,'--ink','center',10); });
+    P.text(t,g*3+1.3,-0.11,'--muted','center',11); }); }});
+const upd=()=>{ const {F1,F2,m1,m2}=run(); [1,2,3].forEach(i=>{ $('w50za'+i+'o').textContent=F1[i-1]; $('w50zb'+i+'o').textContent=F2[i-1]; });
+  const s1=m1.reduce((a,b)=>a+b,0), s2=m2.reduce((a,b)=>a+b,0); const top=(m,s)=>s?NM[m.indexOf(Math.max(...m))]:null;
+  $('w50zd').textContent=(s1?'After the first verse: '+m1.map((v,i)=>NM[i]+' '+v+'/'+s1).join(', ')+'; most likely '+top(m1,s1)+'. ':'After the first verse no sense fits at all: nothing to scale. ')+(s2?'After the last: '+m2.map((v,i)=>NM[i]+' '+v+'/'+s2).join(', ')+'; most likely '+top(m2,s2)+'.':s1?'After the last verse no sense is left.':'')+(s1&&s2&&top(m1,s1)!==top(m2,s2)?' The words never changed; the weights did.':'');
+  P.redraw(); };
+[1,2,3].forEach(i=>{ $('w50za'+i).oninput=upd; $('w50zb'+i).oninput=upd; }); upd();
 })();
 </script><!--/gwjs 50z3-->
 <script>

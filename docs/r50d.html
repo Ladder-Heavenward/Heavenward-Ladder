@@ -81,9 +81,9 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="f754de"><b>Heaped.</b> Tune eleven fifths pure and let the twelfth take the whole leftover. Eleven are perfect and one howls. Music that stays away from it is purer than any other. Music that touches it is ruined. It is the leap day of tuning.</p>
   <p data-pid="a4eb7a"><b>Spread.</b> Make every fifth a hair narrow, by the same amount, so that twelve of them close exactly. Then all twelve steps are equal, each the twelfth root of 2, and a fifth is seven steps: 2 to the power 7/12, about 1.4983 where pure is 1.5. No gap but the octave is pure, and none is bad. Every key sounds alike.</p>
   <!--gwid 50d2--><section class="pic gwid">
-    <div class="eyebrow">The picture · heap the leftover, or spread it</div>
+    <div class="eyebrow">The picture · pure, heaped or spread: where the leftover goes</div>
     <div class="panels">
-    <div class="panel"><div class="chips" id="w50dc"></div><canvas id="w50dv"></canvas><div class="kn"><span class="m">fifth</span><input type="range" id="w50dk" min="1" max="12" step="1" value="12"><output id="w50dko"></output></div><button type="button" class="play" id="w50dp">▶ play this fifth</button><div class="cap">The twelve fifths round the clock. Bar length: how far each fifth is from pure, in hundredths of an equal step (a step is 100).</div><div class="verdict" id="w50dd"></div></div>
+    <div class="panel"><div class="chips" id="w50dc"></div><canvas id="w50dv"></canvas><canvas id="w50dw"></canvas><div class="kn"><span class="m">major chord on hour</span><input type="range" id="w50dk" min="0" max="11" step="1" value="0"><output id="w50dko"></output></div><button type="button" class="play" id="w50dp">▶ play the chord</button><div class="cap">Left: the twelve fifths round the clock, in order from hour 0. A long bar is a fifth far from pure. Right: the drift. Across: fifths stacked. Up: how far the stack is from the same count of equal steps, in hundredths of a step. The chord picked below lights its fifth and the four fifths that make its third.</div><div class="verdict" id="w50dd"></div></div>
   </div>
   </section><!--/gwid 50d2-->
   <section class="sayback">
@@ -177,16 +177,27 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 <!--gwjs 50d2--><script>
 (function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
 const AC=()=>{ if(!window.__lac) window.__lac=new (window.AudioContext||window.webkitAudioContext)(); return window.__lac; };
-const tone=(freqs,dur,gap)=>{ const a=AC(), t0=a.currentTime+0.03; freqs.forEach((fr,i)=>{ const st=t0+(gap||0)*i; const o=a.createOscillator(), g=a.createGain(); o.type='triangle'; o.frequency.value=fr; g.gain.setValueAtTime(0,st); g.gain.linearRampToValueAtTime(0.18/Math.max(1,gap?1:freqs.length),st+0.02); g.gain.exponentialRampToValueAtTime(0.0008,st+dur); o.connect(g).connect(a.destination); o.start(st); o.stop(st+dur+0.05); }); };
-const PC=1200*Math.log2(Math.pow(1.5,12)/128); let mode='heap';
-const err=i=>mode==='heap'?(i===12?-PC:0):-PC/12;
-const P=plane($('w50dv'),{x:[-1.5,1.5],y:[-1.5,1.5],grid:0,aspect:0.85,draw:P=>{ const k=+$('w50dk').value;
-  for(let i=1;i<=12;i++){ const a=Math.PI/2-(i-1)*Math.PI/6, e=err(i), L=0.55+Math.abs(e)/24*0.45, x=Math.cos(a), y=Math.sin(a);
-    P.line(0.45*x,0.45*y,L*x,L*y,i===k?'--ember':(Math.abs(e)>5?'--teal':'--gold'),i===k?5:3.2); P.text(String(i),1.3*x,1.3*y-0.05,'--muted','center',12); }
-  const e=err(k); $('w50dko').textContent=k;
-  $('w50dd').textContent=(mode==='heap'?'Heaped: eleven fifths pure, ':'Spread: every fifth ')+'fifth '+k+' is '+(Math.abs(e)<0.05?'pure':f(Math.abs(e),2)+' hundredths of a step narrow')+'. The whole leftover is '+f(PC,2)+' hundredths of a step.'; }});
-['heap','spread'].forEach(m=>{ const b=document.createElement('button'); b.textContent=m==='heap'?'heaped':'spread'; if(m===mode) b.className='on'; b.onclick=()=>{ mode=m; [...$('w50dc').children].forEach(z=>z.classList.toggle('on',z===b)); P.redraw(); }; $('w50dc').appendChild(b); });
-$('w50dk').oninput=()=>P.redraw(); $('w50dp').onclick=()=>{ const r=1.5*Math.pow(2,err(+$('w50dk').value)/1200); tone([196,196*r],2.2); }; P.redraw();
+const note=(fr,t,d,v,type)=>{ const a=AC(), o=a.createOscillator(), g=a.createGain(); o.type=type||'triangle'; o.frequency.value=fr; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v||0.16,t+0.015); g.gain.exponentialRampToValueAtTime(0.0008,t+Math.max(0.05,d)); o.connect(g).connect(a.destination); o.start(t); o.stop(t+d+0.05); };
+const tone=(freqs,dur,gap)=>{ const t0=AC().currentTime+0.04; freqs.forEach((fr,i)=>note(fr,t0+(gap||0)*i,dur,0.17/Math.max(1,gap?1:freqs.length))); };
+const gcd=(a,b)=>{ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; };
+const chips=(host,names,cur,fn)=>{ names.forEach(([k,t])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; if(k===cur) b.className='on'; b.onclick=()=>{ [...host.children].forEach(z=>z.classList.toggle('on',z===b)); fn(k); }; host.appendChild(b); }); };
+const xy=(i,n)=>{ const a=Math.PI/2-i*2*Math.PI/(n||12); return [Math.cos(a),Math.sin(a)]; };
+const PF=1200*Math.log2(1.5), PC=12*PF-8400, PT=1200*Math.log2(1.25); let mode='heap';
+const size=i=>mode==='pure'?PF:mode==='heap'?(i===12?PF-PC:PF):700;   // fifth i runs from hour 7(i-1) to hour 7i
+const idx=k=>((7*k)%12)+1; const nxt=i=>i%12+1;
+const chord=k=>{ const i=idx(k); const fifth=size(i); let third=0, j=i; for(let n=0;n<4;n++){ third+=size(j); j=nxt(j); } third-=2400; return {i,fifth,third}; };
+const P=plane($('w50dv'),{x:[-1.5,1.5],y:[-1.5,1.5],grid:0,labels:false,aspect:0.9,draw:P=>{ const k=+$('w50dk').value, {i}=chord(k), lit=[i,nxt(i),nxt(nxt(i)),nxt(nxt(nxt(i)))];
+  for(let n=1;n<=12;n++){ const a=Math.PI/2-(n-1)*Math.PI/6, e=size(n)-PF, L=0.5+Math.min(1,Math.abs(e)/24)*0.42, x=Math.cos(a), y=Math.sin(a);
+    P.line(0.42*x,0.42*y,L*x,L*y,n===i?'--ember':lit.includes(n)?'--gold':'--teal',n===i?5:3.2); P.text(String((7*(n-1))%12),1.25*x,1.25*y-0.05,'--muted','center',11); } }});
+const Q=plane($('w50dw'),{x:[0,12.4],y:[-4,26],grid:0,aspect:0.5,draw:Q=>{ Q.line(0,0,12.4,0,'--muted',1.2); [0,6,12].forEach(x=>Q.text(String(x),x,-3.2,'--muted','center',11)); [10,20].forEach(y=>Q.text(String(y),0.15,y,'--muted','left',10));
+  const pts=[[0,0]]; let c=0; for(let n=1;n<=12;n++){ c+=size(n)-700; pts.push([n,c]); } Q.poly(pts,'--ember',null,2.2,false); pts.forEach(([x,y])=>Q.dot(x,y,'--ember',2.6));
+  Q.text(Math.abs(c)<0.01?'closes':'misses by '+f(c,2),12,c+2.2,Math.abs(c)<0.01?'--teal':'--ember','right',11); }});
+const upd=()=>{ const k=+$('w50dk').value, {fifth,third}=chord(k); $('w50dko').textContent=k;
+  const head=mode==='pure'?'Every fifth pure: twelve of them overshoot seven octaves by '+f(PC,2)+', and the circle never closes. ':mode==='heap'?'Heaped: eleven fifths pure and the one into hour 0 takes the whole '+f(PC,2)+'. ':'Spread: every fifth is 700, about 1.96 narrow, and twelve close exactly. ';
+  $('w50dd').textContent=head+'On hour '+k+': its fifth is '+(Math.abs(fifth-PF)<0.01?'pure':f(PF-fifth,2)+' narrow')+(fifth<690?', and howls':'')+'; its third is '+f(third-PT,2)+' '+(third>=PT?'wide':'narrow')+' of pure.';
+  P.redraw(); Q.redraw(); };
+chips($('w50dc'),[['pure','all pure'],['heap','heaped'],['spread','spread']],mode,m=>{ mode=m; upd(); });
+$('w50dk').oninput=upd; $('w50dp').onclick=()=>{ const k=+$('w50dk').value, {fifth,third}=chord(k), r=220*Math.pow(2,k/12); tone([r,r*Math.pow(2,third/1200),r*Math.pow(2,fifth/1200)],2.2); }; upd();
 })();
 </script><!--/gwjs 50d2-->
 <script>

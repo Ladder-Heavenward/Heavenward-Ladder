@@ -107,9 +107,9 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <section class="slides" id="sl2"><div class="eyebrow">The slides · no longest sentence · ← → keys work</div></section>
   <!--gwid 49e3--><section class="pic gwid">
-    <div class="eyebrow">The picture · a longer sentence, every time</div>
+    <div class="eyebrow">The picture · a longer sentence, every time, two ways</div>
     <div class="panels">
-    <div class="panel"><div class="chips" id="w49ec"></div><div class="verdict" id="w49ed"></div><div class="cap">Each tap wraps the sentence in one more clause. The rule never runs out, and each sentence it makes is finite.</div></div>
+    <div class="panel"><div class="chips" id="w49ec"></div><div class="verdict" id="w49ed"></div><canvas id="w49ev"></canvas><div class="cap">“Wrap it” puts “… said that” round the outside. “Nest it” puts a clause inside, next to the noun, so its verb must wait. Both rules never run out, and every sentence they make is finite. The bars show, word by word, how many waits a listener holds open (49a): wrapping keeps it low however long the sentence; nesting piles it up.</div></div>
   </div>
   </section><!--/gwid 49e3-->
   <section class="sayback">
@@ -182,9 +182,19 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 <!--gwjs 49e3--><script>
 (function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
 const F=['Claire said that ','Randy thinks that ','Jean knows that ','Mike heard that ','Sarah hopes that ','Terry wrote that ','Evita guessed that '];
-let n=0; const base='Gomez is asleep.';
-function show(){ let s=base; for(let i=0;i<n;i++) s=F[i%F.length]+s; $('w49ed').textContent=s+'  ('+s.split(' ').length+' words, '+n+' clause'+(n===1?'':'s')+' added)'; }
-[['wrap it once more',()=>{n++;show();}],['start again',()=>{n=0;show();}]].forEach(([t,fn])=>{ const b=document.createElement('button'); b.textContent=t; b.onclick=fn; $('w49ec').appendChild(b); });
+const NN=['the dog','Joy','the vet','Murphy','Terry','the man'], VV=['chased','fed','paid','saw','met','knew'];
+let w=0, n=0, br=false;
+function build(){ // words, with the waits open after each
+  const out=[]; let depth=0; const push=(t,d)=>{ out.push([t,d]); };
+  for(let i=0;i<w;i++){ const ws=F[(w-1-i)%F.length].trim().split(' '); push(ws[0],1); push(ws[1],1); push(ws[2],1); }
+  push('the',1); push('cat',1); for(let i=0;i<n;i++){ const nn=NN[i%NN.length].split(' '); push('that',2+i); nn.forEach(x=>push(x,2+i)); }
+  for(let i=n-1;i>=0;i--) push(VV[i%VV.length],1+i); push('slept.',0); return out; }
+function text(){ const B=build().map(x=>x[0]); if(!br) return B.join(' ').replace(/^./,c=>c.toUpperCase());
+  let s=''; for(let i=0;i<w;i++) s+=F[(w-1-i)%F.length]+'['; s+='the cat'; for(let i=0;i<n;i++) s+=' [that '+NN[i%NN.length]; for(let i=n-1;i>=0;i--) s+=' '+VV[i%VV.length]+']'; s+=' slept.'+']'.repeat(w); return s.replace(/^./,c=>c.toUpperCase()); }
+const P=plane($('w49ev'),{x:[0,1],y:[0,1],grid:0,labels:false,aspect:0.3,draw:P=>{ const B=build(), N=B.length, mx=Math.max(4,...B.map(x=>x[1]));
+  B.forEach(([t,d],i)=>{ const x0=i/N, x1=(i+0.8)/N, h=d/mx*0.85; P.poly([[x0,0.05],[x1,0.05],[x1,0.05+h],[x0,0.05+h]],null,d>2?'rgba(200,90,40,0.55)':'rgba(40,140,140,0.45)'); }); }});
+function show(){ const B=build(), mx=Math.max(...B.map(x=>x[1])); $('w49ed').textContent=text()+'  ('+B.length+' words; '+w+' wrapped, '+n+' nested; at most '+mx+' wait'+(mx===1?'':'s')+' open at once)'; P.redraw(); }
+[['wrap it once more',()=>{w++;show();}],['nest it once more',()=>{if(n<5){n++;show();}}],['brackets on or off',()=>{br=!br;show();}],['start again',()=>{w=0;n=0;show();}]].forEach(([t,fn])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; b.onclick=fn; $('w49ec').appendChild(b); });
 show();
 })();
 </script><!--/gwjs 49e3-->
