@@ -18059,7 +18059,7 @@ SK.push({id:'f3.bound',area:'f3',label:'a bound by the average slope',
   vals(){ const b=ri(1,6), c=pk([-5,-4,-3,-2,-1,1,2,3,4,5,6,7]), w=ri(2,6), x0=ri(1,w); return {b,c,w,x0,ndx:1+R(2),ix:[b,c,w,x0].join(',')}; },
   build(v,sl){ const o=mk(), {b,c,w,x0}=v, m2=sl==='low'?1:2, mw=sl==='dropw'?1:m2, K=mw*w+b, P=sl==='add'?K+x0:K*x0, V=P+c;
     const mc=c<0?' + '+(-c):' − '+c, pc=c<0?' − '+(-c):' + '+c, fs=poly([[1,2],[b,1],[c,0]]), lt=(m,t)=>(m===1?t:m+t)+' + '+b, pr=sl==='add'?K+' + '+x0:K+' · '+x0;
-    o.g('a','f(x) = '+fs); o.g('b','0 < '+x0+' ≤ '+w); o.g('d','f('+w+') = '+(w*w+b*w+c),1); o.g('e',b+' is below 5',1);
+    o.g('a','f(x) = '+fs); o.g('b','0 < '+x0+' ≤ '+w); o.g('d','f('+w+') = '+(w*w+b*w+c),1); o.g('e',b+' is below 7',1); /* learner read: b runs to 6, so a spare given “5 is below 5” was false */
     o.r('f',0,'f(x) = '+fs,'given',['g:a']);
     o.r('f0',0,'f(0) = '+sg(c),'substitution',['f'],{f:['the polynomial-slope technique','the average-slope technique','the slope-means-no-gap technique']});
     o.r('fp',0,'f′(t) = '+lt(m2,'t')+', at every real t','the polynomial-slope technique',['f'],{f:['the average-slope technique','the slope-bound technique','the zero-slope-is-constant technique'],bad:sl==='low'});
@@ -27996,6 +27996,7 @@ T('36·comp.day','36·comp','megabytes a pass','megabytes a day','the two-digit 
 T('36·comp.send','36·comp','megabytes a picture','seconds to send a picture','the two-digit technique',(q,c)=>{ if(!c.prev||c.prev.s.id!=='36·comp.pic') return null; const k=pk([64,128,256,512,1000].filter(k=>nice(qd(qm(q.v,Q(8000)),Q(k))))); return k?{k}:null; },p=>'the radio sends '+p.k+' kilobits a second, a byte is 8 bits and a megabyte 1000 kilobytes: find the seconds to send one picture',
   (p,x)=>qd(qm(x,Q(8000)),Q(p.k)),(p,x)=>[[qd(qm(x,Q(1000)),Q(p.k)),'bytes are taken as bits'],[qd(qm(x,Q(8)),Q(p.k)),'megabytes are taken as kilobytes'],[qd(Q(p.k),qm(x,Q(8))),'the rate is divided by the size']]);
 Object.assign(SING,{'solar panels in orbit':'solar panel in orbit','watts in sunlight':'watt in sunlight','watt-hours stored for the shadow':'watt-hour stored for the shadow','watt-hours of battery to carry':'watt-hour of battery to carry'});
+Object.assign(SING,{feet:'foot'}); /* learner read: 17·then card 73 said “1 feet” */
 T('36·eng.orbit','36·eng','solar panels in orbit','watts in sunlight','the best-point technique',(q,c)=>{ const o=pk([[30,8],[36,5],[40,10],[30,10]].filter(([V,I])=>nice(qm(q.v,Q(V*I))))); return o?{V:o[0],I:o[1]}:null; },p=>'in full sunlight above the air each panel gives its most at '+p.V+' volts and '+p.I+' amps: find the watts all the panels give',
   (p,x)=>qm(x,Q(p.V*p.I)),(p,x)=>[[Q(p.V*p.I),'it gives one panel only'],[qm(x,Q(p.V+p.I)),'volts and amps are added'],[qd(qm(x,Q(p.V)),Q(p.I)),'volts are divided by amps']]);
 T('25·cb7.shadow','25·cb7','watts in sunlight','watt-hours stored for the shadow','the energy technique',(q,c)=>{ const k=pk([2,3,4].filter(k=>nice(qd(q.v,Q(2*k))))); return k?{k}:null; },p=>'the craft runs on one '+['','','half','third','quarter'][p.k]+' of that, and each turn round the earth it spends half an hour in the earth’s shadow on its battery: find the watt-hours the battery must give',
