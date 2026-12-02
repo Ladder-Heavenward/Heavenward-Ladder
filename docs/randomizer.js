@@ -31882,7 +31882,19 @@ function modeNow(){ const on=kindsOn(); if(on.length) return on[0]; const f=MODE
 
 const KEEPSEEN=120; /* norepeatwindow: how many answered questions are held back */
 function recentSeen(){ const u=get('rand:seen',{}), ks=Object.keys(u); if(ks.length<=KEEPSEEN) return u; const o={}; ks.sort((a,b)=>u[b]-u[a]).slice(0,KEEPSEEN).forEach(k=>{ o[k]=u[k]; }); return o; }
-function build(mode){
+/* kindspread (Andrew 2026-12-02 23:53Z: "Find a way to compact the same kind of question in the laundry"): a card's kind is its index
+   head (the picture kind, the chain's seed story, the seed technique), with any turn· and source prefix taken off. The dealer keeps the
+   last KINDWIN kinds served; a fresh card of the kind just served, or of a kind already served twice in that window, or a second turned
+   card in a row, is set aside and another drawn, up to KINDTRIES draws or a third of a second. When the pools switched on hold too few
+   kinds to avoid it, the least repeated draw is served. */
+const KINDWIN=8, KINDTRIES=6, KINDMS=330;
+function kindOf(q){ return String(q&&q.index||'').replace(/^[a-z0-9]+:/,'').replace(/^turn·/,'').split(/[\[~#]/)[0]; }
+function turnedQ(q){ return /^[a-z0-9]+:turn·/.test(String(q&&q.index||''))||/^Turned around/.test(String(q&&q.ask||'')); }
+function kindCost(q,run){ const k=kindOf(q), n=run.filter(r=>r.k===k).length; return (run[0]&&run[0].k===k?4:0)+(n>=2?2*(n-1):0)+(run[0]&&run[0].t&&turnedQ(q)?1:0); }
+function build(mode){ const run=get('rand:kindrun',[]), t0=Date.now(); let best=null, bc=1e9;
+  for(let i=0;i<KINDTRIES;i++){ const q=build0(mode); if(!q||q.closed) return best||q; const c=kindCost(q,run); if(c<bc){ best=q; bc=c; } if(!c||Date.now()-t0>KINDMS) break; }
+  put('rand:kindrun',[{k:kindOf(best),t:turnedQ(best)}].concat(run).slice(0,KINDWIN)); return best; }
+function build0(mode){
   mode=mode||modeNow();
   const off=get('rand:off',{}), isOff=P=>!!off['rung:'+rungOf(P.step)];
   if(![...SEEDS,...toggled(),...BANK].some(P=>P.open())&&!avail('read')) return {closed:'The Laundry opens when you reach your first step with questions in it.'};
