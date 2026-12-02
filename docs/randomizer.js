@@ -15125,10 +15125,10 @@ gl('18c.meet','line','vec',{mk:()=>({a:nz(-3,3),b:nz(-3,3),c:ri(-6,6)}),say:p=>'
   cite:'the two-lines-meet technique',ln:(l,p,r,nm,nx)=>nx+', where ℓ meets '+ltx(Q(p.a),Q(p.b),Q(p.c))+': '+r});
 gl('18c.parallel','line','line',{mk:()=>({w:[ri(-4,4),ri(-4,4)]}),say:p=>'find the line through '+pv(p.w)+' parallel to ℓ; it is the new ℓ',
   f:(l,p)=>lnorm(l.a,l.b,qa(qm(l.a,Q(p.w[0])),qm(l.b,Q(p.w[1])))),w:l=>[['ℓ itself is kept, its right side not worked out again at the point',l]],
-  cite:'the parallel-through-a-point technique',ln:(l,p,r)=>'the parallel to ℓ through '+pv(p.w)+': '+r});
+  cite:'the parallel-through-a-point technique',ln:(l,p,r)=>'the parallel to ℓ through '+pv(p.w)+', the new ℓ: '+r});
 gl('18c.perp','line','line',{mk:()=>({w:[ri(-4,4),ri(-4,4)]}),say:p=>'find the line through '+pv(p.w)+' at right angles to ℓ; it is the new ℓ',
   f:(l,p)=>lnorm(qn(l.b),l.a,qa(qm(qn(l.b),Q(p.w[0])),qm(l.a,Q(p.w[1])))),w:(l,p)=>[['the parallel through the point is drawn instead of the perpendicular',lnorm(l.a,l.b,qa(qm(l.a,Q(p.w[0])),qm(l.b,Q(p.w[1]))))]],
-  cite:'the perpendicular-lines technique',ln:(l,p,r)=>'the perpendicular to ℓ through '+pv(p.w)+': '+r});
+  cite:'the perpendicular-lines technique',ln:(l,p,r)=>'the perpendicular to ℓ through '+pv(p.w)+', the new ℓ: '+r /* learner read 2026-12-02 (26·cb24 card 21): the next line’s ℓ is this line */});
 gl('18c.foot','line','vec',{mk:()=>({w:[ri(-4,4),ri(-4,4)]}),say:p=>'find the point of the line ℓ nearest to '+pv(p.w),
   f:(l,p)=>{ const n2=qa(sq(l.a),sq(l.b)), t=qd(qsub(qa(qm(l.a,Q(p.w[0])),qm(l.b,Q(p.w[1]))),l.c),n2); return [qsub(Q(p.w[0]),qm(t,l.a)),qsub(Q(p.w[1]),qm(t,l.b))]; },
   w:(l,p)=>{ const n2=qa(sq(l.a),sq(l.b)), s=qsub(qa(qm(l.a,Q(p.w[0])),qm(l.b,Q(p.w[1]))),l.c), t=qd(s,n2);
