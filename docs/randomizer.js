@@ -24041,16 +24041,18 @@ addClose('19·chem.ring',[Tm(X({u:'mass units',out:'grams',k:()=>pick([2,3,5]),a
   G(X({u:'degrees for the smallest turn',k:'above',ask:(S,p)=>'a model is turned '+p.K+' degrees: how much short of that is the smallest turn?',ln:()=>'degrees short'},LESS))]);
 
 /* ---------- 20·nav.heading: a heading after turns ---------- */
+/* learner read 2026-12-02: the law reads past 360 (H(11) = 400), and the steps added to it raw, so a "heading" of 560° came out; every step now gives a compass heading, 0 to 359 */
+const hw=v=>{ const n=num(v); return Number.isInteger(n)?Q(((n%360)+360)%360):null; };
 map('20·nav.heading',[
- ['set',Y({af:['read'],u:'degrees',out:'degrees',kd:'s',k:()=>pick([10,15,20]),
-   ask:(S,p)=>'a current sets the ship '+p.K+' degrees to port of its heading: what is its track?',lab:()=>'track over the ground',
-   w:[['the set is taken to starboard',(S,p)=>'set '+p.K+'° to port: add '+p.K],null],xs:(S,p,q)=>[['the set is counted twice',qa(q.v,qm(Q(-2),p.k)),(S2,p2)=>'set '+p2.K+'° to port: take '+p2.K+' off twice']]},T('20·nav','the heading-sum technique'))],
- ['mag',Y({af:['read','m:heading.set'],u:'degrees',out:'degrees',kd:'a',k:()=>pick([15,20]),
-   ask:(S,p)=>'the compass there reads '+p.K+' degrees more than true: what does the compass show?',lab:()=>'the compass reading',
-   w:[['the variation is taken off',(S,p)=>'it reads '+p.K+'° more: take '+p.K+' off'],null],xs:(S,p,q)=>[['the variation is doubled',qa(q.v,qm(Q(2),p.k)),(S2,p2)=>'it reads '+p2.K+'° more: add '+p2.K+' twice']]},T('20·nav','the heading-sum technique'))],
- ['about',Y({af:['m:heading.set','m:heading.mag'],u:'degrees',out:'degrees',kd:'a',k:180,
-   ask:()=>'the helmsman then comes about to run straight back: what heading now?',lab:()=>'heading coming back',
-   w:[['the half turn is taken off',null],null],xs:(S,p,q)=>[['a full turn is added, as if back means round',qa(q.v,Q(360)),'add 360 to come back'],['a quarter turn is added',qa(q.v,Q(90)),'add 90 to come back']]},T('20·nav','the heading-sum technique'))]]);
+ ['set',Y({af:['read'],u:'degrees',out:'degrees',k:()=>pick([10,15,20]),f:(S,p,q)=>hw(qa(q.v,qn(p.k))),ex:(S,p,q)=>'('+qs(q.v)+' − '+p.K+') mod 360',
+   ask:(S,p)=>'a current sets the ship '+p.K+' degrees to port of its heading: what is its track, from 0 to 359 degrees?',lab:()=>'track over the ground',
+   xs:(S,p,q)=>[['the set is taken to starboard',hw(qa(q.v,p.k)),(S2,p2)=>'set '+p2.K+'° to port: add '+p2.K],['the set is counted twice',hw(qa(q.v,qm(Q(-2),p.k))),(S2,p2)=>'set '+p2.K+'° to port: take '+p2.K+' off twice']]},T('20·nav','the heading-sum technique'))],
+ ['mag',Y({af:['read','m:heading.set'],u:'degrees',out:'degrees',k:()=>pick([15,20]),f:(S,p,q)=>hw(qa(q.v,p.k)),ex:(S,p,q)=>'('+qs(q.v)+' + '+p.K+') mod 360',
+   ask:(S,p)=>'the compass there reads '+p.K+' degrees more than true: what does the compass show, from 0 to 359 degrees?',lab:()=>'the compass reading',
+   xs:(S,p,q)=>[['the variation is taken off',hw(qa(q.v,qn(p.k))),(S2,p2)=>'it reads '+p2.K+'° more: take '+p2.K+' off'],['the variation is doubled',hw(qa(q.v,qm(Q(2),p.k))),(S2,p2)=>'it reads '+p2.K+'° more: add '+p2.K+' twice']]},T('20·nav','the heading-sum technique'))],
+ ['about',Y({af:['m:heading.set','m:heading.mag'],u:'degrees',out:'degrees',k:180,f:(S,p,q)=>hw(qa(q.v,Q(180))),ex:(S,p,q)=>'('+qs(q.v)+' + 180) mod 360',
+   ask:()=>'the helmsman then comes about to run straight back: what heading now, from 0 to 359 degrees?',lab:()=>'heading coming back',
+   xs:(S,p,q)=>[['a full turn is added, as if back means round',hw(q.v),'add 360 to come back'],['a quarter turn is added',hw(qa(q.v,Q(90))),'add 90 to come back']]},T('20·nav','the heading-sum technique'))]]);
 
 /* ---------- 21·then.slant: sunlight at a slant ---------- */
 map('21·then.slant',[
