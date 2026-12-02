@@ -13985,7 +13985,7 @@ LINK({id:'27h.wedgeread',from:'vec',to:'num',steps:()=>['27h','29·cb28'],make:(
   say:(p,nm)=>'read ('+as(p.a)+') ∧ ('+as(p.b)+') on the vectors '+nm+' and '+pv(p.w),
   act:(s,p)=>num(qsub(qm(cov(p.a,s.u),cov(p.b,p.w)),qm(cov(p.a,p.w),cov(p.b,s.u)))),cite:()=>'the two-vector technique',
   slips:(s,p)=>[{why:'the two products are added instead of taken away',v:qa(qm(cov(p.a,s.u),cov(p.b,p.w)),qm(cov(p.a,p.w),cov(p.b,s.u)))},{why:'only the first product is taken',v:qm(cov(p.a,s.u),cov(p.b,p.w))}],
-  line:(o,p,nm)=>'the wedge read on '+nm+' and '+pv(p.w)+': '+qs(o.v)});
+  line:(o,p,nm)=>'('+as(p.a)+') ∧ ('+as(p.b)+') read on '+nm+' and '+pv(p.w)+': '+qs(o.v)});
 /* paths and their edges */
 const FS=[[[2,0,Q(1)],[0,1,Q(-1)]],[[1,1,Q(1)],[0,0,Q(1)]],[[1,0,Q(2)],[0,2,Q(1)]],[[1,1,Q(1)]],[[2,0,Q(1)],[0,2,Q(1)]]];
 const OM=[form1([[0,1,Q(-1)]],[[1,0,Q(1)]]),form1([[0,1,Q(1)]],[]),form1([[1,1,Q(1)]],[[0,0,Q(1)]]),form1([[0,0,Q(1)]],[[1,0,Q(2)]]),form1([],[[2,0,Q(1)]])];
@@ -14827,7 +14827,7 @@ NL('15g.squares','add the squares 1² + 2² + ⋯ up to the square of '+HN,'the 
 LINK({id:'15h.right',from:'fn',to:'num',steps:()=>['15h'],make:()=>({a:ri(-1,1),n:ri(2,4),w:pick([Q(1),Q(1,2)])}),say:(p,nm)=>'add up '+nm+' at the right ends of '+p.n+' strips of width '+qs(p.w)+' from x = '+qs(Q(p.a))+', each times the width',
   act:(s,p)=>{ let t=Q(0); for(let i=1;i<=p.n;i++){ const v=ev(s.t,qa(Q(p.a),qm(Q(i),p.w))); if(!v) return null; t=qa(t,qm(v,p.w)); } return ok(t)?num(t):null; },cite:()=>'the strip-sum-between technique',
   slips:(s,p)=>{ let t=Q(0), u=Q(0); for(let i=0;i<p.n;i++){ const v=ev(s.t,qa(Q(p.a),qm(Q(i),p.w))), r=ev(s.t,qa(Q(p.a),qm(Q(i+1),p.w))); if(!v||!r) return []; t=qa(t,qm(v,p.w)); u=qa(u,r); } const out=[{why:'the left ends are used instead of the right',v:t}]; if(!qe(p.w,Q(1))) out.push({why:'the heights are not multiplied by the width',v:u}); return out; },
-  line:(o,p,nm)=>'right-end sum of '+nm+', '+p.n+' strips of '+qs(p.w)+': '+qs(o.v)});
+  line:(o,p,nm)=>'right-end sum of '+nm+', '+p.n+' strips of '+qs(p.w)+' from x = '+qs(Q(p.a))+': '+qs(o.v)});
 NL('15i.endless',p=>'add '+HN+', then it times '+qs(p.r)+', then times '+qs(p.r)+' again, and so on forever','the endless-ratio-sum technique',(s,p)=>num(qm(s.v,qi(qa(Q(1),qn(p.r))))),
   (s,p)=>[{why:'the sum is taken as a/(1 + r)',v:qm(s.v,qi(qa(Q(1),p.r)))},{why:'the first term is left out',v:qm(qm(s.v,p.r),qi(qa(Q(1),qn(p.r))))}],(o,p,nm,nx,s)=>'endless sum with ratio '+qs(p.r)+': '+par(s.v)+'/(1 − '+par(p.r)+') = '+qs(o.v),()=>({r:pick([Q(1,2),Q(1,3),Q(-1,2),Q(2,3),Q(1,4)])}));
 
