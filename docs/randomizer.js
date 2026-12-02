@@ -13192,7 +13192,7 @@ function setText(S,style){ const pc=setPieces(S); if(!pc.length) return style===
   return pc.map(c=>c.lo!==null&&c.hi!==null&&qe(c.lo,c.hi)?'x = '+qs(c.lo):c.lo===null?'x '+(c.hiIn?'≤':'<')+' '+qs(c.hi):c.hi===null?(pc.length>1?qs(c.lo)+' '+(c.loIn?'≤':'<')+' x':'x '+(c.loIn?'≥':'>')+' '+qs(c.lo)):qs(c.lo)+' '+(c.loIn?'≤':'<')+' x '+(c.hiIn?'≤':'<')+' '+qs(c.hi)).join(' or '); }
 /* where a formula is named: roots need what is not negative, bottoms need what is not 0 */
 function fval(t,x,strict){ const e=1e-9; if(t.t==='n') return qf(t.v); if(t.t==='x') return x; if(t.t==='+') return t.a.reduce((s,u)=>s+fval(u,x,strict),0); if(t.t==='*') return t.a.reduce((s,u)=>s*fval(u,x,strict),1);
-  if(t.t==='^'){ const b=fval(t.b,x,strict), ee=qf(t.e); if(!isFinite(b)) return NaN; if(t.e.q===2){ if(b<-e||(strict&&b<e)) return NaN; if(ee<0&&b<e) return NaN; return Math.pow(Math.max(b,0),ee); } if(ee<0&&Math.abs(b)<e) return NaN; return Math.pow(b,ee); }
+  if(t.t==='^'){ const b=fval(t.b,x,strict), ee=qf(t.e); if(!isFinite(b)) return NaN; if(t.e.q===2){ if(b<-e||(strict&&b<e)) return NaN; if(ee<0&&b<e) return NaN; return Math.pow(Math.max(b,0),ee); } if(ee<0&&Math.abs(b)<e) return NaN; if(b<0&&Math.abs(t.e.q)%2===1) return (Math.abs(t.e.p)%2===0?1:-1)*Math.pow(-b,ee); return Math.pow(b,ee); }
   return NaN; }
 function domCrit(t){ const out=[]; let bad=false; const walk=u=>{ if(bad||!u) return; if(u.t==='+'||u.t==='*') u.a.forEach(walk); else if(u.t==='f'){ bad=true; } else if(u.t==='^'){ walk(u.b); if(qint(u.e)&&u.e.p>=0) return;
       const c=toPoly(u.b); if(c){ const rs=ratRoots(c); if(rs===null) bad=true; else out.push(...rs); return; }
