@@ -12322,7 +12322,7 @@ function show(t,ctx){ ctx=ctx||0; /* 0 top, 1 inside a sum, 2 factor, 3 base */
   if(t.t==='n'){ const s=qs(t.v); return (ctx>=2&&(t.v.p<0||t.v.q!==1))||(ctx===3&&false)?'('+s+')':s; }
   if(t.t==='x') return 'x';
   if(t.t==='+'){ let s=''; t.a.forEach((u,i)=>{ const neg=(u.t==='n'&&u.v.p<0)||(u.t==='*'&&isN(u.a[0])&&u.a[0].v.p<0);
-      const v=neg?(u.t==='n'?N(qn(u.v)):simpNegHead(u)):u, us=show(v,1); s+=i===0?(neg?'−'+us:us):(neg?' − ':' + ')+us; }); return wrap(s,ctx>=2); }
+      const v=neg?(u.t==='n'?N(qn(u.v)):simpNegHead(u)):u, us=neg&&v.t==='+'?'('+show(v,0)+')':show(v,1); /* learner read 2026-12-02: −(a − b) inside a sum kept its bracket; it showed as −a − b */ s+=i===0?(neg?'−'+us:us):(neg?' − ':' + ')+us; }); return wrap(s,ctx>=2); }
   if(t.t==='*'){ const den=t.a.filter(u=>u.t==='^'&&u.e.p<0), nu=t.a.filter(u=>!(u.t==='^'&&u.e.p<0));
     if(den.length){ const D=den.map(u=>qe(u.e,Q(-1))?u.b:P(u.b,qn(u.e))), ds=D.length===1?(D[0].t==='*'?'('+show(D[0],0)+')':show(D[0],3)):'('+show(M(...D),0)+')'; let ns, neg=false, nn=nu.slice();
       if(nn.length&&isN(nn[0])&&nn[0].v.p<0){ neg=true; nn[0]=N(qn(nn[0].v)); if(qe(nn[0].v,Q(1))) nn.shift(); }
@@ -28440,7 +28440,7 @@ Object.assign(SING,{'tonnes of propellant at the pad':'tonne of propellant at th
   /* STATISTICS on other links: an expected count follows the size of what was watched */
   [['bird strikes expected','birds','the airport handles',' as many flights in the season that follows'],['moose crashes expected','moose','the fleet drives',' as many kilometres the year after'],['whales expected','whales','the watch is kept for',' as many hours on the way home'],['breakdowns expected','stops','the machine is run for',' as long before its next overhaul'],['tagged fish expected in the catch','tags','the next catch is',' as large, from the same lake']].forEach(u=>{
     SING[u[0]]=SING[u[0]]||u[0];
-    dl('22·stat.more'+u[1],'22·stat',u[0],'the pages-add technique',[[Q(2),Q(2)],[Q(3),Q(3)],[Q(1,2),Q(1,2)]],k=>u[2]+' '+k+u[3]+', and rare counts that run apart add: find the count expected then',
+    dl('22·stat.more'+u[1],'22·stat',u[0],'the pages-add technique',[[Q(2),Q(2)],[Q(3),Q(3)],[Q(1,2),Q(1,2)]],k=>u[2]+' '+k+u[3]+', and rare counts that run apart add: find the count expected for it alone, not for both together',
       p=>[[sq(p.k),'the change is used twice'],[inv(p.k),'the expected count is changed the opposite way'],[Q(1),'the expected count is kept, whatever is watched']]); });
   /* 5·stat: a mean follows a raise */
   T('5·stat.raise','5·stat','dollars of average monthly pay','dollars of average monthly pay','the shift-and-stretch technique',(q,c)=>{ const r=pk([10,5,4].filter(r=>isInt(qm(q.v,Q(r+1,r))))); return r?{r}:null; },p=>'every worker’s pay is raised by 1/'+p.r+' of itself: find the average monthly pay now',
