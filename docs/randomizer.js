@@ -2578,7 +2578,7 @@ K({id:'isometry',step:'20c',steps:['20c','20e'],title:'which move took the shape
 
 /* 20j: a turn in coordinates */
 K({id:'turnmat',step:'20j',title:'where a turn takes a point',make(F__){ const T__=F__||LPICK(this,'g.turnmat',()=>LX([90,180,270,45],LRG(-3,3),LRG(-3,3)).filter(([d,x,y])=>x||y)); if(!T__) return null; const [deg,x,y]=T__; if(!x&&!y) return null; const th=deg*Math.PI/180, X=x*Math.cos(th)-y*Math.sin(th), Y=x*Math.sin(th)+y*Math.cos(th);
-  const S=v=>{ const rr=r2(v); if(deg!==45) return sg(Math.round(v)); const k=Math.round(v*Math.SQRT2*1e6)/1e6; return near(k,Math.round(k))?(Math.round(k)===0?'0':(Math.round(k)<0?M:'')+(Math.abs(Math.round(k))===1?'':Math.abs(Math.round(k)))+'√2/2'):dec(rr); };
+  const S=v=>{ const rr=r2(v); if(deg!==45) return sg(Math.round(v)); const k=Math.round(v*Math.SQRT2*1e6)/1e6; return near(k,Math.round(k))?(K=>{ const A=Math.abs(K); return K===0?'0':(K<0?M:'')+(A%2===0?(A===2?'':A/2)+'√2':(A===1?'':A)+'√2/2'); })(Math.round(k)):dec(rr); };
   const P=(a,b)=>'('+S(a)+', '+S(b)+')', right=P(X,Y), o=four(right,[P(Y,X),P(-X,-Y),P(x*Math.cos(th)+y*Math.sin(th),-x*Math.sin(th)+y*Math.cos(th)),P(-Y,X)]); if(!o) return null;
   return card(this,{ix:[deg,x,y].join(','),links:['20j.turn('+deg+'°)'], fig:plane([{t:'dots',pts:[[x,y]]},{t:'line',pts:[[0,0],[x,y]],k:'b',dash:1}],'a point to be turned',{x:[-4.5,4.5],y:[-4.5,4.5],sx:1,sy:1,lx:1,ly:1,xl:'x',yl:'y'}),
     ask:'The point ('+sg(x)+', '+sg(y)+') is turned '+deg+'° anticlockwise about 0. Where does it land?', right, opts:o,
