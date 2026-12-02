@@ -29914,7 +29914,7 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
   /* a close's own test also asks whether its steps are open; here the link's step does that, so the test is run with that part set aside */
   const fitsC=(C,S,q,last,ctx)=>{ const st=C.steps; C.steps=[]; try{ return !!C.fits(S,q,last,ctx,null); }catch(e){ return false; } finally{ C.steps=st; } };
   const isRead=l=>l==='9a.read'||l==='5g.put'||/\.own$/.test(l||'');
-  const FORMULA=/(?:^|[^\wα-ω])[A-Za-zα-ω]\([A-Za-z]\) = /, /* not \b: a Greek letter is no word letter to \b, so θ(t) = 16t² slipped past */ dangles=S=>!!(S&&(FORMULA.test(S.story||'')||(S.x&&/^[a-zα-ω]$/i.test(S.x)&&new RegExp('\\d'+S.x+'(?![A-Za-zα-ω])').test(S.story||'')))); /* learner read 2026-12-02: a law written bare in its story (s = x² = 36t) dangles too */
+  const FORMULA=/(?:^|[^\wα-ω])[A-Za-zα-ω]\([A-Za-zα-ω]\) = /, /* learner read 2026-12-02: v(ω) = ω/20 slipped past while the bracket took Latin letters only */ /* not \b: a Greek letter is no word letter to \b, so θ(t) = 16t² slipped past */ dangles=S=>!!(S&&(FORMULA.test(S.story||'')||(S.x&&/^[a-zα-ω]$/i.test(S.x)&&new RegExp('\\d'+S.x+'(?![A-Za-zα-ω])').test(S.story||'')))); /* learner read 2026-12-02: a law written bare in its story (s = x² = 36t) dangles too */
   const lead=(p,ask)=>p.dealt?p.S.story+' '+cap(ask):ask; /* learner read 2026-12-01: a story dealt in past its first step would show a formula the walk never uses, so a middle or closing link refuses a fresh story that carries one (dangles) */
   /* a walk that has left a story does not start the same story again under another name */
   const again=(c,L)=>!!(c&&c.chain&&c.chain.some(e=>e.s&&e.s.law===L.id));
