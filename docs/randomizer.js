@@ -770,7 +770,7 @@ K({id:'step',step:'9e',title:'the step of a line',make(){
     const ws=uniq(right,[frac(dx,dy),frac(-dy,dx),sg(dy),frac(dy,dx+1)]).slice(0,3); if(ws.length<3) continue;
     return card(this,{ix:[x1,y1,x2,y2].join(','), fig:svg({x:[-4.5,4.5],y:[-4.5,4.5],xl:'x',yl:'y',parts:[{t:'fn',f:x=>m*x+b,from:-4.5,to:4.5},{t:'dots',pts:[[x1,y1],[x2,y2]]}],alt:'a line through two marked points'}),
       ask:'The line passes through the two marked points. What is its step m in y = mx + b?', right, opts:sh([right,...ws]),
-      why:'From ('+sg(x1)+', '+sg(y1)+') to ('+sg(x2)+', '+sg(y2)+') the line rises '+sg(dy)+' over a run of '+dx+'. By same-ratio, m = '+sg(dy)+'/'+dx+' = '+right+': the rise over the run, not the run over the rise.'}); }
+      why:'From ('+sg(x1)+', '+sg(y1)+') to ('+sg(x2)+', '+sg(y2)+') the line rises '+sg(dy)+' over a run of '+dx+'. By same-ratio, m = '+sg(dy)+'/'+dx+(sg(dy)+'/'+dx===right?'':' = '+right)+': the rise over the run, not the run over the rise.'}); }
   return null; }});
 
 /* 9·stat: a histogram, read by the bins technique */
