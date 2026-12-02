@@ -2408,13 +2408,13 @@ const NL=(()=>{
   const saysName=(s,ch)=>{ const w=N[ch.toLowerCase()]; return w?new RegExp('\\b'+w+'\\b','i').test(s):new RegExp('\\bcurly '+String.fromCharCode(65+C.indexOf(ch))+'\\b').test(s); };
   /* where each name goes in a run of text: a letter standing as a word gets its name right after it, "δ (small delta)";
      a letter written onto its brackets keeps them, "φ(x) (φ is small phi)"; a letter inside a formula gets it where the clause ends, so the formula stays whole */
-  const plan=(str,hits)=>{ const ins=[], group=new Map();
+  const plan=(str,hits,glued)=>{ const ins=[], group=new Map(), tails=new Set();
     const end=i=>{ let j=i; while(j<str.length&&/[₀-₉ᵢⱼₖₙ′″'*]/.test(str[j])) j++; if(str[j]!=='(') return [j,false]; let d=0; for(let q=j;q<str.length;q++){ if(str[q]==='(') d++; else if(str[q]===')'&&!--d) return [q+1,true]; } return [i,false]; };
-    hits.forEach(h=>{ const st=h.i-h.ch.length, pv=st>0?str[st-1]:' ', nx=h.i<str.length?str[h.i]:' ';
+    hits.forEach(h=>{ const st=h.i-h.ch.length, pv=st>0?str[st-1]:' ', nx=h.i<str.length?str[h.i]:glued?'x':' ';
       const [at,app]=/[\s“‘>]/.test(pv)?end(h.i):[h.i,false]; if(app){ ins.push({at,txt:' ('+h.ch+' is '+nameOf(h.ch)+')'}); return; }
       if(/[\s“‘>]/.test(pv)&&/[\s,.;:?!”’<]/.test(nx)){ ins.push({at:h.i,txt:' ('+nameOf(h.ch)+')'}); return; }
-      const m=/[.;:?!](\s|$|<)/.exec(str.slice(h.i)), at2=m?h.i+m.index:str.replace(/\s+$/,'').length; (group.get(at2)||group.set(at2,[]).get(at2)).push(h.ch); });
-    group.forEach((chs,at)=>ins.push({at,txt:' ('+chs.map(ch=>ch+' is '+nameOf(ch)).join(', ')+')'}));
+      const m=/[.;:?!](\s|$|<)/.exec(str.slice(h.i)), at2=m?h.i+m.index:str.replace(/\s+$/,'').length; if(!m) tails.add(at2); (group.get(at2)||group.set(at2,[]).get(at2)).push(h.ch); });
+    group.forEach((chs,at)=>ins.push({at,txt:' ('+chs.map(ch=>ch+' is '+nameOf(ch)).join(', ')+')',tail:tails.has(at)}));
     return ins.sort((a,b)=>b.at-a.at); };
   const SKIP='script,style,template,h1,h2,h3,h4,.tags,.pn,nav,.eyebrow,.sthead,.stnext,.qid,button,.lbar,#lbar,.fvhead,.home,.gname,.brkkey,.phkey,.lockhint';
   const R='header.top,section.class,section.pic,section.slides,section.sayback,section.qs,section.questions,section.star';
@@ -2452,13 +2452,29 @@ const NL=(()=>{
       else note(blockOf(el),want); };
     const text=t=>{ const hits=scan(t.data).filter(h=>{ if(seen.has(h.ch)) return false; seen.add(h.ch); return !said(t.parentElement,h.ch); }); if(!hits.length) return;
       if(t.parentElement.closest('svg,pre,.eqline,.eqline-words,.lines,.texline,table')){ note(blockOf(t.parentElement),hits.map(h=>h.ch)); return; }
-      plan(t.data,hits).forEach(x=>{ const rest=t.splitText(x.at), sp=document.createElement('span'); sp.className='gname gname-in'; sp.textContent=x.txt; rest.before(sp); }); };
+      plan(t.data,hits,gluedAfter(t)).forEach(x=>{ const rest=t.splitText(x.at);
+        /* the clause runs on past this run of text (into a sub, a sup or a tag): the name waits for the clause's end, so the formula stays whole */
+        if(x.tail&&runsOn(rest)){ const mk=document.createComment('nl'); mk.__nlTxt=x.txt; rest.before(mk); tailMarks.push(mk); return; }
+        const sp=document.createElement('span'); sp.className='gname gname-in'; sp.textContent=x.txt; rest.before(sp); }); };
+    const tailMarks=[];
+    /* does the formula carry on straight past this point, with no space, into the next tag (e then its sub n)? */
+    const runsOn=rest=>!rest.data.length&&gluedAfter(rest);
+    const gluedAfter=node=>{ let n=node; while(n&&!n.nextSibling){ n=n.parentNode; if(!n||n.nodeType!==1||n.matches('p,li,td,th,dd,dt,figcaption,div,section,.cap,.row')) return false; }
+      const nx=n.nextSibling; if(!nx) return false; if(nx.nodeType===3) return !!nx.data&&!/^[\s,.;:?!)”’]/.test(nx.data); return nx.nodeType===1&&!nx.matches('br,.gname'); };
+    const placeTails=()=>tailMarks.forEach(mk=>{ const sp=document.createElement('span'); sp.className='gname gname-in'; sp.textContent=mk.__nlTxt;
+      const box=mk.parentNode&&(mk.parentNode.closest?mk.parentNode:mk.parentNode.parentElement).closest('p,li,td,th,dd,dt,figcaption,.cap,.row,div,section')||mk.parentNode;
+      const tw=document.createTreeWalker(box,NodeFilter.SHOW_TEXT); tw.currentNode=mk; let n, last=null;
+      while((n=tw.nextNode())){ if(n.parentElement&&n.parentElement.closest('.gname,.katex,annotation,script,style')) continue; last=n;
+        const m=/[.;:?!](\s|$)/.exec(n.data); if(m){ n.splitText(m.index).before(sp); mk.remove(); return; } }
+      if(last&&last.data.trim()){ const k=last.data.replace(/\s+$/,'').length; (k<last.data.length?last.splitText(k):(last.after(document.createTextNode('')),last.nextSibling)).before(sp); }
+      else mk.replaceWith(sp);
+      mk.remove(); });
     const walk=node=>{ if(node.nodeType===3){ if(node.data.trim()) text(node); return; } if(node.nodeType!==1||node.matches(SKIP)) return;
       if(node.__nlRoll){ rollLetters(node.__nlRoll).forEach(ch=>seen.add(ch)); return; } /* named in its items already */
       if(node.hasAttribute('data-tex')||node.hasAttribute('data-tex-inline')){ tex(node); return; }
       if(node.matches('.katex')){ const an=node.querySelector('annotation'); if(an){ if(node.closest('.katex-display')) node.closest('.katex-display').setAttribute('data-tex',an.textContent); else node.setAttribute('data-tex-inline',an.textContent); tex(node.closest('.katex-display')||node); } return; }
       [...node.childNodes].forEach(walk); };
-    roots().forEach(walk); };
+    roots().forEach(walk); placeTails(); };
   return {run,items};
 })();
 window.LadderNameItems=NL.items;
