@@ -17125,7 +17125,7 @@ T('10c.prod','sums, products and quotients of functions',p=>'f(x) = x²'+pm(p.a)
   (n,o,p)=>'with f(x) = x²'+pm(p.a)+' and g(x) = '+m(p.b)+'x, f('+qs(n)+') · g('+qs(n)+') = '+qs(qa(sq(n),F(p.a)))+' · '+qs(qm(F(p.b),n))+' = '+qs(o),()=>({a:nz(-5,5),b:nz(-3,3)}));
 T('10f.onex','the one-over-x-far-out technique',p=>'find the limit of '+HN+' + '+p.k+'/x as x → ∞',n=>n,
   [['the far-out term is kept',(n,p)=>qa(n,F(p.k))],['the number is lost and the fraction kept',(n,p)=>p.k],['the limit is taken as 0',n=>qz(n)?null:0]],
-  (n,o,p)=>p.k+'/x → 0, so the limit is '+qs(o),kp);
+  (n,o,p)=>'the limit of '+qs(n)+' + '+p.k+'/x as x → ∞: '+p.k+'/x → 0, so the limit is '+qs(o),kp); /* the line names the whole expression, so a slipped limit reads as wrong (29·cb3 learner read) */
 T('10f.farout','the far-out-too technique',p=>'find the limit of ('+HN+'x'+pm(p.a)+')/(x'+pm(p.b)+') as x → ∞',n=>n,
   [['the far ends are dropped instead of the near ones',(n,p)=>Q(p.a,p.b)],['the tops and bottoms are added',(n,p)=>qa(n,F(p.a))],['the limit is taken as infinite and 0 given',n=>qz(n)?null:0]],
   (n,o,p)=>'divide through by x: ('+qs(n)+pm(p.a)+'/x)/(1'+pm(p.b)+'/x) → '+qs(o),()=>({a:nz(-9,9),b:nz(-9,9)}));
