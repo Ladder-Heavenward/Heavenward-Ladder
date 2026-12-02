@@ -14736,7 +14736,7 @@ LINK({id:'13g.chord',from:'fn',to:'num',steps:()=>['13g'],pt:true,poly:true,make
 LINK({id:'13i.three',from:'fn',to:'num',steps:()=>['13i'],pt:true,make:()=>({c:nz(-3,3)}),say:(p,nm)=>'find the slope of '+nm+'(x) · ('+show(lin(1,qn(p.x)))+') · ('+show(lin(1,qn(qa(p.x,Q(p.c)))))+') at x = '+qs(p.x),
   act:(s,p)=>{ const v=ev(s.t,p.x); return v?num(qm(v,Q(-p.c))):null; },cite:()=>'the three-factors technique',
   slips:(s,p)=>{ const d=sl(s.t,p.x); return d?[{why:'the slopes of the three factors are multiplied',v:d},{why:'only the first factor’s slope is kept',v:Q(0)}]:[]; },
-  line:(o,p,nm,nx,s)=>'slope at x = '+qs(p.x)+', only the ('+show(lin(1,qn(p.x)))+')′ term left: '+qs(ev(s.t,p.x)||Q(0))+' · '+par(Q(-p.c))+' = '+qs(o.v)});
+  line:(o,p,nm,nx,s)=>'the slope of '+nm+'(x) · ('+show(lin(1,qn(p.x)))+') · ('+show(lin(1,qn(qa(p.x,Q(p.c)))))+') at x = '+qs(p.x)+', only the ('+show(lin(1,qn(p.x)))+')′ term left: '+qs(ev(s.t,p.x)||Q(0))+' · '+par(Q(-p.c))+' = '+qs(o.v)});
 LINK({id:'13j.three',from:'fn',to:'num',steps:()=>['13j'],pt:true,make:()=>({c:nz(-2,2)}),say:(p,nm)=>'find the slope of '+nm+'(('+show(lin(1,p.c))+')²) at x = '+qs(p.x),
   act:(s,p)=>{ const u=qa(p.x,Q(p.c)), d=sl(s.t,qm(u,u)); if(!d) return null; const v=qm(d,qm(Q(2),u)); return ok(v)?num(v):null; },cite:()=>'the chains-of-three technique',
   slips:(s,p)=>{ const u=qa(p.x,Q(p.c)), d=sl(s.t,qm(u,u)), e=sl(s.t,p.x), out=[]; if(d) out.push({why:'the slope of the middle link is left off',v:d}); if(e) out.push({why:'the outer slope is read at x instead of at the inside',v:qm(e,qm(Q(2),u))}); return out; },
