@@ -13309,7 +13309,7 @@ GL({id:'27d.times',to:'grid',steps:()=>['27d'],make:cur=>{ if(!cur||!cur.m) retu
   say:(p,nm)=>'find '+gn(nm)+'B, for B = '+gsh(gq(p._b)),act:(s,p)=>{ const B=gq(p._b); if(B.length!==s.m[0].length) return null; const o=gmul(s.m,B); return o.length===2&&o[0].length===2?null:{k:'grid',m:o}; },
   cite:()=>'the product-is-doing technique',
   slips:(s,p)=>{ const B=gq(p._b), out=[]; if(B[0].length===s.m.length){ const o=gmul(B,s.m); out.push({why:'the product is taken in the other order, B first',k:'grid',m:o}); } const o=gmul(s.m,B); out.push({why:'the signs of the cross terms are turned, as in a determinant',k:'grid',m:s.m.map(r=>B[0].map((_,j)=>r.reduce((t,x,k)=>k%2?qsub(t,qm(x,B[k][j])):qa(t,qm(x,B[k][j])),Q(0))))}); return out.filter(w=>!geq(w.m,o)); },
-  line:(o,p,nm)=>gn(nm)+' times B: '+gsh(o.m)});
+  line:(o,p,nm)=>gn(nm)+' times B, for B = '+gsh(gq(p._b))+': '+gsh(o.m)});
 GL({id:'27g.turn3',to:'grid',steps:()=>['27g'],say:(p,nm)=>'turn the grid '+gn(nm)+' on its side, rows to columns',act:s=>geq(s.m,gT(s.m))?null:{k:'grid',m:gT(s.m)},cite:()=>'the side-turn technique',
   slips:s=>[{why:'the rows are put in the opposite order instead of turned',k:'grid',m:s.m.slice().reverse()}].filter(w=>!geq(w.m,gT(s.m))),line:(o,p,nm)=>gn(nm)+' turned on its side: '+gsh(o.m)});
 GL({id:'27l.lowest',to:'grid',steps:()=>['27l'],say:(p,nm)=>'bring '+gn(nm)+' to lowest terms by row moves',act:s=>({k:'grid',m:grref(s.m).m}),cite:()=>'the grid-lowest-terms technique',
