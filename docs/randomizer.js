@@ -17284,7 +17284,7 @@ T('16·eng.shear','shear and bending moment',p=>'the left support pushes up '+HN
   (n,o,p)=>'V = '+qs(n)+' − '+p.w+' · '+p.x+' = '+qs(o)+' N',()=>({w:ri(2,9),x:ri(2,5)}));
 T('16·econ.buyers','the buyers’ gain and the sellers’ gain',p=>'demand is p = '+p.a+' − q and the price is '+HN+': find the buyers’ gain',(n,p)=>qc(n,F(p.a))<0&&n.p>0?half(sq(qa(F(p.a),qn(n)))):null,
   [['the triangle is not halved',(n,p)=>sq(qa(F(p.a),qn(n)))],['the gain is taken as the gap in price',(n,p)=>qa(F(p.a),qn(n))],['the whole area under demand is given',(n,p)=>Q(p.a*p.a,2)]],
-  (n,o,p)=>'a triangle of height and width '+qs(qa(F(p.a),qn(n)))+': '+qs(o),()=>({a:ri(10,30)}));
+  (n,o,p)=>'demand p = '+p.a+' − q at the price '+qs(n)+': a triangle of height and width '+qs(qa(F(p.a),qn(n)))+', '+qs(o),()=>({a:ri(10,30)})); /* learner read 33l: the line said 13 with no trace of the 2 carried in */
 TW('17·then.div','the diversity index',HN+' species, each an equal share: find the diversity index H',n=>{ const z=WH(n,2,50); return z===null?null:'ln '+z; },
   [['the count itself is given',n=>String(W(n))],['the share is given',n=>'1/'+W(n)],['the sign is lost',n=>'−ln '+W(n)]],
   (n,o)=>'H = −'+qs(n)+' · (1/'+qs(n)+') ln(1/'+qs(n)+') = '+o);
