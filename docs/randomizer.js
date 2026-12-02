@@ -15182,7 +15182,7 @@ gl('18f.scale','vec','vec',{mk:()=>({o:[ri(-3,3),ri(-3,3)],k:pick([2,3,Q(1,2),Q(
   f:(P,p)=>[0,1].map(i=>qa(Q(p.o[i]),qm(qq(p.k),qsub(P[i],Q(p.o[i]))))),w:(P,p)=>[['the scaling is done from (0, 0) instead of from O',[0,1].map(i=>qm(qq(p.k),P[i]))],['the distance from O is divided by the factor',[0,1].map(i=>qa(Q(p.o[i]),qd(qsub(P[i],Q(p.o[i])),qq(p.k))))]],
   cite:'the scaling technique in the plane',ln:(P,p,r,nm,nx)=>nx+', '+nm+' scaled by '+qs(qq(p.k))+' from O = '+pv(p.o)+': '+r});
 gl('18f.fourth','vec','vec',{mk:()=>({b:[ri(-4,4),ri(-4,4)],c:[ri(-4,4),ri(-4,4)]}),say:(p,P,nm)=>'PQRS is a parallelogram with P = '+nm+', Q = '+pv(p.b)+', R = '+pv(p.c)+'; find its fourth corner S',
-  f:(P,p)=>[0,1].map(i=>qa(P[i],Q(p.c[i]-p.b[i]))),w:(P,p)=>[['Q and R are swapped, giving P + Q − R',[0,1].map(i=>qa(P[i],Q(p.b[i]-p.c[i])))]],cite:'the parallelogram technique',ln:(P,p,r,nm,nx)=>nx+', the corner S of PQRS: P + R − Q = '+r});
+  f:(P,p)=>[0,1].map(i=>qa(P[i],Q(p.c[i]-p.b[i]))),w:(P,p)=>[['Q and R are swapped, giving P + Q − R',[0,1].map(i=>qa(P[i],Q(p.b[i]-p.c[i])))]],cite:'the parallelogram technique',ln:(P,p,r,nm,nx)=>nx+', the corner S of PQRS with P = '+nm+', Q = '+pv(p.b)+', R = '+pv(p.c)+': P + R − Q = '+r});
 gl('18g.centroid','vec','vec',{mk:()=>({b:[ri(-5,5),ri(-5,5)],c:[ri(-5,5),ri(-5,5)]}),say:(p,P,nm)=>'find the centroid of the triangle '+nm+', '+pv(p.b)+', '+pv(p.c),
   f:(P,p)=>[0,1].map(i=>qm(qa(P[i],Q(p.b[i]+p.c[i])),Q(1,3))),w:(P,p)=>[['the sum of the corners is halved instead of divided by 3',[0,1].map(i=>qm(qa(P[i],Q(p.b[i]+p.c[i])),Q(1,2)))]],
   cite:'the centroid technique',ln:(P,p,r,nm,nx)=>nx+', the centroid of '+nm+', '+pv(p.b)+', '+pv(p.c)+': '+r});
@@ -15265,7 +15265,7 @@ gl('20·cb8.i','cx','cx',{say:(p,z,nm)=>'multiply '+nm+' by i, the quarter turn 
 gl('20·phys.mirror','vec','num',{mk:()=>({a:[ri(-5,5),rint(1,6)]}),say:(p,P,nm)=>'light goes from '+pv(p.a)+' to the mirror y = 0 and on to '+nm+' by the shortest path; find where along the mirror it touches',
   f:(B,p)=>qpos(B[1])?qd(qa(qm(Q(p.a[0]),B[1]),qm(B[0],Q(p.a[1]))),qa(B[1],Q(p.a[1]))):null,
   w:(B,p)=>[['the midpoint of the two ends is taken',qm(qa(B[0],Q(p.a[0])),Q(1,2))],['the target is not flipped, so the heights are taken away',qe(B[1],Q(p.a[1]))?null:qd(qsub(qm(Q(p.a[0]),B[1]),qm(B[0],Q(p.a[1]))),qsub(B[1],Q(p.a[1])))]],
-  cite:'the flip-the-target technique',ln:(B,p,r,nm)=>'the light touches y = 0, '+nm+' flipped to (x, −y), at x = '+r});
+  cite:'the flip-the-target technique',ln:(B,p,r,nm)=>'light from '+pv(p.a)+' to y = 0 and on to '+nm+', '+nm+' flipped to (x, −y): it touches at x = '+r});
 gl('20·chem.hand','perm','word',{say:(p,s,nm)=>'a carbon’s four neighbours are moved by the shuffle '+nm+'; say whether it is the same hand or the mirror hand',
   f:s=>{ let inv=0; for(let i=0;i<4;i++) for(let j=i+1;j<4;j++) if(s[i]>s[j]) inv++; return inv%2?'the mirror hand':'the same hand'; },
   w:s=>{ const m=s.filter((x,i)=>x!==i+1).length; return [['the places moved are counted, not the swaps',m%2?'the mirror hand':'the same hand']]; },cite:'the mirror-swap technique',ln:(s,p,r,nm)=>nm+' is an '+(r==='the same hand'?'even':'odd')+' shuffle of the neighbours: '+r});
