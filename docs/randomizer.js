@@ -16719,7 +16719,7 @@ T('5d.lessq','less than for rationals',p=>'take the lesser of '+HN+' and '+qs(p.
   (n,o,p)=>'the lesser of '+qs(n)+' and '+qs(p.r)+': '+qs(o),fq);
 TW('5d.agree','the keep-order technique for plus on ℚ',p=>'from '+HN+' < m, where m is '+HN+' + '+p.d+', add '+par(F(p.k))+' to both sides',(n,p)=>qs(qa(n,F(p.k)))+' < '+qs(qa(n,F(p.d+p.k))),
   [['the order is turned when a negative is added',(n,p)=>p.k<0?qs(qa(n,F(p.k)))+' > '+qs(qa(n,F(p.d+p.k))):null],['only one side is moved',(n,p)=>qs(qa(n,F(p.k)))+' < '+qs(qa(n,F(p.d)))]],
-  (n,o,p)=>'adding '+par(F(p.k))+' keeps the order: '+o,()=>({d:ri(1,5),k:nz(-6,6)}));
+  (n,o,p)=>'from '+qs(n)+' < '+qs(qa(n,F(p.d)))+', adding '+par(F(p.k))+' keeps the order: '+o /* learner read 2026-12-02: the line names the order it starts from, so a side left unmoved can be seen */,()=>({d:ri(1,5),k:nz(-6,6)}));
 TW('5d.settled','the settled-order technique on ℚ',p=>'put '+HN+', '+qs(p.a)+' and '+qs(p.b)+' in order, least first',(n,p)=>{ const v=[n,p.a,p.b]; if(qe(n,p.a)||qe(n,p.b)||qe(p.a,p.b)) return null; return v.slice().sort((x,y)=>qc(x,y)).map(qs).join(' < '); },
   [['the order is written greatest first',(n,p)=>[n,p.a,p.b].slice().sort((x,y)=>qc(y,x)).map(qs).join(' < ')],['the fractions are ordered by their tops',(n,p)=>{ const s=[n,p.a,p.b].slice().sort((x,y)=>x.p-y.p); return s.map(qs).join(' < '); }],
    ['the first two are swapped',(n,p)=>{ const s=[n,p.a,p.b].slice().sort((x,y)=>qc(x,y)); return [s[1],s[0],s[2]].map(qs).join(' < '); }],['the last two are swapped',(n,p)=>{ const s=[n,p.a,p.b].slice().sort((x,y)=>qc(x,y)); return [s[0],s[2],s[1]].map(qs).join(' < '); }]],
