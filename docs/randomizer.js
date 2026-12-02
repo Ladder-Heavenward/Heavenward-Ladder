@@ -12758,7 +12758,7 @@ L.push({id:'25c.square',from:'cx',to:'cx',steps:()=>['20j','25c'],say:(p,nm)=>'s
 const pc=(a,b)=>b.map(x=>a[x-1]); /* a after b */
 L.push({id:'19a.after',from:'perm',to:'perm',steps:()=>['19a'],make:()=>{ const p=[1,2,3,4]; for(let i=3;i>0;i--){ const j=rnd(i+1); [p[i],p[j]]=[p[j],p[i]]; } return {t:p}; },
   say:(p,nm)=>'do '+nm+' first, then the shuffle '+p.t.map((x,i)=>(i+1)+' → '+x).join(', '),act:(s,p)=>perm(pc(p.t,s.p)),cite:()=>'the shuffles-compose technique',
-  slips:(s,p)=>[{why:'the two shuffles are done in the other order',k:'perm',p:pc(s.p,p.t)}],line:(o,p,nm,nx)=>nm+', then the given shuffle: '+nx+' = '+KIND.perm.show(o)});
+  slips:(s,p)=>[{why:'the two shuffles are done in the other order',k:'perm',p:pc(s.p,p.t)}],line:(o,p,nm,nx)=>nm+', then the shuffle '+p.t.map((x,i)=>(i+1)+'→'+x).join(', ')+': '+nx+' = '+KIND.perm.show(o)}); /* learner read 2026-12-02: “the given shuffle” read as the seed σ; the line names its shuffle */
 L.push({id:'19b.undo',from:'perm',to:'perm',steps:()=>['19b'],say:(p,nm)=>'find the shuffle that undoes '+nm,act:s=>{ const r=[0,0,0,0]; s.p.forEach((x,i)=>{ r[x-1]=i+1; }); return perm(r); },cite:()=>'the one-inverse technique',
   slips:s=>[{why:'the shuffle is applied again instead of undone',k:'perm',p:pc(s.p,s.p)}],line:(o,p,nm,nx)=>'the undoing of '+nm+': '+nx+' = '+nm+'⁻¹ = '+KIND.perm.show(o)});
 L.push({id:'19e.parity',from:'perm',to:'word',steps:()=>['19e'],say:(p,nm)=>'say whether '+nm+' is even or odd',act:s=>{ let inv=0; for(let i=0;i<4;i++) for(let j=i+1;j<4;j++) if(s.p[i]>s.p[j]) inv++; return word(inv%2?'odd':'even'); },cite:()=>'the parity technique',
