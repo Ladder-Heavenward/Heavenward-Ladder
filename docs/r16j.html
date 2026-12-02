@@ -40,7 +40,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p class="home"><a href="index.html">← the ladder</a><a href="r16i.html">← 16i improper integrals</a><a href="r16k.html">next: 16k volumes by cross sections →</a></p>
   <div class="tags"><span class="tag tech">16j · technique</span></div>
   <h1>How Close Is a Strip Sum?</h1>
-  <p data-pid="308d1d">Most areas cannot be found by running the table backwards: e^(−x²) has no antiderivative among the functions of this ladder. A machine adds strips instead. Topping each strip with a slanted line, not a flat one, makes the sum far better, and how much better can be proved: the error is fenced by the bend of the curve and the square of the strip width. This step proves the fence for one strip by 16e’s parts, adds it over all strips, and checks it on x², where the fence is met exactly.</p>
+  <p data-pid="308d1d">Most areas cannot be found by running the table backwards: √(1 + x³) has no antiderivative among the functions of this ladder. A machine adds strips instead. Topping each strip with a slanted line, not a flat one, makes the sum far better, and how much better can be proved: the error is fenced by the bend of the curve and the square of the strip width. This step proves the fence for one strip by 16e’s parts, adds it over all strips, and checks it on x², where the fence is met exactly.</p>
   <p class="gesture" data-pid="cda45c">On one strip of width h, the slanted top misses the area by exactly the integral of t(h − t)/2 times f″, so by at most M h³/12, where |f″| ≤ M. Over n strips across [a, b], at most (b − a) M h²/12: halve the width and the error falls to a quarter.</p>
 </header>
 
@@ -105,11 +105,11 @@ n \text{ strips: } |T_n - \textstyle\int_a^b f| \le n \cdot \dfrac{M h^3}{12} = 
 
 <section class="class step" data-step="16j4">
   <h2 class="sthead"><span class="stno">16j4</span>A Curve With No Antiderivative</h2>
-  <pre class="lines" data-k="ember" data-label="this step: ∫₀¹ e^(−x²) dx to five places">
-f^{\prime\prime} = (4x^2 - 2)e^{-x^2},\ \ |f^{\prime\prime}| \le 2 \text{ on } [0,1] @@ largest at x = 0
-\dfrac{1 \cdot 2 \cdot h^2}{12} \le 5 \times 10^{-6} \iff h \le 0.0055 @@ solve the fence
-n = 183 \text{ strips suffice} @@ h = 1/183
-\htmlClass{new}{T_{183} \approx 0.74682} @@ good to the fifth place, guaranteed
+  <pre class="lines" data-k="ember" data-label="this step: ∫₀¹ √(1 + x³) dx to five places">
+f^{\prime\prime} = \dfrac{3x(4 + x^3)}{4(1 + x^3)^{3/2}},\ \ |f^{\prime\prime}| \le \tfrac{15}{4} \text{ on } [0,1] @@ a rough bound is enough: the top is at most 15, the bottom at least 4
+\dfrac{1 \cdot \tfrac{15}{4} \cdot h^2}{12} \le 5 \times 10^{-6} \iff h \le 0.004 @@ solve the fence
+n = 250 \text{ strips suffice} @@ h = 1/250
+\htmlClass{new}{T_{250} \approx 1.11145} @@ good to the fifth place, guaranteed
   </pre>
   <p data-pid="41631d"><b>The fence says in advance how many strips buy a given accuracy,</b> which is what a machine needs: it cannot look at the answer to see whether it is good enough. Bending the tops into pieces of parabola, three heights per pair of strips, raises the power from h² to h⁴.</p>
   <section class="sayback">
@@ -163,8 +163,8 @@ n = 183 \text{ strips suffice} @@ h = 1/183
 <script src="rung.js"></script>
 <!--gwjs 16j1--><script>
 (function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
-const FN={sq:{lab:'x²',f:x=>x*x,I:1/3,M:2},g:{lab:'e^(−x²)',f:x=>Math.exp(-x*x),I:0.746824133,M:2}}; let k='sq';
-const P=plane($('g16v'),{x:[-0.05,1.08],y:[-0.08,1.12],grid:0.25,aspect:0.72,draw:P=>{ P.axes(); const F=FN[k], n=+$('g16n').value, h=1/n; let T=0;
+const FN={sq:{lab:'x²',f:x=>x*x,I:1/3,M:2},g:{lab:'√(1 + x³)',f:x=>Math.sqrt(1+x*x*x),I:1.111447971,M:15/4}}; let k='sq';
+const P=plane($('g16v'),{x:[-0.05,1.08],y:[-0.08,1.5],grid:0.25,aspect:0.72,draw:P=>{ P.axes(); const F=FN[k], n=+$('g16n').value, h=1/n; let T=0;
   for(let i=0;i<n;i++){ const a=i*h,b=a+h; T+=h*(F.f(a)+F.f(b))/2; P.ctx.globalAlpha=0.35; P.poly([[a,0],[a,F.f(a)],[b,F.f(b)],[b,0]],null,'--gold'); P.ctx.globalAlpha=1; P.poly([[a,0],[a,F.f(a)],[b,F.f(b)],[b,0]],'--gold',null,1); }
   P.fn(F.f,'--ink',2); $('g16no').textContent=n;
   $('g16d').textContent='Tₙ = '+f(T,6)+', area '+f(F.I,6)+': error '+f(Math.abs(T-F.I),6)+', fence '+f(F.M*h*h/12,6)+(k==='sq'?' (met exactly: f″ is 2 everywhere)':' (the error stays under it)'); }});

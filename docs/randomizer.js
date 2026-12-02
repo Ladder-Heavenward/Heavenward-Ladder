@@ -2213,12 +2213,12 @@ K({id:'chainf',step:'14g',steps:['13d','14g'],title:'a function, its slope, and 
     why:'f is flat at '+zs.map(sg).join(' and ')+', so f′ crosses 0 there; f′ is itself flat halfway between, so f″ crosses 0 there. Each step down the chain loses one turn.'}); }});
 
 /* 14i: which grows faster far out */
-const RACE=[['x²','2ˣ',x=>x*x,x=>Math.pow(2,x),1],['10x','x²',x=>10*x,x=>x*x,1],['x³','3ˣ',x=>x*x*x,x=>Math.pow(3,x),1],['√x','ln x',x=>Math.sqrt(x),x=>Math.log(x),0],['x¹⁰','1.5ˣ',x=>Math.pow(x,10),x=>Math.pow(1.5,x),1],['100 ln x','x',x=>100*Math.log(x),x=>x,1],['2ˣ','x!',x=>Math.pow(2,x),x=>{ let p=1; for(let i=2;i<=Math.round(x);i++) p*=i; return p; },1],['eˣ','x⁵',x=>Math.exp(x),x=>Math.pow(x,5),0]];
+const RACE=[['x²','x³',x=>x*x,x=>x*x*x,1],['10x','x²',x=>10*x,x=>x*x,1],['100√x','x',x=>100*Math.sqrt(x),x=>x,1],['x^(3/2)','5x',x=>Math.pow(x,1.5),x=>5*x,0],['20x²','x³',x=>20*x*x,x=>x*x*x,1],['x³','30x²',x=>x*x*x,x=>30*x*x,0],['x⁴','10x³',x=>Math.pow(x,4),x=>10*x*x*x,0]];
 K({id:'race',step:'14i',title:'which grows faster, far out',make(){ const [a,b,fa,fb,win]=pk(RACE), right=win?b:a, X=pk([5,8,10]);
   const o=sh([a,b,'neither: they stay level','they swap leads forever']);
   return card(this,{ix:a+'|'+b+'|'+X,links:['14i.slope-ratio','14i.race'], fig:svg({x:[1,X],y:[0,Math.max(fa(X),fb(X))*1.05],sx:1,sy:Math.max(fa(X),fb(X))/6,lx:X>5?2:1,ly:Math.max(fa(X),fb(X))/3,xl:'x',parts:[{t:'fn',f:fa,from:1,to:X},{t:'fn',f:fb,from:1,to:X,k:'b',dash:1}],alt:'two growth curves'}).replace(/(\d{5,})/g,m=>m),
     ask:'Solid '+a+' and dashed '+b+' are drawn up to x = '+X+'. Far out, which one wins the race?', right, opts:o,
-    why:'Compare the ratio far out: '+right+' wins. Exponentials outgrow every power, powers outgrow logarithms, and the factorial outgrows every exponential (a race far out). The picture up to '+X+' can mislead.'}); }});
+    why:'Compare the ratio far out: '+right+' wins. Among powers the exponent decides: for p < q, x^p/x^q = 1/x^(q − p) → 0, and a number in front does not change that. The picture up to '+X+' can mislead.'}); }});
 
 /* 14·chem: energy against distance between two atoms */
 K({id:'bond',step:'14·chem',title:'how far apart two joined atoms sit',make(){ const re=pk([0.74,1.0,1.1,1.2,1.5]), D=pk([2,3,4,4.5]), a=pk([1.5,2,2.5]), E=r=>D*Math.pow(1-Math.exp(-a*(r-re)),2)-D, what=pk(['len','depth']);
