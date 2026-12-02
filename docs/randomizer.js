@@ -2500,9 +2500,9 @@ K({id:'twoswings',step:'18i',title:'two swings at once',make(){ const [a,b]=pk([
     ask:'A point moves with x = 3 sin(a t) and y = 3 sin(b t + π/4), for one full round. Which a : b draws this curve?', right, opts:o,
     why:'Count where it touches the edges: it touches the right edge a times and the top edge b times in one round. Here the right edge '+a+' times and the top '+b+' times, so a : b = '+right+'. Swapping them turns the picture on its side.'}); }});
 /* 21f: sine over arc near 0 */
-K({id:'sinoverarc',step:'21f',title:'sine over arc, near 0',make(){ const k=pk([1,2,3,0.5]), f=x=>Math.sin(k*x)/x, K2=k===1?'':k===0.5?'x/2':k+'x', S='sin('+(k===1?'x':K2)+')/x';
-  const right=k===0.5?'1/2':String(k), o=four(right,[k===0.5?'2':'1/'+k,'0','it has no value at 0, so it heads to nothing',k===1?'π':String(k*k)].filter(x=>x!==right)); if(!o) return null;
-  return card(this,{ix:String(k),links:['21f.sin-over-arc'], fig:plane([{t:'fn',f,from:-6,to:-0.01,n:150},{t:'fn',f,from:0.01,to:6,n:150},{t:'dots',pts:[[0,k]],open:true}],'the curve '+S+' with a hole at x = 0',{x:[-6.3,6.3],y:[-1.5,3.5],sx:1,sy:0.5,lx:2,ly:1,xl:'x',yl:'y'}),
+K({id:'sinoverarc',step:'21f',title:'sine over arc, near 0',make(){ const k=pk([1,2,3,4,5,0.5]), f=x=>Math.sin(k*x)/x, K2=k===1?'':k===0.5?'x/2':k+'x', S='sin('+(k===1?'x':K2)+')/x';
+  const right=k===0.5?'1/2':String(k), o=four(right,[k===0.5?'2':k===1?'1/2':'1/'+k /* learner read 2026-12-02: 1/1 is the right answer again */,'0','it has no value at 0, so it heads to nothing',k===1?'π':String(k*k)].filter(x=>x!==right)); if(!o) return null;
+  return card(this,{ix:String(k),links:['21f.sin-over-arc'], fig:plane([{t:'fn',f,from:-6,to:-0.01,n:150},{t:'fn',f,from:0.01,to:6,n:150},{t:'dots',pts:[[0,k]],open:true}],'the curve '+S+' with a hole at x = 0',{x:[-6.3,6.3],y:[-1.5,Math.max(3.5,k+1)],sx:1,sy:0.5,lx:2,ly:1,xl:'x',yl:'y'}),
     ask:'The curve is y = '+S+'; it has a hole at x = 0. What does y head to as x heads to 0?', right, opts:o,
     why:'sin h / h heads to 1 as h heads to 0. Here '+S+' = '+(k===1?'sin x / x':k+' · sin('+K2+')/('+K2+')')+', so it heads to '+right+': the hole sits at that height, though 0 itself has no value.'}); }});
 
