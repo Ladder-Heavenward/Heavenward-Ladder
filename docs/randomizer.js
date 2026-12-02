@@ -19634,7 +19634,7 @@ const rtCalc={ '21m.sinatan':([p,q])=>rtv(Q(p,p*p+q*q),p*p+q*q), '21m.cosatan':(
 RTW.forEach(([id,w])=>NL({id,from:'num',to:'rt',steps:()=>['21m'],say:(p,nm)=>'write '+w+nm+') without waves, as a number p + q√d',
   act:s=>{ const pq=pqOf(s); if(!pq||Math.abs(pq[0])>12||pq[1]>12||pq[0]===0) return null; return rtCalc[id](pq); },cite:()=>'the triangle technique',
   slips:s=>{ const pq=pqOf(s); if(!pq) return []; return Object.keys(rtCalc).filter(k=>k!==id).map(k=>{ const r=rtCalc[k](pq); return r?Object.assign(r,{why:'the side is read off the wrong corner of the triangle'}):null; }).filter(Boolean); },
-  line:(o,p,nm)=>w+nm+') = '+(qs(o.b)+'√'+o.d)}));
+  line:(o,p,nm)=>w+nm+') = '+rts(o)}));
 })();
 /* ===== the book pools of 2026-11-16 that the chains above now carry leave the Laundry ===== */
 (function(){ const R=new Set(["27f.along","21g.wobble","32b.energysum","41a.tables","10a.quadreach","10a.sumreach","10f.rootsfar","12c.attains","11f.share","13d.kth","13f.halfpower","13h.double","14h.spread","14h.nearline","9d.fracundo","14d.oneone","16b.chainend","21d.amplitude","21j.degslope","21m.backforth","17f.ebottom","21n.wallis","18i.graphlength","21r.polararea","28k.polarscale","28p.band","28l.ballskin","30d.movingtotal","17i.mixslope","21g.mixslope","17k.mixtotal","21n.arches"]);
