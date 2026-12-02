@@ -14812,7 +14812,7 @@ LINK({id:'15b.refine',from:'fn',to:'num',steps:()=>['15b'],poly:true,make:()=>({
 LINK({id:'15c.gap',from:'fn',to:'num',steps:()=>['15c'],poly:true,make:()=>({a:ri(-1,1),n:ri(2,3)}),say:(p,nm)=>'find the gap between the upper and lower sums of '+nm+' on ['+qs(Q(p.a))+', '+qs(Q(p.a+p.n))+'] in unit strips',
   act:(s,p)=>{ const c=PC(s), U=boxSum(c,p.a,p.n,Q(1),false), Lo=boxSum(c,p.a,p.n,Q(1),true); return U&&Lo?num(qa(U,qn(Lo))):null; },cite:()=>'the gap-closes technique',
   slips:(s,p)=>{ const c=PC(s), U=boxSum(c,p.a,p.n,Q(1),false), Lo=boxSum(c,p.a,p.n,Q(1),true); return U&&Lo?[{why:'the upper sum is given for the gap',v:U},{why:'the two sums are added',v:qa(U,Lo)}]:[]; },
-  line:(o,p,nm)=>'upper minus lower sum of '+nm+' on ['+qs(Q(p.a))+', '+qs(Q(p.a+p.n))+']: '+qs(o.v)});
+  line:(o,p,nm)=>'upper minus lower sum of '+nm+' on ['+qs(Q(p.a))+', '+qs(Q(p.a+p.n))+'] in unit strips: '+qs(o.v)});
 NL('15d.underx','take the area under y = x from x = 0 to x = '+HN,'the area-under-x technique',s=>num(qm(qm(s.v,s.v),Q(1,2))),s=>[{why:'the square is not halved',v:qm(s.v,s.v)},{why:'the height at the end is taken as the area',v:s.v}],(o,p,nm,nx,s)=>'area under y = x from 0 to '+qs(s.v)+': ½ · '+par(s.v)+'² = '+qs(o.v));
 LINK({id:'15e.scale',from:'fn',to:'num',steps:()=>['15e'],poly:true,make:()=>({k:pick([2,3,-2,4]),a:ri(-1,1),w:ri(1,2)}),say:(p,nm)=>'take the area under '+(p.k<0?'−'+(-p.k):p.k)+nm+'(x) from '+qs(Q(p.a))+' to '+qs(Q(p.a+p.w)),
   act:(s,p)=>{ const v=qm(Q(p.k),areaC(PC(s),Q(p.a),Q(p.a+p.w))); return ok(v)?num(v):null; },cite:()=>'the areas-scale technique',
@@ -19412,12 +19412,12 @@ NL({id:'14h.leastabs',from:'set',to:'num',steps:()=>['14h'],say:(p,nm)=>'find th
   slips:s=>{ const a=sset(s); if(a.length<3) return []; return [{why:'the average is taken, which is the answer for squared misses',v:Q(a.reduce((x,y)=>x+y,0),a.length)},{why:'the halfway point of the two ends is taken',v:Q(a[0]+a[a.length-1],2)},{why:'the smallest member is taken',v:Q(a[0])}]; },
   line:(o,p,nm)=>'the middle member of '+nm+': '+qs(o.v)});
 /* a reach for a square: δ = min(1, ε/M) */
-const dW=(m,one)=>'δ = '+(one?'min(1, ε'+(m?'/'+qs(m):'')+')':'ε'+(m?'/'+qs(m):''));
+const dW=(m,one)=>{ const d=m&&!(m.p===1&&m.q===1)?'/'+qs(m):''; return 'δ = '+(one?'min(1, ε'+d+')':'ε'+d); };
 NL({id:'10a.quadreach',from:'fn',to:'word',steps:()=>['10a'],poly:true,make:()=>({a:ri(-3,3)}),
   say:(p,nm)=>'find a reach δ that answers every challenge ε for '+nm+'(x) heading to '+nm+'('+p.a+') as x → '+p.a, act:(s,p)=>{ const c=toPoly(s.t); if(!c||pdeg(c)!==2) return null; const a=Q(p.a), lead=c[2], mid=qa(qm(Q(2),qm(lead,a)),c[1]); return word(dW(qa(qabs(mid),qabs(lead)),true)); },
   cite:()=>'the lesser-below-both technique',
   slips:(s,p)=>{ const c=toPoly(s.t); if(!c||pdeg(c)!==2) return []; const a=Q(p.a), lead=c[2], mid=qa(qm(Q(2),qm(lead,a)),c[1]), Mv=qa(qabs(mid),qabs(lead)), out=[{why:'the 1 that keeps x near is dropped',s:dW(Mv,false)},{why:'the challenge is passed on unchanged',s:dW(null,true)}];
-    if(!qz(mid)) out.push({why:'the room the factor has to grow, within 1, is left out',s:dW(qabs(mid),true)}); return out.map(w=>({k:'word',s:w.s,why:w.why})); },
+    if(!qz(mid)) out.push({why:'the room the factor has to grow, within 1, is left out',s:dW(qabs(mid),true)}); const rt=dW(Mv,true); return out.filter(w=>w.s!==rt).map(w=>({k:'word',s:w.s,why:w.why})); },
   line:(o,p,nm)=>o.s});
 /* a reach for a sum: ask each for ε/2 */
 NL({id:'10c.sumreach',from:'num',to:'word',steps:()=>['10c'],make:cur=>{ const n=iv(cur); if(n===null||n<2||n>9) return null; return {q:pk([2,3,4,5,6,7,8,9].filter(v=>v!==n))}; },
