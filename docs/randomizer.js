@@ -23509,7 +23509,7 @@ map('16·bio.dose',[
  ['clear',Y({af:['m:dose.free'],u:'milligrams free',out:'milligrams cleared in an hour',kd:'d',k:()=>pick([2,4,5]),
    ask:(S,p)=>'the kidneys clear 1/'+p.K+' of the free drug each hour: how many milligrams go in the next hour?',lab:()=>'cleared in an hour',
    w:[['the share is turned over, multiplying the drug',(S,p)=>'they clear 1/'+p.K+' an hour: multiply by '+p.K],null],xs:(S,p,q)=>[['what stays is given, not what goes',qm(q.v,Q(num(p.k)-1,num(p.k))),(S2,p2)=>'they clear 1/'+p2.K+' an hour: keep '+(num(p2.k)-1)+'/'+p2.K]]},T('16·bio','the dose-area technique'))]]);
-addClose('16·bio.dose',[G(X({u:'milligrams free',k:'above',ask:(S,p)=>'the drug works once '+p.K+' mg are free: how many mg short is she?',ln:()=>'short of working'},LESS)),
+addClose('16·bio.dose',[G(X({u:'milligrams free',out:'milligrams short',k:'above',ask:(S,p)=>'the drug works once '+p.K+' mg are free: how many mg short is she?',ln:()=>'short of working'},LESS)),
   Pr(X({u:'milligrams cleared in an hour',out:'milligrams a minute',k:60,ask:()=>'about how many milligrams a minute is that?',ln:()=>'cleared a minute'},CU))]);
 
 /* ---------- 17·then.yeast: a count whose log rises in a line ---------- */
