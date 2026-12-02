@@ -14821,7 +14821,7 @@ LINK({id:'15e.scale',from:'fn',to:'num',steps:()=>['15e'],poly:true,make:()=>({k
 LINK({id:'15f.avg',from:'fn',to:'num',steps:()=>['15f'],poly:true,make:()=>({a:ri(-1,1),w:pick([2,3,4])}),say:(p,nm)=>'find the average height of '+nm+' on ['+qs(Q(p.a))+', '+qs(Q(p.a+p.w))+']',
   act:(s,p)=>{ const v=qm(areaC(PC(s),Q(p.a),Q(p.a+p.w)),Q(1,p.w)); return ok(v)?num(v):null; },cite:()=>'the average-height technique',
   slips:(s,p)=>{ const c=PC(s); return [{why:'the area is not divided by the width',v:areaC(c,Q(p.a),Q(p.a+p.w))},{why:'the two end heights are averaged instead',v:qm(qa(evp(c,Q(p.a)),evp(c,Q(p.a+p.w))),Q(1,2))}]; },
-  line:(o,p,nm)=>'average height of '+nm+': (1/'+p.w+') · (area under '+nm+') = '+qs(o.v)});
+  line:(o,p,nm)=>'average height of '+nm+' on ['+qs(Q(p.a))+', '+qs(Q(p.a+p.w))+']: (1/'+p.w+') · (area under '+nm+') = '+qs(o.v)});
 NL('15g.squares','add the squares 1² + 2² + ⋯ up to the square of '+HN,'the sum-of-squares technique',s=>{ const n=cnt(s,2,20); return n!==null?num(n*(n+1)*(2*n+1)/6):null; },
   s=>{ const n=iv(s); return n===null?[]:[{why:'the sum of the numbers is squared instead',v:Q(Math.pow(n*(n+1)/2,2))},{why:'the sum is taken as n³/3',v:Q(n*n*n,3)}]; },(o,p,nm,nx,s)=>'the sum of squares to '+qs(s.v)+'²: '+qs(s.v)+' · '+(iv(s)+1)+' · '+(2*iv(s)+1)+'/6 = '+qs(o.v));
 LINK({id:'15h.right',from:'fn',to:'num',steps:()=>['15h'],make:()=>({a:ri(-1,1),n:ri(2,4),w:pick([Q(1),Q(1,2)])}),say:(p,nm)=>'add up '+nm+' at the right ends of '+p.n+' strips of width '+qs(p.w)+' from x = '+qs(Q(p.a))+', each times the width',
@@ -16755,7 +16755,7 @@ TW('8c.supinf','sup and inf',p=>'find the sup and the inf of {'+HN+', '+HN+' + '
 T('8d.addr','adding reals',p=>'add '+qs(p.r)+' to '+HN+', as reals (cuts add member by member)',(n,p)=>qa(n,p.r),
   [['tops add and bottoms add',(n,p)=>Q(n.p+p.r.p,n.q+p.r.q)],['the second is taken away',(n,p)=>qa(n,qn(p.r))]],(n,o,p)=>qs(n)+' + '+par(p.r)+' = '+qs(o),fq);
 T('8d.turnplus','the turn-about technique for plus on ℝ',p=>'work out '+qs(p.r)+' + '+HN+' by turning it about',(n,p)=>qa(p.r,n),
-  [['turning about is read as taking away',(n,p)=>qa(n,qn(p.r))],['the order of taking away is turned',(n,p)=>qa(p.r,qn(n))]],(n,o,p)=>qs(p.r)+' + '+par(n)+' = '+qs(o),fq);
+  [['turning about is read as taking away',(n,p)=>qa(n,qn(p.r))],['the order of taking away is turned',(n,p)=>qa(p.r,qn(n))]],(n,o,p)=>qs(p.r)+' + '+par(n)+' = '+qs(n)+' + '+par(p.r)+' = '+qs(o),fq);
 T('8d.regplus','the regroup technique for plus on ℝ',p=>'work out ('+HN+' + '+qs(p.r)+') + '+qs(p.s)+' by regrouping',(n,p)=>qa(n,qa(p.r,p.s)),
   [['the regrouped bracket takes the last away',(n,p)=>qa(n,qa(p.r,qn(p.s)))],['only one of the two is added',(n,p)=>qa(n,p.r)]],
   (n,o,p)=>'('+qs(n)+' + '+par(p.r)+') + '+par(p.s)+' = '+qs(n)+' + '+par(qa(p.r,p.s))+' = '+qs(o),()=>({r:Q(nz(-5,5),ri(2,4)),s:Q(nz(-5,5),ri(2,4))}));
