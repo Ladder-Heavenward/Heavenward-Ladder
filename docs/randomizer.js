@@ -23726,8 +23726,8 @@ addClose('19·comp.places',[G(X({u:'microseconds',k:'above',ask:(S,p)=>'the scre
 /* ---------- 19·bio.bank: coins banked down a carrier chain ---------- */
 map('19·bio.bank',[
  ['block',Y({af:['read'],u:'coins',out:'coins',kd:'s',k:(S,p,q)=>num(q.v)>4?4:null,
-   ask:()=>'a poison blocks one step of the chain, which banks 4 coins: how many coins are banked now?',lab:()=>'coins with a step blocked',
-   w:[null,['the blocked step’s coins are added','one step of 4 coins is blocked: add 4']],xs:(S,p,q)=>[['the whole chain is taken as lost after the block',Q(4),'one step is blocked: only one step’s 4 coins are banked']]},LS)],
+   ask:()=>'a poison blocks a stretch of the chain worth 4 coins: how many coins are banked now?',lab:()=>'coins with a stretch blocked',
+   w:[null,['the blocked stretch’s coins are added','a stretch worth 4 coins is blocked: take 4 away, do not add it']],xs:(S,p,q)=>[['only the blocked stretch is kept',Q(4),'the blocked stretch’s 4 coins are lost, and the rest are still banked']]},LS)],
  ['pump',Y({af:['read','m:bank.block'],u:'coins',out:'coins',kd:'x',k:Q(3,4),
    ask:()=>'the muscle’s pumps spend 1/4 of the coins at once: how many are left to bank?',lab:()=>'coins left to bank',
    w:[['the coins are divided by 3/4','1/4 is spent: divide by 3/4'],null],xs:(S,p,q)=>[['the spent 1/4 is given',qm(q.v,Q(1,4)),'1/4 is spent: take 1/4 of the coins']]},SCL)],
@@ -23735,9 +23735,9 @@ map('19·bio.bank',[
    ask:(S,p)=>'each glucose feeds the chain '+p.K+' times over: how many coins does one glucose bank?',lab:()=>'coins a glucose',
    w:[['the coins are divided by the runs',(S,p)=>'it runs '+p.K+' times: divide by '+p.K],['the runs are added',(S,p)=>'it runs '+p.K+' times: add '+p.K]]},QTY)],
  ['second',Y({af:['m:bank.glucose'],u:'coins a glucose',out:'coins a second',kd:'x',k:()=>pick([2,3,4]),
-   ask:(S,p)=>'in flight the muscle burns '+p.K+' glucose a second: how many coins a second?',lab:()=>'coins a second',
+   ask:(S,p)=>'hard at work the muscle burns '+p.K+' glucose a second: how many coins a second?',lab:()=>'coins a second',
    w:[['the coins are divided by the glucose',(S,p)=>p.K+' glucose a second: divide by '+p.K],['the glucose is added',(S,p)=>p.K+' glucose a second: add '+p.K]]},QTY)]]);
-addClose('19·bio.bank',[O(X({u:'coins a second',k:'below',ask:(S,p)=>'the wingbeats spend '+p.K+' coins a second: how many coins a second are left over?',ln:()=>'coins left a second'},LESS)),
+addClose('19·bio.bank',[O(X({u:'coins a second',k:'below',ask:(S,p)=>'the work itself spends '+p.K+' coins a second: how many coins a second are left over?',ln:()=>'coins left a second'},LESS)),
   G(X({u:'coins a glucose',k:'above',ask:(S,p)=>'a glucose can bank up to '+p.K+' coins in all: how many short is this?',ln:()=>'short of the most'},LESS))]);
 
 /* ---------- 20·crypt.bombe: settings a checker clears ---------- */
