@@ -15446,7 +15446,7 @@ nl('23k.fence',{say:(p,x,nm)=>'the trapezoid numbers satisfy c < dₖ < c + 1/(8
 nl('23l.trap',{mk:()=>({len:rint(1,4),h:pick([Q(1,2),Q(1,4),Q(1)])}),say:(p,x,nm)=>'|f″| ≤ K with K = '+nm+' on a stretch of length '+p.len+'; bound the trapezoid error with step '+qs(p.h),
   f:(x,p)=>qpos(x)&&sm(x)?qd(qm(qm(Q(p.len),x),sq(p.h)),Q(6)):null,w:(x,p)=>[['h is not squared',qe(p.h,Q(1))?null:qd(qm(qm(Q(p.len),x),p.h),Q(6))],['the length of the stretch is dropped',p.len===1?null:qd(qm(x,sq(p.h)),Q(6))]],cite:'the trapezoid technique',ln:(x,p,r)=>'the trapezoid error: '+p.len+' · '+qs(x)+' · '+par(p.h)+'²/6 = '+r});
 nl('23l.simpson',{mk:()=>({len:rint(1,3),h:pick([Q(1,2),Q(1)])}),say:(p,x,nm)=>'|f⁽⁴⁾| ≤ K with K = '+nm+' on a stretch of length '+p.len+'; bound the error of the sixteenth sum with step '+qs(p.h),
-  f:(x,p)=>qpos(x)&&sm(x)?qd(qm(qm(Q(p.len),x),qpow(p.h,4)),Q(46)):null,w:(x,p)=>[['the trapezoid’s bound is used instead',qd(qm(qm(Q(p.len),x),sq(p.h)),Q(6))]],cite:'the sixteenth technique',ln:(x,p,r)=>'the sixteenth-sum error: '+p.len+' · '+qs(x)+' · '+par(p.h)+'⁴/45 = '+r});
+  f:(x,p)=>qpos(x)&&sm(x)?qd(qm(qm(Q(p.len),x),qpow(p.h,4)),Q(45)):null,w:(x,p)=>[['the trapezoid’s bound is used instead',qd(qm(qm(Q(p.len),x),sq(p.h)),Q(6))]],cite:'the sixteenth technique',ln:(x,p,r)=>'the sixteenth-sum error: '+p.len+' · '+qs(x)+' · '+par(p.h)+'⁴/45 = '+r});
 nl('23·phys.parallax',{say:(p,x,nm)=>'a star’s parallax is '+nm+' radians; find its distance in AU',f:x=>qpos(x)&&qlt(x,Q(1))?qi(x):null,w:x=>[['the parallax is taken as the distance',x]],cite:'the parallax technique',ln:(x,p,r)=>'the star’s distance: 1/'+par(x)+' = '+r+' AU'});
 
 /* ================= rung 24: rate statements ================= */
