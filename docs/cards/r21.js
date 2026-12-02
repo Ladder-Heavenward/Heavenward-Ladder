@@ -21,7 +21,7 @@
  {"q": "tan(π/2). What is it?", "a": "it has no value", "w": ["1", "0", "π"], "why": "cos(π/2) = 0: the line from the centre is upright."},
  {"q": "sin² θ written as sin θ². Is it the same?", "a": "no: sin² θ is (sin θ)²", "w": ["yes", "only at θ = 1", "only for small θ"], "why": "The square sits on the value, not the arc."}];
 (window.LADDER_CARDS=window.LADDER_CARDS||{})["21d"]=[{"q": "The turn by (cos B, sin B), applied to the point at arc A. Where does it land?", "a": "at arc A + B", "w": ["at arc AB", "at arc A − B", "at arc A"], "why": "The turning-adds-arcs technique."},
- {"q": "cos(A + B). What is it?", "a": "cos A cos B − sin A sin B", "w": ["cos A + cos B", "cos A cos B + sin A sin B", "sin A cos B + cos A sin B"], "why": "The sum technique, read off 20j’s pair technique."},
+ {"q": "cos(A + B). What is it?", "a": "cos A cos B − sin A sin B", "w": ["cos A + cos B", "cos A cos B + sin A sin B", "sin A cos B + cos A sin B"], "why": "The sum technique, read off 20j’s pair-product technique."},
  {"q": "sin(A + B). What is it?", "a": "sin A cos B + cos A sin B", "w": ["sin A + sin B", "sin A sin B − cos A cos B", "cos A cos B − sin A sin B"], "why": "The sum technique."},
  {"q": "sin 2A. What is it?", "a": "2 sin A cos A", "w": ["2 sin A", "sin² A", "sin A + cos A"], "why": "The double technique: B = A."},
  {"q": "cos 2A. What is it?", "a": "cos² A − sin² A", "w": ["2 cos A", "cos² A + sin² A", "2 sin A cos A"], "why": "The double technique."},
