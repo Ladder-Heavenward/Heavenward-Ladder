@@ -4280,7 +4280,7 @@ function upright(deg,lab,labC){ const A=[80,196], B=[240,196], D=[80,76], C=[240
   return box(320,224,o.join(''),'an upright figure: base AB, equal legs square to it, and a top DC'); }
 
 K({id:'uprighttop',step:'29a',steps:['29a'],title:'the other top angle of the upright figure',make(){
-  const [lab,deg]=pk(ANG), right=lab;
+  const [lab,deg]=pk(ANG.filter(a=>a[1]<=90)), right=lab; /* a blunt top angle is ruled out (29a no-blunt-top), so never draw one as given */
   const o=four(right,sh([COMP[lab],'π/2','it cannot be told','π/4','3π/4','π/3'].filter(x=>x!==right))); if(!o) return null;
   return card(this,{ix:lab,links:['29a.top-angles'],fig:upright(deg,lab),
     ask:'In the upright figure ABCD the legs AD and BC are equal and square to the base AB; the parallel axiom is not used. The top angle at D is '+lab+'. What is the top angle at C?',right,opts:o,
