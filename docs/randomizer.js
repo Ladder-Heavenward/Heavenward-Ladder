@@ -12331,7 +12331,7 @@ function show(t,ctx){ ctx=ctx||0; /* 0 top, 1 inside a sum, 2 factor, 3 base */
         const body=a.map(u=>show(u,2)).join(''); return wrap((head?head:'')+(Math.abs(v.p)===1&&head!=='−'?'':'')+body+'/'+v.q,ctx>=2); } else { head=qs(v); a=a.slice(1); } }
     const parts=a.map(u=>show(u,2)); let body=''; parts.forEach((p,i)=>{ body+=(i&&/^[0-9(−]/.test(p)&&/[0-9)]$/.test(parts[i-1])?' · ':i&&/^(sin|cos|log|exp|e)/.test(p)&&!/^[0-9]+$/.test(parts[i-1])?' ':'')+p; });
     if(head&&head!=='−'&&/^[0-9]/.test(body)) body=' · '+body; return wrap(head+body,ctx>=3&&head==='−'); }
-  if(t.t==='^'){ const e=t.e; if(e.q===2&&e.p===1) return '√('+show(t.b)+')'; if(e.p===-1&&e.q===1) return '1/'+show(t.b,3);
+  if(t.t==='^'){ const e=t.e; if(e.q===2&&e.p===1) return '√('+show(t.b)+')'; if(e.p===-1&&e.q===1) return '1/'+(t.b.t==='*'?'('+show(t.b)+')':show(t.b,3)); /* learner read 2026-12-02: 1/2x read as x/2; a product under 1/ is bracketed */
     if(e.p<0&&e.q===1) return '1/'+show(P(t.b,-e.p),3); const es=qs(e); const b=show(t.b,3); return (t.b.t==='x'||t.b.t==='f'&&false?b:t.b.t==='n'&&t.b.v.p>=0&&t.b.v.q===1?b:t.b.t==='x'?b:'('+show(t.b)+')')+(supOK(es)?sup(es):'^('+es+')'); }
   if(t.t==='f'){ const a=show(t.a); if(t.f==='exp'){ const sa=a.replace(/ /g,''); return supOK(sa)?'e'+sup(sa):'exp('+a+')'; } return t.f+'('+a+')'; }
   return '?'; }
