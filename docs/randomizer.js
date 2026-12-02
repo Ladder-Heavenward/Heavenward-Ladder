@@ -15113,7 +15113,7 @@ gl('18c.through','vec','line',{mk:()=>({w:[ri(-5,5),ri(-5,5)]}),say:(p,P,nm)=>'f
   w:(P,p)=>{ const v=[qsub(Q(p.w[0]),P[0]),qsub(Q(p.w[1]),P[1])]; return [['the direction from one point to the other is used as the normal',lnorm(v[0],v[1],qa(qm(v[0],P[0]),qm(v[1],P[1])))]]; },
   cite:'the line-through-two-points technique',ln:(P,p,r,nm)=>'ℓ, the line through '+nm+' and '+pv(p.w)+': '+r});
 gl('18c.slope','line','num',{say:()=>'find the slope of the line ℓ',f:l=>qz(l.b)?null:qd(qn(l.a),l.b),cite:'the two-descriptions-agree technique',
-  w:l=>qz(l.b)?[]:[['the minus sign of −a/b is dropped',qd(l.a,l.b)],qz(l.a)?null:['the normal (a, b) is read as the direction, giving b/a',qd(l.b,l.a)]],ln:(l,p,r)=>'the slope of ℓ: '+ltx(l.a,l.b,l.c)+' has slope '+r});
+  w:l=>qz(l.b)?[]:[['the minus sign of −a/b is dropped',qd(l.a,l.b)],qz(l.a)?null:['the normal (a, b) is read as the direction, giving b/a',qd(l.b,l.a)]],ln:(l,p,r)=>'the slope of '+ltx(l.a,l.b,l.c)+': '+r /* learner read 2026-12-02: after a perpendicular link ℓ named the old line */});
 gl('18c.meet','line','vec',{mk:()=>({a:nz(-3,3),b:nz(-3,3),c:ri(-6,6)}),say:p=>'find the point where ℓ meets the line '+ltx(Q(p.a),Q(p.b),Q(p.c)),
   f:(l,p)=>{ const D=qsub(qm(l.a,Q(p.b)),qm(Q(p.a),l.b)); if(qz(D)) return null; return [qd(qsub(qm(l.c,Q(p.b)),qm(Q(p.c),l.b)),D),qd(qsub(qm(l.a,Q(p.c)),qm(Q(p.a),l.c)),D)]; },
   w:(l,p)=>{ const D=qsub(qm(l.a,Q(p.b)),qm(Q(p.a),l.b)); if(qz(D)) return []; const x=qd(qsub(qm(l.c,Q(p.b)),qm(Q(p.c),l.b)),D), y=qd(qsub(qm(l.a,Q(p.c)),qm(Q(p.a),l.c)),D);
@@ -16790,7 +16790,7 @@ T('8d.reciptech','the reciprocal technique on ℝ','take the reciprocal of '+HN+
 TW('8d.ratreal','a rational names a real',HN+': name the real it stands for, as a cut',n=>'the fractions below '+qs(n),
   [['the cut is taken to hold the number',n=>'the fractions at or below '+qs(n)],['the fractions above are taken',n=>'the fractions above '+qs(n)]],(n,o)=>qs(n)+' names the real '+o);
 TW('8d.complete','the no-holes-system technique',p=>'the list '+HN+' − 1, '+HN+' − 1/2, '+HN+' − 1/4, … is bounded above: what does having no holes give?',(n,p)=>'a least upper bound, '+qs(n),
-  [['the bound is taken as a member of the list',(n,p)=>'a greatest member, '+qs(n)],['the first member is taken as the bound',(n,p)=>'a least upper bound, '+qs(qa(n,Q(-1)))]],(n,o)=>'by no holes: '+o);
+  [['the bound is taken as a member of the list',(n,p)=>'a greatest member, '+qs(n)],['the first member is taken as the bound',(n,p)=>'a least upper bound, '+qs(qa(n,Q(-1)))]],(n,o)=>'the list '+par(n)+' − 1, '+par(n)+' − 1/2, '+par(n)+' − 1/4, … is bounded above; by no holes: '+o /* learner read 2026-12-02: the line named no list */);
 TW('8d.noholes','the no-holes-system technique',p=>'between '+HN+' and '+HN+' + 1/'+m(p.k)+', name a number the system has',(n,p)=>qs(qa(n,Q(1,2*p.k))),
   [['an end is named, which is not between',(n,p)=>qs(n)],['the gap is taken as a hole with nothing in it',()=> 'none']],(n,o,p)=>'between '+qs(n)+' and '+qs(qa(n,Q(1,p.k)))+': '+o,kp);
 
