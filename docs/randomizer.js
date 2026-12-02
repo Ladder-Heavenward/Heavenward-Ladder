@@ -23830,10 +23830,10 @@ addClose('22·chem.row',[Cc(X({u:'electronvolts to break it',out:'flashes',k:()=
 
 /* ---------- 22·now.digits: work to reach a digit of π ---------- */
 map('22·now.digits',[
- ['check',Y({af:['read'],u:'remainders',out:'remainders',kd:'x',k:Q(11,10),
+ ['check',Y({af:['read'],u:'remainders',out:'remainders',kd:'x',k:(S,p,q)=>q&&q.v&&q.v.q===1&&q.v.p%10===0?Q(11,10):null,
    ask:()=>'the program redoes every tenth remainder as a check: how many remainders in all?',lab:()=>'remainders with checks',
    w:[['the remainders are divided by 11/10','every tenth is redone: divide by 11/10'],null],xs:(S,p,q)=>[['only the checks are counted',qm(q.v,Q(1,10)),'every tenth is redone: take 1/10 of them']]},SCL)],
- ['share',Y({af:['read','m:digits.check'],u:'remainders',out:'remainders',kd:'d',k:2,
+ ['share',Y({af:['read','m:digits.check'],u:'remainders',out:'remainders',kd:'d',k:(S,p,q)=>q&&q.v&&q.v.q===1&&q.v.p%2===0?2:null,
    ask:()=>'two machines share the work equally: how many remainders does each work?',lab:()=>'remainders for one machine',
    w:[['the work is doubled','two machines share it: double it'],null],xs:(S,p,q)=>[['2 is taken away instead of shared',qa(q.v,Q(-2)),'two machines share it: take 2 off']]},SHR)],
  ['mult',Y({af:['read','m:digits.check','m:digits.share'],u:'remainders',out:'multiplications',kd:'x',k:()=>pick([3,4]),
