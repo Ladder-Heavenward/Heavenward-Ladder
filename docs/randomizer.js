@@ -16865,7 +16865,7 @@ T('5g.oneletter','rearranging a technique for one letter',p=>'from A = l · w, w
   (n,o,p)=>'l = A ÷ w = '+qs(n)+' ÷ '+p.k+' = '+qs(o),kp);
 TW('5g.system','the solution set of a system',p=>'find every pair (x, y) with x + y = '+HN+' and x − y = '+m(p.k),(n,p)=>'{('+qs(qm(qa(n,F(p.k)),Q(1,2)))+', '+qs(qm(qa(n,F(-p.k)),Q(1,2)))+')}',
   [['x and y are swapped',(n,p)=>'{('+qs(qm(qa(n,F(-p.k)),Q(1,2)))+', '+qs(qm(qa(n,F(p.k)),Q(1,2)))+')}'],['the halving is forgotten',(n,p)=>'{('+qs(qa(n,F(p.k)))+', '+qs(qa(n,F(-p.k)))+')}'],['each condition is solved alone and both answers kept',(n,p)=>'{('+qs(n)+', 0), ('+m(p.k)+', 0)}']],
-  (n,o,p)=>'adding and taking away the two: '+o,()=>({k:ri(1,9)}));
+  (n,o,p)=>'x + y = '+qs(n)+' and x − y = '+m(p.k)+', adding and taking away the two: '+o,()=>({k:ri(1,9)}));
 T('5h.clear','clearing fractions from an equation',p=>'solve x/'+p.a+' + x/'+p.b+' = '+HN+' by clearing fractions',(n,p)=>qm(n,Q(p.a*p.b,p.a+p.b)),
   [['the bottoms are added instead',(n,p)=>qm(n,F(p.a+p.b))],['both sides are multiplied but the right side is left alone',(n,p)=>qm(n,Q(1,p.a+p.b))],['the bottoms are multiplied onto the right only',(n,p)=>qm(n,F(p.a*p.b))]],
   (n,o,p)=>'times '+p.a*p.b+': '+p.b+'x + '+p.a+'x = '+p.a*p.b+' · '+par(n)+', so x = '+qs(o),()=>{ const a=ri(2,6); let b=ri(2,7); if(b===a) b++; return {a,b}; });
@@ -17478,7 +17478,7 @@ T('27n.swapsum','the swap-sum technique',p=>'A = ['+HN+' 1; 2 0] and B = [1 '+m(
   (n,o,p)=>'s(AB) = s(BA) = '+par(n)+' + 2 · '+par(F(p.a))+' = '+qs(o),()=>({a:nz(-4,4),b:nz(-4,4)}));
 T('27n.only','the only-reading technique',p=>'f is a reading on 2 × 2 grids with f(AB) = f(BA), and f(I) = '+HN+': find f of a grid with middle sum '+m(p.t),(n,p)=>qm(n,Q(p.t,2)),
   [['f(I) is taken as c',(n,p)=>qm(n,F(p.t))],['the middle sum is given',(n,p)=>p.t],['f is taken as the determinant',(n,p)=>null]],
-  (n,o,p)=>'c = '+qs(n)+'/2, and f = c · s: '+qs(o),()=>({t:nz(-6,6)}));
+  (n,o,p)=>'c = '+qs(n)+'/2, and f = c · s with s = '+m(p.t)+': '+qs(o),()=>({t:nz(-6,6)}));
 T('27n.push','the push-from-I technique',p=>'A has stretches '+HN+' and '+m(p.k)+': find the t coefficient of det(I + tA)',(n,p)=>qa(n,F(p.k)),
   [['the det is given',(n,p)=>qm(n,F(p.k))],['the 1 is added',(n,p)=>qa(n,F(p.k+1))],['the stretches are taken away',(n,p)=>qa(n,F(-p.k))]],
   (n,o)=>'(1 + tλ₁)(1 + tλ₂): the t coefficient is '+qs(o),k9);
