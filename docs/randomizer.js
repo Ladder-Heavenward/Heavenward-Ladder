@@ -18491,7 +18491,7 @@ SK.push({id:'f2.glued',area:'f2',label:'when a glued function is continuous',
 /* ================= floor 3, round 3 ================= */
 /* 5. an area by a change, with a floor from a prove-an-if box; the average height is not every height */
 SK.push({id:'f3.area',area:'f3',label:'an area as a change, with a floor',
-  vals(){ const a=ri(1,3), h=ri(-3,3), k=ri(-4,6), p=ri(-3,3), q=p+ri(1,3), g=pk(['g','f']), G=g==='g'?'G':'F'; return {a,h,k,p,q,g,G,ndx:1+R(2),ix:[a,h,k,p,q,g].join(',')}; },
+  vals(){ const a=ri(1,3), h=pk([-3,-2,-1,1,2,3]) /* learner read 2026-12-02: h = 0 left nothing to complete and printed (t)² */, k=ri(-4,6), p=ri(-3,3), q=p+ri(1,3), g=pk(['g','f']), G=g==='g'?'G':'F'; return {a,h,k,p,q,g,G,ndx:1+R(2),ix:[a,h,k,p,q,g].join(',')}; },
   build(v,sl){ const o=mk(), {a,h,k,p,q,g,G}=v, b=-2*a*h, c=a*h*h+k, gs=x=>sumT([[a,x+'²'],[b,x],[c,'']]), A3=Q(a,3);
     const Gv=(x,cube)=>qadd(qmul(A3,cube?3*x:x*x*x),Q(-a*h*x*x),Q(c*x)), cubeAt=sl==='cube'?q:null, Gq=Gv(q,cubeAt===q), Gp=Gv(p,false), V=qsub(Gq,Gp), K=k*(q-p);
     const Gs=x=>sumQ([[A3,x+'³'],[Q(-a*h),x+'²'],[Q(c),x]]), I='∫'+sub(p)+sup2(q)+' '+g;
