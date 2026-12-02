@@ -17015,7 +17015,7 @@ T('8i.oddroot','odd roots of negatives',p=>'take the cube root of −('+p.k+' ·
   (n,o,p)=>'∛(−('+p.k+' · '+par(n)+')³) = −∛('+par(F(p.k*W(n)))+'³) = '+qs(o),()=>({k:ri(2,4)}));
 T('8i.fracpows','the fractional-powers-defined technique',p=>'raise ('+HN+')² to the power '+(2*p.k)+'/'+(4*p.k)+', the number in hand being positive',(n,p)=>n.p>0?n:null,
   [['the power is read as '+'1/4',(n,p)=>{ const r=W(n)!==null?Math.round(Math.sqrt(W(n))):null; return r!==null&&r*r===W(n)?r:null; }],['the square is kept',(n,p)=>qm(n,n)],['the power is read as 2',(n,p)=>qpw(n,4)]],
-  (n,o,p)=>'('+qs(n)+'²)^('+(2*p.k)+'/'+(4*p.k)+') = ('+qs(n)+'²)^(1/2) = '+qs(o),()=>({k:ri(1,3)}));
+  (n,o,p)=>{ const b=n.q===1?qs(n):'('+qs(n)+')'; return '('+b+'²)^('+(2*p.k)+'/'+(4*p.k)+') = ('+b+'²)^(1/2) = '+qs(o); },()=>({k:ri(1,3)}));
 T('8i.disc','plus or minus, and the discriminant',p=>'find the discriminant of x² + bx + '+m(p.k)+', with b '+HN,(n,p)=>qa(qm(n,n),F(-4*p.k)),
   [['4ac is added',(n,p)=>qa(qm(n,n),F(4*p.k))],['b is not squared',(n,p)=>qa(n,F(-4*p.k))],['the 4 is dropped',(n,p)=>qa(qm(n,n),F(-p.k))]],
   (n,o,p)=>par(n)+'² − 4 · 1 · '+par(F(p.k))+' = '+qs(o),k9);
@@ -28996,7 +28996,7 @@ Object.assign(SING,{'tonnes of propellant at the pad':'tonne of propellant at th
     p=>p.sc+' of that mass '+p.post+'at '+mt(p.r)+' a second, and raising a mass m takes power mg times the rate at which its height grows, with g taken as 10 newtons a kilogram: find the power in watts',
     p=>p.sc+' '+p.post+'at '+mt(p.r)+' a second, and that is the power it takes; raising a mass m takes power mg times the rate at which its height grows, with g taken as 10 newtons a kilogram: find the mass in kilograms');
   /* 13·eng2: resistances of layers add */
-  G('13·eng2.layers','13·eng2',K_,W,'the layer technique',[['a wall',14,'brick','3/10','mineral wool','5/2',Q(14,5)],['a roof',20,'concrete','1/10','foam board','19/10',Q(2)],['a cabin wall',12,'timber','1/5','mineral wool','11/5',Q(12,5)],['a window',4,'two panes of glass','1/100','the still air between them','19/100',Q(1,5)]].map(([what,A,l1,r1,l2,r2,R])=>({k:qd(Q(A),R),what,A,l1,r1,l2,r2,imax:60,alt:Q(A),why:'the resistances are left out'})),
+  G('13·eng2.layers','13·eng2',K_,W,'the layer technique',[['a wall',14,'brick','3/10','mineral wool','5/2',Q(14,5)],['a roof',20,'concrete','1/10','foam board','19/10',Q(2)],['a cabin wall',12,'timber','1/5','mineral wool','11/5',Q(12,5)],['a window',4,'two panes of glass, taken together,','1/100','the still air between them','19/100',Q(1,5)]].map(([what,A,l1,r1,l2,r2,R])=>({k:qd(Q(A),R),what,A,l1,r1,l2,r2,imax:60,alt:Q(A),why:'the resistances are left out'})),
     p=>'that is the gap in temperature across '+p.what+' of '+p.A+' square metres, made of '+p.l1+' with resistance '+p.r1+' and '+p.l2+' with resistance '+p.r2+', each in kelvin square metres a watt; the same heat passes each layer, so the resistances add: find the heat passing in watts',
     p=>'that much heat passes through '+p.what+' of '+p.A+' square metres, made of '+p.l1+' with resistance '+p.r1+' and '+p.l2+' with resistance '+p.r2+', each in kelvin square metres a watt; the same heat passes each layer, so the resistances add: find the gap in temperature across it in kelvin');
   /* 15·eng: the push of still water is the width times the area under the pressure */
