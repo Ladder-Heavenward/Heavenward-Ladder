@@ -2136,7 +2136,7 @@ K({id:'extreme',step:'12c',title:'where the top is reached',make(F__){ const T__
     why:'A continuous curve on a closed stretch reaches a top (highest-and-lowest). It is where the curve turns inside the stretch, or at an end: compare them and the highest is at '+right+'.'}); }});
 
 /* 12e: bisection */
-K({id:'bisect',step:'12e',title:'halving to trap a root',make(F__){ const T__=F__||LPICK(this,'g.bisect',()=>LX(LRG(-4,-1),[4,8],[2,3]).filter(([a,w])=>a+w<=4.5),false); if(!T__) return null; const a0=T__[0], b0=a0+T__[1], r=a0+(b0-a0)*(0.05+0.9*R()), n=T__[2], f=x=>(x-r)*0.6; let a=a0,b=b0; for(let i=0;i<n;i++){ const m=(a+b)/2; if(f(a)*f(m)<=0) b=m; else a=m; }
+K({id:'bisect',step:'12e',title:'halving to trap a root',make(F__){ const T__=F__||LPICK(this,'g.bisect',()=>LX(LRG(-4,-1),[4,8],[2,3]).filter(([a,w])=>a+w<=4.5),false); if(!T__) return null; const a0=T__[0], b0=a0+T__[1], r=a0+(b0-a0)*(0.05+0.9*R()), n=T__[2], f=x=>(x-r)*0.6; let a=a0,b=b0; for(let i=0;i<n;i++){ const m=(a+b)/2; if(Math.abs(m-r)<(b0-a0)/Math.pow(2,n+2)) return null; if(f(a)*f(m)<=0) b=m; else a=m; }
   if(b0>4.5) return null; const I=(p,q)=>'from '+dec(p)+' to '+dec(q), right=I(a,b), w=(b-a);
   const o=four(right,[I(a-w,b-w)===right?I(a+w,b+w):I(a-w,b-w),I(a+w,b+w),I(a0,b0),I(a,b+w),I((a+b)/2-w,(a+b)/2)]); if(!o) return null;
   return card(this,{ix:[a0,b0,r.toFixed(2),n].join(','),links:['12e.halving-traps('+n+')'], fig:svg({x:[-4.5,4.5],y:[-3,3],xl:'x',yl:'y',parts:[{t:'fn',f,from:-4.5,to:4.5},{t:'dots',pts:[[a0,f(a0)],[b0,f(b0)]]}],alt:'a line crossing 0'}),
