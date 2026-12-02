@@ -29987,19 +29987,21 @@ Object.assign(CH.trainScenes.SCN,{"5·chem.s_stove": "home", "5·chem.s_ribbon":
   /* a sift is dealt on purpose now and then: such a walk must end on a sift the amount in hand leads to */
   /* JUDGING THE AMOUNT (Andrew 2026-11-29 20:44Z, his words): "The 'set aside number' is really the key to a judgements, categorizing yes or no, necessary or not necessary, possible or not possible."
      So the number a walk sets aside at its end is the thing judged: the last step sorts it. Three sorts, each with two bins. They take an amount in any unit, so they are offered at the end of a walk and are not tied to one unit. */
-  const fl=v=>v.p/v.q, JUDGE=[], band=x=>{ const f=fl(x), d=Math.max(1,Math.round(f/4)), lo=Math.floor(f), hi=Math.ceil(f), k=pk([0,1,2]); /* the range lies above the amount, round it, or at or below it */
-      const r=k===0?[hi+d,hi+3*d]:k===1?[lo-d,hi+d]:[lo-d,lo]; return r[0]>0&&r[1]>r[0]&&!(k===1&&!(r[0]<=f&&f<r[1]))?{A:Q(r[0]),B:Q(r[1])}:null; };
+  const fl=v=>v.p/v.q, JUDGE=[], jsc=f=>f<0.4?100:f<4?10:1, /* learner read 2026-12-02: a small amount is judged in tenths or hundredths, so a share of 7/10 is not set against a reading of 2 to 4 */
+    jcap=(u,v)=>!(/share|chance/.test(String(u||''))&&fl(v)>1), /* a share or a chance never passes 1 */
+    band=(x,u)=>{ const m=jsc(fl(x)), f=fl(x)*m, d=Math.max(1,Math.round(f/4)), lo=Math.floor(f), hi=Math.ceil(f), k=pk([0,1,2]); /* the range lies above the amount, round it, or at or below it */
+      const r=k===0?[hi+d,hi+3*d]:k===1?[lo-d,hi+d]:[lo-d,lo]; if(!(r[0]>0&&r[1]>r[0]&&!(k===1&&!(r[0]<=f&&f<r[1])))) return null; const A=Q(r[0],m), B=Q(r[1],m); return jcap(u,B)?{A,B}:null; };
   const jl=(id,step,cite,mk,sayf,bin,yes,no,whyYes,whyNo)=>JUDGE.push({id,step,in:'*',out:WU,cite,num:1,word:1,judge:1,
     mk:q=>{ if(q.v.t!==undefined||!nice(q.v)) return null; const p=mk(q); if(!p) return null; hide(p,'u',q.u); return p; },
     say:(p,q)=>'the amount in hand is set aside and judged. '+sayf(p,p.u),
     f:(p,x)=>enc(bin(p,x)?yes:no), w:(p,x)=>bin(p,x)?[[enc(no),whyNo]]:[[enc(yes),whyYes]]});
-  jl('judge.within','5d','less than for rationals',q=>{ const f=fl(q.v), d=Math.max(1,Math.round(f/5)), L=pk([Math.ceil(f)+d,Math.floor(f)-d,Math.round(f)]); return L>0?{L:Q(L)}:null; },
+  jl('judge.within','5d','less than for rationals',q=>{ const m=jsc(fl(q.v)), f=fl(q.v)*m, d=Math.max(1,Math.round(f/5)), L=pk([Math.ceil(f)+d,Math.floor(f)-d,Math.round(f)]); return L>0&&jcap(q.u,Q(L,m))?{L:Q(L,m)}:null; },
     (p,u)=>'The limit is '+say({v:p.L,u})+', and it may be met but not passed. Is the amount within the limit: yes or no?',(p,x)=>fl(x)<=fl(p.L),'yes','no','an amount over the limit is let through','an amount at or under the limit is turned away');
-  jl('judge.enough','5d','less than for rationals',q=>{ const f=fl(q.v), d=Math.max(1,Math.round(f/5)), L=pk([Math.ceil(f)+d,Math.floor(f)-d,Math.round(f)]); return L>0?{L:Q(L)}:null; },
+  jl('judge.enough','5d','less than for rationals',q=>{ const m=jsc(fl(q.v)), f=fl(q.v)*m, d=Math.max(1,Math.round(f/5)), L=pk([Math.ceil(f)+d,Math.floor(f)-d,Math.round(f)]); return L>0&&jcap(q.u,Q(L,m))?{L:Q(L,m)}:null; },
     (p,u)=>'The job needs at least '+say({v:p.L,u})+'. Is the amount enough: yes or no?',(p,x)=>fl(x)>=fl(p.L),'yes','no','an amount short of the need is passed','an amount that meets the need is refused');
-  jl('judge.necessary','3b','necessarily and possibly',q=>band(q.v),
+  jl('judge.necessary','3b','necessarily and possibly',q=>band(q.v,q.u),
     (p,u)=>'A second reading may come out anywhere from '+say({v:p.A,u})+' to '+say({v:p.B,u})+', and nothing more is known of it. Is it necessary that the second reading is more than the amount: necessary or not necessary?',(p,x)=>fl(p.A)>fl(x),'necessary','not necessary','one case that fits is taken for every case','a case outside the stated range is imagined');
-  jl('judge.possible','3b','necessarily and possibly',q=>band(q.v),
+  jl('judge.possible','3b','necessarily and possibly',q=>band(q.v,q.u),
     (p,u)=>'A second reading may come out anywhere from '+say({v:p.A,u})+' to '+say({v:p.B,u})+', and nothing more is known of it. Is it possible that the second reading is more than the amount: possible or not possible?',(p,x)=>fl(p.B)>fl(x),'possible','not possible','a case outside the stated range is imagined','not in every case is taken for in no case');
   /* a voltage read as a bit: where a regular circuit hands on to a logic circuit (Andrew 2026-11-29 21:16Z, circuits web) */
   jl('judge.bit','39d','the diode-gate technique',q=>{ if(q.u!=='volts') return null; const f=fl(q.v), S=pk([5,10,12,24].filter(S=>f<=S&&f*2!==S)); return S?{S:Q(S)}:null; },
