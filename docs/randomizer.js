@@ -4328,7 +4328,7 @@ K({id:'whichgrid',step:'27·comp',steps:['27d','27·comp'],title:'the grid that 
     ask:'The dashed unit square is sent to the solid shape by one grid. Which grid (rows written left to right, separated by ;)?',right,opts:o,
     why:'The columns of the grid are where (1, 0) and (0, 1) go (one-grid technique): ('+sg(a)+', '+sg(c)+') and ('+sg(b)+', '+sg(d)+'), so '+right+'. Rows read for columns give the side-turned grid, a different map.'}); }});
 
-/* ---------- 28·chem: heat and barrier off the energy hill; the hill technique ---------- */
+/* ---------- 28·chem: heat and barrier off the energy hill; the energy-hill technique ---------- */
 function hillPts(a,top,b){ const pts=[]; for(let i=0;i<=100;i++){ const x=i/100; let y;
   if(x<0.2) y=a; else if(x>0.8) y=b; else { const u=(x-0.2)/0.6, base=a+(b-a)*(u*u*(3-2*u)), need=top-(a+(b-a)*0.5); y=base+need*Math.pow(Math.sin(Math.PI*u),2); }
   pts.push([x,y]); } return pts; }
@@ -15938,7 +15938,7 @@ LK({id:'31·eng.push',from:'vec',to:'num',steps:()=>['31·eng'],make:()=>({_e:pi
   act:(s,p)=>num(dot(s.u,p._e)),cite:()=>'the shared-push technique',slips:(s,p)=>[{why:'the entries are crossed instead of matched',v:qa(qm(s.u[0],p._e[1]),qm(s.u[1],p._e[0]))}],line:(o,p,nm)=>'drive of the push '+nm+' along e: '+nm+' · e = '+qs(o.v)});
 NL('31·logi.wait',['31·logi'],'the near-full technique',(p,nm)=>'a counter is busy a share ρ = '+nm+'; find the average wait, in service times',v=>inOpen01(v)?qm(v,qi(qa(Q(1),qn(v)))):null,
   v=>[['the wait is taken as 1/(1 − ρ)',inOpen01(v)?qi(qa(Q(1),qn(v))):null]],(a,o)=>'average wait at ρ = '+qs(a)+': ρ/(1 − ρ) = '+qs(o));
-NL('31·phys.filters',['31·phys'],'the stack technique',(p,nm)=>'light of every angle, brightness '+nm+', passes a filter and then '+p.k+' more, each turned 60° from the last',(v,p)=>v.p>0?qm(qm(v,Q(1,2)),qpow(Q(1,4),p.k)):null,
+NL('31·phys.filters',['31·phys'],'the filter-stack technique',(p,nm)=>'light of every angle, brightness '+nm+', passes a filter and then '+p.k+' more, each turned 60° from the last',(v,p)=>v.p>0?qm(qm(v,Q(1,2)),qpow(Q(1,4),p.k)):null,
   (v,p)=>[['the cosine is not squared',qm(qm(v,Q(1,2)),qpow(Q(1,2),p.k))],['the first filter is taken to pass all the light',qm(v,qpow(Q(1,4),p.k))]],(a,o,p)=>'light out: '+qs(a)+' · ½ · (cos² 60°)'+sup(p.k)+' = '+qs(o),()=>({k:ri(1,3)}));
 LK({id:'31·now.keep',from:'vec',to:'num',steps:()=>['31·now'],say:(p,nm)=>'picture '+nm+' by one basis list, keeping the reading of largest size; give the squared miss',
   act:s=>{ const a=qabs(s.u[0]), b=qabs(s.u[1]); return num(qlt(a,b)?qm(a,a):qm(b,b)); },cite:()=>'the largest-readings technique',
@@ -16082,7 +16082,7 @@ const dimOf=(n,s)=>{ for(let q=1;q<=3;q++) for(let p=0;p<=12;p++) if(Math.pow(s,
 NL('35i.dim',['35i'],'the scaled-copies technique',(p,nm)=>'a set is '+nm+' copies of itself, each scaled by 1/'+p.s+'; give its dimension',(v,p)=>{ const n=W(v); return n!==null&&n>=2&&n<=99?dimOf(n,p.s):null; },(v,p)=>[['the count of copies is divided by '+p.s+' instead of taking logs',qm(v,Q(1,p.s))]],(a,o,p)=>'the dimension: log '+qs(a)+'/log '+p.s+' = '+qs(o),()=>({s:pick([2,3,4,8,9])}));
 NL('35j.bound',['35j'],'the half-power technique',(p,nm)=>'two times s and t have |s − t| = '+nm+'; bound |H(s) − H(t)|, as a multiple of √5',v=>{ const r=qsqrt(v); return r&&v.p>0&&!qlt(Q(1),v)?qm(Q(2),r):null; },v=>[['the half power is left off',qm(Q(2),v)]],(a,o)=>'bound on |H(s) − H(t)|: 2√5 · √'+par(a)+' = '+timesU(o,'√5'));
 NL('35·phys.ladder',['35·phys'],'the ladder technique',(p,nm)=>'give the energy of rung number '+nm+' of the spring’s ladder, in units of ħω',v=>{ const n=W(v); return n!==null&&n>=0?qa(v,Q(1,2)):null; },v=>[['the lowest rung is taken at 0',v],['the ladder is taken to step by ½',qa(qm(v,Q(1,2)),Q(1,2))]],(a,o)=>'energy of rung '+qs(a)+': ('+qs(a)+' + ½)ħω = '+timesU(o,'ħω'));
-NL('35·chem.band',['35·chem'],'the band technique',(p,nm)=>'a molecule’s shake is at '+p.f+' with B = '+p.B+'; give line number '+nm+' above the gap',(v,p)=>{ const k=W(v); return k!==null&&k>=1&&k<=9?p.f+2*k*p.B:null; },(v,p)=>{ const k=W(v); return k===null?[]:[['the lines are taken B apart, not 2B',p.f+k*p.B],['the gap at the middle is forgotten',p.f+2*(k-1)*p.B]]; },(a,o,p)=>'line '+qs(a)+' above the gap: '+p.f+' + 2 · '+qs(a)+' · '+p.B+' = '+qs(o),()=>({f:ri(20,30)*100,B:ri(2,9)}));
+NL('35·chem.band',['35·chem'],'the line-comb technique',(p,nm)=>'a molecule’s shake is at '+p.f+' with B = '+p.B+'; give line number '+nm+' above the gap',(v,p)=>{ const k=W(v); return k!==null&&k>=1&&k<=9?p.f+2*k*p.B:null; },(v,p)=>{ const k=W(v); return k===null?[]:[['the lines are taken B apart, not 2B',p.f+k*p.B],['the gap at the middle is forgotten',p.f+2*(k-1)*p.B]]; },(a,o,p)=>'line '+qs(a)+' above the gap: '+p.f+' + 2 · '+qs(a)+' · '+p.B+' = '+qs(o),()=>({f:ri(20,30)*100,B:ri(2,9)}));
 
 /* ===== 36: colour ===== */
 const C3=(a,f)=>a.c.map(f);
@@ -17618,7 +17618,7 @@ TW('35i.lonely','a lonely point, and a thick point','A = {1, 1/2, 1/3, …} ∪ 
 TW('35i.nolonely','the no-lonely-point technique','[0, '+HN+'] is closed, with a member and no lonely point: can it be listed?',n=>n.p>0?'no: it cannot be listed':null,
   [['closed bounded sets are taken to be lists',()=> 'yes: it is closed and bounded'],['the length is taken to decide',n=>'yes, since its length is '+qs(n)],['only its ends are taken to count',()=> 'yes: list its two ends']],
   (n,o)=>o);
-T('35·phys.wall','the thin-wall technique','an electron gets through a thin wall of width d with chance 1/'+HN+': with what chance does it get through a wall of width 2d?',n=>{ const z=WH(n,2,300); return z===null?null:Q(1,z*z); },
+T('35·phys.wall','the tunnel technique','an electron gets through a thin wall of width d with chance 1/'+HN+': with what chance does it get through a wall of width 2d?',n=>{ const z=WH(n,2,300); return z===null?null:Q(1,z*z); },
   [['the chance is halved',n=>Q(1,2*W(n))],['the chance is doubled',n=>Q(2,W(n))],['the width is taken not to matter',n=>Q(1,W(n))],['the chance is quartered',n=>Q(1,4*W(n))],['the power is taken as 3',n=>Math.pow(W(n),3)<=99999?Q(1,Math.pow(W(n),3)):null]],
   (n,o)=>'e^(−2κ · 2d) = (e^(−2κd))²: '+qs(o));
 TW('38a.defined','the defined-set technique','a matching of a world with itself carries every mark: where does it send the defined set {x : x < '+HN+'}?',n=>'onto itself',
@@ -19965,7 +19965,7 @@ NL1('27·comp.shift','num',p=>'the corner ('+YOU+', '+p.y+') is written with a t
   (s,p)=>{ const n=iv(s); return [nw('the shift is multiplied in, not added',n*p.a),nw('the third number is forgotten, so nothing shifts',n),nw('the shift meant for the second number is used',n+p.b),nw('the second number of the new corner is given',p.y+p.b)]; },
   (o,p,nm,nx,s)=>'the first row times the list: 1 · '+qs(s.v)+' + 0 · '+p.y+' + '+p.a+' · 1 = '+qs(o.v),
   s=>{ const n=nIn(s,2,400); if(n===null) return null; const a=ri(2,9); let b=ri(2,9); if(b===a) b=a+1; return {a,b,y:ri(1,9)}; });
-NL1('28·chem.back','num',p=>'a change has a barrier of '+YOU+' kJ walked forwards and gives out '+p.h+' kJ of heat. Write the barrier walked backwards, in kJ',(s,p)=>numv(iv(s)+p.h),'the hill technique',
+NL1('28·chem.back','num',p=>'a change has a barrier of '+YOU+' kJ walked forwards and gives out '+p.h+' kJ of heat. Write the barrier walked backwards, in kJ',(s,p)=>numv(iv(s)+p.h),'the energy-hill technique',
   (s,p)=>{ const n=iv(s); return [nw('the heat given out is taken off the barrier, not added',n-p.h),nw('the barrier is taken to be the same both ways',n),nw('the heat alone is given',p.h),nw('the heat is counted twice',n+2*p.h)].filter(w=>w.v.p>0); },
   (o,p,nm,nx,s)=>'the same top, measured from the lower end: E − ΔH = '+qs(s.v)+' − (−'+p.h+') = '+qs(o.v)+' kJ',
   s=>{ const n=nIn(s,2,600); if(n===null) return null; let h=ri(10,300); if(h===n) h++; return {h}; });
@@ -21006,7 +21006,7 @@ const CLOSE={
   In(X({u:'rate',out:'minutes',k:()=>pick([21,28,35,42]),ask:(S,p)=>'at that pace, how many minutes to warm the water '+p.K+' degrees more?',ln:()=>'minutes to warm'},MQ))],
 '11·econ.market':[
   Cu(X({u:'dollars a crate',out:'crates',k:1,f:(S,p,q)=>qa(Q(S.market.c),qm(Q(S.market.d),q.v)),ex:(S,p,q)=>S.market.c+' + '+S.market.d+' · '+par(q.v),ask:()=>'how many crates do the growers send at that price?',ln:()=>'crates the growers send',
-    xs:(S,p,q)=>[{why:'the growers’ start is left out',v:qm(Q(S.market.d),q.v)},{why:'the growers’ slope is left out',v:qa(Q(S.market.c),q.v)},{why:'the buyers’ slope is added instead of taken away',v:qa(Q(S.market.a),qm(Q(S.market.b),q.v))}]},own('11·econ','the meeting technique'))),
+    xs:(S,p,q)=>[{why:'the growers’ start is left out',v:qm(Q(S.market.d),q.v)},{why:'the growers’ slope is left out',v:qa(Q(S.market.c),q.v)},{why:'the buyers’ slope is added instead of taken away',v:qa(Q(S.market.a),qm(Q(S.market.b),q.v))}]},own('11·econ','the price-meeting technique'))),
   G(X({u:'yu',k:'above',ask:(S,p)=>'the market’s cold room holds '+p.K+' crates: how many crates of room are left?',ln:()=>'room left'},LESS))],
 '12·econ.market':[
   Cu(X({u:'dollars a crate',out:'crates',k:1,f:(S,p,q)=>qa(Q(S.market.c),qm(Q(S.market.d),q.v)),ex:(S,p,q)=>S.market.c+' + '+S.market.d+' · '+par(q.v),ask:()=>'how many crates change hands at that one matching price?',ln:()=>'crates that change hands',
@@ -27638,9 +27638,9 @@ T('17·eng2.model','17·eng2','metres a second of ship speed','metres a second',
 T('33·eng2.coef','33·eng2','metres a second','watts','the coefficient technique',q=>{ const r=sq(q.v); if(!r||qe(r,Q(1))) return null; const P=pk([10,20,30,50].filter(P=>nice(qm(Q(P),q.v)))); return P?{P,r}:null; },p=>'air at that speed flows smoothly over a warm plate that loses '+p.P+' watts when the air moves at 1 metre a second: find the heat it loses',
   (p,x)=>qm(Q(p.P),sq(x)),(p,x)=>[[qm(Q(p.P),x),'the heat is taken to grow as the speed itself'],[qd(Q(p.P),sq(x)),'the square root is turned over'],[qm(Q(p.P),qm(x,x)),'the speed is squared']]);
 /* --- 25·eng2: what a turbine takes from each kilogram of water --- */
-T('25·eng2.swirl','25·eng2','metres a second of blade speed','joules a kilogram','the swirl technique',(q,c)=>{ const o=pk([[10,2],[15,5],[20,5],[20,10],[30,10]].filter(([a,b])=>nice(qm(q.v,Q(a-b))))); return o?{a:o[0],b:o[1]}:null; },p=>'the turbine’s blades move at that speed; the water comes in swirling at '+p.a+' metres a second and leaves swirling at '+p.b+': find the work taken from each kilogram',
+T('25·eng2.swirl','25·eng2','metres a second of blade speed','joules a kilogram','the turbine-swirl technique',(q,c)=>{ const o=pk([[10,2],[15,5],[20,5],[20,10],[30,10]].filter(([a,b])=>nice(qm(q.v,Q(a-b))))); return o?{a:o[0],b:o[1]}:null; },p=>'the turbine’s blades move at that speed; the water comes in swirling at '+p.a+' metres a second and leaves swirling at '+p.b+': find the work taken from each kilogram',
   (p,x)=>qm(x,Q(p.a-p.b)),(p,x)=>[[qm(x,Q(p.a)),'the swirl that leaves is not taken off'],[qm(x,Q(p.a+p.b)),'the two swirls are added'],[Q(p.a-p.b||1),'the blade speed is left out']]);
-T('25·eng2.flow','25·eng2','joules a kilogram','watts','the swirl technique',q=>{ const m=pk([2,5,10,20,50,100].filter(m=>nice(qm(q.v,Q(m))))); return m?{m}:null; },p=>'water runs through the turbine at '+p.m+' kilograms a second: find its power',
+T('25·eng2.flow','25·eng2','joules a kilogram','watts','the turbine-swirl technique',q=>{ const m=pk([2,5,10,20,50,100].filter(m=>nice(qm(q.v,Q(m))))); return m?{m}:null; },p=>'water runs through the turbine at '+p.m+' kilograms a second: find its power',
   (p,x)=>qm(x,Q(p.m)),(p,x)=>[[qd(x,Q(p.m)),'the work per kilogram is divided by the flow'],[x,'the flow is left out'],[qm(x,Q(p.m*p.m)),'the flow is squared']]);
 /* --- 17·eng: drag grows as the square of the speed (Andrew 2026-11-24 18:18Z) --- */
 T('17·eng.drag','17·eng','metres a second','newtons','the units technique',q=>{ const o=pk([[5,4],[5,5],[5,8],[5,10],[10,20],[10,25],[4,4],[2,1]].filter(([v,F])=>{ const r=qd(q.v,Q(v)); return !qe(r,Q(1))&&r.q<=4&&nice(qm(Q(F),qm(r,r))); })); return o?{v:o[0],F:o[1]}:null; },p=>'the air pushes back '+p.F+(p.F===1?' newton':' newtons')+' at '+p.v+' metres a second, and matching the units makes drag go as the square of the speed: find the drag at this speed',
@@ -27737,7 +27737,7 @@ T('39·comp.cache','39·comp','nanoseconds a hit','nanoseconds a read','the cach
   (p,x)=>qd(x,Q(p.s)),(p,x)=>[[qm(x,Q(p.s)),'the time is multiplied by the factor instead of divided'],[qd(x,Q(p.s*p.s)),'the time is divided by the factor squared, as the area shrinks'],[x,'the time is taken to stay the same, as the heat per area does']]));
 T('8·econ.panels','8·econ','dollars','solar panels','comparing by unit price',(q,c)=>{ if(c&&c.prev) return null; const pp=pk([200,250,300,400,500].filter(pp=>{ const v=qd(q.v,Q(pp)); return isInt(v)&&v.p>=2&&v.p<=200; })); return pp?{pp}:null; },p=>'the whole sum is spent on solar panels at '+p.pp+' dollars each: find how many it buys',
   (p,x)=>qd(x,Q(p.pp)),(p,x)=>[[qm(x,Q(p.pp)),'the sum is multiplied by the price'],[qd(x,Q(p.pp*10)),'the price is read ten times too high'],[qd(Q(p.pp),x),'the price is divided by the sum']]);
-T('36·eng.panel','36·eng','solar panels','watts','the best-point technique',(q,c)=>{ if(qf(q.v)<2) return null; const o=pk([[30,8],[36,5],[40,10],[30,10]].filter(([V,I])=>nice(qm(q.v,Q(V*I))))); return o?{V:o[0],I:o[1]}:null; },p=>'in full sun each panel gives its most at '+p.V+' volts and '+p.I+' amps: find the watts all the panels give',
+T('36·eng.panel','36·eng','solar panels','watts','the best-voltage technique',(q,c)=>{ if(qf(q.v)<2) return null; const o=pk([[30,8],[36,5],[40,10],[30,10]].filter(([V,I])=>nice(qm(q.v,Q(V*I))))); return o?{V:o[0],I:o[1]}:null; },p=>'in full sun each panel gives its most at '+p.V+' volts and '+p.I+' amps: find the watts all the panels give',
   (p,x)=>qm(x,Q(p.V*p.I)),(p,x)=>[[qm(x,Q(p.V)),'the amps are left out'],[Q(p.V*p.I),'only one panel is counted'],[qm(x,Q(p.V+p.I)),'the volts and the amps are added']]);
 /* ===== web batch 2 (Andrew 2026-11-24 20:03Z: "this is supposed to be comprehensive"): the weakest family pairs.
    chem-nav (dating -> calendar), chem-logi (ammonia tankers; liquid gas back to volume), chem-stat (counter clicks), bio-nav (height: horizon and thin air),
@@ -27836,7 +27836,7 @@ T('23·econ.forever','23·econ','dollars','dollars over all rounds','the endless
   (p,x)=>qd(x,qa(Q(1),qn(p.d))),(p,x)=>[[qm(x,qa(Q(1),qn(p.d))),'the sum is multiplied by the leak instead of divided'],[qd(x,p.d),'the sum is divided by the share kept'],[qm(x,Q(2)),'only two rounds are counted']]);
 T('27·logi.worth','27·logi','dollars a week','dollars of rule worth','the worth technique',(q,c)=>{ if(qf(q.v)<2) return null; const g=pk([Q(1,2),Q(3,4),Q(9,10)].filter(g=>nice(qd(q.v,qa(Q(1),qn(g)))))); return g?{g}:null; },p=>'the rule earns that every week, and each week ahead counts '+qs(p.g)+' as much: find the rule’s worth, V = r + γV',
   (p,x)=>qd(x,qa(Q(1),qn(p.g))),(p,x)=>[[qd(x,p.g),'the earnings are divided by γ'],[qa(x,p.g),'γ is added to the earnings'],[qm(x,qa(Q(1),p.g)),'only this week and the next are counted']]);
-T('24·logi.jump','24·logi','units sold a day','extra units ordered the first day','the smoothing technique',(q,c)=>{ const o=pk([[Q(1,5),2],[Q(1,5),4],[Q(1,4),5],[Q(1,10),5]].filter(([j,t])=>{ const v=qd(qm(q.v,j),Q(t)); return isInt(v)&&nice(v); })); return o?{j:o[0],t:o[1]}:null; },p=>'sales jump by '+qs(p.j)+' overnight and stay there, and the shop smooths its forecast over '+p.t+' days: find the extra units it orders on the first day',
+T('24·logi.jump','24·logi','units sold a day','extra units ordered the first day','the smoothed-jump technique',(q,c)=>{ const o=pk([[Q(1,5),2],[Q(1,5),4],[Q(1,4),5],[Q(1,10),5]].filter(([j,t])=>{ const v=qd(qm(q.v,j),Q(t)); return isInt(v)&&nice(v); })); return o?{j:o[0],t:o[1]}:null; },p=>'sales jump by '+qs(p.j)+' overnight and stay there, and the shop smooths its forecast over '+p.t+' days: find the extra units it orders on the first day',
   (p,x)=>qd(qm(x,p.j),Q(p.t)),(p,x)=>[[qm(x,p.j),'the whole jump is ordered at once'],[qm(qm(x,p.j),Q(p.t)),'the jump is multiplied by the smoothing time'],[qd(x,Q(p.t)),'the whole sales are divided, not the jump']]);
 T('28·phys2.turn','28·phys2','radians a second','volts','the turning technique',(q,c)=>{ if(qf(q.v)<2) return null; const o=pk([[100,Q(1,10),Q(1,10)],[200,Q(1,5),Q(1,20)],[50,Q(1,2),Q(1,25)]].filter(([N,B,A])=>{ const v=qm(qm(qm(Q(N),B),A),q.v); return nice(v)&&qf(v)>=1&&qf(v)<=500; })); return o?{N:o[0],B:o[1],A:o[2]}:null; },p=>'a coil of '+p.N+' turns, '+qs(p.A)+' square metres each, spins in a field of '+qs(p.B)+' tesla: find the height of the voltage it makes',
   (p,x)=>qm(qm(qm(Q(p.N),p.B),p.A),x),(p,x)=>[[qm(qm(p.B,p.A),x),'the turns are left out'],[qm(qm(Q(p.N),p.B),p.A),'the turning rate is left out'],[qm(qm(qm(Q(p.N),p.B),p.A),qm(x,x)),'the rate is squared']]);
@@ -27933,7 +27933,7 @@ T('21·phys.orbit','21·phys','kilometres from the earth’s centre','kilometres
   (p,x)=>p.v,(p,x)=>[[qm(p.v,p.v),'v² is left without its root'],[qm(p.v,Q(2)),'it finds twice the speed, as if the pull were shared'],[qd(Q(400000),x),'it stops at GM/r, which is v², not v']]);
 T('25·nav.turn','25·nav','kilometres a second of orbit speed','kilometres a second of push','the plane-turn technique',(q,c)=>{ const o=pk([[60,Q(1,2),'the sine of 30° is 1/2'],[29,Q(1,4),'the sine of half of it is about 1/4']].filter(([d,s])=>nice(qm(qm(q.v,Q(2)),s)))); return o?{d:o[0],s:o[1],t:o[2]}:null; },p=>'the satellite must turn its orbit’s plane through '+p.d+'°, and '+p.t+': find the push the turn costs',
   (p,x)=>qm(qm(x,Q(2)),p.s),(p,x)=>[[qm(x,p.s),'the factor 2 is left out'],[qm(x,Q(2)),'the sine of half the angle is left out'],[qd(qm(x,Q(p.d)),Q(90)),'the push is taken in proportion to the angle']]);
-T('21·nav2.raise','21·nav2','kilometres a second of orbit speed','kilometres a second of push','the ends technique',(q,c)=>nice(qd(q.v,Q(3)))?{}:null,()=>'to climb to a circle 8 times as wide, the transfer ellipse at the near end is faster than the circle by √(2·8/9) = 4/3: find the first push',
+T('21·nav2.raise','21·nav2','kilometres a second of orbit speed','kilometres a second of push','the transfer-ends technique',(q,c)=>nice(qd(q.v,Q(3)))?{}:null,()=>'to climb to a circle 8 times as wide, the transfer ellipse at the near end is faster than the circle by √(2·8/9) = 4/3: find the first push',
   (p,x)=>qd(x,Q(3)),(p,x)=>[[qm(x,Q(4,3)),'the speed on the ellipse is taken for the push'],[qm(x,Q(8)),'the 8 is used as the speed factor'],[qd(x,Q(4)),'it takes a quarter, from the 4 alone']]);
 T('17·phys2.need','17·phys2','kilometres a second of push','mass ratio needed','the rocket technique',(q,c)=>{ if(c.prev&&c.prev.s.id==='17·phys2.burn') return null; const o=pk([Q(3,2),Q(2),Q(5,2),Q(3)].map(d=>[d,qd(q.v,d)]).filter(([d,k])=>isInt(k)&&k.p>=1&&k.p<=3)); return o?{d:o[0],k:o[1].p}:null; },p=>'with this engine every '+qs(p.d)+' km/s of push doubles the mass ratio: find the mass ratio the push needs, full over empty',
   (p,x)=>Q(Math.pow(2,p.k)),(p,x)=>[[Q(2*p.k),'the doublings are multiplied by 2 instead of 2 raised to them'],[Q(p.k+1),'one is added for each doubling'],[Q(Math.pow(2,p.k+1)),'it doubles once too often']]);
@@ -28004,7 +28004,7 @@ T('36·comp.send','36·comp','megabytes a picture','seconds to send a picture','
   (p,x)=>qd(qm(x,Q(8000)),Q(p.k)),(p,x)=>[[qd(qm(x,Q(1000)),Q(p.k)),'bytes are taken as bits'],[qd(qm(x,Q(8)),Q(p.k)),'megabytes are taken as kilobytes'],[qd(Q(p.k),qm(x,Q(8))),'the rate is divided by the size']]);
 Object.assign(SING,{'solar panels in orbit':'solar panel in orbit','watts in sunlight':'watt in sunlight','watt-hours stored for the shadow':'watt-hour stored for the shadow','watt-hours of battery to carry':'watt-hour of battery to carry'});
 Object.assign(SING,{feet:'foot'}); /* learner read: 17·then card 73 said “1 feet” */
-T('36·eng.orbit','36·eng','solar panels in orbit','watts in sunlight','the best-point technique',(q,c)=>{ const o=pk([[30,8],[36,5],[40,10],[30,10]].filter(([V,I])=>nice(qm(q.v,Q(V*I))))); return o?{V:o[0],I:o[1]}:null; },p=>'in full sunlight above the air each panel gives its most at '+p.V+' volts and '+p.I+' amps: find the watts all the panels give',
+T('36·eng.orbit','36·eng','solar panels in orbit','watts in sunlight','the best-voltage technique',(q,c)=>{ const o=pk([[30,8],[36,5],[40,10],[30,10]].filter(([V,I])=>nice(qm(q.v,Q(V*I))))); return o?{V:o[0],I:o[1]}:null; },p=>'in full sunlight above the air each panel gives its most at '+p.V+' volts and '+p.I+' amps: find the watts all the panels give',
   (p,x)=>qm(x,Q(p.V*p.I)),(p,x)=>[[Q(p.V*p.I),'it gives one panel only'],[qm(x,Q(p.V+p.I)),'volts and amps are added'],[qd(qm(x,Q(p.V)),Q(p.I)),'volts are divided by amps']]);
 T('25·cb7.shadow','25·cb7','watts in sunlight','watt-hours stored for the shadow','the energy technique',(q,c)=>{ const k=pk([2,3,4].filter(k=>nice(qd(q.v,Q(2*k))))); return k?{k}:null; },p=>'the craft runs on one '+['','','half','third','quarter'][p.k]+' of that, and each turn round the earth it spends half an hour in the earth’s shadow on its battery: find the watt-hours the battery must give',
   (p,x)=>qd(x,Q(2*p.k)),(p,x)=>[[qd(x,Q(p.k)),'it takes a whole hour of shadow'],[qd(x,Q(2)),'it runs the craft on all the sunlit power'],[qd(qm(x,Q(30)),Q(p.k)),'minutes are taken for hours']]);
@@ -28290,9 +28290,9 @@ Object.assign(SING,{'tonnes of propellant at the pad':'tonne of propellant at th
   dl('43·phys.drop','43·phys','square millimetres of copper','the wire-size technique',[[Q(2),Q(1,2)],[Q(1,2),Q(2)]],k=>'the drop allowed along the cable is changed to '+k+' what it was, for the same run and current: find the copper it needs now',
     p=>[[p.k,'the copper is changed the same way as the drop allowed, not the opposite way'],[inv(sq(p.k)),'the change of drop is used twice'],[Q(1),'the copper is kept, whatever the drop allowed']]);
   /* 25·phys: a star's size */
-  dl('25·phys.bright','25·phys','sun radii','the size technique',[[Q(4),Q(2)],[Q(9),Q(3)],[Q(1,4),Q(1,2)]],k=>'another star, at the same surface temperature as that one, gives out '+k+' the light: find its radius',
+  dl('25·phys.bright','25·phys','sun radii','the star-radius technique',[[Q(4),Q(2)],[Q(9),Q(3)],[Q(1,4),Q(1,2)]],k=>'another star, at the same surface temperature as that one, gives out '+k+' the light: find its radius',
     p=>[[p.k,'the radius is taken to grow as the light itself, not as its square root'],[inv(p.m),'the square root is turned over'],[Q(1),'the radius is kept, whatever the light']]);
-  dl('25·phys.hot','25·phys','sun radii','the size technique',[[Q(2),Q(1,4)],[Q(1,2),Q(4)]],k=>'another star gives out the same light as that one from a surface at '+k+' the temperature in kelvin: find its radius',
+  dl('25·phys.hot','25·phys','sun radii','the star-radius technique',[[Q(2),Q(1,4)],[Q(1,2),Q(4)]],k=>'another star gives out the same light as that one from a surface at '+k+' the temperature in kelvin: find its radius',
     p=>[[inv(p.k),'the radius is taken to fall as the temperature itself, not as its square'],[sq(p.k),'the radius is changed the same way as the temperature'],[Q(1),'the radius is kept, whatever the temperature']]);
   /* 24·nav: an error added twice */
   dl('24·nav.longer','24·nav','metres of place error','the twice-added technique',[[Q(2),Q(4)],[Q(3),Q(9)],[Q(1,2),Q(1,4)]],k=>'the same steady error runs for '+k+' the time since the last fix: find the error in place then',
@@ -28386,9 +28386,9 @@ Object.assign(SING,{'tonnes of propellant at the pad':'tonne of propellant at th
     p=>[[p.k,'the trucks are changed the same way as the working day, not the opposite way'],[inv(sq(p.k)),'the change is used twice'],[Q(1),'the trucks are kept, whatever the working day']],whole);
   dl('10·logi.lighter','10·logi','dollars of road wear a trip','the fourth-power technique',[[Q(1,2),Q(1,16)],[Q(2),Q(16)]],k=>'the same truck makes the trip with '+k+' the load on each axle: find the road wear of that trip',
     p=>[[p.k,'the wear is taken to go as the load itself'],[sq(p.k),'the load is squared, not raised to the fourth power'],[qm(p.k,sq(p.k)),'the load is cubed']]);
-  dl('24·logi.smoother','24·logi','extra units ordered the first day','the smoothing technique',[[Q(2),Q(1,2)],[Q(3),Q(1,3)]],k=>'the buyer smooths the forecast over '+k+' the time: find the jump in the first day’s order now',
+  dl('24·logi.smoother','24·logi','extra units ordered the first day','the smoothed-jump technique',[[Q(2),Q(1,2)],[Q(3),Q(1,3)]],k=>'the buyer smooths the forecast over '+k+' the time: find the jump in the first day’s order now',
     p=>[[p.k,'the jump is changed the same way as the smoothing time, not the opposite way'],[inv(sq(p.k)),'the change is used twice'],[Q(1),'the jump is kept, however the forecast is smoothed']]);
-  dl('24·logi.quicker','24·logi','extra units ordered the first day','the smoothing technique',[[Q(1,2),Q(2)],[Q(1,3),Q(3)]],k=>'a second buyer smooths the forecast over '+k+' that time: find the jump in that buyer’s first order',
+  dl('24·logi.quicker','24·logi','extra units ordered the first day','the smoothed-jump technique',[[Q(1,2),Q(2)],[Q(1,3),Q(3)]],k=>'a second buyer smooths the forecast over '+k+' that time: find the jump in that buyer’s first order',
     p=>[[p.k,'the jump is changed the same way as the smoothing time, not the opposite way'],[inv(sq(p.k)),'the change is used twice'],[Q(1),'the jump is kept, however the forecast is smoothed']]);
   T('16·logi.net','16·logi','litres in the tank','litres in the tank','the tank-level technique',(q,c)=>{ const o=pk([[30,20,10],[50,20,5],[40,10,10],[25,15,20]]); return {a:o[0],b:o[1],t:o[2]}; },p=>'for '+p.t+' minutes '+p.a+' litres a minute run in and '+p.b+' litres a minute run out: find the litres in the tank then',
     (p,x)=>qa(x,Q((p.a-p.b)*p.t)),(p,x)=>[[qa(x,Q(p.a*p.t)),'the outflow is left out'],[qa(x,Q((p.a+p.b)*p.t)),'the outflow is added, not taken off'],[qa(x,Q(p.a-p.b)),'one minute is counted, not '+p.t]]);
@@ -28962,7 +28962,7 @@ Object.assign(SING,{'tonnes of propellant at the pad':'tonne of propellant at th
     (p,x)=>qd(x,Q(pw(3,p.k))),(p,x)=>[[qd(x,Q(3*p.k)),'the rate is divided by three times the count, not by three for each ångström'],[qm(x,Q(pw(3,p.k))),'a longer hop is taken to be faster'],[qd(x,Q(3)),'one ångström is counted, whatever the distance']]);
   T('41·bio.near','41·bio','hops a second','hops a second','the spacing technique',(q,c)=>{ const k=pk([1,2].filter(k=>nice(qm(q.v,Q(pw(3,k)))))); return k?{k}:null; },p=>'a change in the protein brings the two metal sites '+p.k+' ångström'+(p.k===1?'':'s')+' closer, and each ångström less makes the rate about three times as great: find the rate now',
     (p,x)=>qm(x,Q(pw(3,p.k))),(p,x)=>[[qm(x,Q(3*p.k)),'the rate is multiplied by three times the count, not by three for each ångström'],[qd(x,Q(pw(3,p.k))),'a shorter hop is taken to be slower'],[qm(x,Q(3)),'one ångström is counted, whatever the distance']]);
-  T('43·bio.pair','43·bio','kilojoules a mole downhill','kilojoules a mole downhill','the pairing technique',(q,c)=>{ const k=pk([7,14,20,30].filter(k=>isInt(q.v)&&q.v.p>k)); return k?{k}:null; },p=>'that downhill step shares a molecule with a step that runs uphill by '+p.k+' kilojoules a mole: find how far downhill the pair runs',
+  T('43·bio.pair','43·bio','kilojoules a mole downhill','kilojoules a mole downhill','the coupled-step technique',(q,c)=>{ const k=pk([7,14,20,30].filter(k=>isInt(q.v)&&q.v.p>k)); return k?{k}:null; },p=>'that downhill step shares a molecule with a step that runs uphill by '+p.k+' kilojoules a mole: find how far downhill the pair runs',
     (p,x)=>less(x,p.k),(p,x)=>[[qa(x,Q(p.k)),'the uphill step is added, as if it helped'],[x,'the uphill step is left out'],[qm(x,Q(p.k)),'the two free energies are multiplied']]);
   T('43·bio.spent','43·bio','kilojoules a mole downhill','kilojoules of heat','the coin technique',(q,c)=>{ const n=pk([2,3,5,10].filter(n=>nice(qm(q.v,Q(n))))); return n?{n}:null; },p=>p.n+' moles go down that step with nothing paired to them, so all of it leaves as heat: find the heat',
     (p,x)=>qm(x,Q(p.n)),(p,x)=>[[qd(x,Q(p.n)),'the drop is divided by the moles'],[x,'one mole is counted'],[qa(x,Q(p.n)),'the moles are added to the drop']]); }
@@ -31168,7 +31168,7 @@ NL('27j.magnify',['27j'],'the magnifier technique',(p,nm)=>'‖A‖ ‖A⁻¹‖
   (a,o,p)=>'answer off by at most '+p.k+' · '+qs(a)+' = '+qs(o),()=>({k:pick([4,10,25,100])}));
 
 /* 28h: a floor under the constrained best: least x² with x ≥ 1, price λ on 1 − x */
-NL('28h.floor',['28h'],'the floor technique',(p,nm)=>'least of x² with x ≥ 1: with the price λ = '+nm+' on 1 − x, give the floor, the least of x² + λ(1 − x)',
+NL('28h.floor',['28h'],'the price-floor technique',(p,nm)=>'least of x² with x ≥ 1: with the price λ = '+nm+' on 1 − x, give the floor, the least of x² + λ(1 − x)',
   v=>{ const l=W(v); return l!==null&&l>=1&&l<=4?qa(Q(l),qn(Q(l*l,4))):null; },
   v=>{ const l=W(v); return l===null||l<0?[]:[['the least is taken at x = λ, not λ/2',Q(l)],['the price is dropped',Q(0)]]; },
   (a,o)=>'x = λ/2: (λ/2)² + λ(1 − λ/2) = '+qs(a)+' − '+qs(a)+'²/4 = '+qs(o)+' ≤ 1');
@@ -31263,13 +31263,13 @@ NL('24·nav.drift',['24·nav'],'the twice-added technique',(p,nm)=>'a steady err
 NL('24·stat.life',['24·stat'],'the steady-hazard technique',(p,nm)=>'a part fails at a steady hazard of '+nm+' a year; give its average life in years',
   v=>v.p>0&&v.p<v.q&&v.q<=50?qi(v):null,v=>[['the hazard itself is given',v],['half the average life is given',qm(qi(v),Q(1,2))]],
   (a,o)=>'average life = 1/h = 1/('+qs(a)+') = '+qs(o));
-NL('25·phys.size',['25·phys'],'the size technique',(p,nm)=>'a star is '+nm+' times as bright as the sun, at 1/'+p.k+' of the sun’s temperature; give its radius in sun radii',
+NL('25·phys.size',['25·phys'],'the star-radius technique',(p,nm)=>'a star is '+nm+' times as bright as the sun, at 1/'+p.k+' of the sun’s temperature; give its radius in sun radii',
   (v,p)=>{ const r=sq(W(v)); return r!==null&&r>=1&&r<=30?r*p.k*p.k:null; },(v,p)=>{ const r=sq(W(v)); return r===null?[]:[['the brightness is not rooted',W(v)*p.k*p.k],['the temperature ratio is not squared',r*p.k]]; },
   (a,o,p)=>'R = √'+qs(a)+' · '+p.k+'² = '+qs(o),()=>({k:pick([2,3])}));
-NL('27·crypt2.forge',['27·crypt2'],'the root-count technique',(p,nm)=>'the message is a polynomial of degree at most '+nm+' over the clock of '+p.p+'; give the forger’s best chance',
+NL('27·crypt2.forge',['27·crypt2'],'the forger’s-chance technique',(p,nm)=>'the message is a polynomial of degree at most '+nm+' over the clock of '+p.p+'; give the forger’s best chance',
   (v,p)=>{ const n=W(v); return n!==null&&n>=2&&n<p.p?fr(n,p.p):null; },(v,p)=>{ const n=W(v); return n===null?[]:[['one root is counted, not n',fr(1,p.p)]]; },
   (a,o,p)=>'at most '+qs(a)+' roots in '+p.p+' hours: '+qs(o),()=>({p:pick([101,997,1009])}));
-NL('28·eng.poses',['28·eng'],'the reach technique',(p,nm)=>'a two-joint arm has links '+p.a+' and '+p.b+'; how many poses reach a target '+nm+' from the shoulder?',
+NL('28·eng.poses',['28·eng'],'the arm-reach technique',(p,nm)=>'a two-joint arm has links '+p.a+' and '+p.b+'; how many poses reach a target '+nm+' from the shoulder?',
   (v,p)=>{ if(v.q!==1||v.p<0||v.p>20) return null; const r=v.p, lo=Math.abs(p.a-p.b), hi=p.a+p.b; return r<lo||r>hi?0:(r===lo||r===hi)?1:2; },(v,p)=>[['every target is taken to have two poses',2],['the ends are taken to have none',0]],
   (a,o,p)=>'poses that reach '+qs(a)+', with |'+p.a+' − '+p.b+'| and '+p.a+' + '+p.b+' as the limits: '+qs(o),()=>({a:pick([3,4,5]),b:pick([1,2,3])}));
 NL('30·logi2.hold',['30·logi2'],'the held-seat technique',(p,nm)=>'the low fare is '+nm+' and the high fare '+p.h+'; hold one more seat while the chance late demand reaches it is at least what?',
@@ -31278,16 +31278,16 @@ NL('30·logi2.hold',['30·logi2'],'the held-seat technique',(p,nm)=>'the low far
 NL('30·stat2.sign',['30·stat2'],'the sign technique',(p,nm)=>'of '+nm+' changes, all but one went up; if the treatment does nothing, what is the chance of at least that many ups?',
   v=>{ const n=W(v); return n!==null&&n>=3&&n<=14?fr(n+1,2**n):null; },v=>{ const n=W(v); return n===null?[]:[['only the one pattern with all up is counted',fr(1,2**n)],['the pattern with every change up is left out',fr(n,2**n)]]; },
   (a,o)=>'patterns with at least '+qs(a)+' − 1 ups: '+qs(a)+' + 1 of 2^'+qs(a)+': '+qs(o));
-NL('31·chem.order',['31·chem'],'the filling technique',(p,nm)=>'two equal atoms share '+nm+' electrons in the even and odd mixes; give the bond order',
+NL('31·chem.order',['31·chem'],'the bond-order technique',(p,nm)=>'two equal atoms share '+nm+' electrons in the even and odd mixes; give the bond order',
   v=>{ const e=W(v); if(e===null||e<2||e>4) return null; const ev=Math.min(e,2), od=e-ev; return fr(ev-od,2); },v=>{ const e=W(v); return e===null||e<1||e>4?[]:[['every electron is put in the even mix',fr(e,2)],['the difference is not halved',Math.min(e,2)-(e-Math.min(e,2))]]; },
   (a,o)=>'(even − odd)/2 with '+qs(a)+' electrons: '+qs(o));
-NL('31·nav.gain',['31·nav'],'the gain technique',(p,nm)=>'the guess has spread P = '+nm+' and the measurement R = '+p.r+'; give the gain',
+NL('31·nav.gain',['31·nav'],'the blend-gain technique',(p,nm)=>'the guess has spread P = '+nm+' and the measurement R = '+p.r+'; give the gain',
   (v,p)=>v.p>0&&v.q<=10&&v.p<=99*v.q?qm(v,qi(qa(v,Q(p.r)))):null,(v,p)=>[['R is put on top',qm(Q(p.r),qi(qa(v,Q(p.r))))],['P is divided by R alone',qm(v,Q(1,p.r))]],
   (a,o,p)=>'K = P/(P + R) = '+qs(a)+'/('+qs(a)+' + '+p.r+') = '+qs(o),()=>({r:pick([1,2,3,4])}));
-NL('31·stat3.keep',['31·stat3'],'the axis technique',(p,nm)=>'along a square axis with d² = '+nm+', the charge is λ = '+p.l+'; what share of the plain fit is kept?',
+NL('31·stat3.keep',['31·stat3'],'the axis-silencing technique',(p,nm)=>'along a square axis with d² = '+nm+', the charge is λ = '+p.l+'; what share of the plain fit is kept?',
   (v,p)=>v.p>0&&v.q<=10&&v.p<=99*v.q?qm(v,qi(qa(v,Q(p.l)))):null,(v,p)=>[['the share taken away is given',qm(Q(p.l),qi(qa(v,Q(p.l))))]],
   (a,o,p)=>'d²/(d² + λ) = '+qs(a)+'/('+qs(a)+' + '+p.l+') = '+qs(o),()=>({l:pick([1,2,5,10])}));
-NL('32·stat2.worth',['32·stat2'],'the worth technique',(p,nm)=>nm+' daily readings have memory φ = '+qs(p.f)+'; how many readings’ worth of evidence do they carry?',
+NL('32·stat2.worth',['32·stat2'],'the evidence-worth technique',(p,nm)=>nm+' daily readings have memory φ = '+qs(p.f)+'; how many readings’ worth of evidence do they carry?',
   (v,p)=>{ const n=W(v); if(n===null||n<2||n>400) return null; const r=qm(Q(n),qm(qa(Q(1),qn(p.f)),qi(qa(Q(1),p.f)))); return r.q===1?r:null; },(v,p)=>{ const n=W(v); if(n===null) return []; return [['the fraction is turned over',qm(Q(n),qm(qa(Q(1),p.f),qi(qa(Q(1),qn(p.f)))))],['the 1 + φ is left out',qm(Q(n),qa(Q(1),qn(p.f)))]]; },
   (a,o,p)=>qs(a)+' · (1 − '+qs(p.f)+')/(1 + '+qs(p.f)+') = '+qs(o),()=>({f:pick([Q(1,2),Q(1,3),Q(3,5)])}));
 NL('33·bio2.cross',['33·bio2'],'the jostling technique',(p,nm)=>'a molecule with D = '+p.d+' must jostle across a length '+nm+'; about how long does it take?',
@@ -31296,7 +31296,7 @@ NL('33·bio2.cross',['33·bio2'],'the jostling technique',(p,nm)=>'a molecule wi
 NL('33·stat.bar',['33·stat'],'the divided-bar technique',(p,nm)=>'a list of '+nm+' findings, with α = 1/20 for the whole list; below what chance must each p fall?',
   v=>{ const m=W(v); return m!==null&&m>=2&&m<=10000?fr(1,20*m):null; },v=>{ const m=W(v); return m===null?[]:[['α is used for each finding',fr(1,20)],['α is multiplied by the count',fr(m,20)]]; },
   (a,o)=>'α/m = (1/20)/'+qs(a)+' = '+qs(o));
-NL('37·chem.lines',['37·chem'],'the splitting technique',(p,nm)=>'a nucleus has '+nm+' equal neighbours; into how many lines is its note split?',
+NL('37·chem.lines',['37·chem'],'the neighbour-split technique',(p,nm)=>'a nucleus has '+nm+' equal neighbours; into how many lines is its note split?',
   v=>{ const n=W(v); return n!==null&&n>=2&&n<=9?n+1:null; },v=>{ const n=W(v); return n===null?[]:[['one line per neighbour',n],['the heights are added instead of the lines counted',2**n]]; },
   (a,o)=>qs(a)+' neighbours: '+qs(a)+' + 1 = '+qs(o)+' lines');
 NL('39·comp.wait',['39·comp'],'the cache technique',(p,nm)=>'a hit takes '+p.h+' ticks, a miss costs '+p.c+' more, and the share of misses is '+nm+'; give the average wait',
@@ -31346,7 +31346,7 @@ NL('16j.onestrip',['16j'],'the one-strip technique',(p,nm)=>'one strip under y =
 NL('24i.slope',['24i'],'the slope-to-times technique',(p,nm)=>'F(s) = '+qs(p.F)+' at s = '+p.s+' and f(0) = '+nm+'; give the transform of f′ there',
   (v,p)=>W(v)!==null&&W(v)!==0&&Math.abs(W(v))<=20?qa(qm(Q(p.s),p.F),qn(v)):null,(v,p)=>[['the start is added, not taken away',qa(qm(Q(p.s),p.F),v)],['F is not multiplied by s',qa(p.F,qn(v))]],
   (a,o,p)=>'𝓛f′ = sF(s) − f(0) = '+p.s+' · '+qs(p.F)+' − '+(a.p<0?'('+qs(a)+')':qs(a))+' = '+qs(o),()=>({s:pick([2,3,4]),F:Q(pick([1,2,3]),pick([1,2,5]))}));
-NL('24j.split',['24j'],'the read-back technique',(p,nm)=>'split 1/((s + '+nm+')(s + '+p.b+')) into A/(s + '+nm+') + B/(s + '+p.b+'); give A',
+NL('24j.split',['24j'],'the table-read-back technique',(p,nm)=>'split 1/((s + '+nm+')(s + '+p.b+')) into A/(s + '+nm+') + B/(s + '+p.b+'); give A',
   (v,p)=>{ const a=W(v); return a!==null&&a>=1&&a<=12&&a!==p.b?fr(1,p.b-a):null; },(v,p)=>{ const a=W(v); return a===null||a===p.b?[]:[['the subtraction is turned round, which gives B',fr(1,a-p.b)],['the two are added',fr(1,a+p.b)]]; },
   (a,o,p)=>'A = 1/(−'+qs(a)+' + '+p.b+') = '+qs(o),()=>({b:pick([1,2,3,5,7])}));
 NL('28i.area',['28i'],'the area technique',(p,nm)=>'each turn of Hénon’s map multiplies small areas by b = '+nm+'; by what after '+p.n+' turns?',
@@ -31358,7 +31358,7 @@ NL('33d.square',['33d'],'the wandering-sum technique',(p,nm)=>'hold a steady sta
 NL('42l.reach',['42l'],'the reach-keepers technique',(p,nm)=>'a group of '+p.g+' symmetries keeps a point P in place with '+nm+' of them; to how many places does it send P?',
   (v,p)=>{ const s=W(v); return s!==null&&s>=2&&p.g%s===0&&s<p.g?p.g/s:null; },(v,p)=>{ const s=W(v); return s===null?[]:[['the keepers are taken from the group, not divided into it',p.g-s],['the keepers are multiplied in',p.g*s]]; },
   (a,o,p)=>'places × keepers = '+p.g+': '+p.g+'/'+qs(a)+' = '+qs(o),()=>({g:pick([8,12,24])}));
-NL('43k.lift',['43k'],'the lifting technique',(p,nm)=>'r = '+nm+' solves r² ≡ c on the clock of '+p.p+', with c = '+nm+'² taken on that clock; lift r to the clock of '+(p.p*p.p),
+NL('43k.lift',['43k'],'the lift-to-powers technique',(p,nm)=>'r = '+nm+' solves r² ≡ c on the clock of '+p.p+', with c = '+nm+'² taken on that clock; lift r to the clock of '+(p.p*p.p),
   (v,p)=>{ const a=W(v); if(a===null||a<1||a>=p.p||(2*a)%p.p===0) return null; const c=md(a*a,p.p), m=p.p*p.p; for(let k=0;k<p.p;k++){ const b=a+k*p.p; if(md(b*b-c,m)===0) return b===a||b===m-a?null:b; } return null; },
   (v,p)=>{ const a=W(v); return a===null?[]:[['the root is kept as it was',a],['the other root of the clock is lifted',p.p*p.p-a]]; },
   (a,o,p)=>'b ≡ '+qs(a)+' (mod '+p.p+') with b² ≡ '+md(a.p*a.p,p.p)+' (mod '+(p.p*p.p)+'): b = '+qs(o),()=>({p:pick([5,7,11])}));
@@ -31415,13 +31415,13 @@ if(W2){ const {G:Gp,Tm,Pr,In,Fr,Pl,X,own,LESS,LAWS,at,who,qq,num:wn}=W2;
       xs:(S,p,q)=>q.v.q!==1||q.v.p>14?[]:[{why:'only the pattern with every plot up is counted',v:Q(1,2**q.v.p)},{why:'the pattern with every plot up is left out',v:Q(q.v.p,2**q.v.p)}]},own('30·stat2','the sign technique')))]);
   lw('31·nav.drift','a guess that drifts',()=>({c:[1,1],story:'Between fixes, the spread of '+who()+'’s guess of a boat’s place off '+at()+' grows P(t) = t + 1 square metres over t seconds.',f:'P',x:'t',xu:'seconds',yu:'square metres',rate:'square metres a second',area:null,pts:[1,2,3,4,5]}),
     [C('times',X({u:'yu',out:'of the miss',k:()=>pick([1,2,3,4]),ask:(S,p)=>'a fix comes in with spread R = '+p.K+' square metres: what share of the miss does the guess move?',ln:()=>'the gain',
-      f:(S,p,q)=>qm(q.v,qi(qa(q.v,p.k))),ex:(S,p,q)=>par(q.v)+'/('+par(q.v)+' + '+p.K+')',w:[null,null],xs:(S,p,q)=>[{why:'R is put on top',v:qm(p.k,qi(qa(q.v,p.k)))},{why:'P is divided by R alone',v:qm(q.v,qi(p.k))}]},own('31·nav','the gain technique')))]);
+      f:(S,p,q)=>qm(q.v,qi(qa(q.v,p.k))),ex:(S,p,q)=>par(q.v)+'/('+par(q.v)+' + '+p.K+')',w:[null,null],xs:(S,p,q)=>[{why:'R is put on top',v:qm(p.k,qi(qa(q.v,p.k)))},{why:'P is divided by R alone',v:qm(q.v,qi(p.k))}]},own('31·nav','the blend-gain technique')))]);
   lw('31·stat3.axis','a strong axis',()=>({c:[0,2],story:'The strong axis of '+who()+'’s data has d²(n) = 2n square units with n readings.',f:'d²',x:'n',xu:'readings',yu:'square units',rate:'square units a reading',area:null,pts:[2,3,5,10,20]}),
     [C('times',X({u:'yu',out:'of the plain fit',k:()=>pick([1,2,5,10]),ask:(S,p)=>'the charge is λ = '+p.K+': what share of the plain fit is kept along that axis?',ln:()=>'share kept',
-      f:(S,p,q)=>qm(q.v,qi(qa(q.v,p.k))),ex:(S,p,q)=>par(q.v)+'/('+par(q.v)+' + '+p.K+')',w:[null,null],xs:(S,p,q)=>[{why:'the share taken away is given',v:qm(p.k,qi(qa(q.v,p.k)))}]},own('31·stat3','the axis technique')))]);
+      f:(S,p,q)=>qm(q.v,qi(qa(q.v,p.k))),ex:(S,p,q)=>par(q.v)+'/('+par(q.v)+' + '+p.K+')',w:[null,null],xs:(S,p,q)=>[{why:'the share taken away is given',v:qm(p.k,qi(qa(q.v,p.k)))}]},own('31·stat3','the axis-silencing technique')))]);
   lw('32·stat2.days','readings over days',()=>({c:[0,4],story:who()+' reads the river at '+at()+' four times a day: n(d) = 4d readings in d days.',f:'n',x:'d',xu:'days',yu:'readings',rate:'readings a day',area:null,pts:[3,6,9,12,15]}),
     [C('times',X({u:'yu',out:'readings’ worth',k:()=>pick([Q(1,3),Q(1,2),Q(1,4)]),ask:(S,p)=>'the readings have memory φ = '+qs(qm(qa(Q(1),qn(p.k)),qi(qa(Q(1),p.k))))+': how many readings’ worth of evidence do they carry?',ln:()=>'evidence',
-      xs:(S,p,q)=>[{why:'the fraction (1 − φ)/(1 + φ) is turned over',v:qm(q.v,qi(p.k))}]},own('32·stat2','the worth technique')))]);
+      xs:(S,p,q)=>[{why:'the fraction (1 − φ)/(1 + φ) is turned over',v:qm(q.v,qi(p.k))}]},own('32·stat2','the evidence-worth technique')))]);
   lw('33·bio2.arm','a long arm of a cell',()=>({c:[0,2],story:'A vesicle must cross L(k) = 2k micrometres of a nerve cell’s arm, k segments long.',f:'L',x:'k',xu:'segments',yu:'micrometres',rate:'micrometres a segment',area:null,pts:[1,2,3,5,10]}),
     [C('times',X({u:'yu',out:'seconds',k:()=>pick([1,2,5]),ask:(S,p)=>'with D = '+p.K+' square micrometre'+(p.K==='1'?'':'s')+' a second, about how long does jostling take?',ln:()=>'time by jostling',
       f:(S,p,q)=>qm(qm(q.v,q.v),qi(qm(Q(2),p.k))),ex:(S,p,q)=>par(q.v)+'²/(2 · '+p.K+')',w:[null,null],xs:(S,p,q)=>[{why:'the length is not squared',v:qm(q.v,qi(qm(Q(2),p.k)))},{why:'the 2 is left out',v:qm(qm(q.v,q.v),qi(p.k))}]},own('33·bio2','the jostling technique')))]);
@@ -31439,14 +31439,14 @@ if(W2){ const {G:Gp,Tm,Pr,In,Fr,Pl,X,own,LESS,LAWS,at,who,qq,num:wn}=W2;
   lw('27·crypt2.tags','tags on longer messages',()=>({c:[1,1],story:'Randy’s tags at '+at()+' read a message of n blocks as a polynomial of degree at most d(n) = n + 1.',f:'d',x:'n',xu:'blocks',yu:'degrees',rate:'degrees a block',area:null,pts:[1,2,3,4,5]}),
     [C('times',X({u:'yu',out:'chance',k:Q(1,101),ask:()=>'the clock is of 101: what is a forger’s best chance?',ln:()=>'the forger’s chance',
       f:(S,p,q)=>q.v.q!==1||q.v.p<1?null:Q(q.v.p,101),ex:(S,p,q)=>par(q.v)+' ÷ 101',w:[null,null],
-      xs:(S,p,q)=>[{why:'a forger is taken to have one guess',v:Q(1,101)},{why:'the degree plus one is used',v:qm(qa(q.v,Q(1)),Q(1,101))}]},own('27·crypt2','the root-count technique')))]);
+      xs:(S,p,q)=>[{why:'a forger is taken to have one guess',v:Q(1,101)},{why:'the degree plus one is used',v:qm(qa(q.v,Q(1)),Q(1,101))}]},own('27·crypt2','the forger’s-chance technique')))]);
   lw('28·eng.target','a target for a two-link arm',()=>({c:[2,1],story:'A two-link arm at '+at()+', with links 3 and 4 metres, must reach a target d(t) = t + 2 metres from its shoulder on try t.',f:'d',x:'t',xu:'tries',yu:'metres',rate:'metres a try',area:null,pts:[1,2,3,4]}),
     [C('gap',X({u:'yu',k:7,ask:()=>'how far short of the arm’s farthest reach is the target?',ln:()=>'short of the reach',
-      xs:(S,p,q)=>[{why:'the gap to the nearest reach, 4 − 3, is given',v:qa(q.v,Q(-1))},{why:'one link alone is taken as the reach',v:qa(Q(4),qn(q.v))}]},own('28·eng','the reach technique')))]);
+      xs:(S,p,q)=>[{why:'the gap to the nearest reach, 4 − 3, is given',v:qa(q.v,Q(-1))},{why:'one link alone is taken as the reach',v:qa(Q(4),qn(q.v))}]},own('28·eng','the arm-reach technique')))]);
   lw('31·chem.even','electrons in the even mixes',()=>({c:[4,2],story:'In a model of a two-atom molecule, the even mixes hold E(n) = 2n + 4 electrons in the n-th of a run of such molecules.',f:'E',x:'n',xu:'in the run',yu:'electrons',rate:'electrons a step',area:null,pts:[1,2,3]}),
     [C('times',X({u:'yu',out:'net bonding pairs',k:()=>pick([2,4]),ask:(S,p)=>'the odd mixes hold '+p.K+' electrons: give the bond order',ln:()=>'bond order',
       f:(S,p,q)=>(q.v.p*p.k.q>p.k.p*q.v.q)?qm(qa(q.v,qn(p.k)),Q(1,2)):null,ex:(S,p,q)=>'('+par(q.v)+' − '+p.K+')/2',w:[null,null],
-      xs:(S,p,q)=>[{why:'the difference is not halved',v:qa(q.v,qn(p.k))},{why:'the odd electrons are added',v:qm(qa(q.v,p.k),Q(1,2))},{why:'only the even electrons are halved',v:qm(q.v,Q(1,2))}]},own('31·chem','the filling technique')))]);
+      xs:(S,p,q)=>[{why:'the difference is not halved',v:qa(q.v,qn(p.k))},{why:'the odd electrons are added',v:qm(qa(q.v,p.k),Q(1,2))},{why:'only the even electrons are halved',v:qm(q.v,Q(1,2))}]},own('31·chem','the bond-order technique')))]);
   lw('33·eng2.gusts','wind over a panel',()=>({c:[0,0,1],story:'In a model, the wind over a panel at '+at()+' blows v(g) = g² metres a second on gust setting g.',f:'v',x:'g',xu:'settings',yu:'metres a second',rate:'metres a second a setting',area:null,pts:[2,3,4,5]}),
     [C('times',X({u:'yu',out:'times as much',k:1,ask:()=>'in smooth flow h grows as the root of the speed: how many times its value at 1 metre a second is h?',ln:()=>'h against 1 metre a second',
       f:(S,p,q)=>{ const r=q.v.q===1?Math.round(Math.sqrt(q.v.p)):-1; return r>0&&r*r===q.v.p?Q(r):null; },ex:(S,p,q)=>'√'+par(q.v),w:[null,null],
@@ -31454,7 +31454,7 @@ if(W2){ const {G:Gp,Tm,Pr,In,Fr,Pl,X,own,LESS,LAWS,at,who,qq,num:wn}=W2;
   lw('37·chem.chain','neighbours in a chain',()=>({c:[1,2],story:'In a model chain molecule, the marked nucleus has N(n) = 2n + 1 equal neighbours when the chain is n links long.',f:'N',x:'n',xu:'links',yu:'neighbours',rate:'neighbours a link',area:null,pts:[1,2,3,4]}),
     [C('times',X({u:'yu',out:'lines',k:1,ask:()=>'into how many lines is the marked nucleus’s note split?',ln:()=>'lines',
       f:(S,p,q)=>q.v.q===1&&q.v.p>=0?qa(q.v,Q(1)):null,ex:(S,p,q)=>par(q.v)+' + 1',w:[null,null],
-      xs:(S,p,q)=>[{why:'one line per neighbour',v:q.v},{why:'two lines per neighbour',v:qm(q.v,Q(2))}]},own('37·chem','the splitting technique')))]);
+      xs:(S,p,q)=>[{why:'one line per neighbour',v:q.v},{why:'two lines per neighbour',v:qm(q.v,Q(2))}]},own('37·chem','the neighbour-split technique')))]);
 }
 })();
 /* ===== end of gap chains ===== */
@@ -31491,7 +31491,7 @@ NL('4·econ2.wasted',['4·econ2'],'the wasted-vote technique',(p,nm)=>'a group o
 NL('5·econ2.quota',['5·econ2'],'the quota technique',(p,nm)=>'a town holds '+nm+' of '+p.T+' people and the council has '+p.S+' seats; give its quota',
   (v,p)=>{ const n=W(v); return n!==null&&n>=1&&n<p.T?fr(n*p.S,p.T):null; },(v,p)=>{ const n=W(v); return n===null?[]:[['the seats are left out: the share alone',fr(n,p.T)],['the share is turned over',n?fr(p.T*p.S,n):null],['the quota is rounded down',Math.floor(n*p.S/p.T)||null]]; },
   (a,o,p)=>qs(a)+'/'+p.T+' · '+p.S+' = '+qs(o),()=>({T:pick([100,200,1000]),S:pick([5,8,10,12])}));
-NL('6·econ2.pivot',['6·econ2'],'the pivot technique',(p,nm)=>'a passing group holds '+nm+' votes and needs '+p.q+'; what is the most a bloc in it can hold and not be pivotal?',
+NL('6·econ2.pivot',['6·econ2'],'the pivotal-bloc technique',(p,nm)=>'a passing group holds '+nm+' votes and needs '+p.q+'; what is the most a bloc in it can hold and not be pivotal?',
   (v,p)=>{ const n=W(v); return n!==null&&n>=p.q&&n<=30?n-p.q:null; },(v,p)=>{ const n=W(v); return n===null?[]:[['the quota itself is given',p.q],['one more than the margin is given, which is pivotal',n-p.q+1],['the margin is added',n+p.q]]; },
   (a,o,p)=>'pivotal once '+qs(a)+' − b < '+p.q+': most not pivotal is '+qs(a)+' − '+p.q+' = '+qs(o),()=>({q:pick([6,7,8,9])}));
 NL('6·econ2.groups',['6·econ2'],'the stages-multiply technique',(p,nm)=>'a committee has '+nm+' blocs, and each votes yes or no as one: how many groups of yes-voters are there, the empty group counted?',
@@ -31587,7 +31587,7 @@ NL('23·chem.odds',['23·chem'],'the tray-stepping technique',(p,nm)=>'with α =
 NL('25·chem2.cooling',['25·chem2'],'the pinch technique',(p,nm)=>'the hot streams give 480 kW and the cold take 470 kW; the cascade asks '+nm+' kW of steam; how much cooling?',
   v=>{ const s=W(v); return s!==null&&s>=0&&s<=500?s+10:null; },v=>{ const s=W(v); return s===null?[]:[['the 10 kW is taken away',s-10],['the steam is left out',10],['steam and cooling are taken as equal',s]]; },
   (a,o)=>'cooling − steam = 480 − 470: '+qs(a)+' + 10 = '+qs(o)+' kW');
-NL('25·eng2.power',['25·eng2'],'the swirl technique',(p,nm)=>'a jet at '+p.V+' m/s turns round cups moving at '+nm+' m/s; give the power per kilogram, 2u(V − u)',
+NL('25·eng2.power',['25·eng2'],'the turbine-swirl technique',(p,nm)=>'a jet at '+p.V+' m/s turns round cups moving at '+nm+' m/s; give the power per kilogram, 2u(V − u)',
   (v,p)=>{ const u=W(v); return u!==null&&u>0&&u<p.V?2*u*(p.V-u):null; },(v,p)=>{ const u=W(v); return u===null?[]:[['the 2 is left out',u*(p.V-u)],['the jet’s speed is used for the cups’',2*p.V*(p.V-u)],['u is added to V',2*u*(p.V+u)]]; },
   (a,o,p)=>'2 · '+qs(a)+' · ('+p.V+' − '+qs(a)+') = '+qs(o)+' J/kg',()=>({V:pick([40,60,80,100])}));
 NL('25·logi.reach',['25·logi'],'the knock-on series technique',(p,nm)=>'each station passes a delay on with chance '+nm+'; how many stations does one delay reach on average?',
@@ -31626,7 +31626,7 @@ NL('29·eng2.stack',['29·eng2'],'the stacked-cycle technique',(p,nm)=>'a gas tu
 NL('33·nav.step',['33·nav'],'the grid-step technique',(p,nm)=>'the grid spacing is '+nm+' km and the fastest wind '+p.u+' m/s; give the longest safe step in seconds',
   (v,p)=>pos(v,50)?mul(v,fr(1000,p.u)):null,(v,p)=>[['kilometres are not turned into metres',dv(v,p.u)],['the speed is multiplied',mul(v,1000*p.u)],['the step is halved for safety',mul(v,fr(500,p.u))]],
   (a,o,p)=>qs(a)+' · 1000/'+p.u+' = '+qs(o)+' s',()=>({u:pick([40,50,60,80])}));
-NL('34·phys2.spin',['34·phys2'],'the kept-spin technique',(p,nm)=>'a swirl spinning at '+p.v+' m/s is drawn in until its radius is 1/'+nm+' of what it was; how fast does it spin?',
+NL('34·phys2.spin',['34·phys2'],'the kept-swirl technique',(p,nm)=>'a swirl spinning at '+p.v+' m/s is drawn in until its radius is 1/'+nm+' of what it was; how fast does it spin?',
   (v,p)=>{ const k=W(v); return k!==null&&k>=2&&k<=30?p.v*k:null; },(v,p)=>{ const k=W(v); return k===null?[]:[['the speed is divided by the shrink',fr(p.v,k)],['the speed grows as the square',p.v*k*k],['the speed is kept',p.v]]; },
   (a,o,p)=>'v ∝ 1/r: '+p.v+' · '+qs(a)+' = '+qs(o)+' m/s',()=>({v:pick([1,2,3,5])}));
 NL('34·eng.time',['34·eng'],'the square-root depth technique',(p,nm)=>'a skin '+nm+' times as deep is wanted at the same heat; by what is the bake time multiplied?',
@@ -31662,7 +31662,7 @@ NL('35·comp.bits',['35·comp'],'the constellation technique',(p,nm)=>'a pattern
 NL('36·phys2.pixel',['36·phys2'],'the slice technique',(p,nm)=>'rows read 7 and 11, columns 8 and 10, and the diagonal through a and d reads '+nm+'; give a',
   v=>{ const d=W(v); return d!==null&&d>=4&&d<=16?fr(d-3,2):null; },v=>{ const d=W(v); return d===null?[]:[['the 2 is not divided out',d-3],['half the diagonal is given',fr(d,2)],['the row sum is used for the column',fr(d-4,2)]]; },
   (a,o)=>'d = '+qs(a)+' − a, c = 11 − d, a + c = 8: a = ('+qs(a)+' − 3)/2 = '+qs(o));
-NL('36·eng.power',['36·eng'],'the best-point technique',(p,nm)=>'a cell makes '+p.L+' A from light and leaks back '+qs(p.k)+' A at '+nm+' V; what power does it give there?',
+NL('36·eng.power',['36·eng'],'the best-voltage technique',(p,nm)=>'a cell makes '+p.L+' A from light and leaks back '+qs(p.k)+' A at '+nm+' V; what power does it give there?',
   (v,p)=>v.p>0&&v.q<=100&&v.p*10<=7*v.q?mul(v,sub(Q(p.L),p.k)):null,(v,p)=>[['the leak is left out',mul(v,p.L)],['the leak is added',mul(v,qa(Q(p.L),p.k))],['the voltage is left out',sub(Q(p.L),p.k)]],
   (a,o,p)=>qs(a)+' · ('+p.L+' − '+qs(p.k)+') = '+qs(o)+' W',()=>({L:pick([6,8,9]),k:pick([Q(2,5),Q(1,2),Q(1,4)])}));
 NL('37·phys2.beat',['37·phys2'],'the beat-reading technique',(p,nm)=>'two cycles run at '+nm+' and '+p.P+' thousand years; give the beat period, P₁P₂/(P₂ − P₁)',
@@ -31786,7 +31786,7 @@ if(W2){ const {X,own,LAWS,at,qq,num:wn}=W2;
   lw('25·eng2.wheel','a jet on a wheel',()=>({c:[20,10],story:'A jet at '+at()+' strikes a wheel’s cups at V(h) = 10h + 20 m/s with h metres of head.',f:'V',x:'h',xu:'metres of head',yu:'metres a second',rate:'a second',area:null,pts:[1,2,3,4]}),
     [C('times',X({u:'yu',out:'joules a kilogram',k:1,ask:()=>'the cups run at half the jet’s speed: what power per kilogram, 2u(V − u)?',ln:()=>'power per kilogram',
       f:(S,p,q)=>qm(qm(q.v,q.v),Q(1,2)),ex:(S,p,q)=>par(q.v)+'²/2',w:[null,null],
-      xs:(S,p,q)=>[N('the 2 is left out',qm(qm(q.v,q.v),Q(1,4))),N('the jet’s whole V² is given',qm(q.v,q.v)),N('V is halved, not squared',qm(q.v,Q(1,2)))]},own('25·eng2','the swirl technique')))]);
+      xs:(S,p,q)=>[N('the 2 is left out',qm(qm(q.v,q.v),Q(1,4))),N('the jet’s whole V² is given',qm(q.v,q.v)),N('V is halved, not squared',qm(q.v,Q(1,2)))]},own('25·eng2','the turbine-swirl technique')))]);
   lw('25·nav.plane','a craft turning its plane',()=>({c:[8,-1],story:'A craft launched from '+at()+' circles at v(r) = 8 − r km/s in ring r.',f:'v',x:'r',xu:'rings',yu:'kilometres a second',rate:'a ring',area:null,pts:[1,2,3,4]}),
     [C('times',X({u:'yu',k:()=>qm(Q(2),pick([Q(1,4),Q(1,10),Q(1,5)])),ask:(S,p)=>'it turns by an angle whose half has sine '+qs(qm(p.k,Q(1,2)))+': what push does it cost?',ln:()=>'push, 2v sin(Δ/2)',
       w:['the speed is divided by 2 sin(Δ/2)','2 sin(Δ/2) is added'],xs:(S,p,q)=>[N('the 2 is left out',qm(q.v,qm(p.k,Q(1,2)))),N('the speed itself is given',q.v)]},own('25·nav','the plane-turn technique')))]);
@@ -31826,7 +31826,7 @@ if(W2){ const {X,own,LAWS,at,qq,num:wn}=W2;
       w:['the share that leaves is given','the carbon is divided by the share'],xs:(S,p,q)=>[N('the deep is left out, half stays',qm(q.v,Q(1,2)))]},own('34·chem','the box-balance technique')))]);
   lw('34·phys2.spin','a swirl drawn in',()=>({c:[1,1],story:'A dust swirl at '+at()+' spins v(w) = w + 1 m/s in a wind of w m/s.',f:'v',x:'w',xu:'metres a second of wind',yu:'metres a second',rate:'a metre a second',area:null,pts:[1,2,3,5]}),
     [C('times',X({u:'yu',k:()=>pick([2,3,4,5]),ask:(S,p)=>'it is drawn in to 1/'+p.K+' of its radius: how fast does it spin?',ln:()=>'new speed, rv kept',
-      w:['the speed is divided by the shrink','the shrink is added'],xs:(S,p,q)=>[N('the speed grows as the square',qm(q.v,qm(p.k,p.k)))]},own('34·phys2','the kept-spin technique')))]);
+      w:['the speed is divided by the shrink','the shrink is added'],xs:(S,p,q)=>[N('the speed grows as the square',qm(q.v,qm(p.k,p.k)))]},own('34·phys2','the kept-swirl technique')))]);
   lw('35·phys2.quakes','quakes on a fault',()=>({c:[0,1000],story:'A fault near '+at()+' gives N(t) = 1000t quakes of magnitude 3 or more in t years.',f:'N',x:'t',xu:'years',yu:'quakes',rate:'a year',area:null,pts:[1,2,3,5]}),
     [C('per',X({u:'yu',k:()=>pick([10,100]),ask:(S,p)=>'about how many are of magnitude '+(3+Math.log10(wn(p.k)))+' or more?',ln:()=>'ten times rarer per step',
       w:['the count is multiplied, not divided','the steps are taken away'],xs:(S,p,q)=>[N('the count is halved per step',qm(q.v,Q(1,p.K==='10'?2:4))),N('the steps are counted, not powered',qm(q.v,Q(1,p.K==='10'?10:20)))]},own('35·phys2','the scale-free count technique')))]);
@@ -31836,7 +31836,7 @@ if(W2){ const {X,own,LAWS,at,qq,num:wn}=W2;
       xs:(S,p,q)=>[N('the two are averaged',qm(qa(q.v,p.k),Q(1,2))),N('the leaning term is left out',qm(q.v,Q(2))),N('the 4 is taken as 2',qi(qa(qi(qm(Q(2),q.v)),qi(qm(Q(2),p.k)))))]},own('35·eng','the bias technique')))]);
   lw('36·eng.panel','a panel at its best point',()=>({c:[1,Q(1,2)],story:'A solar panel at '+at()+' gives I(s) = s/2 + 1 amps at its best point at sun level s.',f:'I',x:'s',xu:'sun levels',yu:'amps',rate:'a level',area:null,pts:[2,4,6,8]}),
     [C('times',X({u:'yu',out:'watts',k:()=>pick([30,36,40]),ask:(S,p)=>'its best point sits at '+p.K+' volts: what power does it give?',ln:()=>'power, IV',
-      w:['the current is divided by the voltage','the voltage is added'],xs:(S,p,q)=>[N('half of IV is taken, as for a swinging current',qm(qm(q.v,p.k),Q(1,2)))]},own('36·eng','the best-point technique')))]);
+      w:['the current is divided by the voltage','the voltage is added'],xs:(S,p,q)=>[N('half of IV is taken, as for a swinging current',qm(qm(q.v,p.k),Q(1,2)))]},own('36·eng','the best-voltage technique')))]);
   lw('38·chem2.chain','chains in a batch',()=>({c:[0,0,100],story:'A polymer batch at '+at()+' grows chains of N(h) = 100h² links in h hours.',f:'N',x:'h',xu:'hours',yu:'links',rate:'an hour',area:null,pts:[1,2,3,5]}),
     [C('times',X({u:'yu',out:'nanometres',k:Q(1,2),ask:()=>'each link is 1/2 nm: how far apart do the ends sit, b√N?',ln:()=>'end to end',
       f:(S,p,q)=>{ const r=isq(W(q.v)); return r?Q(r,2):null; },ex:(S,p,q)=>'1/2 · √'+par(q.v),w:[null,null],
