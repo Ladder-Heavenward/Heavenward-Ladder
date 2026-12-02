@@ -17244,7 +17244,7 @@ T('15h.strip','a tagged partition and its strip sum','f(x) = '+HN+'x on [0, 2], 
   (n,o)=>par(n)+' · 1 · 1 + '+par(n)+' · 2 · 1 = '+qs(o));
 T('15i.list','a list heads to L','the list sₙ = '+HN+' − 1/n: what does it head to?',n=>n,
   [['the first term is given',n=>qa(n,F(-1))],['the 1/n is taken to head to 1',n=>qa(n,F(-1))],['the list is taken to head to 0',n=>qz(n)?null:0]],
-  (n,o)=>'1/n → 0, so sₙ → '+qs(o));
+  (n,o)=>'sₙ = '+qs(n)+' − 1/n, and 1/n → 0, so sₙ → '+qs(o)); /* learner read 2026-12-02: the line names its list */
 T('15·chem.work','the work of a gas',p=>'a gas at a steady '+HN+' kPa grows from '+p.a+' L to '+p.b+' L: find the work it does, in J',(n,p)=>n.p>0?qm(n,F(p.b-p.a)):null,
   [['the end volume alone is used',(n,p)=>qm(n,F(p.b))],['the volumes are taken the wrong way round',(n,p)=>qm(n,F(p.a-p.b))],['the volumes are added',(n,p)=>qm(n,F(p.a+p.b))]],
   (n,o,p)=>'the area under p is '+qs(n)+' · ('+p.b+' − '+p.a+') = '+qs(o)+' J',()=>{ const a=ri(1,5); return {a,b:a+ri(1,6)}; });
