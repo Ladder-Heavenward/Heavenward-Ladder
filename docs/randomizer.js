@@ -2632,7 +2632,7 @@ K({id:'slopefield',step:'24k',title:'a slope field and its solution',make(){ con
 K({id:'cooling',step:'24·then',steps:['24h','24·then'],title:'how fast a hot drink cools',make(){ const Tr=pk([15,18,20,22]), T0=pk([80,90,95]), hl=pk([5,8,10,12]), f=t=>Tr+(T0-Tr)*Math.pow(0.5,t/hl), what=pk(['room','half','at']);
   const right=what==='room'?Tr+' °C':what==='half'?hl+' min':dec(Math.round(f(2*hl)))+' °C', o=four(right,what==='room'?['0 °C',dec(Math.round(f(40)))+' °C',(T0/2)+' °C','25 °C']:what==='half'?[(hl*2)+' min',dec(Math.round(hl/2))+' min',(hl+5)+' min','30 min']:[dec(Math.round(T0/4))+' °C',dec(Math.round(f(hl)))+' °C',dec(Math.round(Tr+(T0-Tr)/3))+' °C',Tr+' °C']); if(!o) return null;
   return card(this,{ix:[Tr,T0,hl,what].join(','),links:['24h.toward-a-level','24·then.cooling'], fig:plane([{t:'fn',f,from:0,to:50},{t:'line',pts:[[0,Tr],[50,Tr]],dash:1,k:'b'},{t:'dots',pts:[[0,T0],[hl,f(hl)],[2*hl,f(2*hl)]]}],'a cooling curve',{x:[0,50],y:[0,100],sx:5,sy:10,lx:10,ly:20,xl:'minutes',yl:'°C'}),
-    ask:what==='room'?'A drink cools; its temperature is drawn. What is the room temperature?':what==='half'?'How long does the gap between the drink and the room take to halve? (dots mark it)':'What is it at t = '+(2*hl)+' min?', right, opts:o,
+    ask:what==='room'?'A drink cools; its temperature is drawn. What is the room temperature?':what==='half'?'How long does the gap between the drink and the room take to halve? (dots mark it)':'What is it at t = '+(2*hl)+' min, to the nearest degree?', right, opts:o,
     why:'It cools toward the room, '+Tr+' °C, the gap falling by half every '+hl+' min: '+(T0-Tr)+', '+((T0-Tr)/2)+', '+((T0-Tr)/4)+'. The temperature itself does not halve; the gap does.'}); }});
 
 /* 24m: a cobweb: the fixed point, stable or not */
@@ -13321,12 +13321,12 @@ GL({id:'27l.answer',to:'word',steps:()=>['27l'],say:(p,nm)=>'read '+gn(nm)+' as 
     out.push({why:'a row move is done on the left side only, leaving the right side as it was',k:'word',s:ansW(s.m.map((r,i)=>i===s.m.length-1?r.slice(0,n).concat([s.m[0][n]]):r))});
     if(R==='it has no answer') out.push({why:'the clash 0 = c in the last row is passed over',k:'word',s:'a whole line of answers'}); return out.filter(w=>w.s!==R); },
   line:(o,p,nm)=>'the samenesses of '+gn(nm)+': '+o.s});
-const YS=['y₁','y₂','y₃'], reachW=(a,b)=>'y₃ = '+[[a,'y₁'],[b,'y₂']].filter(x=>!qz(x[0])).map(([k,v],i)=>(i?(k.p<0?' − ':' + '):(k.p<0?'−':''))+(qe(qabs(k),Q(1))?'':qabs(k).q>1?'('+qs(qabs(k))+')':qs(qabs(k)))+v).join('');
+const YS=['y₁','y₂','y₃'], reachW=(a,b)=>'y₃ = '+([[a,'y₁'],[b,'y₂']].filter(x=>!qz(x[0])).map(([k,v],i)=>(i?(k.p<0?' − ':' + '):(k.p<0?'−':''))+(qe(qabs(k),Q(1))?'':qabs(k).q>1?'('+qs(qabs(k))+')':qs(qabs(k)))+v).join('')||'0');
 GL({id:'27l.reach',to:'word',steps:()=>['27l'],say:(p,nm)=>'with right sides y₁, y₂, y₃, find when the samenesses of '+gn(nm)+' have an answer',
   act:s=>{ if(s.m.length!==3||s.m[0].length!==2) return null; const top=[s.m[0],s.m[1]]; if(qz(gdet(top))) return null; const inv=ginv(gT(top)), c=gmul(inv,gT([s.m[2]])); return [c[0][0],c[1][0]].some(x=>x.q>12||Math.abs(x.p)>99)?null:word(reachW(c[0][0],c[1][0])); },
   cite:()=>'the row-move technique',
   slips:s=>{ if(s.m.length!==3||s.m[0].length!==2) return []; const top=[s.m[0],s.m[1]]; if(qz(gdet(top))) return []; const c=gmul(ginv(gT(top)),gT([s.m[2]])), a=c[0][0], b=c[1][0], R=reachW(a,b);
-    return [{why:'the two mixing numbers are swapped',k:'word',s:reachW(b,a)},{why:'the mix is taken away with its signs turned',k:'word',s:reachW(qn(a),qn(b))},{why:'the third row is taken as the plain sum of the first two',k:'word',s:reachW(Q(1),Q(1))}].filter(w=>w.s!==R); },
+    return [{why:'the two mixing numbers are swapped',k:'word',s:reachW(b,a)},{why:'the mix is taken away with its signs turned',k:'word',s:reachW(qn(a),qn(b))},{why:'the third row is taken as the plain sum of the first two',k:'word',s:reachW(Q(1),Q(1))}].concat(qz(a)&&qz(b)?[{why:'the row of zeros is read as a copy of the first row',k:'word',s:reachW(Q(1),Q(0))},{why:'the row of zeros is read as a copy of the second row',k:'word',s:reachW(Q(0),Q(1))}]:[]).filter(w=>w.s!==R); },
   line:(o,p,nm)=>'the samenesses of '+gn(nm)+' have an answer when '+o.s});
 const lowW=(m,skip)=>{ const lead=r=>r.findIndex(x=>!qz(x)); const L1=m.map(lead); for(let i=0;i<m.length;i++){ const c=L1[i]; if(c<0) continue;
     if(skip!=='stretch'&&!qe(m[i][c],Q(1))) return 'not yet: a stretch of row '+(i+1)+' is still to do'; if(skip!=='swap'&&i>0&&L1[i-1]>=0&&c<L1[i-1]) return 'not yet: a swap of rows is still to do';
