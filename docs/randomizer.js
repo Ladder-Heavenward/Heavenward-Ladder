@@ -17232,7 +17232,7 @@ T('15c.lowerint','the lower integral and the upper integral','find the lower int
   (n,o)=>'for f(x) = x on [0, '+qs(n)+'], the lower sums rise to '+qs(o));
 T('15e.swap','integrals with the bounds equal or swapped',p=>'∫ from '+p.a+' to '+HN+' of 2x dx is c: find ∫ from '+HN+' to '+p.a+' of 2x dx',(n,p)=>qa(F(p.a*p.a),qn(sq(n))),
   [['the sign is not turned',(n,p)=>qa(sq(n),F(-p.a*p.a))],['swapping is taken to give 0',(n,p)=>qe(sq(n),F(p.a*p.a))?null:0],['the bounds are added',(n,p)=>qa(sq(n),F(p.a*p.a))]],
-  (n,o,p)=>'swapping turns the sign: '+p.a*p.a+' − '+par(sq(n))+' = '+qs(o),()=>({a:ri(1,6)}));
+  (n,o,p)=>'∫ from '+qs(n)+' to '+p.a+' of 2x dx, swapping turns the sign: '+p.a*p.a+' − '+par(sq(n))+' = '+qs(o),()=>({a:ri(1,6)})); /* learner read 2026-12-02: the line named no integral, so 25 − (24964/9) came from nowhere */
 TW('15e.parts','the positive part and the negative part',p=>'f(x) = x − '+HN+': find f⁺ and f⁻ at x = '+HN+' − '+p.d,(n,p)=>'f⁺ = 0, f⁻ = '+p.d,
   [['the parts are swapped',(n,p)=>'f⁺ = '+p.d+', f⁻ = 0'],['f⁻ is given with its sign',(n,p)=>'f⁺ = 0, f⁻ = −'+p.d],['both are taken as f',(n,p)=>'f⁺ = −'+p.d+', f⁻ = −'+p.d]],
   (n,o)=>'f is negative there, so '+o,()=>({d:ri(1,6)}));
@@ -27419,7 +27419,7 @@ const ST=[], SRC=[];
 const ENDS={'4·econ.last':'what does the first player keep?','4·bio.bits':'how many bits do the codons hold?','4·bio.codons':'how many codons is that?','16·logi.drain':'how long does the pump take?','16·logi.tap':'how much does the tank gain?','11·chem.warm':'how many grams of water can the heat warm?','11·chem.bath':'how much water does the tank hold?','16·logi.empty':'how long does the pool take to empty?','16·logi.fill':'how much does the tank gain?','7·phys.coil':'how many volts does the coil give?','7·phys.dynamo':'how many volts does the coil give?','7·phys.volts':'how many volts are across the load?','5·nav.secs':'what is the time in seconds?'};
 const cap1=s=>s.charAt(0).toUpperCase()+s.slice(1), stem=s=>s.replace(/: (find|write)[^:]*$/,''),
   /* a proof line keeps a found letter (learner read 2026-12-01: “balanced with p = 8: 80” never said it was b) */
-  stemP=s=>stem(s.replace(/: write it as ([^:]*)$/,', written as $1').replace(/: write (that member’s (?:top|bottom))$/,'; $1').replace(/: find ([^:]*)$/,(m,r)=>/^[A-Za-z]$|\d| when |in hand|\b(?:right|left|near|far)\b| at [A-Z]\b/.test(r)?'; '+r:m)); /* learner read 2026-12-01: a find clause that says which support is asked for stays in a check line; so does “that member’s top” (2026-12-02), and a “write it as” form (18g.forms) */
+  stemP=s=>stem(s.replace(/: write it as ([^:]*)$/,', written as $1').replace(/: write (that member’s (?:top|bottom))$/,'; $1').replace(/: find ([^:]*)$/,(m,r)=>/^[A-Za-z]$|\d| when |in hand|\b(?:right|left|near|far)\b| at [A-Z]\b|^the (?:upper|lower) sum$/.test(r)?'; '+r:m)); /* learner read 2026-12-01: a find clause that says which support is asked for stays in a check line; so does “that member’s top” (2026-12-02), and a “write it as” form (18g.forms), and which sum 15a.upper asks for */
 
 /* a station: id, step, in-unit, out-unit, the technique it cites, mk(q) -> its numbers (or null when the quantity does not suit it),
    say(p) its sentence and instruction, f(p,x) the right move, w(p,x) its wrong moves as [value, why] */
