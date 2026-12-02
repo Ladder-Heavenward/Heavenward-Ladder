@@ -16852,7 +16852,7 @@ T('4j.entry','the entry-divides technique',p=>'divide the product of the list '+
 TW('4k.match','the turn-about technique for matchings',p=>'a matching pairs '+HN+' with the letter '+p.c+': what is '+p.c+' matched with?',(n,p)=>p.c+' is matched with '+qs(n),
   [['the letter is matched with itself',(n,p)=>p.c+' is matched with '+p.c],['the matching is taken to run one way only',(n,p)=>p.c+' is matched with nothing'],['the next number is taken',(n,p)=>p.c+' is matched with '+qs(qa(n,Q(1)))]],
   (n,o,p)=>qs(n)+' is matched with '+p.c+', so '+o,()=>({c:pick(['A','B','C','D','E'])}));
-T('4k.ends','the choose-ends technique',p=>p.past?'find entry '+HN+' + '+p.k+' of row '+HN+' of the choosing triangle':'find the last entry, entry '+HN+', of row '+HN+' of the choosing triangle',(n,p)=>WH(n,1,30)===null?null:p.past?0:1,
+T('4k.ends','the choose-ends technique',p=>p.past?'find entry '+HN+' + '+p.k+' of row '+HN+' of the choosing triangle, counting its entries from entry 0'/* learner read 2026-12-02 (26n card 6): read from 1, entry n + 1 is the last entry */:'find the last entry, entry '+HN+', of row '+HN+' of the choosing triangle',(n,p)=>WH(n,1,30)===null?null:p.past?0:1,
   [['past the end is read as the last entry',(n,p)=>p.past?1:null],['the last entry is read as the row number',(n,p)=>W(n)===1?null:W(n)],['past the end is read as the entry number',(n,p)=>p.past?W(n)+p.k:0]],
   (n,o,p)=>(p.past?'past the end of row '+qs(n)+' every entry is ':'the last entry of row '+qs(n)+' is ')+qs(o),()=>({past:pick([true,false]),k:ri(1,4)}));
 T('4k.firstoff','the first-term-off technique','the sum 1 + 2 + … + ('+HN+' + 1) is its first term plus the sum of the rest: what is the rest?',n=>{ const z=WH(n,1,40); return z===null?null:(z+1)*(z+2)/2-1; },
