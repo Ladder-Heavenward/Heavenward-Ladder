@@ -18710,13 +18710,13 @@ SK.push({id:'f4.series',area:'f4',label:'one endless sum settles, one wanders',
     o.r('cs',0,'Σ '+c+'/n'+P+' settles, at no more than '+qs(qm(Q(c),bnd)),'the sum-of-sums technique',['ps','fe'],{f:['the comparison technique','the tail technique','the p-sum technique']});
     o.r('us',0,'Σ '+un+' settles','the comparison technique',['pos','le','cs'],{f:['the shrink technique','the sum-of-sums technique','the settles-in-size technique']});
     o.r('sup',1,'suppose n ≥ '+k,'suppose');
-    o.r('nk',1,'n + '+k+' ≤ '+K2+'n','the keep-order technique for plus on ℚ',['sup'],{f:['the positive-reciprocal technique on ℚ','the comparison technique','the any-two-compare technique on ℚ'],bad:sl==='half'});
-    o.r('tb',1,tn+' ≥ '+d+'/('+(K2===1?'':K2)+'n)','the positive-reciprocal technique on ℚ',['g:b','nk'],{f:['the keep-order technique for times on ℚ','the comparison technique','the fractions-keep-order technique']});
-    o.r('all',0,'for every n ≥ '+k+', '+tn+' ≥ '+d+'/('+(K2===1?'':K2)+'n)','speak of everything by speaking of anything',[['span','sup','tb']],{f:['use an every','prove an if','the tail technique']});
-    o.r('hs',0,'Σ 1/n wanders, and so does Σ '+d+'/('+(K2===1?'':K2)+'n)','the p-sum technique',[],{f:['the grouping technique','the shrink technique','the comparison technique']});
+    o.r('nk',1,'n + '+k+' ≤ '+(K2===1?'':K2)+'n','the keep-order technique for plus on ℚ',['sup'],{f:['the positive-reciprocal technique on ℚ','the comparison technique','the any-two-compare technique on ℚ'],bad:sl==='half'});
+    o.r('tb',1,tn+' ≥ '+d+(K2===1?'/n':'/(2n)'),'the positive-reciprocal technique on ℚ',['g:b','nk'],{f:['the keep-order technique for times on ℚ','the comparison technique','the fractions-keep-order technique']});
+    o.r('all',0,'for every n ≥ '+k+', '+tn+' ≥ '+d+(K2===1?'/n':'/(2n)'),'speak of everything by speaking of anything',[['span','sup','tb']],{f:['use an every','prove an if','the tail technique']});
+    o.r('hs',0,'Σ 1/n wanders, and so does Σ '+d+(K2===1?'/n':'/(2n)'),'the p-sum technique',[],{f:['the grouping technique','the shrink technique','the comparison technique']});
     o.r('ts',0,'Σ '+tn+' wanders','the comparison technique',['all','hs'],{f:['the shrink technique','the tail technique','the sum-of-sums technique']});
     o.r('goal',0,'Σ '+un+' settles, at no more than '+qs(qm(Q(c),bnd))+', and Σ '+tn+' wanders','join',['us','cs','ts'],{f:['keep either part','the comparison technique','the p-sum technique']});
-    o.box('sup','tb','all','speak of everything by speaking of anything',[{t:tn+' ≥ '+d+'/('+(K2===1?'':K2)+'n)',tag:'bare'},{t:'for some n ≥ '+k+', '+tn+' ≥ '+d+'/('+(K2===1?'':K2)+'n)',tag:'some'},{t:'t'+sub(k)+' ≥ '+d+'/('+(K2===1?'':K2)+' · '+k+')',tag:'named'}]);
+    o.box('sup','tb','all','speak of everything by speaking of anything',[{t:tn+' ≥ '+d+(K2===1?'/n':'/(2n)'),tag:'bare'},{t:'for some n ≥ '+k+', '+tn+' ≥ '+d+(K2===1?'/n':'/(2n)'),tag:'some'},{t:'t'+sub(k)+' ≥ '+d+(K2===1?'/'+k:'/(2 · '+k+')'),tag:'named'}]);
     o.plant({at:'ts',t:'Σ '+tn+' settles',c:'the shrink technique',on:['g:b'],reason:'back',why:'the shrink technique runs from a settled sum to pieces that head to 0; the row runs it the other way, and 1 + ½ + ⅓ + ⋯ has pieces heading to 0 and wanders (the grouping technique)'});
     o.plant({at:'us',on:['le','cs'],reason:'cond',why:'the comparison technique asks for 0 ≤ '+un+' as well as '+un+' ≤ '+c+'/n'+P+'; row #pos is not cited'});
     o.plant({at:'ps',t:'Σ 1/n'+P+' settles, since n'+P+' > 1 for every n ≥ 2',reason:'coll',why:'the p-sum technique reads the one power p; the row carries a claim about n'+P+' for each n, and Σ 1/n wanders although n > 1 for every n ≥ 2'});
