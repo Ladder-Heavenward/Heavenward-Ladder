@@ -17474,7 +17474,7 @@ TW('27m.fstretch','the stretches-of-f technique',p=>'A has stretches '+HN+' and 
   (n,o)=>'f(λ) for each λ: '+o,()=>({k:nz(-5,5)}));
 T('27m.small','the small-dets technique','A = ['+HN+' 1; 1 1]: find the dimension of what A reaches',n=>qe(n,Q(1))?1:2,
   [['one row is taken to be enough',n=>qe(n,Q(1))?2:1],['A is taken to reach nothing',()=>0],['the entries are counted',()=>4]],
-  (n,o)=>'det A = '+qs(qa(n,F(-1)))+': '+qs(o));
+  (n,o)=>'A = ['+qs(n)+' 1; 1 1] has det '+qs(qa(n,F(-1)))+', so what A reaches has dimension '+qs(o)); /* the line names the grid and what is found (29n learner read) */
 T('27m.letters','the letters-inside technique',p=>'grids of polynomials: det A = '+HN+' and det B = '+m(p.k)+': find det(AB)',(n,p)=>qm(n,F(p.k)),
   [['the dets are added',(n,p)=>qa(n,F(p.k))],['only the first is kept',n=>n],['the product is squared',(n,p)=>sq(qm(n,F(p.k)))]],
   (n,o,p)=>qs(n)+' · '+par(F(p.k))+' = '+qs(o),k9);
@@ -17781,7 +17781,7 @@ T('2j.simp','simplifying by techniques',p=>'A has '+HN+' members and B has '+p.k
   (n,o)=>'A ∩ (A ∪ B) = A, by absorb: '+qs(o),()=>({k:ri(1,9)}));
 T('2j.onecond','a condition fixes at most one set','c holds x exactly when x is a whole number from 1 to '+HN+', and so does d: how many sets do c and d name between them?',n=>WH(n,1,30)===null?null:1,
   [['c and d are taken as two sets',()=>2],['each member is taken as a set',n=>W(n)>2?W(n):null],['no set is taken to be fixed',()=>0]],
-  (n,o)=>'a condition fixes at most one set, so c is d: '+qs(o));
+  (n,o)=>'c and d both hold exactly the whole numbers from 1 to '+qs(n)+'; a condition fixes at most one set, so between them they name this many sets: '+qs(o)); /* the line names what is counted (29o learner read) */
 
 /* rung 3 */
 TW('3b.box','necessarily and possibly','P holds in '+HN+' of 6 worlds: which of □P and ◇P are so?',n=>{ const z=WH(n,0,6); return z===null?null:z===6?'□P and ◇P':z>0?'◇P, and not □P':'neither □P nor ◇P'; },
