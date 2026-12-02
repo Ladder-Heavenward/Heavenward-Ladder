@@ -14753,7 +14753,7 @@ LINK({id:'13l.invslope',from:'fn',to:'num',steps:()=>['13l'],pt:true,say:(p,nm,s
   act:(s,p)=>{ const d=sl(s.t,p.x); return d&&!qz(d)&&ok(qi(d))?num(qi(d)):null; },cite:()=>'the inverse-slope technique',
   slips:(s,p)=>{ const d=sl(s.t,p.x); return d&&!qz(d)?[{why:'the slope of '+'the function itself is given',v:d},{why:'the inverse’s slope is taken as minus the reciprocal',v:qn(qi(d))}]:[]; },line:(o,p,nm)=>'the slope of the inverse of '+nm+' there: 1/'+nm+'′('+qs(p.x)+') = '+qs(o.v)});
 LINK({id:'13m.newton',from:'fn',to:'num',steps:()=>['13m'],pt:true,say:(p,nm)=>'take one tangent step for '+nm+'(x) = 0 from x = '+qs(p.x),
-  act:(s,p)=>{ const v=ev(s.t,p.x), d=sl(s.t,p.x); if(!v||!d||qz(d)||qz(v)) return null; const r=qa(p.x,qn(qm(v,qi(d)))); return ok(r)?num(r):null; },cite:()=>'the polynomial-guess-error technique',
+  act:(s,p)=>{ const v=ev(s.t,p.x), d=sl(s.t,p.x); if(!v||!d||qz(d)||qz(v)) return null; const r=qa(p.x,qn(qm(v,qi(d)))); return ok(r)?num(r):null; },cite:()=>'the tangent step',
   slips:(s,p)=>{ const v=ev(s.t,p.x), d=sl(s.t,p.x); if(!v||!d||qz(d)||qz(v)) return []; return [{why:'the step is added instead of taken away',v:qa(p.x,qm(v,qi(d)))},{why:'the step is the slope over the value instead of the value over the slope',v:qa(p.x,qn(qm(d,qi(v))))}]; },
   line:(o,p,nm)=>'tangent step for '+nm+' from '+qs(p.x)+': '+qs(p.x)+' − '+nm+'('+qs(p.x)+')/'+nm+'′('+qs(p.x)+') = '+qs(o.v)});
 const CONV=[['minutes','seconds',60],['hours','minutes',60],['metres','centimetres',100],['litres','millilitres',1000],['kilograms','grams',1000],['dollars a minute','dollars an hour',60]];
