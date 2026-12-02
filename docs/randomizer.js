@@ -2157,7 +2157,7 @@ K({id:'tanline',step:'13k',steps:['13a','13k'],title:'the tangent line and the n
   const ls=(mm,bb)=>'y = '+(mm===1?'':mm===-1?M:dec(mm))+'x'+(near(bb,0)?'':bb>0?' + '+dec(bb):' − '+dec(-bb));
   if(ask==='eq'){ const right=ls(m,y0-m*x0), o=four(right,[ls(-m,y0+m*x0),ls(m,y0),ls(2*a,y0-2*a*x0),ls(m,y0-m*x0+1),ls(1/m,y0-x0/m)]); if(!o) return null;
     return card(this,{ix:[a,h,k,x0,'e'].join(','),links:['13a.slope','13k.tangent'], fig, ask:'The curve y = f(x) and its dashed tangent at ('+sg(x0)+', '+dec(y0)+') are drawn; f′('+sg(x0)+') = '+dec(m)+'. Which is the tangent line?', right, opts:o,
-      why:'The tangent passes through ('+sg(x0)+', '+dec(y0)+') with slope '+dec(m)+': y = '+dec(y0)+' + '+dec(m)+'(x − '+x0+') = '+right.slice(4)+'.'}); }
+      why:'The tangent passes through ('+sg(x0)+', '+dec(y0)+') with slope '+dec(m)+': y = '+dec(y0)+(m<0?' − '+dec(-m):' + '+dec(m))+'(x '+(x0<0?'+ '+sg(-x0):'− '+sg(x0))+') = '+right.slice(4)+'.'}); } /* learner read: no “+ −2(x − −3)” */
   const est=y0+m*dx, right=dec(Math.round(est*100)/100), o=four(right,[dec(Math.round((y0-m*dx)*100)/100),dec(y0),dec(Math.round((y0+m)*100)/100),dec(Math.round((y0+dx)*100)/100)]); if(!o) return null;
   return card(this,{ix:[a,h,k,x0,dx].join(','),links:['13k.nearby-line-error'], fig, ask:'f('+sg(x0)+') = '+dec(y0)+' and f′('+sg(x0)+') = '+dec(m)+'. Using the dashed tangent line, what is f('+dec(x0+dx)+') close to?', right, opts:o,
     why:'Near the point the curve hugs its tangent: f('+dec(x0+dx)+') ≈ '+dec(y0)+' + '+dec(m)+'·('+dec(dx)+') = '+right+'. The error shrinks like the square of the step (nearby-line-error).'}); }});
