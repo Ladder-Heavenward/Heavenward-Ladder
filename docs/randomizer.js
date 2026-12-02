@@ -13677,7 +13677,7 @@ const readsW=t=>{ const r=[]; for(let x=-4;x<=4;x++){ const v=ev(t,Q(x)); if(!v|
 LINK({id:'12a.traps',from:'fn',to:'num',steps:()=>['12a','11d'],say:(p,nm)=>{ const k=nm==='k'?'n':'k'; /* learner read: the trap's counter never shares a letter with the function */ return 'count the traps ['+k+', '+k+' + 1], '+k+' = −4, …, 3, at whose ends '+nm+' has opposite signs'; },
   act:s=>{ const r=noPoleW(s.t)?readsW(s.t):null; if(!r) return null; let c=0; for(let i=0;i<8;i++) if(r[i]!==r[i+1]) c++; return num(c); },cite:()=>'the in-between-value technique',
   slips:s=>{ const r=readsW(s.t); if(!r) return []; return [{why:'only the signs at −4 and 4 are compared',v:Q(r[0]!==r[8]?1:0)},{why:'the whole numbers with a negative reading are counted instead of the changes',v:Q(r.filter(x=>x<0).length)}]; },
-  line:(o,p,nm)=>'traps from −4 to 4 where '+nm+' changes sign: '+qs(o.v)});
+  line:(o,p,nm)=>'the unit traps from −4 to 4 where '+nm+' changes sign, counted: '+qs(o.v)}); /* learner read 2026-12-02: the line says it is a count */
 /* 13j: a slope through three layers */
 const hasX=t=>t.t==='x'||(t.t==='^'?hasX(t.b):t.t==='f'?hasX(t.a):t.t==='+'||t.t==='*'?t.a.some(hasX):false);
 const layers=t=>t.t==='x'||t.t==='n'?0:t.t==='^'?1+layers(t.b):t.t==='f'?1+layers(t.a):Math.max(hasX(t)?1:0,...t.a.map(layers));
@@ -17174,7 +17174,7 @@ TW('12c.supinf','the sup and the inf of f on A',p=>'f(x) = (x − '+HN+')² on '
   (n,o,p)=>{ const e=d=>qs(qa(n,F(d))), rg=p.k===0?'['+e(-p.a)+', '+e(p.b)+']':p.k===1?'['+e(p.a)+', '+e(p.b)+']':'['+e(-p.b)+', '+e(-p.a)+']'; /* learner read 2026-12-02: the line named neither f nor the range, so its inf could not be checked */ return 'f(x) = (x − '+(n.p<0||n.q!==1?'('+qs(n)+')':qs(n))+')² on '+rg+': '+(p.k===0?'the low point x = '+qs(n)+' lies in the range, so inf 0; the far end is '+p.hi+' away, so '+o:'the low point x = '+qs(n)+' lies outside the range; the near end is '+p.lo+' away and the far end '+p.hi+', so '+o); },()=>{ const k=ri(0,2); let a=ri(1,5), b=ri(1,5); if(b===a) b++; if(k&&b<a){ const t=a; a=b; b=t; } return {k,a,b,hi:Math.max(a,b),lo:k===0?0:Math.min(a,b)}; }); /* learner read 2026-12-01: the range held the low point every time, so the answer always had inf 0 */
 TW('12e.gapfree','the gap-free-sets technique',p=>'S is a set of reals with no gaps, holding '+HN+' and '+HN+' + '+p.a+', with inf '+HN+' and sup '+HN+' + '+p.a+': what is S?',(n,p)=>'['+qs(n)+', '+qs(qa(n,F(p.a)))+']',
   [['the ends are dropped',(n,p)=>'('+qs(n)+', '+qs(qa(n,F(p.a)))+')'],['only the two members are kept',(n,p)=>'{'+qs(n)+', '+qs(qa(n,F(p.a)))+'}'],['one end is dropped',(n,p)=>'['+qs(n)+', '+qs(qa(n,F(p.a)))+')']],
-  (n,o)=>'S = '+o,()=>({a:ri(1,6)}));
+  (n,o)=>o /* learner read 2026-12-02: the line says what S holds, so a dropped end can be seen */,()=>({a:ri(1,6)}));
 T('12·eng.push','push of a support',p=>'a beam '+p.L+' m long rests on supports at its ends and carries a load of '+HN+' N at '+p.a+' m from the left; the right support pushes up: find how hard',(n,p)=>n.p>0?qm(n,Q(p.a,p.L)):null,
   [['the distances are taken the wrong way round',(n,p)=>qm(n,Q(p.L-p.a,p.L))],['the load is shared equally',(n,p)=>half(n)],['the whole load is given',n=>n]],
   (n,o,p)=>'turning about the left: R · '+p.L+' = '+qs(n)+' · '+p.a+', so R = '+qs(o)+' N',()=>{ const L=ri(4,10); return {L,a:ri(1,L-1)}; });
