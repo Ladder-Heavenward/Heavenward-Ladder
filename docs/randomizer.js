@@ -17106,7 +17106,7 @@ TW('9e.oddpow','the odd-powers-keep-order technique',p=>'s = '+HN+' and t = '+HN
   cmpSl.map(([w,g])=>[w,(n,p)=>{ const a=qpw(n,3), b=qpw(qa(n,F(p.d)),3); return a&&b?g(a,b):null; }]),(n,o)=>'s < t and 3 is odd, so '+o,()=>({d:ri(1,4)}));
 TW('9e.samestep','the same-step technique',p=>'y = '+m(p.a)+'x + '+HN+' and y = '+m(p.a)+'x'+pm(p.c)+': where do the graphs meet?',(n,p)=>qe(n,F(p.c))?'everywhere: they are the same line':'nowhere: same step, different lines',
   [['they are taken to meet where x = 0',(n,p)=>'at x = 0'],['the step is divided into the gap',(n,p)=>qe(n,F(p.c))?'at x = 1':'at x = '+qs(qm(qa(F(p.c),qn(n)),Q(1,p.a)))],['they are taken to meet once, as lines do',(n,p)=>'at exactly one point']],
-  (n,o)=>'by the same-step technique: '+o,()=>({a:nz(-4,4),c:ri(-6,6)}));
+  (n,o,p)=>{ const t=qs(n); return 'y = '+m(p.a)+'x'+(t[0]==='−'?' − '+t.slice(1):' + '+t)+' and y = '+m(p.a)+'x'+pm(p.c)+', by the same-step technique: '+o; },()=>({a:nz(-4,4),c:ri(-6,6)}));
 T('9g.twofac','the two-factors technique',p=>'(x'+pm(p.v)+')/((x − r)(x'+pm(-p.s)+')) = A/(x − r) + B/(x'+pm(-p.s)+'), with r = '+HN+': find A',(n,p)=>qe(n,F(p.s))?null:qm(qa(n,F(p.v)),qi(qa(n,F(-p.s)))),
   [['B is given instead',(n,p)=>qm(F(p.s+p.v),qi(qa(F(p.s),qn(n))))],['the bottom is taken the wrong way round',(n,p)=>qm(qa(n,F(p.v)),qi(qa(F(p.s),qn(n))))],['r is not put into the top',(n,p)=>qm(F(p.v),qi(qa(n,F(-p.s))))]],
   (n,o,p)=>'A = ('+qs(n)+pm(p.v)+')/('+qs(n)+pm(-p.s)+') = '+qs(o),()=>({v:nz(-5,5),s:nz(-4,4)}));
