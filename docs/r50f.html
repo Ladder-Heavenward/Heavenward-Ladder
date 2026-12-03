@@ -114,7 +114,8 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <!--gwid 50f3--><section class="pic gwid">
     <div class="eyebrow">The picture · one ring, seven ways round, and the five left over</div>
     <div class="panels">
-    <div class="panel"><div class="chips" id="w50fc"></div><canvas id="w50fv"></canvas><div class="kn"><span class="m">start</span><input type="range" id="w50fk" min="0" max="6" step="1" value="0"><output id="w50fko"></output></div><button type="button" class="play" id="w50fp">▶ play it from one home</button><div class="cap">Left ring: the chosen notes on the clock of twelve, with the start in ember. Right ring: the same steps laid out from hour 0, so every mode starts at home. Grey rings on the right mark the pattern from 0; an ember note off a grey ring is where this mode differs from it.</div><div class="verdict" id="w50fd"></div></div>
+    <div class="panel"><div class="lbl">The picture</div><div class="chips" id="w50fc"></div><canvas id="w50fv"></canvas><div class="kn"><span class="m">start</span><input type="range" id="w50fk" min="0" max="6" step="1" value="0"><output id="w50fko"></output></div><button type="button" class="play" id="w50fp">▶ play it from one home</button><div class="cap">Left ring: the chosen notes on the clock of twelve, with the start in ember. Right ring: the same steps laid out from hour 0, so every mode starts at home. Grey rings on the right mark the pattern from 0; an ember note off a grey ring is where this mode differs from it.</div><div class="verdict" id="w50fd"></div></div>
+    <div class="panel yourturn"><div class="lbl">Your turn</div><div class="ytlead" style="font-size:.95rem;line-height:1.45">A tune on the white keys stops before its end. Choose the note that closes it. Then hear the same seven notes with the other home.</div><div class="chips" id="y50fm"></div><button type="button" class="play" id="y50fp">▶ play the tune</button><div class="chips" id="y50fn"></div><div class="verdict" id="y50fd"></div></div>
   </div>
   </section><!--/gwid 50f3-->
   <section class="sayback">
@@ -182,6 +183,24 @@ const upd=()=>{ const S=SETS[set], n=S.length; $('w50fk').max=n-1; const k=Math.
   $('w50fd').textContent=v; P.redraw(); };
 chips($('w50fc'),[['white','the seven'],['black','the five left over']],set,s=>{ set=s; $('w50fk').value=0; upd(); });
 $('w50fk').oninput=upd; $('w50fp').onclick=()=>{ const S=SETS[set], n=S.length, k=Math.min(+$('w50fk').value,n-1), h=S[k]; const D=S.map((_,j)=>(S[(k+j)%n]-h+12)%12).sort((a,b)=>a-b); D.push(12); tone(D.map(d=>261.63*Math.pow(2,d/12)),0.42,0.3); }; upd();
+})();
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const AC=()=>{ if(!window.__lac) window.__lac=new (window.AudioContext||window.webkitAudioContext)(); return window.__lac; };
+const note=(fr,t,d,v,type)=>{ const a=AC(), o=a.createOscillator(), g=a.createGain(); o.type=type||'triangle'; o.frequency.value=fr; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v||0.16,t+0.015); g.gain.exponentialRampToValueAtTime(0.0008,t+Math.max(0.05,d)); o.connect(g).connect(a.destination); o.start(t); o.stop(t+d+0.05); };
+const tone=(freqs,dur,gap)=>{ const t0=AC().currentTime+0.04; freqs.forEach((fr,i)=>note(fr,t0+(gap||0)*i,dur,0.17/Math.max(1,gap?1:freqs.length))); };
+const gcd=(a,b)=>{ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; };
+const chips=(host,names,cur,fn)=>{ names.forEach(([k,t])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; if(k===cur) b.className='on'; b.onclick=()=>{ [...host.children].forEach(z=>z.classList.toggle('on',z===b)); fn(k); }; host.appendChild(b); }); };
+const xy=(i,n)=>{ const a=Math.PI/2-i*2*Math.PI/(n||12); return [Math.cos(a),Math.sin(a)]; };
+const HZ=h=>261.63*Math.pow(2,h/12); let home=0;
+const TUNE={0:[0,4,7,4,5,2,-1,2,5,4,2,-1],9:[9,12,16,12,14,11,8,11,14,12,11,8]};
+chips($('y50fm'),[[0,'home at hour 0'],[9,'home at hour 9']],0,k=>{ home=+k; $('y50fd').textContent=''; });
+$('y50fp').onclick=()=>{ const t0=AC().currentTime+0.05; TUNE[home].forEach((h,i)=>note(HZ(h),t0+i*0.34,0.32,0.17)); $('y50fd').textContent='It stopped. Which note closes it?'; };
+[0,2,4,5,7,9,11].forEach(h=>{ const b=document.createElement('button'); b.type='button'; b.textContent='hour '+h; b.onclick=()=>{ const up=h<home-1?h+12:h; note(HZ(home===9&&h<8?h+12:h),AC().currentTime+0.02,0.9,0.18);
+  const d=((h-home)%12+12)%12; let v;
+  if(d===0) v='Kept. Hour '+h+' is home, and the flag closes at the cut you made.';
+  else if(d===7||d===4||d===3) v='Put off. Hour '+h+' belongs to the home chord, so the tune can rest there, and it still leans toward hour '+home+'.';
+  else v='Denied. Hour '+h+' made a cut, and it did not close. Your ear still waits for hour '+home+'.';
+  $('y50fd').textContent=v+' Nothing sent told you where home was. You found it from the tune, and then acted on it.'; }; $('y50fn').appendChild(b); });
 })();
 </script><!--/gwjs 50f3-->
 <script>

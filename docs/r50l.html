@@ -101,7 +101,8 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <!--gwid 50l3--><section class="pic gwid">
     <div class="eyebrow">The picture · borrow time, and give it back, across two bars</div>
     <div class="panels">
-    <div class="panel"><div class="chips" id="w50lc"></div><canvas id="w50lv"></canvas><div class="kn"><span class="m">held note</span><input type="range" id="w50ls" min="1" max="7" step="1" value="3"><output id="w50lso"></output></div><div class="kn"><span class="m">held by (beats)</span><input type="range" id="w50lk" min="0.25" max="1.5" step="0.25" value="0.5"><output id="w50lko"></output></div><div class="kn"><span class="m">paid back over (notes)</span><input type="range" id="w50lm" min="1" max="5" step="1" value="3"><output id="w50lmo"></output></div><button type="button" class="play" id="w50lp">▶ play with the keeper</button><div class="cap">Two bars of four beats. Ink ticks: the keeper’s beat, never changing. Gold: eight notes as written, one beat each. Ember: as sung, one note held and the next few hurried. The bottom line is the account: how far the singer is behind the keeper. It climbs while time is borrowed, falls while it is paid back, and a teal dot marks where it is square again.</div><div class="verdict" id="w50ld"></div></div>
+    <div class="panel"><div class="lbl">The picture</div><div class="chips" id="w50lc"></div><canvas id="w50lv"></canvas><div class="kn"><span class="m">held note</span><input type="range" id="w50ls" min="1" max="7" step="1" value="3"><output id="w50lso"></output></div><div class="kn"><span class="m">held by (beats)</span><input type="range" id="w50lk" min="0.25" max="1.5" step="0.25" value="0.5"><output id="w50lko"></output></div><div class="kn"><span class="m">paid back over (notes)</span><input type="range" id="w50lm" min="1" max="5" step="1" value="3"><output id="w50lmo"></output></div><button type="button" class="play" id="w50lp">▶ play with the keeper</button><div class="cap">Two bars of four beats. Ink ticks: the keeper’s beat, never changing. Gold: eight notes as written, one beat each. Ember: as sung, one note held and the next few hurried. The bottom line is the account: how far the singer is behind the keeper. It climbs while time is borrowed, falls while it is paid back, and a teal dot marks where it is square again.</div><div class="verdict" id="w50ld"></div></div>
+    <div class="panel yourturn"><div class="lbl">Your turn</div><div class="ytlead" style="font-size:.95rem;line-height:1.45">The keeper counts four, then keeps eight beats. Tap one note to each beat. Hold one back and hurry the next, and see whether you are square by the last cut.</div><button type="button" class="play" id="y50lp">▶ start the keeper</button> <button type="button" class="play" id="y50lt">tap</button><div class="verdict" id="y50ld"></div></div>
   </div>
   </section><!--/gwid 50l3-->
   <section class="sayback">
@@ -210,6 +211,24 @@ chips($('w50lc'),[['back','paid back'],['never','never paid back']],mode,k=>{ mo
 $('w50lp').onclick=()=>{ const {L}=sung(), a=AC(), B=0.5, t0=a.currentTime+0.08; const mel=[392,440,494,523.25,587.33,523.25,494,440];
   for(let b=0;b<=8;b++) note(b%4===0?1760:1320,t0+b*B,0.05,b%4===0?0.08:0.05,'square');
   let t=t0; L.forEach((l,i)=>{ note(mel[i],t,l*B*0.95,0.17); t+=l*B; }); }; P.redraw();
+})();
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const AC=()=>{ if(!window.__lac) window.__lac=new (window.AudioContext||window.webkitAudioContext)(); return window.__lac; };
+const note=(fr,t,d,v,type)=>{ const a=AC(), o=a.createOscillator(), g=a.createGain(); o.type=type||'triangle'; o.frequency.value=fr; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v||0.16,t+0.015); g.gain.exponentialRampToValueAtTime(0.0008,t+Math.max(0.05,d)); o.connect(g).connect(a.destination); o.start(t); o.stop(t+d+0.05); };
+const tone=(freqs,dur,gap)=>{ const t0=AC().currentTime+0.04; freqs.forEach((fr,i)=>note(fr,t0+(gap||0)*i,dur,0.17/Math.max(1,gap?1:freqs.length))); };
+const gcd=(a,b)=>{ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; };
+const chips=(host,names,cur,fn)=>{ names.forEach(([k,t])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; if(k===cur) b.className='on'; b.onclick=()=>{ [...host.children].forEach(z=>z.classList.toggle('on',z===b)); fn(k); }; host.appendChild(b); }); };
+const xy=(i,n)=>{ const a=Math.PI/2-i*2*Math.PI/(n||12); return [Math.cos(a),Math.sin(a)]; };
+let t0=0, B=0.6, taps=[], live=false;
+$('y50lp').onclick=()=>{ const a=AC(); t0=a.currentTime+0.1+4*B; taps=[]; live=true; for(let b=-4;b<8;b++) note(b<0?880:(b%4===0?1760:1320),t0+b*B,0.05,b<0?0.05:0.08,'square'); $('y50ld').textContent='Four to count you in, then tap eight notes.'; setTimeout(done,(12*B+1.2)*1000); };
+$('y50lt').onclick=()=>{ if(!live) return; const a=AC(), t=a.currentTime; if(t<t0-B*0.5||taps.length>=8) return; taps.push(t); note([392,440,494,523.25,587.33,523.25,494,440][taps.length-1],t,0.3,0.17); };
+const done=()=>{ if(!live) return; live=false; if(taps.length<8){ $('y50ld').textContent='You tapped '+taps.length+' of 8. Start the keeper and try again.'; return; }
+  const d0=taps.map((t,i)=>(t-t0-i*B)/B), d=d0.map(x=>x-d0[0]), m=d.reduce((x,y)=>Math.abs(y)>Math.abs(x)?y:x,0), at=d.indexOf(m)+1, end=d[7];
+  let v='Behind the keeper, in beats, counted from your first tap: '+d.map(x=>f(x,2)).join(', ')+'. ';
+  if(Math.abs(m)<0.2) v+='You kept every cut where the keeper put it. Nothing was borrowed.';
+  else if(Math.abs(end)<0.2) v+='At note '+at+' you were '+f(Math.abs(m),2)+' beat '+(m>0?'behind':'ahead')+', and square again at the last cut. The flag you opened, you closed. That is borrowing.';
+  else v+='At note '+at+' you were '+f(Math.abs(m),2)+' beat '+(m>0?'behind':'ahead')+', and still '+f(Math.abs(end),2)+' out at the last cut. Nothing was given back, so the cut itself moved.';
+  $('y50ld').textContent=v; };
 })();
 </script><!--/gwjs 50l3-->
 <script>

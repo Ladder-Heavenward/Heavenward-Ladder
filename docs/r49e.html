@@ -114,7 +114,8 @@ S^+ := \text{“Terry said that } S\text{”},\quad S^+ \text{ whole} @@ “said
   <!--gwid 49e3--><section class="pic gwid">
     <div class="eyebrow">The picture · a longer sentence, every time, two ways</div>
     <div class="panels">
-    <div class="panel"><div class="chips" id="w49ec"></div><div class="verdict" id="w49ed"></div><canvas id="w49ev"></canvas><div class="cap">“Wrap it” puts “… said that” round the outside. “Nest it” puts a clause inside, next to the noun, so its verb must wait. Both ways never run out, and every sentence they make is finite. The bars show, word by word, how many waits a listener holds open (49a): wrapping keeps it low however long the sentence; nesting piles it up.</div></div>
+    <div class="panel"><div class="lbl">The picture</div><div class="chips" id="w49ec"></div><div class="verdict" id="w49ed"></div><canvas id="w49ev"></canvas><div class="cap">“Wrap it” puts “… said that” round the outside. “Nest it” puts a clause inside, next to the noun, so its verb must wait. Both ways never run out, and every sentence they make is finite. The bars show, word by word, how many waits a listener holds open (49a): wrapping keeps it low however long the sentence; nesting piles it up.</div></div>
+    <div class="panel yourturn"><div class="lbl">Your turn</div><div class="ytlead" style="font-size:.95rem;line-height:1.45">“Jean saw the man with the telescope.” The words do not say where the cut falls. Place it, and read what you have said.</div><div class="chips" id="y49ec"></div><div class="verdict" id="y49ed"></div></div>
   </div>
   </section><!--/gwid 49e3-->
   <section class="sayback">
@@ -203,6 +204,17 @@ const P=plane($('w49ev'),{x:[0,1],y:[0,1],grid:0,labels:false,aspect:0.3,draw:P=
 function show(){ const B=build(), mx=Math.max(...B.map(x=>x[1])); $('w49ed').textContent=text()+'  ('+B.length+' words; '+w+' wrapped, '+n+' nested; at most '+mx+' wait'+(mx===1?'':'s')+' open at once)'; P.redraw(); }
 [['wrap it once more',()=>{w++;show();}],['nest it once more',()=>{if(n<5){n++;show();}}],['brackets on or off',()=>{br=!br;show();}],['start again',()=>{w=0;n=0;show();}]].forEach(([t,fn])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; b.onclick=fn; $('w49ec').appendChild(b); });
 show();
+})();
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const AC=()=>{ if(!window.__lac) window.__lac=new (window.AudioContext||window.webkitAudioContext)(); return window.__lac; };
+const note=(fr,t,d,v,type)=>{ const a=AC(), o=a.createOscillator(), g=a.createGain(); o.type=type||'triangle'; o.frequency.value=fr; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v||0.16,t+0.015); g.gain.exponentialRampToValueAtTime(0.0008,t+Math.max(0.05,d)); o.connect(g).connect(a.destination); o.start(t); o.stop(t+d+0.05); };
+const tone=(freqs,dur,gap)=>{ const t0=AC().currentTime+0.04; freqs.forEach((fr,i)=>note(fr,t0+(gap||0)*i,dur,0.17/Math.max(1,gap?1:freqs.length))); };
+const gcd=(a,b)=>{ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; };
+const chips=(host,names,cur,fn)=>{ names.forEach(([k,t])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; if(k===cur) b.className='on'; b.onclick=()=>{ [...host.children].forEach(z=>z.classList.toggle('on',z===b)); fn(k); }; host.appendChild(b); }); };
+const xy=(i,n)=>{ const a=Math.PI/2-i*2*Math.PI/(n||12); return [Math.cos(a),Math.sin(a)]; };
+const O=[['cut after “man”','[Jean [saw [the man]] [with the telescope]]. “With the telescope” is cut apart from “the man”, so it goes with “saw”: Jean used the telescope. Said aloud, a short pause after “man” makes this cut.'],
+ ['no cut until “telescope”','[Jean [saw [the man [with the telescope]]]]. “The man with the telescope” is one group, by the stands-in test: put “him” in its place. The man has the telescope. Said aloud, the words run on with no pause.']];
+O.forEach(([w,v])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=w; b.onclick=()=>{ [...$('y49ec').children].forEach(z=>z.classList.toggle('on',z===b)); $('y49ed').textContent=v+' The string was the same. The cut was yours, and it settled the claim.'; }; $('y49ec').appendChild(b); });
 })();
 </script><!--/gwjs 49e3-->
 <script>

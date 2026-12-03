@@ -67,7 +67,8 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <!--gwid 49q1--><section class="pic gwid">
     <div class="eyebrow">The picture · how much the commonest words do, and the straight line</div>
     <div class="panels">
-    <div class="panel"><canvas id="w49qv"></canvas><canvas id="w49qw"></canvas><div class="kn"><span class="m">top words</span><input type="range" id="w49qk" min="1" max="1000" step="1" value="10"><output id="w49qko"></output></div><div class="kn"><span class="m">words in the list</span><input type="range" id="w49qn" min="3" max="5" step="0.1" value="4.7"><output id="w49qno"></output></div><div class="cap">If the word in place r has a share of 1/r, scaled so that all the shares add to 1, how much of a long text do the top words cover? Left: the cover, against the top words on a scale that goes up ten-fold a step. Right: each word’s share against its place, both scales ten-fold a step: the law is a straight line falling one step for each step across.</div><div class="verdict" id="w49qd"></div></div>
+    <div class="panel"><div class="lbl">The picture</div><canvas id="w49qv"></canvas><canvas id="w49qw"></canvas><div class="kn"><span class="m">top words</span><input type="range" id="w49qk" min="1" max="1000" step="1" value="10"><output id="w49qko"></output></div><div class="kn"><span class="m">words in the list</span><input type="range" id="w49qn" min="3" max="5" step="0.1" value="4.7"><output id="w49qno"></output></div><div class="cap">If the word in place r has a share of 1/r, scaled so that all the shares add to 1, how much of a long text do the top words cover? Left: the cover, against the top words on a scale that goes up ten-fold a step. Right: each word’s share against its place, both scales ten-fold a step: the law is a straight line falling one step for each step across.</div><div class="verdict" id="w49qd"></div></div>
+    <div class="panel yourturn"><div class="lbl">Your turn</div><div class="ytlead" style="font-size:.95rem;line-height:1.45">Speech has no spaces. Tap between letters to cut this stream into words. Then the count can begin.</div><div id="y49qs" style="font-family:var(--mono);font-size:1.05rem;line-height:2.1;word-break:break-all"></div><button type="button" class="play" id="y49qp">▶ count my words</button><div class="verdict" id="y49qd"></div></div>
   </div>
   </section><!--/gwid 49q1-->
   <section class="sayback">
@@ -136,6 +137,21 @@ const upd=()=>{ const n=N(), HN=H(n), k=Math.min(+$('w49qk').value,n), c=H(k)/HN
   $('w49qd').textContent='With '+n.toLocaleString('en')+' words in the list, the commonest is about 1 word in '+f(HN,1)+', and '+(k===1?'that word alone covers':'the top '+k+' cover')+' about '+f(100*c,1)+' in every 100 words of the text.'+(k===1?'':' Word '+k+' alone is about 1 in '+f(k*HN,0)+'.');
   P.redraw(); Q.redraw(); };
 $('w49qk').oninput=upd; $('w49qn').oninput=upd; upd();
+})();
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const AC=()=>{ if(!window.__lac) window.__lac=new (window.AudioContext||window.webkitAudioContext)(); return window.__lac; };
+const note=(fr,t,d,v,type)=>{ const a=AC(), o=a.createOscillator(), g=a.createGain(); o.type=type||'triangle'; o.frequency.value=fr; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v||0.16,t+0.015); g.gain.exponentialRampToValueAtTime(0.0008,t+Math.max(0.05,d)); o.connect(g).connect(a.destination); o.start(t); o.stop(t+d+0.05); };
+const tone=(freqs,dur,gap)=>{ const t0=AC().currentTime+0.04; freqs.forEach((fr,i)=>note(fr,t0+(gap||0)*i,dur,0.17/Math.max(1,gap?1:freqs.length))); };
+const gcd=(a,b)=>{ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; };
+const chips=(host,names,cur,fn)=>{ names.forEach(([k,t])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; if(k===cur) b.className='on'; b.onclick=()=>{ [...host.children].forEach(z=>z.classList.toggle('on',z===b)); fn(k); }; host.appendChild(b); }); };
+const xy=(i,n)=>{ const a=Math.PI/2-i*2*Math.PI/(n||12); return [Math.cos(a),Math.sin(a)]; };
+const WORDS='the cat sat on the mat and the dog sat by the gate'.split(' '), S=WORDS.join(''), cut=new Set(), host=$('y49qs');
+[...S].forEach((ch,i)=>{ const s=document.createElement('span'); s.textContent=ch; host.appendChild(s); if(i<S.length-1){ const g=document.createElement('span'); g.textContent='​'; g.style.cssText='display:inline-block;width:9px;height:1.5em;vertical-align:middle;cursor:pointer;border-left:2px solid transparent;margin-left:1px';
+  g.onclick=()=>{ if(cut.has(i)){ cut.delete(i); g.style.borderLeftColor='transparent'; g.style.width='9px'; } else { cut.add(i); g.style.borderLeftColor='var(--ember)'; g.style.width='14px'; } }; host.appendChild(g); } });
+$('y49qp').onclick=()=>{ const out=[]; let w=''; [...S].forEach((ch,i)=>{ w+=ch; if(cut.has(i)||i===S.length-1){ out.push(w); w=''; } });
+  const c={}; out.forEach(x=>c[x]=(c[x]||0)+1); const top=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([x,n])=>'“'+x+'” '+n).join(', ');
+  const same=out.join(' ')===WORDS.join(' ');
+  $('y49qd').textContent='You made '+out.length+(out.length===1?' piece':' pieces')+'. The commonest: '+top+'. '+(same?'Those are the thirteen words a speaker of English hears. “The” is 4 of the 13, nearly one word in three, far above its share in a long text: a short text is a rough sample.':'A speaker of English cuts it into thirteen words, with “the” four times. Until the cuts are placed there is nothing to count, and other cuts give another list.'); };
 })();
 </script><!--/gwjs 49q1-->
 <script>

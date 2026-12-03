@@ -71,7 +71,8 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <!--gwid 50h1--><section class="pic gwid">
     <div class="eyebrow">The picture · two tones, where their partials meet, and how rough the pair is</div>
     <div class="panels">
-    <div class="panel"><div class="chips" id="w50hc"></div><canvas id="w50hv"></canvas><canvas id="w50hr"></canvas><div class="kn"><span class="m">upper</span><input type="range" id="w50hk" min="200" max="420" step="1" value="300"><output id="w50hko"></output></div><button type="button" class="play" id="w50hp">▶ play both</button><div class="cap">Top: teal stems are the first ten partials of 200, ember stems those of the upper tone. Gold rings: partials that meet. Dashed: pairs close enough to beat. Bottom: roughness for every upper tone from 200 to 420, worked out by adding up the beating of every close pair (a standard model, numbers made smooth). The dips fall at small whole ratios.</div><div class="verdict" id="w50hd"></div></div>
+    <div class="panel"><div class="lbl">The picture</div><div class="chips" id="w50hc"></div><canvas id="w50hv"></canvas><canvas id="w50hr"></canvas><div class="kn"><span class="m">upper</span><input type="range" id="w50hk" min="200" max="420" step="1" value="300"><output id="w50hko"></output></div><button type="button" class="play" id="w50hp">▶ play both</button><div class="cap">Top: teal stems are the first ten partials of 200, ember stems those of the upper tone. Gold rings: partials that meet. Dashed: pairs close enough to beat. Bottom: roughness for every upper tone from 200 to 420, worked out by adding up the beating of every close pair (a standard model, numbers made smooth). The dips fall at small whole ratios.</div><div class="verdict" id="w50hd"></div></div>
+    <div class="panel yourturn"><div class="lbl">Your turn</div><div class="ytlead" style="font-size:.95rem;line-height:1.45">Two tones start together on one pitch. Slide one of them away, slowly, and press the button at the moment you hear two notes and not one.</div><button type="button" class="play" id="y50hp">▶ start the two tones</button><div class="kn"><span class="m">second tone, above the first (waves a second)</span><input type="range" id="y50hk" min="0" max="60" step="0.5" value="0"><output id="y50hko"></output></div> <button type="button" class="play" id="y50ht">now I hear two notes</button> <button type="button" class="play" id="y50hs">stop</button><div class="verdict" id="y50hd"></div></div>
   </div>
   </section><!--/gwid 50h1-->
   <section class="sayback">
@@ -193,6 +194,19 @@ const upd=()=>{ const u=+$('w50hk').value; let meet=0,near=0; for(let i=1;i<=10;
   P.redraw(); Q.redraw(); };
 chips($('w50hc'),R.map(([p,q,n])=>[n,n]),null,n=>{ const [p,q]=R.find(z=>z[2]===n); $('w50hk').value=Math.round(200*p/q); upd(); });
 $('w50hk').oninput=upd; $('w50hp').onclick=()=>tone([200,+$('w50hk').value],1.8); upd();
+})();
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const AC=()=>{ if(!window.__lac) window.__lac=new (window.AudioContext||window.webkitAudioContext)(); return window.__lac; };
+const note=(fr,t,d,v,type)=>{ const a=AC(), o=a.createOscillator(), g=a.createGain(); o.type=type||'triangle'; o.frequency.value=fr; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v||0.16,t+0.015); g.gain.exponentialRampToValueAtTime(0.0008,t+Math.max(0.05,d)); o.connect(g).connect(a.destination); o.start(t); o.stop(t+d+0.05); };
+const tone=(freqs,dur,gap)=>{ const t0=AC().currentTime+0.04; freqs.forEach((fr,i)=>note(fr,t0+(gap||0)*i,dur,0.17/Math.max(1,gap?1:freqs.length))); };
+const gcd=(a,b)=>{ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; };
+const chips=(host,names,cur,fn)=>{ names.forEach(([k,t])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; if(k===cur) b.className='on'; b.onclick=()=>{ [...host.children].forEach(z=>z.classList.toggle('on',z===b)); fn(k); }; host.appendChild(b); }); };
+const xy=(i,n)=>{ const a=Math.PI/2-i*2*Math.PI/(n||12); return [Math.cos(a),Math.sin(a)]; };
+let o1=null,o2=null,g=null; const stop=()=>{ if(o1){ try{o1.stop();o2.stop();}catch(e){} o1=o2=null; } };
+$('y50hp').onclick=()=>{ stop(); const a=AC(); g=a.createGain(); g.gain.value=0.12; g.connect(a.destination); o1=a.createOscillator(); o2=a.createOscillator(); o1.frequency.value=330; o2.frequency.value=330+(+$('y50hk').value); o1.connect(g); o2.connect(g); o1.start(); o2.start(); $('y50hd').textContent='One note. Now slide.'; };
+$('y50hk').oninput=()=>{ const d=+$('y50hk').value; $('y50hko').textContent=f(d,1); if(o2) o2.frequency.setTargetAtTime(330+d,AC().currentTime,0.02); };
+$('y50hs').onclick=stop; $('y50hko').textContent='0';
+$('y50ht').onclick=()=>{ const d=+$('y50hk').value; $('y50hd').textContent='You placed the cut at '+f(d,1)+' waves a second apart, a ratio of '+f((330+d)/330,3)+'. Below about 15 most ears hear one note that beats. Then comes roughness, and only past it two notes (37d3). The slide had no step in it anywhere. The cut between one and two is made by the ear, and another listener will place it elsewhere.'; };
 })();
 </script><!--/gwjs 50h1-->
 <script>

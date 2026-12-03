@@ -68,7 +68,8 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <!--gwid 50y1--><section class="pic gwid">
     <div class="eyebrow">The picture · k hits spread round a ring of n, turned, and heard as notes</div>
     <div class="panels">
-    <div class="panel"><canvas id="w50yv"></canvas><div class="kn"><span class="m">n places</span><input type="range" id="w50yn" min="2" max="16" step="1" value="8"><output id="w50yno"></output></div><div class="kn"><span class="m">k hits</span><input type="range" id="w50yk" min="1" max="16" step="1" value="3"><output id="w50yko"></output></div><div class="kn"><span class="m">turn</span><input type="range" id="w50yr" min="0" max="15" step="1" value="0"><output id="w50yro"></output></div><button type="button" class="play" id="w50yp">▶ play two rounds as a rhythm</button><button type="button" class="play" id="w50yq">▶ play the same ring as notes</button><div class="cap">The places of a bar on a ring. Ember: k hits set as evenly as n allows, each at the floor of i × n / k, then turned. Turning changes where the bar starts and keeps the steps, read round. With n = 12 the ring is the clock of twelve, and the hits are notes: try 7 in 12, then 5 in 12.</div><div class="verdict" id="w50yd"></div></div>
+    <div class="panel"><div class="lbl">The picture</div><canvas id="w50yv"></canvas><div class="kn"><span class="m">n places</span><input type="range" id="w50yn" min="2" max="16" step="1" value="8"><output id="w50yno"></output></div><div class="kn"><span class="m">k hits</span><input type="range" id="w50yk" min="1" max="16" step="1" value="3"><output id="w50yko"></output></div><div class="kn"><span class="m">turn</span><input type="range" id="w50yr" min="0" max="15" step="1" value="0"><output id="w50yro"></output></div><button type="button" class="play" id="w50yp">▶ play two rounds as a rhythm</button><button type="button" class="play" id="w50yq">▶ play the same ring as notes</button><div class="cap">The places of a bar on a ring. Ember: k hits set as evenly as n allows, each at the floor of i × n / k, then turned. Turning changes where the bar starts and keeps the steps, read round. With n = 12 the ring is the clock of twelve, and the hits are notes: try 7 in 12, then 5 in 12.</div><div class="verdict" id="w50yd"></div></div>
+    <div class="panel yourturn"><div class="lbl">Your turn</div><div class="ytlead" style="font-size:.95rem;line-height:1.45">This ring of eight has three hits and no first place. Play it, then choose where “one” falls. Every choice is a different rhythm.</div><button type="button" class="play" id="y50yp">▶ play the ring, with no place marked</button><div class="chips" id="y50yc"></div><div class="verdict" id="y50yd"></div></div>
   </div>
   </section><!--/gwid 50y1-->
   <section class="sayback">
@@ -97,7 +98,8 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <!--gwid 50y2--><section class="pic gwid">
     <div class="eyebrow">The picture · two counts, or three, and where they meet</div>
     <div class="panels">
-    <div class="panel"><canvas id="w50mv"></canvas><div class="kn"><span class="m">p</span><input type="range" id="w50mp" min="2" max="9" step="1" value="3"><output id="w50mpo"></output></div><div class="kn"><span class="m">q</span><input type="range" id="w50mq" min="2" max="9" step="1" value="4"><output id="w50mqo"></output></div><div class="kn"><span class="m">third count (0 = none)</span><input type="range" id="w50mr" min="0" max="9" step="1" value="0"><output id="w50mro"></output></div><button type="button" class="play" id="w50mpl">▶ play until they meet, twice</button><div class="cap">Teal: a hit every p places. Ember: every q. Gold: a third count, if you add one. The shaded stretch is the flag held open: from the start to where every count falls together again (the dashed line). Places where only one count hits are the pull between them.</div><div class="verdict" id="w50md"></div></div>
+    <div class="panel"><div class="lbl">The picture</div><canvas id="w50mv"></canvas><div class="kn"><span class="m">p</span><input type="range" id="w50mp" min="2" max="9" step="1" value="3"><output id="w50mpo"></output></div><div class="kn"><span class="m">q</span><input type="range" id="w50mq" min="2" max="9" step="1" value="4"><output id="w50mqo"></output></div><div class="kn"><span class="m">third count (0 = none)</span><input type="range" id="w50mr" min="0" max="9" step="1" value="0"><output id="w50mro"></output></div><button type="button" class="play" id="w50mpl">▶ play until they meet, twice</button><div class="cap">Teal: a hit every p places. Ember: every q. Gold: a third count, if you add one. The shaded stretch is the flag held open: from the start to where every count falls together again (the dashed line). Places where only one count hits are the pull between them.</div><div class="verdict" id="w50md"></div></div>
+    <div class="panel yourturn"><div class="lbl">Your turn</div><div class="ytlead" style="font-size:.95rem;line-height:1.45">Two counts run together, three against two. Tap each time they fall on the same place. That place is the close.</div><button type="button" class="play" id="y50zp">▶ start the two counts</button> <button type="button" class="play" id="y50zt">tap</button><div class="verdict" id="y50zd"></div></div>
   </div>
   </section><!--/gwid 50y2-->
   <section class="sayback">
@@ -179,6 +181,20 @@ const upd=()=>{ const {p,q,r,cs,L}=C(); $('w50mpo').textContent=p; $('w50mqo').t
 ['p','q','r'].forEach(k=>$('w50m'+k).oninput=upd);
 $('w50mpl').onclick=()=>{ const {p,q,r,L}=C(), dt=0.13, t0=AC().currentTime+0.05, n=Math.min(L*2,72); for(let i=0;i<=n;i++){ [[p,523.25],[q,392],[r,293.66]].forEach(([c,fr])=>{ if(c<2||i%c) return; note(fr,t0+i*dt,0.09,0.15); }); if(i%L===0) note(1046.5,t0+i*dt,0.12,0.06,'square'); } }; upd();
 })();
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const AC=()=>{ if(!window.__lac) window.__lac=new (window.AudioContext||window.webkitAudioContext)(); return window.__lac; };
+const note=(fr,t,d,v,type)=>{ const a=AC(), o=a.createOscillator(), g=a.createGain(); o.type=type||'triangle'; o.frequency.value=fr; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v||0.16,t+0.015); g.gain.exponentialRampToValueAtTime(0.0008,t+Math.max(0.05,d)); o.connect(g).connect(a.destination); o.start(t); o.stop(t+d+0.05); };
+const tone=(freqs,dur,gap)=>{ const t0=AC().currentTime+0.04; freqs.forEach((fr,i)=>note(fr,t0+(gap||0)*i,dur,0.17/Math.max(1,gap?1:freqs.length))); };
+const gcd=(a,b)=>{ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; };
+const chips=(host,names,cur,fn)=>{ names.forEach(([k,t])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; if(k===cur) b.className='on'; b.onclick=()=>{ [...host.children].forEach(z=>z.classList.toggle('on',z===b)); fn(k); }; host.appendChild(b); }); };
+const xy=(i,n)=>{ const a=Math.PI/2-i*2*Math.PI/(n||12); return [Math.cos(a),Math.sin(a)]; };
+let t0=0, taps=[], live=false; const U=0.22, CY=6, N=5;
+$('y50zp').onclick=()=>{ const a=AC(); t0=a.currentTime+0.3; taps=[]; live=true; for(let i=0;i<CY*N;i++){ if(i%2===0) note(880,t0+i*U,0.06,0.09,'square'); if(i%3===0) note(330,t0+i*U,0.09,0.14); } $('y50zd').textContent='Listen, then tap where they meet.'; setTimeout(done,(CY*N*U+0.8)*1000); };
+$('y50zt').onclick=()=>{ if(live) taps.push(AC().currentTime); };
+const done=()=>{ if(!live) return; live=false; if(!taps.length){ $('y50zd').textContent='No taps. Start the counts and try again.'; return; }
+  let hit=0, off=0; taps.forEach(t=>{ const x=(t-t0)/(CY*U), e=(x-Math.round(x))*CY*U; if(Math.abs(e)<0.13) hit++; else off++; });
+  $('y50zd').textContent='They met '+N+' times, every '+CY+' places: the least number that both 2 and 3 divide. You tapped '+taps.length+' times: '+hit+' on a meeting, '+off+' elsewhere. '+(hit>=3&&off<=1?'You held the flag and closed it yourself, on the cut.':'Between meetings the flag is open. Try again, and wait for the place where both sound at once.'); };
+})();
 </script><!--/gwjs 50y2-->
 <!--gwjs 50y1--><script>
 (function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
@@ -201,6 +217,19 @@ const upd=()=>{ const [n,k,r,h]=hits(); $('w50yr').max=n-1; $('w50yno').textCont
 ['n','k','r'].forEach(q=>$('w50y'+q).oninput=upd);
 $('w50yp').onclick=()=>{ const [n,k,r,h]=hits(), dt=0.16, t0=AC().currentTime+0.05; for(let rr=0;rr<2;rr++) for(let i=0;i<n;i++){ const on=h.includes(i); note(on?660:330,t0+(rr*n+i)*dt,0.08,on?0.2:0.04,'sine'); } };
 $('w50yq').onclick=()=>{ const [n,k,r,h]=hits(); tone(h.concat([n]).map(i=>261.63*Math.pow(2,i/n)),0.4,0.28); }; upd();
+})();
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const AC=()=>{ if(!window.__lac) window.__lac=new (window.AudioContext||window.webkitAudioContext)(); return window.__lac; };
+const note=(fr,t,d,v,type)=>{ const a=AC(), o=a.createOscillator(), g=a.createGain(); o.type=type||'triangle'; o.frequency.value=fr; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v||0.16,t+0.015); g.gain.exponentialRampToValueAtTime(0.0008,t+Math.max(0.05,d)); o.connect(g).connect(a.destination); o.start(t); o.stop(t+d+0.05); };
+const tone=(freqs,dur,gap)=>{ const t0=AC().currentTime+0.04; freqs.forEach((fr,i)=>note(fr,t0+(gap||0)*i,dur,0.17/Math.max(1,gap?1:freqs.length))); };
+const gcd=(a,b)=>{ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; };
+const chips=(host,names,cur,fn)=>{ names.forEach(([k,t])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; if(k===cur) b.className='on'; b.onclick=()=>{ [...host.children].forEach(z=>z.classList.toggle('on',z===b)); fn(k); }; host.appendChild(b); }); };
+const xy=(i,n)=>{ const a=Math.PI/2-i*2*Math.PI/(n||12); return [Math.cos(a),Math.sin(a)]; };
+const RING=[1,0,0,1,0,0,1,0]; let off=Math.floor(Math.random()*8);
+const run=(acc)=>{ const a=AC(), t0=a.currentTime+0.06, B=0.2; for(let r=0;r<4;r++) for(let i=0;i<8;i++){ const k=(i+off)%8; if(RING[k]) note(660,t0+(r*8+i)*B,0.07,0.14,'square'); if(acc!==null&&k===acc) note(165,t0+(r*8+i)*B,0.12,0.2); } };
+$('y50yp').onclick=()=>{ off=Math.floor(Math.random()*8); run(null); $('y50yd').textContent='Where is “one”?'; };
+for(let k=0;k<8;k++){ const b=document.createElement('button'); b.type='button'; b.textContent='place '+k; b.onclick=()=>{ const pat=[]; for(let i=0;i<8;i++) pat.push(RING[(k+i)%8]?'x':'.'); run(k);
+  $('y50yd').textContent='With “one” at ring place '+k+' the bar reads '+pat.join(' ')+'. '+(RING[k]?'It starts on a hit.':'It starts on a silence, and the hits fall off the beat.')+' The low note now marks your cut. The ring did not choose it. You did, and the same hits became this rhythm.'; }; $('y50yc').appendChild(b); }
 })();
 </script><!--/gwjs 50y1-->
 <script src="tray.js"></script>

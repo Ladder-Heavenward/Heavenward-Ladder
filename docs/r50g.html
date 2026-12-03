@@ -88,7 +88,8 @@ h \mapsto -h \pmod{12} @@ a flip of the plane, 20c
   <!--gwid 50g2--><section class="pic gwid">
     <div class="eyebrow">The picture · pick three hours, read the gaps, flip and slide them</div>
     <div class="panels">
-    <div class="panel"><div class="chips" id="w50gc"></div><canvas id="w50gv"></canvas><div class="kn"><span class="m">first</span><input type="range" id="w50ga" min="0" max="11" step="1" value="0"><output id="w50gao"></output></div><div class="kn"><span class="m">second</span><input type="range" id="w50gb" min="0" max="11" step="1" value="4"><output id="w50gbo"></output></div><div class="kn"><span class="m">third</span><input type="range" id="w50gc2" min="0" max="11" step="1" value="7"><output id="w50gc2o"></output></div><button type="button" class="play" id="w50gp">▶ play the chord, then its mirror</button><div class="cap">Ember: the three hours you pick, with the gaps between them read round the clock. Teal, dashed: its mirror through the first hour, which keeps every gap and turns their order round. The buttons slide the chord one hour, or replace it by its mirror.</div><div class="verdict" id="w50gd"></div></div>
+    <div class="panel"><div class="lbl">The picture</div><div class="chips" id="w50gc"></div><canvas id="w50gv"></canvas><div class="kn"><span class="m">first</span><input type="range" id="w50ga" min="0" max="11" step="1" value="0"><output id="w50gao"></output></div><div class="kn"><span class="m">second</span><input type="range" id="w50gb" min="0" max="11" step="1" value="4"><output id="w50gbo"></output></div><div class="kn"><span class="m">third</span><input type="range" id="w50gc2" min="0" max="11" step="1" value="7"><output id="w50gc2o"></output></div><button type="button" class="play" id="w50gp">▶ play the chord, then its mirror</button><div class="cap">Ember: the three hours you pick, with the gaps between them read round the clock. Teal, dashed: its mirror through the first hour, which keeps every gap and turns their order round. The buttons slide the chord one hour, or replace it by its mirror.</div><div class="verdict" id="w50gd"></div></div>
+    <div class="panel yourturn"><div class="lbl">Your turn</div><div class="ytlead" style="font-size:.95rem;line-height:1.45">Three notes in turn are a tune. Shorten the wait between them, and say when your ear stops cutting them apart and hears one chord.</div><div class="kn"><span class="m">wait between notes (thousandths of a second)</span><input type="range" id="y50gg" min="5" max="400" step="5" value="300"><output id="y50ggo"></output></div><button type="button" class="play" id="y50gp">▶ play 0, 4, 7 in turn</button><div class="chips" id="y50gc"></div><div class="verdict" id="y50gd"></div></div>
   </div>
   </section><!--/gwid 50g2-->
   <section class="sayback">
@@ -171,6 +172,21 @@ chips($('w50gc'),[['slide','slide up one hour'],['flip','take the mirror']],null
   K.forEach((q,i)=>$(q).value=n[i]); [...$('w50gc').children].forEach(z=>z.classList.remove('on')); upd(); });
 K.forEach(k=>$(k).oninput=upd);
 $('w50gp').onclick=()=>{ const h=H(), m=mir(h), t0=AC().currentTime+0.05; h.forEach(i=>note(261.63*Math.pow(2,i/12),t0,1.4,0.12)); m.forEach(i=>note(261.63*Math.pow(2,i/12),t0+1.6,1.4,0.12)); }; upd();
+})();
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const AC=()=>{ if(!window.__lac) window.__lac=new (window.AudioContext||window.webkitAudioContext)(); return window.__lac; };
+const note=(fr,t,d,v,type)=>{ const a=AC(), o=a.createOscillator(), g=a.createGain(); o.type=type||'triangle'; o.frequency.value=fr; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v||0.16,t+0.015); g.gain.exponentialRampToValueAtTime(0.0008,t+Math.max(0.05,d)); o.connect(g).connect(a.destination); o.start(t); o.stop(t+d+0.05); };
+const tone=(freqs,dur,gap)=>{ const t0=AC().currentTime+0.04; freqs.forEach((fr,i)=>note(fr,t0+(gap||0)*i,dur,0.17/Math.max(1,gap?1:freqs.length))); };
+const gcd=(a,b)=>{ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; };
+const chips=(host,names,cur,fn)=>{ names.forEach(([k,t])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; if(k===cur) b.className='on'; b.onclick=()=>{ [...host.children].forEach(z=>z.classList.toggle('on',z===b)); fn(k); }; host.appendChild(b); }); };
+const xy=(i,n)=>{ const a=Math.PI/2-i*2*Math.PI/(n||12); return [Math.cos(a),Math.sin(a)]; };
+let lastTune=null, firstChord=null;
+$('y50gg').oninput=()=>{ $('y50ggo').textContent=$('y50gg').value; }; $('y50ggo').textContent=$('y50gg').value;
+$('y50gp').onclick=()=>{ const g=+$('y50gg').value/1000, t0=AC().currentTime+0.05; [0,4,7].forEach((h,i)=>note(261.63*Math.pow(2,h/12),t0+i*g,1.0,0.15)); };
+['a tune: three notes','one chord'].forEach((t,i)=>{ const b=document.createElement('button'); b.type='button'; b.textContent='I hear '+t; b.onclick=()=>{ const g=+$('y50gg').value; if(i===0) lastTune=lastTune===null?g:Math.min(lastTune,g); else firstChord=firstChord===null?g:Math.max(firstChord,g);
+  let v=(lastTune!==null?'A tune down to '+lastTune+'. ':'')+(firstChord!==null?'A chord from '+firstChord+' and under. ':'');
+  if(lastTune!==null&&firstChord!==null) v+='Somewhere between '+Math.min(lastTune,firstChord)+' and '+Math.max(lastTune,firstChord)+' thousandths of a second you stopped placing cuts. The sound has the same three starts at every speed. The cut between a run and a set was yours.';
+  $('y50gd').textContent=v; }; $('y50gc').appendChild(b); });
 })();
 </script><!--/gwjs 50g2-->
 <script>
