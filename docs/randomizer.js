@@ -2287,7 +2287,7 @@ const R=Math.random, rn=n=>Math.floor(R()*n), pk=a=>a[rn(a.length)], sh=a=>{ a=a
 const ri=(a,b)=>a+rn(b-a+1), M='−';
 const card=(k,o)=>Object.assign({index:'g:'+k.id+'['+o.ix+']'+(o.links&&o.links.length?'.'+o.links.join('+'):''), a3:['g.'+k.id+'['+o.ix+']',(o.links&&o.links.length?o.links.join('+'):k.step),'–'], step:k.step, steps:k.steps||[k.step], lines:[], kind:'graph'},o);
 const four=(right,c)=>{ let ws=uniq(right,c).slice(0,3); if(ws.length<3&&typeof right==='string') ws=LNEAR(right,ws,3); return ws.length<3?null:sh([right,...ws]); };
-const half=v=>{ if(Number.isInteger(v)) return sg(v); const t=Math.round(v*6); return frac(t,6); };
+const half=v=>{ if(Number.isInteger(v)) return sg(v); for(const q of [2,3,4,6,8,12]){ const t=Math.round(v*q); if(Math.abs(v*q-t)<1e-9) return frac(t,q); } const t=Math.round(v*6); return frac(t,6); }; /* exact over 2,3,4,6,8,12: a quarter once rounded to sixths (−7/4 read as −5/3) */
 const P=(x,y)=>'('+half(x)+', '+half(y)+')';
 const near=(a,b)=>Math.abs(a-b)<1e-9, isNice=v=>near(v*2,Math.round(v*2));
 
