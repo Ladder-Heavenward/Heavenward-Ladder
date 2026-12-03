@@ -15961,7 +15961,7 @@ NL('32f.spread',['32f'],'the spread-product technique',(p,nm)=>'a signal has wid
 NL('32g.alias',['32g'],'the same-samples technique',(p,nm)=>'a turning of frequency '+nm+' is sampled at the rate '+p.r+'; what frequency between −'+p.r/2+' and '+p.r/2+' is read?',(v,p)=>{ const f=W(v); if(f===null) return null; let g=md(f,p.r); if(g>p.r/2) g-=p.r; return g; },
   (v,p)=>{ const f=W(v); return f===null?[]:[['the frequency is read on the clock of the rate but not brought below half of it',md(f,p.r)]]; },(a,o,p)=>'frequency read at the rate '+p.r+': '+qs(a)+' looks like '+qs(o),()=>({r:pick([6,8,10,12])}));
 NL('32h.square',['32h'],'the square-recipe technique',(p,nm)=>'take the speed '+nm+'; give the coefficient of sin('+nm+'x) in the square wave, as a multiple of 4/π',v=>{ const n=W(v); return n!==null&&n>=1&&n<=30?(n%2?Q(1,n):Q(0)):null; },
-  v=>{ const n=W(v); return n===null||n<1?[]:[['the coefficients are taken to fall like 1/n²',n%2?Q(1,n*n):null],['the even speeds are kept too',Q(1,n)]]; },(a,o)=>'square-wave coefficient of sin '+qs(a)+'x: (4/π) · '+qs(o));
+  v=>{ const n=W(v); return n===null||n<1?[]:[['the coefficients are taken to fall like 1/n²',n%2?Q(1,n*n):null],['the even speeds are kept too',Q(1,n)]]; },(a,o)=>'square-wave coefficient of sin '+qs(a)+'x: (4/π) · '+qs(o)+', a multiple '+qs(o)+' of 4/π' /* learner read 2026-12-03 (45comp #76): the line says the multiple is what goes on */);
 LK({id:'32h.slope',from:'num',to:'cx',steps:()=>['32h'],make:()=>({n:ri(1,4)}),say:(p,nm)=>'a wave f has c'+p.n+'(f) = '+nm+'; find c'+p.n+'(f′), the coefficient of its slope',act:(s,p)=>cx(Q(0),qm(Q(p.n),s.v)),cite:()=>'the corner-and-jump technique',
   slips:(s,p)=>[{why:'the i is left off',k:'cx',re:qm(Q(p.n),s.v),im:Q(0)},{why:'the coefficient is divided by i'+(p.n===1?'':p.n)+' instead of multiplied',k:'cx',re:Q(0),im:qn(qm(s.v,Q(1,p.n)))}],line:(o,p,nm,nx,s)=>'slope coefficient c'+p.n+'(f′) = i · '+p.n+' · '+par(s.v)+' = '+cxs(o)});
 const ipow=k=>[[1,0],[0,1],[-1,0],[0,-1]][md(k,4)];
@@ -17749,7 +17749,7 @@ TW('1f.turned','one-way rewrites in turned-about places','a technique licensed o
   (n,o)=>o);
 T('1f.grow','growing a statement','with P in hand, you want P wrapped in '+HN+' pairs of nots: how many times is the not-not technique read toward the wrapped side?',n=>WH(n,1,9),
   [['each not is taken as one reading',n=>2*W(n)],['one reading is taken to wrap them all',n=>W(n)>1?1:null],['the outer pair is taken as free',n=>W(n)-1]],
-  (n,o)=>'one reading for each pair: '+qs(o));
+  (n,o)=>'P wrapped in '+qs(n)+' pair'+(W(n)===1?'':'s')+' of nots takes one not-not reading for each pair: '+qs(o) /* learner read 2026-12-03 (45k #25): the check line names its input */);
 T('1f.noAisB','no A is B, every A is not B','no A is B, and '+HN+' things are A: how many of them, at least, are not B?',n=>WH(n,1,20),
   [['no A is B is read as saying nothing of these',()=>0],['one is taken as the example',n=>W(n)>1?1:null],['one is taken to slip',n=>W(n)-1]],
   (n,o)=>'no A is B, and '+qs(n)+' things are A: every A is not B, so '+qs(o)+' are not B');
@@ -19503,8 +19503,8 @@ SEEDS.push({id:'10f.bkroots',step:'10f',kind:'rf',label:'roots far out',make(){ 
   else if(f==='c') v={k:'rf',f,m:pk([3,5,6,7,8,10,11,12])}; else if(f==='d') v={k:'rf',f,m:pk([9,16,25])}; else { const a=pk([2,3,4,5]); v={k:'rf',f,a,b:pk([2,3,4,5,6,7].filter(x=>x!==a)),c:rnd(9)-4}; }
   return {val:v,ix:f+':'+[v.m,v.a,v.b,v.c].filter(x=>x!==undefined).join(',')}; }});
 const rfLim=v=>v.f==='a'?Q(v.m,2):v.f==='b'?Q(v.b,2*v.a):v.f==='c'?Q(0):v.f==='d'?Q(v.m,2):Q(v.a,v.b);
-NL({id:'10f.partner',from:'rf',to:'num',steps:()=>['10f'],say:()=>'find the real that the function heads to as x heads far out',act:v=>num(rfLim(v)),
-  cite:v=>v&&v.f==='e'?'the leading-terms technique':'the partner technique',
+NL({id:'10f.partner',from:'rf',to:'num',steps:()=>['10f'],say:()=>'find the real that the function heads to as x heads far out',act:v=>Object.assign(num(rfLim(v)),{rf:v.f}),
+  cite:v=>v&&(v.f==='e'||v.rf==='e')?'the leading-terms technique':'the partner technique', /* learner read 2026-12-03 (45a #46): cite gets the output, so the output carries the function's form */
   slips:v=>{ const W={a:[[Q(v.m),'the partner’s bottom is taken as 1, not 2'],[Q(0),'the two big terms are taken to cancel']],b:[[Q(v.b,v.a),'the partner’s bottom is taken as a, not 2a'],[Q(v.b),'the bottom is left out']],
       c:[[Q(v.m,2),'the top is taken to grow like x'],[Q(v.m),'the partner is left out']],d:[[Q(0),'the bracket alone is taken'],[Q(v.m),'the partner’s bottom is taken as 1']],e:[[Q(v.a*v.a,v.b),'the root is not taken out of a²'],[Q(1,v.b),'the 1 under the root is kept instead of the x²'],[Q(v.a),'the bottom’s b is left out']]}[v.f];
     return W.map(([x,why])=>({k:'num',v:x,why})); },
@@ -26226,7 +26226,7 @@ const rt=S=>CH.qsqrt?CH.qsqrt(Q(S.m2,S.m1)):null;
 const vol=ch=>{ const V=x0(ch); if(V===undefined) return null; const a=has(ch,L,'more'); return V+(a?a.p.d:0); };
 map(L,[
  ['more',{u:'minutes',out:'minutes',st:'5j',cite:MQ.cite,mk:()=>({d:pick([1,2,5])}),
-   ask:(S,p)=>'it is to lose '+p.d+' litre'+(p.d>1?'s':'')+' more: how many minutes then?',
+   ask:(S,p)=>'it is to lose '+p.d+' litre'+(p.d>1?'s':'')+' more: how many minutes in all, from the start?', /* learner read 2026-12-03: as 36·chem.photons, so only the extra litres are not timed alone */
    f:(v,S,p)=>qa(v,qm(cq(S.c[1]),R(p.d))),ex:(V,S,p)=>V+' + '+qs(cq(S.c[1]))+' · '+p.d,ln:'minutes for the larger loss',
    w:[['the litres are added as minutes',(S,p)=>'add the '+p.d+' litres to the minutes',(v,S,p)=>add(v,p.d)],
       ['only the extra litres are timed',(S,p)=>'time the '+p.d+' litres alone',(v,S,p)=>qm(cq(S.c[1]),R(p.d))]]}],
@@ -26408,7 +26408,7 @@ Z(L,G(X({u:'terahertz',k:'above',ask:(S,p)=>'the sensor reads up to '+p.K+' tera
 { const L='36·chem.photons', BB2='the bond-breaking technique';
 map(L,[
  ['longer',{u:'moles of photons',out:'moles of photons',st:'5j',cite:MQ.cite,mk:()=>({d:pick([5,10])}),
-   ask:(S,p)=>'the lamp stays on '+p.d+' minutes more: how many moles of photons are taken in then?',
+   ask:(S,p)=>'the lamp stays on '+p.d+' minutes more: how many moles of photons are taken in by then, from the start?' /* learner read 2026-12-03 (45c #44): “then” read as the extra minutes alone, which is a listed slip */,
    f:(v,S,p)=>qa(v,qm(cq(S.c[1]),R(p.d))),ex:(V,S,p)=>V+' + '+qs(cq(S.c[1]))+' · '+p.d,ln:'photons taken in',
    w:[['the minutes are added as moles',(S,p)=>'add the '+p.d+' minutes as moles',(v,S,p)=>add(v,p.d)],
       ['only the extra minutes are counted',(S,p)=>'take the photons of the '+p.d+' minutes alone',(v,S,p)=>qm(cq(S.c[1]),R(p.d))]]}],
