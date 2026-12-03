@@ -13479,7 +13479,7 @@ const pd2=m=>!qe(m[0][1],m[1][0])?null:m[0][0].p<=0?'not positive definite: corn
 ML({id:'31e.corners',to:'word',steps:()=>['31e'],say:(p,nm)=>'by its corner determinants, is the form of '+nm+' positive definite?',act:s=>{ const w=pd2(s.m); return w?word(w):null; },cite:()=>'the form-test technique',
   slips:s=>{ const R=pd2(s.m); if(!R) return []; return [{why:'only the middle entries are checked for being positive',k:'word',s:s.m[0][0].p>0&&s.m[1][1].p>0?'positive definite':R},{why:'the last corner, the whole determinant, is skipped',k:'word',s:s.m[0][0].p>0?'positive definite':R}].filter(w=>w.s!==R); },
   line:(o,p,nm)=>'the form of '+nm+': '+o.s});
-ML({id:'31d.symprod',to:'word',steps:()=>['31d','27g'],make:()=>{ const a=ri(-3,3), b=nz(-2,2), c=ri(-3,3); return {_b:[[a,b],[b,c]]}; },say:(p,nm)=>'with B = '+KIND.mat.show({m:mm(p._b)})+', say whether '+nm+'B is symmetric',
+ML({id:'31d.symprod',to:'word',steps:()=>['31d','27g'],make:()=>{ const a=ri(-3,3), b=nz(-2,2), c=ri(-3,3); return {_b:[[a,b],[b,c]]}; },say:(p,nm)=>'with M = '+KIND.mat.show({m:mm(p._b)})+', say whether '+nm+'M is symmetric' /* M, a letter no chain result takes: B clashed with a grid named B (50h learner read) */,
   act:(s,p)=>{ if(!qe(s.m[0][1],s.m[1][0])) return null; const B=mm(p._b), AB=gmul(s.m,B); return word(qe(AB[0][1],AB[1][0])?'symmetric':'not symmetric'); },cite:()=>'the side-turn technique',
   slips:(s,p)=>{ const B=mm(p._b), AB=gmul(s.m,B), sy=qe(AB[0][1],AB[1][0]); return sy?[{why:'(AB)ᵀ is taken as AᵀBᵀ, the wrong order, and a mismatch is expected',k:'word',s:'not symmetric'}]:[{why:'a product of symmetric grids is taken to be symmetric',k:'word',s:'symmetric'}]; },
   line:(o,p,nm)=>nm+' times '+KIND.mat.show({m:mm(p._b)})+': '+o.s});
