@@ -17450,7 +17450,7 @@ TW('27h.misses','the misses-none technique',p=>p.k+' vectors, none of them 0, in
   (n,o)=>'by the misses-none technique: '+o,()=>({k:ri(2,9)}));
 TW('27h.twoslot','the two-slot grid technique','G = ['+HN+' 0; 0 1] and the new basis has columns Q = [1 1; 0 1]: find QᵀGQ',n=>gr([[n,n],[n,qa(n,Q(1))]]),
   [['QGQᵀ is taken',n=>gr([[qa(n,Q(1)),1],[1,1]])],['Q is not turned on its side',n=>gr([[n,qa(n,Q(1))],[0,1]])],['G is left as it is',n=>gr([[n,0],[0,1]])]],
-  (n,o)=>'QᵀGQ = '+o);
+  (n,o)=>'with G = ['+qs(n)+' 0; 0 1] and Q = [1 1; 0 1], QᵀGQ = '+o /* learner read 2026-12-03 (43k #77): the line named no G and no Q */);
 TW('27l.lowest','the same-lowest-form technique','the rows (1, '+HN+') and (2, 2 · '+HN+'): find the lowest form',n=>'(1, '+qs(n)+'), (0, 0)',
   [['the second row is kept',n=>'(1, '+qs(n)+'), (2, '+qs(qm(F(2),n))+')'],['the first entry is cleared instead',n=>qz(n)?'(1, 1), (0, 0)':'(0, '+qs(n)+'), (0, 0)'],['the rows are taken as free',()=> '(1, 0), (0, 1)']],
   (n,o)=>'take 2 times row 1 from row 2: '+o);
@@ -31825,7 +31825,7 @@ if(W2){ const {X,own,LAWS,at,qq,num:wn}=W2;
       f:(S,p,q)=>qm(qa(q.v,Q(-1)),qi(qm(p.k,p.k))),ex:(S,p,q)=>'('+par(q.v)+' − 1)/'+p.K+'²',w:[null,null],
       xs:(S,p,q)=>[N('the length is not squared',qm(qa(q.v,Q(-1)),qi(p.k))),N('k is used, not k − 1',qm(q.v,qi(qm(p.k,p.k)))),N('the fraction is turned over',qm(qm(p.k,p.k),qi(qa(q.v,Q(-1)))))]},own('43·eng','the critical-size technique')))]);
   lw('34·chem.carbon','extra carbon in the air',()=>({c:[0,12],story:'The air over '+at()+' takes on E(y) = 12y gigatonnes of extra carbon in y years.',f:'E',x:'y',xu:'years',yu:'gigatonnes',rate:'a year',area:null,pts:[1,2,3,5]}),
-    [C('frac',X({u:'yu',k:Q(1,12),ask:()=>'the surface sea sinks 1/50 a year and the deep returns 1/500: how much stays in the air?',ln:()=>'stays in the air',
+    [C('frac',X({u:'yu',k:Q(1,12),ask:()=>'air and surface sea hold equal extra; the surface sinks 1/50 a year and the deep returns 1/500: how much stays in the air?' /* learner read 2026-12-03 (43o #63): the ask left out that air and surface sea hold equal extra, so 1/12 could not be reached */,ln:()=>'stays in the air',
       w:['the share that leaves is given','the carbon is divided by the share'],xs:(S,p,q)=>[N('the deep is left out, half stays',qm(q.v,Q(1,2)))]},own('34·chem','the box-balance technique')))]);
   lw('34·phys2.spin','a swirl drawn in',()=>({c:[1,1],story:'A dust swirl at '+at()+' spins v(w) = w + 1 m/s in a wind of w m/s.',f:'v',x:'w',xu:'metres a second of wind',yu:'metres a second',rate:'a metre a second',area:null,pts:[1,2,3,5]}),
     [C('times',X({u:'yu',k:()=>pick([2,3,4,5]),ask:(S,p)=>'it is drawn in to 1/'+p.K+' of its radius: how fast does it spin?',ln:()=>'new speed, rv kept',
