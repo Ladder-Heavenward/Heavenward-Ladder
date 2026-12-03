@@ -10426,7 +10426,7 @@ const WB39=[
   ['Does the threshold make the reading exact?','no: it makes the error rate known, not zero',['yes','yes, without noise and with it','no: it makes it worse'],'Threshold-reading technique.'],
   ['Is P(Z > 12) = 2 P(Z > 6)?','no: the tail falls far faster than in proportion',['yes','yes, roughly','no: it is half'],'The bell tail.'],
   ['Read against ½, what does the first turning of the sign wave give back?','every 1 and every 0 of the wave',['only the 1s','nothing','every other bit'],'First-turning technique.'],
-  ['A level has margin d under bell noise of spread σ. When is it misread?','with the chance that the bell lies more than d/σ spreads to one side',['always','never','with chance d/σ'],'Threshold-reading technique.'],
+  ['A level has margin d under bell noise of spread width σ. When is it misread?','with the chance that the bell lies more than d/σ spread widths to one side',['always','never','with chance d/σ'],'Threshold-reading technique.'],
   ['Which speeds does the sign wave’s recipe hold, past the constant ½?','the odd speeds alone, each over its speed, with signs taking turns',['every speed','the even speeds alone','the first speed alone'],'Sign-wave technique.']];
 QP.push({id:'39b.square',step:'39b',label:'the wave that is only 1 or 0',open:()=>measured('39b'),make(){ return writtenQ('39b.square',WB39); }},
   );
