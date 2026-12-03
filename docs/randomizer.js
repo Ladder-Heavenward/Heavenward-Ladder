@@ -17190,7 +17190,7 @@ T('12·comp.depth','depth walk and balanced','the depth walk of '+HN+' opening b
   (n,o)=>'up '+qs(n)+', down '+qs(n)+', up 1, down 1: the highest point is '+qs(o));
 T('13a.diff','differentiable and f′',p=>'f(x) = x²'+pm(p.k)+'x: find f′('+HN+')',(n,p)=>qa(qm(F(2),n),F(p.k)),
   [['f is given instead of f′',(n,p)=>qa(sq(n),qm(F(p.k),n))],['the k is dropped',(n,p)=>qm(F(2),n)],['x² is taken to have slope x',(n,p)=>qa(n,F(p.k))]],
-  (n,o,p)=>'f′(x) = 2x'+pm(p.k)+', so f′('+qs(n)+') = '+qs(o),k9);
+  (n,o,p)=>'for f(x) = x²'+pm(p.k)+'x, f′(x) = 2x'+pm(p.k)+', so f′('+qs(n)+') = '+qs(o),k9);
 T('13f.sides','slopes from the right and from the left',p=>'f(x) = '+p.a+'|x − '+HN+'|: find the slope from the '+(p.r?'right':'left')+' at '+HN,(n,p)=>p.r?p.a:-p.a,
   [['the other side is taken',(n,p)=>p.r?-p.a:p.a],['the corner is taken to have slope 0',()=>0],['the bars are dropped',(n,p)=>p.r?null:p.a]],
   (n,o,p)=>'from the '+(p.r?'right':'left')+', f(x) = '+(p.r?'':'−')+p.a+'(x − '+par(n)+'): slope '+qs(o),()=>({a:ri(2,6),r:pick([true,false])}));
