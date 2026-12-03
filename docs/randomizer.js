@@ -17555,7 +17555,7 @@ const xm=a=>qz(a)?'x':a.p<0?'x + '+qs(qn(a)):'x − '+qs(a);
 
 T('31a.floor','the floor-product technique',p=>'⟨f, g⟩ = '+p.a+' + ('+HN+')i: find [f, ig], the floor part of ⟨f, ig⟩ that '+'gives the i part',(n,p)=>n,
   [['the real part is given',(n,p)=>p.a],['the sign is turned',n=>qz(n)?null:qn(n)],['the two parts are added',(n,p)=>qa(n,F(p.a))]],
-  (n,o,p)=>'⟨f, g⟩ = [f, g] + i[f, ig], so [f, ig] = '+qs(o),()=>({a:ri(1,9)}));
+  (n,o,p)=>'⟨f, g⟩ = '+p.a+' + ('+qs(n)+')i = [f, g] + i[f, ig], so [f, ig] = '+qs(o),()=>({a:ri(1,9)}));
 T('31a.grid','the product-grid technique','G = [2 0; 0 '+HN+'] and f, g both read (1, 1): find ⟨f, g⟩ = y*Gx',n=>qa(n,F(2)),
   [['the entries are multiplied',n=>qm(n,F(2))],['only the last entry is read',n=>n],['G is read as its determinant',n=>qm(n,F(2))===qa(n,F(2))?null:qm(n,F(2))]],
   (n,o)=>'2 · 1 · 1 + '+par(n)+' · 1 · 1 = '+qs(o));
@@ -19444,7 +19444,7 @@ NL({id:'30d.endinside',from:'num',to:'num',steps:()=>['30d'],make:()=>({m:pk([1,
   say:(p,nm)=>'find G′('+nm+') for G(x) = ∫₀^('+(p.k===1?'x':'x'+sup(p.k))+') t · '+(p.m===1?'x':'x'+sup(p.m))+' dt',
   act:(s,p)=>{ const a=s.v; if(qz(a)||Math.abs(qf(a))>3) return null; const e=p.m+2*p.k-1; return num(qm(Q(p.m+2*p.k,2),qpow(a,e))); }, cite:()=>'the pass-through technique',
   slips:(s,p)=>{ const a=s.v, e=p.m+2*p.k-1; return [{why:'only the moving end is counted',v:qm(Q(p.k),qpow(a,e))},{why:'only the moving inside is counted',v:qm(Q(p.m,2),qpow(a,e))},{why:'G itself is found, not its slope',v:qm(Q(1,2),qpow(a,e+1))}]; },
-  line:(o,p,nm)=>'G′('+nm+') = '+qs(o.v)});
+  line:(o,p,nm)=>'for G(x) = ∫₀^('+(p.k===1?'x':'x'+sup(p.k))+') t · '+(p.m===1?'x':'x'+sup(p.m))+' dt, G′('+nm+') = '+qs(o.v)});
 /* the length of the graph y = (2/3)x^(3/2) from 0 to n */
 SEEDS.push({id:'18i.bkends',step:'18i',kind:'num',label:'ends where 1 + x is a square',make(){ const n=pk([3,8,15,24]); return {val:num(n),ix:String(n)}; }});
 NL({id:'18i.graphlen',from:'num',to:'num',steps:()=>['18i'],say:(p,nm)=>'find the length of the graph y = (2/3)x^(3/2) from x = 0 to x = '+nm,
