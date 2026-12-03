@@ -16347,7 +16347,7 @@ const pdivmod=(a,b)=>{ a=ptrim(a); b=ptrim(b); if(b.length===1&&qz(b[0])) return
 LK({id:'44c.divide',from:'fn',to:'fn',steps:()=>['44c'],poly:true,make:()=>({c:nz(-3,3)}),say:(p,nm)=>'divide the polynomial '+nm+' by x² '+(p.c<0?'− '+(-p.c):'+ '+p.c)+' and keep the remainder',
   act:(s,p)=>{ const c=toPoly(s.t); if(!c||c.length<3) return null; return {k:'fn',t:fromPoly(pdivmod(c,[Q(p.c),Q(0),Q(1)])[1])}; },cite:()=>'the top-undoable technique',
   slips:(s,p)=>{ const c=toPoly(s.t); if(!c||c.length<3) return []; return [{why:'x² is put back as +'+(p.c<0?'('+qs(Q(p.c))+')':p.c)+' instead of its negative',k:'fn',t:fromPoly(pdivmod(c,[Q(-p.c),Q(0),Q(1)])[1])}]; },line:(o,p,nm,nx)=>'remainder of '+nm+' on x² '+(p.c<0?'− '+(-p.c):'+ '+p.c)+': '+nx+'(x) = '+show(o.t)});
-const content=c=>c.reduce((g,x)=>gcd(g,x.p),0);
+const content=c=>c.reduce((g,x)=>x.p?(g?gcd(g,x.p):Math.abs(x.p)):g,0);
 LK({id:'44d.content',from:'fn',to:'num',steps:()=>['44d'],poly:true,make:()=>({g:pick([[2,4],[3,6],[2,6],[4,2],[6,3]])}),say:(p,nm)=>'give the content, the gcd of the coefficients, of '+nm+' times '+show(fromPoly(p.g.map(x=>Q(x)))),
   act:(s,p)=>{ const c=toPoly(s.t); if(!c||!c.every(x=>x.q===1)) return null; const k=content(c); return k?num(k*gcd(p.g[0],p.g[1])):null; },cite:()=>'the content-multiplies technique',
   slips:(s,p)=>{ const c=toPoly(s.t); if(!c||!c.every(x=>x.q===1)) return []; const k=content(c); return [{why:'the contents are added',v:Q(k+gcd(p.g[0],p.g[1]))},{why:'only the content of the second factor is given',v:Q(gcd(p.g[0],p.g[1]))}]; },line:(o,p,nm)=>'content of '+nm+' · ('+show(fromPoly(p.g.map(x=>Q(x))))+'): '+qs(o.v)});
