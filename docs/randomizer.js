@@ -21755,6 +21755,8 @@ midsOf('24·eng.wall',[
 const ptail=(m,s)=>{ if(!(m>0)) return 0; let t=Math.exp(-m), c=t; for(let k=1;k<=s;k++){ t*=m/k; c+=t; } return Math.max(0,1-c); };
 const shelfFor=(m,cut)=>{ let s=0; while(ptail(m,s)>cut&&s<2000) s++; return s; };
 const dec3=x=>(Math.round(x*1000)/1000).toFixed(3);
+/* learner read 2026-12-03 (43r #73): a ski week of 31.5 showed 0.0203 as 0.020, so 43 courses looked within 0.02; shelf cells take more places until the shown value sits on the same side of 0.02 and 0.05 as the true one */
+const decCut=x=>{ for(let d=3;d<7;d++){ const t=x.toFixed(d), r=+t; if((x>0.02)===(r>0.02)&&(x>0.05)===(r>0.05)) return t; } return x.toFixed(7); };
 const w100=x=>Q(Math.round(100*x));
 const chainV=(ctx,id)=>{ const c=ctx&&ctx.chain&&ctx.chain.find(x=>x.W.id===id); return c?c.o.v:null; };
 const PH=(st,cite)=>({cite,steps:[st]});
@@ -21780,7 +21782,7 @@ const bonesCols=m=>{ const s=shelfFor(m,0.02), s5=shelfFor(m,0.05); return [...n
 law('32·bio.bones','broken bones and a shelf of courses',()=>{ const k=pick([10,20,30]), m=7*k/10, s=shelfFor(m,0.02);
   return {c:[0,Q(1,10)],k,ss:s,story:'In a town of '+k+' thousand at '+at()+', each person breaks a bone with chance 1 in 10,000 on any day: A(k) = k/10 breaks a day.',
   f:'A',x:'k',xu:'thousand people',yu:'breaks a day',rate:'breaks a day per thousand',area:null,pts:[k]}; },
-  [Cu(X({u:'breaks a week',out:'courses',k:(S,q)=>q.v,f:(S,p,q)=>Q(shelfFor(num(q.v),0.02)),ex:(S,p,q)=>'least s with the chance of more than s at most 0.02, for an average of '+qs(q.v),ask:(S,p)=>'each break needs one course; for that week, the short-chance of a shelf of '+bonesCols(num(p.k)).map(c=>c+' courses is '+dec3(ptail(num(p.k),c))).join(', ')+': what shelf keeps the short-chance at or below 0.02?',ln:()=>'the shelf',
+  [Cu(X({u:'breaks a week',out:'courses',k:(S,q)=>q.v,f:(S,p,q)=>Q(shelfFor(num(q.v),0.02)),ex:(S,p,q)=>'least s with the chance of more than s at most 0.02, for an average of '+qs(q.v),ask:(S,p)=>'each break needs one course; for that week, the short-chance of a shelf of '+bonesCols(num(p.k)).map(c=>c+' courses is '+decCut(ptail(num(p.k),c))).join(', ')+': what shelf keeps the short-chance at or below 0.02?',ln:()=>'the shelf',
     xs:(S,p,q)=>{ const m=num(q.v), s=shelfFor(m,0.02); return [{why:'the average is stocked',v:Q(Math.ceil(m))},{why:'the column before the first at or below 0.02 is taken',v:Q(s-1)},{why:'the first column at or below 0.05 is taken',v:Q(shelfFor(m,0.05))}]; }},PH('32·bio','the shelf technique for rare arrivals')))],
   {noGM:1,mids:[
    MID({id:'m:bones.week',after:['read'],u:'breaks a day',steps:['5j'],cite:'multiplying and dividing quantities',ask:()=>'the van comes once a week: how many breaks are there in a week, on average?',
