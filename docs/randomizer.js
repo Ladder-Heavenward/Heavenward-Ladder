@@ -2797,7 +2797,7 @@ K({id:'bayes',step:'30u',title:'belief updated by data',make(F__){ const T__=F__
   const nz=g=>{ let m=0; for(let p=0.01;p<1;p+=0.01) m=Math.max(m,g(p)); return p=>g(p)/m; }, mode=(a+k-1)/(a+b+n-2), pm=(a-1)/(a+b-2||1);
   const right=frac(a+k-1,a+b+n-2), o=four(right,[frac(k,n),a+b>2?frac(a-1,a+b-2):'1/2','1/2',frac(a+k,a+b+n),frac(a+k-1,a+b+n),frac(k+1,n+2),frac(a+k,a+b+n-2)]); if(!o) return null;
   return card(this,{ix:[a,b,k,n].join(','),links:['30u.prior','30r.likelihood','30u.posterior'], fig:plane([{t:'fn',f:nz(pri),from:0,to:1,dash:1},{t:'fn',f:nz(lik),from:0,to:1,k:'b',dash:1},{t:'fn',f:nz(post),from:0,to:1}],'prior, likelihood and posterior curves',{x:[0,1],y:[0,1.15],sx:0.1,sy:0.25,lx:0.2,ly:0.5,xl:'p',yl:''}),
-    ask:'Dashed grey: the belief before (its peak at '+(a+b>2?frac(a-1,a+b-2):'flat')+'). Dashed coloured: how likely '+k+' hits in '+n+' tries are for each p. Solid: the belief after. Where is the solid curve’s peak?', right, opts:o,
+    ask:'Dashed grey: the belief before ('+((a===1)!==(b===1)?'it goes as '+(a>1?'p':'(1 − p)')+(['','','²','³','⁴','⁵'][a>1?a-1:b-1]||'')+', its peak at '+(a>1?'1':'0') /* learner read 2026-12-03 (44crypt2 #59): a peak at an end does not fix the curve, so the ask names its power */:a+b>2?'its peak at '+frac(a-1,a+b-2):'flat')+'). Dashed coloured: how likely '+k+' hits in '+n+' tries are for each p. Solid: the belief after. Where is the solid curve’s peak?', right, opts:o,
     why:'The belief after is the belief before times the likelihood. Its peak is (prior hits + data hits)/(all counted) = '+right+', between the prior’s peak and the data’s '+k+'/'+n+'.'}); }});
 })();
 
@@ -4803,7 +4803,7 @@ K({id:'gboxes',step:'34·chem',title:'the missing flow between steady boxes',mak
     arr(130,54,130,96,String(a),112,80)+arr(190,96,190,54,String(b),210,80)+arr(130,136,130,176,String(c),112,160)+arr(190,176,190,136,'?',210,160)+'</svg>';
   const right=d+' Gt a year', o=four(right,[(a+b-c>0?a+b-c:a+c-b)+' Gt a year',(c+a-b)+' Gt a year',c+' Gt a year',(a+b+c)+' Gt a year',(c-b+a+4)+' Gt a year']); if(!o) return null;
   return card(this,{ix:[a,b,c].join(','),links:['34·chem.air'],fig,
-    ask:'Arrows give carbon flows in gigatonnes a year; every box is steady. What must the deep sea return to the surface, at the “?”',right,opts:o,
+    ask:'Arrows give carbon flows in gigatonnes a year; the surface sea is steady. What must the deep sea return to the surface, at the “?”' /* learner read 2026-12-03 (44crypt #23): “every box is steady” made the deep box give back all 90 it takes, while the key keeps only the surface steady */,right,opts:o,
     why:'A steady box takes in what it gives out. The surface takes '+a+' from the air and the “?” from the deep, and gives '+b+' to the air and '+c+' to the deep: '+a+' + ? = '+b+' + '+c+', so ? = '+d+'.'+(a>b?' For the air to stay steady it must also take in '+(a-b)+' from outside, such as burnt fuel.':'')}); }});
 })();
 /* ===== end of gap2 Read Graph ===== */
@@ -17364,7 +17364,7 @@ T('18h.touch','a line touches a conic','y = 2 · '+HN+' · x − c touches y = x
   (n,o)=>'x² − 2 · '+par(n)+'x + c = 0 has a double root when c = '+qs(o));
 TW('18i.vel','velocity of a path',p=>'P(t) = (t², '+m(p.k)+'t): find P′('+HN+')',(n,p)=>pr(qm(F(2),n),p.k),
   [['P is given instead',(n,p)=>pr(sq(n),qm(F(p.k),n))],['t is put into the second slope',(n,p)=>pr(qm(F(2),n),qm(F(p.k),n))],['the first slope is taken as 2',(n,p)=>pr(2,p.k)]],
-  (n,o)=>'P′(t) = (2t, k): '+o,kp);
+  (n,o,p)=>'P(t) = (t², '+m(p.k)+'t), so P′(t) = (2t, '+m(p.k)+'), at t = '+qs(n)+': '+o /* learner read 2026-12-03 (44bio #37): the line names P and t */,kp);
 T('18i.chords','chord sums and length',p=>'the path runs straight from (0, 0) to (3 · '+HN+', 4 · '+HN+'), then straight up '+m(p.k)+': find its chord sum',(n,p)=>n.p>0?qa(qm(F(5),n),F(p.k)):null,
   [['the first chord is not rooted',(n,p)=>qa(qm(F(7),n),F(p.k))],['the straight line from start to end is taken',(n,p)=>null],['the second chord is lost',(n,p)=>qm(F(5),n)]],
   (n,o,p)=>'5 · '+qs(n)+' + '+m(p.k)+' = '+qs(o),kp);
@@ -17590,10 +17590,10 @@ TW('32c.weight','the weight-growth technique','the turning weight with N = '+HN+
   (n,o)=>'Λ_N ≥ '+o);
 T('34a.dist','the distance to a set',p=>'A = ['+m(p.a)+', '+m(p.a+p.w)+'] in ℝ: find d('+HN+', A)',(n,p)=>qc(n,F(p.a))<0?qa(F(p.a),qn(n)):qc(n,F(p.a+p.w))>0?qa(n,F(-p.a-p.w)):Q(0),
   [['the far end is used',(n,p)=>qc(n,F(p.a+p.w/2))<0?qa(F(p.a+p.w),qn(n)):qa(n,F(-p.a))],['the distance to the middle is taken',(n,p)=>{ const d=qa(n,Q(-(2*p.a+p.w),2)); return d.p<0?qn(d):d; }],['a point inside is given a distance',(n,p)=>null]],
-  (n,o)=>'the nearest point of A is '+qs(o)+' away',()=>({a:ri(-6,3),w:ri(1,6)}));
+  (n,o,p)=>'A = ['+m(p.a)+', '+m(p.a+p.w)+']: the nearest point of A is '+qs(o)+' from '+qs(n) /* learner read 2026-12-03 (44chem #41): the line names A and the point */,()=>({a:ri(-6,3),w:ri(1,6)}));
 TW('34a.setdist','the set-distance technique',p=>'d(x, A) = '+HN+' and d(x, y) = '+p.k+': where can d(y, A) lie?',(n,p)=>qc(n,F(p.k))>=0?'from '+qs(qa(n,F(-p.k)))+' to '+qs(qa(n,F(p.k))):null,
   [['only the upper bound is kept',(n,p)=>'from 0 to '+qs(qa(n,F(p.k)))],['the distances are taken as equal',(n,p)=>'exactly '+qs(n)],['the bound is taken as d(x, y) alone',(n,p)=>'from 0 to '+p.k]],
-  (n,o)=>'|d(x, A) − d(y, A)| ≤ d(x, y): '+o,()=>({k:ri(1,5)}));
+  (n,o,p)=>'d(x, A) = '+qs(n)+' and d(x, y) = '+p.k+', and |d(x, A) − d(y, A)| ≤ d(x, y): d(y, A) runs '+o /* learner read 2026-12-03 (44chem #41, sibling): the line names its distances */,()=>({k:ri(1,5)}));
 TW('34a.thin','the thin-sets technique','can ℝ be the union of a list of closed sets each holding '+HN+' points?',n=>WH(n,1,99)===null?null:'no: ℝ is complete, and is not a list of thin closed sets',
   [['a list is taken to cover anything',()=> 'yes: list enough of them'],['finite sets are taken not to be closed',()=> 'no: finite sets are not closed'],['the count is taken to matter',n=>'yes, if each holds more than '+qs(n)+' points']],
   (n,o)=>o);
@@ -30845,7 +30845,7 @@ function trainWork(P,used){ { const D=trainDeal(P,D=>trainWrongs(D).length>=3&&!
   return null; }
 /* every wrong move that can be planted in the walk and carried down the rest of it */
 function trainPlans(D,used){ const n=D.chain.length, cand=[], [sd,lk]=tag(D);
-  D.chain.forEach((c,i)=>{ if(used&&used['ctp:'+sd+'.'+lk+'#'+(i+2)]) return; let ws=[]; try{ ws=c.s.w(c.p,c.in.v)||[]; }catch(e){} ws.forEach(([v,why])=>{ if(!v||!(v.p>0)||wide(qs(v))||v.q>12) return; const vals=[v]; for(let j=i+1;j<n;j++){ const d=D.chain[j]; if(d.p&&(d.p.N!==undefined||(d.p.pairU&&j<n-1))) return; /* learner read 2026-12-02: a pair keeps its north part from the true walk, so no plant before a pair is carried on */ /* a later line whose words name the true amount in hand would not follow from the planted one: no plant there */ const tin=qs(d.in.v); if(tin!==qs(vals[vals.length-1])){ let tx=''; try{ tx=String(d.s.say(d.p,d.in)); }catch(e){} if(new RegExp('(^|[^0-9.])'+tin.replace(/[^0-9A-Za-z]/g,'\\$&')+'([^0-9]|$)').test(tx)) return; } let o=null; try{ o=d.s.f(d.p,vals[vals.length-1]); }catch(e){} if(!o||!(o.p>0)||wide(qs(o))||o.q>60) return; vals.push(o); }
+  D.chain.forEach((c,i)=>{ if(used&&used['ctp:'+sd+'.'+lk+'#'+(i+2)]) return; let ws=[]; try{ ws=c.s.w(c.p,c.in.v)||[]; }catch(e){} ws.forEach(([v,why])=>{ if(!v||!(v.p>0)||wide(qs(v))||v.q>12) return; const vals=[v]; for(let j=i+1;j<n;j++){ const d=D.chain[j]; if(d.p&&(d.p.N!==undefined||(d.p.pairU&&j<n-1)||d.s.id==='21·phys.vparts')) return; /* learner read 2026-12-03 (44comp #28): the boat's north part is fitted to the true east part and named in the words, so a planted east part would leave the next line's sum wrong as written */ /* learner read 2026-12-02: a pair keeps its north part from the true walk, so no plant before a pair is carried on */ /* a later line whose words name the true amount in hand would not follow from the planted one: no plant there */ const tin=qs(d.in.v); if(tin!==qs(vals[vals.length-1])){ let tx=''; try{ tx=String(d.s.say(d.p,d.in)); }catch(e){} if(new RegExp('(^|[^0-9.])'+tin.replace(/[^0-9A-Za-z]/g,'\\$&')+'([^0-9]|$)').test(tx)) return; } let o=null; try{ o=d.s.f(d.p,vals[vals.length-1]); }catch(e){} if(!o||!(o.p>0)||wide(qs(o))||o.q>60) return; vals.push(o); }
       if(say({v,u:c.o.u})!==say(c.o)) cand.push({i,why,vals}); }); }); return cand; }
 function trainProof(P,used){ const keep=CH.pref; if(!(keep&&keep.links>=3)) CH.pref=Object.assign({},keep||{},{links:pk([3,3,4,5])});
   try{ const D=trainDeal(P,D=>D.chain.length>=3&&trainPlans(D,used).length>0,3); if(!D) return null; const n=D.chain.length, cand=trainPlans(D,used);
