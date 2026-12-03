@@ -17488,7 +17488,7 @@ T('27n.push','the push-from-I technique',p=>'A has stretches '+HN+' and '+m(p.k)
   [['the det is given',(n,p)=>qm(n,F(p.k))],['the 1 is added',(n,p)=>qa(n,F(p.k+1))],['the stretches are taken away',(n,p)=>qa(n,F(-p.k))]],
   (n,o)=>'(1 + tλ₁)(1 + tλ₂): the t coefficient is '+qs(o),k9);
 TW('27·cb24.growth','the growth-det technique',p=>'A has middle sum '+HN+': find det e^(tA)',n=>'e^('+(qz(n)?'0':qe(n,Q(1))?'t':qs(n)+'t')+')',
-  [['the det is put inside',n=>'e^(t · det A)'],['the exponential is dropped',n=>qz(n)?'1 + 0t':qs(n)+'t'],['the middle sum is squared',n=>'e^('+qs(sq(n))+'t)']],
+  [['the det is put inside',n=>'e^(t · det A)'],['the exponential is dropped',n=>qz(n)?'1 + 0t':qe(n,Q(1))?'t':qs(n)+'t'],['the middle sum is squared',n=>{const s2=sq(n);return qe(s2,n)?null:'e^('+(qe(s2,Q(1))?'t':qs(s2)+'t')+')';}]],
   (n,o)=>'det e^(tA) = e^(t s(A)) = '+o);
 T('28j.swing','the zero-swing technique',p=>'F is '+HN+' for x < 0 and '+m(p.k)+' for x ≥ 0: find its swing at 0',(n,p)=>{ const d=qa(n,F(-p.k)); return d.p<0?qn(d):d; },
   [['the difference keeps its sign',(n,p)=>{ const d=qa(F(p.k),qn(n)); return d; }],['a jump is taken to swing 0',(n,p)=>0],['the values are added',(n,p)=>qa(n,F(p.k))]],
