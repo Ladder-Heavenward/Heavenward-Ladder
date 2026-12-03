@@ -26435,7 +26435,7 @@ const RED=[[Q(1,2),500],[Q(3,4),500],[Q(1,2),800],[Q(5,6),500],[Q(2,3),600]];
 const sh=S=>qm(RED[S.ch][0],Q(400,RED[S.ch][1]));
 map(L,[
  ['longer',{u:'millijoules',out:'millijoules',st:'5j',cite:MQ.cite,mk:()=>({d:pick([1,2])}),
-   ask:(S,p)=>'the stick stays in the light '+p.d+' second'+(p.d>1?'s':'')+' more: how many millijoules does it take in?',
+   ask:(S,p)=>'the stick stays in the light '+p.d+' second'+(p.d>1?'s':'')+' more: how many millijoules has it taken in by then, from the start?', /* learner read 2026-12-03 (48now #89): read as the extra seconds alone, a listed slip */
    f:(v,S,p)=>qa(v,qm(cq(S.c[1]),R(p.d))),ex:(V,S,p)=>V+' + '+qs(cq(S.c[1]))+' · '+p.d,ln:'energy taken in',
    w:[['the seconds are added as millijoules',(S,p)=>'add the '+p.d+' seconds as millijoules',(v,S,p)=>add(v,p.d)],
       ['only the extra time is counted',(S,p)=>'take the energy of the '+p.d+' seconds alone',(v,S,p)=>qm(cq(S.c[1]),R(p.d))]]}],
