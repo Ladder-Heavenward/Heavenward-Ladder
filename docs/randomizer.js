@@ -19203,7 +19203,7 @@ function boxSpans(B){ const out=[]; B.Rw.forEach((r,i)=>{ if(r.c!=='suppose') re
 /* the planted moves of one proof: its own (from the steps' Moves to Watch Out For), a wrong citation from a row's foils,
    a row that leans below, and a row that leans inside a closed box instead of on the row that closed it */
 function plants(B,ok){ const out=B.PL.filter(p=>!p.c||stepOk(base(p.c),ok)).map(p=>Object.assign({},p));
-  B.Rw.forEach((r,i)=>{ const f=(r.f||[]).filter(x=>stepOk(x,ok)); if(f.length&&!r.nofoot) out.push({at:r.k,c:pk(f),reason:'cite',gen:1}); });
+  B.Rw.forEach((r,i)=>{ const f=(r.f||[]).filter(x=>stepOk(x,ok)&&!(r.alt||[]).includes(x)); if(f.length&&!r.nofoot) out.push({at:r.k,c:pk(f),reason:'cite',gen:1}); });
   const cand=[]; B.Rw.forEach((r,i)=>{ if(i<2||r.c==='given'||r.c==='suppose') return; r.on.forEach((o,j)=>{ if(typeof o==='string'&&!o.startsWith('g:')&&i+1<B.Rw.length) cand.push([i,j]); }); });
   if(cand.length){ const [i,j]=pk(cand), later=ri(i+1,B.Rw.length-1); out.push({at:B.Rw[i].k,swap:[j,B.Rw[later].k],reason:'below',gen:1}); }
   const ix={}; B.Rw.forEach((r,i)=>ix[r.k]=i); const cl=[];
