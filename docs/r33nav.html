@@ -50,7 +50,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="25bc9a">From here on, on this page, Δx is the spacing of the grid and Δt the time step. The rates in the weather’s statements, which are slopes in space and time, are replaced by differences between neighbouring points, as 33k did for heat.</p>
   <pre class="lines" data-k="ember" data-label="this page: a slope as a difference">
 \dfrac{\partial q}{\partial x} \approx \dfrac{q_i - q_{i-1}}{\Delta x} @@ q any quantity; i counts the points
-\htmlClass{new}{\text{a grid of 10 km over the earth: about 5 million points a layer}} @@ 
+\htmlClass{new}{\text{a grid of 10 km over the earth: about 5 million points a layer}} @@ the earth's surface over (10 km)²
   </pre>
   <section class="sayback">
     <h3>Question</h3>
@@ -80,9 +80,9 @@ q_i^{\text{new}} = q_i - \dfrac{u\,\Delta t}{\Delta x}\,(q_i - q_{i-1}) @@ stepp
   <h2 class="sthead"><span class="stno">33nav3</span>The Time Step Must Be Shorter Than the Wind Takes to Cross a Cell</h2>
   <p data-pid="bcae32">The mix has weights 1 − s and s. While s is at most 1, both weights are at least 0, and each new value lies between its two old ones: nothing can grow. If s passes 1, the weight 1 − s turns negative, small wiggles are magnified at every step, and in a few hundred steps the forecast fills with nonsense.</p>
   <pre class="lines" data-k="ember" data-label="this page: the longest safe step">
-s = \dfrac{u\,\Delta t}{\Delta x} \le 1 @@ 
+s = \dfrac{u\,\Delta t}{\Delta x} \le 1 @@ the wind may not cross more than one cell a step
 u = 50 \text{ m/s},\ \Delta x = 10 \text{ km}:\ \ \Delta t \le 200 \text{ s} @@ the fastest winds, high up
-\htmlClass{new}{\text{halving } \Delta x \text{ means 4 times the points a layer and twice the steps: 8 times the work}} @@ 
+\htmlClass{new}{\text{halving } \Delta x \text{ means 4 times the points a layer and twice the steps: 8 times the work}} @@ points go as 1/Δx², steps as 1/Δx
   </pre>
   <p data-pid="dfd8d2">Grid-step technique: <b>a forecast stepped on a grid stays sound only while the wind crosses at most one cell per step; a finer grid needs a shorter step, so each halving of the spacing costs about eight times the computing.</b> That is why a sharper forecast needed each new generation of computers.</p>
   <section class="sayback">
@@ -98,7 +98,7 @@ u = 50 \text{ m/s},\ \Delta x = 10 \text{ km}:\ \ \Delta t \le 200 \text{ s} @@ 
   <p data-pid="8b197b">The readings that start a forecast are never perfect: a tenth of a degree here, a gust missed there. The weather’s statements are of the kind that 24m found can magnify small differences. In the atmosphere, a small error roughly doubles every two days.</p>
   <pre class="lines" data-k="ember" data-label="this page: an error doubling every two days">
 \text{error after } t \text{ days} \approx 0.1 \times 2^{t/2} \;°\text{C} @@ growth (17j)
-t = 10:\ 0.1 \times 32 = 3.2\;°\text{C} @@ 
+t = 10:\ 0.1 \times 32 = 3.2\;°\text{C} @@ t put in
 \htmlClass{new}{\text{by about two weeks the error is as big as the weather itself}} @@ a limit no computer removes
   </pre>
   <section class="sayback">
@@ -113,7 +113,7 @@ t = 10:\ 0.1 \times 32 = 3.2\;°\text{C} @@
   <h2 class="sthead"><span class="stno">33nav5</span>Many Runs, Not One: the Chance of Rain From an Ensemble</h2>
   <p data-pid="b83dd1">Since the start is uncertain, run the forecast many times, each from a start nudged within the readings’ errors. Where the runs agree, the forecast is firm; where they spread, it is not.</p>
   <pre class="lines" data-k="ember" data-label="this page: fifty runs for Saturday">
-\text{runs with rain over the city} = 30 \text{ of } 50 @@ 
+\text{runs with rain over the city} = 30 \text{ of } 50 @@ counted
 \htmlClass{new}{\text{chance of rain} \approx \dfrac{30}{50} = 60\%} @@ a share of equally likely runs (30)
   </pre>
   <p data-pid="ec348c"><b>A forecast of “60% chance of rain” means that in about 60% of the runs from starts the readings cannot tell apart, it rains.</b> Jean checks the centre’s forecasts against what happened: over a year, of all the days given 60%, it rained on close to 60%. A forecast that passes this check can be trusted at its word.</p>

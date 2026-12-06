@@ -61,7 +61,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <h2 class="sthead"><span class="stno">25logi2</span>A Late Handoff Passes Its Delay On With Chance r</h2>
   <p data-pid="9a02d0">Say a late part reaches a station. If the station has slack, a few spare minutes in its work, it absorbs the delay and hands on in time. If not, it hands on late.</p>
   <pre class="lines" data-k="ember" data-label="this page: one station">
-\text{passes the delay on: chance } r @@ 
+\text{passes the delay on: chance } r @@ no slack at the station
 \text{absorbs it: chance } 1 - r @@ slack at the station
 \htmlClass{new}{\text{stations independent: the chance of passing } n \text{ in a row is } r^n} @@ chances multiply
   </pre>
@@ -77,7 +77,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <h2 class="sthead"><span class="stno">25logi3</span>How Far One Delay Spreads</h2>
   <pre class="lines" data-k="ember" data-label="this page: stations a delay reaches, on average">
 1 + r + r^2 + r^3 + \cdots = \dfrac{1}{1 - r} @@ the geometric sum (22e)
-r = 0.5:\ 2 \text{ stations};\ \ r = 0.9:\ 10;\ \ r = 0.97:\ 33 @@ 
+r = 0.5:\ 2 \text{ stations};\ \ r = 0.9:\ 10;\ \ r = 0.97:\ 33 @@ 1/(1 − r) put in
 \htmlClass{new}{\text{as } r \to 1, \text{ one delay reaches the whole line}} @@ the line has only 24 to reach
   </pre>
   <p data-pid="7eb37d">Knock-on series technique: <b>if each station passes a delay on with chance r, one delay reaches on average 1/(1 − r) stations; when 1/(1 − r) is longer than the line, a delay anywhere usually reaches the end.</b></p>
@@ -113,8 +113,8 @@ r = 0.5:\ 2 \text{ stations};\ \ r = 0.9:\ 10;\ \ r = 0.97:\ 33 @@
   <p data-pid="522c87">A buffer is a small stock of finished parts at one station: when a delay arrives there, the stock covers it. Say a delay is equally likely to start at any station, and r = 0.97. A buffer at station j catches every delay that reaches j.</p>
   <pre class="lines" data-k="ember" data-label="this page: what a buffer at station j catches">
 \text{chance a delay reaches } j = \dfrac{1}{24}\,(1 + r + \cdots + r^{j-1}) = \dfrac{1}{24} \cdot \dfrac{1 - r^j}{1 - r} @@ from stations 1 to j
-j = 6:\ 0.23;\ \ j = 12:\ 0.43;\ \ j = 18:\ 0.59;\ \ j = 24:\ 0.72 @@ 
-\htmlClass{new}{\text{the gain flattens as } j \text{ grows, while the stock’s value grows with each station}} @@ 
+j = 6:\ 0.23;\ \ j = 12:\ 0.43;\ \ j = 18:\ 0.59;\ \ j = 24:\ 0.72 @@ the line above, put in
+\htmlClass{new}{\text{the gain flattens as } j \text{ grows, while the stock’s value grows with each station}} @@ the chances above grow by less each time
   </pre>
   <p data-pid="aee97f"><b>A buffer later in the line catches more delays, but each later station adds less, while stock held there is worth more and costs more to hold; the best place is where one more station’s gain just pays for its extra holding cost (14·logi, 14h).</b> Planners of lean lines place a few such buffers before the slowest stations and leave the rest bare.</p>
   <!--gwid 25logi5--><section class="pic gwid">
