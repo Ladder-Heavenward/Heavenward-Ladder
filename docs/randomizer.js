@@ -31414,6 +31414,7 @@ if(W2){ const {G:Gp,Tm,Pr,In,Fr,Pl,X,own,LESS,LAWS,at,who,qq,num:wn}=W2;
       xs:(S,p,q)=>[{why:'the half is left out',v:qm(q.v,qm(p.k,Q(2)))}]},own('26·eng','the power technique')))]);
   lw('30·logi2.fare','a full fare before a flight',()=>({c:[400,-10],story:'The full fare n days before a flight out of '+at()+' is F(n) = 400 − 10n dollars.',f:'F',x:'n',xu:'days',yu:'dollars',rate:'dollars a day',area:null,pts:[5,10,15,20]}),
     [C('into',X({u:'yu',out:'chance',k:()=>pick([50,100,150]),ask:(S,p)=>'the cheap fare is '+p.K+' dollars: hold one more seat while the chance late demand reaches it is at least what?',ln:()=>'the chance to hold at',w:['the fares are turned over',null],
+      f:(S,p,q)=>q.v.p>0&&p.k.p*q.v.q<q.v.p*p.k.q?qm(p.k,qi(q.v)):null /* learner read F31: a chance is below 1, so the full fare handed on must be above the cheap one */,
       xs:(S,p,q)=>[{why:'the gain over the full fare is used',v:qm(qa(q.v,qn(p.k)),qi(q.v))}]},own('30·logi2','the held-seat technique')))]);
   lw('30·stat2.plots','plots in a trial',()=>({c:[4,1],story:who()+' tests a treatment at '+at()+' on n(w) = w + 4 plots in week w.',f:'n',x:'w',xu:'weeks',yu:'plots',rate:'plots a week',area:null,pts:[1,2,3,4,6]}),
     [C('times',X({u:'yu',out:'chance',k:1,ask:()=>'all but one plot went up: if the treatment does nothing, what is the chance of at least that many ups?',ln:()=>'chance',
