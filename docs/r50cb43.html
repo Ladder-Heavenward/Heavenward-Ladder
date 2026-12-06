@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>50·cb43 · The Clock of Twelve, With Its Flips</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r50cb37.html">← 50·cb37 where a beat becomes a note</a><a href="r50cb19.html">next: 50·cb19 the moves of a theme are a group →</a></p>
+  <div class="tags"><span class="tag then">50·cb43 · newsflash for 43</span></div>
+  <h1>The Clock of Twelve, With Its Flips</h1>
+  <p data-pid="ce84d9">Rung 43 did arithmetic on a clock. Rung 50 set the twelve notes on a clock of twelve hours, with home at 0. This newsflash adds the flips to the slides, counts the moves, and finds that they carry one major chord to every major and every minor chord, each by exactly one move.</p>
+  <p class="gesture" data-pid="1eb31c">A slide adds n to every hour. A flip sends hour x to n − x. There are 12 of each, so 24 moves. A slide keeps a chord major; a flip turns major into minor.</p>
+</header>
+
+<section class="class step" data-step="50·cb43.1">
+  <h2 class="sthead"><span class="stno">50·cb43.1</span>Slides and Flips</h2>
+  <p data-pid="fa6495">A slide by n sends each hour x to x + n on 43a’s clock: every note moves up n steps. A flip about n sends x to n − x: the run of steps is turned upside down. Twelve slides and twelve flips make 24 moves.</p>
+  <p data-pid="7a8c05" data-cutx="50·cb43.1">The clock of twelve is the octave cut in twelve. A slide keeps every cut and moves the place called 0. A flip keeps the cuts and turns their order.</p>
+  <pre class="lines" data-k="ember" data-label="this newsflash: a flip turns two moves into a slide">
+\text{flip}_a(\text{flip}_b(x)) = a - (b - x) @@ flip about b, then about a
+= x + (a - b) @@ 
+\htmlClass{new}{\text{two flips make the slide by } a-b} @@ 43a: on the clock
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·cb43.1.1</span><span class="ph understand">understand</span>What does a flip about n do to hour x, and what do two flips make?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50·cb43.2">
+  <h2 class="sthead"><span class="stno">50·cb43.2</span>One Major Chord to All Twenty-Four</h2>
+  <p data-pid="e8c40d">The major chord on home is {0, 4, 7}. A slide by n gives {n, n + 4, n + 7}: the twelve major chords. The flip about 0 gives {0, 8, 5}, which is {5, 8, 0}: three steps then four, a minor chord on hour 5. Slide that, and the twelve minor chords come out.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>move</th><th>chord it makes from {0, 4, 7}</th><th>kind</th></tr>
+    <tr><th>slide by 0</th><td>{0, 4, 7}</td><td>major on 0</td></tr>
+    <tr><th>slide by 7</th><td>{7, 11, 2}</td><td>major on 7</td></tr>
+    <tr><th>flip about 0</th><td>{5, 8, 0}</td><td>minor on 5</td></tr>
+    <tr><th>flip about 7</th><td>{0, 3, 7}</td><td>minor on 0</td></tr>
+  </table></div>
+  <p data-pid="920050"><b>The 24 moves carry the major chord on home to the 24 major and minor chords, each by one move and no other.</b> So the moves and the chords match one for one, and 50x1’s map of twenty-four chords is the map of the moves.</p>
+  <p data-pid="1a3f25" data-cutx="50·cb43.2">A chord is three of the twelve cuts. The moves never make a new cut. They choose again among the twelve.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·cb43.2.1</span><span class="ph understand">understand</span>Which chord does the flip about 7 make from {0, 4, 7}, and why is each chord reached by only one move?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50·cb43.3">
+  <h2 class="sthead"><span class="stno">50·cb43.3</span>Order Matters</h2>
+  <p data-pid="369d74">Slide by 1, then flip about 0: x goes to −(x + 1) = 11 − x. Flip about 0, then slide by 1: x goes to 1 − x. Two different moves. So the moves form a group, by 19a, in which order matters, as with 19c’s socks and shoes.</p>
+  <p data-pid="98172d">A flip undone is a flip, and a slide by n is undone by a slide by 12 − n. <b>The 24 moves are the symmetries of a twelve-sided figure,</b> turned and flipped, which 19f did by hand.</p>
+  <p data-pid="4f1507" data-cutx="50·cb43.3">Two moves in a row have a cut between them, and which came first is held there. Swap the two across that cut and the result changes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·cb43.3.1</span><span class="ph understand">understand</span>Show that slide-then-flip and flip-then-slide differ, and say what that makes the group.</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50·cb43.4">
+  <h2 class="sthead"><span class="stno">50·cb43.4</span>Moves to Watch Out For</h2>
+  <p data-pid="2cc1ef">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a slide turns a major chord minor}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a slide keeps the steps 4 then 3; a flip turns them (50·cb43.2)
+\text{two flips make a flip}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two flips make a slide (50·cb43.1)
+\text{slide then flip is flip then slide}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; order matters: 11 − x against 1 − x (50·cb43.3)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50·cb43.4.1</span><span class="ph understand">understand</span>Which move above runs two moves in the wrong order and takes the result to be the same?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">50·cb43.5.1</span><span class="tagq">do</span>Find the chord the flip about 2 makes from {0, 4, 7}, and name its kind and its lowest hour of the three.</div>
+  <div class="chq"><span class="chid">50·cb43.5.2</span><span class="tagq">make</span>Make a three-note chord of your own on the clock and find what the flip about 0 does to it.</div>
+  <div class="chq"><span class="chid">50·cb43.5.3</span><span class="tagq">converse</span>Every flip turns a major chord into a minor. Decide whether every move that turns a major chord into a minor is a flip.</div>
+  <div class="chq"><span class="chid">50·cb43.5.4</span><span class="tagq">edge</span>Find a chord of three hours that some flip leaves where it was.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r50cb37.html">← 50·cb37 · where a beat becomes a note</a><a href="r50cb19.html">50·cb19 · the moves of a theme are a group →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0cb601">Slides and flips are <b>transposition</b> and <b>inversion</b>, written T<sub>n</sub> and I<sub>n</sub>; together they form the <b>dihedral group</b> of order 24, the <b>T/I group</b>.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

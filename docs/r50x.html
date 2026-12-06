@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chords in a Run</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+.pic .panels{grid-template-columns:1fr}
+.panel{align-content:start;min-width:0}
+.kn{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;font-size:.88rem}
+.kn input{width:100%} .kn output{font-family:var(--mono);font-size:.82rem;min-width:4.2em;text-align:right}
+.verdict{font-size:.95rem;padding:6px 10px;border-left:3px solid var(--grid);background:var(--sand);border-radius:0 4px 4px 0}
+table.tt td,table.tt th{text-align:left}
+blockquote.verse{margin:10px 0 10px 18px;padding:4px 12px;border-left:3px solid var(--grid);font-style:italic}
+.play{font:inherit;font-size:.85rem;padding:3px 10px;border:1px solid var(--grid);border-radius:4px;background:var(--card);color:var(--ink);cursor:pointer}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r50w.html">← 50w made on the spot</a><a href="r50y.html">next: 50y rhythms in a run →</a></p>
+  <div class="tags"><span class="tag tech">50x · technique</span></div>
+  <h1>Chords in a Run</h1>
+  <p data-pid="2a85bb">50i gave a chord its job. This step puts chords in order, and uses three tools the ladder already has: a graph, a set of rewrites, and a chance grid.</p>
+  <p class="gesture" data-pid="a5cee7"><b>A run of chords is a path, and a style is a set of rewrites for making such paths and a grid of chances for walking them.</b></p>
+</header>
+
+<section class="class step" data-step="50x1">
+  <h2 class="sthead"><span class="stno">50x1</span>The Map of Twenty-Four Chords</h2>
+  <p data-pid="ce492b">There are 12 major chords and 12 minor. Draw each as a triangle with its three notes at the corners. Two triangles share a side when the chords share two notes.</p>
+  <p data-pid="9a3016">Every chord shares a side with exactly three others, and each step across a side moves one note by 1 or 2 hours.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>From 0, 4, 7</th><th>Across to</th><th>The note that moved</th></tr>
+    <tr><td>keep 0 and 7</td><td>0, 3, 7</td><td>4 down to 3</td></tr>
+    <tr><td>keep 0 and 4</td><td>9, 0, 4</td><td>7 up to 9</td></tr>
+    <tr><td>keep 4 and 7</td><td>4, 7, 11</td><td>0 down to 11</td></tr>
+  </table></div>
+  <p data-pid="775af1">By these three kinds of step every one of the 24 chords can be reached from every other. So the chords are the dots of a connected graph (42), and a run of chords is a walk on it. Near chords on the map sound near.</p>
+  <p data-pid="71af7b" data-cut="50x1">A step across a side keeps two notes and moves one. So two chords side by side share most of their sound, and the cut between them is soft. A step to a far chord makes a hard cut.</p>
+  <pre class="lines" data-k="ember" data-label="worked case: the three neighbours of 2, 6, 9">
+\text{6 }\allowbreak \text{down }\allowbreak \text{to }\allowbreak \text{5: }\allowbreak \text{2, }\allowbreak \text{5, }\allowbreak \text{9} @@ one note moves 1 hour
+\text{2 }\allowbreak \text{down }\allowbreak \text{to }\allowbreak \text{1: }\allowbreak \text{6, }\allowbreak \text{9, }\allowbreak \text{1} @@ one note moves 1 hour
+\text{9 }\allowbreak \text{up }\allowbreak \text{to }\allowbreak \text{11: }\allowbreak \text{11, }\allowbreak \text{2, }\allowbreak \text{6} @@ one note moves 2 hours
+\htmlClass{new}{\text{Each }}\allowbreak \htmlClass{new}{\text{shares }}\allowbreak \htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{side }}\allowbreak \htmlClass{new}{\text{with }}\allowbreak \htmlClass{new}{\text{2, }}\allowbreak \htmlClass{new}{\text{6, }}\allowbreak \htmlClass{new}{\text{9.}} @@ three neighbours on the map
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50x1.1</span><span class="ph understand">understand</span>When do two chord triangles share a side? <br>Why is a run of chords a walk on a connected graph?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50x2">
+  <h2 class="sthead"><span class="stno">50x2</span>A Style Is a Set of Rewrites</h2>
+  <p data-pid="9a851b">37j wrote sound change as rewrites. Runs of chords are made the same way.</p>
+  <ul>
+    <li>Home may be rewritten as: home, away, way back, home.</li>
+    <li>Any chord may be rewritten as: its own way-back chord, then itself.</li>
+  </ul>
+  <p data-pid="23da4a">The second rewrite can be used on its own result. A way back to the way back to home: 2, 6, 9, then 7, 11, 2, then 0, 4, 7. Each borrowed way-back opens a flag that must close before the one outside it does. They nest like brackets and close last first, so 41g3's stack is the machine that follows them. It is 49e4's nesting, in chords.</p>
+  <p data-pid="3c50b1" data-cut="50x2">Each rewrite cuts a stretch that held one chord into a stretch that holds several. Each new cut opens a flag inside the old one, and the inner flag must close at its own cut before the outer one does.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50x2.1</span><span class="ph understand">understand</span>How is a style a set of rewrites? <br>Why do nested way-backs close last first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50x3">
+  <h2 class="sthead"><span class="stno">50x3</span>A Style Is a Chance Grid</h2>
+  <p data-pid="fcd8da">Count, over many pieces in one style: after this chord, how often does each chord come next? That is 30p1's grid, with chords for states. The way back is followed by home most of the time. That “most” is what makes the other choices a move.</p>
+  <p data-pid="4122e8" data-cut="50x3">The grid counts steps from chord to chord, so the piece must be cut into chords first. Where one chord ends is 50g3's guess, and two counters may cut differently.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50x3.1</span><span class="ph understand">understand</span>How is a style a chance grid? <br>Why does “most of the time” make the other choices a move?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50x4">
+  <h2 class="sthead"><span class="stno">50x4</span>Changing Key</h2>
+  <p data-pid="eb9e23">The chord 0, 4, 7 is home in the key of 0 and away in the key of 7 (50i2). Play it as home. Go on from it as away. The key has moved, and no chord was out of place. <b>One chord with two jobs is the hinge.</b> It is heard in the old key going in and in the new key going out.</p>
+  <p data-pid="1b4b59">After the step the old home is home no more. Go back to it now and it sounds like a visit.</p>
+  <p data-pid="54226a" data-cut="50x4">The hinge chord lies on both sides of the cut between keys, as the /b/ of “Club Nice” lies between two words (49c2). The listener cannot say where the old key ended, only that it has. A flag opened in the old key closes, if it closes, in the new.</p>
+  <pre class="lines" data-k="ember" data-label="worked case: a hinge from the key of 0 to the key of 5">
+\text{0, }\allowbreak \text{4, }\allowbreak \text{7 }\allowbreak \text{is }\allowbreak \text{home }\allowbreak \text{in }\allowbreak \text{the }\allowbreak \text{key }\allowbreak \text{of }\allowbreak \text{0} @@ heard going in
+\text{in }\allowbreak \text{the }\allowbreak \text{key }\allowbreak \text{of }\allowbreak \text{5 }\allowbreak \text{it }\allowbreak \text{is }\allowbreak \text{the }\allowbreak \text{way }\allowbreak \text{back} @@ built 7 hours above 5
+\text{so }\allowbreak \text{it }\allowbreak \text{is }\allowbreak \text{played }\allowbreak \text{as }\allowbreak \text{home, }\allowbreak \text{then }\allowbreak \text{followed }\allowbreak \text{by }\allowbreak \text{5, }\allowbreak \text{9, }\allowbreak \text{0} @@ the hinge
+\htmlClass{new}{\text{The }}\allowbreak \htmlClass{new}{\text{key }}\allowbreak \htmlClass{new}{\text{has }}\allowbreak \htmlClass{new}{\text{moved }}\allowbreak \htmlClass{new}{\text{to }}\allowbreak \htmlClass{new}{\text{5, }}\allowbreak \htmlClass{new}{\text{and }}\allowbreak \htmlClass{new}{\text{no }}\allowbreak \htmlClass{new}{\text{chord }}\allowbreak \htmlClass{new}{\text{was }}\allowbreak \htmlClass{new}{\text{out }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{place.}} @@ one chord, two jobs
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50x4.1</span><span class="ph understand">understand</span>How does one chord with two jobs move the key? <br>Why does the old home sound like a visit afterward?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50x5">
+  <h2 class="sthead"><span class="stno">50x5</span>Two Runs to Know by Sight</h2>
+  <p data-pid="b4cf5e"><i>Twelve bars:</i> home, home, home, home; away, away, home, home; way back, away, home, home.</p>
+  <p data-pid="348760"><i>The round of fifths:</i> each chord is the way back to the next, so each home lies 7 hours below the last, and after twelve steps the run is where it began.</p>
+  <p data-pid="54f03b" data-cut="50x5">The twelve bars are cut into three fours, and a new chord marks each cut.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50x5.1</span><span class="ph understand">understand</span>What are the twelve bars, in jobs? <br>Why does the round of fifths come back where it began after twelve steps?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">50x.6.1</span><span class="tagq">do</span>Write the twelve bars as hours, for the key with home at 7.</div>
+  <div class="chq"><span class="chid">50x.6.2</span><span class="tagq">undo</span><span class="givens"><span class="gtx">A run goes 9, 1, 4, then 2, 6, 9, then 7, 11, 2, then 0, 4, 7.</span></span>Bracket it to show which chord is the way back to which. <br>How deep does the stack go?</div>
+  <div class="chq"><span class="chid">50x.6.3</span><span class="tagq">bend</span><span class="givens"><span class="gtx">From 0, 4, 7 take the three steps of 50x1 in the order of the table, over and over.</span></span>How many chords before you return? <br>Do you visit all 24?</div>
+  <div class="chq"><span class="chid">50x.6.4</span><span class="tagq">build</span>Write a run of eight chords that starts in the key of 0 and ends at home in the key of 5, using one hinge chord. <br>Mark the hinge and give both of its jobs.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r50w.html">← 50w · made on the spot</a><a href="r50y.html">50y · rhythms in a run →</a></nav>
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>The accepted names</h3>
+  <p data-pid="9708d1">A run of chords is a <i>chord progression</i>. The map of triangles is the <i>Tonnetz</i>, and the three steps are the <i>parallel</i>, <i>relative</i> and <i>leading-tone</i> moves. A borrowed way-back is a <i>secondary dominant</i>. Changing key is <i>modulation</i>, and the hinge is a <i>pivot chord</i>. The twelve bars are the <i>twelve-bar blues</i>; the round of fifths is the <i>circle of fifths</i>.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Groups Inside Groups</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+.pic .panels{grid-template-columns:1fr}
+.panel{align-content:start;min-width:0}
+.kn{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;font-size:.88rem}
+.kn input{width:100%} .kn output{font-family:var(--mono);font-size:.82rem;min-width:4.2em;text-align:right}
+.verdict{font-size:.95rem;padding:6px 10px;border-left:3px solid var(--grid);background:var(--sand);border-radius:0 4px 4px 0}
+table.tt td,table.tt th{text-align:left}
+blockquote.verse{margin:10px 0 10px 18px;padding:4px 12px;border-left:3px solid var(--grid);font-style:italic}
+.play{font:inherit;font-size:.85rem;padding:3px 10px;border:1px solid var(--grid);border-radius:4px;background:var(--card);color:var(--ink);cursor:pointer}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r49d.html">← 49d words have parts</a><a href="r49f.html">next: 49f a verb has gaps →</a></p>
+  <div class="tags"><span class="tag proof">49e · proof</span></div>
+  <h1>Groups Inside Groups</h1>
+  <p data-pid="b3a4af">This is the centre of the rung. A sentence looks like words in a row. It is not. It is groups, with groups inside them, and three large facts about language follow at once.</p>
+  <p class="gesture" data-pid="aeb117"><b>A sentence is groups of words inside groups, and the swap test tells which runs of words are groups.</b> One string can have two builds. There is no longest sentence. And a sentence inside a sentence needs a stack to follow.</p>
+</header>
+
+<section class="class step" data-step="49e1">
+  <h2 class="sthead"><span class="stno">49e1</span>The Swap Test, Again</h2>
+  <p data-pid="26ecc2">“The old dog by the gate barked.” Put “Gomez” where “the old dog by the gate” stands: “Gomez barked.” Still whole. Now try to put any one word where “dog by the” stands. Nothing works.</p>
+  <p data-pid="d5cf47">Stands-in technique: <b>from a run of words and a single word that can take its place with the sentence still whole, you may write that the run is a group, of that word's kind.</b></p>
+  <div class="eqline c6" data-sym="4950" data-tex="\begin{aligned}&amp;\ldots r \ldots \text{ whole} \ \land\ \ldots w \ldots \text{ whole}\\ &amp;\Rightarrow [r] \text{ a group, of the kind of } w\end{aligned}"></div>
+  <p data-pid="323745">From here on, a group is written in square brackets:</p>
+  <p data-pid="4b8390">[[The old dog [by [the gate]]] barked]</p>
+  <p data-pid="ce853a">The same picture can be drawn as a tree, with the sentence at the top and the words at the tips.</p>
+  <p data-pid="a2ed0a" data-cut="49e1">The stands-in test finds where a group is cut out of a sentence. “Dog by the” fails because its two ends fall inside other groups.</p>
+  <pre class="lines" data-k="ember" data-label="worked case: the stands-in technique">
+\text{“Sarah }\allowbreak \text{sang }\allowbreak \text{in }\allowbreak \text{the }\allowbreak \text{hall }\allowbreak \text{by }\allowbreak \text{the }\allowbreak \text{bay.”} @@ the sentence
+\text{“there” }\allowbreak \text{takes }\allowbreak \text{the }\allowbreak \text{place }\allowbreak \text{of }\allowbreak \text{“in }\allowbreak \text{the }\allowbreak \text{hall }\allowbreak \text{by }\allowbreak \text{the }\allowbreak \text{bay”: }\allowbreak \text{“Sarah }\allowbreak \text{sang }\allowbreak \text{there.”} @@ still whole
+\text{So }\allowbreak \text{“in }\allowbreak \text{the }\allowbreak \text{hall }\allowbreak \text{by }\allowbreak \text{the }\allowbreak \text{bay” }\allowbreak \text{is }\allowbreak \text{a }\allowbreak \text{group, }\allowbreak \text{of }\allowbreak \text{the }\allowbreak \text{kind }\allowbreak \text{of }\allowbreak \text{“there”.} @@ the stands-in technique
+\text{no }\allowbreak \text{one }\allowbreak \text{word }\allowbreak \text{takes }\allowbreak \text{the }\allowbreak \text{place }\allowbreak \text{of }\allowbreak \text{“sang }\allowbreak \text{in }\allowbreak \text{the”} @@ try “slept”, “there”, “it”: none leaves the sentence whole
+\htmlClass{new}{\text{So }}\allowbreak \htmlClass{new}{\text{“sang }}\allowbreak \htmlClass{new}{\text{in }}\allowbreak \htmlClass{new}{\text{the” }}\allowbreak \htmlClass{new}{\text{is }}\allowbreak \htmlClass{new}{\text{not }}\allowbreak \htmlClass{new}{\text{shown }}\allowbreak \htmlClass{new}{\text{to }}\allowbreak \htmlClass{new}{\text{be }}\allowbreak \htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{group.}} @@ the technique runs one way; it found no stand-in
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49e1.1</span><span class="ph understand">understand</span>What does the stands-in technique need, and what does it let you write? <br>How do the square brackets and the tree show the same build?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49e2">
+  <h2 class="sthead"><span class="stno">49e2</span>One String, Two Trees</h2>
+  <p data-pid="bbb468">“Jean saw the man with the telescope.”</p>
+  <ul>
+    <li>[saw [the man with the telescope]]: the man has it.</li>
+    <li>[[saw the man] [with the telescope]]: Jean has it.</li>
+  </ul>
+  <p data-pid="6fbcee">Not one word changed. This is 49d3 again, one level up: the string does not settle the build, and the build settles the meaning. A sentence with two trees is two sentences that sound alike.</p>
+  <p data-pid="fab8d3" data-cut="49e2">The two trees differ in one cut: whether “with the telescope” is cut off together with “the man” or apart from him. In speech a pause can show the cut. On the page nothing does. The speaker performed one of the two. The listener parses, and may find the other.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · two trees · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49e2.1</span><span class="ph understand">understand</span>Why does “Jean saw the man with the telescope” say two things? <br>Why is a sentence with two trees two sentences that sound alike?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49e3">
+  <h2 class="sthead"><span class="stno">49e3</span>No Longest Sentence</h2>
+  <p data-pid="74a65c">Longer-sentence technique: <b>from a whole sentence S, you may write the whole sentence “Terry said that S”.</b></p>
+  <div class="eqline c6" data-sym="4950" data-tex="\begin{aligned}&amp;S \text{ whole} \Rightarrow \text{“Terry said that } S\text{” whole}\\ &amp;\Rightarrow \neg\exists \text{ a longest sentence} \quad\text{(3d3)}\end{aligned}"></div>
+  <pre class="lines" data-k="ember" data-label="this step: the longer-sentence technique">
+\text{Suppose } \exists S \text{ whole}\ \forall R \text{ whole}:\ \text{len}(R) \le \text{len}(S) @@ to be refuted
+S^+ := \text{“Terry said that } S\text{”},\quad S^+ \text{ whole} @@ “said” waits for “that” and a sentence, and S is one: 49a2
+\text{len}(S^+) = \text{len}(S) + 3 &gt; \text{len}(S) @@ line 3
+\text{len}(S^+) \le \text{len}(S) \land \text{len}(S^+) &gt; \text{len}(S):\ \bot @@ 1b4
+\htmlClass{new}{\neg\exists S \text{ whole}\ \forall R \text{ whole}:\ \text{len}(R) \le \text{len}(S) \quad \blacksquare} @@ line 5
+  </pre>
+  <p data-pid="d02285">Every sentence is finite, and there is no end of them. The sentences of English are closed under a next-one step, as 3d3's inductive sets are. That is how a few thousand word parts are enough to say something never said before, and how you understood this sentence, which you had not met.</p>
+  <p data-pid="a7ceea" data-cut="49e3">Each use of the technique adds one cut, after “that”. The sentence grows at the cut and nowhere else.</p>
+  <pre class="lines" data-k="ember" data-label="worked case: the longer-sentence technique, twice">
+\text{S: }\allowbreak \text{“Finn }\allowbreak \text{slept.”} @@ whole: 49a2
+\text{“Terry }\allowbreak \text{said }\allowbreak \text{that }\allowbreak \text{Finn }\allowbreak \text{slept.”} @@ the longer-sentence technique on S: five words
+\text{“Terry }\allowbreak \text{said }\allowbreak \text{that }\allowbreak \text{Terry }\allowbreak \text{said }\allowbreak \text{that }\allowbreak \text{Finn }\allowbreak \text{slept.”} @@ the technique again: eight words
+\htmlClass{new}{\text{Each }}\allowbreak \htmlClass{new}{\text{use }}\allowbreak \htmlClass{new}{\text{adds }}\allowbreak \htmlClass{new}{\text{three }}\allowbreak \htmlClass{new}{\text{words }}\allowbreak \htmlClass{new}{\text{and }}\allowbreak \htmlClass{new}{\text{keeps }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{string }}\allowbreak \htmlClass{new}{\text{whole.}} @@ so there is a next one after every one
+  </pre>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · no longest sentence · ← → keys work</div></section>
+  <!--gwid 49e3--><section class="pic gwid">
+    <div class="eyebrow">The picture · a longer sentence, every time, two ways</div>
+    <div class="panels">
+    <div class="panel"><div class="lbl">The picture</div><div class="chips" id="w49ec"></div><div class="verdict" id="w49ed"></div><canvas id="w49ev"></canvas><div class="cap">“Wrap it” puts “… said that” round the outside. “Nest it” puts a clause inside, next to the noun, so its verb must wait. Both ways never run out, and every sentence they make is finite. The bars show, word by word, how many waits a listener holds open (49a): wrapping keeps it low however long the sentence; nesting piles it up.</div></div>
+    <div class="panel yourturn"><div class="lbl">Your turn</div><div class="ytlead" style="font-size:.95rem;line-height:1.45">“Jean saw the man with the telescope.” The words do not say where the cut falls. Place it, and read what you have said.</div><div class="chips" id="y49ec"></div><div class="verdict" id="y49ed"></div></div>
+  </div>
+  </section><!--/gwid 49e3-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49e3.1</span><span class="ph understand">understand</span>What does the longer-sentence technique let you write? <br>How does it refute a longest sentence, and why is every sentence still finite?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49e4">
+  <h2 class="sthead"><span class="stno">49e4</span>A Sentence Inside a Sentence</h2>
+  <ul>
+    <li>The cat ran.</li>
+    <li>The cat the dog chased ran.</li>
+    <li>The cat the dog the boy owned chased ran.</li>
+  </ul>
+  <p data-pid="f36afd">Each is whole by the rules. The second is easy. The third is close to unreadable. It opens three waits for a verb and closes them last first: “owned” for the boy, “chased” for the dog, “ran” for the cat.</p>
+  <p data-pid="9f8276">41g1's machine that only reads cannot check this pattern to any depth, and 41g3's machine with a stack can. So the rules of English need a stack. A listener has one, and it is shallow.</p>
+  <p data-pid="5f95a3"><b>Law:</b> listeners follow one sentence nested inside another with ease, two with effort, and three hardly at all.</p>
+  <div class="eqline c6" data-sym="4950" data-tex="\begin{aligned}&amp;\text{the plan}:\ \forall n\ \Diamond(\text{nesting of depth } n)\\ &amp;\text{the listener}:\ 1 \text{ with ease},\\ &amp;\qquad 2 \text{ with effort},\ 3 \text{ hardly}\\ &amp;\text{measured, not } \Box\end{aligned}"></div>
+  <p data-pid="2f8099">So there are two things to keep apart, as the ladder keeps plan and performance apart. What the rules allow is one. What a listener can hold is another. The writing rule this ladder has kept since rung 0, few clauses to a sentence, is the second one respected.</p>
+  <p data-pid="ae0e36" data-cut="49e4">A nested sentence is cut into and left open. The outer sentence stops at one cut and takes up again at a later one, and the listener must hold the first cut until the second comes. The speaker, performing, knows where each wait will close. The listener, parsing, must hold every one open until it does.</p>
+  <pre class="lines" data-k="ember" data-label="worked case: the stack for “The bone the dog found was old”">
+\text{“The }\allowbreak \text{bone”: }\allowbreak \text{push, }\allowbreak \text{the }\allowbreak \text{bone }\allowbreak \text{waits }\allowbreak \text{for }\allowbreak \text{its }\allowbreak \text{verb} @@ stack: bone
+\text{“the }\allowbreak \text{dog”: }\allowbreak \text{push, }\allowbreak \text{the }\allowbreak \text{dog }\allowbreak \text{waits }\allowbreak \text{for }\allowbreak \text{its }\allowbreak \text{verb} @@ stack: bone, dog
+\text{“found”: }\allowbreak \text{pop }\allowbreak \text{the }\allowbreak \text{top, }\allowbreak \text{the }\allowbreak \text{dog }\allowbreak \text{found }\allowbreak \text{it} @@ stack: bone
+\htmlClass{new}{\text{“was }}\allowbreak \htmlClass{new}{\text{old”: }}\allowbreak \htmlClass{new}{\text{pop }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{top, }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{bone }}\allowbreak \htmlClass{new}{\text{was }}\allowbreak \htmlClass{new}{\text{old}} @@ stack: empty, so the sentence is whole
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49e4.1</span><span class="ph understand">understand</span>Why do the techniques of English need a stack? <br>Why does the rung keep what the techniques allow apart from what a listener can hold?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49e5">
+  <h2 class="sthead"><span class="stno">49e5</span>Moves to Check</h2>
+  <pre class="lines" data-k="check" data-label="this step: moves to check">
+\text{Reading }\allowbreak \text{“Jean }\allowbreak \text{saw }\allowbreak \text{the }\allowbreak \text{man }\allowbreak \text{with }\allowbreak \text{the }\allowbreak \text{telescope” }\allowbreak \text{one }\allowbreak \text{way }\allowbreak \text{and }\allowbreak \text{going }\allowbreak \text{on.}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; two trees, and the choice was not stated.
+\text{“No }\allowbreak \text{one }\allowbreak \text{can }\allowbreak \text{follow }\allowbreak \text{ten }\allowbreak \text{nested }\allowbreak \text{clauses, }\allowbreak \text{so }\allowbreak \text{English }\allowbreak \text{forbids }\allowbreak \text{them.”}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the limit is the listener's, not the rule's.
+\text{“There }\allowbreak \text{are }\allowbreak \text{endlessly }\allowbreak \text{many }\allowbreak \text{sentences, }\allowbreak \text{so }\allowbreak \text{some }\allowbreak \text{sentence }\allowbreak \text{is }\allowbreak \text{endless.”}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; 3d kept those two apart.
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49e5.1</span><span class="ph understand">understand</span>Why is a reading of a two-tree sentence incomplete until it names its tree? <br>Why do endlessly many sentences not give an endless sentence?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">49e.6.1</span><span class="tagq">do</span>Bracket “Claire fed the cat on the mat” in both of its builds, and say what each means.</div>
+  <div class="chq"><span class="chid">49e.6.2</span><span class="tagq">undo</span><span class="givens"><span class="gtx">Here is a bracketing: [[A [B C]] [D [E F]]].</span></span>Write an English sentence of six words with exactly that build, and test two of its groups by the swap.</div>
+  <div class="chq"><span class="chid">49e.6.3</span><span class="tagq">bend</span><span class="givens"><span class="gtx">Someone proves there is no longest sentence by adding “very” before “old” again and again.</span></span>Is that proof sound? <br>Does it need a stack? <br>Say how it differs from 49e4's nesting.</div>
+  <div class="chq"><span class="chid">49e.6.4</span><span class="tagq">build</span>Write a sentence of at most nine words with three builds. <br>Bracket all three.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r49d.html">← 49d · words have parts</a><a href="r49f.html">49f · a verb has gaps →</a></nav>
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>The accepted names</h3>
+  <p data-pid="9e2376">A group is a <i>constituent</i> or <i>phrase</i>, and the swap test is one of the <i>constituency tests</i>. The brackets are <i>phrase structure</i>. Building a sentence from a sentence is <i>recursion</i>. Nesting in the middle is <i>centre embedding</i>. Two trees for one string is <i>structural ambiguity</i>. What the rules allow is <i>competence</i> and what a speaker or listener manages is <i>performance</i>, in Noam Chomsky’s terms of 1965. Whether every language allows a sentence inside a sentence without limit is argued over; the claims here are made for English, where they can be shown.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<!--gwjs 49e3--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const F=['Claire said that ','Randy thinks that ','Jean knows that ','Mike heard that ','Sarah hopes that ','Terry wrote that ','Evita guessed that '];
+const NN=['the dog','Joy','the vet','Murphy','Terry','the man'], VV=['chased','fed','paid','saw','met','knew'];
+let w=0, n=0, br=false;
+function build(){ // words, with the waits open after each
+  const out=[]; let depth=0; const push=(t,d)=>{ out.push([t,d]); };
+  for(let i=0;i<w;i++){ const ws=F[(w-1-i)%F.length].trim().split(' '); push(ws[0],1); push(ws[1],1); push(ws[2],1); }
+  push('the',1); push('cat',1); for(let i=0;i<n;i++){ const nn=NN[i%NN.length].split(' '); push('that',2+i); nn.forEach(x=>push(x,2+i)); }
+  for(let i=n-1;i>=0;i--) push(VV[i%VV.length],1+i); push('slept.',0); return out; }
+function text(){ const B=build().map(x=>x[0]); if(!br) return B.join(' ').replace(/^./,c=>c.toUpperCase());
+  let s=''; for(let i=0;i<w;i++) s+=F[(w-1-i)%F.length]+'['; s+='the cat'; for(let i=0;i<n;i++) s+=' [that '+NN[i%NN.length]; for(let i=n-1;i>=0;i--) s+=' '+VV[i%VV.length]+']'; s+=' slept.'+']'.repeat(w); return s.replace(/^./,c=>c.toUpperCase()); }
+const P=plane($('w49ev'),{x:[0,1],y:[0,1],grid:0,labels:false,aspect:0.3,draw:P=>{ const B=build(), N=B.length, mx=Math.max(4,...B.map(x=>x[1]));
+  B.forEach(([t,d],i)=>{ const x0=i/N, x1=(i+0.8)/N, h=d/mx*0.85; P.poly([[x0,0.05],[x1,0.05],[x1,0.05+h],[x0,0.05+h]],null,d>2?'rgba(200,90,40,0.55)':'rgba(40,140,140,0.45)'); }); }});
+function show(){ const B=build(), mx=Math.max(...B.map(x=>x[1])); $('w49ed').textContent=text()+'  ('+B.length+' words; '+w+' wrapped, '+n+' nested; at most '+mx+' wait'+(mx===1?'':'s')+' open at once)'; P.redraw(); }
+[['wrap it once more',()=>{w++;show();}],['nest it once more',()=>{if(n<5){n++;show();}}],['brackets on or off',()=>{br=!br;show();}],['start again',()=>{w=0;n=0;show();}]].forEach(([t,fn])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; b.onclick=fn; $('w49ec').appendChild(b); });
+show();
+})();
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const AC=()=>{ if(!window.__lac) window.__lac=new (window.AudioContext||window.webkitAudioContext)(); return window.__lac; };
+const note=(fr,t,d,v,type)=>{ const a=AC(), o=a.createOscillator(), g=a.createGain(); o.type=type||'triangle'; o.frequency.value=fr; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v||0.16,t+0.015); g.gain.exponentialRampToValueAtTime(0.0008,t+Math.max(0.05,d)); o.connect(g).connect(a.destination); o.start(t); o.stop(t+d+0.05); };
+const tone=(freqs,dur,gap)=>{ const t0=AC().currentTime+0.04; freqs.forEach((fr,i)=>note(fr,t0+(gap||0)*i,dur,0.17/Math.max(1,gap?1:freqs.length))); };
+const gcd=(a,b)=>{ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; };
+const chips=(host,names,cur,fn)=>{ names.forEach(([k,t])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; if(k===cur) b.className='on'; b.onclick=()=>{ [...host.children].forEach(z=>z.classList.toggle('on',z===b)); fn(k); }; host.appendChild(b); }); };
+const xy=(i,n)=>{ const a=Math.PI/2-i*2*Math.PI/(n||12); return [Math.cos(a),Math.sin(a)]; };
+const O=[['cut after “man”','[Jean [saw [the man]] [with the telescope]]. “With the telescope” is cut apart from “the man”, so it goes with “saw”: Jean used the telescope. Said aloud, a short pause after “man” makes this cut.'],
+ ['no cut until “telescope”','[Jean [saw [the man [with the telescope]]]]. “The man with the telescope” is one group, by the stands-in test: put “him” in its place. The man has the telescope. Said aloud, the words run on with no pause.']];
+O.forEach(([w,v])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=w; b.onclick=()=>{ [...$('y49ec').children].forEach(z=>z.classList.toggle('on',z===b)); $('y49ed').textContent=v+' The string was the same. The cut was yours, and it settled the claim.'; }; $('y49ec').appendChild(b); });
+})();
+</script><!--/gwjs 49e3-->
+<script>
+(function(){
+const {tex,col,stepper,plane}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'ember',kl:"one string",t:R`\text{saw the man with the telescope}`,n:"Not one word changes."},
+  {k:'ember',kl:"tree one",t:R`[\text{saw } [\text{the man with the telescope}]]`,n:"The man has it."},
+  {k:'ember',kl:"tree two",t:R`\htmlClass{new}{[[\text{saw the man}]\ [\text{with the telescope}]]}`,n:"Jean has it."}
+],{title:"The slides · two trees · ← → keys work"});
+stepper('#sl2',[
+  {k:'ember',kl:"suppose",t:R`S \text{ is the longest}`,n:"To be refuted."},
+  {k:'ember',kl:"build",t:R`\text{“Terry said that } S\text{”} \text{ is whole}`,n:"Three words longer."},
+  {k:'ember',kl:"so",t:R`\htmlClass{new}{\text{no whole sentence is the longest}} \quad \blacksquare`,n:"Closed under a next-one step."}
+],{title:"The slides · no longest sentence · ← → keys work"});
+})();
+</script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

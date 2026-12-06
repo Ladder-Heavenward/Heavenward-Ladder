@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Many Voices, One Spectrum</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+.pic .panels{grid-template-columns:1fr}
+.panel{align-content:start;min-width:0}
+.kn{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;font-size:.88rem}
+.kn input{width:100%} .kn output{font-family:var(--mono);font-size:.82rem;min-width:4.2em;text-align:right}
+.verdict{font-size:.95rem;padding:6px 10px;border-left:3px solid var(--grid);background:var(--sand);border-radius:0 4px 4px 0}
+table.tt td,table.tt th{text-align:left}
+blockquote.verse{margin:10px 0 10px 18px;padding:4px 12px;border-left:3px solid var(--grid);font-style:italic}
+.play{font:inherit;font-size:.85rem;padding:3px 10px;border:1px solid var(--grid);border-radius:4px;background:var(--card);color:var(--ink);cursor:pointer}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r50g.html">← 50g at once, and in turn</a><a href="r50i.html">next: 50i a chord has a job →</a></p>
+  <div class="tags"><span class="tag proof">50h · proof</span></div>
+  <h1>Many Voices, One Spectrum</h1>
+  <p data-pid="0cd550">50b3 held a question in trust: why should small whole ratios sound smooth? The answer is inside every single tone. This step answers it, and then builds music in several voices on it.</p>
+  <p class="gesture" data-pid="ab9752"><b>A single tone is already a chord, since its spectrum holds partials at 2, 3, 4, 5 and 6 times its pitch, and harmony between voices copies the harmony inside one.</b> Music in parts is a grid that must read well along its rows and down its columns at once.</p>
+</header>
+
+<section class="class step" data-step="50h1">
+  <h2 class="sthead"><span class="stno">50h1</span>One Tone Is Already a Chord</h2>
+  <p data-pid="343a87">37f1 showed a tone's spectrum: the pitch itself, and fainter partials at whole multiples of it.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>Partial</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+    <tr><td>For a tone at 100</td><td>100</td><td>200</td><td>300</td><td>400</td><td>500</td><td>600</td></tr>
+    <tr><td>Gap from the one before</td><td></td><td>octave</td><td>fifth</td><td>fourth</td><td>major third</td><td>minor third</td></tr>
+  </table></div>
+  <p data-pid="1d9172">Partials 4, 5 and 6 stand in the ratios 4 : 5 : 6. That is a major chord. Every sung or bowed note carries one inside it.</p>
+  <p data-pid="321fb8">Now sound two tones a fifth apart, at 200 and 300. Their partials are 200, 400, 600, 800 and 300, 600, 900. They share 600, and every third partial of one is every second of the other. Where partials meet exactly there is no beating. Where the ratio is not of small numbers, partials fall close and not together, and 37d3's roughness sets in. <b>That is why small whole ratios sound smooth.</b></p>
+  <p data-pid="c45916" data-cut="50h1">The ear does not cut one tone into its partials. It joins them and hears one note. Sing one partial louder than the rest and the cut appears: one voice is heard as two.</p>
+  <pre class="lines" data-k="ember" data-label="worked case: where a fourth’s partials meet">
+\text{partials }\allowbreak \text{of }\allowbreak \text{300: }\allowbreak \text{300, }\allowbreak \text{600, }\allowbreak \text{900, }\allowbreak \text{1200, }\allowbreak \text{1500, }\allowbreak \text{1800} @@ whole multiples
+\text{partials }\allowbreak \text{of }\allowbreak \text{400: }\allowbreak \text{400, }\allowbreak \text{800, }\allowbreak \text{1200, }\allowbreak \text{1600, }\allowbreak \text{2000, }\allowbreak \text{2400} @@ whole multiples
+\text{they }\allowbreak \text{meet }\allowbreak \text{at }\allowbreak \text{1200, }\allowbreak \text{the }\allowbreak \text{fourth }\allowbreak \text{of }\allowbreak \text{one }\allowbreak \text{and }\allowbreak \text{the }\allowbreak \text{third }\allowbreak \text{of }\allowbreak \text{the }\allowbreak \text{other} @@ the ratio 4 : 3
+\htmlClass{new}{\text{Fewer }}\allowbreak \htmlClass{new}{\text{meetings }}\allowbreak \htmlClass{new}{\text{than }}\allowbreak \htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{fifth’s, }}\allowbreak \htmlClass{new}{\text{so }}\allowbreak \htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{fourth }}\allowbreak \htmlClass{new}{\text{is }}\allowbreak \htmlClass{new}{\text{smooth, }}\allowbreak \htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{little }}\allowbreak \htmlClass{new}{\text{less }}\allowbreak \htmlClass{new}{\text{so.}} @@ shared partials, not simple writing
+  </pre>
+  <!--gfig 50h1--><div class="gfigs" data-gfig="50h1" data-story="[[&quot;Teal stems: the partials of a tone at 200. Ember stems: the partials of a tone at 300.&quot;, [&quot;teal&quot;, &quot;ember&quot;]], [&quot;Every third partial of 200 is every second partial of 300. They meet at 600, 1200 and 1800.&quot;, [&quot;~shared&quot;]], [&quot;Where partials meet there is no beating. That is why a fifth sounds smooth.&quot;, []]]"><svg class="gfig" viewBox="0 0 420 230" style="width:100%;max-width:440px;display:block;margin:12px auto;background:var(--card);border:1px solid var(--grid);border-radius:6px" role="img" aria-label="stems for the partials of 200 and of 300; they fall together at 600, 1200 and 1800"><line x1="30" x2="400" y1="178.0" y2="178.0" style="stroke:var(--ink);stroke-width:1"/><line x1="88.4" x2="88.4" y1="178.0" y2="182.0" style="stroke:var(--ink);stroke-width:1"/><text x="88.4" y="193.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">300</text><line x1="146.8" x2="146.8" y1="178.0" y2="182.0" style="stroke:var(--ink);stroke-width:1"/><text x="146.8" y="193.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">600</text><line x1="205.3" x2="205.3" y1="178.0" y2="182.0" style="stroke:var(--ink);stroke-width:1"/><text x="205.3" y="193.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">900</text><line x1="263.7" x2="263.7" y1="178.0" y2="182.0" style="stroke:var(--ink);stroke-width:1"/><text x="263.7" y="193.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">1200</text><line x1="322.1" x2="322.1" y1="178.0" y2="182.0" style="stroke:var(--ink);stroke-width:1"/><text x="322.1" y="193.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">1500</text><line x1="380.5" x2="380.5" y1="178.0" y2="182.0" style="stroke:var(--ink);stroke-width:1"/><text x="380.5" y="193.0" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">1800</text><line x1="68.9" y1="178.0" x2="68.9" y2="80.0" style="stroke:var(--teal);stroke-width:3"/><line x1="88.4" y1="178.0" x2="88.4" y2="100.0" style="stroke:var(--ember);stroke-width:3"/><line x1="107.9" y1="178.0" x2="107.9" y2="86.7" style="stroke:var(--teal);stroke-width:3"/><line x1="146.8" y1="178.0" x2="146.8" y2="106.7" style="stroke:var(--ember);stroke-width:3"/><line x1="146.8" y1="178.0" x2="146.8" y2="92.0" style="stroke:var(--teal);stroke-width:3"/><line x1="205.3" y1="178.0" x2="205.3" y2="112.0" style="stroke:var(--ember);stroke-width:3"/><line x1="185.8" y1="178.0" x2="185.8" y2="96.3" style="stroke:var(--teal);stroke-width:3"/><line x1="263.7" y1="178.0" x2="263.7" y2="116.3" style="stroke:var(--ember);stroke-width:3"/><line x1="224.7" y1="178.0" x2="224.7" y2="99.9" style="stroke:var(--teal);stroke-width:3"/><line x1="322.1" y1="178.0" x2="322.1" y2="119.9" style="stroke:var(--ember);stroke-width:3"/><line x1="263.7" y1="178.0" x2="263.7" y2="102.9" style="stroke:var(--teal);stroke-width:3"/><line x1="380.5" y1="178.0" x2="380.5" y2="122.9" style="stroke:var(--ember);stroke-width:3"/><line x1="302.6" y1="178.0" x2="302.6" y2="105.5" style="stroke:var(--teal);stroke-width:3"/><line x1="341.6" y1="178.0" x2="341.6" y2="107.7" style="stroke:var(--teal);stroke-width:3"/><line x1="380.5" y1="178.0" x2="380.5" y2="109.6" style="stroke:var(--teal);stroke-width:3"/><text x="146.8" y="34.7" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">shared</text><text x="263.7" y="34.7" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">shared</text><text x="380.5" y="34.7" text-anchor="middle" style="font:600 12px Nunito,system-ui,sans-serif;fill:var(--ink)">shared</text><text x="53.4" y="48.0" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">200</text><text x="53.4" y="61.3" text-anchor="start" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">300</text><text x="210.0" y="222" text-anchor="middle" style="font:11px Nunito,system-ui,sans-serif;fill:var(--muted)">partials of 200 (teal) and 300 (ember): every 600 they meet</text></svg></div><!--/gfig 50h1-->
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · a tone is a chord · ← → keys work</div></section>
+  <!--gwid 50h1--><section class="pic gwid">
+    <div class="eyebrow">The picture · two tones, where their partials meet, and how rough the pair is</div>
+    <div class="panels">
+    <div class="panel"><div class="lbl">The picture</div><div class="chips" id="w50hc"></div><canvas id="w50hv"></canvas><canvas id="w50hr"></canvas><div class="kn"><span class="m">upper</span><input type="range" id="w50hk" min="200" max="420" step="1" value="300"><output id="w50hko"></output></div><button type="button" class="play" id="w50hp">▶ play both</button><div class="cap">Top: teal stems are the first ten partials of 200, ember stems those of the upper tone. Gold rings: partials that meet. Dashed: pairs close enough to beat. Bottom: roughness for every upper tone from 200 to 420, worked out by adding up the beating of every close pair (a standard model, numbers made smooth). The dips fall at small whole ratios.</div><div class="verdict" id="w50hd"></div></div>
+    <div class="panel yourturn"><div class="lbl">Your turn</div><div class="ytlead" style="font-size:.95rem;line-height:1.45">Two tones start together on one pitch. Slide one of them away, slowly, and press the button at the moment you hear two notes and not one.</div><button type="button" class="play" id="y50hp">▶ start the two tones</button><div class="kn"><span class="m">second tone, above the first (waves a second)</span><input type="range" id="y50hk" min="0" max="60" step="0.5" value="0"><output id="y50hko"></output></div> <button type="button" class="play" id="y50ht">now I hear two notes</button> <button type="button" class="play" id="y50hs">stop</button><div class="verdict" id="y50hd"></div></div>
+  </div>
+  </section><!--/gwid 50h1-->
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50h1.1</span><span class="ph understand">understand</span>Why is one tone already a chord? <br>Why does a fifth sound smooth, in terms of partials?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50h2">
+  <h2 class="sthead"><span class="stno">50h2</span>A Grid of Voices</h2>
+  <p data-pid="ae8246">Set several voices down as a grid. Each row is a voice. Each column is a moment.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>moment 1</th><th>moment 2</th><th>moment 3</th></tr>
+    <tr><td>top voice</td><td>7</td><td>9</td><td>7</td></tr>
+    <tr><td>middle voice</td><td>4</td><td>5</td><td>4</td></tr>
+    <tr><td>low voice</td><td>0</td><td>0</td><td>0</td></tr>
+  </table></div>
+  <p data-pid="2fdfb9">Read along a row and it is a melody, a run. Read down a column and it is a chord, a set. <b>Both readings have to work at once.</b> That is the whole craft of writing in parts.</p>
+  <p data-pid="886915" data-cut="50h2">The grid is cut both ways. Rows cut the sound by voice, and columns cut it by moment. The sound that reaches the ear has neither cut in it. The listener makes both.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50h2.1</span><span class="ph understand">understand</span>What does a row of the grid give, and what does a column give? <br>Why must both readings work at once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50h3">
+  <h2 class="sthead"><span class="stno">50h3</span>From One Column to the Next</h2>
+  <p data-pid="cd9b45">Going from one column to the next matches each note to a note. The smoothest matching is the one with the least total travel. In the grid above the columns are the chords 0, 4, 7 and 0, 5, 9 and 0, 4, 7. The low voice stays where it is, and the others go 1 hour and 2. A voice that can stay stays, and a voice that must move takes the nearest place.</p>
+  <p data-pid="cda91c">Least-travel practice: <b>move each voice to the nearest note of the next chord.</b></p>
+  <div class="eqline c6" data-sym="4950" data-tex="\begin{aligned}&amp;\text{choose the matching}\\ &amp;\quad \text{with the least } \textstyle\sum \text{travel}\\ &amp;\text{a practice}:\ \Diamond\neg\text{, with a cost}\end{aligned}"></div>
+  <p data-pid="f80eca" data-cut="50h3">Least travel keeps the cut between voices clear. A voice that moves to the nearest note is still heard as the same voice. A voice that leaps far may be heard as a new one.</p>
+  <pre class="lines" data-k="ember" data-label="worked case: least travel from home to the way back">
+\text{from }\allowbreak \text{0, }\allowbreak \text{4, }\allowbreak \text{7 }\allowbreak \text{to }\allowbreak \text{7, }\allowbreak \text{11, }\allowbreak \text{2} @@ two chords
+\text{7 }\allowbreak \text{stays }\allowbreak \text{at }\allowbreak \text{7: }\allowbreak \text{0 }\allowbreak \text{hours} @@ a shared note holds
+\text{0 }\allowbreak \text{goes }\allowbreak \text{down }\allowbreak \text{to }\allowbreak \text{11: }\allowbreak \text{1 }\allowbreak \text{hour; }\allowbreak \text{4 }\allowbreak \text{goes }\allowbreak \text{down }\allowbreak \text{to }\allowbreak \text{2: }\allowbreak \text{2 }\allowbreak \text{hours} @@ each to its nearest
+\htmlClass{new}{\text{total }}\allowbreak \htmlClass{new}{\text{travel: }}\allowbreak \htmlClass{new}{0 + 1 + 2 = 3}\allowbreak \htmlClass{new}{\text{ hours}} @@ the least-travel practice
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50h3.1</span><span class="ph understand">understand</span>What is the smoothest way from one chord to the next? <br>What does the least-travel practice tell each voice to do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50h4">
+  <h2 class="sthead"><span class="stno">50h4</span>Two Practices and Their Reasons</h2>
+  <p data-pid="f10239"><i>Wide below, close above.</i> 37d3's band of roughness is wider, counted in hours, for low notes than for high. So two notes 3 hours apart are clear high up and muddy low down, and chords are spaced like the spectrum itself: big gaps at the bottom.</p>
+  <p data-pid="519901"><i>Do not move two voices side by side a fifth or an octave apart.</i> Here is the reason. A voice moving in step a fifth above another is heard as the lower one's third partial. The two fuse into one voice with a richer tone, and the grid has lost a row. Breaking the practice is legal, with a cost, and where a thick single line is wanted the cost is the point.</p>
+  <p data-pid="bb1f4a" data-cut="50h4">Both practices guard a cut. Wide spacing below keeps low notes cut apart. The second practice keeps two voices from joining into one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50h4.1</span><span class="ph understand">understand</span>Why are chords spaced wide below and close above? <br>Why do two voices moving a fifth apart lose a row of the grid?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50h5">
+  <h2 class="sthead"><span class="stno">50h5</span>Moves to Check</h2>
+  <pre class="lines" data-k="check" data-label="this step: moves to check">
+\text{“A }\allowbreak \text{fifth }\allowbreak \text{sounds }\allowbreak \text{smooth }\allowbreak \text{because }\allowbreak \text{3 }\allowbreak \text{: }\allowbreak \text{2 }\allowbreak \text{is }\allowbreak \text{simple.”}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; simple to write is no reason; shared partials are.
+\text{Writing }\allowbreak \text{three }\allowbreak \text{good }\allowbreak \text{tunes }\allowbreak \text{and }\allowbreak \text{stacking }\allowbreak \text{them }\allowbreak \text{without }\allowbreak \text{reading }\allowbreak \text{the }\allowbreak \text{columns.}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt;
+\text{“Parallel }\allowbreak \text{fifths }\allowbreak \text{are }\allowbreak \text{wrong.”}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a practice, legal with a cost.
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50h5.1</span><span class="ph understand">understand</span>Why is “3 : 2 is simple” no reason for a fifth to sound smooth? <br>What is the reason?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">50h.6.1</span><span class="tagq">do</span>List the first six partials of tones at 200 and at 250. <br>Which partials meet? <br>What gap is 200 to 250?</div>
+  <div class="chq"><span class="chid">50h.6.2</span><span class="tagq">undo</span><span class="givens"><span class="gtx">Two tones share their partials at 1,200 and 2,400 and no lower ones. One tone is at 300.</span></span>What is the other, and what is the gap?</div>
+  <div class="chq"><span class="chid">50h.6.3</span><span class="tagq">bend</span><span class="givens"><span class="gtx">A bell's partials are not whole multiples of its lowest.</span></span>What does 50h1's argument predict about two bells a pure fifth apart?</div>
+  <div class="chq"><span class="chid">50h.6.4</span><span class="tagq">build</span>Write a grid of three voices and four moments, by hour, in which every column is a major or minor chord and no voice ever moves more than 2 hours.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r50g.html">← 50g · at once, and in turn</a><a href="r50i.html">50i · a chord has a job →</a></nav>
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>The accepted names</h3>
+  <p data-pid="c01586">The partials at whole multiples are the <i>harmonic series</i>. Music in several voices is <i>polyphony</i>, and writing it is <i>counterpoint</i>. Matching notes from chord to chord is <i>voice leading</i>. The second practice is the rule against <i>parallel fifths and octaves</i>.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<!--gwjs 50h1--><script>
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const AC=()=>{ if(!window.__lac) window.__lac=new (window.AudioContext||window.webkitAudioContext)(); return window.__lac; };
+const note=(fr,t,d,v,type)=>{ const a=AC(), o=a.createOscillator(), g=a.createGain(); o.type=type||'triangle'; o.frequency.value=fr; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v||0.16,t+0.015); g.gain.exponentialRampToValueAtTime(0.0008,t+Math.max(0.05,d)); o.connect(g).connect(a.destination); o.start(t); o.stop(t+d+0.05); };
+const tone=(freqs,dur,gap)=>{ const t0=AC().currentTime+0.04; freqs.forEach((fr,i)=>note(fr,t0+(gap||0)*i,dur,0.17/Math.max(1,gap?1:freqs.length))); };
+const gcd=(a,b)=>{ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; };
+const chips=(host,names,cur,fn)=>{ names.forEach(([k,t])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; if(k===cur) b.className='on'; b.onclick=()=>{ [...host.children].forEach(z=>z.classList.toggle('on',z===b)); fn(k); }; host.appendChild(b); }); };
+const xy=(i,n)=>{ const a=Math.PI/2-i*2*Math.PI/(n||12); return [Math.cos(a),Math.sin(a)]; };
+const R=[[1,1,'unison'],[6,5,'minor third'],[5,4,'major third'],[4,3,'fourth'],[3,2,'fifth'],[5,3,'major sixth'],[2,1,'octave']];
+const rough=u=>{ let s=0; for(let i=1;i<=6;i++) for(let j=1;j<=6;j++){ const a=200*i,b=u*j,lo=Math.min(a,b),d=Math.abs(a-b),c=0.24/(0.0207*lo+18.96); s+=Math.pow(0.88,i+j-2)*(Math.exp(-3.5*c*d)-Math.exp(-5.75*c*d)); }
+  for(let i=1;i<=6;i++) for(let j=i+1;j<=6;j++){ [200,u].forEach(f0=>{ const a=f0*i,b=f0*j,d=b-a,c=0.24/(0.0207*a+18.96); s+=Math.pow(0.88,i+j-2)*(Math.exp(-3.5*c*d)-Math.exp(-5.75*c*d)); }); } return s; };
+const CUR=[]; for(let u=200;u<=420;u++) CUR.push(rough(u)); const MX=Math.max(...CUR), MN=Math.min(...CUR);
+const P=plane($('w50hv'),{x:[0,2100],y:[0,1.2],grid:0,labels:false,aspect:0.42,draw:P=>{ const u=+$('w50hk').value;
+  for(let k=1;k<=10;k++){ P.line(200*k,0,200*k,1/(1+0.12*k),'--teal',3); if(u*k<2100) P.line(u*k,0,u*k,0.8/(1+0.12*k),'--ember',3); }
+  for(let i=1;i<=10;i++) for(let j=1;j<=10;j++){ const a=200*i,b=u*j; if(b>2100) continue; const d=Math.abs(a-b); if(d<0.5) P.circle(a,1.08,24,'--gold',2); else if(d<40) P.line(Math.min(a,b),1.1,Math.max(a,b),1.1,'--muted',2,[3,3]); } }});
+const Q=plane($('w50hr'),{x:[195,425],y:[-0.14,1.12],grid:0,labels:false,aspect:0.44,draw:Q=>{ const u=+$('w50hk').value;
+  Q.fn(x=>(rough(x)-MN)/(MX-MN),'--ember',2);
+  R.forEach(([p,q,n],i)=>{ const x=200*p/q; Q.line(x,-0.05,x,1.02,'--grid',1,[2,3]); Q.text(p+'/'+q,x,i%2?1.04:-0.1,'--muted','center',10); });
+  Q.dot(u,(rough(u)-MN)/(MX-MN),'--ink',6); }});
+const upd=()=>{ const u=+$('w50hk').value; let meet=0,near=0; for(let i=1;i<=10;i++) for(let j=1;j<=10;j++){ const a=200*i,b=u*j; if(b>2100) continue; const d=Math.abs(a-b); if(d<0.5) meet++; else if(d<40) near++; }
+  const r=(rough(u)-MN)/(MX-MN), g=gcd(u,200), nmx=R.find(([p,q])=>p*200===q*u);
+  $('w50hko').textContent=u; $('w50hd').textContent='200 and '+u+(nmx?' ('+nmx[2]+', '+nmx[0]+'/'+nmx[1]+')':' (ratio '+(u/g)+'/'+(200/g)+')')+': '+meet+' partials meet, '+near+' pairs beat. Roughness '+f(100*r,0)+' on a scale where the smoothest pair here is 0 and the roughest 100.';
+  P.redraw(); Q.redraw(); };
+chips($('w50hc'),R.map(([p,q,n])=>[n,n]),null,n=>{ const [p,q]=R.find(z=>z[2]===n); $('w50hk').value=Math.round(200*p/q); upd(); });
+$('w50hk').oninput=upd; $('w50hp').onclick=()=>tone([200,+$('w50hk').value],1.8); upd();
+})();
+(function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
+const AC=()=>{ if(!window.__lac) window.__lac=new (window.AudioContext||window.webkitAudioContext)(); return window.__lac; };
+const note=(fr,t,d,v,type)=>{ const a=AC(), o=a.createOscillator(), g=a.createGain(); o.type=type||'triangle'; o.frequency.value=fr; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v||0.16,t+0.015); g.gain.exponentialRampToValueAtTime(0.0008,t+Math.max(0.05,d)); o.connect(g).connect(a.destination); o.start(t); o.stop(t+d+0.05); };
+const tone=(freqs,dur,gap)=>{ const t0=AC().currentTime+0.04; freqs.forEach((fr,i)=>note(fr,t0+(gap||0)*i,dur,0.17/Math.max(1,gap?1:freqs.length))); };
+const gcd=(a,b)=>{ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a; };
+const chips=(host,names,cur,fn)=>{ names.forEach(([k,t])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=t; if(k===cur) b.className='on'; b.onclick=()=>{ [...host.children].forEach(z=>z.classList.toggle('on',z===b)); fn(k); }; host.appendChild(b); }); };
+const xy=(i,n)=>{ const a=Math.PI/2-i*2*Math.PI/(n||12); return [Math.cos(a),Math.sin(a)]; };
+let o1=null,o2=null,g=null; const stop=()=>{ if(o1){ try{o1.stop();o2.stop();}catch(e){} o1=o2=null; } };
+$('y50hp').onclick=()=>{ stop(); const a=AC(); g=a.createGain(); g.gain.value=0.12; g.connect(a.destination); o1=a.createOscillator(); o2=a.createOscillator(); o1.frequency.value=330; o2.frequency.value=330+(+$('y50hk').value); o1.connect(g); o2.connect(g); o1.start(); o2.start(); $('y50hd').textContent='One note. Now slide.'; };
+$('y50hk').oninput=()=>{ const d=+$('y50hk').value; $('y50hko').textContent=f(d,1); if(o2) o2.frequency.setTargetAtTime(330+d,AC().currentTime,0.02); };
+$('y50hs').onclick=stop; $('y50hko').textContent='0';
+$('y50ht').onclick=()=>{ const d=+$('y50hk').value; $('y50hd').textContent='You placed the cut at '+f(d,1)+' waves a second apart, a ratio of '+f((330+d)/330,3)+'. Below about 15 most ears hear one note that beats. Then comes roughness, and only past it two notes (37d3). The slide had no step in it anywhere. The cut between one and two is made by the ear, and another listener will place it elsewhere.'; };
+})();
+</script><!--/gwjs 50h1-->
+<script>
+(function(){
+const {tex,col,stepper,plane}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'ember',kl:"partials",t:R`1,2,3,4,5,6`,n:"Whole multiples."},
+  {k:'ember',kl:"4 : 5 : 6",t:R`\text{a major chord}`,n:"Inside every bowed note."},
+  {k:'ember',kl:"so",t:R`\htmlClass{new}{\text{shared partials, no beats}}`,n:"Why a fifth is smooth."}
+],{title:"The slides · a tone is a chord · ← → keys work"});
+})();
+</script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

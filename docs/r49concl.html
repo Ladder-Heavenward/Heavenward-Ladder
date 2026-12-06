@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Few Sounds, No Last Sentence</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+.pic .panels{grid-template-columns:1fr 1fr}
+@media (max-width:760px){.pic .panels{grid-template-columns:1fr}}
+.panel{align-content:start;min-width:0}
+.pic .eqbox{font-size:.92rem;white-space:normal;overflow-x:auto}
+@media (max-width:520px){.pic .eqbox{font-size:.8rem}}
+.rows .row.wide{grid-template-columns:minmax(0,1fr)} .rows .row.wide .n{max-width:none;padding-left:10px;border-left:2px solid var(--grid)}
+@media (max-width:520px){.rows .row .m{font-size:.9rem}.eqline{font-size:.9rem}}
+.kn{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;font-size:.88rem}
+.kn input{width:100%} .kn output{font-family:var(--mono);font-size:.82rem;min-width:4.2em;text-align:right}
+.verdict{font-size:.95rem;padding:6px 10px;border-left:3px solid var(--grid);background:var(--sand);border-radius:0 4px 4px 0}
+.verdict.win{border-left-color:var(--teal)} .verdict.lose{border-left-color:var(--ember)}
+.lbl{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin:4px 0 -4px}
+table.tt td.l{text-align:left}
+.cl-lock{display:none;border-left:3px solid var(--gold);background:var(--sand);padding:10px 14px;border-radius:0 4px 4px 0;max-width:66ch}
+body.cl-locked .cl-lock{display:block} body.cl-locked .cl-body{display:none}
+.cl-lock button{margin-top:6px;font-size:.8rem}
+.claim{border:1px solid var(--grid);border-left:4px solid var(--teal);background:var(--card);border-radius:0 6px 6px 0;padding:10px 16px;max-width:66ch}
+.claim p{margin:.4em 0}
+ul.cl-adds{max-width:66ch;padding-left:1.1em} ul.cl-adds li{margin:.5em 0}
+ul.cl-adds .cl-w{display:none;color:var(--muted);font-style:italic}
+ul.cl-adds li.cl-wait .cl-t{display:none} ul.cl-adds li.cl-wait .cl-w{display:inline}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r49crypt.html">← 49·crypt can a dead script be read?</a><a href="r50.html">next: 50 a song makes promises and keeps them →</a></p>
+  <div class="tags"><span class="tag concl">49·∎ · conclusion</span></div>
+  <h1>A Few Sounds, No Last Sentence</h1>
+  <p class="gesture" data-pid="7e7118">A language builds twice: a few dozen sounds build some thousands of word parts, and the word parts build sentences without end. A sentence is whole when its waits are closed, a group when one word can stand in for it, and a claim when it is said in a place.</p>
+</header>
+
+<section class="class">
+  <div class="eyebrow">The conclusion · the rung's claim, in full, and its proof</div>
+  <div class="cl-lock"><p>This page opens once every question on <a href="r49l.html">49l</a> is ticked. The claim below is proved from the steps of this rung, so it waits for them.</p><button type="button" class="cl-peek">reviewing the ladder? open it anyway</button></div>
+  <div class="cl-body">
+  <h3>What the rung set out to show</h3>
+  <p data-pid="111316">The survey of <a href="r49.html">rung 49</a> asked what the climber’s English, and then a song, stood on. The proof steps, <a href="r49a.html">49a</a>, <a href="r49b.html">49b</a>, <a href="r49c.html">49c</a>, <a href="r49d.html">49d</a>, <a href="r49e.html">49e</a>, <a href="r49f.html">49f</a>, <a href="r49g.html">49g</a>, <a href="r49h.html">49h</a>, <a href="r49i.html">49i</a>, <a href="r49j.html">49j</a>, <a href="r49k.html">49k</a>, <a href="r49l.html">49l</a>, each proved one part. This page puts the claim together.</p>
+  <h3>The claim, in full</h3>
+  <div class="claim">
+  <p data-pid="500b90"><b>A language builds twice. A few dozen sounds that mean nothing build some thousands of word parts that mean something, and the word parts build sentences without end.</b> Everything else in the rung says how the second build is done and how a listener undoes it.</p>
+  </div>
+  <h3>What was shown</h3>
+  <ul><li data-pid="726b87">A sentence opens waits and is whole when all are closed, and a listener holds them on a stack (49a, 49e4).</li><li data-pid="7141a7">A language's sounds are classes of mouth noises, cut by the swap test, and each sound is a list of yes-or-no answers (49b).</li><li data-pid="d25d1f">A syllable is start, vowel and end, with techniques no speaker was told (49c).</li><li data-pid="78b172">A word part is an arrow between kinds of word, and parts join only when kinds meet (49d).</li><li data-pid="f6161a">A sentence is groups inside groups. One string can have two trees. There is no longest sentence (49e).</li><li data-pid="eaedf0">A verb is 0a4's bracket, it takes its things one at a time, and three is as many as it needs (49f).</li><li data-pid="2b187a">Meaning is a map from builds to claims that keeps the joining, with exceptions (49g).</li><li data-pid="e298c0">A sentence is an arrow from places to claims (49h).</li><li data-pid="03f002">What is meant beyond what is said is reckoned from what was left unsaid, and can be taken back (49i).</li><li data-pid="2b336d">A report is worked out from a saying and cannot be run backward, and a swap inside one must be checked (49j).</li><li data-pid="8fb912">Telling is a run and describing is a set (49k).</li><li data-pid="807d35">A claim is held out in a mood, and an against-fact “if” is not settled by the table (49l).</li></ul>
+  <h3>The Proof</h3>
+  <p data-pid="c33696">Each part below is a technique already proved on a step of this rung, or a practice or law named there. The proof cites them by name and joins them.</p>
+  <pre class="lines" data-k="ember" data-label="sounds and words">
+\text{a string is whole when every wait is closed, no word left over} @@ the whole-sentence technique (49a)
+\text{two noises are one sound when no swap changes a word} @@ the told-apart technique (49b)
+\text{a word fits the rules of start, vowel and end, so it is possible} @@ the possible-word technique (49c)
+\htmlClass{new}{\text{word parts join only where the kinds meet}} \quad \blacksquare @@ the kinds-meet technique (49d)
+  </pre>
+  <pre class="lines" data-k="ember" data-label="groups and gaps">
+\text{a run that a single word can stand in for is a group} @@ the stands-in technique (49e)
+\text{every sentence has a longer one, so there is no longest} @@ the longer-sentence technique (49e)
+\text{the turned verb swaps its fillers and keeps the claim} @@ the turned-verb technique (49f)
+\htmlClass{new}{\text{the meaning of a group is the joining of the meanings of its parts}} \quad \blacksquare @@ the join-then-mean technique (49g), with the exceptions it names
+  </pre>
+  <pre class="lines" data-k="ember" data-label="places and claims">
+\text{a sentence pinned to a place makes one claim} @@ the pinned technique (49h)
+\text{what is meant beyond what is said is reckoned from what was left unsaid, and can be taken back} @@ the left-unsaid technique (49i)
+\text{a report is worked out from a saying and cannot be run backward} @@ the report technique (49j)
+\text{swap two telling sentences and the story changes; swap two describing ones and it does not} @@ the order-of-telling technique (49k)
+\htmlClass{new}{\text{a claim is held out in a mood, and an against-fact “if” is not settled by the table}} \quad \blacksquare @@ the moods of 49l
+  </pre>
+  <h3>What it closes</h3>
+  <p data-pid="09264c">The trust. From rung 0 the ladder wrote in English and promised nothing about how reading works. It kept a few rules of writing and gave no reasons. The reasons are now results.</p>
+  <table class="tt" data-pid="a5149b"><thead><tr><th>The ladder's rule of writing</th><th>The result it rests on</th></tr></thead><tbody><tr><td>Few clauses to a sentence</td><td>The listener's stack is shallow (49e4)</td></tr><tr><td>No “it” that could point two ways</td><td>Two targets make two claims (49h4)</td></tr><tr><td>A named instance before the letters</td><td>Meaning is built from parts the reader must already hold (49g3)</td></tr><tr><td>The key sentence in plain words</td><td>A phrase worn by use is read whole, and a new one must be built (49g4)</td></tr><tr><td>“From here on” at each new mark</td><td>A mark is mentioned before it is used (49m1)</td></tr><tr><td>Brackets wherever the build could be doubted</td><td>One string, two trees (49e2)</td></tr></tbody></table>
+  <p data-pid="a47738"><b>The ladder had complete confidence in the climber's English, and this rung shows what that confidence stood on: rules the climber already kept and had never been told.</b></p>
+  <h3>What the rest of the rung adds</h3>
+  <p data-pid="491e50">Each step and annex after the proof steps adds a line to the claim. A line appears here once you have finished its page.</p>
+  <ul class="cl-adds">
+    <li data-after="r49m" data-pid="215666"><b><a href="r49m.html">49m a language talking about itself</a></b>: <span class="cl-t">the rung is itself a language mentioning its own words, and it marked each mention.</span><span class="cl-w">its line appears when you finish it.</span></li>
+    <li data-after="r49n" data-pid="4301dc"><b><a href="r49n.html">49n marks for speech</a></b>: <span class="cl-t">writing is a map laid over speech, and the page you are reading keeps word parts steadier than sounds.</span><span class="cl-w">its line appears when you finish it.</span></li>
+    <li data-after="r49o" data-pid="adc844"><b><a href="r49o.html">49o many tongues, and what a translation keeps</a></b>: <span class="cl-t">a translation of this ladder would keep its claims and lose its wording.</span><span class="cl-w">its line appears when you finish it.</span></li>
+    <li data-after="r49p" data-pid="6b5664"><b><a href="r49p.html">49p sound change by rewrites</a></b>: <span class="cl-t">the English of these pages is one stage of a run of rewrites, and its odd spellings are the earlier stages showing through.</span><span class="cl-w">its line appears when you finish it.</span></li>
+    <li data-after="r49q" data-pid="862235"><b><a href="r49q.html">49q counting a language</a></b>: <span class="cl-t">the commonest words on any page of the ladder are its shortest and least regular.</span><span class="cl-w">its line appears when you finish it.</span></li>
+    <li data-after="r49r" data-pid="a76805"><b><a href="r49r.html">49r rules that describe and rules that are taught</a></b>: <span class="cl-t">the ladder's rules of writing are practices, chosen for a reason, and not laws of English.</span><span class="cl-w">its line appears when you finish it.</span></li>
+    <li data-after="r49s" data-pid="c10aab"><b><a href="r49s.html">49s moves to check for a whole sentence</a></b>: <span class="cl-t">twelve moves to check in any sentence, the ladder's own included.</span><span class="cl-w">its line appears when you finish it.</span></li>
+    <li data-after="r49cb0" data-pid="a83292"><b><a href="r49cb0.html">49·cb0 the bracket was a verb</a></b>: <span class="cl-t">Every bracket with gaps that rung 0 drew was a verb, and its gaps were the things the verb needs. 0a5’s technique of places was English word order, and 0a8’s “something” keeps a gap open without naming it, as the turned form does.</span><span class="cl-w">its line appears when you finish it.</span></li>
+    <li data-after="r49cb1" data-pid="e672d2"><b><a href="r49cb1.html">49·cb1 what “or” says and what it adds</a></b>: <span class="cl-t">Rung 1’s tables give what “or” and “and” say. A listener adds “not both” to “or” by 49i2’s reckoning and “and then” to “and” between telling sentences, and both can be taken back with no clash.</span><span class="cl-w">its line appears when you finish it.</span></li>
+    <li data-after="r49cb2" data-pid="96f04f"><b><a href="r49cb2.html">49·cb2 the colon was a clause</a></b>: <span class="cl-t">The colon of set-builder marks is an English clause word: the noun gives the set and the clause gives the test. Two sifting clauses agree in either order, and a clause set off by commas does not sift: it adds a claim about the whole set.</span><span class="cl-w">its line appears when you finish it.</span></li>
+    <li data-after="r49cb37" data-pid="0a104f"><b><a href="r49cb37.html">49·cb37 a vowel is a spectrum</a></b>: <span class="cl-t">A vowel is the shape of a spectrum, read off as its first two formants. A language sorts the points of that plane into classes, as it sorts noises into sounds, and pitch can change while the vowel holds, since pitch is the source and the vowel is the filter.</span><span class="cl-w">its line appears when you finish it.</span></li>
+    <li data-after="r49cb41" data-pid="ffe76a"><b><a href="r49cb41.html">49·cb41 the stack in the listener</a></b>: <span class="cl-t">For a listener the depth of a sentence is the most waits open at once. Long sentences whose waits close at once are easy; nested ones pile waits up. The techniques of English need a stack machine, and a listener is one with a stack of about two plates.</span><span class="cl-w">its line appears when you finish it.</span></li>
+    <li data-after="r49cb48" data-pid="ebfe18"><b><a href="r49cb48.html">49·cb48 a language is a category</a></b>: <span class="cl-t">Kinds of word are the things and word parts the arrows of a category, and both of its techniques hold: the two meanings of “unlockable” are two different rows of arrows. Meaning is a map of categories where a language is built from parts, and fails where a phrase is learned whole.</span><span class="cl-w">its line appears when you finish it.</span></li>
+    <li data-after="r49phys" data-pid="9a7b38"><b><a href="r49phys.html">49·phys how does a mouth make a vowel?</a></b>: <span class="cl-t">A mouth is a pipe closed at the voice box and open at the lips, and it rings at odd multiples of c/4L. The tongue squeezes it to move the first two peaks, and a listener hears their pattern against the speaker’s own length.</span><span class="cl-w">its line appears when you finish it.</span></li>
+    <li data-after="r49eng" data-pid="257b25"><b><a href="r49eng.html">49·eng how does a machine turn speech into text?</a></b>: <span class="cl-t">A run of n sounds can be cut 2^(n−1) ways, too many to try. A machine scores a cut by the product of its words’ chances and keeps only the best way to reach each place, which turns a doubling count into a squaring one.</span><span class="cl-w">its line appears when you finish it.</span></li>
+    <li data-after="r49time" data-pid="287c57"><b><a href="r49time.html">49·time how fast does a language change?</a></b>: <span class="cl-t">A steady share of words kept is a clock: r^t for one language, r^(2t) shared between two. With r = 0.86, 74% shared gives a split about a thousand years ago. The share is not steady across languages, so the dates are wide guesses, and the method is argued over.</span><span class="cl-w">its line appears when you finish it.</span></li>
+    <li data-after="r49stat" data-pid="1590a6"><b><a href="r49stat.html">49·stat why are the commonest words the shortest?</a></b>: <span class="cl-t">If a commoner word were longer than a rarer one, swapping them would shorten the average, so the best code puts short words on common meanings. A word with chance p is best given about −log₂ p marks, and a language settles between a speaker’s effort and a listener’s.</span><span class="cl-w">its line appears when you finish it.</span></li>
+    <li data-after="r49comp" data-pid="b2cc53"><b><a href="r49comp.html">49·comp how does a machine guess the next word?</a></b>: <span class="cl-t">A machine guesses the next word from a chance grid whose columns are filled by counting text. Looking back n words needs V^n columns, far more than any text fills, so an unseen run must be given a chance from shorter runs and not a zero.</span><span class="cl-w">its line appears when you finish it.</span></li>
+    <li data-after="r49bio" data-pid="b605f8"><b><a href="r49bio.html">49·bio how does a child learn rules nobody states?</a></b>: <span class="cl-t">A child’s “goed” and “wugs” are words nobody said to them, so the child holds techniques and not only lists. Where those techniques come from, what is heard against what is held before hearing, is argued over.</span><span class="cl-w">its line appears when you finish it.</span></li>
+    <li data-after="r49then" data-pid="35529f"><b><a href="r49then.html">49·then how do we know what was spoken before writing?</a></b>: <span class="cl-t">Matches that hold across many words of related languages are the traces of rewrites. Run backward with the fewest rewrites, they rebuild words nobody heard, and one such rebuilding predicted sounds later found in Hittite.</span><span class="cl-w">its line appears when you finish it.</span></li>
+    <li data-after="r49crypt" data-pid="184228"><b><a href="r49crypt.html">49·crypt can a dead script be read?</a></b>: <span class="cl-t">A script’s count of marks tells whether it writes sounds, syllables or words. The way its endings change sorts the marks into a grid with no sounds known, and one right guess at a row and a column makes the whole grid read as a language.</span><span class="cl-w">its line appears when you finish it.</span></li>
+  </ul>
+  <h3>The middle a language needs</h3>
+  <p data-pid="b61880">A language is full of middles. “Blick” is no English word, and it could be one: it fits <a href="r49c.html">a syllable’s three parts</a>. Irregular forms keep to the commonest words, with the exceptions the law of <a href="r49d.html">the parts of words</a> expects. One clause nested inside another is easy, and two are hard but not wrong, as <a href="r49e.html">groups inside groups</a> found. An against-fact “if” is not settled by the table for “if”, as <a href="r49l.html">how a claim is held out</a> showed. A spelling taught in school is neither a law of the language nor nothing: it is a practice, as <a href="r49r.html">rules that describe and rules that are taught</a> sorted them.</p>
+  <p data-pid="3a18fc">None of these could be said if every claim about a language had to come out true or false with nothing between. Rung 7 fixed two values for statements, and <a href="r07g.html">yes or no is data</a> did not claim them for the world. So this rung could state each middle exactly, in a statement that is itself true or false: “bnick” fits no English start, and every speaker says it in a quick “bannock”.</p>
+  <p data-pid="c30be5">Each of these middles is a cut that could fall in more than one place. Speech reaches the ear unbroken, and its speakers cut it into sounds, words and groups. “A name” and “an aim” are one run of sounds. The rung stated where speakers place each cut, and where they differ.</p>
+<p data-pid="13dc30" data-pp="1">Each cut has two sides. A speaker performs a sentence: places its cuts, opens each wait and closes it. A listener parses it: finds the cuts, holds the waits, and guesses each close, and the guess is kept or denied at a later cut. The law about nested sentences is a law of the parse. The practice about where to stop is a practice of performing.</p>
+  <p data-pid="2f605a"><b>The climb has been letting middles in, with more rigour each time. Rung 50 says how, and how far it reaches.</b></p>
+  <h3>What is left open</h3>
+  <p data-pid="1876a2">A sentence has been taken as a thing said. Later, it is taken as a thing sung.</p>
+  </div>
+</section>
+
+<nav class="nextrung"><a href="r49crypt.html">← 49·crypt · can a dead script be read?</a><a href="r50.html">50 · a song makes promises and keeps them →</a></nav>
+</div>
+
+<script src="rung.js"></script>
+<script>
+(function(){
+  const need="r49l";
+  let p={}; try{ p=JSON.parse(LS.getItem('pages:done')||'{}')||{}; }catch(e){}
+  let peek=false; try{ peek=sessionStorage.getItem('cl:peek')==='1'; }catch(e){}
+  const done=k=>!!(p[k]&&p[k].v);
+  function apply(){
+    const open=peek||done(need);
+    document.body.classList.toggle('cl-locked',!open);
+    document.querySelectorAll('ul.cl-adds li[data-after]').forEach(li=>li.classList.toggle('cl-wait',!(peek||done(li.dataset.after))));
+    if(open&&done(need)){ const me=(window.ladderPage?ladderPage():(location.pathname.split('/').pop()||'').replace(/\.html?$/,''));
+      if(window.MarksSync&&MarksSync.reportPage) MarksSync.reportPage(me,true,true,true,false);
+      else { try{ p[me]={v:true,a:true,o:true,h:false,t:Date.now()}; LS.setItem('pages:done',JSON.stringify(p)); }catch(e){} } }
+  }
+  const b=document.querySelector('.cl-peek'); if(b) b.addEventListener('click',()=>{ peek=true; try{ sessionStorage.setItem('cl:peek','1'); }catch(e){} apply(); });
+  apply();
+  try{ if(window.MarksSync&&MarksSync.pages) MarksSync.pages().then(q=>{ if(q){ p=Object.assign({},p,q); apply(); } },()=>{}); }catch(e){}
+})();
+</script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roughness Put to Work</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+.pic .panels{grid-template-columns:1fr}
+.panel{align-content:start;min-width:0}
+.kn{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;font-size:.88rem}
+.kn input{width:100%} .kn output{font-family:var(--mono);font-size:.82rem;min-width:4.2em;text-align:right}
+.verdict{font-size:.95rem;padding:6px 10px;border-left:3px solid var(--grid);background:var(--sand);border-radius:0 4px 4px 0}
+table.tt td,table.tt th{text-align:left}
+blockquote.verse{margin:10px 0 10px 18px;padding:4px 12px;border-left:3px solid var(--grid);font-style:italic}
+.play{font:inherit;font-size:.85rem;padding:3px 10px;border:1px solid var(--grid);border-radius:4px;background:var(--card);color:var(--ink);cursor:pointer}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r50i.html">← 50i a chord has a job</a><a href="r50k.html">next: 50k mist →</a></p>
+  <div class="tags"><span class="tag proof">50j · proof</span></div>
+  <h1>Roughness Put to Work</h1>
+  <p data-pid="3e9507">50b3 said a rough gap opens a flag. A writer who knows that does not avoid roughness. A writer places it.</p>
+  <p class="gesture" data-pid="1ec3e8"><b>A rough gap inside a chord is what gives the chord its job: the way-back chord pulls because it holds a gap of six hours whose two notes each step to a smooth gap.</b> Roughness has a price, and the price can be reckoned.</p>
+</header>
+
+<section class="class step" data-step="50j1">
+  <h2 class="sthead"><span class="stno">50j1</span>The Gap of Six</h2>
+  <p data-pid="d7dc72">Add one note to the way-back chord: 7, 11, 2 and now 5. Inside it sit the hours 11 and 5, six hours apart, half the clock. It is the roughest gap that is not a neighbour.</p>
+  <p data-pid="ea1122">Now let each of the two move by one hour, in opposite ways. Hour 11 goes up to 0. Hour 5 goes down to 4. They land on 0 and 4, a gap of four, smooth, and two notes of the home chord. <b>That motion is the close.</b> Take the gap of six out and the chord still points home, weakly.</p>
+  <p data-pid="21cf8b" data-cut="50j1">A gap of six cuts the octave into two equal halves. The flag opens at the cut where the gap sounds, and closes at the cut where both notes move.</p>
+  <pre class="lines" data-k="ember" data-label="worked case: the gap of six in the key of 5">
+\text{home }\allowbreak \text{at }\allowbreak \text{5: }\allowbreak \text{the }\allowbreak \text{way-back }\allowbreak \text{chord }\allowbreak \text{is }\allowbreak \text{0, }\allowbreak \text{4, }\allowbreak \text{7, }\allowbreak \text{and }\allowbreak \text{the }\allowbreak \text{added }\allowbreak \text{note }\allowbreak \text{is }\allowbreak \text{10} @@ seven hours up from home, and one more
+\text{4 }\allowbreak \text{and }\allowbreak \text{10 }\allowbreak \text{are }\allowbreak \text{six }\allowbreak \text{hours }\allowbreak \text{apart} @@ the rough gap
+\text{4 }\allowbreak \text{goes }\allowbreak \text{up }\allowbreak \text{to }\allowbreak \text{5; }\allowbreak \text{10 }\allowbreak \text{goes }\allowbreak \text{down }\allowbreak \text{to }\allowbreak \text{9} @@ each moves one hour
+\htmlClass{new}{\text{They }}\allowbreak \htmlClass{new}{\text{land }}\allowbreak \htmlClass{new}{\text{on }}\allowbreak \htmlClass{new}{\text{5 }}\allowbreak \htmlClass{new}{\text{and }}\allowbreak \htmlClass{new}{\text{9, }}\allowbreak \htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{gap }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{four, }}\allowbreak \htmlClass{new}{\text{two }}\allowbreak \htmlClass{new}{\text{notes }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{home }}\allowbreak \htmlClass{new}{\text{chord }}\allowbreak \htmlClass{new}{\text{5, }}\allowbreak \htmlClass{new}{\text{9, }}\allowbreak \htmlClass{new}{\text{0.}} @@ the close
+  </pre>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · the gap of six · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50j1.1</span><span class="ph understand">understand</span>What gap sits inside the way-back chord with its added note? <br>Where do its two notes go, and why is that motion the close?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50j2">
+  <h2 class="sthead"><span class="stno">50j2</span>Six Is Its Own Mirror</h2>
+  <p data-pid="6dd6aa">Own-mirror technique: <b>on the clock of twelve, six is the only gap, other than nothing, that is the same going up as going down.</b></p>
+  <div class="eqline c6" data-sym="4950" data-tex="\begin{aligned}&amp;g \equiv -g \pmod{12} \Leftrightarrow g \in \{0, 6\}\end{aligned}"></div>
+  <pre class="lines" data-k="ember" data-label="this step: the own-mirror technique">
+-g \equiv 12 - g \pmod{12} @@ 43a
+g \equiv -g \Leftrightarrow g = 12 - g,\quad 0 &lt; g &lt; 12 @@ line 2
+\htmlClass{new}{2g = 12 \Rightarrow g = 6 \quad \blacksquare} @@ line 3
+  </pre>
+  <p data-pid="20007c">So the pair 11 and 5 can be read as 5 and 11, and can close the other way: 5 up to 6, 11 down to 10, landing on 6 and 10, a gap of four in the key whose home is six hours off. One rough gap belongs to two keys, as far apart as keys can be, and can close into either. <b>One gap, two jobs.</b></p>
+  <p data-pid="b8ff2c" data-cut="50j2">That is why six is its own mirror: a cut at the half is the same counted from either end.</p>
+  <pre class="lines" data-k="ember" data-label="worked case: every gap against its mirror">
+\text{1 }\allowbreak \text{and }\allowbreak \text{11; }\allowbreak \text{2 }\allowbreak \text{and }\allowbreak \text{10; }\allowbreak \text{3 }\allowbreak \text{and }\allowbreak \text{9; }\allowbreak \text{4 }\allowbreak \text{and }\allowbreak \text{8; }\allowbreak \text{5 }\allowbreak \text{and }\allowbreak \text{7} @@ g up is 12 − g down
+\text{6 }\allowbreak \text{and }\allowbreak \text{6} @@ the only pair alike
+\htmlClass{new}{\text{So }}\allowbreak \htmlClass{new}{\text{only }}\allowbreak \htmlClass{new}{\text{six }}\allowbreak \htmlClass{new}{\text{reads }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{same }}\allowbreak \htmlClass{new}{\text{both }}\allowbreak \htmlClass{new}{\text{ways.}} @@ the own-mirror technique, checked case by case
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50j2.1</span><span class="ph understand">understand</span>Why is six the only gap that is its own mirror? <br>Why does one rough gap belong to two keys?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50j3">
+  <h2 class="sthead"><span class="stno">50j3</span>Chords With No Home</h2>
+  <p data-pid="41c6c9">Some chords cut the clock evenly. Four notes three hours apart: 0, 3, 6, 9. Three notes four hours apart: 0, 4, 8. Turn the clock by the step and the chord lands on itself. So it looks the same from each of its notes, and nothing in it says which note is the bottom. Such a chord can be read in several keys at once, and that is its use: it goes where the key is meant to be in doubt.</p>
+  <p data-pid="2e88f0" data-cut="50j3">These chords cut the clock into equal pieces, so no cut stands out as first. 50f3 said a ring has no first place, and such a chord does nothing to choose one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50j3.1</span><span class="ph understand">understand</span>Why does a chord that cuts the clock evenly have no home? <br>What happens when the clock is turned by its step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50j4">
+  <h2 class="sthead"><span class="stno">50j4</span>Gaps Grow Faster Than Notes</h2>
+  <p data-pid="baf030">A chord of n notes holds n(n − 1)/2 gaps, one for each pair. Three notes hold 3 gaps. Four hold 6. Five hold 10. Each added note brings more new gaps than the last one did, and that is why a chord thickens so fast.</p>
+  <p data-pid="663241" data-cut="50j4">Each added note is one more cut of the octave, and each new cut makes a gap with every cut already there.</p>
+  <pre class="lines" data-k="ember" data-label="worked case: gaps in six and seven notes">
+\text{six }\allowbreak \text{notes: }\allowbreak \tfrac{6 \times 5}{2} = 15\allowbreak \text{ gaps} @@ one per pair
+\text{seven }\allowbreak \text{notes: }\allowbreak \tfrac{7 \times 6}{2} = 21\allowbreak \text{ gaps} @@ one per pair
+\htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{seventh }}\allowbreak \htmlClass{new}{\text{note }}\allowbreak \htmlClass{new}{\text{added }}\allowbreak \htmlClass{new}{\text{6 }}\allowbreak \htmlClass{new}{\text{new }}\allowbreak \htmlClass{new}{\text{gaps; }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{sixth }}\allowbreak \htmlClass{new}{\text{added }}\allowbreak \htmlClass{new}{\text{5}} @@ the n-th note brings n − 1
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50j4.1</span><span class="ph understand">understand</span>How many gaps does a chord of n notes hold? <br>Why does a chord thicken faster than notes are added?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50j5">
+  <h2 class="sthead"><span class="stno">50j5</span>The Price of a Rough Gap</h2>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>It costs more</th><th>It costs less</th></tr>
+    <tr><td>on a strong place</td><td>on a weak place</td></tr>
+    <tr><td>held long</td><td>passed through quickly</td></tr>
+    <tr><td>low down (50h4)</td><td>high up</td></tr>
+    <tr><td>arrived at by a leap</td><td>arrived at by a step</td></tr>
+  </table></div>
+  <p data-pid="314c06">The full form of a flag, one stage at a time. A note sounds smooth in one chord. It is held over while the chord changes under it, and turns rough. Then it steps down into the new chord. Made ready, sounded, closed.</p>
+  <p data-pid="b68871">Roughness that is never closed is a second use: colour. A chord may carry a rough gap from the first bar to the last and be home all the while. Then no flag was opened, because the listener was never led to expect a change.</p>
+  <p data-pid="1cb5bf" data-cut="50j5">The three stages are three cuts. At the first the note is made ready. At the second the chord changes under the note, the note lies on both sides of the join as the /b/ of “Club Nice” does (49c2), and the flag opens. At the third the note steps down, and the flag closes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50j5.1</span><span class="ph understand">understand</span>What makes a rough gap cost more or less? <br>What are the three stages of a flag, and when is roughness only colour?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50j6">
+  <h2 class="sthead"><span class="stno">50j6</span>Where the Line Is Drawn</h2>
+  <p data-pid="2f2b90">Which gaps are rough enough to need a close is a practice, and it has moved. “Rough” is a name that does not stay put: a gap that had to be closed in one style is a resting place in the next. The law beneath, 37d3, did not move. Where a style draws its line did.</p>
+  <p data-pid="c069bd" data-cut="50j6">Smooth to rough is unbroken (50b3). A style lays a cut on it, and the next style lays the cut elsewhere. So the same gap opens a flag in one style and none in the next.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50j6.1</span><span class="ph understand">understand</span>Why is “rough” a name that does not stay put? <br>What moved between styles, and what did not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="50j7">
+  <h2 class="sthead"><span class="stno">50j7</span>Moves to Check</h2>
+  <pre class="lines" data-k="check" data-label="this step: moves to check">
+\text{“A }\allowbreak \text{rough }\allowbreak \text{chord }\allowbreak \text{is }\allowbreak \text{a }\allowbreak \text{mistake.”}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it may be the flag the phrase is built on.
+\text{“11 }\allowbreak \text{and }\allowbreak \text{5 }\allowbreak \text{must }\allowbreak \text{close }\allowbreak \text{to }\allowbreak \text{0 }\allowbreak \text{and }\allowbreak \text{4.”}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; they may also close to 10 and 6.
+\text{A }\allowbreak \text{rough }\allowbreak \text{gap, }\allowbreak \text{held }\allowbreak \text{long }\allowbreak \text{and }\allowbreak \text{low }\allowbreak \text{on }\allowbreak \text{a }\allowbreak \text{strong }\allowbreak \text{place, }\allowbreak \text{never }\allowbreak \text{closed, }\allowbreak \text{in }\allowbreak \text{a }\allowbreak \text{style }\allowbreak \text{that }\allowbreak \text{closes }\allowbreak \text{them.}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; at the highest price in the table.
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">50j7.1</span><span class="ph understand">understand</span>Why is a rough chord not a mistake? <br>Which tag does the move carry, and why?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">50j.8.1</span><span class="tagq">do</span><span class="givens"><span class="gtx">In the key with home at hour 7, list the four hours of the way-back chord with its added note.</span></span>Which two are six apart, and where does each go?</div>
+  <div class="chq"><span class="chid">50j.8.2</span><span class="tagq">undo</span><span class="givens"><span class="gtx">Two notes at hours 1 and 7 close by one-hour steps in opposite ways.</span></span>Give both pairs they can land on, and the home of each key.</div>
+  <div class="chq"><span class="chid">50j.8.3</span><span class="tagq">bend</span>On a clock of 10 hours, which gap is its own mirror? <br>On a clock of 7? <br>Say what the own-mirror technique needs of the clock.</div>
+  <div class="chq"><span class="chid">50j.8.4</span><span class="tagq">build</span>Write three chords in a row, by hours, in which one note is made ready, turns rough, and closes by a step. <br>Mark which hour it is at each stage.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r50i.html">← 50i · a chord has a job</a><a href="r50k.html">50k · mist →</a></nav>
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>The accepted names</h3>
+  <p data-pid="92ea95">A gap of six is a <i>tritone</i>. The way-back chord with its added note is a <i>dominant seventh</i>. The evenly cut chords are the <i>diminished seventh</i> and the <i>augmented triad</i>. The three-stage flag is a <i>suspension</i>: <i>preparation</i>, <i>dissonance</i>, <i>resolution</i>.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script>
+(function(){
+const {tex,col,stepper,plane}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'ember',kl:"the chord",t:R`7,11,2,5`,n:"Way back, one note added."},
+  {k:'ember',kl:"the gap",t:R`11 \text{ and } 5`,n:"Six hours apart."},
+  {k:'ember',kl:"so",t:R`\htmlClass{new}{11 \to 0,\ 5 \to 4}`,n:"Both move one hour, into home."}
+],{title:"The slides · the gap of six · ← → keys work"});
+})();
+</script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
