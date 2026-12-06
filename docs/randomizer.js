@@ -21524,7 +21524,7 @@ law('30·phys.empty','time for a gas to leak down',()=>{ const pr=pick(PAIRS), a
     w:['the square root is turned over, as for the pace','the share is added instead of multiplied'],xs:(S,p,q)=>[{why:'the masses are compared without the square root',v:qm(q.v,Q(S.m2,S.m1))},{why:'the time is taken to be the same for any gas',v:q.v}]},own('30·phys','the half-kT technique')))]);
 law('33·then.puff','a puff of smoke drifting and spreading',()=>{ const v=pick([2,4,5]); return {c:[0,Q(1,v)],v,story:'A puff of smoke from a chimney at '+at()+' drifts on a '+v+' metre a second wind: it is x metres downwind after t(x) = x/'+v+' seconds.',
   f:'t',x:'x',xu:'metres',yu:'seconds',rate:'seconds a metre',area:null,pts:[10,20,40,60]}; },
-  [Tm(X({u:'yu',out:'square metres',k:()=>pick([1,2,3]),ex:(S,p,q)=>'2 · '+qs(p.k)+' · '+par(q.v),f:(S,p,q)=>qm(qm(Q(2),p.k),q.v),ask:(S,p)=>'it spreads as it drifts with D = '+p.K+' square metres a second: what is its spread squared, 2Dt, by then?',ln:()=>'spread squared',w:[null,null],
+  [Tm(X({u:'yu',out:'square metres',k:()=>pick([1,2,3]),ex:(S,p,q)=>'2 · '+qs(p.k)+' · '+par(q.v),f:(S,p,q)=>qm(qm(Q(2),p.k),q.v),ask:(S,p)=>'it spreads as it drifts with D = '+p.K+' square metres a second: what is its spread, 2Dt, by then?',ln:()=>'spread',w:[null,null],
     xs:(S,p,q)=>[{why:'the 2 of 2Dt is left out',v:qm(p.k,q.v),u:'square metres'},{why:'the distance downwind is used for the time',v:qm(qm(Q(2),p.k),qm(q.v,Q(S.v))),u:'square metres'},{why:'D is added instead of multiplied',v:qa(q.v,qm(Q(2),p.k)),u:'square metres'}]},own('33·then','the drifting-bell technique')))]);
 /* heat through a wall, a pane, a glowing surface */
 law('11·chem.window','heat through a window pane',()=>{ const d=pick([200,250,500]); return {c:[0,d],th:d,story:'Glass passes 1 watt per metre per degree, so a pane 1/'+d+' metre thick and A square metres across passes H(A) = 1 · A/(1/'+d+') = '+d+'A watts per degree.',
@@ -26248,7 +26248,7 @@ map(L,[
       ['the square root is turned over',(S,p)=>'take '+p.V+' · 60 over the minutes · √('+S.m1+'/'+S.m2+')',(v,S,p)=>dv(R(60*p.V),qm(v,qi(p.r)))]]}]]);
 Z(L,Tm(X({u:'litres an hour of the second gas',out:'litres',k:()=>pick([2,3,5]),ask:(S,p)=>'at that pace, how many litres are lost in '+p.K+' hours?',ln:()=>'litres lost'},MQ)));
 }
-/* ---------- 33·then.puff: a puff drifting and spreading; farther downwind, its spread squared, the spread, the width ---------- */
+/* ---------- 33·then.puff: a puff drifting and spreading; farther downwind, its spread, the spread width, the width across ---------- */
 { const L='33·then.puff', DB='the drifting-bell technique';
 const sqq=v=>CH.qsqrt?CH.qsqrt(v):null;
 const Dfor=t=>{ for(const D of [1,2,3,4,5,6,8,9,10,12]){ const s=sqq(qm(R(2*D),t)); if(s) return D; } return null; };
@@ -26259,21 +26259,21 @@ map(L,[
    w:[['the metres are added as seconds',(S,p)=>'add the '+p.d+' metres to the seconds',(v,S,p)=>add(v,p.d)],
       ['the wind multiplies the extra metres',(S,p)=>'add '+p.d+' · '+S.v+' seconds',(v,S,p)=>add(v,p.d*S.v)]]}],
  ['spread2',{after:['read','farther'],u:'seconds',out:'square metres of spread',st:'33·then',cite:DB,mk:(S,ch,q)=>{ const D=q&&Dfor(q.v); return D?{D}:null; },
-   ask:(S,p)=>'it spreads with D = '+p.D+' square metres a second: what is its spread squared, 2Dt, by then?',
-   f:(v,S,p)=>qm(R(2*p.D),v),ex:(V,S,p)=>'2 · '+p.D+' · '+V,ln:'spread squared',
+   ask:(S,p)=>'it spreads with D = '+p.D+' square metres a second: what is its spread, 2Dt, by then?',
+   f:(v,S,p)=>qm(R(2*p.D),v),ex:(V,S,p)=>'2 · '+p.D+' · '+V,ln:'spread',
    w:[['the 2 of 2Dt is left out',(S,p)=>'take D · t with D = '+p.D,(v,S,p)=>mul(v,p.D)],
       ['D is added instead of multiplied',(S,p)=>'add 2 · '+p.D+' to the time',(v,S,p)=>add(v,2*p.D)]]}],
- ['spread',{after:['spread2'],u:'square metres of spread',out:'metres of spread',st:'33·then',cite:DB,
-   ask:()=>'what is its spread, the root of the spread squared?',
-   f:v=>sqq(v),ex:V=>'√'+V,ln:'spread',
-   w:[['the spread squared is halved instead of rooted','halve the spread squared',v=>dv(v,2)],
-      ['the spread squared is kept','keep the spread squared',v=>v]]}],
- ['spreadone',{after:['read','farther'],u:'seconds',out:'metres of spread',st:'33·then',cite:DB,mk:(S,ch,q)=>{ const D=q&&Dfor(q.v); return D?{D}:null; },
-   ask:(S,p)=>'with D = '+p.D+' square metres a second, what is its spread, √(2Dt), by then?',
-   f:(v,S,p)=>sqq(qm(R(2*p.D),v)),ex:(V,S,p)=>'√(2 · '+p.D+' · '+V+')',ln:'spread',
+ ['spread',{after:['spread2'],u:'square metres of spread',out:'metres of spread width',st:'33·then',cite:DB,
+   ask:()=>'what is its spread width, the root of the spread?',
+   f:v=>sqq(v),ex:V=>'√'+V,ln:'spread width',
+   w:[['the spread is halved instead of rooted','halve the spread',v=>dv(v,2)],
+      ['the spread is kept, not rooted','keep the spread',v=>v]]}],
+ ['spreadone',{after:['read','farther'],u:'seconds',out:'metres of spread width',st:'33·then',cite:DB,mk:(S,ch,q)=>{ const D=q&&Dfor(q.v); return D?{D}:null; },
+   ask:(S,p)=>'with D = '+p.D+' square metres a second, what is its spread width, √(2Dt), by then?',
+   f:(v,S,p)=>sqq(qm(R(2*p.D),v)),ex:(V,S,p)=>'√(2 · '+p.D+' · '+V+')',ln:'spread width',
    w:[['the root is not taken',(S,p)=>'take 2 · '+p.D+' · t',(v,S,p)=>qm(R(2*p.D),v)],
       ['the 2 is left out under the root',(S,p)=>'take √('+p.D+' · t)',(v,S,p)=>sqq(mul(v,p.D))]]}]]);
-Z(L,Tm(X({u:'metres of spread',out:'metres across',k:4,ask:()=>'the puff shows about 4 spreads across: how wide does it look?',ln:()=>'width of the puff',w:['the spread is divided by 4','4 is added']},own('33·then',DB))));
+Z(L,Tm(X({u:'metres of spread width',out:'metres across',k:4,ask:()=>'the puff shows about 4 spread widths across: how wide does it look?',ln:()=>'width of the puff',w:['the spread width is divided by 4','4 is added']},own('33·then',DB))));
 }
 /* ---------- 36·phys.panes: light through a pane; an hour later, through the pane, through the window, a day's energy ---------- */
 { const L='36·phys.panes', PT='the pane technique';
@@ -27697,7 +27697,7 @@ T('22·stat.moose','22·stat','truck kilometres','moose crashes expected','the r
   T('22·stat.'+(i?'moose':'birds')+'spread','22·stat',u,'spread of the count','the mean-and-spread technique',(q,c)=>q.v.p===q.v.q?null:{},()=>'the '+nm+' are a rare count: find the spread of the count',
     (p,x)=>x,(p,x)=>[[qm(x,x),'the expected count is squared'],[qa(x,Q(1)),'one is added to the mean'],[qd(Q(1),x),'the mean is turned over']]);
   T('31·econ.'+(i?'moose':'birds')+'cost','31·econ',u,'dollars','the bends-down technique',(q,cx)=>{ if(q.v.p===q.v.q) return null; const c=pk((i?[2000,5000,8000,10000]:[1000,2000,5000,10000,20000]).filter(c=>nice(qm(q.v,Q(c))))); return c?{c}:null; },p=>'each of the '+nm+' costs about '+p.c+' dollars in repairs, and an insurer asks at least the average payout: find the least yearly premium',
-    (p,x)=>qm(x,Q(p.c)),(p,x)=>[[Q(p.c),'one '+(i?'crash':'strike')+' is charged, whatever the count'],[qd(Q(p.c),x),'the cost is divided by the count'],[qm(qm(x,x),Q(p.c)),'the squared spread is charged instead of the count']]); });
+    (p,x)=>qm(x,Q(p.c)),(p,x)=>[[Q(p.c),'one '+(i?'crash':'strike')+' is charged, whatever the count'],[qd(Q(p.c),x),'the cost is divided by the count'],[qm(qm(x,x),Q(p.c)),'the count is squared before it is charged']]); });
 /* ===== statistics to ecology and back to economics (Andrew 2026-11-24 18:24Z: "Economics to statistics. Statistics to ecology(biology)").
    Lake: tag and recatch, the logistic catch, a steady hazard, the catch sold. Town: expected passes, the immune threshold, the campaign's cost. Rates are story numbers. ===== */
 T('7·bio.mark','7·bio','fish tagged','fish in the lake','the mark-share technique',(q,c)=>{ const M=q.v.p; if(!isInt(q.v)) return null; const o=pk([[50,5],[60,4],[80,8],[100,10],[100,5],[120,6],[150,10],[200,8],[200,20]].filter(([C,R])=>R<Math.min(M,C)&&(M*C)%R===0&&nice(Q(M*C/R)))); return o?{C:o[0],R:o[1]}:null; },p=>'a week later a net brings up '+p.C+' fish, '+p.R+' of them tagged: find about how many fish the lake holds',
