@@ -59,6 +59,19 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <h2 class="sthead"><span class="stno">36h1</span>Two Mixings</h2>
   <p data-pid="a79e35">From here on, colours on this step are triples with each coordinate scaled into [0, 1], and every function is applied in each coordinate. The <i>light mix</i> of c and d is c + d, clamped at 1 (36c2 with a wall). The <i>pigment mix</i> of c and d is c·d, each coordinate the product: 18·chem’s transmission, one material through the other. Light mix is never darker than either input; pigment mix is never lighter. Light mix has (0, 0, 0) as its do-nothing and pigment mix has (1, 1, 1): 6a4’s zero and one, for free, in colour.</p>
   <p data-pid="c6bc9f">Two-mixings technique: <b>for all c, d in [0, 1]³, c·d ≤ min(c, d) ≤ max(c, d) ≤ c + d clamped, coordinate by coordinate.</b> Proof: for x, y in [0, 1], xy ≤ x since y ≤ 1 (4h10 and 5d8, multiplying keeps order), and x ≤ x + y since y ≥ 0; the rest is the definition of min and max.</p>
+  <pre class="lines" data-k="ember" data-label="this step: the two-mixings technique">
+0 \le x \le 1\allowbreak \text{ and }\allowbreak 0 \le y \le 1 @@ one coordinate of c and of d
+xy \le x\cdot 1 = x\allowbreak \text{, }\allowbreak \text{and }\allowbreak xy \le 1\cdot y = y @@ multiplying keeps order (5d8), since y ≤ 1 and x ≤ 1
+xy \le \min(x, y) \le \max(x, y) @@ xy is at most each of the two, so at most the lesser
+\max(x, y) \le x + y\allowbreak \text{, }\allowbreak \text{and }\allowbreak \max(x, y) \le 1 @@ the other number is not negative; both are at most 1
+\htmlClass{new}{xy \le \min(x, y) \le \max(x, y) \le \mathrm{clamp}(x + y)} \quad \blacksquare @@ clamp(x + y) is x + y or 1
+</pre>
+  <pre class="lines" data-k="teal" data-label="a run">
+c = (0.8,\ 0.5,\ 0.2)\allowbreak \text{ and }\allowbreak d = (0.5,\ 0.5,\ 0.9) @@ two colours
+\text{pigment }\allowbreak \text{mix }\allowbreak (0.4,\ 0.25,\ 0.18)\allowbreak \text{; }\allowbreak \text{least }\allowbreak (0.5,\ 0.5,\ 0.2) @@ products; the lesser in each place
+\text{greatest }\allowbreak (0.8,\ 0.5,\ 0.9)\allowbreak \text{; }\allowbreak \text{light }\allowbreak \text{mix }\allowbreak (1,\ 1,\ 1) @@ the greater in each place; sums 1.3, 1 and 1.1, clamped
+0.4 \le 0.5 \le 0.8 \le 1\allowbreak \text{, }\allowbreak \ 0.25 \le 0.5 \le 0.5 \le 1\allowbreak \text{, }\allowbreak \ 0.18 \le 0.2 \le 0.9 \le 1 @@ the chain, in each coordinate
+</pre>
   <p data-pid="300fd4">So the same two colours have two mixes, and which one the world uses is a fact by cases with its rate (36g3): lights add, pigments multiply, and a student who adds pigments has used the wrong function.</p>
   <section class="slides" id="sl1"><div class="eyebrow">The slides · two mixings · ← → keys work</div></section>
   <section class="sayback">
@@ -93,6 +106,15 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <h2 class="sthead"><span class="stno">36h3</span>Screen</h2>
   <p data-pid="8fb6b8">From here on, <i>screen</i>(c, d) = 1 − (1 − c)(1 − d), each coordinate.</p>
   <p data-pid="38ef08">Screen technique: <b>screen(c, d) = inv(c·d conjugated), that is, screen is the pigment mix done on the inverts and inverted back: screen(c, d) = inv(inv(c)·inv(d)).</b> Proof: the definition, read as 1 − (inv c)(inv d).</p>
+  <pre class="lines" data-k="ember" data-label="this step: the screen technique">
+\mathrm{inv}(\mathrm{inv}(c)\cdot\mathrm{inv}(d)) = 1 - (1 - c)(1 - d) @@ the definition of inv, three times
+\htmlClass{new}{= \mathrm{screen}(c, d)} \quad \blacksquare @@ the definition of screen
+</pre>
+  <pre class="lines" data-k="teal" data-label="a run, in one coordinate">
+c = 0.8,\ d = 0.5 @@ two amounts
+\mathrm{inv}\allowbreak \text{: }\allowbreak 0.2\allowbreak \text{ and }\allowbreak 0.5\allowbreak \text{; }\allowbreak \text{their }\allowbreak \text{product }\allowbreak 0.1\allowbreak \text{; }\allowbreak \mathrm{inv}\allowbreak \text{ again: }\allowbreak 0.9 @@ through inv, multiply, and back
+1 - (1 - 0.8)(1 - 0.5) = 0.9 @@ screen, from its definition: the same
+</pre>
   <p data-pid="822586">So screen is to pigment mix as burn is to dodge: the same function seen through inv. Screen is never darker than either input (since (1 − c)(1 − d) ≤ 1 − c), and (0, 0, 0) is its do-nothing. It is the mix of two lights where each light’s amount is read as a fraction of what is left, rather than added outright, which is why it never hits a wall.</p>
   <p data-pid="f6faea">Inv is 1b’s not at the level of coordinates, and “screen is pigment-mix through inv” is 1f7’s pushing a not inward: the not of an and is the or of the nots. 36h5 makes that exact.</p>
   <section class="slides" id="sl3"><div class="eyebrow">The slides · screen · ← → keys work</div></section>
@@ -108,8 +130,30 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <h2 class="sthead"><span class="stno">36h4</span>Darken, Lighten, Difference</h2>
   <p data-pid="0b67cc">From here on, <i>darken</i>(c, d) = min(c, d), <i>lighten</i>(c, d) = max(c, d), and <i>difference</i>(c, d) = |c − d|, each coordinate (8h’s absolute value). Darken and lighten keep whichever input is less or more in each place; difference is 0 exactly where the two agree, which is why it finds what changed between two pictures.</p>
   <p data-pid="59ff02">Lattice technique: <b>darken and lighten are each commutative, associative and idempotent, and each distributes over the other.</b> Proof: these are the laws of least and greatest on a line where any two compare (8b2), coordinate by coordinate.</p>
+  <pre class="lines" data-k="ember" data-label="this step: the lattice technique">
+\min(x, y) = \min(y, x)\allowbreak \text{, }\allowbreak \text{and }\allowbreak \min(x, x) = x @@ the least of the same numbers
+\min(\min(x, y), w) = \min(x, \min(y, w)) @@ each is the least of the three (8b2)
+\text{take }\allowbreak y \le w\allowbreak \text{, }\allowbreak \text{since }\allowbreak \text{any }\allowbreak \text{two }\allowbreak \text{compare: }\allowbreak \max(x, \min(y, w)) = \max(x, y) @@ 8b2
+\max(x, y) \le \max(x, w)\allowbreak \text{, }\allowbreak \text{so }\allowbreak \min(\max(x, y), \max(x, w)) = \max(x, y) @@ raising one of two numbers cannot lower the greater
+\max(x, \min(y, w)) = \min(\max(x, y), \max(x, w)) @@ the two lines above; with w ≤ y, exchange y and w
+\htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{same }}\allowbreak \htmlClass{new}{\text{lines }}\allowbreak \htmlClass{new}{\text{with }}\allowbreak \htmlClass{new}{\text{least }}\allowbreak \htmlClass{new}{\text{and }}\allowbreak \htmlClass{new}{\text{greatest }}\allowbreak \htmlClass{new}{\text{exchanged}} \quad \blacksquare @@ read the line of numbers from the other end
+</pre>
+  <pre class="lines" data-k="teal" data-label="a run, in one coordinate">
+x = 0.5,\ y = 0.2,\ w = 0.9 @@ three amounts
+\max(0.5, \min(0.2, 0.9)) = \max(0.5, 0.2) = 0.5 @@ lighten over darken
+\min(\max(0.5, 0.2), \max(0.5, 0.9)) = \min(0.5, 0.9) = 0.5 @@ the same
+</pre>
   <div class="eqline c6" data-tex="\begin{aligned}&amp;\Box(\mathrm{difference}(c, d) = (0, 0, 0) \Leftrightarrow c = d) \quad\text{(3b2)}\end{aligned}"></div>
   <p data-pid="a5a75f">Colour-difference technique: <b>difference(c, d) = (0, 0, 0) exactly when c = d; difference(c, d) = difference(d, c).</b> Proof: 8h’s |x| is 0 only at 0, and |x − y| = |y − x|.</p>
+  <pre class="lines" data-k="ember" data-label="this step: the colour-difference technique">
+|x - y| = 0\allowbreak \text{ exactly }\allowbreak \text{when }\allowbreak x - y = 0\allowbreak \text{, }\allowbreak \text{that }\allowbreak \text{is, }\allowbreak \text{when }\allowbreak x = y @@ 8h: |x| is 0 only at 0
+\text{in }\allowbreak \text{all }\allowbreak \text{three }\allowbreak \text{coordinates: }\allowbreak \text{the }\allowbreak \text{difference }\allowbreak \text{is }\allowbreak (0, 0, 0)\allowbreak \text{ exactly }\allowbreak \text{when }\allowbreak c = d @@ equal parts, equal triples (2i5)
+\htmlClass{new}{|x - y| = |-(y - x)| = |y - x|} \quad \blacksquare @@ 8h: a number and its opposite have one size
+</pre>
+  <pre class="lines" data-k="teal" data-label="a run">
+c = (0.8,\ 0.5,\ 0.2)\allowbreak \text{ and }\allowbreak d = (0.5,\ 0.5,\ 0.9) @@ two colours
+\text{difference}\allowbreak (c, d) = (0.3,\ 0,\ 0.7)\allowbreak =\allowbreak \text{ difference}\allowbreak (d, c) @@ 0 in the one place where they agree
+</pre>
   <section class="slides" id="sl4"><div class="eyebrow">The slides · darken, lighten, difference · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
@@ -123,6 +167,14 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <h2 class="sthead"><span class="stno">36h5</span>The Corners</h2>
   <p data-pid="15330e">Take the corners only: colours whose coordinates are each 0 or 1. On the corners, 0 is F and 1 is T, 1e1’s marks for the ways a statement can come out and 4·comp’s switches, and each function of this step is one of 1e8’s tables, coordinate by coordinate. Pigment mix is and (1 · 1 = 1, anything · 0 = 0). Screen is or. Darken is and and lighten is or again. Difference is or-but-not-both (1c11). Inv is not. Dodge is or with the wall (1 + 1 clamped is 1), and burn is and with the floor.</p>
   <p data-pid="885428">Corners technique: <b>on the corners, pigment mix = darken = and, screen = lighten = or, difference = xor, inv = not.</b> Proof: 1e8’s tables, checked at the four pairs (0, 0), (0, 1), (1, 0), (1, 1) in each coordinate.</p>
+  <pre class="lines" data-k="ember" data-label="this step: the corners technique, as a table">
+(x, y)\allowbreak \text{: }\allowbreak (0, 0),\ (0, 1),\ (1, 0),\ (1, 1) @@ the four corner pairs
+xy\allowbreak \text{: }\allowbreak 0,\ 0,\ 0,\ 1\allowbreak \text{. }\allowbreak \min(x, y)\allowbreak \text{: }\allowbreak 0,\ 0,\ 0,\ 1 @@ and
+1 - (1 - x)(1 - y)\allowbreak \text{: }\allowbreak 0,\ 1,\ 1,\ 1\allowbreak \text{. }\allowbreak \max(x, y)\allowbreak \text{: }\allowbreak 0,\ 1,\ 1,\ 1 @@ or
+|x - y|\allowbreak \text{: }\allowbreak 0,\ 1,\ 1,\ 0 @@ or-but-not-both
+1 - x\allowbreak \text{ at }\allowbreak 0,\ 1\allowbreak \text{: }\allowbreak 1,\ 0 @@ not
+\htmlClass{new}{\text{each }}\allowbreak \htmlClass{new}{\text{row }}\allowbreak \htmlClass{new}{\text{is }}\allowbreak \htmlClass{new}{\text{its }}\allowbreak \htmlClass{new}{\text{table }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{1e8}} \quad \blacksquare @@ checked at every pair
+</pre>
   <div class="eqline c6" data-tex="\begin{aligned}&amp;\text{the corners: a world where 1f’s list holds}\\ &amp;\text{the interval: a world of 7b6’s kind} \quad\text{(3b3)}\end{aligned}"></div>
   <p data-pid="2bada7">Between the corners the functions differ: pigment mix and darken agree at the corners and not at (½, ½), where one is ¼ and the other ½. So the corners are a world in which every entry of 1f’s list holds, and the whole interval is a world of 7b6’s kind, where some hold and some fail. Pushing a not inward (1f7) holds for pigment mix and screen everywhere (36h3: screen is inv around multiply). The either-way principle fails between the corners for lighten: lighten(x, inv x) = max(x, 1 − x) is 1 only at the corners and ½ at ½. That is 7b1’s principle, true in the two-marks world and false in the one on [0, 1], by calculation; 7b7 built a two-stage world to show the same, and the strip of greys is such a world made of paint.</p>
   <section class="slides" id="sl5"><div class="eyebrow">The slides · the corners · ← → keys work</div></section>
