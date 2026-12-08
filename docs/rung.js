@@ -290,6 +290,54 @@ addEventListener('storage',e=>{ if(e.key===RK||e.key===null){ raw=null; stale=tr
    - A picture (section.pic) gets the same frame: its parts as tabs on a narrow screen, the caption behind
      "how to read it", the drawing shrunk so the frame fits the screen.
    window.LadderRoll = { fromPre, fromSteps, mount, lines, deck, framePic, pics, fitAll, rowsOf, pieces } */
+function brkTex(t){
+  try{
+    if(!t) return t;
+    const BS=String.fromCharCode(92), TS=BS+';', AB=BS+'allowbreak ', NL=BS+'newline ';
+    const REL=/^(?:=|<|>|\\(?:le|ge|lt|gt|leq|geq|ne|neq|approx|equiv|sim|simeq|cong|propto|to|mapsto|Rightarrow|Leftrightarrow|iff|implies|in|notin|subset|subseteq|leftrightarrow|rightarrow)(?![A-Za-z]))/;
+    const close=(s,i)=>{ let d=0; for(let j=i;j<s.length;j++){ const c=s[j]; if(c===BS){ j++; continue; } if(c==='{') d++; else if(c==='}'){ d--; if(d===0) return j; } } return -1; };
+    const words=c=>{ if(!/\S\s+\S/.test(c)) return null; const m=c.match(/\s*(?:\\.|\$[^$]*\$|\{[^{}]*\}|[^\s${}\\])+\s*/g); return (m&&m.length>1&&m.join('')===c)?m:null; };
+    const cut=(s,inNew)=>{ const out=[]; let cur='', lr=0, pd=0, prev='start', punct=false;
+      const push=()=>{ if(cur!=='') out.push(cur); cur=''; };
+      for(let i=0;i<s.length;){
+        const r=s.slice(i), top=lr===0;
+        if(r.startsWith(BS+'text{')&&lr===0){ const j=close(s,i+5); if(j<0) return null; const w=words(s.slice(i+6,j));
+          push(); if(w) w.forEach(x=>out.push(BS+'text{'+x+'}')); else out.push(s.slice(i,j+1)); i=j+1; prev='ord'; punct=false; continue; }
+        const hc=(top&&!inNew)?/^\\htmlClass\{([a-z]+)\}\{/.exec(r):null;
+        if(hc){ const o=i+hc[0].length-1, j=close(s,o); if(j<0) return null; const body=s.slice(o+1,j); const ps=cut(body,true);
+          push(); if(ps&&ps.length>1) ps.forEach(x=>out.push(BS+'htmlClass{'+hc[1]+'}{'+x+'}')); else out.push(s.slice(i,j+1)); i=j+1; prev='ord'; punct=false; continue; }
+        const c=s[i];
+        if(c==='{'){ const j=close(s,i); if(j<0) return null; cur+=s.slice(i,j+1); i=j+1; prev='ord'; punct=false; continue; }
+        if(c===BS){ const m=/^\\(?:[A-Za-z]+|.)/.exec(r); const tk=m?m[0]:c;
+          if(tk===BS+'begin'||tk===BS+BS) return null;
+          if(tk===BS+'allowbreak'){ push(); i+=tk.length; continue; }
+          if(tk===BS+'left') lr++; else if(tk===BS+'right') lr--; else if(tk===BS+'{') pd++; else if(tk===BS+'}') pd=Math.max(0,pd-1);
+          if(top&&(((tk===BS+'quad'||tk===BS+'qquad')&&pd===0)||(tk===BS+' '&&punct))){ cur+=tk; i+=tk.length; if(!/^\s*\\q?quad\s*\\blacksquare/.test(r)&&!(out.length===0&&/^(?:\s|\\q?quad|\\ )*$/.test(cur))){ push(); } punct=false; continue; }
+          if(inNew&&top&&REL.test(r)){ cur+=tk+TS; push(); i+=tk.length; prev='rel'; punct=false; continue; }
+          if(inNew&&top&&tk===BS+'pm'&&prev==='ord'){ push(); cur='{}'+tk; i+=tk.length; prev='bin'; continue; }
+          cur+=tk; i+=tk.length; if(!/^\\[,;:! ]$/.test(tk)){ prev=/^\\(?:left|big|Big|bigg|Bigg|cdot|times)/.test(tk)?'open':'ord'; punct=false; } continue; }
+        if(inNew&&top&&(c==='='||c==='<'||c==='>')){ cur+=c+TS; push(); i++; prev='rel'; punct=false; continue; }
+        if(inNew&&top&&(c==='+'||c==='-'||c==='−')&&prev==='ord'){ push(); cur='{}'+c; i++; prev='bin'; punct=false; continue; }
+        if(c==='('||c==='[') pd++; else if(c===')'||c===']') pd=Math.max(0,pd-1);
+        cur+=c; i++; if(/\s/.test(c)){ if(top&&punct&&c===' '&&prev==='open'&&/,$/.test(cur.trim())){ push(); punct=false; } } else { punct=(c===','||c===';'||c===':'); if(c==='('||c==='['||c===','||c==='^'||c==='_') prev='open'; else prev='ord'; }
+      }
+      push(); return out.filter(x=>x.trim()!==''); };
+    const END=/^\s*(?:\\q?quad)?\s*\\blacksquare\s*$/;
+    const line=u=>{ const ps=cut(u,false); if(!ps||ps.length<2) return u; return ps.map((x,k)=>k===0?x:(END.test(x)?'':AB)+x).join(''); };
+    const al=/^((?:\s|\\q?quad)*)\\begin\{aligned\}([\s\S]*)\\end\{aligned\}((?:\s|\\q?quad|\\blacksquare)*)$/.exec(t);
+    if(al){ const rows=al[2].split(BS+BS).map(x=>x.trim()).filter(x=>x!=='');
+      if(rows.length>1&&rows.every(x=>x[0]==='&'&&x.indexOf('&',1)<0&&!/\\begin\{/.test(x))) return rows.map((x,k)=>line((k===0?al[1]:'')+x.slice(1)+(k===rows.length-1?al[3]:''))).join(NL);
+      return t; }
+    const ga=/^((?:\s|\\q?quad)*)\\begin\{gathered\}([\s\S]*)\\end\{gathered\}((?:\s|\\q?quad|\\blacksquare)*)$/.exec(t);
+    if(ga){ const rows=ga[2].split(BS+BS).map(x=>x.trim()).filter(x=>x!=='');
+      if(rows.length>1&&rows.every(x=>x.indexOf('&')<0&&!/\\begin\{/.test(x))) return rows.map((x,k)=>line((k===0?ga[1]:'')+x+(k===rows.length-1?ga[3]:''))).join(NL);
+      return t; }
+    if(t.indexOf(BS+'newline')>=0&&t.indexOf(BS+'begin{')<0) return t.split(BS+'newline').map(line).join(NL);
+    return line(t);
+  }catch(e){ return t; }
+}
+/* fitRow: a row that still cannot fit after breaking (a matrix, a long fraction) is set smaller, down to 62%, instead of scrolling sideways */
+function fitRow(el){ try{ el.style.fontSize=''; const cw=el.clientWidth, sw=el.scrollWidth; if(cw>0&&sw>cw+1) el.style.fontSize=Math.max(62,Math.floor(100*(cw-1)/sw))+'%'; }catch(e){} }
 (function(){
 'use strict';
 const KO={throwOnError:false,strict:false,trust:true};
@@ -299,7 +347,7 @@ const EMBED=/[?&]embed=pic\b/.test(location.search);
 if(EMBED){ window.LADDER_EMBED='pic'; document.documentElement.classList.add('embed-pic');
   try{ Storage.prototype.setItem=function(){}; Storage.prototype.removeItem=function(){}; Storage.prototype.clear=function(){}; }catch(e){}
   addEventListener('keydown',e=>{ if(!/INPUT|SELECT|TEXTAREA|BUTTON/.test((e.target&&e.target.tagName)||'')) e.stopImmediatePropagation(); },true); }
-function typeset(el,t){ if(window.katex){ try{ katex.render('\\displaystyle '+t,el,Object.assign({},KO,{displayMode:false})); return; }catch(e){} } el.textContent=t; }
+function typeset(el,t){ if(window.katex){ try{ katex.render('\\displaystyle '+brkTex(t),el,Object.assign({},KO,{displayMode:false})); return; }catch(e){} } el.textContent=t; }
 const WRONG=/\b(illegal|fake|tempting)\b|not allowed/i;
 
 /* rows of a gathered / aligned / array block, cut at its top-level \\ */
@@ -582,6 +630,11 @@ window.LadderRoll={fromPre,fromSteps,mount,lines,deck,framePic,pics,figs,light,f
 (function(){
 'use strict';
 const KO={throwOnError:false,strict:false,trust:true};
+/* brkTex: give a proof row places to break, so a long row wraps instead of scrolling sideways.
+   KaTeX breaks an inline row only at top-level relations, operators and \allowbreak. So, at the top level and outside brackets:
+   a \text{several words} becomes one \text per word; a break may fall after ", " "; " ": " and after \quad;
+   an \htmlClass{c}{...} is cut the same way and after its relations and before its + and −, each piece keeping the class;
+   an aligned block whose lines each start with one & becomes plain lines (\newline), each wrapping on its own. */
 function tex(el,t,disp){ if(t==null) t=el.getAttribute('data-tex')||el.getAttribute('data-tex-inline')||el.textContent;
   if(window.katex){ try{ katex.render(t,el,Object.assign({},KO,{displayMode:!!disp})); return; }catch(e){} } el.textContent=t; }
 const ROLL=()=>!!window.LadderRoll&&!window.LADDER_DESK; /* embeds: the app rolls decks out; the desk keeps the page view */
@@ -612,7 +665,7 @@ function renderAll(root){
   buildLines(root);
   root.querySelectorAll('[data-tex]').forEach(el=>{ if(el.closest('#desk')&&!el.closest('#dq')) return;
     /* a proof line renders inline in display style, so a long line breaks at its relations and operators instead of scrolling sideways */
-    if(el.matches('.rows .row .m')){ tex(el,'\\displaystyle '+el.getAttribute('data-tex'),false); return; }
+    if(el.matches('.rows .row .m')){ tex(el,'\\displaystyle '+brkTex(el.getAttribute('data-tex')),false); fitRow(el); return; }
     tex(el,el.getAttribute('data-tex'),true); });
   root.querySelectorAll('[data-tex-inline]').forEach(el=>tex(el,el.getAttribute('data-tex-inline'),false));
   root.querySelectorAll('.brkkey:empty').forEach(el=>el.innerHTML='<span class="ke">ember bar: this page’s trick</span><span class="kt">teal bar: a trick you have passed</span><span class="kp">dotted: a trick further up the ladder</span><span class="kw">red bar: a wrong proof, not allowed</span><span>orange in a line: the move being made · teal in a line: what is carried</span>');
