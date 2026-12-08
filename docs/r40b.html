@@ -59,6 +59,7 @@ A \neq 0\allowbreak \text{: }\allowbreak \text{Q }\allowbreak \text{runs; }\allo
 \htmlClass{new}{\text{count }}\allowbreak \htmlClass{new}{= 4}\allowbreak \htmlClass{new}{\text{: }}\allowbreak \htmlClass{new}{\text{cells }}\allowbreak \htmlClass{new}{10, 11, 12, 13}\allowbreak \htmlClass{new}{\text{, }}\allowbreak \htmlClass{new}{\text{then }}\allowbreak \htmlClass{new}{15} \quad \blacksquare @@ A holds x
 </pre>
   <p data-pid="03b2b5">Each run passes through one branch and never the other, and both arrive at cell 15.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · choice · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -84,6 +85,7 @@ A \neq 0\allowbreak \text{: }\allowbreak \text{Q }\allowbreak \text{runs; }\allo
 \text{out: }\allowbreak \text{JZ }\allowbreak \text{end, }\allowbreak \text{and }\allowbreak \text{nowhere }\allowbreak \text{else} @@ so long as P itself has one way in and one way out
 \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{while }}\allowbreak \htmlClass{new}{\text{is }}\allowbreak \htmlClass{new}{\text{one }}\allowbreak \htmlClass{new}{\text{piece}} \quad \blacksquare @@ so a shape can sit inside a shape
 </pre>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · repetition · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -118,6 +120,7 @@ t = 0\allowbreak \text{: }\allowbreak \text{next }\allowbreak \text{is }\allowbr
 \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{claim }}\allowbreak \htmlClass{new}{\text{holds }}\allowbreak \htmlClass{new}{\text{for }}\allowbreak \htmlClass{new}{\text{every }}\allowbreak \htmlClass{new}{t} \quad \blacksquare @@ induction (4c)
 </pre>
   <p data-pid="635822">The cost is the chain of ifs: each turn looks through as many as k tests to find its box. The rewrite is a proof that the shapes are enough. It is not advice on how to write.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · three shapes · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -138,6 +141,7 @@ t = 0\allowbreak \text{: }\allowbreak \text{next }\allowbreak \text{is }\allowbr
 </pre>
   <p data-pid="e9391b">That is the seam. Write one condition before a piece and one after it. A run can only enter at the top and leave at the foot, so those two conditions are all the rest of the program needs to know about the piece.</p>
   <p data-pid="45de83">A run that jumps into the middle of a loop never passed the top. Whatever was written at the top says nothing about it.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · shapes and jumps · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -180,5 +184,34 @@ t = 0\allowbreak \text{: }\allowbreak \text{next }\allowbreak \text{is }\allowbr
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'the test',t:R`A = 0 \ \lor\ A \ne 0`,n:`The jump if zero looks at A.`},
+  {k:'ember',kl:'zero',t:R`\text{jump: P runs}`,n:`Q is skipped.`},
+  {k:'ember',kl:'not zero',t:R`\text{Q runs, then JMP end}`,n:`P is skipped.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{exactly one of P and Q}}`,n:`Then the run is at end, either way.`}
+],{title:'The slides · choice · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'from count 2',t:R`\text{test, body, test, body, test}`,n:`The body runs while the count is not 0.`},
+  {k:'ember',kl:'the count',t:R`2,\ 1,\ 0`,n:`Each turn takes one off.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{two turns, three tests}}`,n:`One test more than turns: the last test leaves.`},
+  {k:'teal',kl:'one piece',t:R`\text{in at top, out at end}`,n:`So a while can sit inside another shape.`}
+],{title:'The slides · repetition · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'a chart',t:R`\text{boxes } 1,\ 2,\ \dots,\ k`,n:`Arrows run from box to box, any way at all.`},
+  {k:'ember',kl:'one name',t:R`\text{next} \leftarrow 1`,n:`It holds the number of the box to run.`},
+  {k:'ember',kl:'one while',t:R`\text{while next} \ne 0`,n:`Inside it, one if for each box.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{the same actions, in order}}`,n:`Each turn does what the chart did at one box.`}
+],{title:'The slides · three shapes · ← → keys work'});
+stepper('#sl4',[
+  {k:'ember',kl:'a step',t:R`\text{in at its line, out below}`,n:`The start case.`},
+  {k:'ember',kl:'the shapes',t:R`\text{P; Q}\quad \text{if}\quad \text{while}`,n:`Each is built of pieces, and each is a piece.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{one way in, one way out}}`,n:`However deep the shapes sit. Induction on their number.`}
+],{title:'The slides · shapes and jumps · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

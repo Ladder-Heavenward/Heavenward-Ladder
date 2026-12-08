@@ -50,6 +50,7 @@ k \leftarrow k - 1\allowbreak \text{: }\allowbreak \text{the }\allowbreak \text{
 \htmlClass{new}{\text{while: }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{test }}\allowbreak \htmlClass{new}{\text{is }}\allowbreak \htmlClass{new}{\text{false; }}\allowbreak \htmlClass{new}{\text{move }}\allowbreak \htmlClass{new}{\text{on}} \quad \blacksquare @@ nothing is left: stop
 </pre>
   <p data-pid="acedec">The interpreter never made an instruction number for the program. The only numbers the machine ran were the interpreter’s own.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · an interpreter · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -78,6 +79,7 @@ k \leftarrow k - 1\allowbreak \text{: }\allowbreak \text{the }\allowbreak \text{
 \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{compiled }}\allowbreak \htmlClass{new}{\text{while }}\allowbreak \htmlClass{new}{\text{runs }}\allowbreak \htmlClass{new}{\text{as }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{while }}\allowbreak \htmlClass{new}{\text{does}} \quad \blacksquare @@ they leave together, with cells that agree
 </pre>
   <p data-pid="8f1c2e">A row and an if go the same way, with two parts in the hypothesis. So the proof is one start case and three step cases, one for each shape of 40b.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · a compiler · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -98,6 +100,7 @@ C_1\allowbreak \text{ and }\allowbreak C_2\allowbreak \text{ run }\allowbreak \t
 \htmlClass{new}{C_3 = C_2(S) = C_2} \quad \blacksquare @@ after two rounds the compiler gives itself back
 </pre>
   <p data-pid="00e216">That last line is a check people run. Compile the compiler with itself, twice. If the second and third results differ in a single number, something in the chain is wrong.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · the first one · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -116,6 +119,7 @@ C_1\allowbreak \text{ and }\allowbreak C_2\allowbreak \text{ run }\allowbreak \t
 \htmlClass{new}{\text{same }}\allowbreak \htmlClass{new}{\text{runs, }}\allowbreak \htmlClass{new}{\text{different }}\allowbreak \htmlClass{new}{\text{numbers}} \quad \blacksquare @@ both are right
 </pre>
   <p data-pid="c12031">“Leaves the same final state from every start” is a sameness between programs. It holds between a program and itself, it turns about, and it chains, so it is an equivalence (5b6) and sorts programs into classes. A right compiler may return any member of the source’s class.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · keep the runs · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -158,5 +162,34 @@ C_1\allowbreak \text{ and }\allowbreak C_2\allowbreak \text{ run }\allowbreak \t
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'a program',t:R`k \leftarrow 2;\ \text{while } k \ne 0{:}\ k \leftarrow k - 1`,n:`Handed to another program as data.`},
+  {k:'ember',kl:'an assignment',t:R`\text{change the state}`,n:`The interpreter does what the shape says.`},
+  {k:'ember',kl:'a while',t:R`\text{look at the test}`,n:`True: run the body and meet the while again.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{k{:}\ 2,\ 1,\ 0}`,n:`The test is false, nothing is left, and it stops.`}
+],{title:'The slides · an interpreter · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'one line',t:R`x \leftarrow y + z`,n:`To be turned into numbers.`},
+  {k:'ember',kl:'its numbers',t:R`\text{LOAD y; ADD z; STORE x}`,n:`The assignment pattern.`},
+  {k:'ember',kl:'after',t:R`\text{only the cell of } x \text{ changed}`,n:`The cells are the state after the step.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{the numbers run as the line does}}`,n:`The start case. Each shape is a step case.`}
+],{title:'The slides · a compiler · ← → keys work'});
+stepper('#sl3',[
+  {k:'ember',kl:'round 1',t:R`C_1 = C_0(S)`,n:`The compiler in assembly compiles the source S.`},
+  {k:'ember',kl:'round 2',t:R`C_2 = C_1(S)`,n:`The new compiler compiles its own source.`},
+  {k:'ember',kl:'alike',t:R`C_1 \text{ and } C_2 \text{ run as } S \text{ says}`,n:`Compiling keeps runs.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{C_2(S) = C_2}`,n:`After two rounds the compiler gives itself back.`}
+],{title:'The slides · the first one · ← → keys work'});
+stepper('#sl4',[
+  {k:'ember',kl:'one way',t:R`\text{LOAD y; ADD z; STORE x}`,n:`y first.`},
+  {k:'ember',kl:'another',t:R`\text{LOAD z; ADD y; STORE x}`,n:`z first. Different numbers.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{same runs, different numbers}}`,n:`Both are right. A compiler owes the runs, not the form.`}
+],{title:'The slides · keep the runs · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

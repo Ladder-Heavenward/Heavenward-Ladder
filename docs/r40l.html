@@ -48,6 +48,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \text{ADD }\allowbreak 92\allowbreak \text{ adds }\allowbreak \text{what }\allowbreak \text{cell }\allowbreak 92\allowbreak \text{ holds} @@ in 2n, the n is an address (39j1)
 \htmlClass{new}{\text{so }}\allowbreak \htmlClass{new}{\text{“take }}\allowbreak \htmlClass{new}{\text{away }}\allowbreak \htmlClass{new}{1}\allowbreak \htmlClass{new}{\text{” }}\allowbreak \htmlClass{new}{\text{is }}\allowbreak \htmlClass{new}{\text{SUB }}\allowbreak \htmlClass{new}{\text{one}} \quad \blacksquare @@ the 1 must sit in a cell
 </pre>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · a cell for each name · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -66,6 +67,7 @@ n \leftarrow n - 1\allowbreak \text{: }\allowbreak \text{LOAD }\allowbreak \text
 \htmlClass{new}{\text{while }}\allowbreak \htmlClass{new}{n \neq 0}\allowbreak \htmlClass{new}{\text{: }}\allowbreak \htmlClass{new}{\text{top: }}\allowbreak \htmlClass{new}{\text{LOAD }}\allowbreak \htmlClass{new}{\text{n; }}\allowbreak \htmlClass{new}{\text{JZ }}\allowbreak \htmlClass{new}{\text{done; }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{body; }}\allowbreak \htmlClass{new}{\text{JMP }}\allowbreak \htmlClass{new}{\text{top; }}\allowbreak \htmlClass{new}{\text{done:}} \quad \blacksquare @@ 40b2’s shape
 </pre>
   <p data-pid="61d2d7">Each pattern was proved to run as its shape does in 40j2. Compiling by hand is putting the patterns one inside another, in the program’s own order.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · a pattern for each shape · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -90,6 +92,7 @@ n \leftarrow n - 1\allowbreak \text{: }\allowbreak \text{LOAD }\allowbreak \text
 \text{JZ }\allowbreak \text{done }\allowbreak \text{is }\allowbreak 100 \cdot 5 + 11 = 511 @@ word-for-number (40a1)
 \htmlClass{new}{\text{JMP }}\allowbreak \htmlClass{new}{\text{top }}\allowbreak \htmlClass{new}{\text{is }}\allowbreak \htmlClass{new}{100 \cdot 6 + 2 = 602} \quad \blacksquare @@ the same
 </pre>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · count, then write · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -110,6 +113,7 @@ n \leftarrow n - 1\allowbreak \text{: }\allowbreak \text{LOAD }\allowbreak \text
 \htmlClass{new}{2 + 3 \cdot 9 + 3 = 32}\allowbreak \htmlClass{new}{\text{ turns; }}\allowbreak \htmlClass{new}{\text{cell }}\allowbreak \htmlClass{new}{91}\allowbreak \htmlClass{new}{\text{ holds }}\allowbreak \htmlClass{new}{6} \quad \blacksquare @@ the program in shapes gives s = 6 from n = 3 too
 </pre>
   <p data-pid="8dd8d3">For any n the count is 9n + 5 turns. The program in shapes has no turns to count, only steps, and that is the one thing the translation does not keep: it keeps what a run leaves, not how long the run takes.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · run both · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -150,5 +154,31 @@ n \leftarrow n - 1\allowbreak \text{: }\allowbreak \text{LOAD }\allowbreak \text
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'ember',kl:'the names',t:R`n \mapsto 90,\quad s \mapsto 91`,n:`The two names of the program.`},
+  {k:'ember',kl:'the numbers',t:R`\text{one} \mapsto 92,\quad \text{zero} \mapsto 93`,n:`A number the program writes must sit in a cell.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{take away } 1 \ \to\ \text{SUB one}}`,n:`The machine subtracts what a cell holds.`}
+],{title:'The slides · a cell for each name · ← → keys work'});
+stepper('#sl2',[
+  {k:'ember',kl:'an assignment',t:R`s \leftarrow s + n`,n:`LOAD s; ADD n; STORE s.`},
+  {k:'ember',kl:'a while',t:R`\text{top: test; JZ done; body; JMP top}`,n:`The shape of 40b2.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{one pattern for each shape}}`,n:`The program is translated shape by shape.`}
+],{title:'The slides · a pattern for each shape · ← → keys work'});
+stepper('#sl3',[
+  {k:'ember',kl:'pass 1',t:R`\text{twelve lines, cells } 0 \text{ to } 11`,n:`top stands before line 2, done before line 11.`},
+  {k:'ember',kl:'pass 2',t:R`\text{JZ done} = 511`,n:`100 · 5 + 11.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{JMP top} = 602}`,n:`100 · 6 + 2. Twelve numbers.`}
+],{title:'The slides · count, then write · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'from n = 3',t:R`s{:}\ 0,\ 3,\ 5,\ 6`,n:`Three rounds of the loop.`},
+  {k:'ember',kl:'the turns',t:R`2 + 3 \cdot 9 + 3 = 32`,n:`Two to start, nine a round, three to leave.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{cell } 91 \text{ holds } 6}`,n:`The program in shapes gives 6 from 3 as well.`}
+],{title:'The slides · run both · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

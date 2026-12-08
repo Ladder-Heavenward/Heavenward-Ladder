@@ -52,6 +52,7 @@ I\allowbreak \text{ at }\allowbreak \text{the }\allowbreak \text{top }\allowbrea
 \htmlClass{new}{\text{if }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{loop }}\allowbreak \htmlClass{new}{\text{stops, }}\allowbreak \htmlClass{new}{\text{its }}\allowbreak \htmlClass{new}{\text{last }}\allowbreak \htmlClass{new}{\text{test }}\allowbreak \htmlClass{new}{\text{failed: }}\allowbreak \htmlClass{new}{I \land \neg B} \quad \blacksquare @@ the test is the only way out (40b2)
 </pre>
   <p data-pid="ba916f">The technique asks for a proof about one turn and pays with a claim about every turn. All the work goes into choosing I.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · what a loop keeps · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -84,6 +85,7 @@ p = 15,\ k = 0\allowbreak \text{: }\allowbreak \ 15 + 0 = 15 @@ after turn 3; th
 \htmlClass{new}{\text{p }}\allowbreak \htmlClass{new}{\text{and }}\allowbreak \htmlClass{new}{\text{k }}\allowbreak \htmlClass{new}{\text{both }}\allowbreak \htmlClass{new}{\text{change; }}\allowbreak \htmlClass{new}{p + kx}\allowbreak \htmlClass{new}{\text{ does }}\allowbreak \htmlClass{new}{\text{not}} \quad \blacksquare @@ that is what kept means
 </pre>
   <p data-pid="134e34">The invariant says what the loop has done and what it still owes. p is the part of the product already made, and kx is the part still to come.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · multiplying, proved · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -104,6 +106,7 @@ p = 15,\ k = 0\allowbreak \text{: }\allowbreak \ 15 + 0 = 15 @@ after turn 3; th
 \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{loop }}\allowbreak \htmlClass{new}{\text{stops, }}\allowbreak \htmlClass{new}{\text{with }}\allowbreak \htmlClass{new}{p = Kx} \quad \blacksquare @@ the measure, then the invariant
 </pre>
   <p data-pid="2798d9">If k could start as a fraction, the test k ≠ 0 would pass for ever: one half, less 1, is never 0. The measure must be a whole number, and it is the type of 40h that will say k is one.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · and it stops · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -123,6 +126,7 @@ r = 0\allowbreak \text{: }\allowbreak \ a = 6,\ b = 0 @@ turn 3: gcd(6, 0) = 6; 
 \htmlClass{new}{a = 6} \quad \blacksquare @@ kept all the way: the gcd; fallen all the way: b
 </pre>
   <p data-pid="98c110">This is 40e3’s function written as a loop. The call became a turn, the start case became the failed test, and the measure did not change at all. A function that calls itself last of all can always be written so.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · Euclid’s loop · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -165,5 +169,36 @@ x = x \text{ is a fine invariant}\,? @@ &lt;span class="vd vd-p"&gt;outside the 
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'a turn keeps I',t:R`\{I \land B\}\ c\ \{I\}`,n:`If I held and the test passed, I holds after the body.`},
+  {k:'ember',kl:'the start',t:R`I \text{ at turn } 1`,n:`Given.`},
+  {k:'ember',kl:'every turn',t:R`I \text{ at turn } t \Rightarrow I \text{ at turn } t + 1`,n:`The triple, once a turn. Induction.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{I \land \neg B}`,n:`If the loop stops, its last test failed and I still holds.`}
+],{title:'The slides · what a loop keeps · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'what is kept',t:R`p + kx = Kx`,n:`Tried on the loop of 39j3.`},
+  {k:'ember',kl:'the start',t:R`0 + Kx = Kx`,n:`p is 0 and k is K.`},
+  {k:'ember',kl:'one turn',t:R`(p + x) + (k - 1)x = p + kx`,n:`Backwards through the body. The spread technique.`},
+  {k:'ember',kl:'the end',t:R`k = 0`,n:`The test failed.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{p = Kx}`,n:`The loop multiplies.`}
+],{title:'The slides · multiplying, proved · ← → keys work'});
+stepper('#sl3',[
+  {k:'ember',kl:'the measure',t:R`k`,n:`A whole number, K at the start.`},
+  {k:'ember',kl:'one turn',t:R`k \ \to\ k - 1`,n:`It runs only when k is not 0, so k − 1 is a whole number.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{K \text{ turns, then } k = 0}`,n:`The loop stops, and the invariant gives p = Kx.`}
+],{title:'The slides · and it stops · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'the start',t:R`a = 48,\ b = 18`,n:`The gcd is 6.`},
+  {k:'ember',kl:'the turns',t:R`(18, 12),\quad (12, 6),\quad (6, 0)`,n:`Each turn puts b for a and the remainder for b.`},
+  {k:'ember',kl:'kept',t:R`\text{gcd}(a, b) = 6`,n:`The same at the top of every turn.`},
+  {k:'ember',kl:'falling',t:R`b{:}\ 18,\ 12,\ 6,\ 0`,n:`So it stops.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{a = 6}`,n:`With b at 0, the gcd is a.`}
+],{title:'The slides · Euclid’s loop · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

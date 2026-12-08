@@ -52,6 +52,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{one }}\allowbreak \htmlClass{new}{\text{copy }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{f, }}\allowbreak \htmlClass{new}{\text{two }}\allowbreak \htmlClass{new}{\text{ways }}\allowbreak \htmlClass{new}{\text{home}} \quad \blacksquare @@ the way back is kept by the caller’s CALL, not written in f
 </pre>
   <p data-pid="15cbde">The line RET is the same number both times. What differs is what the pile holds when the run reaches it.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · call and return · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -76,6 +77,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \text{g }\allowbreak \text{returns }\allowbreak \text{to }\allowbreak 53 @@ right
 \htmlClass{new}{\text{f }}\allowbreak \htmlClass{new}{\text{returns }}\allowbreak \htmlClass{new}{\text{to }}\allowbreak \htmlClass{new}{53} \quad \blacksquare @@ wrong: back into itself, with the 3 gone
 </pre>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · why a pile · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -101,6 +103,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{= 6} \quad \blacksquare @@ three multiplications, one at each return
 </pre>
   <p data-pid="0a6a54">Every open bracket is a call that is waiting, and its way back is on the pile. The pile is deepest, four calls, at the moment fact(0) answers. For fact(n) it reaches n + 1.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · a function that calls itself · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -127,6 +130,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{fact}}\allowbreak \htmlClass{new}{(2)}\allowbreak \htmlClass{new}{\text{ gives }}\allowbreak \htmlClass{new}{n \cdot 0 = 0} \quad \blacksquare @@ wrong: 2! is 2
 </pre>
   <p data-pid="96fb1e">With its own n on the pile, fact(1) finds 1 where it left it, and fact(2) finds 2.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · its own names · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -169,5 +173,35 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'one function',t:R`\text{f at cell } 50`,n:`Two places in the program need it.`},
+  {k:'ember',kl:'the call',t:R`2{:}\ \text{CALL f}`,n:`The pile takes 3, the way back. The counter takes 50.`},
+  {k:'ember',kl:'the return',t:R`59{:}\ \text{RET}`,n:`The counter takes the 3 off the pile.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{one copy, two ways home}}`,n:`The caller keeps the way back. It is not written in f.`}
+],{title:'The slides · call and return · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'f calls g',t:R`\text{pile: } 3,\ 53`,n:`The way back of g lies on top of the way back of f.`},
+  {k:'ember',kl:'RET',t:R`\text{takes the top only}`,n:`Last in, first out.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{g returns before f}}`,n:`Returns run in the reverse of calls.`},
+  {k:'teal',kl:'one cell',t:R`3 \text{ is written over by } 53`,n:`Then f returns into itself. One cell is not enough.`}
+],{title:'The slides · why a pile · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'the calls',t:R`\text{fact}(3) \to \text{fact}(2) \to \text{fact}(1) \to \text{fact}(0)`,n:`Four ways back on the pile.`},
+  {k:'ember',kl:'the start',t:R`\text{fact}(0) = 1`,n:`The pile begins to empty.`},
+  {k:'ember',kl:'the returns',t:R`1 \cdot 1,\quad 2 \cdot 1,\quad 3 \cdot 2`,n:`One multiplication at each return.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{fact}(3) = 6}`,n:`And the pile is empty again.`}
+],{title:'The slides · a function that calls itself · ← → keys work'});
+stepper('#sl4',[
+  {k:'ember',kl:'a call',t:R`\text{its names go on top}`,n:`With its way back.`},
+  {k:'ember',kl:'a waiting call',t:R`\text{its part lies below}`,n:`Putting on and taking off touch only the top.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{no waiting name changes}}`,n:`Whatever the call does.`},
+  {k:'teal',kl:'one shared n',t:R`\text{fact}(2) \text{ gives } 0`,n:`Each call writes over the n the caller still needs.`}
+],{title:'The slides · its own names · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

@@ -50,6 +50,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{3}\allowbreak \htmlClass{new}{\text{ in }}\allowbreak \htmlClass{new}{\text{front }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{(}}\allowbreak \htmlClass{new}{1}\allowbreak \htmlClass{new}{\text{ in }}\allowbreak \htmlClass{new}{\text{front }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{(}}\allowbreak \htmlClass{new}{4}\allowbreak \htmlClass{new}{\text{ in }}\allowbreak \htmlClass{new}{\text{front }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{empty))}} \quad \blacksquare @@ three builds: the list 3, 1, 4
 </pre>
   <p data-pid="4e3e41">A list is built from the back. Its front number h went on last, and the rest, t, is a list that was already there. For a tree: the node 5 over an empty tree on one side and, on the other, the node 7 over two empty trees.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · a list · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -74,6 +75,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \bot @@ no number is its own next (rung 4)
 \htmlClass{new}{\text{no }}\allowbreak \htmlClass{new}{\text{list }}\allowbreak \htmlClass{new}{\text{is }}\allowbreak \htmlClass{new}{h}\allowbreak \htmlClass{new}{\text{ in }}\allowbreak \htmlClass{new}{\text{front }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{itself}} \quad \blacksquare @@ refute
 </pre>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · following the shape · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -97,6 +99,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{claim }}\allowbreak \htmlClass{new}{\text{holds }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{every }}\allowbreak \htmlClass{new}{\text{list }}\allowbreak \htmlClass{new}{s} \quad \blacksquare @@ shape-induction
 </pre>
   <p data-pid="73db22">The proof has append’s shape: two cases, and the hypothesis used exactly where append calls itself. That is why the induction runs on s and not on t. append never takes t apart.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · induction over the shape · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -121,6 +124,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{every }}\allowbreak \htmlClass{new}{\text{tree }}\allowbreak \htmlClass{new}{\text{has }}\allowbreak \htmlClass{new}{\text{one }}\allowbreak \htmlClass{new}{\text{more }}\allowbreak \htmlClass{new}{\text{place }}\allowbreak \htmlClass{new}{\text{than }}\allowbreak \htmlClass{new}{\text{nodes}} \quad \blacksquare @@ shape-induction, for trees
 </pre>
   <p data-pid="0a9ca6">For trees the smallest-set argument of 40i3 is the same, with “a node over two trees” in place of “a number in front of a list”. A build with two parts gives a hypothesis with two parts.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · trees · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -163,5 +167,34 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'ember',kl:'the start',t:R`\text{empty}`,n:`A list.`},
+  {k:'ember',kl:'one build',t:R`4 \text{ in front of empty}`,n:`A number in front of a list is a list.`},
+  {k:'ember',kl:'again',t:R`1 \text{ in front of that}`,n:`Two builds.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{3,\ 1,\ 4}`,n:`Three builds. Every list is made this way.`}
+],{title:'The slides · a list · ← → keys work'});
+stepper('#sl2',[
+  {k:'ember',kl:'empty',t:R`\text{length(empty)} = 0`,n:`One line for each way a list is built.`},
+  {k:'ember',kl:'a number in front',t:R`\text{length}(h \text{ in front of } s) = 1 + \text{length}(s)`,n:`The function calls itself on the part.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{length}(3, 1, 4) = 1 + 1 + 1 + 0 = 3}`,n:`The calls follow the builds.`}
+],{title:'The slides · following the shape · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'the claim',t:R`\text{length}(\text{append}(s, t)) = \text{length}(s) + \text{length}(t)`,n:`For every list s.`},
+  {k:'ember',kl:'empty',t:R`\text{length}(t) = 0 + \text{length}(t)`,n:`The first line of append, then of length.`},
+  {k:'ember',kl:'a number in front',t:R`1 + \text{length}(\text{append}(s, t))`,n:`The second lines. Then the hypothesis, for the part.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{true of every list}}`,n:`Shape-induction: one case for each way to build.`}
+],{title:'The slides · induction over the shape · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'a tree',t:R`\text{empty, or a node over two trees}`,n:`Two parts, so the function calls itself twice.`},
+  {k:'ember',kl:'empty',t:R`0 \text{ nodes},\ 1 \text{ place}`,n:`The start case.`},
+  {k:'ember',kl:'a node',t:R`(n_1 + 1) + (n_2 + 1) = (n_1 + n_2 + 1) + 1`,n:`The places below, against the nodes and one more.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{places} = \text{nodes} + 1}`,n:`For every tree.`}
+],{title:'The slides · trees · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

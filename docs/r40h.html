@@ -49,6 +49,7 @@ x + 1 > 3 : \text{truth value} @@ &gt; takes two numbers and gives a truth value
 \htmlClass{new}{(x > 3) + 1}\allowbreak \htmlClass{new}{\text{: }}\allowbreak \htmlClass{new}{\text{no }}\allowbreak \htmlClass{new}{\text{type}} \quad \blacksquare @@ + does not take a truth value
 </pre>
   <p data-pid="810ab2">An expression with no type is refused. Nothing is run to find that out.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · what a name may hold · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -78,6 +79,7 @@ k - 1 : \text{number}\allowbreak \text{, }\allowbreak \text{and }\allowbreak k :
 \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{program }}\allowbreak \htmlClass{new}{\text{passes}} \quad \blacksquare @@ four lines read, none run
 </pre>
   <p data-pid="888896">Change one line to k ← k ≠ 0 and the check refuses it: the right side is a truth value and k is a number.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · checking without running · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -96,6 +98,7 @@ p \leftarrow p + k\allowbreak \text{ where }\allowbreak p \leftarrow p + x\allow
 \htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{type }}\allowbreak \htmlClass{new}{\text{is }}\allowbreak \htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{set, }}\allowbreak \htmlClass{new}{\text{and }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{check }}\allowbreak \htmlClass{new}{\text{knows }}\allowbreak \htmlClass{new}{\text{only }}\allowbreak \htmlClass{new}{\text{which }}\allowbreak \htmlClass{new}{\text{set}} \quad \blacksquare @@ it does not know which member
 </pre>
   <p data-pid="9e74de">The finer the sets, the more the check sees. A type “number that is not 0” for z would refuse the first program. The price is that the check must then prove z is not 0, and that is 40f’s work.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · what a check cannot see · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -114,6 +117,7 @@ P \Rightarrow Q\allowbreak \text{ and }\allowbreak P\allowbreak \text{ give }\al
 \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{first }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{pair }}\allowbreak \htmlClass{new}{\text{is }}\allowbreak \htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{member }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{A} \quad \blacksquare @@ keep either part
 </pre>
   <p data-pid="81ed74">It is a likeness here and no more. Nothing on this page leans on it.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · types and statements · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -156,5 +160,35 @@ x \leftarrow x + \text{true is fine, since true is } 1\,? @@ &lt;span class="vd 
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'a type',t:R`x : \text{number}`,n:`A set the name’s values are kept in.`},
+  {k:'ember',kl:'from the parts',t:R`x + 1 : \text{number}`,n:`+ takes two numbers and gives a number.`},
+  {k:'ember',kl:'a test',t:R`x + 1 \gt 3 : \text{truth value}`,n:`> takes two numbers and gives a truth value.`},
+  {k:'teal',kl:'no type',t:R`\htmlClass{new}{(x \gt 3) + 1}`,n:`+ does not take a truth value.`}
+],{title:'The slides · what a name may hold · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'the check',t:R`\text{read each line once}`,n:`Does every operation get the types it takes?`},
+  {k:'ember',kl:'the start',t:R`\text{each name holds its type}`,n:`Given.`},
+  {k:'ember',kl:'a step',t:R`x \leftarrow e`,n:`The check passed e, so its value is of the type of x.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{no operation gets a wrong type}}`,n:`After every step of every run. Induction.`}
+],{title:'The slides · checking without running · ← → keys work'});
+stepper('#sl3',[
+  {k:'teal',kl:'a value',t:R`y / z,\ \ z \text{ holding } 0`,n:`Every type fits.`},
+  {k:'teal',kl:'a run',t:R`\text{while } k \ne 0{:}\ k \leftarrow k + 1`,n:`Every type fits. From 1 it never stops.`},
+  {k:'teal',kl:'a meaning',t:R`p \leftarrow p + k`,n:`Every type fits. The answer is wrong.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{the check knows only the set}}`,n:`Not which member.`}
+],{title:'The slides · what a check cannot see · ← → keys work'});
+stepper('#sl4',[
+  {k:'ember',kl:'a function, fed',t:R`A \to B,\ \ A \ \text{ give } \ B`,n:`A member of B.`},
+  {k:'ember',kl:'an if, carried',t:R`P \Rightarrow Q,\ \ P \ \text{ give } \ Q`,n:`The same shape.`},
+  {k:'ember',kl:'a pair',t:R`\text{one of } A,\ \text{one of } B`,n:`Both parts in hand, as an and asks.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{a program of a type, a proof of a statement}}`,n:`Line for line alike.`}
+],{title:'The slides · types and statements · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

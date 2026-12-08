@@ -58,6 +58,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{sum}}\allowbreak \htmlClass{new}{(n) = n(n + 1)/2}\allowbreak \htmlClass{new}{\text{ for }}\allowbreak \htmlClass{new}{\text{every }}\allowbreak \htmlClass{new}{n} \quad \blacksquare @@ induction (4c)
 </pre>
   <p data-pid="3c86bc">Nothing about the machine entered either proof. The program was read as two sameness lines, one for the start and one for the step, and the rest was rung 4.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · right on every input · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -79,6 +80,7 @@ m_{j+1}\allowbreak \text{ is }\allowbreak \text{in }\allowbreak \text{the }\allo
 \htmlClass{new}{\text{every }}\allowbreak \htmlClass{new}{\text{run }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{calls }}\allowbreak \htmlClass{new}{\text{stops}} \quad \blacksquare @@ refute
 </pre>
   <p data-pid="8e48d0">The proof also counts. A measure that starts at m and falls by at least 1 each call can fall at most m times. So fact(n) makes n calls after the first, and no more.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · it stops · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -99,6 +101,7 @@ m_{j+1}\allowbreak \text{ is }\allowbreak \text{in }\allowbreak \text{the }\allo
 \htmlClass{new}{\text{gcd}}\allowbreak \htmlClass{new}{(48, 18) = 6} \quad \blacksquare @@ three calls after the first; b ran 18, 12, 6, 0
 </pre>
   <p data-pid="d0d840">The first input does not fall at every call in general: gcd(18, 48) calls gcd(48, 18), and the first input goes up. The second input falls every time, and that is why the measure is the second input and not the pair’s first.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · another measure · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -117,6 +120,7 @@ m_{j+1}\allowbreak \text{ is }\allowbreak \text{in }\allowbreak \text{the }\allo
 \htmlClass{new}{\text{it }}\allowbreak \htmlClass{new}{\text{stops }}\allowbreak \htmlClass{new}{\text{from }}\allowbreak \htmlClass{new}{6}\allowbreak \htmlClass{new}{\text{, }}\allowbreak \htmlClass{new}{\text{after }}\allowbreak \htmlClass{new}{\text{eight }}\allowbreak \htmlClass{new}{\text{calls}} \quad \blacksquare @@ one run, checked by running it
 </pre>
   <p data-pid="c2d9ad">A run that stops from 6 says nothing about 7. Every start anyone has tried has reached 1, and that is a list of cases, as long as anyone likes, and not a proof.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · no measure known · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -159,5 +163,34 @@ m_{j+1}\allowbreak \text{ is }\allowbreak \text{in }\allowbreak \text{the }\allo
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'ember',kl:'the start',t:R`\text{fact}(0) = 1 = 0!`,n:`By the program.`},
+  {k:'ember',kl:'suppose',t:R`\text{fact}(k) = k!`,n:`The case of any k.`},
+  {k:'ember',kl:'the step',t:R`\text{fact}(k + 1) = (k + 1) \cdot k!`,n:`The program’s line, then the supposition.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{fact}(n) = n!}`,n:`For every n. Induction.`}
+],{title:'The slides · right on every input · ← → keys work'});
+stepper('#sl2',[
+  {k:'ember',kl:'suppose not',t:R`m_0 \gt m_1 \gt m_2 \gt \cdots`,n:`A run of calls that never stops, with its measures.`},
+  {k:'ember',kl:'a least one',t:R`m_j`,n:`Every set of whole numbers with a member has a least.`},
+  {k:'ember',kl:'the next',t:R`m_{j+1} \lt m_j`,n:`A member below the least. Clash.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{every run of calls stops}}`,n:`Refute.`}
+],{title:'The slides · it stops · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'the calls',t:R`\text{gcd}(48, 18) \to \text{gcd}(18, 12)`,n:`The second input is the remainder.`},
+  {k:'ember',kl:'the measure',t:R`b{:}\ 18,\ 12,\ 6,\ 0`,n:`A remainder is less than what it was divided by.`},
+  {k:'ember',kl:'the start',t:R`\text{gcd}(6, 0) = 6`,n:`b reached 0.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{gcd}(48, 18) = 6}`,n:`The measure is b, not the whole input.`}
+],{title:'The slides · another measure · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'from 6',t:R`6,\ 3,\ 10,\ 5,\ 16,\ 8,\ 4,\ 2,\ 1`,n:`Halve an even input. Triple an odd one and add 1.`},
+  {k:'ember',kl:'it rises',t:R`3 \to 10,\quad 5 \to 16`,n:`So the input is not a falling measure.`},
+  {k:'ember',kl:'this run',t:R`\htmlClass{new}{\text{it stops from } 6}`,n:`Checked by running it. No measure is known for every input.`}
+],{title:'The slides · no measure known · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

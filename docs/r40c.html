@@ -51,6 +51,7 @@ x = x + 1\allowbreak \text{ with }\allowbreak 4\allowbreak \text{ for }\allowbre
 \htmlClass{new}{\text{totally }}\allowbreak \htmlClass{new}{\text{false}} \quad \blacksquare @@ no number is its own next (rung 4)
 </pre>
   <p data-pid="5b3a32">The step has a before and an after, and the x on its right is the x of before. A statement has no before and after.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · a step, not a sameness · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -74,6 +75,7 @@ k \leftarrow k - 1\allowbreak \text{: }\allowbreak \ x = 5,\ p = 10,\ k = 0 @@ t
 \htmlClass{new}{\text{four }}\allowbreak \htmlClass{new}{\text{steps, }}\allowbreak \htmlClass{new}{\text{five }}\allowbreak \htmlClass{new}{\text{states}} \quad \blacksquare @@ each state from the one before
 </pre>
   <p data-pid="4c38e3">Each step is a function from states to states, as each turn of 39j2’s machine was. So the same start gives the same table, every time.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · the state · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -106,6 +108,7 @@ y \leftarrow t\allowbreak \text{: }\allowbreak \ t = u,\ x = v,\ y = u @@ only y
 \htmlClass{new}{x = v,\ y = u} \quad \blacksquare @@ for every u and v
 </pre>
   <p data-pid="1935e2">The table with 3 and 8 checked one case. The table with u and v is a proof, since it holds whatever numbers stand at the start. The price is one more name, t, which ends holding the old x.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · the swap · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -125,6 +128,7 @@ e_2\allowbreak \text{ does }\allowbreak \text{not }\allowbreak \text{name }\allo
 \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{two }}\allowbreak \htmlClass{new}{\text{orders }}\allowbreak \htmlClass{new}{\text{leave }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{same }}\allowbreak \htmlClass{new}{\text{state}} \quad \blacksquare @@ name by name
 </pre>
   <p data-pid="85c434">In the pair above, y ← 2x reads x and x ← x + 1 writes x. That is the whole reason the two orders differ.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · order · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -167,5 +171,35 @@ x \leftarrow y;\ y \leftarrow x \text{ swaps}\,? @@ &lt;span class="vd vd-p"&gt;
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'before',t:R`x \text{ holds } 4`,n:`The state.`},
+  {k:'ember',kl:'the step',t:R`x \leftarrow x + 1`,n:`Work out 4 + 1 first. Then put 5 in x.`},
+  {k:'ember',kl:'after',t:R`x \text{ holds } 5`,n:`A step happens. It is not true or false.`},
+  {k:'teal',kl:'the statement',t:R`\htmlClass{new}{4 = 5}`,n:`Read as a sameness, the line is totally false.`}
+],{title:'The slides · a step, not a sameness · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'a state',t:R`x = 5,\ p = 0,\ k = 2`,n:`What every name holds, at one moment.`},
+  {k:'ember',kl:'one step',t:R`p \leftarrow p + x`,n:`The right side is read in the state before.`},
+  {k:'ember',kl:'after',t:R`x = 5,\ p = 5,\ k = 2`,n:`Only p changed.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{four steps, five states}}`,n:`Each state comes from the one before.`}
+],{title:'The slides · the state · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'the start',t:R`x = 3,\ y = 8`,n:`Trade them.`},
+  {k:'teal',kl:'two steps fail',t:R`x \leftarrow y;\ y \leftarrow x`,n:`After the first, nothing holds the 3.`},
+  {k:'ember',kl:'a third box',t:R`t \leftarrow x`,n:`t keeps the old x.`},
+  {k:'ember',kl:'then',t:R`x \leftarrow y;\ y \leftarrow t`,n:`y takes the old x, from t.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{x = 8,\ y = 3}`,n:`Swapped, and the same trace works for any two values.`}
+],{title:'The slides · the swap · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'two steps',t:R`x \leftarrow e_1;\ y \leftarrow e_2`,n:`May they trade places?`},
+  {k:'ember',kl:'the condition',t:R`e_2 \text{ has no } x,\ e_1 \text{ has no } y`,n:`Neither step reads what the other writes.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{the same state}}`,n:`Each name takes its start value, in either order.`}
+],{title:'The slides · order · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>
