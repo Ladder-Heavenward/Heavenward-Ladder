@@ -58,6 +58,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \text{votes: }\allowbreak \text{yes, }\allowbreak \text{yes, }\allowbreak \text{yes} @@ every machine has promised
 \htmlClass{new}{\text{decision: }}\allowbreak \htmlClass{new}{\text{commit; }}\allowbreak \htmlClass{new}{\text{all }}\allowbreak \htmlClass{new}{\text{three }}\allowbreak \htmlClass{new}{\text{commit}} \quad \blacksquare @@ each had written the change where a crash cannot erase it
 </pre>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · ask, then tell · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -76,6 +77,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 M\allowbreak \text{’s }\allowbreak \text{view }\allowbreak \text{is }\allowbreak \text{the }\allowbreak \text{same }\allowbreak \text{in }\allowbreak X\allowbreak \text{ and }\allowbreak Y @@ it saw no other vote
 \htmlClass{new}{\text{abort }}\allowbreak \htmlClass{new}{\text{is }}\allowbreak \htmlClass{new}{\text{wrong }}\allowbreak \htmlClass{new}{\text{in }}\allowbreak \htmlClass{new}{X}\allowbreak \htmlClass{new}{\text{, }}\allowbreak \htmlClass{new}{\text{and }}\allowbreak \htmlClass{new}{\text{commit }}\allowbreak \htmlClass{new}{\text{is }}\allowbreak \htmlClass{new}{\text{wrong }}\allowbreak \htmlClass{new}{\text{in }}\allowbreak \htmlClass{new}{Y} \quad \blacksquare @@ so M can only wait
 </pre>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · a dead coordinator · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -94,6 +96,7 @@ M\allowbreak \text{’s }\allowbreak \text{view }\allowbreak \text{is }\allowbre
 \text{a }\allowbreak \text{machine }\allowbreak \text{that }\allowbreak \text{has }\allowbreak \text{been }\allowbreak \text{told }\allowbreak \text{knows }\allowbreak \text{nobody }\allowbreak \text{voted }\allowbreak \text{no} @@ so nobody aborted on its own
 \htmlClass{new}{\text{left }}\allowbreak \htmlClass{new}{\text{alone: }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{first }}\allowbreak \htmlClass{new}{\text{aborts, }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{second }}\allowbreak \htmlClass{new}{\text{commits}} \quad \blacksquare @@ each is safe if silence means a crash, which needs bounds (46b4)
 </pre>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · a third phase · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -134,5 +137,29 @@ M\allowbreak \text{’s }\allowbreak \text{view }\allowbreak \text{is }\allowbre
 
 </div>
 <script>/* 0.3.88 Phase I: new 46a, old r46e is now r46f; old ticks -> new ids */window.LADDER_MV2={f:"mv:I",m:{"q:46e1.1": "q:46f1.1", "q:46e2.1": "q:46f2.1", "q:46e3.1": "q:46f3.1", "q:46e4.1": "q:46f4.1", "c:46e.5.1": "c:46f.5.1"}};</script><script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'ember',kl:'phase 1',t:R`\text{can you? yes or no}`,n:`The coordinator asks every machine.`},
+  {k:'ember',kl:'phase 2',t:R`\text{commit, or abort}`,n:`Commit only if every vote was yes.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{no two finish differently}}`,n:`Every finish is the one decision.`},
+  {k:'teal',kl:'three machines',t:R`\text{yes, yes, no} \ \to\ \text{abort}`,n:`All three abort.`}
+],{title:'The slides · ask, then tell · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'machine M',t:R`\text{voted yes, hears nothing}`,n:`Its view.`},
+  {k:'ember',kl:'run X',t:R`\text{commit was decided}`,n:`The coordinator told one machine and crashed.`},
+  {k:'ember',kl:'run Y',t:R`\text{another voted no}`,n:`The coordinator crashed before telling anyone.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{M \text{ must wait}}`,n:`Same view in both. Abort is wrong in X, commit is wrong in Y.`}
+],{title:'The slides · a dead coordinator · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'two phases',t:R`\text{yes} \ \to\ \text{commit or abort}`,n:`A yes voter is one message from either.`},
+  {k:'ember',kl:'a step between',t:R`\text{all voted yes}`,n:`Told to every machine before commit.`},
+  {k:'ember',kl:'not told',t:R`\text{nobody has committed}`,n:`So it may abort.`},
+  {k:'ember',kl:'told',t:R`\htmlClass{new}{\text{nobody voted no}}`,n:`So it may commit. The price: a round more, and a bound on delay.`}
+],{title:'The slides · a third phase · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

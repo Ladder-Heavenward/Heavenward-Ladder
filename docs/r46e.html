@@ -52,6 +52,7 @@ a_1 \to b_3 @@ a chain: a₁ → b₂ → b₃
 \htmlClass{new}{b_1}\allowbreak \htmlClass{new}{\text{ and }}\allowbreak \htmlClass{new}{a_1}\allowbreak \htmlClass{new}{\text{; }}\allowbreak \htmlClass{new}{\ b_1}\allowbreak \htmlClass{new}{\text{ and }}\allowbreak \htmlClass{new}{a_2}\allowbreak \htmlClass{new}{\text{; }}\allowbreak \htmlClass{new}{\ a_2}\allowbreak \htmlClass{new}{\text{ and }}\allowbreak \htmlClass{new}{b_2}\allowbreak \htmlClass{new}{\text{; }}\allowbreak \htmlClass{new}{\ a_2}\allowbreak \htmlClass{new}{\text{ and }}\allowbreak \htmlClass{new}{b_3}\allowbreak \htmlClass{new}{\text{: }}\allowbreak \htmlClass{new}{\text{concurrent}} \quad \blacksquare @@ no chain either way
 </pre>
   <p data-pid="720953">The same run is stamped twice below, once with counters and once with lists.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · happened before · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -78,6 +79,7 @@ L(b_1) = 1\allowbreak \text{; }\allowbreak \ L(b_2) = 2\allowbreak \text{: }\all
 a_1 \to b_2\allowbreak \text{, }\allowbreak \text{and }\allowbreak 1 < 2 @@ as the technique says
 \htmlClass{new}{L(b_1) = 1 < 2 = L(a_2)}\allowbreak \htmlClass{new}{\text{, }}\allowbreak \htmlClass{new}{\text{yet }}\allowbreak \htmlClass{new}{b_1}\allowbreak \htmlClass{new}{\text{ and }}\allowbreak \htmlClass{new}{a_2}\allowbreak \htmlClass{new}{\text{ are }}\allowbreak \htmlClass{new}{\text{concurrent}} \quad \blacksquare @@ the converse fails, in this very run
 </pre>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · counters · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -107,6 +109,7 @@ e \to f\allowbreak \text{: }\allowbreak \text{every }\allowbreak \text{event }\a
 \htmlClass{new}{e}\allowbreak \htmlClass{new}{\text{ is }}\allowbreak \htmlClass{new}{\text{one }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{them: }}\allowbreak \htmlClass{new}{e \to f} \quad \blacksquare @@ exactly when
 </pre>
   <p data-pid="8c90fd">The price of capturing the order is size. A counter is one number. A list is n numbers, on every message.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · lists of counters · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -125,6 +128,7 @@ e \to f\allowbreak \text{: }\allowbreak \text{every }\allowbreak \text{event }\a
 \text{sorted }\allowbreak \text{by }\allowbreak \text{stamp: }\allowbreak \text{the }\allowbreak \text{reply, }\allowbreak \text{then }\allowbreak \text{the }\allowbreak \text{question} @@ wrong
 \htmlClass{new}{\text{with }}\allowbreak \htmlClass{new}{\text{counters: }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{question }}\allowbreak \htmlClass{new}{1}\allowbreak \htmlClass{new}{\text{, }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{reply }}\allowbreak \htmlClass{new}{2} \quad \blacksquare @@ the receipt is stamped above the sending
 </pre>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · why not clocks · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -165,5 +169,35 @@ L(e) < L(f),\ \text{so } e \to f\,? @@ &lt;span class="vd vd-p"&gt;outside the p
 
 </div>
 <script>/* 0.3.88 Phase I: new 46a, old r46d is now r46e; old ticks -> new ids */window.LADDER_MV2={f:"mv:I",m:{"q:46d1.1": "q:46e1.1", "q:46d2.1": "q:46e2.1", "q:46d3.1": "q:46e3.1", "q:46d4.1": "q:46e4.1", "q:46d5.1": "q:46e5.1", "c:46d.6.1": "c:46e.6.1"}};</script><script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'ember',kl:'one machine',t:R`a_1 \to a_2`,n:`Earlier before later.`},
+  {k:'ember',kl:'a message',t:R`a_1 \to b_2`,n:`Sending before receiving.`},
+  {k:'ember',kl:'chains',t:R`a_1 \to b_2 \to b_3`,n:`So a₁ happened before b₃.`},
+  {k:'ember',kl:'neither way',t:R`\htmlClass{new}{a_2 \text{ and } b_2{:}\ \text{concurrent}}`,n:`No chain joins them.`}
+],{title:'The slides · happened before · ← → keys work'});
+stepper('#sl2',[
+  {k:'ember',kl:'each event',t:R`L \leftarrow L + 1`,n:`The counter only rises.`},
+  {k:'ember',kl:'on receipt',t:R`L \leftarrow \max(L, L_m) + 1`,n:`The larger of the two, then one more.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{e \to f \Rightarrow L(e) \lt L(f)}`,n:`Along every chain.`},
+  {k:'teal',kl:'not back',t:R`L(b_1) = 1 \lt 2 = L(a_2)`,n:`Yet b₁ and a₂ are concurrent.`}
+],{title:'The slides · counters · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'a list',t:R`V = (\text{count of A},\ \text{count of B})`,n:`One counter for each machine.`},
+  {k:'ember',kl:'on receipt',t:R`\text{the larger of each entry}`,n:`Then the machine adds 1 to its own.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{e \to f \iff V(e) \le V(f),\ e \ne f}`,n:`Both ways, this time.`},
+  {k:'teal',kl:'concurrent',t:R`(2, 0) \text{ and } (1, 3)`,n:`Neither list is below the other.`}
+],{title:'The slides · lists of counters · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'a fast clock',t:R`\text{A runs } 5 \text{ seconds ahead}`,n:`Clocks drift.`},
+  {k:'ember',kl:'the stamps',t:R`\text{question } 5,\quad \text{reply } 1`,n:`Asked at true time 0, answered at 1.`},
+  {k:'teal',kl:'sorted',t:R`\text{the reply comes first}`,n:`Wrong.`},
+  {k:'ember',kl:'with counters',t:R`\htmlClass{new}{\text{question } 1,\ \text{reply } 2}`,n:`The receipt pushes the counter past the stamp it carries.`}
+],{title:'The slides · why not clocks · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

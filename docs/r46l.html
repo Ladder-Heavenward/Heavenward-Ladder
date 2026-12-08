@@ -42,6 +42,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 <section class="class step" data-step="46l1">
   <h2 class="sthead"><span class="stno">46l1</span>The Problem</h2>
   <p data-pid="4c817f">Each copy applies edits as they reach it. Different copies get them in different orders, and a resent edit may come twice. The demand: two copies that have seen the same edits hold the same state.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · the problem · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -66,6 +67,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \text{copy }\allowbreak \text{2 }\allowbreak \text{sees }\allowbreak 5\allowbreak \text{, }\allowbreak \text{then }\allowbreak 3\allowbreak \text{: }\allowbreak \ \max(5, 3) = 5 @@ another order
 \htmlClass{new}{\text{both }}\allowbreak \htmlClass{new}{\text{hold }}\allowbreak \htmlClass{new}{5} \quad \blacksquare @@ the set is {3, 5} for both
 </pre>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · three conditions · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -97,6 +99,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \text{the }\allowbreak \text{set }\allowbreak \text{is }\allowbreak \text{added }\allowbreak \text{less }\allowbreak \text{removed: }\allowbreak \text{empty} @@ x does not come back
 \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{price: }}\allowbreak \htmlClass{new}{x}\allowbreak \htmlClass{new}{\text{ can }}\allowbreak \htmlClass{new}{\text{never }}\allowbreak \htmlClass{new}{\text{be }}\allowbreak \htmlClass{new}{\text{put }}\allowbreak \htmlClass{new}{\text{in }}\allowbreak \htmlClass{new}{\text{again}} \quad \blacksquare @@ unless each adding carries a fresh name
 </pre>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · counters and sets · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -114,6 +117,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \text{edit }\allowbreak \text{2 }\allowbreak \text{applied }\allowbreak \text{after }\allowbreak \text{edit }\allowbreak \text{1, }\allowbreak \text{as }\allowbreak \text{written: }\allowbreak \text{“chast”} @@ place 3 is not where it was
 \htmlClass{new}{\text{shifted }}\allowbreak \htmlClass{new}{\text{by }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{one }}\allowbreak \htmlClass{new}{\text{letter }}\allowbreak \htmlClass{new}{\text{edit }}\allowbreak \htmlClass{new}{\text{1 }}\allowbreak \htmlClass{new}{\text{put }}\allowbreak \htmlClass{new}{\text{before }}\allowbreak \htmlClass{new}{\text{it: }}\allowbreak \htmlClass{new}{\text{place }}\allowbreak \htmlClass{new}{4}\allowbreak \htmlClass{new}{\text{: }}\allowbreak \htmlClass{new}{\text{“chats”}} \quad \blacksquare @@ what both writers meant
 </pre>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · text is harder · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -154,5 +158,35 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 
 </div>
 <script>/* 0.3.88 Phase I: new 46a, old r46k is now r46l; old ticks -> new ids */window.LADDER_MV2={f:"mv:I",m:{"q:46k1.1": "q:46l1.1", "q:46k2.1": "q:46l2.1", "q:46k3.1": "q:46l3.1", "q:46k4.1": "q:46l4.1", "q:46k5.1": "q:46l5.1", "c:46k.6.1": "c:46l.6.1"}};</script><script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'copies',t:R`\text{each applies edits as they come}`,n:`No waiting, no leader.`},
+  {k:'ember',kl:'orders differ',t:R`\text{one copy: } 3, 5;\quad \text{another: } 5, 3`,n:`Messages arrive in any order.`},
+  {k:'ember',kl:'repeats',t:R`\text{a resent edit comes twice}`,n:`Resending is how messages get through.`},
+  {k:'ember',kl:'the demand',t:R`\htmlClass{new}{\text{same edits seen, same state}}`,n:`Whatever the order and the repeats.`}
+],{title:'The slides · the problem · ← → keys work'});
+stepper('#sl2',[
+  {k:'ember',kl:'any grouping',t:R`(x \sqcup y) \sqcup z = x \sqcup (y \sqcup z)`,n:`The merge may be regrouped.`},
+  {k:'ember',kl:'any order',t:R`x \sqcup y = y \sqcup x`,n:`And reordered.`},
+  {k:'ember',kl:'a repeat',t:R`x \sqcup x = x`,n:`Adds nothing.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{same set, same state}}`,n:`The state is the merge of the set of updates, each once.`}
+],{title:'The slides · three conditions · ← → keys work'});
+stepper('#sl3',[
+  {k:'ember',kl:'larger-of',t:R`\max(x, y)`,n:`It keeps all three conditions.`},
+  {k:'teal',kl:'a count',t:R`(2, 0) \sqcup (0, 1) = (2, 1)`,n:`Each machine adds to its own entry. The value is 3.`},
+  {k:'teal',kl:'a repeat',t:R`(2, 1) \sqcup (2, 0) = (2, 1)`,n:`Nothing changes. Merging by adding would give 5.`},
+  {k:'ember',kl:'a set',t:R`\text{added, less removed}`,n:`A late copy of an add cannot bring x back.`}
+],{title:'The slides · counters and sets · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'the word',t:R`\text{cat}`,n:`Two copies, two edits made apart.`},
+  {k:'ember',kl:'edit 1',t:R`\text{h after place } 1{:}\ \text{chat}`,n:`On one copy.`},
+  {k:'ember',kl:'edit 2',t:R`\text{s after place } 3{:}\ \text{cats}`,n:`On the other.`},
+  {k:'teal',kl:'both, as written',t:R`\text{chast}`,n:`Place 3 is not where it was. A place is not a name.`}
+],{title:'The slides · text is harder · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

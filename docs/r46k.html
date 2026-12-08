@@ -57,6 +57,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \text{only }\allowbreak \text{keys }\allowbreak 0\allowbreak \text{, }\allowbreak 1\allowbreak \text{ and }\allowbreak 2\allowbreak \text{ keep }\allowbreak \text{their }\allowbreak \text{machine} @@ compare place by place
 \htmlClass{new}{\text{five }}\allowbreak \htmlClass{new}{\text{keys }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{\text{eight }}\allowbreak \htmlClass{new}{\text{move}} \quad \blacksquare @@ against two on the ring
 </pre>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · keys on a ring · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -77,6 +78,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \text{the }\allowbreak \text{distance }\allowbreak \text{left }\allowbreak \text{is }\allowbreak \text{less }\allowbreak \text{than }\allowbreak d/2 @@ halved
 \htmlClass{new}{\text{at }}\allowbreak \htmlClass{new}{\text{most }}\allowbreak \htmlClass{new}{m}\allowbreak \htmlClass{new}{\text{ hops }}\allowbreak \htmlClass{new}{\text{on }}\allowbreak \htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{clock }}\allowbreak \htmlClass{new}{\text{of }}\allowbreak \htmlClass{new}{2^m} \quad \blacksquare @@ m halvings bring any distance below 1
 </pre>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · fingers that halve · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -102,6 +104,7 @@ x \oplus y \leq x + y @@ place by place they agree, except that adding carries a
 d(a, c) \leq d(a, b) + d(b, c) @@ with x = a ⊕ b and y = b ⊕ c
 \htmlClass{new}{5, 3, 6}\allowbreak \htmlClass{new}{\text{: }}\allowbreak \htmlClass{new}{\ d(5, 6) = 3}\allowbreak \htmlClass{new}{\text{, }}\allowbreak \htmlClass{new}{\text{and }}\allowbreak \htmlClass{new}{d(5, 3) + d(3, 6) = 6 + 5} \quad \blacksquare @@ 3 ≤ 11
 </pre>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · distance by exactly-one · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -119,6 +122,7 @@ d(a, c) \leq d(a, b) + d(b, c) @@ with x = a ⊕ b and y = b ⊕ c
 \text{a }\allowbreak \text{lookup }\allowbreak \text{takes }\allowbreak \text{about }\allowbreak 20\allowbreak \text{ hops} @@ 46k2
 \htmlClass{new}{\text{no }}\allowbreak \htmlClass{new}{\text{machine }}\allowbreak \htmlClass{new}{\text{holds }}\allowbreak \htmlClass{new}{\text{the }}\allowbreak \htmlClass{new}{\text{list, }}\allowbreak \htmlClass{new}{\text{and }}\allowbreak \htmlClass{new}{\text{no }}\allowbreak \htmlClass{new}{\text{machine }}\allowbreak \htmlClass{new}{\text{answers }}\allowbreak \htmlClass{new}{\text{for }}\allowbreak \htmlClass{new}{\text{all}} \quad \blacksquare @@ what the 20 hops buy
 </pre>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · why not one list · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -159,5 +163,35 @@ d(a, c) \leq d(a, b) + d(b, c) @@ with x = a ⊕ b and y = b ⊕ c
 
 </div>
 <script>/* 0.3.88 Phase I: new 46a, old r46j is now r46k; old ticks -> new ids */window.LADDER_MV2={f:"mv:I",m:{"q:46j1.1": "q:46k1.1", "q:46j2.1": "q:46k2.1", "q:46j3.1": "q:46k3.1", "q:46j4.1": "q:46k4.1", "q:46j5.1": "q:46k5.1", "c:46j.6.1": "c:46k.6.1"}};</script><script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'a ring of 8',t:R`\text{machines at } 1,\ 4,\ 6`,n:`A key goes to the first machine at or after it.`},
+  {k:'ember',kl:'the keys',t:R`0, 1 \to 1;\quad 2, 3, 4 \to 4;\quad 5, 6 \to 6;\quad 7 \to 1`,n:`Round the ring.`},
+  {k:'ember',kl:'a machine joins at 3',t:R`2, 3 \to 3`,n:`Only the keys between 1 and 3 move.`},
+  {k:'teal',kl:'by remainders',t:R`\text{five of eight move}`,n:`With key mod n, going from three machines to four.`}
+],{title:'The slides · keys on a ring · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'fingers',t:R`1,\ 2,\ 4,\ 8,\ \dots \text{ ahead}`,n:`Each machine knows the first machine at or after each of these.`},
+  {k:'ember',kl:'the key',t:R`2^i \le d \lt 2^{i+1}`,n:`It is d ahead.`},
+  {k:'ember',kl:'one hop',t:R`\text{at least } 2^i \gt d/2`,n:`By finger number i.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{at most } m \text{ hops}}`,n:`On a clock of 2ᵐ. Each hop halves what is left.`}
+],{title:'The slides · fingers that halve · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'two names',t:R`5 = 101,\quad 3 = 011`,n:`In twos.`},
+  {k:'ember',kl:'exactly-one',t:R`5 \oplus 3 = 110 = 6`,n:`A 1 where they differ.`},
+  {k:'ember',kl:'a distance',t:R`d(5, 5) = 0,\quad d(5, 3) = d(3, 5)`,n:`Zero only to itself, and the same both ways.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{d(a, c) \le d(a, b) + d(b, c)}`,n:`Since x ⊕ y is at most x + y.`}
+],{title:'The slides · distance by exactly-one · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'a million machines',t:R`\log_2 n \approx 20`,n:`2²⁰ is a little over a million.`},
+  {k:'ember',kl:'each knows',t:R`\text{about } 20 \text{ others}`,n:`Its fingers.`},
+  {k:'ember',kl:'a lookup',t:R`\text{about } 20 \text{ hops}`,n:`Halving each time.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{no machine holds the list}}`,n:`And none answers for all.`}
+],{title:'The slides · why not one list · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

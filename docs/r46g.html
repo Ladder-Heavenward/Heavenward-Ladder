@@ -49,6 +49,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{two }}\allowbreak \htmlClass{new}{\text{decide }}\allowbreak \htmlClass{new}{7}\allowbreak \htmlClass{new}{\text{ and }}\allowbreak \htmlClass{new}{\text{one }}\allowbreak \htmlClass{new}{\text{decides }}\allowbreak \htmlClass{new}{4}\allowbreak \htmlClass{new}{\text{: }}\allowbreak \htmlClass{new}{\text{not }}\allowbreak \htmlClass{new}{\text{allowed}} \quad \blacksquare @@ they differ
 </pre>
   <p data-pid="37a96f">The first two demands say nothing bad ever happens. The third says something good happens in the end. 46g3 shows it is the third that cannot be promised.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · what agreement asks · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -84,6 +85,7 @@ m\allowbreak \text{ accepted }\allowbreak v\allowbreak \text{ at }\allowbreak b\
 \text{that }\allowbreak \text{machine }\allowbreak \text{voted }\allowbreak \text{twice }\allowbreak \text{in }\allowbreak \text{one }\allowbreak \text{term} @@ against the rule
 \htmlClass{new}{\bot}\allowbreak \htmlClass{new}{\text{: }}\allowbreak \htmlClass{new}{\text{at }}\allowbreak \htmlClass{new}{\text{most }}\allowbreak \htmlClass{new}{\text{one }}\allowbreak \htmlClass{new}{\text{leader }}\allowbreak \htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{term}} \quad \blacksquare @@ refute
 </pre>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · two majorities meet · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -106,6 +108,7 @@ s_0\allowbreak \text{ can }\allowbreak \text{only }\allowbreak \text{decide }\al
 \text{the }\allowbreak \text{other }\allowbreak \text{machines }\allowbreak \text{have }\allowbreak \text{the }\allowbreak \text{same }\allowbreak \text{views }\allowbreak \text{in }\allowbreak \text{both }\allowbreak \text{runs, }\allowbreak \text{and }\allowbreak \text{must }\allowbreak \text{decide, }\allowbreak \text{and }\allowbreak \text{decide }\allowbreak \text{the }\allowbreak \text{same} @@ same-view (46b2); the third demand
 \htmlClass{new}{\bot}\allowbreak \htmlClass{new}{\text{: }}\allowbreak \htmlClass{new}{\text{some }}\allowbreak \htmlClass{new}{\text{start }}\allowbreak \htmlClass{new}{\text{is }}\allowbreak \htmlClass{new}{\text{open}} \quad \blacksquare @@ refute
 </pre>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · no fixed method · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -117,6 +120,7 @@ s_0\allowbreak \text{ can }\allowbreak \text{only }\allowbreak \text{decide }\al
 <section class="class step" data-step="46g4">
   <h2 class="sthead"><span class="stno">46g4</span>The Ways Around</h2>
   <p data-pid="7dbca6">Real systems give up a little. They keep the first two demands always, and finish whenever the network behaves for long enough, so they never decide wrongly but may stall. Or they use chance, and finish with chance 1. The technique forbids only a fixed method that is sure to finish in every run.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · the ways around · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -158,5 +162,34 @@ s_0\allowbreak \text{ can }\allowbreak \text{only }\allowbreak \text{decide }\al
 
 </div>
 <script>/* 0.3.88 Phase I: new 46a, old r46f is now r46g; old ticks -> new ids */window.LADDER_MV2={f:"mv:I",m:{"q:46f1.1": "q:46g1.1", "q:46f2.1": "q:46g2.1", "q:46f3.1": "q:46g3.1", "q:46f4.1": "q:46g4.1", "q:46f5.1": "q:46g5.1", "c:46f.6.1": "c:46g.6.1"}};</script><script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'proposals',t:R`4,\ 7,\ 7`,n:`One from each machine.`},
+  {k:'ember',kl:'allowed',t:R`\text{all decide } 7,\ \text{or all decide } 4`,n:`Any value that was proposed.`},
+  {k:'teal',kl:'not allowed',t:R`\text{all decide } 5`,n:`Nobody proposed it.`},
+  {k:'teal',kl:'not allowed',t:R`7,\ 7,\ 4`,n:`Two decisions.`}
+],{title:'The slides · what agreement asks · ← → keys work'});
+stepper('#sl2',[
+  {k:'ember',kl:'add',t:R`|S| + |T| \gt n`,n:`Each is more than half.`},
+  {k:'ember',kl:'only n machines',t:R`|S \cup T| \le n`,n:`So some machine is counted twice.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{|S \cap T| \gt 0}`,n:`Any two majorities share a machine.`},
+  {k:'teal',kl:'of 5',t:R`3 + 3 - 5 = 1`,n:`Two sets of three share at least one.`}
+],{title:'The slides · two majorities meet · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'starts',t:R`s_0,\ s_1,\ \dots,\ s_n`,n:`In s_j the first j machines propose 1, the rest 0.`},
+  {k:'ember',kl:'the ends',t:R`s_0 \text{ decides } 0,\quad s_n \text{ decides } 1`,n:`Only a proposed value is decided.`},
+  {k:'ember',kl:'neighbours',t:R`s_j \text{ and } s_{j+1}`,n:`They differ in one machine. Let it crash at once.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{some start is open}}`,n:`The others have the same views, yet would decide 0 and 1.`}
+],{title:'The slides · no fixed method · ← → keys work'});
+stepper('#sl4',[
+  {k:'ember',kl:'stall',t:R`\text{never wrong, sometimes late}`,n:`Finish when the network behaves for long enough.`},
+  {k:'ember',kl:'chance',t:R`\text{finish with chance } 1`,n:`No fixed method, a random one.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{only sure finishing is forbidden}}`,n:`For a fixed method, in every run.`}
+],{title:'The slides · the ways around · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

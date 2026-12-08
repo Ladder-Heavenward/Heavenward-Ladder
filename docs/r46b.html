@@ -50,6 +50,7 @@ m_2\allowbreak \text{ arrives; }\allowbreak \text{then }\allowbreak m_1\allowbre
 \htmlClass{new}{\text{A’s }}\allowbreak \htmlClass{new}{\text{view: }}\allowbreak \htmlClass{new}{\text{its }}\allowbreak \htmlClass{new}{\text{state, }}\allowbreak \htmlClass{new}{\text{and }}\allowbreak \htmlClass{new}{\text{an }}\allowbreak \htmlClass{new}{\text{empty }}\allowbreak \htmlClass{new}{\text{list}} \quad \blacksquare @@ A does not know that either arrived
 </pre>
   <p data-pid="76d4c2">A view holds no line that says “the other machine received this”. Whatever a machine believes about the others, it has worked out from its own list.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · the model · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -69,6 +70,7 @@ m_2\allowbreak \text{ arrives; }\allowbreak \text{then }\allowbreak m_1\allowbre
 \htmlClass{new}{\text{turned }}\allowbreak \htmlClass{new}{\text{about }}\allowbreak \htmlClass{new}{\text{and }}\allowbreak \htmlClass{new}{\text{denied: }}\allowbreak \htmlClass{new}{\text{different }}\allowbreak \htmlClass{new}{\text{moves, }}\allowbreak \htmlClass{new}{\text{so }}\allowbreak \htmlClass{new}{\text{different }}\allowbreak \htmlClass{new}{\text{views}} \quad \blacksquare @@ the form every proof on this rung uses
 </pre>
   <p data-pid="d6b1c0">Every impossibility on this rung has one shape. Find two runs in which some machine has the same view. Show that the demands want different moves from it in the two. Then no program can give them.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · runs that look the same · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -88,6 +90,7 @@ m_2\allowbreak \text{ arrives; }\allowbreak \text{then }\allowbreak m_1\allowbre
 \text{A’s }\allowbreak \text{view }\allowbreak \text{at }\allowbreak T\allowbreak \text{ is }\allowbreak \text{the }\allowbreak \text{same }\allowbreak \text{in }\allowbreak \text{both, }\allowbreak \text{so }\allowbreak \text{its }\allowbreak \text{move }\allowbreak \text{is }\allowbreak \text{the }\allowbreak \text{same} @@ the same-view technique (46b2)
 \htmlClass{new}{\text{this }}\allowbreak \htmlClass{new}{\text{holds }}\allowbreak \htmlClass{new}{\text{for }}\allowbreak \htmlClass{new}{\text{every }}\allowbreak \htmlClass{new}{T} \quad \blacksquare @@ so there is no moment at which A can tell
 </pre>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · slow or dead · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -108,6 +111,7 @@ m_2\allowbreak \text{ arrives; }\allowbreak \text{then }\allowbreak m_1\allowbre
 \htmlClass{new}{\text{here }}\allowbreak \htmlClass{new}{\text{A }}\allowbreak \htmlClass{new}{\text{can }}\allowbreak \htmlClass{new}{\text{tell}} \quad \blacksquare @@ the two runs of 46b3 now give A different views at time 2d
 </pre>
   <p data-pid="32cead">The proof of 46b3 breaks at exactly one row: “every message is still on its way at time T” is no longer allowed once T passes 2d.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · bounds change the model · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -149,5 +153,33 @@ m_2\allowbreak \text{ arrives; }\allowbreak \text{then }\allowbreak m_1\allowbre
 
 </div>
 <script>/* 0.3.88 Phase I: new 46a, old r46a is now r46b; old ticks -> new ids */window.LADDER_MV2={f:"mv:I",m:{"q:46a1.1": "q:46b1.1", "q:46a2.1": "q:46b2.1", "q:46a3.1": "q:46b3.1", "q:46a4.1": "q:46b4.1", "q:46a5.1": "q:46b5.1", "c:46a.6.1": "c:46b.6.1"}};</script><script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'A sends',t:R`m_1,\ \text{then } m_2`,n:`Two messages to B.`},
+  {k:'ember',kl:'B receives',t:R`m_2,\ \text{then } m_1`,n:`Any order is allowed, and any delay.`},
+  {k:'ember',kl:'a view',t:R`\text{state, and messages received}`,n:`All a machine has to go on.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{move} = g(\text{view})}`,n:`A machine’s move is a function of its view.`}
+],{title:'The slides · the model · ← → keys work'});
+stepper('#sl2',[
+  {k:'ember',kl:'given',t:R`\text{view in } X = \text{view in } Y`,n:`Two runs, one machine.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{move in } X = \text{move in } Y}`,n:`A function gives one value for one input.`},
+  {k:'ember',kl:'turned about',t:R`\text{different moves} \Rightarrow \text{different views}`,n:`The form the proofs of this rung use.`}
+],{title:'The slides · runs that look the same · ← → keys work'});
+stepper('#sl3',[
+  {k:'ember',kl:'run X',t:R`\text{B crashes at } t`,n:`It sends nothing after.`},
+  {k:'ember',kl:'run Y',t:R`\text{B is slow}`,n:`Everything it sends after t is still on the way.`},
+  {k:'ember',kl:'the view of A',t:R`\text{the same, up to any time } T`,n:`The same messages have arrived.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{A cannot tell}}`,n:`At no moment, and so its move is the same.`}
+],{title:'The slides · slow or dead · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'a bound',t:R`\text{every message within } d`,n:`And a live machine answers at once.`},
+  {k:'ember',kl:'ask at 0',t:R`\text{answer by } 2d`,n:`If B is alive.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{no answer by } 2d{:}\ \text{B is dead}}`,n:`Turn about and deny. Here A can tell.`}
+],{title:'The slides · bounds change the model · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

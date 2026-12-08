@@ -42,6 +42,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 <section class="class step" data-step="46j1">
   <h2 class="sthead"><span class="stno">46j1</span>Tell or Ask a Random Other</h2>
   <p data-pid="ca8915">Each round, each machine picks one other machine at random. In pushing, a machine that knows tells the one it picked. In pulling, a machine that does not know asks the one it picked. No machine holds a list, and no machine is in charge.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · tell or ask · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -60,6 +61,7 @@ n = 1024\allowbreak \text{: }\allowbreak \ 1, 2, 4, 8, \ldots, 512 @@ ten rounds
 k = 32\allowbreak \text{: }\allowbreak \text{about }\allowbreak 3\allowbreak \text{ pushes }\allowbreak \text{in }\allowbreak 100\allowbreak \text{ wasted. }\allowbreak \ k = 512\allowbreak \text{: }\allowbreak \text{half} @@ waste grows with k
 \htmlClass{new}{\text{so: }}\allowbreak \htmlClass{new}{\text{doubling }}\allowbreak \htmlClass{new}{\text{while }}\allowbreak \htmlClass{new}{\text{few }}\allowbreak \htmlClass{new}{\text{know, }}\allowbreak \htmlClass{new}{\text{slowing }}\allowbreak \htmlClass{new}{\text{as }}\allowbreak \htmlClass{new}{\text{many }}\allowbreak \htmlClass{new}{\text{do}} \quad \blacksquare @@ about log₂ n rounds to reach half
 </pre>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · doubling · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -84,6 +86,7 @@ k = 32\allowbreak \text{: }\allowbreak \text{about }\allowbreak 3\allowbreak \te
 \text{pushing: }\allowbreak \text{the }\allowbreak \text{unknowing }\allowbreak \text{fraction }\allowbreak \text{falls }\allowbreak \text{by }\allowbreak \text{a }\allowbreak \text{factor }\allowbreak \text{near }\allowbreak e\allowbreak \text{ each }\allowbreak \text{round} @@ a steady shrink
 \htmlClass{new}{\text{pulling: }}\allowbreak \htmlClass{new}{\text{it }}\allowbreak \htmlClass{new}{\text{squares}} \quad \blacksquare @@ so pull wins the end, and push the start
 </pre>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · squaring · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -101,6 +104,7 @@ n = 1024\allowbreak \text{: }\allowbreak \text{about }\allowbreak 10 + 4 = 14\al
 \text{a }\allowbreak \text{leader }\allowbreak \text{would }\allowbreak \text{send }\allowbreak 1023 @@ fewer messages, and one machine whose loss stops the news
 \htmlClass{new}{\text{gossip }}\allowbreak \htmlClass{new}{\text{pays }}\allowbreak \htmlClass{new}{\text{about }}\allowbreak \htmlClass{new}{\log_2 n}\allowbreak \htmlClass{new}{\text{ times }}\allowbreak \htmlClass{new}{\text{more }}\allowbreak \htmlClass{new}{\text{messages }}\allowbreak \htmlClass{new}{\text{to }}\allowbreak \htmlClass{new}{\text{need }}\allowbreak \htmlClass{new}{\text{nobody}} \quad \blacksquare @@ the trade
 </pre>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · no one in charge · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -141,5 +145,34 @@ n = 1024\allowbreak \text{: }\allowbreak \text{about }\allowbreak 10 + 4 = 14\al
 
 </div>
 <script>/* 0.3.88 Phase I: new 46a, old r46i is now r46j; old ticks -> new ids */window.LADDER_MV2={f:"mv:I",m:{"q:46i1.1": "q:46j1.1", "q:46i2.1": "q:46j2.1", "q:46i3.1": "q:46j3.1", "q:46i4.1": "q:46j4.1", "q:46i5.1": "q:46j5.1", "c:46i.6.1": "c:46j.6.1"}};</script><script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'each round',t:R`\text{pick one other at random}`,n:`Every machine does.`},
+  {k:'ember',kl:'pushing',t:R`\text{one that knows tells}`,n:`The machine it picked.`},
+  {k:'ember',kl:'pulling',t:R`\text{one that does not know asks}`,n:`The machine it picked.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{no list, nobody in charge}}`,n:`The news spreads all the same.`}
+],{title:'The slides · tell or ask · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'pushing',t:R`1,\ 2,\ 4,\ 8,\ \dots`,n:`Each one that knows tells one more.`},
+  {k:'ember',kl:'waste',t:R`\tfrac kn`,n:`The chance a push lands on one that already knows.`},
+  {k:'teal',kl:'of 1024',t:R`k = 32{:}\ 3 \text{ in } 100;\quad k = 512{:}\ \text{half}`,n:`Waste grows with k.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{doubling while few know}}`,n:`About log₂ n rounds to reach half.`}
+],{title:'The slides · doubling · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'pulling',t:R`u \ \to\ u^2`,n:`A machine stays without the news only if it asks another without it.`},
+  {k:'ember',kl:'from a half',t:R`\tfrac12,\ \tfrac14,\ \tfrac1{16},\ \tfrac1{256},\ \tfrac1{65{,}536}`,n:`Squaring each round.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{five rounds for a million}}`,n:`Pulling wins the end. Pushing only shrinks by about e a round.`}
+],{title:'The slides · squaring · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'of 1024',t:R`10 + 4 = 14 \text{ rounds}`,n:`Doubling, then squaring.`},
+  {k:'ember',kl:'messages',t:R`14 \times 1024 \approx 14{,}000`,n:`Every machine sends one a round.`},
+  {k:'ember',kl:'a leader',t:R`1023`,n:`Fewer messages, and one machine whose loss stops the news.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\log_2 n \text{ times the messages}}`,n:`The price of needing nobody.`}
+],{title:'The slides · no one in charge · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>
