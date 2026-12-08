@@ -264,6 +264,17 @@ addEventListener('storage',e=>{ if(e.key===RK||e.key===null){ raw=null; stale=tr
     const nk=/^(sq:|steps:|cert:|note:|mg:|marks:)/.test(k)?tg(k):k, nv=tg(v); if(nk!==k||nv!==v) mv.push([k,nk,nv]); });
   mv.forEach(x=>{ if(x[1]!==x[0]) LS.removeItem(x[0]); }); mv.forEach(x=>{ LS.setItem(x[1],x[2]); });
   LS.setItem(F,String(Date.now())); }catch(e){} })();
+/* school footings tick move (drafted 2026-12-08): new 4stat5 Kinds and Amounts and new 28phys6 Two Metal Balls and a Wire came in
+   before Moves, and 5chem12 One Element, Two Masses at the end, so the footings and question ids after them move up by one,
+   once, under ladder:mvFeet9. Same rules as mvFeet6. */
+(function(){ const F='ladder:mvFeet9'; try{ if(LS.getItem(F)!=null) return; const M={"4stat5":"4stat6","28phys6":"28phys7","28phys7":"28phys8","28phys8":"28phys9","4·stat.5.1":"4·stat.6.1","4·stat.6.1":"4·stat.7.1","4·stat.6.2":"4·stat.7.2","4·stat.6.3":"4·stat.7.3","4·stat.6.4":"4·stat.7.4","4·stat.6.5":"4·stat.7.5","5·chem.12.1":"5·chem.13.1","5·chem.12.2":"5·chem.13.2","5·chem.12.3":"5·chem.13.3","5·chem.12.4":"5·chem.13.4","28·phys.6.1":"28·phys.7.1","28·phys.7.1":"28·phys.8.1","28·phys.8.1":"28·phys.9.1","28·phys.9.1":"28·phys.10.1","28·phys.9.2":"28·phys.10.2","28·phys.9.3":"28·phys.10.3","28·phys.9.4":"28·phys.10.4","28·phys.9.5":"28·phys.10.5"};
+  const K=Object.keys(M).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.]/g,'\\.'));
+  const RE=new RegExp('(?<![A-Za-z0-9_·.])('+K.join('|')+')(?![A-Za-z0-9_·])','g'), tg=v=>String(v).replace(RE,(x,k)=>M[k]);
+  const ks=[]; for(let i=0;i<LS.length;i++){ const k=LS.key(i); if(k) ks.push(k); }
+  const mv=[]; ks.forEach(k=>{ if(!/^(marks:|rand:|sq:|steps:|cert:|note:|mg:)/.test(k)&&!/^(pages:done|cards:seen|ladder:lastFooting|ladder:furthest)$/.test(k)) return; const v=LS.getItem(k); if(v==null) return;
+    const nk=/^(sq:|steps:|cert:|note:|mg:|marks:)/.test(k)?tg(k):k, nv=tg(v); if(nk!==k||nv!==v) mv.push([k,nk,nv]); });
+  mv.forEach(x=>{ if(x[1]!==x[0]) LS.removeItem(x[0]); }); mv.forEach(x=>{ LS.setItem(x[1],x[2]); });
+  LS.setItem(F,String(Date.now())); }catch(e){} })();
 
 /* ---- roll (embeds) ---- */
 /* roll: the roll-out for slide decks, and one frame for decks and pictures (embeds thread, Andrew 2026-11-20 05:13Z, passed 05:45Z).
