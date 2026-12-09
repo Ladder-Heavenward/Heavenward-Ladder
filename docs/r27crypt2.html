@@ -54,6 +54,7 @@ c = m \oplus k @@ perfectly hidden
 \htmlClass{new}{\text{“pay 100” becomes “pay 900”, if Mike knows where the digit sits}} @@ without ever reading it
   </pre>
   <p data-pid="94168f"><b>A scramble can hide a message perfectly and still let it be changed unseen.</b> The bank needs a second thing: a check that only a key holder could have made for exactly this message.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · hidden is not safe · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -72,6 +73,7 @@ r = 7,\ s = 20,\ (m_1, m_2) = (3, 5) @@ toy secrets and message
 \htmlClass{new}{t = 286 - 2 \cdot 101 = 84} @@ sent with the message
   </pre>
   <p data-pid="a9dc09">The bank recomputes the tag from what arrives and compares. Changing m₂ to 6 changes the tag to 32: Mike would have to know r to fix it.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · a tag from a polynomial · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -91,6 +93,7 @@ r = 7,\ s = 20,\ (m_1, m_2) = (3, 5) @@ toy secrets and message
 \htmlClass{new}{\text{chance} \le n/p} @@ r was any of p values, each equally likely
   </pre>
   <p data-pid="8d1598">Forger’s-chance technique: <b>a forger must hit a root of a nonzero polynomial of degree at most n, so wins with chance at most n/p, however clever.</b> With p near 2<sup>130</sup> and a million blocks, that is below 2<sup>−110</sup>.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · the forger's chance · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -109,6 +112,7 @@ c = \text{scramble}(m),\ \ t = \text{tag}(c) @@ tag what is sent, not what is hi
 \htmlClass{new}{\text{right: only now unscramble}} @@ a changed message never reaches the unscrambler
   </pre>
   <p data-pid="b6fc73"><b>Tag the scrambled message, and check the tag before unscrambling, so that nothing a forger made is ever handled.</b> Banks that unscrambled first, and answered differently when the result looked odd, have leaked whole messages a guess at a time through those answers.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · check before unscrambling · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -127,6 +131,7 @@ r \equiv 7 \text{ or } 94 @@ the two square roots
 \htmlClass{new}{\text{Mike can now tag anything}} @@ and s follows from either tag
   </pre>
   <p data-pid="785e76">One-time technique: <b>the secret s, or the r and s together, must be fresh for every message; a reused pair hands the forger r.</b> Real systems make them from the key and a number used once, a counter that never repeats.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · never the same secrets twice · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -176,5 +181,40 @@ r \equiv 7 \text{ or } 94 @@ the two square roots
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'sent',t:R`c = m \oplus k`,n:`Perfectly hidden.`},
+  {k:'ember',kl:'Mike sends',t:R`c \oplus d`,n:`Bits of his choosing.`},
+  {k:'ember',kl:'the bank reads',t:R`\htmlClass{new}{(c \oplus d) \oplus k = m \oplus d}`,n:`His change, in the message.`},
+  {k:'plain',kl:'so',t:R`\text{pay 100} \to \text{pay 900}`,n:`Without his ever reading it.`}
+],{title:'The slides · hidden is not safe · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'the tag',t:R`t = m_1 r + m_2 r^2 + \cdots + s \pmod p`,n:`r and s are secret.`},
+  {k:'teal',kl:'r = 7, s = 20',t:R`3 \cdot 7 + 5 \cdot 49 + 20 = 286`,n:`Message (3, 5).`},
+  {k:'ember',kl:'mod 101',t:R`\htmlClass{new}{t = 286 - 202 = 84}`,n:`Sent with the message.`}
+],{title:'The slides · a tag from a polynomial · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'both tags right',t:R`\textstyle\sum m_i r^i + s = t,\ \ \sum m'_i r^i + s = t'`,n:`Old and forged.`},
+  {k:'ember',kl:'subtract',t:R`\textstyle\sum (m_i - m'_i)\,r^i - (t - t') = 0`,n:`s cancels.`},
+  {k:'ember',kl:'a polynomial in r',t:R`\text{at most } n \text{ roots mod } p`,n:`Degree at most n.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{chance} \le \tfrac{n}{p}}`,n:`r was any of p values.`}
+],{title:'The slides · the forger’s chance · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'send',t:R`c = \text{scramble}(m),\ t = \text{tag}(c)`,n:`Tag what is sent.`},
+  {k:'ember',kl:'the bank',t:R`\text{checks } t \text{ against } c`,n:`First.`},
+  {k:'ember',kl:'wrong',t:R`\text{thrown away, unread}`,n:`No error message.`},
+  {k:'ember',kl:'right',t:R`\htmlClass{new}{\text{only now unscramble}}`,n:`A changed message never gets that far.`}
+],{title:'The slides · check before unscrambling · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'two tags, one r and s',t:R`84 - 32 = (5 - 6)\,r^2`,n:`Subtract: s cancels.`},
+  {k:'ember',kl:'so',t:R`r^2 \equiv 49 \pmod{101}`,n:`Since −52 ≡ 49.`},
+  {k:'ember',kl:'then',t:R`\htmlClass{new}{r \equiv 7 \text{ or } 94}`,n:`The two square roots.`},
+  {k:'plain',kl:'and',t:R`s \text{ follows}`,n:`Mike can tag anything.`}
+],{title:'The slides · never the same secrets twice · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

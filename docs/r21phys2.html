@@ -55,6 +55,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{it comes from about } 30° \text{ off her heading, not } 45°} @@ stronger, and further ahead
   </pre>
   <p data-pid="4fea7c">From here on, on this page, the <i>felt wind</i> is this difference. Sailing toward the wind makes the felt wind stronger and swings it toward the bow.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · the wind the boat feels · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -86,6 +87,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{forward} > 0 \text{ only if } L/D > \dfrac{\cos\beta}{\sin\beta}} @@ about 1.7 at 30°
   </pre>
   <p data-pid="50f38b">The sideways push is more than three times the forward push. The keel, a deep fin under the boat, is a second wing working in water: as the boat slips slightly sideways, the keel makes lift that balances the sail’s sideways push, so the boat moves forward. Without a keel, the boat would be blown sideways.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · the keel takes the sideways part · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -103,6 +105,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{to a point upwind: zigzag, each leg at } \theta \text{ off the wind}} @@ tacking from one side to the other
   </pre>
   <p data-pid="d49dc7">Made-good technique: <b>a boat’s progress toward the wind is its speed times the cosine of its angle off the wind; it reaches a point upwind by zigzagging, each leg at the angle that makes this greatest.</b> Sailing straight at the wind gives no speed at all; sailing across it gives speed but no progress.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · speed made good · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -128,6 +131,7 @@ M\prime(\theta) = V_0 \sin\theta\,(2\cos\theta - 1) = 0 @@ slopes of sin and cos
     <div class="panel"><canvas id="w21v"></canvas><div class="kn"><span class="m">θ</span><input type="range" id="w21t" min="0" max="90" step="1" value="30"><output id="w21to"></output></div><div class="cap">Across: the angle off the wind θ in degrees. Dashed: the boat’s speed V₀(1 − cos θ). Teal: the speed made good toward the wind, V cos θ. Both as shares of V₀.</div><div class="verdict" id="w21d"></div></div>
   </div>
   </section><!--/gwid 21phys25-->
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · the best angle to tack · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -177,6 +181,35 @@ M\prime(\theta) = V_0 \sin\theta\,(2\cos\theta - 1) = 0 @@ slopes of sin and cos
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'true wind',t:R`(0, -6)`,n:`From the north.`},
+  {k:'plain',kl:'boat',t:R`3(\cos 45^\circ, \sin 45^\circ) \approx (2.12, 2.12)`,n:`Heading northeast.`},
+  {k:'ember',kl:'felt wind',t:R`(0, -6) - (2.12, 2.12) = (-2.12, -8.12)`,n:`Arrows subtract.`},
+  {k:'ember',kl:'size',t:R`\htmlClass{new}{\sqrt{2.12^{2} + 8.12^{2}} \approx 8.4 \text{ m/s}}`,n:`Stronger, and further ahead.`}
+],{title:'The slides · the wind the boat feels · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'forward',t:R`L\sin\beta - D\cos\beta`,n:`Lift leans forward, drag pulls back.`},
+  {k:'ember',kl:'here',t:R`2.02 - 0.86 = 1.16`,n:`L = 4, D = 1, β = 30.3°.`},
+  {k:'ember',kl:'sideways',t:R`3.45 + 0.50 \approx 3.96`,n:`For the keel.`},
+  {k:'ember',kl:'forward only if',t:R`\htmlClass{new}{\tfrac LD \gt \tfrac{\cos\beta}{\sin\beta}}`,n:`About 1.7 at 30°.`}
+],{title:'The slides · the keel takes the sideways part · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'toward the wind',t:R`V\cos\theta`,n:`The part along it.`},
+  {k:'ember',kl:'at 45°',t:R`\htmlClass{new}{3\cos 45^\circ \approx 2.1 \text{ m/s}}`,n:`Made good.`},
+  {k:'ember',kl:'so',t:R`\text{zigzag}`,n:`Each leg at θ off the wind.`}
+],{title:'The slides · speed made good · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'made good',t:R`M(\theta) = V_0\,(1 - \cos\theta)\cos\theta`,n:`For this boat.`},
+  {k:'ember',kl:'flat',t:R`V_0 \sin\theta\,(2\cos\theta - 1) = 0`,n:`Slopes of sin and cos.`},
+  {k:'ember',kl:'so',t:R`\cos\theta = \tfrac12,\ \theta = 60^\circ`,n:`The best angle.`},
+  {k:'ember',kl:'best',t:R`\htmlClass{new}{M = \tfrac{V_0}{4}}`,n:`A quarter of the top speed.`}
+],{title:'The slides · the best angle to tack · ← → keys work'});
+})();
+</script>
 <!--gwjs 21phys25--><script>
 (function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
 const P=plane($('w21v'),{x:[0,90],y:[0,1.05],grid:15,aspect:0.62,labels:false,draw:P=>{ P.axes(); const t=+$('w21t').value, r=t*Math.PI/180, V=1-Math.cos(r), M=V*Math.cos(r);

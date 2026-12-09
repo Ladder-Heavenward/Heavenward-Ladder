@@ -53,6 +53,7 @@ F = \text{this week’s demand} @@ the simplest forecast, 17·logi’s a = 1
 \htmlClass{new}{\text{order} = \text{demand} + \Delta\text{target}} @@ replace what was sold, and move the stock to the target
   </pre>
   <p data-pid="20b8d8">From here on, on this page, a link’s <i>demand</i> is what the link below asked it for that week: for the shop, its sales; for the warehouse, the shop’s orders; for the factory, the warehouse’s orders.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · a chain and its ordering · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -71,6 +72,7 @@ F = \text{this week’s demand} @@ the simplest forecast, 17·logi’s a = 1
 \htmlClass{new}{\text{the shop’s orders: } 10,\ 10,\ 16,\ 12,\ 12} @@ a rise of 2 became a jump of 6
   </pre>
   <p data-pid="8c8766">The jump is not waste: the shop really does want more stock now that it sells more. But the warehouse sees only the orders, and cannot tell a jump that will last from one that will not.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · a rise of 2 at the shop · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -90,6 +92,7 @@ F = \text{this week’s demand} @@ the simplest forecast, 17·logi’s a = 1
   </pre>
   <p data-pid="58fc7c">Swelling-chain technique: <b>when each link orders its demand plus the change in a stock target set from its own forecast, every swing grows as it climbs the chain.</b> Each link adds its own jump to the jump it was sent, and the far end of the chain sees the largest swing of all.</p>
 <div class="eqline c6" data-tex="\text{rise at the shop } 2 \to \text{shop jump } 6 \to \text{warehouse jump } 18"></div>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · up the chain · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -108,6 +111,7 @@ F = 12 - 2e^{-t/\tau} @@ the shift-to-rest technique (24h)
 \htmlClass{new}{\text{largest order} = 12 + 4/\tau} @@ at the moment of the rise
   </pre>
   <p data-pid="0f7915">Smoothed-jump technique: <b>a forecast smoothed over a time τ makes the jump in orders 1/τ as tall, and spreads it over a time near τ.</b> With τ of four weeks the shop orders at most 13, not 16. The price is 17·logi’s: on a steady rise, a smoother forecast trails further behind.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · a smoother forecast · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -126,6 +130,7 @@ F = 12 - 2e^{-t/\tau} @@ the shift-to-rest technique (24h)
 \htmlClass{new}{\text{the factory sees } 10,\ 20,\ 12} @@ not 10, 28, 4
   </pre>
   <p data-pid="a76a87"><b>The chain calms when every link forecasts from the true sales, keeps fewer weeks of stock, and smooths its forecast.</b> A stock target of k weeks makes the shop’s jump 2 + 2k, so each week cut from the delivery time cuts the jump. None of the cures is free: shared data needs trust, short deliveries cost more, and smoothing lags.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · what calms the chain · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -175,5 +180,40 @@ F = 12 - 2e^{-t/\tau} @@ the shift-to-rest technique (24h)
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'forecast',t:R`F = \text{this week's demand}`,n:`The simplest.`},
+  {k:'plain',kl:'target',t:R`2F`,n:`Two weeks of stock.`},
+  {k:'ember',kl:'order',t:R`\htmlClass{new}{\text{demand} + \Delta\text{target}}`,n:`Replace, and move to the target.`}
+],{title:'The slides · a chain and its ordering · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'week 3',t:R`\text{target } 20 \to 24`,n:`Demand went 10 to 12.`},
+  {k:'ember',kl:'order',t:R`12 + 4 = 16`,n:`Fill the stock.`},
+  {k:'ember',kl:'week 4',t:R`12`,n:`Only replacement.`},
+  {k:'ember',kl:'orders',t:R`\htmlClass{new}{10,\ 10,\ 16,\ 12,\ 12}`,n:`A rise of 2 became a jump of 6.`}
+],{title:'The slides · a rise of 2 at the shop · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'week 3',t:R`\text{target } 20 \to 32`,n:`Demand 16.`},
+  {k:'ember',kl:'order',t:R`16 + 12 = 28`,n:`Its own rise on top.`},
+  {k:'ember',kl:'week 4',t:R`12 - 8 = 4`,n:`Stock cut back.`},
+  {k:'ember',kl:'the factory sees',t:R`\htmlClass{new}{10,\ 28,\ 4,\ 12}`,n:`A swing from 28 to 4.`}
+],{title:'The slides · up the chain · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'the forecast',t:R`F' = (D - F)/\tau`,n:`Heads for demand.`},
+  {k:'ember',kl:'solve',t:R`F = 12 - 2e^{-t/\tau}`,n:`From 10 toward 12.`},
+  {k:'ember',kl:'order',t:R`12 + \tfrac{4}{\tau}\,e^{-t/\tau}`,n:`Demand plus the target's rate.`},
+  {k:'ember',kl:'largest',t:R`\htmlClass{new}{12 + \tfrac{4}{\tau}}`,n:`At the moment of the rise.`}
+],{title:'The slides · a smoother forecast · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'target from shop sales',t:R`20 \to 24`,n:`Not 20 to 32.`},
+  {k:'ember',kl:'order',t:R`16 + 4 = 20`,n:`The shop's 16, plus its own rise.`},
+  {k:'ember',kl:'week 4',t:R`12`,n:`Nothing to cut back.`},
+  {k:'ember',kl:'the factory sees',t:R`\htmlClass{new}{10,\ 20,\ 12}`,n:`Not 10, 28, 4.`}
+],{title:'The slides · what calms the chain · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

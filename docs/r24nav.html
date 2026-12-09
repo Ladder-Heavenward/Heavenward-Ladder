@@ -54,6 +54,7 @@ x\prime = v,\ \ x(0) = x_0 @@ place from speed
 \htmlClass{new}{x(t) = x_0 + v_0 t + \textstyle\int_0^t\!\int_0^s a} @@ the place, from pushes alone
   </pre>
   <p data-pid="2cefe9">From here on, on this page, the <i>error</i> is the computed place less the true place. The box never looks outside, so every error in a is added up twice.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · adding up the pushes · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -73,6 +74,7 @@ t = 1 \text{ hour} = 3600 \text{ s}:\ e = \tfrac12 \cdot 0.001 \cdot 3600^2 @@ 3
   </pre>
   <p data-pid="b55bb6">Twice-added technique: <b>a steady error in acceleration grows the error in place as the square of the time.</b> A box good enough for an hour is four times worse for two.</p>
 <div class="eqline c6" data-tex="e(2t) = 4\,e(t)"></div>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · a small steady error · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -91,6 +93,7 @@ e = \tfrac12 g\theta t^2 @@ the twice-added technique
 \htmlClass{new}{\text{after an hour: about } 64 \text{ km}} @@ from a tilt of under a sixteenth of a degree
   </pre>
   <p data-pid="ea56a3"><b>The box must be held level to within a tiny angle, or gravity floods the reading.</b> Wheels spinning fast inside the box, gyroscopes, hold it steady as the boat rolls. But level by what? The earth is round, so “down” turns as the boat travels.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · gravity looks like a push · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -110,6 +113,7 @@ y = A\cos(nt) + \tfrac{B}{n}\sin(nt),\ \ n = \sqrt{g/R} @@ the steady-swing tech
 \htmlClass{new}{\approx 84 \text{ minutes}} @@ the error swings, and does not grow
   </pre>
   <p data-pid="ddf3ab">Levelling technique: <b>a box kept level by its own computed place turns an error in place into a swing with period 2π√(R/g), about 84 minutes, instead of a growth.</b> 84 minutes is also the time for a pendulum as long as the earth’s radius, and for a craft skimming the ground in orbit.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · levelled by its own answer · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -128,6 +132,7 @@ y = A\cos(nt) + \tfrac{B}{n}\sin(nt),\ \ n = \sqrt{g/R} @@ the steady-swing tech
 \htmlClass{new}{v = 250 \text{ m/s},\ \omega = 0.01°/\text{h},\ 10 \text{ h}:\ \approx 7.9 \text{ km}} @@ an airliner over an ocean
   </pre>
   <p data-pid="dfde6e"><b>Inertial navigation is excellent over minutes and drifts over hours, so it is always mixed with fixes from outside: a star, a radio signal, a known sea floor.</b> Between fixes it carries the place; at each fix it is set right. How best to mix the two is a question for a later rung.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · errors that still grow · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -177,5 +182,37 @@ y = A\cos(nt) + \tfrac{B}{n}\sin(nt),\ \ n = \sqrt{g/R} @@ the steady-swing tech
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'speed',t:R`v(t) = v_0 + \textstyle\int_0^t a`,n:`Area is a change.`},
+  {k:'ember',kl:'place',t:R`\htmlClass{new}{x(t) = x_0 + v_0 t + \textstyle\int_0^t\!\int_0^s a}`,n:`From pushes alone.`}
+],{title:'The slides · adding up the pushes · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'the error',t:R`e'' = b`,n:`From rest.`},
+  {k:'ember',kl:'twice',t:R`e(t) = \tfrac12 b t^{2}`,n:`Take the area twice.`},
+  {k:'ember',kl:'an hour',t:R`\htmlClass{new}{\tfrac12 \cdot 0.001 \cdot 3600^{2} \approx 6.5 \text{ km}}`,n:`Four times that after two.`}
+],{title:'The slides · a small steady error · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'a tilt',t:R`g\sin\theta \approx g\theta`,n:`Read as sideways push.`},
+  {k:'ember',kl:'at 0.001',t:R`0.0098 \text{ m/s}^{2}`,n:`Ten times the error of 24nav2.`},
+  {k:'ember',kl:'an hour',t:R`\htmlClass{new}{\tfrac12 g\theta t^{2} \approx 64 \text{ km}}`,n:`From a sixteenth of a degree.`}
+],{title:'The slides · gravity looks like a push · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'tilt',t:R`y/R`,n:`An arc over a radius.`},
+  {k:'ember',kl:'so',t:R`y'' = -\tfrac gR\,y`,n:`The error is pulled back.`},
+  {k:'ember',kl:'a swing',t:R`n = \sqrt{g/R}`,n:`Steady.`},
+  {k:'ember',kl:'period',t:R`\htmlClass{new}{2\pi\sqrt{R/g} \approx 84 \text{ minutes}}`,n:`The error swings, and does not grow.`}
+],{title:'The slides · levelled by its own answer · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'heading',t:R`\varepsilon = \omega t`,n:`A steady drift.`},
+  {k:'ember',kl:'sideways speed',t:R`v\,\omega t`,n:`A little off course.`},
+  {k:'ember',kl:'sideways place',t:R`\tfrac12 v\omega t^{2}`,n:`Its area.`},
+  {k:'ember',kl:'ten hours',t:R`\htmlClass{new}{\approx 7.9 \text{ km}}`,n:`At 250 m/s and 0.01° an hour.`}
+],{title:'The slides · errors that still grow · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

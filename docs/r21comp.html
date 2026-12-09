@@ -54,6 +54,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{|(\sqrt3, 1)| = \sqrt{3 + 1} = 2} @@ a turn keeps every distance (18f)
   </pre>
   <p data-pid="dc46cb">A model of ten thousand points takes ten thousand turns a frame, four multiplications each, all with the same two numbers.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · turning a model · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -73,6 +74,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <p data-pid="cdb250">Fresh-turn technique: <b>keep the angle and turn the original points by it each frame; turning the last frame’s points piles up the rounding.</b> Turns compose by adding angles (21d), and adding angles costs nothing.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;\text{frame } t:\ \text{turn the original by } t^\circ\\ &amp;\text{not: turn frame } t - 1 \text{ by } 1^\circ\end{aligned}"></div>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · why a spinning model shrinks · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -91,6 +93,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <p data-pid="5d865a">Depth technique: <b>a point at depth z is drawn at d·x/z, so a thing twice as far is drawn half as large.</b> Two rails at heights 1 and −1 run off to great z, and both d/z and −d/z head to 0: parallel lines meet on the screen at one point.</p>
 <div class="eqline c6" data-tex="z \to \infty:\ \ \pm d/z \to 0"></div>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · far things drawn smaller · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -109,6 +112,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{each dot ends with its nearest point}} @@ in any order of drawing
   </pre>
   <p data-pid="a5aa47"><b>Keeping the least depth at each dot shows the nearest point there, whatever order the points come in.</b> It costs one number per dot of the screen, and no sorting at all.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · the nearest point wins · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -127,6 +131,7 @@ n \cdot \ell < 0:\ \text{the lamp is behind} @@ no light at all
 \htmlClass{new}{\text{brightness} = \max(0,\ n \cdot \ell)} @@ one dot product per point
   </pre>
   <p data-pid="1f00dc">Cosine technique: <b>a dull surface is lit in proportion to the cosine of the angle between its facing and the lamp, which is a dot product of unit arrows, and not at all when the lamp is behind it.</b> Shine and colour are added on top of this, by more lines of the same kind.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · light by the cosine · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -162,6 +167,7 @@ x\prime = d\,z / x\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span
 \htmlClass{new}{\text{frame } k:\ \text{turn by } 1.5^\circ \cdot k \text{ from the start, not } 1.5^\circ \text{ from the last}} @@ no shrink (21comp2)
   </pre>
   <p data-pid="9f0161">Frame-turn technique: <b>turn per frame = turning speed ÷ frame rate; set d = (w/2) ÷ tan(θ/2) for a field of view θ; and compute each frame’s turn from the total angle so the model keeps its size.</b> Shown in a run: a model turned at 1.5° a frame for 60 frames ends exactly a quarter turn round, every distance unchanged to the last pixel.</p>
+  <section class="slides" id="sl6"><div class="eyebrow">The slides · turning speed and field of view · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -193,5 +199,45 @@ x\prime = d\,z / x\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'a turn',t:R`(x\cos\theta - y\sin\theta,\ x\sin\theta + y\cos\theta)`,n:`Of the point (x, y).`},
+  {k:'ember',kl:'by 30°',t:R`\cos\theta = \tfrac{\sqrt3}{2},\ \sin\theta = \tfrac12`,n:`Known values.`},
+  {k:'ember',kl:'a blade tip',t:R`(2, 0) \mapsto (\sqrt3, 1)`,n:`Turned.`},
+  {k:'ember',kl:'length',t:R`\htmlClass{new}{\sqrt{3 + 1} = 2}`,n:`A turn keeps every distance.`}
+],{title:'The slides · turning a model · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'rounded values',t:R`0.9998^{2} + 0.0175^{2} = 0.99990629`,n:`Not 1.`},
+  {k:'ember',kl:'each step',t:R`\times\,0.99995`,n:`A turn and a small shrink.`},
+  {k:'ember',kl:'a full spin',t:R`0.99995^{360} \approx 0.983`,n:`360 steps.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{1.7\% \text{ smaller}}`,n:`And it keeps shrinking.`}
+],{title:'The slides · why a spinning model shrinks · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'two triangles',t:R`\text{eye to screen},\ \text{eye to point}`,n:`Similar.`},
+  {k:'ember',kl:'in proportion',t:R`\tfrac{x'}{d} = \tfrac{x}{z}`,n:`Matching sides.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{x' = \tfrac{d\,x}{z}}`,n:`Divide by the depth.`}
+],{title:'The slides · far things drawn smaller · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'each dot',t:R`\text{kept depth } \infty`,n:`Nothing drawn yet.`},
+  {k:'ember',kl:'a point lands',t:R`z \lt \text{kept}?`,n:`Compare.`},
+  {k:'ember',kl:'yes',t:R`\text{draw, keep } z`,n:`No: skip it.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{the nearest point shows}}`,n:`In any order of drawing.`}
+],{title:'The slides · the nearest point wins · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'unit arrows',t:R`n \cdot \ell = \cos(\text{angle})`,n:`Surface and lamp.`},
+  {k:'ember',kl:'lamp 30° off',t:R`n \cdot \ell = \tfrac{\sqrt3}{2}`,n:`Bright.`},
+  {k:'ember',kl:'lamp behind',t:R`n \cdot \ell \lt 0`,n:`No light.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\max(0,\ n \cdot \ell)}`,n:`One dot product a point.`}
+],{title:'The slides · light by the cosine · ← → keys work'});
+stepper('#sl6',[
+  {k:'plain',kl:'a frame',t:R`90^\circ \div 60 = 1.5^\circ`,n:`At 60 frames a second.`},
+  {k:'ember',kl:'half the field',t:R`\tan(\theta/2) = \tfrac{w/2}{d}`,n:`Screen and eye.`},
+  {k:'ember',kl:'at 90°',t:R`\htmlClass{new}{\tan 45^\circ = 1,\ d = 960}`,n:`Half the width.`}
+],{title:'The slides · turning speed and field of view · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>
