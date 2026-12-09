@@ -60,6 +60,7 @@ B(t) - B(s) \text{ is independent of the path up to } s @@ later coins ignore ea
     <div class="panel"><canvas id="g33v"></canvas><div class="kn"><span class="m">part</span><input type="range" id="g33m" min="0" max="5" step="1" value="1"><output id="g33mo"></output></div><div class="chips" id="g33c"></div><div class="cap">One walk of 40000 coin steps on time 0 to 1. The knob shows its first 1/m only, stretched m times across and √m times up.</div><div class="verdict" id="g33d"></div></div>
   </div>
   </section><!--/gwid 33c1-->
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · from a walk to a path · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -77,6 +78,7 @@ u_t = \kappa u_{xx},\ \ u(x, 0) = f(x) @@ Φ solves the heat statement
 \htmlClass{new}{\text{temperature at } x = \text{the average start-temperature seen by wanderers leaving } x} @@ heat is wandering
   </pre>
   <p data-pid="a7541e">Average-heat technique: <b>u(x, t) = E f(x + B(2κt)) solves u_t = κu_xx with start f.</b> Each grain of heat wanders, and the temperature is the average of where the wanderers came from.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · heat is an average of wanderers · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -94,6 +96,7 @@ B(t + h) - B(t) \approx \sqrt h \cdot \text{a bell of spread } 1 @@ move of size
 \htmlClass{new}{\text{squares of moves add up to } t;\ \text{for a path with a slope they add up to } 0} @@ the wanderer’s clock
   </pre>
   <p data-pid="110402">Square-moves technique: <b>over finer and finer cuts of [0, t], the sum of the squared moves of B settles at t.</b> A path with a bounded slope gives 0. So B has, with chance 1, no slope at any time.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · no slope anywhere · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -143,6 +146,28 @@ u(x, t) = E\,f(x + B(t))\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'the walk',t:R`\text{steps of size } \sqrt h \text{ every } h \text{ seconds}`,n:`Average square distance t after time t.`},
+  {k:'ember',kl:'shrink h',t:R`B(t) \text{ is a bell with spread } t`,n:`Many small independent steps.`},
+  {k:'ember',kl:'no memory',t:R`B(t) - B(s) \text{ is independent of the path up to } s`,n:`Later coins ignore earlier ones.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{E\,B(t) = 0,\quad E\,B(t)^2 = t}`,n:`The wandering path, unbroken.`}
+],{title:'The slides · from a walk to a path · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'where it lands',t:R`x + B(2\kappa t) \text{ has the bell of spread } 2\kappa t`,n:`The spreading bell.`},
+  {k:'ember',kl:'average',t:R`u(x, t) = \textstyle\int \Phi(x - y, t)\,f(y)\,dy`,n:`Over the landing place.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{u_t = \kappa u_{xx},\quad u(x, 0) = f(x)}`,n:`The average start-temperature the wanderers see.`}
+],{title:'The slides · heat is an average of wanderers · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'a short move',t:R`B(t + h) - B(t) \approx \sqrt h`,n:`Times a bell of spread 1.`},
+  {k:'ember',kl:'its slope',t:R`\tfrac{B(t + h) - B(t)}{h} \approx \tfrac{1}{\sqrt h} \to \infty`,n:`None.`},
+  {k:'ember',kl:'squares',t:R`\htmlClass{new}{\textstyle\sum_k \big(B(t_{k+1}) - B(t_k)\big)^2 \to t}`,n:`For a path with a slope they add up to 0.`}
+],{title:'The slides · no slope anywhere · ← → keys work'});
+})();
+</script>
 <!--gwjs 33c1--><script>
 (function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
 const MS=[1,2,4,10,25,100]; let seed=33, S=null;

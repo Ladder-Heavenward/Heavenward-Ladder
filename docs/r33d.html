@@ -53,6 +53,7 @@ E\Big[\big(\textstyle\sum H\,\Delta B\big)^2\Big] = E \textstyle\sum H(t_k)^2\,\
 \htmlClass{new}{\textstyle\int_0^t H\,dB \text{ settles; } E \int H\,dB = 0,\ \ E\big(\int H\,dB\big)^2 = E\int H^2\,dt} @@ a fair game (30k)
   </pre>
   <p data-pid="f53660">Wandering-sum technique: <b>if each stake H(t) is fixed by the path up to t, the sums Σ H(tₖ)ΔBₖ settle as the cuts shrink; the result has average 0, average square E ∫ H² dt, and is a fair game in t.</b> No system of stakes beats it, as in 30k.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · stakes fixed before the move · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -70,6 +71,7 @@ f(B(t)) = f(B(0)) + \textstyle\int_0^t f^{\prime}(B)\,dB + \tfrac12\int_0^t f^{\
 \htmlClass{new}{B(t)^2 = 2\textstyle\int_0^t B\,dB + t} @@ f = x²: the slope-integral would miss the t
   </pre>
   <p data-pid="390341">Wandering-chain technique: <b>for f with continuous second slope, f(B(t)) − f(B(0)) = ∫ f′(B) dB + ½ ∫ f″(B) ds.</b> The half second slope is the drift the wandering adds. With f = x², B² − t is a fair game, as Sₙ² − n was in 30n.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · the chain technique with a wanderer · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -87,6 +89,7 @@ a + \tfrac12\sigma^2 = \mu \Rightarrow a = \mu - \tfrac12\sigma^2 @@ match the d
 \htmlClass{new}{S(t) = S(0)\,e^{(\mu - \sigma^2/2)t + \sigma B(t)}} @@ the typical price grows at μ − σ²/2, slower than μ
   </pre>
   <p data-pid="3e724f"><b>A price whose returns wander with spread width σ grows, typically, at μ − σ²/2: the wandering costs half its square in growth.</b> This price is the one 33·then’s price statement was written for, and the price-to-heat technique turns it back into heat.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · growing prices · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -136,5 +139,29 @@ E\big(\textstyle\int H\,dB\big)^2 = \big(E\int H\,dt\big)^2\,? @@ &lt;span class
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'the sum',t:R`\textstyle\sum_k H(t_k)\big(B(t_{k+1}) - B(t_k)\big)`,n:`The stake is set before the move.`},
+  {k:'ember',kl:'fair',t:R`E\big[H(t_k)\,\Delta B_k\big] = 0`,n:`The move ignores the past.`},
+  {k:'ember',kl:'its square',t:R`E\Big[\big(\textstyle\sum H\,\Delta B\big)^2\Big] = E \textstyle\sum H(t_k)^2\,\Delta t_k`,n:`Cross terms average 0.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{E \textstyle\int H\,dB = 0,\quad E\big(\int H\,dB\big)^2 = E\int H^2\,dt}`,n:`A fair game.`}
+],{title:'The slides · stakes fixed before the move · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'a short time',t:R`f(B + \Delta B) - f(B) = f'(B)\,\Delta B + \tfrac12 f''(B)\,(\Delta B)^2 + \ldots`,n:`The hugging polynomial.`},
+  {k:'ember',kl:'the squares stay',t:R`\textstyle\sum (\Delta B)^2 \to t`,n:`From 33c3.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{f(B(t)) = f(B(0)) + \textstyle\int_0^t f'(B)\,dB + \tfrac12\int_0^t f''(B)\,ds}`,n:`A second term.`},
+  {k:'teal',kl:'a case',t:R`B(t)^2 = 2\textstyle\int_0^t B\,dB + t`,n:`With f = x².`}
+],{title:'The slides · the chain technique with a wanderer · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'the statement',t:R`dS = \mu S\,dt + \sigma S\,dB`,n:`Drift and wander.`},
+  {k:'ember',kl:'try',t:R`S = S(0)\,e^{X},\quad X = at + \sigma B`,n:`A wandering in the exponent.`},
+  {k:'ember',kl:'the chain',t:R`dS = S\big(a\,dt + \sigma\,dB\big) + \tfrac12\sigma^2 S\,dt`,n:`With (dB)² = dt.`},
+  {k:'ember',kl:'match',t:R`\htmlClass{new}{S(t) = S(0)\,e^{(\mu - \sigma^2/2)t + \sigma B(t)}}`,n:`So a = μ − σ²/2.`}
+],{title:'The slides · growing prices · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

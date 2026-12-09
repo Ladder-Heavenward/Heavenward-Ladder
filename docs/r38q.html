@@ -53,6 +53,7 @@ G \Rightarrow D:\ \text{all of } G \text{ give one of } D @@ two lists of statem
 \htmlClass{new}{\text{cut: } \dfrac{G \Rightarrow D, A \quad A, G \Rightarrow D}{G \Rightarrow D}} @@ a lemma A proved and used up
   </pre>
   <p data-pid="8b34e1">Claim technique: <b>a claim G ⇒ D says that all of G give one of D; each move adds one mark on one side, except the cut, which proves a lemma and uses it.</b> The claims reached are the same as 38b’s columns reach (38c, 38d).</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · claims with two sides · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -70,6 +71,7 @@ G \Rightarrow D:\ \text{all of } G \text{ give one of } D @@ two lists of statem
 \htmlClass{new}{\text{each rewrite lowers the measure; the measure cannot fall for ever}} @@ a falling run (29·cb3)
   </pre>
   <p data-pid="a8d2e5">Cut-free technique: <b>every proof in the claim calculus can be rewritten into a proof of the same claim with no cuts.</b> Each rewrite trades a cut for cuts on smaller marks or higher in the proof, and the measure falls. The cost: a proof of n lines can grow to a tower of 2s of height about n.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · cutting every cut · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -87,6 +89,7 @@ G \Rightarrow D:\ \text{all of } G \text{ give one of } D @@ two lists of statem
 \htmlClass{new}{\text{so pure logic reaches no clash}} @@ from within, by counting parts
   </pre>
   <p data-pid="afd4a5"><b>A cut-free proof builds its foot from its own parts, so it can be found by working backward from the foot, and the empty claim has none: pure logic is clash-free.</b> Machines that search for proofs work this way.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · only parts of the foot · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -136,5 +139,29 @@ G \Rightarrow D:\ \text{all of } G \text{ give one of } D @@ two lists of statem
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'a claim',t:R`G \Rightarrow D`,n:`All of G give one of D.`},
+  {k:'ember',kl:'and, on the right',t:R`\tfrac{G \Rightarrow D, A \quad G \Rightarrow D, B}{G \Rightarrow D, A \wedge B}`,n:`Two inputs.`},
+  {k:'ember',kl:'not, on the right',t:R`\tfrac{A, G \Rightarrow D}{G \Rightarrow D, \neg A}`,n:`Move A across.`},
+  {k:'ember',kl:'cut',t:R`\htmlClass{new}{\tfrac{G \Rightarrow D, A \quad A, G \Rightarrow D}{G \Rightarrow D}}`,n:`A proved, then used up.`}
+],{title:'The slides · claims with two sides · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'a cut on A ∧ B',t:R`G \Rightarrow A,\ G \Rightarrow B;\quad A, G \Rightarrow D`,n:`Its inputs end in ∧ moves.`},
+  {k:'ember',kl:'rewrite',t:R`\text{one cut on } A`,n:`A smaller mark.`},
+  {k:'ember',kl:'measure',t:R`(\text{size of the cut mark},\ \text{height of the cut})`,n:`Each rewrite lowers it.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{the cuts run out}}`,n:`A measure cannot fall for ever.`}
+],{title:'The slides · cutting every cut · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'without cuts',t:R`\text{every move keeps its inputs as parts of its output}`,n:`Nothing comes from outside.`},
+  {k:'ember',kl:'so',t:R`\text{every line is made of parts of the foot}`,n:`The parts property.`},
+  {k:'ember',kl:'the empty claim',t:R`\Rightarrow \ \text{has no parts}`,n:`Nothing to start from.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{pure logic reaches no clash}}`,n:`By counting parts.`}
+],{title:'The slides · only parts of the foot · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

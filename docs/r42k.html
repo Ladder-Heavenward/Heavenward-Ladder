@@ -53,6 +53,7 @@ C(x) = \dfrac{1 - \sqrt{1 - 4x}}{2x} @@ the root that stays finite at 0
 \htmlClass{new}{C_n = \dfrac{1}{n + 1}\dbinom{2n}{n}:\ 1, 1, 2, 5, 14, 42, \ldots} @@ the series of √(1 − 4x) (23j)
   </pre>
   <p data-pid="8c33e2">Building-rule technique: <b>if each thing of size n + 1 is a fork joined to an ordered pair of things whose sizes add to n, the storing function solves C = 1 + xC², and Cₙ = (2n)!/(n!(n + 1)!).</b> Bracketings of n + 1 factors and paths of n up-steps and n down-steps that never dip below the start are built the same way.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · trees with two branches · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -70,6 +71,7 @@ C(x) = \dfrac{1 - \sqrt{1 - 4x}}{2x} @@ the root that stays finite at 0
 \htmlClass{new}{p(n):\ 1, 1, 2, 3, 5, 7, 11, 15, 22, \ldots} @@ read off the product
   </pre>
   <p data-pid="ac7bad">Splitting technique: <b>the number of ways to split n into parts, order ignored, is the coefficient of xⁿ in the product of 1/(1 − xᵏ) over all k.</b> Each factor chooses how many parts of size k to use.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · splitting a number · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -87,6 +89,7 @@ C(x) = \dfrac{1 - \sqrt{1 - 4x}}{2x} @@ the root that stays finite at 0
 \htmlClass{new}{\text{different parts} = \text{odd parts, for every } n} @@ n = 5: 5, 4 + 1, 3 + 2; and 5, 3 + 1 + 1, 1 + 1 + 1 + 1 + 1
   </pre>
   <p data-pid="ceba1d"><b>For every n, the splittings of n into different parts are exactly as many as the splittings into odd parts;</b> two storing products are the same function, so their lists agree (23j). A matching can be built too, by halving even parts, but the products find the fact first.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · odd parts and different parts · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -136,5 +139,28 @@ p(4) = 4\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; five: 4
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'the count',t:R`C_{n+1} = \textstyle\sum_{k=0}^{n} C_k C_{n-k}`,n:`A fork, a left tree, a right tree.`},
+  {k:'ember',kl:'stored',t:R`C(x) = 1 + x\,C(x)^2`,n:`The sum is a product.`},
+  {k:'ember',kl:'solved',t:R`C(x) = \tfrac{1 - \sqrt{1 - 4x}}{2x}`,n:`The root that stays finite at 0.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{C_n = \tfrac{1}{n + 1}\tbinom{2n}{n}}`,n:`1, 1, 2, 5, 14, 42, …`}
+],{title:'The slides · trees with two branches · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'parts of size k',t:R`\tfrac{1}{1 - x^k} = 1 + x^k + x^{2k} + \cdots`,n:`None, one, two, …`},
+  {k:'ember',kl:'all sizes',t:R`\htmlClass{new}{\textstyle\sum_n p(n)x^n = \prod_{k \ge 1}\tfrac{1}{1 - x^k}}`,n:`A count for each size.`},
+  {k:'teal',kl:'a case',t:R`p(4) = 5`,n:`4, 3 + 1, 2 + 2, 2 + 1 + 1, 1 + 1 + 1 + 1.`}
+],{title:'The slides · splitting a number · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'different parts',t:R`\textstyle\prod_k (1 + x^k)`,n:`Each size at most once.`},
+  {k:'ember',kl:'rewrite',t:R`1 + x^k = \tfrac{1 - x^{2k}}{1 - x^k}`,n:`A difference of squares.`},
+  {k:'ember',kl:'cancel',t:R`\textstyle\prod_k \tfrac{1 - x^{2k}}{1 - x^k} = \prod_{k \text{ odd}} \tfrac{1}{1 - x^k}`,n:`The even factors go.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{different parts} = \text{odd parts}}`,n:`For every n.`}
+],{title:'The slides · odd parts and different parts · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

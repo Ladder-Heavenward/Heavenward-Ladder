@@ -53,6 +53,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{every small area is multiplied by } 0.3 \text{ each step}} @@ and turned over
   </pre>
   <p data-pid="43ac1e">Area technique: <b>near a point, a map multiplies small areas by the size of its best flat map’s determinant, and stretches most along the direction its eigenvalue of largest size points.</b> A determinant of size below 1 everywhere means the map squeezes everything toward a set of zero area.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · areas and stretches up close · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -77,6 +78,7 @@ J = \begin{pmatrix} -1.77 & 1 \\ 0.3 & 0 \end{pmatrix}:\ \lambda \approx -1.92,\
     <div class="panel"><canvas id="g28v"></canvas><div class="kn"><span class="m">a</span><input type="range" id="g28a" min="0.2" max="1.4" step="0.02" value="1.4"><output id="g28ao"></output></div><div class="kn"><span class="m">b</span><input type="range" id="g28b" min="0" max="0.3" step="0.01" value="0.3"><output id="g28bo"></output></div><div class="cap">Each dot is one turn of x ↦ 1 − ax² + y, y ↦ bx, after the first 100. Ember: the point the map leaves where it is.</div><div class="verdict" id="g28d"></div></div>
   </div>
   </section><!--/gwid 28i2-->
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · a saddle that folds · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -94,6 +96,7 @@ e^{0.42n} = 10^{10} \iff n \approx 55 @@ solve with ln (17)
 \htmlClass{new}{\text{after about 55 steps the two paths are unrelated}} @@ ten digits spent in 55 steps
   </pre>
   <p data-pid="048dc4">Parting technique: <b>when neighbours part on average like e^(λn) with λ > 0, each digit of the start is spent in about ln 10 / λ steps,</b> here about 5.5, however exactly the rule is known. Weather obeys exact laws of the same kind, which is why forecasts fail past about two weeks.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · how fast neighbours part · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -143,6 +146,29 @@ e^{0.42n} = 10^{10} \iff n \approx 55 @@ solve with ln (17)
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'the map',t:R`(x, y) \mapsto (1 - a x^2 + y,\ b x)`,n:`With a = 1.4 and b = 0.3.`},
+  {k:'ember',kl:'its flat map',t:R`J = \begin{pmatrix} -2ax & 1 \\ b & 0 \end{pmatrix}`,n:`The partial slopes.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\det J = -b = -0.3}`,n:`Every small area is multiplied by 0.3, and turned over.`}
+],{title:'The slides · areas and stretches up close · ← → keys work'});
+stepper('#sl2',[
+  {k:'teal',kl:'the level point',t:R`x \approx 0.631,\quad y \approx 0.189`,n:`It stays put.`},
+  {k:'teal',kl:'its stretches',t:R`\lambda \approx -1.92,\quad 0.16`,n:`From tr and det.`},
+  {k:'ember',kl:'a saddle',t:R`\text{one way stretched, the other squeezed}`,n:`1.92 times, and to 0.16.`},
+  {k:'ember',kl:'and',t:R`\htmlClass{new}{\text{the } x^2 \text{ folds the stretch back}}`,n:`Stretch, fold, repeat.`}
+],{title:'The slides · a saddle that folds · ← → keys work'});
+stepper('#sl3',[
+  {k:'teal',kl:'two starts',t:R`10^{-10} \text{ apart}`,n:`Ten places.`},
+  {k:'ember',kl:'the gap',t:R`\approx 10^{-10} e^{0.42 n}`,n:`On average along the path.`},
+  {k:'teal',kl:'used up',t:R`e^{0.42n} = 10^{10} \iff n \approx 55`,n:`Solve with ln.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{after about 55 steps, unrelated}}`,n:`Ten digits spent.`}
+],{title:'The slides · how fast neighbours part · ← → keys work'});
+})();
+</script>
 <!--gwjs 28i2--><script>
 (function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
 const P=plane($('g28v'),{x:[-1.6,1.6],y:[-0.5,0.5],grid:0.5,aspect:0.62,draw:P=>{ P.axes(); const a=+$('g28a').value,b=+$('g28b').value; let x=0.1,y=0.1,out=false; const c=P.ctx; c.fillStyle=col('--ink'); const seen=new Set();
