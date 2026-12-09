@@ -72,6 +72,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
     <div class="panel yourturn"><div class="lbl">Your turn</div><div class="ytlead" style="font-size:.95rem;line-height:1.45">This ring of eight has three hits and no first place. Play it, then choose where “one” falls. Every choice is a different rhythm.</div><button type="button" class="play" id="y50yp">▶ play the ring, with no place marked</button><div class="chips" id="y50yc"></div><div class="verdict" id="y50yd"></div></div>
   </div>
   </section><!--/gwid 50y1-->
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · hits on a ring · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -102,6 +103,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
     <div class="panel yourturn"><div class="lbl">Your turn</div><div class="ytlead" style="font-size:.95rem;line-height:1.45">Two counts run together, three against two. Tap each time they fall on the same place. That place is the close.</div><button type="button" class="play" id="y50zp">▶ start the two counts</button> <button type="button" class="play" id="y50zt">tap</button><div class="verdict" id="y50zd"></div></div>
   </div>
   </section><!--/gwid 50y2-->
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · two counts at once · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -121,6 +123,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \text{so }\allowbreak \text{they }\allowbreak \text{come }\allowbreak \text{back }\allowbreak \text{together }\allowbreak \text{every }\allowbreak \text{half }\allowbreak \text{minute} @@ 1 ÷ 2
 \htmlClass{new}{\text{heard }}\allowbreak \htmlClass{new}{\text{as }}\allowbreak \htmlClass{new}{\text{one }}\allowbreak \htmlClass{new}{\text{count }}\allowbreak \htmlClass{new}{\text{falling }}\allowbreak \htmlClass{new}{\text{apart }}\allowbreak \htmlClass{new}{\text{and }}\allowbreak \htmlClass{new}{\text{closing }}\allowbreak \htmlClass{new}{\text{twice }}\allowbreak \htmlClass{new}{\text{a }}\allowbreak \htmlClass{new}{\text{minute}} @@ beats, in time
   </pre>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · two counts close in speed · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -161,6 +164,27 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'not equal',t:R`3 \nmid 8`,n:`Steps of 3 and 2 only.`},
+  {k:'teal',kl:'the hits',t:R`3, 3, 2:\ \text{places } 0, 3, 6`,n:`As evenly as eight allows.`},
+  {k:'teal',kl:'turned',t:R`3, 2, 3`,n:`The same ring, started elsewhere.`}
+],{title:'The slides · hits on a ring · ← → keys work'});
+stepper('#sl2',[
+  {k:'teal',kl:'5 against 3',t:R`\operatorname{lcm}(5, 3) = 15`,n:`No shared divisor.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{together at place } 15}`,n:`And nowhere before.`},
+  {k:'teal',kl:'4 against 6',t:R`\operatorname{lcm}(4, 6) = 12`,n:`They share 2: not 24.`}
+],{title:'The slides · two counts at once · ← → keys work'});
+stepper('#sl3',[
+  {k:'teal',kl:'two claps',t:R`90 \text{ and } 92 \text{ a minute}`,n:`A hair apart.`},
+  {k:'teal',kl:'the gap',t:R`92 - 90 = 2 \text{ a minute}`,n:`It grows.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{together every half minute}}`,n:`Heard as one count parting and closing.`}
+],{title:'The slides · two counts close in speed · ← → keys work'});
+})();
+</script>
 <!--gwjs 50y2--><script>
 (function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
 const AC=()=>{ if(!window.__lac) window.__lac=new (window.AudioContext||window.webkitAudioContext)(); return window.__lac; };
