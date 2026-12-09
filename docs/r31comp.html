@@ -54,6 +54,7 @@ P(\text{sat} \mid \text{cat}) = \tfrac12,\ \ P(\text{ran} \mid \text{cat}) = \tf
 \htmlClass{new}{P(\text{the cat sat}) = \tfrac23 \cdot \tfrac12 = \tfrac13} @@ each word given the one before
   </pre>
   <p data-pid="5cd050">To write, the program starts with “the”, picks the next word by these chances, then the next, and so on. This tiny model can never write “the dog ran”: it never saw “dog ran”, and pairs it has not seen get chance 0.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · chances from counting pairs · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -72,6 +73,7 @@ P(\text{sat} \mid \text{cat}) = \tfrac12,\ \ P(\text{ran} \mid \text{cat}) = \tf
 \htmlClass{new}{e^{0.55} \approx 1.7} @@ as if choosing among 1.7 equal words each time
   </pre>
   <p data-pid="443875">Score technique: <b>score a model by the average of −ln P over words of fresh text; e to that score is the number of equal choices it is, in effect, still guessing among.</b> A word it gave chance 0 makes the score endless, so every model must leave some chance for the unseen.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · scoring a model with logs · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -90,6 +92,7 @@ P(\text{sat} \mid \text{cat}) = \tfrac12,\ \ P(\text{ran} \mid \text{cat}) = \tf
 \htmlClass{new}{\text{what follows cat can follow dog}} @@ the model shares what it learns
   </pre>
   <p data-pid="918307">Word-arrow technique: <b>give each word an arrow so that words used alike have a small angle between them; the model then treats alike words alike, and can give “the dog ran” a sensible chance without ever seeing it.</b> Real models use arrows of thousands of numbers, learned from the text itself.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · words as arrows · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -108,6 +111,7 @@ w \approx (0.67,\ 0.09,\ 0.24) @@ the first word counts most
 \htmlClass{new}{\text{blend} = w_1 v_1 + w_2 v_2 + w_3 v_3} @@ a weighted average of the past
   </pre>
   <p data-pid="8c441a">Weighing technique: <b>each position weighs every earlier word by e to the dot product of its question with that word’s key, divided by the total, and averages their values.</b> Stacked many times over, these blends are where the model keeps track of who did what, many words back.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · weighing the earlier words · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -126,6 +130,7 @@ w \approx (0.67,\ 0.09,\ 0.24) @@ the first word counts most
 \htmlClass{new}{\text{the result gives likely continuations, not looked-up facts}} @@ fluent is not the same as true
   </pre>
   <p data-pid="4d37fe"><b>A language model is a machine for likely next words, trained to make real text unsurprising.</b> It knows a fact only as far as that fact made text likely, so it can write something fluent, confident and false. Checking what it writes stays the reader’s job.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · learning the numbers · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -161,6 +166,7 @@ P(\text{the dog ran}) > 0 \text{ in the pair model}\,? @@ &lt;span class="vd vd-
 \htmlClass{new}{\text{a face never seen: } \tfrac{0 + 1}{n + 6},\ \text{not } 0} @@ start every count at one
   </pre>
   <p data-pid="eb5eb4">Held-back technique: <b>score a model only on text it never learned from, and never let a count give chance 0; a perplexity of k means the model is as unsure as a fair pick among k.</b> Shown in a run: a counting model learned from 6,000 die rolls scores perplexity of about 6.0 on 1,000 rolls it never saw, as a fair die predicts.</p>
+  <section class="slides" id="sl6"><div class="eyebrow">The slides · testing on text held back · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -192,5 +198,47 @@ P(\text{the dog ran}) > 0 \text{ in the pair model}\,? @@ &lt;span class="vd vd-
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'after "the"',t:R`\text{cat } 2,\ \text{dog } 1`,n:`Count the pairs.`},
+  {k:'ember',kl:'so',t:R`P(\text{cat} \mid \text{the}) = \tfrac23`,n:`Count over the total.`},
+  {k:'plain',kl:'after "cat"',t:R`P(\text{sat} \mid \text{cat}) = \tfrac12`,n:`The same way.`},
+  {k:'ember',kl:'the sentence',t:R`\htmlClass{new}{\tfrac23 \cdot \tfrac12 = \tfrac13}`,n:`Each word given the one before.`}
+],{title:'The slides · chances from counting pairs · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'logs',t:R`\ln P = \textstyle\sum \ln P(\text{word} \mid \text{before})`,n:`A product becomes a sum.`},
+  {k:'ember',kl:'score',t:R`\htmlClass{new}{-\tfrac1n\textstyle\sum \ln P}`,n:`Average surprise a word.`},
+  {k:'teal',kl:'"the cat sat"',t:R`-\tfrac12(\ln\tfrac23 + \ln\tfrac12) \approx 0.55`,n:`Two words.`},
+  {k:'plain',kl:'undone',t:R`e^{0.55} \approx 1.7`,n:`Like 1.7 equal choices.`}
+],{title:'The slides · scoring a model with logs · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'toy arrows',t:R`\text{cat} = (1, 0.9, 0),\ \text{dog} = (0.9, 1, 0.1)`,n:`One for each word.`},
+  {k:'ember',kl:'angle',t:R`\htmlClass{new}{\cos = \tfrac{\text{cat} \cdot \text{dog}}{|\text{cat}|\,|\text{dog}|} \approx 0.99}`,n:`Nearly the same way.`},
+  {k:'teal',kl:'cat, stone',t:R`\cos \approx 0.07`,n:`Nearly at right angles.`},
+  {k:'plain',kl:'so',t:R`\text{what follows cat can follow dog}`,n:`Learning is shared.`}
+],{title:'The slides · words as arrows · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'matches',t:R`q \cdot k_i = 2,\ 0,\ 1`,n:`How much each matters.`},
+  {k:'ember',kl:'weights',t:R`\htmlClass{new}{w_i = \tfrac{e^{q \cdot k_i}}{\sum_j e^{q \cdot k_j}}}`,n:`Positive, adding to 1.`},
+  {k:'teal',kl:'here',t:R`w \approx (0.67,\ 0.09,\ 0.24)`,n:`The first counts most.`},
+  {k:'plain',kl:'blend',t:R`w_1 v_1 + w_2 v_2 + w_3 v_3`,n:`A weighted average.`}
+],{title:'The slides · weighing the earlier words · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'goal',t:R`-\tfrac1n\textstyle\sum \ln P \text{ small}`,n:`On real text.`},
+  {k:'ember',kl:'each step',t:R`\htmlClass{new}{\text{nudge against the slope}}`,n:`Gradient descent.`},
+  {k:'plain',kl:'repeat',t:R`\text{trillions of words}`,n:`Real training.`},
+  {k:'plain',kl:'result',t:R`\text{likely, not looked up}`,n:`Fluent is not the same as true.`}
+],{title:'The slides · learning the numbers · ← → keys work'});
+stepper('#sl6',[
+  {k:'plain',kl:'6000 rolls',t:R`\text{each face} \approx \tfrac16`,n:`Learned shares.`},
+  {k:'ember',kl:'held-back surprise',t:R`\approx \ln 6`,n:`Each roll.`},
+  {k:'ember',kl:'perplexity',t:R`\htmlClass{new}{e^{\ln 6} = 6}`,n:`A fair pick of six.`},
+  {k:'plain',kl:'never seen',t:R`\tfrac{0 + 1}{n + 6}`,n:`Not 0.`}
+],{title:'The slides · testing on text held back · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

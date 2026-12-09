@@ -74,6 +74,7 @@ z = (R + h)\sin\varphi @@ the height above the equator’s plane
   </pre>
   <p data-pid="71228a">Slopes of the place in λ and in φ point east and north; scaled to length 1 they are the local frame’s other two arrows.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;\text{east} = (-\sin\lambda,\ \cos\lambda,\ 0)\\ &amp;\text{north} = (-\sin\varphi\cos\lambda,\ -\sin\varphi\sin\lambda,\ \cos\varphi)\end{aligned}"></div>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · to the earth frame · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -93,6 +94,7 @@ T^{\mathsf T} T = I @@ rows of length 1, at right angles
 \htmlClass{new}{T^{-1} = T^{\mathsf T}} @@ back to earth parts: the side-turn
   </pre>
   <p data-pid="73a90b">Frame technique: <b>the grid whose rows are a frame’s three arrows turns earth parts into that frame’s parts, and its side-turn turns them back.</b> No elimination is needed: undoing a turn of space is free.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · into the local frame and back · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -111,6 +113,7 @@ T^{\mathsf T} T = I @@ rows of length 1, at right angles
 \htmlClass{new}{R_1 R_2 \ne R_2 R_1 \text{ for turns of space}} @@ products of grids need not swap (27d)
   </pre>
   <p data-pid="d016c6"><b>Turns of space do not swap, so a craft’s attitude is three angles together with an agreed order.</b> Aircraft use heading, then pitch, then roll. With the nose straight up the first and last turn are about the same line, and the three angles stop being fixed by the attitude.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · turns that will not swap · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -129,6 +132,7 @@ v_{\text{earth}} = T_{\text{loc}}^{\mathsf T}\, T_{\text{craft}}^{\mathsf T}\, T
 \htmlClass{new}{\text{each grid kept as a turn, renewed as the craft moves}} @@ one product per reading
   </pre>
   <p data-pid="30ac1e">Frame-chain technique: <b>passing an arrow through a chain of frames is multiplying by their grids in turn, and coming back is multiplying by their side-turns in reverse order.</b> Rounding slowly spoils a grid’s right angles, so systems make it a true turn again from time to time, as 21·comp did for spinning models.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · a chain of frames · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -164,6 +168,7 @@ T^{-1} \text{ by elimination}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a co
 \htmlClass{new}{\text{track } 090^\circ \text{ held: heading and track differ by the angle into wind}} @@ heading 078.5° with this wind makes good 090°
   </pre>
   <p data-pid="0c427c">Wind-triangle technique: <b>air velocity + wind velocity = ground velocity; to hold a track, choose the heading whose sideways part cancels the wind’s, sin c = cross wind ÷ airspeed, and read the ground speed from what is left along the track.</b> Shown in the air: a plane flown at heading 078.5° in this wind holds a ground track of 090° at 196 knots, as its satellite fix shows.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · the wind triangle · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -195,5 +200,38 @@ T^{-1} \text{ by elimination}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a co
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'across',t:R`x = (R + h)\cos\varphi\cos\lambda`,n:`Turned round by λ.`},
+  {k:'plain',kl:'and',t:R`y = (R + h)\cos\varphi\sin\lambda`,n:`The other part.`},
+  {k:'plain',kl:'up from the equator',t:R`z = (R + h)\sin\varphi`,n:`The height.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{up} = (\cos\varphi\cos\lambda,\ \cos\varphi\sin\lambda,\ \sin\varphi)}`,n:`The unit arrow from the centre.`}
+],{title:'The slides · to the earth frame · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'rows',t:R`T:\ \text{east, north, up}`,n:`In earth parts.`},
+  {k:'teal',kl:'a move',t:R`T d = (0,\ 1,\ 0)`,n:`One km due north.`},
+  {k:'ember',kl:'rows square, length 1',t:R`T^{\mathsf T} T = I`,n:`Each row dotted with each.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{T^{-1} = T^{\mathsf T}}`,n:`Back by the side-turn.`}
+],{title:'The slides · into the local frame and back · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'up, then east',t:R`\text{north} \to \text{west} \to \text{west}`,n:`Where the nose goes.`},
+  {k:'plain',kl:'east, then up',t:R`\text{north} \to \text{up} \to \text{up}`,n:`The other order.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{R_1 R_2 \ne R_2 R_1}`,n:`West is not up.`}
+],{title:'The slides · turns that will not swap · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'camera to earth',t:R`v_{\text{earth}} = T_{\text{loc}}^{\mathsf T}\,T_{\text{craft}}^{\mathsf T}\,T_{\text{cam}}^{\mathsf T}\,v`,n:`One side-turn for each frame.`},
+  {k:'ember',kl:'undoing',t:R`\htmlClass{new}{(ABC)^{-1} = C^{-1}B^{-1}A^{-1}}`,n:`Undress in reverse.`},
+  {k:'plain',kl:'points',t:R`\text{add each frame's point}`,n:`As you pass it.`}
+],{title:'The slides · a chain of frames · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'angle into wind',t:R`\sin c = \tfrac{40}{200}:\ c \approx 11.5^\circ`,n:`Wind over airspeed.`},
+  {k:'ember',kl:'heading',t:R`\htmlClass{new}{090^\circ - 11.5^\circ = 078.5^\circ}`,n:`Turned into the wind.`},
+  {k:'ember',kl:'ground speed',t:R`200\cos 11.5^\circ \approx 196 \text{ knots}`,n:`The part along the track.`}
+],{title:'The slides · the wind triangle · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

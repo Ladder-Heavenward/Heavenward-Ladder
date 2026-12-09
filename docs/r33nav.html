@@ -52,6 +52,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \dfrac{\partial q}{\partial x} \approx \dfrac{q_i - q_{i-1}}{\Delta x} @@ q any quantity; i counts the points
 \htmlClass{new}{\text{a grid of 10 km over the earth: about 5 million points a layer}} @@ the earth's surface over (10 km)²
   </pre>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · the air on a grid · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -68,6 +69,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 q_i^{\text{new}} = q_i - \dfrac{u\,\Delta t}{\Delta x}\,(q_i - q_{i-1}) @@ stepping forward (24k), upwind difference
 \htmlClass{new}{\text{each new value is a mix of the old value and its upwind neighbour}} @@ weights 1 − s and s, with s = uΔt/Δx
   </pre>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · stepping forward in time · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -85,6 +87,7 @@ u = 50 \text{ m/s},\ \Delta x = 10 \text{ km}:\ \ \Delta t \le 200 \text{ s} @@ 
 \htmlClass{new}{\text{halving } \Delta x \text{ means 4 times the points a layer and twice the steps: 8 times the work}} @@ points go as 1/Δx², steps as 1/Δx
   </pre>
   <p data-pid="dfd8d2">Grid-step technique: <b>a forecast stepped on a grid stays sound only while the wind crosses at most one cell per step; a finer grid needs a shorter step, so each halving of the spacing costs about eight times the computing.</b> That is why a sharper forecast needed each new generation of computers.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · the time step limit · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -101,6 +104,7 @@ u = 50 \text{ m/s},\ \Delta x = 10 \text{ km}:\ \ \Delta t \le 200 \text{ s} @@ 
 t = 10:\ 0.1 \times 32 = 3.2\;°\text{C} @@ t put in
 \htmlClass{new}{\text{by about two weeks the error is as big as the weather itself}} @@ a limit no computer removes
   </pre>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · small errors grow · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -123,6 +127,7 @@ t = 10:\ 0.1 \times 32 = 3.2\;°\text{C} @@ t put in
     <div class="panel"><canvas id="w33v"></canvas><div class="kn"><span class="m">nudge</span><input type="range" id="w33n" min="-4" max="-1" step="0.5" value="-2"><output id="w33no"></output></div><div class="kn"><span class="m">time</span><input type="range" id="w33t" min="0" max="15" step="0.1" value="9"><output id="w33to"></output></div><div class="cap">A made-up weather of three numbers that magnifies small differences. Each line is one run, started within the nudge (10 to the power on the knob) of the same readings. Rain over the city when a line is above 0. At the dashed time, teal dots give rain and ember dots do not.</div><div class="verdict" id="w33d"></div></div>
   </div>
   </section><!--/gwid 33nav5-->
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · the chance of rain from many runs · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -172,6 +177,35 @@ t = 10:\ 0.1 \times 32 = 3.2\;°\text{C} @@ t put in
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'a slope',t:R`\tfrac{\partial q}{\partial x} \approx \tfrac{q_i - q_{i-1}}{\Delta x}`,n:`From neighbours.`},
+  {k:'ember',kl:'10 km grid',t:R`\htmlClass{new}{\approx 5 \text{ million points a layer}}`,n:`The earth's surface over (10 km)².`}
+],{title:'The slides · the air on a grid · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'carried by the wind',t:R`\tfrac{\partial q}{\partial t} = -u\,\tfrac{\partial q}{\partial x}`,n:`The statement.`},
+  {k:'ember',kl:'a step',t:R`\htmlClass{new}{q_i^{\text{new}} = q_i - s\,(q_i - q_{i-1})}`,n:`s = uΔt/Δx.`},
+  {k:'plain',kl:'which is',t:R`(1 - s)\,q_i + s\,q_{i-1}`,n:`A mix with the upwind neighbour.`}
+],{title:'The slides · stepping forward in time · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'the mix needs',t:R`\htmlClass{new}{s = \tfrac{u\,\Delta t}{\Delta x} \le 1}`,n:`At most one cell a step.`},
+  {k:'teal',kl:'50 m/s, 10 km',t:R`\Delta t \le 200 \text{ s}`,n:`The fastest winds.`},
+  {k:'plain',kl:'halve Δx',t:R`4 \times 2 = 8 \text{ times the work}`,n:`Points and steps.`}
+],{title:'The slides · the time step limit · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'error',t:R`0.1 \times 2^{t/2}\ ^\circ\text{C}`,n:`Doubling every two days.`},
+  {k:'teal',kl:'10 days',t:R`\htmlClass{new}{0.1 \times 32 = 3.2\ ^\circ\text{C}}`,n:`t put in.`},
+  {k:'plain',kl:'two weeks',t:R`\text{as big as the weather}`,n:`No computer removes it.`}
+],{title:'The slides · small errors grow · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'runs with rain',t:R`30 \text{ of } 50`,n:`Counted.`},
+  {k:'ember',kl:'chance',t:R`\htmlClass{new}{\tfrac{30}{50} = 60\%}`,n:`A share of equally likely runs.`}
+],{title:'The slides · the chance of rain from many runs · ← → keys work'});
+})();
+</script>
 <!--gwjs 33nav5--><script>
 (function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
 const rng=s=>{ s=s>>>0; return ()=>{ s=(s*1664525+1013904223)>>>0; return (s+0.5)/4294967296; }; };

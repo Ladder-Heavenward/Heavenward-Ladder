@@ -54,6 +54,7 @@ y = a\sin\theta_1 + b\sin(\theta_1 + \theta_2) @@ the same, with sin
 \htmlClass{new}{a = b = 1,\ \theta_1 = 0,\ \theta_2 = 90°:\ (x, y) = (1, 1)} @@ elbow at (1, 0), forearm straight up
   </pre>
   <p data-pid="d9c729">From here on, on this page, the <i>pose</i> is the pair of joint angles (θ₁, θ₂), and the <i>hand</i> is the point (x, y) the pose puts the hand at.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · from joints to hand · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -73,6 +74,7 @@ r^2 = a^2 + b^2 + 2ab\cos\theta_2 @@ the triangle law, θ₂ measured from strai
   </pre>
   <p data-pid="6454b2">Arm-reach technique: <b>a two-joint arm reaches a target at distance r from the shoulder in two poses when |a − b| < r < a + b, in one at either end, and in none outside.</b> Its program must choose an elbow, and keep to it, or the arm flips through on the way.</p>
 <div class="eqline c6" data-tex="|a - b| \le r \le a + b"></div>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · from hand back to joints · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -91,6 +93,7 @@ J\,\theta\prime = (0.1,\ 0) @@ the hand to the right at 0.1 a second
 \htmlClass{new}{\theta_1\prime = 0,\ \theta_2\prime = -0.1} @@ only the elbow turns, clockwise
   </pre>
   <p data-pid="80e3ca">Joint-speed technique: <b>at each moment, solve J θ′ = p′ for the joint speeds that give the hand speed p′; as the pose changes, J changes, and the solve is done again.</b> Arms do it hundreds of times a second.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · steering the hand · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -109,6 +112,7 @@ J\,\theta\prime = (0.1,\ 0) @@ the hand to the right at 0.1 a second
 \htmlClass{new}{\det J = ab\sin\theta_2} @@ zero when the arm is straight or folded
   </pre>
   <p data-pid="34168c">Stuck-pose technique: <b>where det J = 0, the arm is stretched straight or folded back, and the hand cannot move along the arm at all, however the joints turn.</b> Near such a pose, small hand moves ask for huge joint speeds, so arms are kept away from them.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · poses where the hand is stuck · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -127,6 +131,7 @@ J\,\theta\prime = (0.1,\ 0) @@ the hand to the right at 0.1 a second
 \htmlClass{new}{F = (0, -10):\ \tau = (-10,\ 0)} @@ the shoulder holds it all
   </pre>
   <p data-pid="fc468f">Effort technique: <b>the turning efforts that hold a force F at the hand are Jᵀ F.</b> Here the forearm stands straight up, so the weight pulls straight through the elbow, and the elbow motor need give nothing.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · a weight in the hand · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -162,6 +167,7 @@ J\,\theta\prime = (0.1,\ 0) @@ the hand to the right at 0.1 a second
 \htmlClass{new}{\text{elbow error alone: } 0.4 \text{ mm};\ \text{the shoulder’s error counts most}} @@ it has the longer lever
   </pre>
   <p data-pid="7321a0">Reach-and-error technique: <b>a two-link arm reaches the ring a − b ≤ r ≤ a + b, and small joint errors move the hand by J times the errors, so the joint nearest the base needs the finest control.</b> Shown on a test arm: sent to a grid of measured points on a table, it arrives at each within a millimetre, its misses largest at full stretch, as J says.</p>
+  <section class="slides" id="sl6"><div class="eyebrow">The slides · reach and miss · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -193,5 +199,46 @@ J\,\theta\prime = (0.1,\ 0) @@ the hand to the right at 0.1 a second
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'elbow',t:R`(a\cos\theta_1,\ a\sin\theta_1)`,n:`The upper arm.`},
+  {k:'ember',kl:'hand, across',t:R`\htmlClass{new}{x = a\cos\theta_1 + b\cos(\theta_1 + \theta_2)}`,n:`The forearm turned by both angles.`},
+  {k:'ember',kl:'hand, up',t:R`y = a\sin\theta_1 + b\sin(\theta_1 + \theta_2)`,n:`The same with sin.`},
+  {k:'teal',kl:'0° and 90°',t:R`(x, y) = (1, 1)`,n:`With a = b = 1.`}
+],{title:'The slides · from joints to hand · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'the triangle',t:R`r^2 = a^2 + b^2 + 2ab\cos\theta_2`,n:`θ₂ measured from straight.`},
+  {k:'ember',kl:'solve',t:R`\htmlClass{new}{\cos\theta_2 = \tfrac{x^2 + y^2 - a^2 - b^2}{2ab}}`,n:`For the elbow.`},
+  {k:'teal',kl:'hand at (1, 1)',t:R`\cos\theta_2 = 0:\ \theta_2 = \pm 90^\circ`,n:`Elbow one way or the other.`},
+  {k:'plain',kl:'so',t:R`(0^\circ, 90^\circ) \text{ or } (90^\circ, -90^\circ)`,n:`Two poses, one hand.`}
+],{title:'The slides · from hand back to joints · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'the flat map',t:R`\delta p \approx J\,\delta\theta`,n:`Slopes of x and y by each angle.`},
+  {k:'teal',kl:'at 0°, 90°',t:R`J = \begin{pmatrix} -1 & -1 \\ 1 & 0 \end{pmatrix}`,n:`a = b = 1.`},
+  {k:'ember',kl:'ask for',t:R`J\,\theta' = (0.1,\ 0)`,n:`The hand to the right.`},
+  {k:'ember',kl:'solve',t:R`\htmlClass{new}{\theta_1' = 0,\ \theta_2' = -0.1}`,n:`Only the elbow turns.`}
+],{title:'The slides · steering the hand · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'the determinant',t:R`\det J = ab\,(s_{12} c_1 - s_1 c_{12})`,n:`The b² terms cancel.`},
+  {k:'ember',kl:'sum formulas',t:R`\htmlClass{new}{\det J = ab\sin\theta_2}`,n:`One angle left.`},
+  {k:'plain',kl:'zero when',t:R`\theta_2 = 0^\circ \text{ or } 180^\circ`,n:`Arm straight or folded.`}
+],{title:'The slides · poses where the hand is stuck · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'work in, work out',t:R`\tau \cdot \delta\theta = F \cdot (J\,\delta\theta)`,n:`For every small move.`},
+  {k:'ember',kl:'move J across',t:R`= (J^{\mathsf T} F) \cdot \delta\theta`,n:`As its side-turn.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\tau = J^{\mathsf T} F}`,n:`Joint turns from hand push.`},
+  {k:'teal',kl:'F = (0, −10)',t:R`\tau = (-10,\ 0)`,n:`The shoulder holds it all.`}
+],{title:'The slides · a weight in the hand · ← → keys work'});
+stepper('#sl6',[
+  {k:'plain',kl:'reach',t:R`0.1 \le r \le 0.9 \text{ m}`,n:`A ring.`},
+  {k:'ember',kl:'miss',t:R`\htmlClass{new}{\delta p \approx J\,\delta\theta}`,n:`The best flat map.`},
+  {k:'teal',kl:'shoulder off 0.001 rad',t:R`0.9 \text{ mm}`,n:`Arm stretched out.`},
+  {k:'teal',kl:'elbow off 0.001 rad',t:R`0.4 \text{ mm}`,n:`The shoulder counts most.`}
+],{title:'The slides · reach and miss · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

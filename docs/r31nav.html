@@ -55,6 +55,7 @@ w = \dfrac{100}{125} = 0.8 @@ the weight on the better estimate
   </pre>
   <p data-pid="c0c6c2">Blend technique: <b>weight two independent estimates inversely as their spreads; the blend is better than either alone.</b> Even a poor fix improves a good guess.</p>
 <div class="eqline c6" data-tex="w = \dfrac{\sigma_b^2}{\sigma_a^2 + \sigma_b^2},\ \ \dfrac{1}{\sigma^2_{\text{blend}}} = \dfrac{1}{\sigma_a^2} + \dfrac{1}{\sigma_b^2}"></div>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · two estimates, one blend · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -73,6 +74,7 @@ a + K(b - a) = 100 + 0.2 \cdot 6 = 101.2 @@ move a fifth of the way
 \htmlClass{new}{P_{\text{new}} = (1 - K)\,P = 20} @@ the update shrinks P
   </pre>
   <p data-pid="9896ed">Blend-gain technique: <b>move the guess toward the measurement by the gain P/(P + R) of the miss, and multiply P by 1 − K.</b> This is 17·logi’s nudge, with the share chosen by the spreads instead of by hand.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · the blend as a gain · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -91,6 +93,7 @@ P:\ 20 \to 29 @@ less sure after a minute
 \htmlClass{new}{\text{then the next fix: } K = 29/129 \approx 0.22} @@ a less sure guess listens more
   </pre>
   <p data-pid="a492a3"><b>Between fixes the estimate moves with the boat and its spread grows by the motion’s; at each fix it is blended and shrinks.</b> The two steps alternate for as long as the boat sails.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · moving between fixes · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -110,6 +113,7 @@ M = \tfrac12\big(9 + \sqrt{81 + 3600}\big) \approx 34.8 @@ the positive root
 \htmlClass{new}{K \approx 34.8/134.8 \approx 0.26,\ \ P \approx 25.8} @@ where the loop settles
   </pre>
   <p data-pid="bcdaf6">Settling technique: <b>with steady Q and R, the gain and spread settle where predicting and blending balance, at the positive root of a quadratic.</b> A steady boat could use the steady gain from the start; a changing one recomputes it every step.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · the gain settles · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -128,6 +132,7 @@ M = \tfrac12\big(9 + \sqrt{81 + 3600}\big) \approx 34.8 @@ the positive root
 \htmlClass{new}{\text{one number: } F = H = 1 \text{ gives 31nav2 and 31nav3}} @@ the same loop
   </pre>
   <p data-pid="21532e"><b>The blend is best when the errors are independent and bell-shaped and the motion is straight; it stays a good blend when they are nearly so.</b> A fix measuring only speed still sharpens place, through the grid P that links them.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · many numbers at once · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -163,6 +168,7 @@ K = \tfrac{12.2}{12.2 + 25} \approx 0.33 @@ a third of each surprise taken
 \htmlClass{new}{\text{surprises wider than } \sqrt{P^- + R} \approx 6.1:\ Q \text{ is too small}} @@ raise it
   </pre>
   <p data-pid="be68f3">Noise-setting technique: <b>set R from the sensor’s measured spread and Q from how far the craft can wander in a step; then check that the surprises scatter about as widely as √(P⁻ + R) says, raising Q if they are wider and lowering it if they are narrower.</b> Shown in a run: a filter with R = 25 and Q = 4 tracks a boat whose surprises scatter with spread width close to 6.1 m, and its blended track lies closer to the true path than any fix alone.</p>
+  <section class="slides" id="sl6"><div class="eyebrow">The slides · setting the noise values · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -194,5 +200,46 @@ K = \tfrac{12.2}{12.2 + 25} \approx 0.33 @@ a third of each surprise taken
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'spread',t:R`w^2 \cdot 25 + (1 - w)^2 \cdot 100`,n:`Independent errors.`},
+  {k:'ember',kl:'slope zero',t:R`50w - 200(1 - w) = 0`,n:`In w.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{w = \tfrac{100}{125} = 0.8}`,n:`On the better one.`},
+  {k:'teal',kl:'blend',t:R`0.8 \cdot 100 + 0.2 \cdot 106 = 101.2`,n:`Spread 20, below 25.`}
+],{title:'The slides · two estimates, one blend · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'rewrite',t:R`a + (1 - w)(b - a)`,n:`The same blend.`},
+  {k:'ember',kl:'gain',t:R`\htmlClass{new}{K = \tfrac{P}{P + R} = 0.2}`,n:`25 over 125.`},
+  {k:'teal',kl:'move',t:R`100 + 0.2 \cdot 6 = 101.2`,n:`A fifth of the way.`},
+  {k:'ember',kl:'and',t:R`P_{\text{new}} = (1 - K)\,P = 20`,n:`The doubt shrinks.`}
+],{title:'The slides · the blend as a gain · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'move',t:R`\hat x \to \hat x + v\,\Delta t`,n:`By the known motion.`},
+  {k:'ember',kl:'doubt',t:R`\htmlClass{new}{P \to P + Q:\ 20 \to 29}`,n:`Spreads add.`},
+  {k:'ember',kl:'next gain',t:R`K = \tfrac{29}{129} \approx 0.22`,n:`Less sure, listens more.`}
+],{title:'The slides · moving between fixes · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'round by round',t:R`K:\ 0.225,\ 0.239,\ 0.248,\ 0.253, \ldots`,n:`Climbing, more slowly.`},
+  {k:'ember',kl:'steady',t:R`M = P + Q,\ \ P = \tfrac{MR}{M + R}`,n:`A fixed point.`},
+  {k:'ember',kl:'clear',t:R`M^2 - QM - QR = 0`,n:`A quadratic.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{M \approx 34.8,\ K \approx 0.26}`,n:`Where the loop settles.`}
+],{title:'The slides · the gain settles · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'predict',t:R`\hat x \to F\hat x,\ \ P \to FPF^{\mathsf T} + Q`,n:`One step on.`},
+  {k:'ember',kl:'gain',t:R`\htmlClass{new}{K = PH^{\mathsf T}(HPH^{\mathsf T} + R)^{-1}}`,n:`H picks what is measured.`},
+  {k:'ember',kl:'update',t:R`\hat x \to \hat x + K(z - H\hat x)`,n:`Blend.`},
+  {k:'ember',kl:'shrink',t:R`P \to (I - KH)P`,n:`Less doubt.`}
+],{title:'The slides · many numbers at once · ← → keys work'});
+stepper('#sl6',[
+  {k:'plain',kl:'squared widths',t:R`R = 25,\ Q = 4`,n:`Fix and motion.`},
+  {k:'ember',kl:'settled doubt',t:R`P^- = \tfrac{Q + \sqrt{Q^2 + 4QR}}{2} = 12.2`,n:`Before each fix.`},
+  {k:'ember',kl:'gain',t:R`\htmlClass{new}{K = \tfrac{12.2}{37.2} \approx 0.33}`,n:`A third of each surprise.`},
+  {k:'plain',kl:'check',t:R`\sqrt{P^- + R} \approx 6.1`,n:`Wider surprises: raise Q.`}
+],{title:'The slides · setting the noise values · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

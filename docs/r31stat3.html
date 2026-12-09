@@ -61,6 +61,7 @@ b = (-1.33,\ 3.29) @@ one gauge counts against the crop
 \htmlClass{new}{b = (-2.33,\ 4.29)} @@ each weight moves by a whole unit
   </pre>
   <p data-pid="67f1fe">Rain cannot hurt the crop through one gauge and help it through the other. The two columns nearly repeat, so the fit can trade weight between them almost freely, and noise decides the trade.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · two columns that nearly repeat · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -79,6 +80,7 @@ b = (-1.33,\ 3.29) @@ one gauge counts against the crop
 \htmlClass{new}{y_3 \to 6.3:\ b = (0.96,\ 1.00)} @@ the change barely shows
   </pre>
   <p data-pid="c2ea5c">Ridge-charge technique: <b>adding λ|b|² to the misses gives the fit (XᵀX + λI)b = Xᵀy, which always has one answer and moves little when the data move a little.</b> The price is that it no longer makes the misses on the data in hand as small as possible.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · charge for large weights · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -104,6 +106,7 @@ X^{\mathsf T} X:\ d_1^2 \approx 60.6,\ \ d_2^2 \approx 0.0035 @@ the gauges toge
     <div class="panel"><canvas id="g31v"></canvas><div class="kn"><span class="m">log₁₀ λ</span><input type="range" id="g31l" min="-5" max="3" step="0.1" value="0"><output id="g31lo"></output></div><div class="cap">Across: log₁₀ λ. Teal: the strong axis keeps 60.6/(60.6 + λ). Ember: the weak axis keeps 0.0035/(0.0035 + λ).</div><div class="verdict" id="g31d"></div></div>
   </div>
   </section><!--/gwid 31stat33-->
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · the charge, axis by axis · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -122,6 +125,7 @@ X^{\mathsf T} X:\ d_1^2 \approx 60.6,\ \ d_2^2 \approx 0.0035 @@ the gauges toge
 \htmlClass{new}{\text{choose the } \lambda \text{ with least held-back miss}} @@ refit on all the data with it
   </pre>
   <p data-pid="f8c1c0"><b>The charge trades a little bias for a lot less wobble, and held-back data say how much to trade.</b> The fit on the data in hand always prefers λ = 0; only fresh data can show the gain.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · choosing the charge · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -140,6 +144,7 @@ X^{\mathsf T} X:\ d_1^2 \approx 60.6,\ \ d_2^2 \approx 0.0035 @@ the gauges toge
 \htmlClass{new}{\text{charging sizes chooses columns as it fits}} @@ with a hundred columns, keeps a few
   </pre>
   <p data-pid="d60e70"><b>Charging the squares shrinks every weight; charging the sizes sets some exactly to zero, choosing which columns matter.</b> Both are ways of telling a fit that a simple answer is more likely than a wild one.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · a charge that picks columns · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -189,6 +194,40 @@ X^{\mathsf T} X:\ d_1^2 \approx 60.6,\ \ d_2^2 \approx 0.0035 @@ the gauges toge
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'least squares',t:R`X^{\mathsf T}X\,b = X^{\mathsf T}y`,n:`The closest point.`},
+  {k:'teal',kl:'fit',t:R`b = (-1.33,\ 3.29)`,n:`One gauge counts against.`},
+  {k:'plain',kl:'nudge y₃',t:R`6.2 \to 6.3`,n:`A tenth.`},
+  {k:'ember',kl:'now',t:R`\htmlClass{new}{b = (-2.33,\ 4.29)}`,n:`Each weight moves by 1.`}
+],{title:'The slides · two columns that nearly repeat · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'slope zero',t:R`X^{\mathsf T}(Xb - y) + \lambda b = 0`,n:`With a charge λ|b|².`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{(X^{\mathsf T}X + \lambda I)\,b = X^{\mathsf T}y}`,n:`Always undoable.`},
+  {k:'teal',kl:'λ = 1',t:R`b = (0.96,\ 0.99)`,n:`Both gauges count.`},
+  {k:'teal',kl:'nudge y₃',t:R`b = (0.96,\ 1.00)`,n:`Barely shows.`}
+],{title:'The slides · charge for large weights · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'the axes',t:R`d_1^2 \approx 60.6,\ d_2^2 \approx 0.0035`,n:`Strong and weak.`},
+  {k:'plain',kl:'plain fit',t:R`\tfrac{c_i}{d_i^2}`,n:`A tiny d² blows noise up.`},
+  {k:'ember',kl:'charged fit',t:R`\htmlClass{new}{\tfrac{c_i}{d_i^2 + \lambda}}`,n:`λ added.`},
+  {k:'teal',kl:'ratio',t:R`0.98 \text{ and } 0.003`,n:`The weak axis all but gone.`}
+],{title:'The slides · the charge, axis by axis · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'split',t:R`5 \text{ parts}`,n:`At random.`},
+  {k:'ember',kl:'each λ',t:R`\text{fit on 4, miss on the fifth}`,n:`Each part held back once.`},
+  {k:'ember',kl:'choose',t:R`\htmlClass{new}{\text{least held-back miss}}`,n:`Then refit on all.`}
+],{title:'The slides · choosing the charge · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'squares',t:R`\text{a round region}`,n:`Rarely on an axis.`},
+  {k:'ember',kl:'sizes',t:R`\text{a diamond}`,n:`Often at a corner.`},
+  {k:'ember',kl:'at a corner',t:R`\htmlClass{new}{\text{some weights are } 0}`,n:`Those columns drop out.`}
+],{title:'The slides · a charge that picks columns · ← → keys work'});
+})();
+</script>
 <!--gwjs 31stat33--><script>
 (function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
 const P=plane($('g31v'),{x:[-5,3],y:[-0.08,1.08],grid:1,aspect:0.62,draw:P=>{ P.axes(); const u=+$('g31l').value, L=Math.pow(10,u);

@@ -54,6 +54,7 @@ y(t) \approx \textstyle\sum x(s)\, h(t - s)\,\Delta s @@ straight: the responses
 \htmlClass{new}{y = x * h = \textstyle\int x(s)\,h(t - s)\,ds} @@ the convolution (32d)
   </pre>
   <p data-pid="5d1cbb">Click-response technique: <b>a straight, steady system is fixed by its click response: every output is the input convolved with it.</b> Clap in a hall and record the echo, and you can hear any music as that hall would play it.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · one click tells all · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -72,6 +73,7 @@ H(f) = \textstyle\int h(u)\, e^{-2\pi i f u}\,du @@ the transform of h (32e)
 \htmlClass{new}{y = H(f)\, e^{2\pi i f t}} @@ the same turning, scaled and shifted
   </pre>
   <p data-pid="5d1027">Turning-through technique: <b>a turning goes through a straight, steady system unchanged in frequency, multiplied by the complex number H(f): |H| scales it and the angle of H delays it.</b> Break any signal into turnings, multiply each by H, and add them back: that is what the system does.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · turnings pass through · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -91,6 +93,7 @@ H(f) = \dfrac{1}{1 + 2\pi i f \tau},\ \ |H| = \dfrac{1}{\sqrt{1 + (2\pi f \tau)^
 \htmlClass{new}{\text{the corner } f_c = 1/(2\pi\tau) \approx 160 \text{ Hz}: |H| = 1/\sqrt2} @@ below passes, above fades
   </pre>
   <p data-pid="b08541">Low-pass technique: <b>a resistor feeding a capacitor passes turnings below 1/(2πRC) and weakens those above in proportion to their frequency.</b> Swap the parts and it passes the highs instead. Here, to keep a voice and cut the hiss, Evita would choose τ smaller, putting the corner near 3000 Hz.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · a resistor and a capacitor · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -109,6 +112,7 @@ H_{\text{chain}}(f) = H_1(f)\, H_2(f) @@ one turning, two multiplications
 \htmlClass{new}{\text{two in a chain: } -60 \text{ dB}} @@ the decibels add
   </pre>
   <p data-pid="593630"><b>Filters in a chain multiply their H, so their decibels add.</b> Far above its corner, each resistor-capacitor stage loses 20 dB for every tenfold rise in frequency; stacking stages makes the cut as steep as wanted.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · chains multiply, decibels add · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -127,6 +131,7 @@ f \text{ small}: H \approx 1;\ \ f = f_s/2: H = \dfrac{1 - a}{1 + a} @@ slowest 
 \htmlClass{new}{a = 0.9:\ \text{the fastest turnings are cut to } 0.1/1.9 \approx 0.05} @@ a low-pass filter in one line of code
   </pre>
   <p data-pid="3d5c67"><b>A filter is a rule, not a box: the same straight, steady rule in numbers does what the resistor and capacitor do.</b> Every sound a phone plays has passed through hundreds of such lines.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · the same filter from numbers · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -162,6 +167,7 @@ z = e^{2\pi i f/f_s} \text{ on the circle } |z| = 1 @@ gives back the turning of
 \htmlClass{new}{\text{a click gives } (1 - a)\,a^n:\ \text{it dies only if } |a| < 1} @@ the pole z = a inside the circle
   </pre>
   <p data-pid="dd62b0">Step-letter technique: <b>write a sample back as z⁻¹ and a filter rule becomes a fraction H(z); on the circle |z| = 1 it gives what each frequency passes, and the filter settles only if every root of its bottom line lies inside the circle.</b> Chains of filters multiply their fractions (32eng24), so a long chain is checked by one fraction.</p>
+  <section class="slides" id="sl6"><div class="eyebrow">The slides · the step back as a letter · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -179,6 +185,7 @@ f \gg f_c:\ |H| \approx \tfrac{f_c}{f}:\ -20 \text{ dB for each tenfold} @@ the 
 \htmlClass{new}{20 \text{ kHz}: 10\log_{10}(1 + 100) \approx 20 \text{ dB down}.\ \ R = 8 \text{ k}\Omega,\ C = 10 \text{ nF}} @@ f_c ≈ 1,990 Hz: spec met
   </pre>
   <p data-pid="2c8341">Gain-plot technique: <b>a one-stage filter is flat to its corner, 3 dB down there, and falls 20 dB each tenfold above; to meet a spec, set the corner from the passband’s limit and check the stopband on the straight fall, adding stages (32eng24) if one is not enough.</b> Shown on a bench: a tone swept from 100 Hz to 100 kHz through the filter reads 3 dB down at 1,990 Hz and 20 dB down at 20 kHz.</p>
+  <section class="slides" id="sl7"><div class="eyebrow">The slides · reading a gain plot · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -210,5 +217,51 @@ f \gg f_c:\ |H| \approx \tfrac{f_c}{f}:\ -20 \text{ dB for each tenfold} @@ the 
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'the input',t:R`x \approx \textstyle\sum x(s)\,\Delta s \cdot \text{click at } s`,n:`Many small clicks.`},
+  {k:'ember',kl:'each gives',t:R`x(s)\,\Delta s \cdot h(t - s)`,n:`The same response, delayed.`},
+  {k:'ember',kl:'they add',t:R`\htmlClass{new}{y = \textstyle\int x(s)\,h(t - s)\,ds}`,n:`The convolution.`}
+],{title:'The slides · one click tells all · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'a turning in',t:R`y = \textstyle\int e^{2\pi i f s}\,h(t - s)\,ds`,n:`The convolution.`},
+  {k:'ember',kl:'put u = t − s',t:R`e^{2\pi i f t}\textstyle\int h(u)\,e^{-2\pi i f u}\,du`,n:`The turning comes out front.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{y = H(f)\,e^{2\pi i f t}}`,n:`Scaled and shifted only.`}
+],{title:'The slides · turnings pass through · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'the circuit',t:R`\tau y' + y = x,\ \ \tau = RC`,n:`A straight rate statement.`},
+  {k:'ember',kl:'a turning in',t:R`\htmlClass{new}{H(f) = \tfrac{1}{1 + 2\pi i f\tau}}`,n:`Solve for H.`},
+  {k:'ember',kl:'its size',t:R`|H| = \tfrac{1}{\sqrt{1 + (2\pi f\tau)^2}}`,n:`Falls with f.`},
+  {k:'teal',kl:'τ = 1 ms',t:R`50 \text{ Hz}: 0.95,\ \ 5000 \text{ Hz}: 0.03`,n:`Hum kept, hiss cut.`}
+],{title:'The slides · a resistor and a capacitor · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'a chain',t:R`H = H_1\,H_2`,n:`One turning, two factors.`},
+  {k:'ember',kl:'decibels',t:R`20\log_{10}|H|`,n:`Logs turn products into sums.`},
+  {k:'teal',kl:'one filter',t:R`-30 \text{ dB}`,n:`At 5000 Hz.`},
+  {k:'ember',kl:'two',t:R`\htmlClass{new}{-60 \text{ dB}}`,n:`They add.`}
+],{title:'The slides · chains multiply, decibels add · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'the line',t:R`y_n = a\,y_{n-1} + (1 - a)\,x_n`,n:`Nudge toward each sample.`},
+  {k:'ember',kl:'a turning in',t:R`\htmlClass{new}{H = \tfrac{1 - a}{1 - a\,e^{-2\pi i f/f_s}}}`,n:`Solve for H.`},
+  {k:'ember',kl:'slow, fast',t:R`H \approx 1,\ \ H = \tfrac{1 - a}{1 + a}`,n:`The two ends.`},
+  {k:'teal',kl:'a = 0.9',t:R`\tfrac{0.1}{1.9} \approx 0.05`,n:`The fastest turnings cut.`}
+],{title:'The slides · the same filter from numbers · ← → keys work'});
+stepper('#sl6',[
+  {k:'plain',kl:'one sample back',t:R`Y = a\,z^{-1}Y + (1 - a)\,X`,n:`z⁻¹ stands for it.`},
+  {k:'ember',kl:'solve',t:R`\htmlClass{new}{H(z) = \tfrac{1 - a}{1 - a z^{-1}}}`,n:`Y over X.`},
+  {k:'plain',kl:'on the circle',t:R`z = e^{2\pi i f/f_s}`,n:`The turning again.`},
+  {k:'plain',kl:'a click gives',t:R`(1 - a)\,a^n`,n:`It dies only if |a| < 1.`}
+],{title:'The slides · the step back as a letter · ← → keys work'});
+stepper('#sl7',[
+  {k:'plain',kl:'at the corner',t:R`|H| = \tfrac{1}{\sqrt2}:\ -3 \text{ dB}`,n:`f = f_c.`},
+  {k:'ember',kl:'far above',t:R`\htmlClass{new}{-20 \text{ dB for each tenfold}}`,n:`|H| ≈ f_c/f.`},
+  {k:'teal',kl:'at most 1 dB at 1 kHz',t:R`f_c \ge 1.96 \text{ kHz}`,n:`Take 2 kHz.`},
+  {k:'teal',kl:'then at 20 kHz',t:R`10\log_{10}(101) \approx 20 \text{ dB down}`,n:`With R = 8 kΩ, C = 10 nF.`}
+],{title:'The slides · reading a gain plot · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

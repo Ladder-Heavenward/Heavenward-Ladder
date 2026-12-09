@@ -54,6 +54,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{10\,000 \text{ genes of nothing: about } 500 \text{ pass}} @@ averages add (30g)
   </pre>
   <p data-pid="9ecfa1"><b>Run enough tests and false alarms are certain; the bar for one test says nothing about a list.</b> A lab that reports its passes without saying how many it ran has reported almost nothing.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · twenty tests, twenty chances · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -72,6 +73,7 @@ m = 10\,000:\ \text{bar } 0.000005 @@ five in a million
 \htmlClass{new}{\text{a real but modest link is almost never found}} @@ safe, and nearly blind
   </pre>
   <p data-pid="56f316">Divided-bar technique: <b>passing only p below α/m keeps the chance of even one false alarm in the whole list below α.</b> For a handful of tests that matter one by one, it is right. For screening thousands to choose a few for a closer look, it throws away nearly everything.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · divide the bar · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -95,6 +97,7 @@ m = 10\,000:\ \text{bar } 0.000005 @@ five in a million
 \htmlClass{new}{\text{on average, at most } q \text{ of claims are false}} @@ for independent tests
   </pre>
   <p data-pid="f57da3">Step-up technique: <b>sort the chances, find the largest k with p₍ₖ₎ ≤ kq/m, and claim the k smallest; the share of false claims then averages at most q.</b> The bar rises the further down the sorted list it reaches, so a crowd of small chances lifts each other.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · control the share instead · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -113,6 +116,7 @@ m = 10\,000:\ \text{bar } 0.000005 @@ five in a million
 \htmlClass{new}{\le q} @@ since m₀ ≤ m
   </pre>
   <p data-pid="201e25"><b>The step-up bar is chosen so that the false claims expected at that bar are about q of the claims made.</b> The careful proof handles the fact that k itself depends on the data; the answer stays m₀q/m for independent tests.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · why the share is kept · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -131,6 +135,7 @@ m = 10\,000:\ \text{bar } 0.000005 @@ five in a million
 \htmlClass{new}{G = 9,\ L = 1:\ \text{act when } \pi > 0.1} @@ a cheap test for a grave illness
   </pre>
   <p data-pid="d8c9c5">Cost technique: <b>act when the chance of being right, given the data, passes the loss over the gain plus the loss.</b> A cheap, safe follow-up deserves a low bar; a costly, risky one a high bar. The step-up rule is the right tool when the list is for looking closer, not for acting at once.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · let the costs set the bar · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -180,5 +185,40 @@ m = 10\,000:\ \text{bar } 0.000005 @@ five in a million
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'one test of nothing',t:R`0.05`,n:`A false alarm.`},
+  {k:'ember',kl:'twenty, none pass',t:R`0.95^{20}`,n:`Chances multiply.`},
+  {k:'ember',kl:'at least one',t:R`\htmlClass{new}{1 - 0.95^{20} \approx 0.64}`,n:`More likely than not.`},
+  {k:'teal',kl:'10 000 genes',t:R`\approx 500 \text{ pass}`,n:`Of nothing.`}
+],{title:'The slides · twenty tests, twenty chances · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'some false alarm',t:R`\le \textstyle\sum P(\text{false alarm}_i)`,n:`A union is at most the sum.`},
+  {k:'ember',kl:'bar α/m',t:R`\htmlClass{new}{\le m \cdot \tfrac{\alpha}{m} = \alpha}`,n:`Whatever the links.`},
+  {k:'teal',kl:'m = 10 000',t:R`0.000005`,n:`Five in a million.`},
+  {k:'plain',kl:'cost',t:R`\text{nearly blind}`,n:`Modest links are missed.`}
+],{title:'The slides · divide the bar · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'sort',t:R`p_{(1)} \le p_{(2)} \le \cdots \le p_{(m)}`,n:`Smallest first.`},
+  {k:'ember',kl:'largest k with',t:R`\htmlClass{new}{p_{(k)} \le \tfrac{kq}{m}}`,n:`Here k = 3.`},
+  {k:'plain',kl:'claim',t:R`\text{the 3 smallest}`,n:`Against 1 with the divided bar.`},
+  {k:'plain',kl:'then',t:R`\text{at most } q \text{ false, on average}`,n:`As a share of claims.`}
+],{title:'The slides · control the share instead · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'the bar',t:R`t = \tfrac{kq}{m}`,n:`For k claims.`},
+  {k:'ember',kl:'false claims',t:R`m_0 \cdot \tfrac{kq}{m}`,n:`Each untrue idea passes with chance t.`},
+  {k:'ember',kl:'share',t:R`\htmlClass{new}{\tfrac{m_0}{m}\,q \le q}`,n:`Over k claims.`}
+],{title:'The slides · why the share is kept · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'act',t:R`\pi G - (1 - \pi)L`,n:`π the chance of being right.`},
+  {k:'plain',kl:'do nothing',t:R`0`,n:`No gain, no loss.`},
+  {k:'ember',kl:'act when',t:R`\htmlClass{new}{\pi > \tfrac{L}{G + L}}`,n:`Solve for π.`},
+  {k:'teal',kl:'G = 9, L = 1',t:R`\pi > 0.1`,n:`A cheap test, a grave illness.`}
+],{title:'The slides · let the costs set the bar · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

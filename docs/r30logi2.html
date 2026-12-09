@@ -73,6 +73,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <p data-pid="79f4e9">Held-seat technique: <b>hold back one more seat while the chance that late demand reaches it is at least the low fare over the high fare.</b> P(D ≥ y) falls as y grows, so the rule picks out one y: the last seat that passes.</p>
 <div class="eqline c6" data-tex="P(D \ge y) \ge \dfrac{\text{low fare}}{\text{high fare}}"></div>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · one more held seat · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -91,6 +92,7 @@ y = 26:\ \tfrac{14}{40} = 0.35 \ge 0.33;\ \ y = 27:\ 0.325 < 0.33 @@ the last se
 \htmlClass{new}{\text{hold } 26,\ \text{sell } 74 \text{ early}} @@ not the 19.5 late travellers expected on average
   </pre>
   <p data-pid="4aa6c5">The average late demand is 19.5, yet the rule holds 26. Because a late seat is worth three early ones, it pays to hold seats that will probably go empty. <b>The best number held depends on the fares’ ratio and the whole spread of late demand, not on its average alone.</b></p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · an even spread of late travellers · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -109,6 +111,7 @@ y = 20 + 0.43 \cdot 8 \approx 23.4 @@ stretch and slide the standard bell
 \htmlClass{new}{\text{hold } 23} @@ above the average, by 0.43 spread widths
   </pre>
   <p data-pid="e9fbd2">If the fares were 100 and 200, the ratio ½ would put y at the average itself, z = 0; for 100 and 150, below it. <b>Held seats sit above the average late demand when the high fare is more than twice the low, and below when less.</b></p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · a bell of late travellers · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -127,6 +130,7 @@ y = 20 + 0.43 \cdot 8 \approx 23.4 @@ stretch and slide the standard bell
 \htmlClass{new}{\text{prices changed as bookings come in}} @@ the held numbers redone every night
   </pre>
   <p data-pid="2fc072"><b>With many fares, each fare keeps back seats for all the fares above it, by the same comparison of a chance with a ratio of fares.</b> Airlines recompute these numbers every night as bookings arrive, and the same reckoning prices hotel rooms, rental cars and concert seats.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · fences and many fares · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -176,5 +180,34 @@ y = 20 + 0.43 \cdot 8 \approx 23.4 @@ stretch and slide the standard bell
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'sold early',t:R`100 \text{ for sure}`,n:`Early demand fills it.`},
+  {k:'plain',kl:'held',t:R`300 \text{ if } D \ge y`,n:`It is the y-th late seat.`},
+  {k:'ember',kl:'on average',t:R`300 \cdot P(D \ge y)`,n:`Worth of holding.`},
+  {k:'ember',kl:'hold while',t:R`\htmlClass{new}{P(D \ge y) \ge \tfrac{100}{300}}`,n:`The one-more test.`}
+],{title:'The slides · one more held seat · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'chance',t:R`P(D \ge y) = \tfrac{40 - y}{40}`,n:`Counts from y to 39.`},
+  {k:'ember',kl:'the test',t:R`\tfrac{40 - y}{40} \ge \tfrac13 \iff y \le 26.7`,n:`Solve for y.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{hold } 26,\ \text{sell } 74}`,n:`The last seat that passes.`},
+  {k:'plain',kl:'not',t:R`19.5`,n:`The average late demand.`}
+],{title:'The slides · an even spread of late travellers · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'standard bell',t:R`P(Z \ge z) = \tfrac13:\ z \approx 0.43`,n:`From its table.`},
+  {k:'ember',kl:'stretch and slide',t:R`\htmlClass{new}{y = 20 + 0.43 \cdot 8 \approx 23.4}`,n:`Average 20, width 8.`},
+  {k:'plain',kl:'so',t:R`\text{hold } 23`,n:`Above the average.`}
+],{title:'The slides · a bell of late travellers · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'buying down',t:R`\text{fences}`,n:`Keep late travellers out of early fares.`},
+  {k:'plain',kl:'many fares',t:R`\text{one held number each}`,n:`Nested.`},
+  {k:'plain',kl:'no-shows',t:R`\text{overbooking}`,n:`On top.`},
+  {k:'ember',kl:'and',t:R`\htmlClass{new}{\text{redone every night}}`,n:`As bookings come in.`}
+],{title:'The slides · fences and many fares · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>
