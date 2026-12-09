@@ -163,6 +163,7 @@ K < \tfrac14:\ \text{two real roots, a slow settle};\ \ K > \tfrac14:\ \text{com
 \htmlClass{new}{\text{complex roots: a fading swing, faster and more ringing as } K \text{ grows}} @@ growing and turning (26)
   </pre>
   <p data-pid="c90501">Feedback technique: <b>raising a loop’s gain makes it follow more closely but moves its roots off the real line, so it rings; the designer picks the gain where the swing fades fast enough.</b> Adding a term for the error’s running total removes any steady offset, and one for its slope damps the swing: the three-term controller that runs most of industry.</p>
+  <section class="slides" id="sl6"><div class="eyebrow">The slides · too much gain rings · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -180,6 +181,7 @@ K = 9:\ 10\%;\ \ K = 99:\ 1\% @@ ten times the gain, a tenth of the error
 \htmlClass{new}{\text{a part that adds up the error (24eng4) makes } K \text{ endless at zero frequency: no error left}} @@ and is tuned slowly so it does not ring
   </pre>
   <p data-pid="42c907">Steady-error technique: <b>a loop of steady gain K leaves an error of 1/(1 + K) of a step; more gain cuts it but rings, and a part that adds up the error removes it altogether.</b> Shown on a motor rig: a speed loop given a step settles short of the target by 1/(1 + K) of it, the gap shrinking as the gain is raised until the response starts to ring.</p>
+  <section class="slides" id="sl7"><div class="eyebrow">The slides · the error a loop leaves · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -246,6 +248,18 @@ stepper('#sl5',[
   {k:'ember',kl:'across',t:R`\begin{pmatrix}1 & 0\\ 1/R & 1\end{pmatrix}`,n:`Adds V/R.`},
   {k:'ember',kl:'so',t:R`\htmlClass{new}{D^2 \Rightarrow V/5}`,n:`Exact, loaded.`}
 ],{title:'The slides · chain grids · ← → keys work'});
+stepper('#sl6',[
+  {k:'plain',kl:'closed loop',t:R`s^2 + s + K = 0`,n:`Two lags, gain K.`},
+  {k:'ember',kl:'roots',t:R`\htmlClass{new}{s = \tfrac{-1 \pm \sqrt{1 - 4K}}{2}}`,n:`The quadratic.`},
+  {k:'teal',kl:'K < ¼',t:R`\text{two real roots}`,n:`A slow settle.`},
+  {k:'teal',kl:'K > ¼',t:R`\text{complex roots}`,n:`A fading swing.`}
+],{title:'The slides · too much gain rings · ← → keys work'});
+stepper('#sl7',[
+  {k:'plain',kl:'the loop',t:R`y = K(1 - y)`,n:`Gain times error.`},
+  {k:'ember',kl:'solve',t:R`\htmlClass{new}{\text{error} = \tfrac{1}{1 + K}}`,n:`1 − y.`},
+  {k:'teal',kl:'K = 9, 99',t:R`10\%,\ 1\%`,n:`Ten times the gain.`},
+  {k:'plain',kl:'but',t:R`\text{large } K \text{ rings}`,n:`So add up the error instead.`}
+],{title:'The slides · the error a loop leaves · ← → keys work'});
 })();
 </script>
 <script src="tray.js"></script>

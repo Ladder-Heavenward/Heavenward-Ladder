@@ -97,6 +97,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{two lines that fail only together: cut in quarters, and keep trying smaller pieces}} @@ more runs, still far fewer than all
   </pre>
   <p data-pid="4d512e">Shrinking technique: <b>count the share of lines and branches the tests reach, since nothing unreached is checked; and shrink a failing program by cutting pieces away while it still fails, halving when one piece is to blame.</b> Shown on a test farm: two compilers fed random programs disagree on one; halving shrinks it to six lines, and those six lines point to the one wrong step in one compiler, which its makers fix.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · what the tests reach · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -123,5 +124,16 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'lines reached',t:R`\tfrac{9\,200}{10\,000} = 92\%`,n:`Branches both ways: 81%.`},
+  {k:'ember',kl:'a failure',t:R`\text{cut half; keep the half that fails}`,n:`Halving.`},
+  {k:'ember',kl:'one guilty line',t:R`\htmlClass{new}{\log_2 1\,024 = 10 \text{ runs}}`,n:`Each run halves.`}
+],{title:'The slides · what the tests reach · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

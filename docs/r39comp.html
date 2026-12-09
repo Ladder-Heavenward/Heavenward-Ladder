@@ -73,6 +73,7 @@ m = 0.05:\ 6 \text{ ns};\ \ m = 0.01:\ 2 \text{ ns} @@ a few misses cost most of
 \htmlClass{new}{\text{average wait} = \text{hit time} + \text{miss rate} \times \text{miss penalty}} @@ the cache’s one law
   </pre>
   <p data-pid="2b9dbd">Cache technique: <b>the average wait is the hit time plus the share of misses times the cost of a miss.</b> Cutting misses from 5 in 100 to 1 in 100 triples the speed, though the cache itself is no faster.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · the average wait · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -91,6 +92,7 @@ m = 0.05:\ 6 \text{ ns};\ \ m = 0.01:\ 2 \text{ ns} @@ a few misses cost most of
 \htmlClass{new}{\text{walk by rows: } 1 \text{ miss in } 8;\ \text{by columns: every look a miss}} @@ 8-byte numbers, a big grid stored by rows
   </pre>
   <p data-pid="f6b518">The same sum over a big grid can run ten times slower walked by columns, because each look lands on a new line. <b>A program is fast when it uses again what it used lately and walks memory in order.</b></p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · why the bet wins · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -109,6 +111,7 @@ n \text{ instructions: } n + 4 \text{ ticks, not } 5n @@ nearly five times the w
 \htmlClass{new}{\text{a jump (40b) whose way is not yet known stalls the line}} @@ so chips guess the way
   </pre>
   <p data-pid="184ee1"><b>Splitting each instruction into stages lets several run at once, as long as nothing waits on a result not yet made.</b> Chips guess which way each jump goes and undo the work when they guess wrong.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · a line of workers · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -127,6 +130,7 @@ n \text{ instructions: } n + 4 \text{ ticks, not } 5n @@ nearly five times the w
 \htmlClass{new}{\text{a small cache of the table itself}} @@ the table look-up is a look-up too
   </pre>
   <p data-pid="bd2e80"><b>Made-up addresses give each program its own memory, walled off from the others, and let the drive stand in for memory the machine lacks.</b> The same law of hits and misses rules each layer, from registers to drive.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · memory that pretends · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -176,5 +180,34 @@ n \text{ instructions: } n + 4 \text{ ticks, not } 5n @@ nearly five times the w
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'hit',t:R`1 \text{ ns}`,n:`Found in the cache.`},
+  {k:'plain',kl:'miss',t:R`1 + 100 \text{ ns}`,n:`Look, then go on.`},
+  {k:'ember',kl:'average',t:R`\htmlClass{new}{1 + m \cdot 100 \text{ ns}}`,n:`m the share of misses.`},
+  {k:'teal',kl:'m = 0.05, 0.01',t:R`6 \text{ ns},\ 2 \text{ ns}`,n:`A few misses cost most.`}
+],{title:'The slides · the average wait · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'again soon',t:R`\text{the same item}`,n:`A loop's counter.`},
+  {k:'plain',kl:'next soon',t:R`\text{its neighbour}`,n:`An array in order.`},
+  {k:'ember',kl:'so fetch',t:R`\htmlClass{new}{64 \text{ bytes, not one}}`,n:`Neighbours come along.`},
+  {k:'teal',kl:'by rows, by columns',t:R`1 \text{ miss in } 8,\ \text{or every look}`,n:`8-byte numbers.`}
+],{title:'The slides · why the bet wins · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'one at a time',t:R`5 \text{ ticks each}`,n:`Every stage waits.`},
+  {k:'ember',kl:'in a line',t:R`\text{one finishes every tick}`,n:`Once full.`},
+  {k:'ember',kl:'n instructions',t:R`\htmlClass{new}{n + 4 \text{ ticks, not } 5n}`,n:`Nearly five times the work.`},
+  {k:'plain',kl:'a jump',t:R`\text{stalls the line}`,n:`So chips guess the way.`}
+],{title:'The slides · a line of workers · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'made-up address',t:R`\text{page} \cdot 4096 + \text{offset}`,n:`Division with remainder.`},
+  {k:'ember',kl:'the table',t:R`\htmlClass{new}{\text{page} \mapsto \text{real page}}`,n:`A function the machine keeps.`},
+  {k:'plain',kl:'page not in memory',t:R`\text{fetch from the drive}`,n:`A million times dearer.`}
+],{title:'The slides · memory that pretends · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

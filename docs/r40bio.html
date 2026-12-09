@@ -57,6 +57,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{like words} \Rightarrow \text{like shapes and jobs, usually}} @@ so comparing words compares proteins
   </pre>
   <p data-pid="bdc31a">From here on, on this page, an <i>alignment</i> of two words writes them one above the other, adding gaps “−” so that each column pairs two letters or a letter and a gap.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · proteins as words · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -75,6 +76,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{the best alignment has the highest score}} @@ here 2
   </pre>
   <p data-pid="678794">Real scores reward each pair of amino acids by how often one is swapped for the other in proteins known to be kin: two letters of like chemistry score well even when unequal.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · scoring a lining-up · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -92,6 +94,7 @@ n = 100:\ \tbinom{200}{100} \approx 9 \times 10^{58} @@ a lower bound
 \htmlClass{new}{\text{trying every alignment is hopeless}} @@ even for short proteins
   </pre>
   <p data-pid="965f58">Most proteins are hundreds of letters long, so listing alignments one by one would outlast the universe. But the best alignment of two words is built from best alignments of their beginnings, the shape 39o and 42n exploit.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · too many ways to try · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -119,6 +122,7 @@ F(1,1) = \max(0 + 1, -2, -2) = 1 @@ A with A
 \htmlClass{new}{F(4,3) = 2} @@ the best score, in the corner
   </pre>
   <p data-pid="5e331a">Alignment technique: <b>fill a table of best scores for every pair of beginnings, row by row, each cell the best of its three neighbours plus one column’s score.</b> A loop inside a loop (40b); each cell is done once.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · the table filled in order · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -136,6 +140,7 @@ F(1,1) = \max(0 + 1, -2, -2) = 1 @@ A with A
 \htmlClass{new}{\text{a database of millions: search tools skip most cells}} @@ first find short exact matches, then fill near them
   </pre>
   <p data-pid="169381"><b>The table turns more than 10⁵⁸ alignments into n × m cells.</b> A newly read gene is compared with every known protein this way, and a good match says what the new one probably does.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · reading the answer back · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -171,6 +176,7 @@ S = 40 \text{ bits}:\ 3 \times 10^{10} \times 2^{-40} \approx 0.03 @@ surprising
 \htmlClass{new}{S = 30:\ \approx 28 \text{ expected by chance}} @@ ten bits, a thousand times less surprising
   </pre>
   <p data-pid="0222a3">Surprise technique: <b>a match scoring S bits is expected about mn2^(−S) times by chance; below about 0.01, shared ancestry is the better explanation, and a bigger library needs a higher score.</b> Shown on a computer: a newly read protein lined up against a library finds, at a score expected by chance far less than once, the known stretch it shares with a protein from yeast, and nothing comparable among the shuffled controls.</p>
+  <section class="slides" id="sl6"><div class="eyebrow">The slides · how surprising a match is · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -202,5 +208,43 @@ S = 40 \text{ bits}:\ 3 \times 10^{10} \times 2^{-40} \approx 0.03 @@ surprising
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'a protein',t:R`\text{a chain of amino acids}`,n:`End to end.`},
+  {k:'ember',kl:'written',t:R`\texttt{MVLSPADKTN}\ldots`,n:`One letter each.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{like words, like shapes}}`,n:`Usually: the word sets the fold.`}
+],{title:'The slides · proteins as words · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'line up',t:R`\text{letter over letter, or a gap}`,n:`Column by column.`},
+  {k:'ember',kl:'score',t:R`\htmlClass{new}{\text{matches} - \text{mismatches} - \text{gaps}}`,n:`A sum over columns.`},
+  {k:'teal',kl:'ACGT with AGT',t:R`3 - 0 - 1 = 2`,n:`One gap beats sliding.`}
+],{title:'The slides · scoring a lining-up · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'an alignment',t:R`\text{a path through a grid}`,n:`Right, down or across.`},
+  {k:'ember',kl:'right and down alone',t:R`\tbinom{2n}{n}`,n:`Choose the down steps.`},
+  {k:'teal',kl:'n = 100',t:R`\htmlClass{new}{\tbinom{200}{100} \approx 9 \times 10^{58}}`,n:`A lower bound.`}
+],{title:'The slides · too many ways to try · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'edges',t:R`F(i, 0) = -i,\ F(0, j) = -j`,n:`All gaps.`},
+  {k:'ember',kl:'each cell',t:R`\max(\text{across} + s,\ \text{up} - 1,\ \text{left} - 1)`,n:`s = ±1.`},
+  {k:'teal',kl:'first cell',t:R`F(1,1) = \max(0 + 1, -2, -2) = 1`,n:`A with A.`},
+  {k:'ember',kl:'the corner',t:R`\htmlClass{new}{F(4,3) = 2}`,n:`The best score.`}
+],{title:'The slides · the table filled in order · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'from the corner',t:R`\text{step to the neighbour that gave the value}`,n:`Remembered.`},
+  {k:'teal',kl:'here',t:R`(4,3) \to (3,2) \to (2,1) \to (1,1) \to (0,0)`,n:`Pair, pair, gap, pair.`},
+  {k:'ember',kl:'work',t:R`\htmlClass{new}{(n + 1)(m + 1) \text{ cells}}`,n:`90 601 for two of 300.`}
+],{title:'The slides · reading the answer back · ← → keys work'});
+stepper('#sl6',[
+  {k:'plain',kl:'tries',t:R`mn = 300 \times 10^8 = 3 \times 10^{10}`,n:`Every place against every place.`},
+  {k:'ember',kl:'by chance',t:R`\htmlClass{new}{mn\,2^{-S}}`,n:`Each bit halves it.`},
+  {k:'teal',kl:'S = 40',t:R`\approx 0.03`,n:`Surprising.`},
+  {k:'teal',kl:'S = 30',t:R`\approx 28`,n:`Not.`}
+],{title:'The slides · how surprising a match is · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

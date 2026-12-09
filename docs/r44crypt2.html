@@ -54,6 +54,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{open later by showing choice and } r} @@ anyone checks the fingerprint
   </pre>
   <p data-pid="3a1440">From here on, on this page, to <i>commit</i> is to publish something that fixes a value now and reveals it only when its maker chooses to open it.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · fixing a choice without showing it · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -72,6 +73,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{the three sums add to } 180;\ \text{average } 60} @@ only the total is opened
   </pre>
   <p data-pid="47f276">Shared-sum technique: <b>split each secret into random shares that add to it; sums of shares are shares of the sum, so a total can be computed and opened while no one sees any single secret.</b> Adding is a map that keeps plus, so it passes through the sharing.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · adding secrets by adding shares · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -90,6 +92,7 @@ E \text{ keeps times, but } E(a) + E(b) \ne E(a+b) @@ not plus
 \htmlClass{new}{\text{a lock that keeps plus exists too (Paillier, 1999)}} @@ each keeps one operation
   </pre>
   <p data-pid="da3acd"><b>A lock that is a map keeping one operation lets that operation be done on locked numbers.</b> But any computation needs both: 44l’s Boolean algebra builds every table from plus and times on bits, so a lock keeping both would run any program.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · locks that let you multiply · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -107,6 +110,7 @@ E \text{ keeps times, but } E(a) + E(b) \ne E(a+b) @@ not plus
 \htmlClass{new}{\text{too much noise: refresh by running the unlock itself, locked}} @@ Gentry, 2009
   </pre>
   <p data-pid="73a0f7">Craig Gentry’s 2009 scheme ran the unlocking circuit on locked data to scrub the noise, so steps can go on without end. <b>Fully locked computing is possible, but each step still costs thousands to millions of times the plain step,</b> so it is used for small jobs on very private data.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · any program on locked data · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -125,6 +129,7 @@ E \text{ keeps times, but } E(a) + E(b) \ne E(a+b) @@ not plus
 \htmlClass{new}{\text{only the output wire’s labels are revealed}} @@ who is richer, and nothing else
   </pre>
   <p data-pid="1438a5"><b>Any computation two parties can write as a circuit can be done so that each learns the output and nothing more.</b> Browsers use this kind of joint computing to check a password against lists of stolen ones without sending the password.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · two parties, one circuit · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -174,5 +179,39 @@ E(a) + E(b) = E(a + b) \text{ for RSA}\,? @@ &lt;span class="vd vd-a"&gt;out of 
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'publish',t:R`H(\text{choice} \,\|\, r)`,n:`r a long random pad.`},
+  {k:'ember',kl:'hiding',t:R`\text{says nothing of the choice}`,n:`r makes all look alike.`},
+  {k:'ember',kl:'binding',t:R`\text{no other choice fits}`,n:`As hard as a clash.`},
+  {k:'plain',kl:'open',t:R`\text{show choice and } r`,n:`Anyone checks.`}
+],{title:'The slides · fixing a choice without showing it · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'Joy',t:R`50 = 812 + 431 + 807 \pmod{1000}`,n:`Two random, one forced.`},
+  {k:'plain',kl:'one share',t:R`\text{any number, equally likely}`,n:`Says nothing.`},
+  {k:'ember',kl:'each friend adds',t:R`\text{the shares they hold}`,n:`One from each.`},
+  {k:'ember',kl:'the sums',t:R`\htmlClass{new}{\text{add to } 180:\ \text{average } 60}`,n:`Only the total opens.`}
+],{title:'The slides · adding secrets by adding shares · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'the lock',t:R`\htmlClass{new}{E(a)\,E(b) = (ab)^e = E(ab)}`,n:`Powers of a product.`},
+  {k:'plain',kl:'so',t:R`\text{multiply without seeing}`,n:`Only the key holder unlocks.`},
+  {k:'plain',kl:'but',t:R`E(a) + E(b) \ne E(a + b)`,n:`Times, not plus.`}
+],{title:'The slides · locks that let you multiply · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'gates',t:R`\text{AND} = a \cdot b,\ \text{XOR} = a + b`,n:`Mod 2.`},
+  {k:'ember',kl:'a lock keeping both',t:R`\htmlClass{new}{\text{any circuit runs locked}}`,n:`Every table from these.`},
+  {k:'plain',kl:'each step',t:R`\text{adds noise}`,n:`The lock hides in noise.`},
+  {k:'plain',kl:'too much',t:R`\text{refresh: unlock, locked}`,n:`And go on.`}
+],{title:'The slides · any program on locked data · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'each wire',t:R`\text{random labels for 0 and 1}`,n:`They look alike.`},
+  {k:'plain',kl:'each gate',t:R`\text{four rows, locked}`,n:`Only the right row opens.`},
+  {k:'ember',kl:'revealed',t:R`\htmlClass{new}{\text{only the output's labels}}`,n:`Who is richer, nothing else.`}
+],{title:'The slides · two parties, one circuit · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

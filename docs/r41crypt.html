@@ -54,6 +54,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{secure: no quick Mike wins much more than half the time}} @@ he learns nothing he could use
   </pre>
   <p data-pid="c7e57e">From here on, on this page, a <i>quick</i> attacker is one whose running time grows no faster than a polynomial in the key’s length, as 41h counted time.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · a game for secrecy · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -71,6 +72,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{secure: advantage below } 2^{-80} \text{ for every quick Mike}} @@ tiny, say, for a key of 128 bits
   </pre>
   <p data-pid="2734fe">Security-game technique: <b>a scheme is secure when every quick attacker’s chance of telling which of two chosen messages was locked sits only a tiny amount above one half.</b> Because Mike chooses the messages, a scheme that leaks any one bit of every message loses.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · measuring an attacker · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -88,6 +90,7 @@ P(c \mid m_0) = P(c \mid m_1) = 2^{-n} @@ every box equally likely, whatever the
 \htmlClass{new}{\text{perfect secrecy needs at least as many keys as messages}} @@ Shannon, 1949
   </pre>
   <p data-pid="6a3731">Shannon showed perfect secrecy costs a fresh key as long as all the messages ever sent. <b>Practical ciphers settle for secrecy against quick attackers, with short keys, and that needs problems believed hard.</b></p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · the pad wins perfectly · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -106,6 +109,7 @@ c = c_0 \Rightarrow \text{guess } 0;\ \text{else guess } 1 @@ always right
 \htmlClass{new}{\text{advantage } \tfrac12:\ \text{fixed locking is never secure}} @@ it shows when a message repeats
   </pre>
   <p data-pid="eef4e3"><b>A secure cipher must lock the same message differently each time, by mixing in fresh chance.</b> That is why 20·crypt2’s chained mode starts each message with a random block.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · same message, same box · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -124,6 +128,7 @@ R \text{ solves } H \text{ with advantage } \approx \varepsilon,\ \text{in about
 \htmlClass{new}{H \text{ hard} \Rightarrow \text{no quick Mike has more than tiny } \varepsilon} @@ by contraposition
   </pre>
   <p data-pid="041f8a"><b>A proof of security says: any quick attacker on the scheme would give a quick solver of a hard problem.</b> It does not say H is hard; that stays a belief, the same as 41·now2’s question of whether checking is easier than finding.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · proof by reduction · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -173,5 +178,41 @@ R \text{ solves } H \text{ with advantage } \approx \varepsilon,\ \text{in about
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'Mike picks',t:R`m_0,\ m_1`,n:`The same length.`},
+  {k:'plain',kl:'the referee',t:R`\text{locks } m_b`,n:`b a coin.`},
+  {k:'plain',kl:'Mike',t:R`\text{guesses } b`,n:`Wins if right.`},
+  {k:'ember',kl:'secure',t:R`\htmlClass{new}{\text{no quick Mike wins much past half}}`,n:`He learns nothing of use.`}
+],{title:'The slides · a game for secrecy · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'advantage',t:R`\htmlClass{new}{\big|P(\text{win}) - \tfrac12\big|}`,n:`Above a coin.`},
+  {k:'teal',kl:'blind',t:R`0`,n:`A coin wins half.`},
+  {k:'teal',kl:'first bit shown',t:R`\tfrac12`,n:`Pick messages differing there.`},
+  {k:'plain',kl:'secure',t:R`< 2^{-80}`,n:`For every quick Mike.`}
+],{title:'The slides · measuring an attacker · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'the pad',t:R`c = m \oplus k`,n:`k fair coins, as long as m.`},
+  {k:'ember',kl:'every box',t:R`P(c \mid m_0) = P(c \mid m_1) = 2^{-n}`,n:`Equally likely.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{advantage } 0}`,n:`However slow Mike is.`},
+  {k:'plain',kl:'the price',t:R`\text{as many keys as messages}`,n:`At least.`}
+],{title:'The slides · the pad wins perfectly · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'ask first',t:R`m_0 \to c_0`,n:`Allowed.`},
+  {k:'plain',kl:'the challenge',t:R`m_0,\ m_1 \to c`,n:`One of them.`},
+  {k:'ember',kl:'guess',t:R`\htmlClass{new}{c = c_0:\ 0;\ \text{else } 1}`,n:`Always right.`},
+  {k:'plain',kl:'so',t:R`\text{fixed locking is never secure}`,n:`Repeats show.`}
+],{title:'The slides · same message, same box · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'suppose',t:R`\text{Mike beats } S \text{ by } \varepsilon`,n:`A winner.`},
+  {k:'ember',kl:'build R',t:R`\text{referee for Mike, from a copy of } H`,n:`Mike cannot tell.`},
+  {k:'ember',kl:'then',t:R`R \text{ solves } H \text{ by about } \varepsilon`,n:`His win becomes R's.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{H \text{ hard} \Rightarrow \varepsilon \text{ tiny}}`,n:`By contraposition.`}
+],{title:'The slides · proof by reduction · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

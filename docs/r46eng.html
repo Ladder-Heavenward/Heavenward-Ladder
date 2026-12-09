@@ -99,6 +99,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{a switch kept 90\% busy makes each message wait ten times its own time}} @@ why links are run well below full
   </pre>
   <p data-pid="cba967">Flight-and-queue technique: <b>keep the link’s speed times its round-trip time in flight to fill it, and keep switches well below full, since waiting grows as one over one less the busy share.</b> Shown on a network: pings timed to each router along a path add up hop by hop to the full round trip, and at a busy hour the extra delay piles up at the one crowded link.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · a busy switch · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -125,5 +126,16 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'in flight',t:R`10^9 \times 0.08 = 8 \times 10^7 \text{ bits}`,n:`10 MB.`},
+  {k:'ember',kl:'average wait',t:R`\htmlClass{new}{\tfrac{t_0}{1 - \rho}}`,n:`ρ the busy share.`},
+  {k:'teal',kl:'0.5, 0.9, 0.99',t:R`2t_0,\ 10t_0,\ 100t_0`,n:`Put in.`}
+],{title:'The slides · a busy switch · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

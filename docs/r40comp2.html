@@ -54,6 +54,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{programs waiting on a disk or a key press get no slice}} @@ they are not ready
   </pre>
   <p data-pid="13ee34">From here on, on this page, a <i>process</i> is a program while it runs: its instructions, its data, and its place.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · turns too fast to see · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -72,6 +73,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{the process resumes as if never stopped}} @@ it cannot tell it was paused
   </pre>
   <p data-pid="702f8f">Switching technique: <b>a process can be stopped and resumed anywhere by saving its registers and stack pointer, since its stack holds the rest.</b> Slices much shorter than the switch would spend the chip on switching.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · saving a program's place · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -90,6 +92,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{shortest first gives the least average wait}} @@ swap until sorted
   </pre>
   <p data-pid="cfef0b"><b>Running the shortest job first makes the average wait least: swapping any longer job ahead of a shorter one only lowers the total.</b> But a job’s length is rarely known in advance, and a long job could wait forever, so real systems guess lengths from the past and age the waiting jobs up. 31·logi’s queues say how long the line grows.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · who goes next · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -108,6 +111,7 @@ A \to B \to A @@ a cycle
 \htmlClass{new}{\text{number the resources; take them only in rising order}} @@ then no cycle can form
   </pre>
   <p data-pid="4243a6">If every process takes resources in rising order, an arrow from a holder of resource i points to a holder of some j > i, so a cycle would need the numbers to rise all the way round and come back, which is impossible. <b>Taking shared resources in one fixed order rules out waiting forever.</b></p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · waiting forever · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -125,6 +129,7 @@ A \to B \to A @@ a cycle
 \htmlClass{new}{\text{each process sees only its own made-up addresses}} @@ 39comp’s tables, set by the kernel
   </pre>
   <p data-pid="19a5ea"><b>The operating system alone runs in a mode that touches hardware; every other program asks it through a call, and sees only its own memory.</b> A crashed or hostile program then harms only itself, which is why one bad tab need not bring down the phone.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · a wall between programs · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -174,5 +179,37 @@ A \to B \to A @@ a cycle
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'a slice',t:R`\approx 10 \text{ ms}`,n:`A hundred a second.`},
+  {k:'ember',kl:'3 programs',t:R`\htmlClass{new}{\tfrac13 \text{ of the time each}}`,n:`Each seems to run.`},
+  {k:'plain',kl:'a timer',t:R`\text{interrupts}`,n:`No program keeps the chip.`}
+],{title:'The slides · turns too fast to see · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'save',t:R`\text{registers and pointers}`,n:`The place.`},
+  {k:'ember',kl:'load',t:R`\text{the next one's place}`,n:`Its stack is still there.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{it resumes as if never stopped}}`,n:`A few microseconds.`}
+],{title:'The slides · saving a program’s place · ← → keys work'});
+stepper('#sl3',[
+  {k:'teal',kl:'8, 4, 1',t:R`\text{waits } 0, 8, 12:\ \approx 6.7`,n:`Longest first.`},
+  {k:'teal',kl:'1, 4, 8',t:R`\text{waits } 0, 1, 5:\ 2`,n:`Shortest first.`},
+  {k:'ember',kl:'swap a > b',t:R`\text{wait changes by } b - a < 0`,n:`Never worse.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{shortest first is best}}`,n:`Swap until sorted.`}
+],{title:'The slides · who goes next · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'an arrow',t:R`A \to B`,n:`A waits for what B holds.`},
+  {k:'ember',kl:'a cycle',t:R`\htmlClass{new}{A \to B \to A}`,n:`All in it wait forever.`},
+  {k:'plain',kl:'the cure',t:R`\text{take resources in rising order}`,n:`No cycle can form.`}
+],{title:'The slides · waiting forever · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'kernel mode',t:R`\text{may touch hardware}`,n:`The operating system only.`},
+  {k:'plain',kl:'user mode',t:R`\text{may not}`,n:`Everyone else.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{one guarded door}}`,n:`A call into the kernel.`}
+],{title:'The slides · a wall between programs · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

@@ -52,6 +52,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{n = 10^6:\ \text{about } 500\,000 \text{ tries}} @@ and no method does better on average
   </pre>
   <p data-pid="ec31cf">From here on, on this page, a <i>try</i> is one question to the black box.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · checking takes about n/2 tries · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -68,6 +69,7 @@ s = \tfrac{1}{\sqrt n}\,m + \sqrt{\tfrac{n - 1}{n}}\,u @@ the start spread evenl
 \htmlClass{new}{\sin\theta = \dfrac{1}{\sqrt n}:\ \ \theta \approx \dfrac{1}{\sqrt n} \text{ for large } n} @@ the tilt from u toward m
   </pre>
   <p data-pid="0bb6e4">Reading the state picks a box with chance equal to its part squared. At the start, the marked box is picked with chance 1/n: no better than guessing.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · the state as an arrow in one plane · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -84,6 +86,7 @@ s = \tfrac{1}{\sqrt n}\,m + \sqrt{\tfrac{n - 1}{n}}\,u @@ the start spread evenl
 \htmlClass{new}{\text{after } k \text{ rounds: tilt} = (2k + 1)\,\theta} @@ each round costs one try
   </pre>
   <p data-pid="e0fcbe">Two-flip search technique: <b>flip the state across the unmarked direction with one try, then across the start; each round turns it 2θ toward the marked box, so the marked part grows round by round.</b></p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · two flips make a turn · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -100,6 +103,7 @@ k \approx \dfrac{\pi}{4\theta} \approx \dfrac{\pi}{4}\sqrt n @@ solve for k; θ 
 \htmlClass{new}{n = 10^6:\ k \approx 785 \text{ tries, against } 500\,000} @@ a square root of the work
   </pre>
   <p data-pid="e0e159"><b>A quantum search finds one marked box among n in about (π/4)√n tries, where looking needs about n/2; for a million boxes, under a thousand against half a million.</b> For four boxes, θ = 30°, and one round turns the state from 30° to 90°: exactly onto the marked box. Small quantum computers run this four-box search and pick the marked box in nearly every run, as the turn predicts, the misses coming from noise in the machine.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · about √n turns · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -123,6 +127,7 @@ n = 10^6:\ k = 785:\ P \approx 1;\ \ k = 1\,570:\ P \approx 0 @@ twice as many r
     <div class="panel"><div class="chips" id="w41c"></div><canvas id="w41v"></canvas><div class="kn"><span class="m">log₁₀ n</span><input type="range" id="w41n" min="1" max="6" step="1" value="2"><output id="w41no"></output></div><div class="cap">The state as an arrow in one plane: across, the even mix of the unmarked boxes; up, the marked box. Each round turns it by 2θ, with sin θ = 1/√n. Grey: earlier rounds.</div><div class="verdict" id="w41d"></div></div>
   </div>
   </section><!--/gwid 41comp25-->
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · turning too far · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -172,6 +177,34 @@ n = 10^6:\ k = 785:\ P \approx 1;\ \ k = 1\,570:\ P \approx 0 @@ twice as many r
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'average',t:R`\htmlClass{new}{\tfrac{1 + 2 + \cdots + n}{n} = \tfrac{n + 1}{2}}`,n:`Each box equally likely.`},
+  {k:'teal',kl:'a million',t:R`\approx 500\,000`,n:`Tries.`}
+],{title:'The slides · checking takes about n/2 tries · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'the start',t:R`s = \tfrac{1}{\sqrt n}\,m + \sqrt{\tfrac{n - 1}{n}}\,u`,n:`Spread over all n.`},
+  {k:'ember',kl:'its tilt',t:R`\htmlClass{new}{\sin\theta = \tfrac{1}{\sqrt n}}`,n:`From u toward m.`}
+],{title:'The slides · the state as an arrow in one plane · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'across u, then s',t:R`\text{a turn by } 2\theta`,n:`Two flips.`},
+  {k:'ember',kl:'after k rounds',t:R`\htmlClass{new}{\text{tilt} = (2k + 1)\,\theta}`,n:`One try a round.`}
+],{title:'The slides · two flips make a turn · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'aim',t:R`(2k + 1)\,\theta \approx \tfrac{\pi}{2}`,n:`Pointing at m.`},
+  {k:'ember',kl:'solve',t:R`\htmlClass{new}{k \approx \tfrac{\pi}{4}\sqrt n}`,n:`θ ≈ 1/√n.`},
+  {k:'teal',kl:'a million',t:R`k \approx 785`,n:`Against 500 000.`}
+],{title:'The slides · about √n turns · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'chance',t:R`\htmlClass{new}{P(k) = \sin^2\big((2k + 1)\theta\big)}`,n:`After k rounds.`},
+  {k:'teal',kl:'785',t:R`P \approx 1`,n:`A quarter turn.`},
+  {k:'teal',kl:'1 570',t:R`P \approx 0`,n:`Back to nothing.`}
+],{title:'The slides · turning too far · ← → keys work'});
+})();
+</script>
 <!--gwjs 41comp25--><script>
 (function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
 let k=0;

@@ -52,6 +52,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{spread width of } n \text{ equal parts} = \sigma\sqrt{n}} @@ not nσ
   </pre>
   <p data-pid="8825bf">From here on, on this page, a part’s <i>spread width</i> is its σ, and a machine is <i>in control</i> when its errors are independent with a steady mean and spread width.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · widths add as squares · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -69,6 +70,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{three spread widths: } \pm 0.3 \text{ mm, a third of the worst case}} @@ √n against n
   </pre>
   <p data-pid="6a2d9a">Spread-stack technique: <b>independent errors in a stack of n parts add to √n times one part’s spread width, not n times; the worst case is so unlikely that designing for it wastes precision.</b> Mike can give each part a looser, cheaper allowance and still have 997 stacks in 1,000 fit.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · the likely stack · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -85,6 +87,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \text{limits: } 25.00 \pm 3 \times 0.02 = 24.94 \text{ and } 25.06 \text{ mm} @@ three spread widths each side
 \htmlClass{new}{\text{a machine in control stays inside } 997 \text{ times in } 1\,000} @@ the bell curve (30j)
   </pre>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · a control chart · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -108,6 +111,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
     <div class="panel"><div class="chips" id="w35c"></div><canvas id="w35v"></canvas><div class="kn"><span class="m">drift</span><input type="range" id="w35d" min="0" max="0.01" step="0.001" value="0.003"><output id="w35do"></output></div><div class="cap">A made-up machine: each reading is 25.00 mm plus the drift (mm an hour, set by the knob) times the hours since the tool was replaced, plus luck with a spread width of 0.02 mm. The run stops at a point outside the limits or seven in a row on one side.</div><div class="verdict" id="w35v2"></div></div>
   </div>
   </section><!--/gwid 35stat4-->
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · a point outside, or a run · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -126,6 +130,7 @@ V = 200:\ T = (400/200)^4 = 16 \text{ min};\ \ V = 160:\ T = 2.5^4 \approx 39 \t
 \htmlClass{new}{\text{a fifth slower, nearly two and a half times the life}} @@ 16 to 39 minutes
   </pre>
   <p data-pid="5a92d2"><b>Tool life falls steeply with cutting speed, as a power, so a shop weighs faster cutting against more tool changes.</b> Mike times tools to wear-out at three speeds; the points fall on a straight line on log paper, and he reads the best speed for each job from it.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · tool life against cutting speed · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -175,6 +180,37 @@ V = 200:\ T = (400/200)^4 = 16 \text{ min};\ \ V = 160:\ T = 2.5^4 \approx 39 \t
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'spread',t:R`\sigma_1^2 + \sigma_2^2`,n:`Independent errors.`},
+  {k:'ember',kl:'n equal parts',t:R`\htmlClass{new}{\sigma\sqrt n}`,n:`Not nσ.`}
+],{title:'The slides · widths add as squares · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'worst case',t:R`9 \times 0.1 = 0.9 \text{ mm}`,n:`All one way.`},
+  {k:'ember',kl:'stack width',t:R`0.033 \times \sqrt9 = 0.1 \text{ mm}`,n:`Spreads add.`},
+  {k:'ember',kl:'three widths',t:R`\htmlClass{new}{\pm 0.3 \text{ mm}}`,n:`A third of the worst case.`}
+],{title:'The slides · the likely stack · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'centre',t:R`25.00 \text{ mm}`,n:`The size aimed for.`},
+  {k:'ember',kl:'limits',t:R`\htmlClass{new}{25.00 \pm 3 \times 0.02}`,n:`24.94 and 25.06.`},
+  {k:'plain',kl:'in control',t:R`997 \text{ in } 1\,000`,n:`Stay inside.`}
+],{title:'The slides · a control chart · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'one point outside',t:R`0.003`,n:`By luck.`},
+  {k:'plain',kl:'seven above',t:R`\big(\tfrac12\big)^7 = \tfrac{1}{128} \approx 0.008`,n:`By luck.`},
+  {k:'ember',kl:'either',t:R`\htmlClass{new}{\text{stop and look}}`,n:`Under 1 in 100.`}
+],{title:'The slides · a point outside, or a run · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'the fit',t:R`V\,T^{\,n} = C`,n:`Speed and life.`},
+  {k:'ember',kl:'logs',t:R`\htmlClass{new}{\log V + n\log T = \log C}`,n:`A straight line.`},
+  {k:'teal',kl:'200 and 160',t:R`16 \text{ and } 39 \text{ min}`,n:`T = (C/V)^{1/n}.`},
+  {k:'plain',kl:'so',t:R`\tfrac15 \text{ slower, } 2.4 \text{ times the life}`,n:`Nearly.`}
+],{title:'The slides · tool life against cutting speed · ← → keys work'});
+})();
+</script>
 <!--gwjs 35stat4--><script>
 (function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
 const rng=s=>{ s=s>>>0; return ()=>{ s=(s*1664525+1013904223)>>>0; return (s+0.5)/4294967296; }; };

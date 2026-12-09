@@ -54,6 +54,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{the exchange says nothing about who is at the other end}} @@ 44·crypt’s device in the middle
   </pre>
   <p data-pid="186907">From here on, on this page, to <i>authenticate</i> a message is to give proof of who sent it that no one else could forge.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · a stranger in the middle · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -71,6 +72,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{Mike cannot sign } g^m \text{ as the bank}} @@ his swap is caught
   </pre>
   <p data-pid="5168cd">Signed-exchange technique: <b>the server signs the key-exchange messages with a long-term key, so a stranger who swaps in its own half cannot produce a valid signature.</b> But how does Claire know v is the bank’s checking key, and not Mike’s?</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · signing the half · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -88,6 +90,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{check each signature up the chain to a root}} @@ a path in 42’s graph of who vouches for whom
   </pre>
   <p data-pid="8a44a5">An authority checks that whoever asks for a certificate really controls the name, often by asking them to put a given word on the site. <b>Trust is carried down a chain of signatures from a few root keys the browser holds.</b> Certificates expire, and a revoked one is listed, because keys get stolen.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · who vouches for the key · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -106,6 +109,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{data flows after one round trip}} @@ earlier versions took two
   </pre>
   <p data-pid="e1c6c1"><b>The handshake agrees a fresh secret, proves who the server is, and binds both to a fingerprint of every message exchanged, so no step can be quietly changed.</b> After it, 27·crypt2’s locks with message tags carry the data.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · the handshake · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -123,6 +127,7 @@ a, b \text{ fresh each time, forgotten after} @@ never stored
 \htmlClass{new}{\text{recorded talk from today stays locked}} @@ the signing key cannot open it
   </pre>
   <p data-pid="3a66dd">Older versions could lock the session secret under the server’s long-term key, so one stolen key opened years of recorded talk. TLS 1.3 removed that option. <b>Fresh halves forgotten after each talk keep past talk safe even when the long-term key is lost.</b></p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · old talk stays locked · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -172,5 +177,37 @@ a, b \text{ fresh each time, forgotten after} @@ never stored
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'Claire sends',t:R`g^a;\ \text{Mike sends on } g^m`,n:`To the bank.`},
+  {k:'plain',kl:'the bank sends',t:R`g^b;\ \text{Mike sends on } g^m`,n:`To Claire.`},
+  {k:'ember',kl:'shared',t:R`\htmlClass{new}{g^{am} \text{ and } g^{bm}}`,n:`Two secrets, both his.`}
+],{title:'The slides · a stranger in the middle · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'the bank',t:R`\text{signing key } s,\ \text{checking key } v`,n:`A pair.`},
+  {k:'ember',kl:'it sends',t:R`\htmlClass{new}{g^b \text{ and } \text{Sig}_s(g^a, g^b)}`,n:`Signed over both halves.`},
+  {k:'plain',kl:'Claire',t:R`\text{checks with } v`,n:`Mike cannot sign as the bank.`}
+],{title:'The slides · signing the half · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'certificate',t:R`v \text{ belongs to the bank}`,n:`Signed by an authority.`},
+  {k:'plain',kl:'the authority',t:R`\text{vouched for by a root}`,n:`One more link.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{check each signature up to a root}}`,n:`Roots ship with the browser.`}
+],{title:'The slides · who vouches for the key · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'browser',t:R`g^a,\ \text{ciphers it knows}`,n:`First message.`},
+  {k:'plain',kl:'server',t:R`g^b,\ \text{certificates, signature}`,n:`The reply.`},
+  {k:'ember',kl:'both',t:R`\htmlClass{new}{\text{keys from } g^{ab}}`,n:`And all messages so far.`},
+  {k:'plain',kl:'so',t:R`\text{one round trip}`,n:`Then data flows.`}
+],{title:'The slides · the handshake · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'a and b',t:R`\text{fresh, then forgotten}`,n:`Never stored.`},
+  {k:'plain',kl:'the long-term key',t:R`\text{only signs}`,n:`It locks nothing.`},
+  {k:'ember',kl:'stolen later',t:R`\htmlClass{new}{g^{ab} \text{ still needs } a \text{ or } b}`,n:`Today's talk stays locked.`}
+],{title:'The slides · old talk stays locked · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

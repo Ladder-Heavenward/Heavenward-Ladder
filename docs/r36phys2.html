@@ -52,6 +52,7 @@ I = I_0\,e^{-\int \mu\,dx} @@ fixed share per millimetre (17j)
 \htmlClass{new}{-\ln\dfrac{I}{I_0} = \int \mu\,dx} @@ the log of the dimming is the sum along the ray (15)
   </pre>
   <p data-pid="2aac2f">From here on, on this page, a <i>shadow</i> is the list of these sums for all the parallel rays at one angle, and the slice is the unknown μ at every point of it.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · a shadow adds up what the ray crosses · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -69,6 +70,7 @@ d = 7 - a,\ \ c = 9 - d = 2 + a,\ \ a + c = 6:\ 2a + 2 = 6 @@ elimination (27l)
 \htmlClass{new}{a = 2,\ b = 3,\ c = 4,\ d = 5} @@ check: b + d = 8
   </pre>
   <p data-pid="344296">Rows and columns alone would not do: their four sums agree in one way (rows add to what columns add to), leaving one unknown loose. The diagonal ray settles it. A real slice of 512 by 512 pixels needs hundreds of thousands of rays at hundreds of angles, too many for elimination.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · four pixels, five rays · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -91,6 +93,7 @@ d = 7 - a,\ \ c = 9 - d = 2 + a,\ \ a + c = 6:\ 2a + 2 = 6 @@ elimination (27l)
     <div class="panel"><canvas id="w36v" style="width:100%"></canvas><div class="kn"><span class="m">shadows</span><input type="range" id="w36k" min="1" max="60" step="1" value="1"><output id="w36ko"></output></div><div class="cap">Left: a made-up slice of three discs. Right: each shadow’s sums smeared back along their rays and added, for that many angles spread over a half turn.</div><div class="verdict" id="w36d"></div></div>
   </div>
   </section><!--/gwid 36phys23-->
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · smearing back blurs · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -107,6 +110,7 @@ d = 7 - a,\ \ c = 9 - d = 2 + a,\ \ a + c = 6:\ 2a + 2 = 6 @@ elimination (27l)
 \htmlClass{new}{\text{spokes crowd near the centre: low frequencies are counted too often, by a factor } \propto 1/|k|} @@ the blur, read in frequencies
   </pre>
   <p data-pid="b39bdb">Slice technique: <b>each shadow’s frequencies are the slice’s along one spoke through the centre, so enough shadows pin down every frequency; smearing back overcounts the low ones by 1/|k|, and multiplying each shadow’s frequencies by |k| first undoes it.</b></p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · each shadow is one spoke · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -124,6 +128,7 @@ d = 7 - a,\ \ c = 9 - d = 2 + a,\ \ a + c = 6:\ 2a + 2 = 6 @@ elimination (27l)
 \htmlClass{new}{\text{the dark flanks cancel the } 1/r \text{ halo: the point comes back sharp}} @@ the filter's negative flanks
   </pre>
   <p data-pid="0ad534"><b>A scanner sharpens each shadow by a fixed filter and smears it back; the halos cancel, and the slice comes out sharp.</b> Every morning Evita scans a test cylinder holding rods of known materials at known places; the rebuilt slice shows each rod at its place, with the brightness its material should give, before any patient is scanned.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · filter, then smear back · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -173,6 +178,34 @@ d = 7 - a,\ \ c = 9 - d = 2 + a,\ \ a + c = 6:\ 2a + 2 = 6 @@ elimination (27l)
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'dimming',t:R`I = I_0\,e^{-\int\mu\,dx}`,n:`A fixed share per millimetre.`},
+  {k:'ember',kl:'take logs',t:R`\htmlClass{new}{-\ln\tfrac{I}{I_0} = \textstyle\int\mu\,dx}`,n:`The sum along the ray.`}
+],{title:'The slides · a shadow adds up what the ray crosses · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'readings',t:R`a + b = 5,\ c + d = 9,\ a + c = 6,\ b + d = 8,\ a + d = 7`,n:`Rows, columns, a diagonal.`},
+  {k:'ember',kl:'eliminate',t:R`d = 7 - a,\ c = 2 + a:\ 2a + 2 = 6`,n:`One unknown.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{a = 2,\ b = 3,\ c = 4,\ d = 5}`,n:`Check: b + d = 8.`}
+],{title:'The slides · four pixels, five rays · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'at distance r',t:R`\text{brightness} \propto \tfrac{1}{r}`,n:`Rays from every angle cross the point.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{a point comes back with a halo}}`,n:`A blur.`}
+],{title:'The slides · smearing back blurs · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'shadow at angle θ',t:R`\text{slice frequencies on the spoke at } \theta`,n:`Its frequencies.`},
+  {k:'ember',kl:'spokes crowd the centre',t:R`\htmlClass{new}{\text{low frequencies counted too often}}`,n:`By a factor 1/|k|.`}
+],{title:'The slides · each shadow is one spoke · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'each shadow',t:R`\text{frequencies} \times |k|`,n:`The filter.`},
+  {k:'ember',kl:'then',t:R`\text{smear back and add}`,n:`As before.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{the halo cancels}}`,n:`The point comes back sharp.`}
+],{title:'The slides · filter, then smear back · ← → keys work'});
+})();
+</script>
 <!--gwjs 36phys23--><script>
 (function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
 const D=[[0,0,0.75,1],[0.3,0.25,0.18,1.5],[-0.3,-0.2,0.12,2]], G=72; const cv=$('w36v'), cx=cv.getContext('2d');

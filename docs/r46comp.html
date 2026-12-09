@@ -140,6 +140,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{two senders sharing a line drift to equal shares}} @@ each halving shrinks their gap; adding keeps it
   </pre>
   <p data-pid="776b6e">Back-off technique: <b>add a little while things go well and halve at the first loss, and senders who never talk to each other share a line fairly and keep it from jamming.</b> The gap between two windows is halved at every shared loss and unchanged by the shared additions, so it fades away.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · keeping the network from jamming · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -167,5 +168,17 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'rate',t:R`\approx \tfrac{\text{window}}{\text{round trip}}`,n:`What is in flight.`},
+  {k:'ember',kl:'no loss',t:R`\text{window} + 1`,n:`Feel for room.`},
+  {k:'ember',kl:'a loss',t:R`\htmlClass{new}{\text{window} \div 2}`,n:`Back off hard.`},
+  {k:'plain',kl:'two senders',t:R`\text{drift to equal shares}`,n:`Halving shrinks their gap.`}
+],{title:'The slides · keeping the network from jamming · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

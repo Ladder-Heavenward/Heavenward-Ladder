@@ -53,6 +53,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{they differ unless } ab = 0:\ \text{no copier works on every qubit}} @@ the two lines above
   </pre>
   <p data-pid="9a8ff0">From here on, on this page, a <i>flip</i> is the error that swaps |0⟩ and |1⟩ in one qubit, and a <i>sign flip</i> the error that changes b to −b.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · a qubit can't be copied · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -68,6 +69,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 a|0\rangle + b|1\rangle \;\to\; a|000\rangle + b|111\rangle @@ the linear copier of step 1, on three qubits
 \htmlClass{new}{\text{not three copies: one shared state, with the same } a \text{ and } b} @@ the linear copier of step 1, allowed
   </pre>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · three qubits for one · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -85,6 +87,7 @@ a|0\rangle + b|1\rangle \;\to\; a|000\rangle + b|111\rangle @@ the linear copier
 \htmlClass{new}{\text{the answers carry no word about } a \text{ or } b} @@ so the state survives the asking
   </pre>
   <p data-pid="76387b">Parity-check technique: <b>spread a qubit over several, and measure only whether neighbours agree; each pattern of answers names an error, and the same pattern comes from every part of the state, so the qubit itself is never read.</b></p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · asking about parity · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -108,6 +111,7 @@ a|0\rangle + b|1\rangle \;\to\; a|000\rangle + b|111\rangle @@ the linear copier
 \htmlClass{new}{p = 0.01:\ \text{about } 0.0003} @@ thirty times safer than one bare qubit
   </pre>
   <p data-pid="3c99cb"><b>The pattern of agreements names the flipped qubit, which is flipped back, and the qubit is restored without ever being read.</b> On small quantum machines, an error deliberately applied to one of three qubits is named by the parity answers and undone, and the final qubit matches the start, as the table says.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · fixing a flip · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -125,6 +129,7 @@ a|0\rangle + b|1\rangle \;\to\; a|000\rangle + b|111\rangle @@ the linear copier
 \htmlClass{new}{3 \times 3 = 9 \text{ qubits guard one against any single error}} @@ three blocks of three
   </pre>
   <p data-pid="a22547"><b>Guarding against both flips and sign flips needs two layers of parity checks, nine qubits for one; any error on one of them, of any kind, is named and fixed.</b> Today’s machines use larger codes laid out on a grid, where each check involves only near neighbours, and keep a qubit alive longer than any of the qubits that hold it.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · a second layer · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -174,5 +179,35 @@ a|000\rangle + b|111\rangle \text{ is three copies}\,? @@ &lt;span class="vd vd-
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'a copy would be',t:R`(a|0\rangle + b|1\rangle)(a|0\rangle + b|1\rangle)`,n:`Two of the same.`},
+  {k:'ember',kl:'a linear copier gives',t:R`a|00\rangle + b|11\rangle`,n:`From copying |0⟩ and |1⟩.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{they differ unless } ab = 0}`,n:`No copier works on every qubit.`}
+],{title:'The slides · a qubit can’t be copied · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'spread',t:R`a|0\rangle + b|1\rangle \to a|000\rangle + b|111\rangle`,n:`The linear copier, on three.`},
+  {k:'ember',kl:'which is',t:R`\htmlClass{new}{\text{one shared state, not three copies}}`,n:`The same a and b.`}
+],{title:'The slides · three qubits for one · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'ask',t:R`\text{do 1 and 2 agree? do 2 and 3?}`,n:`Parities.`},
+  {k:'plain',kl:'no error',t:R`\text{yes, yes}`,n:`For |000⟩ and |111⟩ alike.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{no word about } a \text{ or } b}`,n:`The state survives the asking.`}
+],{title:'The slides · asking about parity · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'fails if two or three flip',t:R`3p^2(1 - p) + p^3`,n:`Two of three, or all.`},
+  {k:'ember',kl:'which is',t:R`\htmlClass{new}{3p^2 - 2p^3}`,n:`Gathered.`},
+  {k:'teal',kl:'p = 0.01',t:R`\approx 0.0003`,n:`Thirty times safer.`}
+],{title:'The slides · fixing a flip · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'inner',t:R`\text{three against flips}`,n:`As before.`},
+  {k:'plain',kl:'outer',t:R`\text{three blocks against sign flips}`,n:`The same guard, sideways.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{3 \times 3 = 9 \text{ qubits}}`,n:`Against any single error.`}
+],{title:'The slides · a second layer · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

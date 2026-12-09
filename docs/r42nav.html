@@ -54,6 +54,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{solve for poses and landmarks together}} @@ every measurement at once
   </pre>
   <p data-pid="f569ea">From here on, on this page, a <i>pose</i> x<sub>k</sub> is where the robot is at the k-th moment; a <i>link</i> is a measurement of the difference of two unknowns.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · where am I, and where is everything · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -71,6 +72,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{misfit of a link} = (\text{difference} - \text{measured})} @@ zero if the measurement were perfect
   </pre>
   <p data-pid="722f34">Map-building technique: <b>write each measurement as a link saying the difference of two unknowns is about the measured value, and choose all the unknowns at once so that the sum of squared misfits is least.</b></p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · each measurement a link · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -89,6 +91,7 @@ x_1 = 0.933,\ x_2 = 1.867 @@ solve the pair
 \htmlClass{new}{\text{each link off by } 0.067} @@ the 0.2 of disagreement split three ways
   </pre>
   <p data-pid="fff6fb">The wheels alone said x<sub>2</sub> = 2.0; the sighting alone said 1.8. <b>Least squares spreads the disagreement round the loop, each link giving way a little.</b> With weights from each sensor’s spread, the more trusted links give way less, as 31·nav blended guesses.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · closing the loop · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -106,6 +109,7 @@ A^{\mathsf T}\! A:\ \text{nonzero only where two unknowns share a link} @@ the g
 \htmlClass{new}{\text{a million poses: a few million nonzeros, not } 10^{12}} @@ solved in seconds
   </pre>
   <p data-pid="daeb56"><b>Because each measurement links only two unknowns, the grid of the solve has the shape of the graph, nearly all zeros, and stays quick to solve as the map grows.</b></p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · a grid mostly zeros · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -124,6 +128,7 @@ A^{\mathsf T}\! A:\ \text{nonzero only where two unknowns share a link} @@ the g
 \htmlClass{new}{\text{down-weight links with large misfits}} @@ trust the many over the few
   </pre>
   <p data-pid="e8c3f6">Phones place furniture in a room this way, and Mars rovers check their wheel counts against the rocks they see, because wheels slip in sand. The graph and its least squares are the same.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · seeing with a camera · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -173,5 +178,38 @@ A^{\mathsf T}\! A:\ \text{nonzero only where two unknowns share a link} @@ the g
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'wheels only',t:R`\text{errors add up}`,n:`Drift.`},
+  {k:'plain',kl:'landmarks only',t:R`\text{no map}`,n:`Nothing to look them up in.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{poses and landmarks together}}`,n:`Every measurement at once.`}
+],{title:'The slides · where am I, and where is everything · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'wheels',t:R`x_{k+1} - x_k \approx u_k`,n:`Pose to pose.`},
+  {k:'plain',kl:'camera',t:R`\ell - x_k \approx z_k`,n:`Pose to landmark.`},
+  {k:'ember',kl:'misfit',t:R`\htmlClass{new}{\text{difference} - \text{measured}}`,n:`Zero if perfect.`}
+],{title:'The slides · each measurement a link · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'make least',t:R`(x_1 - 1)^2 + (x_2 - x_1 - 1)^2 + (x_2 - 1.8)^2`,n:`Three links.`},
+  {k:'ember',kl:'slopes zero',t:R`2x_1 - x_2 = 0,\ \ 2x_2 - x_1 = 2.8`,n:`Two equations.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{x_1 = 0.933,\ x_2 = 1.867}`,n:`Solve.`},
+  {k:'plain',kl:'each link',t:R`\text{off by } 0.067`,n:`The 0.2 split three ways.`}
+],{title:'The slides · closing the loop · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'slopes zero',t:R`A^{\mathsf T}A\,x = A^{\mathsf T}b`,n:`The normal equations.`},
+  {k:'plain',kl:'each link',t:R`\text{two unknowns}`,n:`Two entries in a row of A.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{A^{\mathsf T}A \text{ is nonzero only on links}}`,n:`The graph's pattern.`},
+  {k:'teal',kl:'a million poses',t:R`\text{a few million nonzeros}`,n:`Not 10¹².`}
+],{title:'The slides · a grid mostly zeros · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'one view',t:R`\text{a direction, not a distance}`,n:`A ray.`},
+  {k:'ember',kl:'two views',t:R`\htmlClass{new}{\text{where the rays meet}}`,n:`The point's place.`},
+  {k:'plain',kl:'a wrong match',t:R`\text{a false link}`,n:`So large misfits count less.`}
+],{title:'The slides · seeing with a camera · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

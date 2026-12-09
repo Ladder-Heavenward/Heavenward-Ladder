@@ -54,6 +54,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{a plan} = \text{a path from start to goal}} @@ the best plan, the shortest path (42m)
   </pre>
   <p data-pid="72cd73">From here on, on this page, to <i>expand</i> a dot is to list the dots one move away.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · plans as paths · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -71,6 +72,7 @@ b \text{ moves from each dot, plan of length } d @@ b the branching
 \htmlClass{new}{\text{the 15-tile puzzle: } 10^{13} \text{ arrangements}} @@ blind search cannot keep up
   </pre>
   <p data-pid="f4c014">Searching outward in rings from the start, as 42m does, finds the shortest plan, but the rings swell like bᵈ. Search needs a sense of direction.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · blind search grows fast · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -88,6 +90,7 @@ h(n) = \text{a guess of moves left} @@ cheap to work out
 \htmlClass{new}{h = \text{the sum of each tile’s rows and columns from home}} @@ for the puzzle
   </pre>
   <p data-pid="55a764">Each slide moves one tile one square, so it lowers that sum by at most 1. <b>Expanding the dot with the least cost so far plus guessed cost left heads the search toward the goal.</b> With h = 0 this is 42m’s shortest-path search again.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · a guess of the distance left · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -106,6 +109,7 @@ g(n) + h(n) \le C^* < C @@ so n was more promising
 \htmlClass{new}{\text{A* would have taken out } n \text{ first: contradiction}} @@ so C = C*
   </pre>
   <p data-pid="26b158">A* technique: <b>if the guess of the cost left never overstates it, the first plan A* finishes is a shortest one.</b> The closer the guess to the truth, the fewer dots it expands: for the puzzle, the sum of distances expands thousands of times fewer than blind search.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · a guess that never overstates · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -124,6 +128,7 @@ g(n) + h(n) \le C^* < C @@ so n was more promising
 \htmlClass{new}{\text{too deep: stop and score the board by a guess}} @@ as A* guessed the distance
   </pre>
   <p data-pid="9545ad"><b>Against an opponent, search takes the best of the opponent’s worst replies, and a branch shown no better than one in hand need not be finished.</b> Chess programs searched this way until 2017, when programs that learn their guesses from self-play overtook them.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · searching against an opponent · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -173,5 +178,39 @@ g(n) + h(n) \le C^* < C @@ so n was more promising
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'a dot',t:R`\text{an arrangement of the tiles}`,n:`A state.`},
+  {k:'plain',kl:'a link',t:R`\text{one slide}`,n:`Cost 1.`},
+  {k:'teal',kl:'reachable',t:R`\tfrac{9!}{2} = 181\,440`,n:`Half of all.`},
+  {k:'ember',kl:'a plan',t:R`\htmlClass{new}{\text{a path from start to goal}}`,n:`Best plan, shortest path.`}
+],{title:'The slides · plans as paths · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'b moves, d deep',t:R`\approx b^d \text{ dots}`,n:`Choices multiply.`},
+  {k:'teal',kl:'the puzzle',t:R`2.7^{22} \approx 3 \times 10^9`,n:`Capped at 181 440.`},
+  {k:'ember',kl:'15 tiles',t:R`\htmlClass{new}{10^{13} \text{ arrangements}}`,n:`Too many.`}
+],{title:'The slides · blind search grows fast · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'so far',t:R`g(n)`,n:`Known.`},
+  {k:'plain',kl:'left',t:R`h(n)`,n:`A cheap guess.`},
+  {k:'ember',kl:'expand',t:R`\htmlClass{new}{\text{the least } g + h}`,n:`The most promising.`},
+  {k:'teal',kl:'the puzzle',t:R`h = \text{rows and columns from home}`,n:`Summed over tiles.`}
+],{title:'The slides · a guess of the distance left · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'suppose',t:R`\text{the goal comes out at cost } C > C^*`,n:`For contradiction.`},
+  {k:'ember',kl:'a dot n waits',t:R`g(n) + h(n) \le C^*`,n:`On a shortest path.`},
+  {k:'ember',kl:'so',t:R`g(n) + h(n) < C`,n:`More promising.`},
+  {k:'ember',kl:'then',t:R`\htmlClass{new}{n \text{ comes out first: } C = C^*}`,n:`Contradiction.`}
+],{title:'The slides · a guess that never overstates · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'value',t:R`\htmlClass{new}{\max_{\text{mine}}\min_{\text{replies}}}`,n:`My best against their best.`},
+  {k:'ember',kl:'already worse',t:R`\text{skip its other replies}`,n:`It will not be chosen.`},
+  {k:'ember',kl:'well ordered',t:R`b^{d/2},\ \text{not } b^d`,n:`Twice the depth.`}
+],{title:'The slides · searching against an opponent · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

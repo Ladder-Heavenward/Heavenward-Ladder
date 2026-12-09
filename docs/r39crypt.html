@@ -54,6 +54,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{the slowest of 256 guesses for byte 1 is right}} @@ then the same for byte 2
   </pre>
   <p data-pid="4484f9">From here on, on this page, a <i>side channel</i> is anything the machine gives off besides its answer that depends on the secret: time, power, sound, heat.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · a check that stops early · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -71,6 +72,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{a leak turns a product of choices into a sum}} @@ 4096 tries, a minute at the door
   </pre>
   <p data-pid="fe93ec">Side-channel technique: <b>when a machine’s time or power reveals one piece of the secret at a time, the secret falls piece by piece, and the count of tries drops from a product to a sum.</b></p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · counting the tries · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -89,6 +91,7 @@ E \approx k \cdot C V^2 @@ k the number of bits that flip
 \htmlClass{new}{\text{power} \approx a + b \cdot (\text{bits that flip})} @@ a straight line in the flip count
   </pre>
   <p data-pid="d45a0b">When a chip mixes a key byte into a message byte it knows, the bits that flip depend on the key byte. Mike guesses the key byte and predicts the flip count for many messages. <b>The guess whose predictions rise and fall with the measured power is the key.</b></p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · power follows the flips · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -107,6 +110,7 @@ E \approx k \cdot C V^2 @@ k the number of bits that flip
 \htmlClass{new}{\text{a few thousand runs read a key no single run shows}} @@ and computers record millions
   </pre>
   <p data-pid="cda91f"><b>Noise shrinks as one over the square root of the number of readings, so a leak too faint to see once is plain after thousands.</b> That is why a small leak is a broken lock, not a small weakness.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · averaging pulls out the key · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -124,6 +128,7 @@ E \approx k \cdot C V^2 @@ k the number of bits that flip
 \htmlClass{new}{\text{same time, same power, whatever the secret}} @@ the side channel carries nothing
   </pre>
   <p data-pid="63c10d">Even the cache leaks: a program that reads a table at a secret place leaves that place in the cache, and another program on the same chip can time its own reads to find it. In 2018 the Spectre attacks used the chip’s own guessing at jumps to read memory across walls. <b>A cipher is only as secret as the machine that runs it.</b></p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · code that leaks nothing · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -173,5 +178,39 @@ E \approx k \cdot C V^2 @@ k the number of bits that flip
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'first byte wrong',t:R`1 \text{ comparison}`,n:`Quickest.`},
+  {k:'plain',kl:'first byte right',t:R`2`,n:`A little longer.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{time} \propto 1 + \text{right bytes in front}}`,n:`The time leaks.`},
+  {k:'plain',kl:'then',t:R`\text{the slowest of 256 guesses is right}`,n:`Byte by byte.`}
+],{title:'The slides · a check that stops early · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'whole code',t:R`256^{16} = 2^{128}`,n:`About 3.4 × 10³⁸.`},
+  {k:'ember',kl:'byte by byte',t:R`\htmlClass{new}{16 \times 256 = 4096}`,n:`Each found alone.`},
+  {k:'plain',kl:'so',t:R`\text{a product becomes a sum}`,n:`That is the leak.`}
+],{title:'The slides · counting the tries · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'one flip',t:R`E \approx CV^2`,n:`A switch.`},
+  {k:'ember',kl:'k flips',t:R`E \approx k \cdot CV^2`,n:`They add.`},
+  {k:'teal',kl:'0000 0000 to 1111 0000',t:R`k = 4`,n:`Four flips.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{power} \approx a + b \cdot k}`,n:`A line in the flip count.`}
+],{title:'The slides · power follows the flips · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'one reading',t:R`s \text{ under noise } \sigma`,n:`σ far above s.`},
+  {k:'ember',kl:'mean of N',t:R`\htmlClass{new}{\tfrac{\sigma}{\sqrt N}}`,n:`The noise shrinks.`},
+  {k:'teal',kl:'σ = 50s',t:R`N = 2500:\ \tfrac{\sigma}{\sqrt N} = s`,n:`Signal as tall as noise.`}
+],{title:'The slides · averaging pulls out the key · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'compare',t:R`\text{every byte, always}`,n:`No early stop.`},
+  {k:'plain',kl:'no',t:R`\text{jump or look-up on the secret}`,n:`They take secret-dependent time.`},
+  {k:'plain',kl:'mask',t:R`x \oplus r`,n:`r fresh and random.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{same time, same power}}`,n:`Whatever the secret.`}
+],{title:'The slides · code that leaks nothing · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

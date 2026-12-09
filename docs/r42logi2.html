@@ -54,6 +54,7 @@ n = 15:\ 15!/2 \approx 6.5 \times 10^{11} @@ trying each takes days
 \htmlClass{new}{n = 30:\ 30!/2 \approx 1.3 \times 10^{32}} @@ beyond every computer
   </pre>
   <p data-pid="014a24">From here on, on this page, a <i>route</i> is one van’s round trip from the depot; d(i, j) is the distance from stop i to stop j, with the depot as stop 0.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · many stops, one van · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -71,6 +72,7 @@ n = 15:\ 15!/2 \approx 6.5 \times 10^{11} @@ trying each takes days
 \htmlClass{new}{\text{typically about } 25\% \text{ longer than the best}} @@ on random stops
   </pre>
   <p data-pid="d9fe15">Nearest first is a fine start but a poor finish. It never looks ahead, so it often ends with a long run home.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · nearest first · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -96,6 +98,7 @@ s(A,B) = 4 + 5 - 3 = 6,\ s(B,C) = 4,\ s(A,C) = 2 @@ largest first
 \htmlClass{new}{\text{D, A, B, C, D: } 4 + 3 + 4 + 3 = 14} @@ the whole square, here the best
   </pre>
   <p data-pid="c0c365">Savings technique: <b>join the two route ends whose saving, out and home again against one direct link, is largest, as long as the joined route still fits a van.</b> The joins are tried in order of saving, each once.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · the savings of joining two stops · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -114,6 +117,7 @@ s(A,B) = 4 + 5 - 3 = 6,\ s(B,C) = 4,\ s(A,C) = 2 @@ largest first
 \htmlClass{new}{\text{two vans: D, A, B, D and D, C, D; } 12 + 6 = 18} @@ room limits the joins
   </pre>
   <p data-pid="b74014"><b>With room limits the savings rule still works: it simply refuses joins that overfill a van, so it splits the stops among vans and orders them at once.</b> Time windows, when a stop must be served between 9 and 11, refuse joins the same way.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · vans that fill up · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -132,6 +136,7 @@ d(P,R) + d(Q,S) \le d(P,Q) + d(R,S) @@ X lies on both links
 \htmlClass{new}{\text{reverse the stretch from } Q \text{ to } R:\ \text{shorter, no crossing}} @@ strictly, unless the four lie in a line
   </pre>
   <p data-pid="471d15"><b>Two crossing links of a route can always be swapped for two that do not cross, and the route gets no longer.</b> Repeating such swaps until none helps brings nearest-first routes to within a few per cent of the best on typical maps, which is how delivery software is built.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · untangling crossings · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -167,6 +172,7 @@ s(i,j) = d(i,j) - d(0,i) - d(0,j)\,? @@ &lt;span class="vd vd-a"&gt;out of arran
 \htmlClass{new}{\text{that join is refused, though it saves distance}} @@ a join that breaks a window is refused
   </pre>
   <p data-pid="b144bb">Window technique: <b>run each route’s clock, waiting when early; accept a saving join only if no stop on the joined route is reached after its window closes.</b> Windows usually mean more vans than distance alone would need. Shown in a run: a day’s stops with windows, routed by joins that keep every window, use the van count the run predicted, and every stop is served inside its window.</p>
+  <section class="slides" id="sl6"><div class="eyebrow">The slides · delivery time windows · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -198,5 +204,45 @@ s(i,j) = d(i,j) - d(0,i) - d(0,j)\,? @@ &lt;span class="vd vd-a"&gt;out of arran
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'orders',t:R`n!`,n:`Of n stops.`},
+  {k:'ember',kl:'backwards is the same',t:R`\tfrac{n!}{2}`,n:`Halve.`},
+  {k:'teal',kl:'15 stops',t:R`\htmlClass{new}{\approx 6.5 \times 10^{11}}`,n:`Days.`},
+  {k:'teal',kl:'30 stops',t:R`\approx 1.3 \times 10^{32}`,n:`Beyond every computer.`}
+],{title:'The slides · many stops, one van · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'each time',t:R`\text{the nearest stop not yet visited}`,n:`Greedy.`},
+  {k:'plain',kl:'work',t:R`n^2 \text{ looks}`,n:`Quick.`},
+  {k:'ember',kl:'but',t:R`\htmlClass{new}{\approx 25\% \text{ longer than the best}}`,n:`The last stops lie scattered.`}
+],{title:'The slides · nearest first · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'saving',t:R`\htmlClass{new}{s(i,j) = d(0,i) + d(0,j) - d(i,j)}`,n:`Two trips home against one link.`},
+  {k:'teal',kl:'here',t:R`s(A,B) = 6,\ s(B,C) = 4,\ s(A,C) = 2`,n:`Largest first.`},
+  {k:'ember',kl:'join',t:R`24 \to 18 \to 14`,n:`Three trips, two, one.`},
+  {k:'teal',kl:'the round',t:R`4 + 3 + 4 + 3 = 14`,n:`Here the best.`}
+],{title:'The slides · the savings of joining two stops · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'join A and B',t:R`\text{one van, full}`,n:`Saving 6.`},
+  {k:'plain',kl:'B and C, A and C',t:R`\text{refused}`,n:`No room.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{12 + 6 = 18}`,n:`Two vans.`}
+],{title:'The slides · vans that fill up · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'links cross at X',t:R`d(P,R) \le d(P,X) + d(X,R)`,n:`The triangle inequality.`},
+  {k:'plain',kl:'and',t:R`d(Q,S) \le d(Q,X) + d(X,S)`,n:`Again.`},
+  {k:'ember',kl:'add',t:R`\htmlClass{new}{d(P,R) + d(Q,S) \le d(P,Q) + d(R,S)}`,n:`X lies on both links.`},
+  {k:'plain',kl:'so',t:R`\text{reverse } Q \text{ to } R`,n:`Shorter, no crossing.`}
+],{title:'The slides · untangling crossings · ← → keys work'});
+stepper('#sl6',[
+  {k:'teal',kl:'stop 1',t:R`\text{arrive } 8{:}40,\ \text{wait to } 9{:}00`,n:`Window 9:00 to 11:00.`},
+  {k:'teal',kl:'stop 2',t:R`9{:}35`,n:`Window 9:30 to 10:00: in time.`},
+  {k:'ember',kl:'a stop 3 between',t:R`10{:}10`,n:`Too late.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{that join is refused}}`,n:`Though it saves distance.`}
+],{title:'The slides · delivery time windows · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>
