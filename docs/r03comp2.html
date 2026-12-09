@@ -87,6 +87,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
     <tr><th>“every”</th><td>A ⊆ B</td><td>some A is outside B</td></tr>
     <tr><th>“some”</th><td>A and B share a member</td><td>A and B share none</td></tr>
   </table></div>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · no and not every · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -106,6 +107,7 @@ A \setminus B:\ \text{the members of } A \text{ outside } B @@ the cats elsewher
   </pre>
   <p data-pid="edb6b8">Now try an endless collection. Let A be the run of numbers of 3c and B the even ones. Pair 1 with 0, 3 with 2, 5 with 4, and so on: every odd number gets its own even one. Pair 0 with 1, 2 with 3, and so on: every even gets its own odd. Each side pairs off into all of the other, so neither is left over, and “most numbers are even” and “most numbers are odd” are both false, because neither half is bigger.</p>
   <p data-pid="33d31c">Pairing technique: <b>on a collection whose members can be listed to an end, “most A are B” is settled by pairing the members outside B with those inside; on an endless collection, pairing can match the two sides both ways, and “most” loses its everyday meaning.</b> A program asked “are most numbers even?” has to say which measure it uses, or say the question has no answer.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · most, by pairing · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -125,6 +127,7 @@ A \setminus B:\ \text{the members of } A \text{ outside } B @@ the cats elsewher
   </pre>
   <p data-pid="39b6ad">Two-set technique: <b>“every”, “some”, “no”, “not every” and “most” each make a claim about A and B that depends only on A split into its part inside B and its part outside.</b> “Only cats are asleep on the sofa” claims that B is a part of A, so it looks at the dog. That is one reason linguists say “only” is a different kind of word.</p>
   <p data-pid="9b4eec">A linguist checking this across languages lists, for each language, every word that does the job of “every”, “some” or “most”, and tests each one with a pair of sentences like the ones above. In every language checked, each such word looks only at A.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · words that look only at A · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -174,5 +177,27 @@ A \setminus B:\ \text{the members of } A \text{ outside } B @@ the cats elsewher
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'every',t:R`A \subseteq B`,n:`Step 1.`},
+  {k:'plain',kl:'some',t:R`A \cap B \ne \varnothing`,n:`Step 2.`},
+  {k:'ember',kl:'no',t:R`A \cap B = \varnothing`,n:`The denial of some.`},
+  {k:'ember',kl:'not every',t:R`\text{some } A \text{ is not } B`,n:`Push the not inward.`}
+],{title:'The slides · no and not every · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'inside',t:R`A \cap B`,n:`The cats asleep on the sofa.`},
+  {k:'plain',kl:'outside',t:R`A \setminus B`,n:`The cats elsewhere.`},
+  {k:'ember',kl:'most',t:R`\htmlClass{new}{\text{outside pairs into part of inside, and not back}}`,n:`Some inside member is always left over.`}
+],{title:'The slides · most, by pairing · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'every, some, most',t:R`B \to A \cap B`,n:`Nothing changes.`},
+  {k:'ember',kl:'why',t:R`\text{they read only } A \cap B \text{ and } A \setminus B`,n:`Only A matters.`},
+  {k:'ember',kl:'but',t:R`\htmlClass{new}{\text{“only” looks outside } A}`,n:`It does not cut down.`}
+],{title:'The slides · words that look only at A · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

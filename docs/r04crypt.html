@@ -93,6 +93,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \text{shift}_3(\text{salinas}) = \text{VDOLQDV} @@ the same, for each of the seven letters
   </pre>
   <p data-pid="74f915"><b>To shift a letter by k, count on k places, and past z start again at the letter a.</b> A remainder by 26 is always less than 26, so the answer is always a letter.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · starting again past z · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -123,6 +124,7 @@ p + 0 = 26 \cdot 0 + p,\ \ p \lt 26 @@ p is a letter
   </pre>
   <p data-pid="9ab505">So the key back from 3 is 23, and shift<sub>23</sub>(VDOLQDV) = salinas. The key back from 13 is 13 itself: the same shift locks and unlocks. Key-back also says that a shift is a matching of the letters with themselves, in 4k's sense. Two letters never land on the same letter, since shifting both back would give back two different letters from one. And every letter c is landed on, by shift<sub>j</sub>(c). So a shift loses nothing. The reader who knows k reads the message exactly.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;3 + 23 = 26\text{: key back } 23\\ &amp;13 + 13 = 26\text{: key back } 13\end{aligned}"></div>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · every shift can be undone · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -146,6 +148,7 @@ p + 0 = 26 \cdot 0 + p,\ \ p \lt 26 @@ p is a letter
 \text{shift}_{24},\ \text{shift}_{25}:\ \text{bsujdiplft},\ \text{ctvkejqmgu} @@ not words; only one key back reads
   </pre>
   <p data-pid="f3fed8">By hand, a key takes a minute or so, and all 25 take under thirty minutes. A computer does them faster than you can blink. <b>An enemy who knows a shift was used has only 25 keys to try, and trying them all always finds the message.</b> The lock is the number of keys, and 25 is too small to hide behind.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · trying every key back · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -295,6 +298,22 @@ stepper('#sl1',[
 ],{title:'The slides · letters as numbers; past z; shifts-add; key-back; counting the keys; trying them all; the scrambled alphabet; moves to watch out for · ← → keys work'});
 function fitRows(){ document.querySelectorAll('.rows .row').forEach(r=>{ const m=r.querySelector('.m'); if(!m) return; r.classList.remove('wide'); if(m.scrollWidth>m.clientWidth+2) r.classList.add('wide'); }); }
 Rung.ready(()=>{ setTimeout(fitRows,0); setTimeout(fitRows,700); }); window.addEventListener('resize',fitRows); if(document.fonts) document.fonts.ready.then(fitRows);
+stepper('#sl2',[
+  {k:'teal',kl:'s',t:R`18 + 3 = 26 \cdot 0 + 21`,n:`v.`},
+  {k:'teal',kl:'y',t:R`24 + 3 = 26 \cdot 1 + 1`,n:`Past z: b.`},
+  {k:'teal',kl:'a word',t:R`\text{yolo} \to \text{BROR}`,n:`One letter at a time.`}
+],{title:'The slides · starting again past z · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'two shifts',t:R`p \to s \to t`,n:`By k, then by m.`},
+  {k:'ember',kl:'one shift',t:R`r = \text{the remainder of } k + m \text{ by } 26`,n:`And u the shift of p by r.`},
+  {k:'ember',kl:'one-split',t:R`\htmlClass{new}{t = u}`,n:`One number has one remainder.`},
+  {k:'ember',kl:'the key back',t:R`k + j = 26 \Rightarrow r = 0`,n:`Shift by j undoes shift by k.`}
+],{title:'The slides · every shift can be undone · ← → keys work'});
+stepper('#sl4',[
+  {k:'teal',kl:'the secret',t:R`\text{DUWLFKRNHV}`,n:`Try each shift.`},
+  {k:'teal',kl:'most',t:R`\text{evxmglsoiw},\ \text{fwynhmtpjx},\ \ldots`,n:`Not words.`},
+  {k:'teal',kl:'one',t:R`\text{shift}_{23}:\ \text{artichokes}`,n:`The key was 3, since 3 + 23 = 26.`}
+],{title:'The slides · trying every key back · ← → keys work'});
 })();
 </script>
 <script src="tray.js"></script>

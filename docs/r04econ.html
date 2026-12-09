@@ -79,6 +79,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="705197">Last-move-first technique: <b>at a fork whose branches all end, the player whose turn it is takes the branch that pays them most, so the fork may be replaced by that end.</b> Each use makes the tree one fork smaller. When no fork is left, one end remains, and it is where best play goes.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;\text{all branches end} \Rightarrow\\ &amp;\quad\text{fork} \to \text{the mover’s best end}\end{aligned}"></div>
   <p data-pid="2ef4b7">The order matters. Sarah’s fork could not be settled first: until Mike’s fork was replaced, one of her branches was not an end, and she had nothing to compare.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · the last move first · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -102,6 +103,7 @@ n \ne 0:\ \text{first fork } F,\ \text{branches } B_1, \ldots, B_k @@ a game wit
   </pre>
   <p data-pid="bbe10c">The proof is the last-move-first technique turned around: it settles each branch first, by the hypothesis, and only then the fork on top. It says nothing about how big the tree is. A game with a million forks has a best-play end, as Sarah’s does.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;\text{finitely many forks, no ties}\\ &amp;\quad \Rightarrow \text{exactly one best-play end}\end{aligned}"></div>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · every game in turns has a best-play end · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -128,6 +130,7 @@ n \ne 0:\ \text{first fork } F,\ \text{branches } B_1, \ldots, B_k @@ a game wit
 \htmlClass{new}{(3, 10)} @@ she stays away, and Mike makes 10
   </pre>
   <p data-pid="5225da">By making one of his own ends worse, Mike went from 5 an hour to 10. <b>A player can do better by taking a good branch away from themselves, when the others can see it is gone.</b></p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · an empty threat, and a real one · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -158,6 +161,7 @@ n \ne 0:\ \text{first fork } F,\ \text{branches } B_1, \ldots, B_k @@ a game wit
   <p data-pid="370b87">The four lines are one step done four times: if the next player takes, passing leaves you t, and taking gives you t + 1, so you take. That is an induction counted back from the last turn, and it works for a pot of any length.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;\text{next takes} \Rightarrow \text{pass gives } t,\ \text{take gives } t + 1\\ &amp;\text{so take, at every turn}\end{aligned}"></div>
   <p data-pid="de85a8">The page says only what best play does, when each player takes what pays them most at every fork. Whether real players do that, with real money at stake, is a question about people, and only watching them can answer it.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · a growing pot · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -207,5 +211,34 @@ n \ne 0:\ \text{first fork } F,\ \text{branches } B_1, \ldots, B_k @@ a game wit
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'teal',kl:'Mike’s fork',t:R`\text{share } 5,\ \text{fight } 2`,n:`He shares.`},
+  {k:'ember',kl:'put it in',t:R`(5, 5)`,n:`The end stands in the fork's place.`},
+  {k:'teal',kl:'Sarah’s fork',t:R`\text{open } 5,\ \text{stay away } 3`,n:`She opens.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{(5, 5)}`,n:`She opens, and he shares.`}
+],{title:'The slides · the last move first · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'suppose',t:R`\text{games with fewer than } n \text{ forks have one}`,n:`Strong induction.`},
+  {k:'ember',kl:'the first fork',t:R`F,\ \text{branches } B_1, \ldots, B_k`,n:`Each has fewer forks.`},
+  {k:'ember',kl:'each branch',t:R`\text{one best-play end } e_i`,n:`The hypothesis.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{the mover takes the greatest}}`,n:`That end is the game's one best-play end.`}
+],{title:'The slides · every game in turns has a best-play end · ← → keys work'});
+stepper('#sl3',[
+  {k:'teal',kl:'Mike’s fork',t:R`\text{share } 1,\ \text{fight } 2`,n:`After the deal he fights.`},
+  {k:'ember',kl:'put it in',t:R`(1, 2)`,n:`Last move first.`},
+  {k:'teal',kl:'Sarah’s fork',t:R`\text{open } 1,\ \text{stay away } 3`,n:`She stays away.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{(3, 10)}`,n:`The threat is now real.`}
+],{title:'The slides · an empty threat, and a real one · ← → keys work'});
+stepper('#sl4',[
+  {k:'teal',kl:'turn 4',t:R`\text{take } 5,\ \text{pass } 4`,n:`Jean takes.`},
+  {k:'teal',kl:'turn 3, turn 2',t:R`\text{take } 4 \text{ over } 3;\quad \text{take } 3 \text{ over } 2`,n:`Each settled from the one after.`},
+  {k:'ember',kl:'turn 1',t:R`\htmlClass{new}{(2, 0)}`,n:`Claire takes at once.`}
+],{title:'The slides · a growing pot · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

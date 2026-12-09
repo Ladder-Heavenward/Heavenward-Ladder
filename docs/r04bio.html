@@ -55,6 +55,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <p data-pid="09274c">The same count for every length: <b>there are 4 to the power k strings of length k over four letters.</b></p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;\text{length } k\text{: } 4^k \text{ strings}\\ &amp;k = 1, 2, 3\text{: } 4,\ 16,\ 64\end{aligned}"></div>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · counting the codons · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -75,6 +76,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <p data-pid="448efe">Length 3 is not just enough: it is far more than enough. 64 strings name 21 things, so most things get more than one string.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;16 &lt; 21 \le 64\\ &amp;\text{length } 2 \text{ too short, length } 3 \text{ enough}\end{aligned}"></div>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · why three letters · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -94,6 +96,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="a92590">Base-four technique: <b>each codon reads as exactly one number from 0 to 63, and each number from 0 to 63 is read from exactly one codon.</b> The first half is 4i’s reading. The second is 4i’s split-by-a-base and one-split, with 4 for 10: split the number by 4 three times, and the three remainders are the digits.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;abc \mapsto 16a + 4b + c\\ &amp;\text{AAA} \mapsto 0,\ \ \text{UUU} \mapsto 63\end{aligned}"></div>
   <p data-pid="746198">So the codons are matched with the numbers below 64, which is one more way to count them.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · a codon is a number in base four · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -122,6 +125,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 <!--cs b4-->
   <p data-pid="21e5e0">Chemistry reads the twenty as one statement. Each amino acid is a carbon holding an amine, a carboxylic acid, a hydrogen and one more part, R (2chem11). The twenty are twenty values of R.</p>
 <!--/cs b4-->
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · the counts add to the whole · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -141,6 +145,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <p data-pid="415f76">Lose one letter from the middle of the string, and every codon after it is read from the wrong place. A change of one letter can change one amino acid. A lost letter changes all the rest.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;\text{starts } 1, 4, 7, \ldots \text{ read alike}\\ &amp;\text{remainders } 0, 1, 2\text{: three readings}\end{aligned}"></div>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · reading from the right place · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -159,6 +164,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{three slipped letters restore the frame after them}} @@ the code is read in threes
   </pre>
   <p data-pid="064577">Reading-frame technique: <b>one inserted or lost letter shifts every codon after it and scrambles the rest of the protein; inserting three shifts it back.</b> Shown in a test tube: a cell extract given a message of nothing but U’s made a chain of nothing but one piece, phenylalanine, the first word of the code read.</p>
+  <section class="slides" id="sl6"><div class="eyebrow">The slides · a slipped letter · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -207,5 +213,41 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'a codon',t:R`\{1, 2, 3\} \to \{A, C, G, U\}`,n:`A function from 3 places to 4 letters.`},
+  {k:'ember',kl:'stage by stage',t:R`4 \cdot 4 \cdot 4`,n:`Stages multiply.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{4^3 = 64}`,n:`Counted functions.`}
+],{title:'The slides · counting the codons · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'enough',t:R`21 \le 4^k`,n:`Twenty amino acids and a stop.`},
+  {k:'teal',kl:'too short',t:R`4^0 = 1,\ 4^1 = 4,\ 4^2 = 16`,n:`Each below 21.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{3 \text{ is the least length that is enough}}`,n:`The least member.`}
+],{title:'The slides · why three letters · ← → keys work'});
+stepper('#sl3',[
+  {k:'teal',kl:'the digits',t:R`GCU \to 2,\ 1,\ 3`,n:`Letter by letter.`},
+  {k:'teal',kl:'read',t:R`(2 \cdot 4 + 1) \cdot 4 + 3`,n:`Multiply by 4, add the digit.`},
+  {k:'teal',kl:'so',t:R`\htmlClass{new}{39}`,n:`36 + 3.`}
+],{title:'The slides · a codon is a number in base four · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'sorted by meaning',t:R`18 + 20 + 6 + 18 + 2`,n:`The piles share nothing.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{64}`,n:`Separate piles.`}
+],{title:'The slides · the counts add to the whole · ← → keys work'});
+stepper('#sl5',[
+  {k:'teal',kl:'start at 1',t:R`AUG,\ GCU,\ UAA`,n:`Methionine, alanine, stop.`},
+  {k:'teal',kl:'start at 2',t:R`UGG,\ CUU`,n:`Another reading.`},
+  {k:'teal',kl:'start at 3',t:R`GGC,\ UUA`,n:`A third.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{the start counts by its remainder on division by } 3}`,n:`Three readings, no more.`}
+],{title:'The slides · reading from the right place · ← → keys work'});
+stepper('#sl6',[
+  {k:'teal',kl:'the message',t:R`AUG\ UUU\ GGC\ AAA`,n:`Met Phe Gly Lys.`},
+  {k:'teal',kl:'one A slips in',t:R`AUG\ AUU\ UGG\ CAA\ A\ldots`,n:`Every codon after it changes.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{three slipped letters restore the frame}}`,n:`The code is read in threes.`}
+],{title:'The slides · a slipped letter · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

@@ -134,6 +134,7 @@ RR,\ Rr,\ Rr,\ rr @@ read as genotypes: (R₁, r₂) and (r₁, R₂) are two di
 <div class="eqline c6" data-tex="\begin{aligned}&amp;RR : Rr : rr = 1 : 2 : 1\\ &amp;P(RR) = \tfrac{1}{4},\ \text{not } \tfrac{1}{3}\end{aligned}"></div>
   <p data-pid="f0c26f">The friar tested the 1 : 2 : 1 directly. Among the smooth plants of the second generation, the model says 1 case in 3 is RR, which should breed true, and 2 in 3 are Rr, which should split again. He grew 565 plants from smooth seeds: 193 gave only smooth seeds, and 372 gave both. 372 : 193 ≈ 1.93 : 1, close to the 2 : 1 the model predicts. This is a probability taken inside a smaller set: sift the smooth cases out of the four (2f), and count again among those three.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;P(RR \mid \text{smooth}) = \tfrac{1}{3},\quad P(Rr \mid \text{smooth}) = \tfrac{2}{3}\\ &amp;372 : 193 \approx 1.93 : 1 \quad\text{near } 2 : 1\end{aligned}"></div>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · a cross as a product of sets · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -156,6 +157,7 @@ RR,\ Rr,\ Rr,\ rr @@ read as genotypes: (R₁, r₂) and (r₁, R₂) are two di
   </pre>
   <p data-pid="6f28b0">That last line is general. Suppose a happening is two separate stages, with b equally likely ways for the first and d for the second. Stages-multiply gives b · d equally likely ways for the pair. If m of the first stage's ways are in one event and c of the second's in another, the pair is in both in m · c ways. And (mc)/(bd) = (m/b)(c/d). The friar's own count, from 556 seeds: 315 smooth and yellow, 108 smooth and green, 101 wrinkled and yellow, 32 wrinkled and green. The model's <b>expected count</b> for each phenotype is its probability times the total: 556 · 9/16 = 312.75, then 104.25, 104.25 and 34.75. No count can be 312.75, of course, and none of his is exactly on its expectation, but all four are within a few seeds.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;\tfrac{mc}{bd} = \tfrac{m}{b} \cdot \tfrac{c}{d}\\ &amp;556 \cdot \tfrac{9}{16} = 312.75 \quad\text{expected; counted } 315\\ &amp;104.25,\ 104.25,\ 34.75 \quad\text{vs } 108,\ 101,\ 32\end{aligned}"></div>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · two genes · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -257,6 +259,7 @@ RR,\ Rr,\ rr \text{ each have chance } \tfrac13\,? @@ &lt;span class="vd vd-c"&g
 \htmlClass{new}{\text{not } \tfrac12:\ \text{knowing he is unaffected removes the } aa \text{ square}} @@ he is unaffected, so the aa square is gone
   </pre>
   <p data-pid="ef2e67">Family-chart technique: <b>a trait that skips a generation, appearing in a child of two unaffected parents, is hidden behind a dominant copy, and both parents carry it; an unaffected brother or sister carries it with chance 2/3.</b> Shown in the friar’s count: 5,474 round seeds to 1,850 wrinkled from crossing two carriers, 2.96 to 1, close to the 3 to 1 the grid gives.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · reading a family chart · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -395,6 +398,24 @@ stepper('#sl1',[
 
 function fitRows(){ document.querySelectorAll('.rows .row').forEach(r=>{ const m=r.querySelector('.m'); if(!m) return; r.classList.remove('wide'); if(m.scrollWidth>m.clientWidth+2) r.classList.add('wide'); }); }
 Rung.ready(()=>{ setTimeout(fitRows,0); setTimeout(fitRows,700); }); window.addEventListener('resize',fitRows); if(document.fonts) document.fonts.ready.then(fitRows);
+stepper('#sl2',[
+  {k:'plain',kl:'the product',t:R`\{R_1, r_1\} \times \{R_2, r_2\}`,n:`Mother's copies times father's.`},
+  {k:'ember',kl:'four pairs',t:R`RR,\ Rr,\ Rr,\ rr`,n:`Equally likely.`},
+  {k:'ember',kl:'with an R',t:R`3 \text{ of the } 4`,n:`Smooth.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{3 : 1}`,n:`Smooth to wrinkled.`}
+],{title:'The slides · a cross as a product of sets · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'the cells',t:R`4 \cdot 4 = 16`,n:`Four kinds of gamete from each parent.`},
+  {k:'ember',kl:'both showing',t:R`3 \cdot 3 = 9`,n:`Separate stages multiply.`},
+  {k:'ember',kl:'the rest',t:R`9 : 3 : 3 : 1`,n:`By the same counting.`},
+  {k:'ember',kl:'as chances',t:R`\htmlClass{new}{\tfrac{9}{16} = \tfrac34\cdot\tfrac34}`,n:`The chance of both is the product.`}
+],{title:'The slides · two genes · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'the parents',t:R`\text{both } Aa`,n:`The only way two who do not show it have an aa child.`},
+  {k:'teal',kl:'the next child',t:R`\tfrac14`,n:`The cross grid.`},
+  {k:'teal',kl:'an unaffected brother',t:R`\tfrac23 \text{ carries it}`,n:`Of three unaffected squares, two are Aa.`},
+  {k:'ember',kl:'not a half',t:R`\htmlClass{new}{\text{the } aa \text{ square is gone}}`,n:`Knowing he is unaffected removes it.`}
+],{title:'The slides · reading a family chart · ← → keys work'});
 })();
 </script>
 <script src="tray.js"></script>

@@ -88,6 +88,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="5ecbbb">The inventor of that algebra proposed a system of signs whose symbols admit only the values 0 and 1. He said that its techniques, axioms and processes would be exactly those of logic.</p>
   <p class="eqline" data-pid="d53a2d">From here on, on this page, the letters A, B, C, … name marks, each 0 or 1. A joining word between marks names the mark of the statement it joins: A ∧ B is ⟦A = 1 ∧ B = 1⟧, ¬A is ⟦¬(A = 1)⟧, A ∨ B is ⟦A = 1 ∨ B = 1⟧.</p>
   <p class="eqline" data-pid="5dd0d5">On this page these capitals name marks, not statements (0a's habit) and not sets, and S, the sum bit below, is not 3c's S(x), which this page does not use. Between statements, ∧, ∨ and ¬ keep their meanings from 1b and 1c; between marks they are this shorthand.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · the or line, on every row · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -135,6 +136,7 @@ A = 1,\ B = 1:\ \ 0 + \htmlClass{new}{2} = 1 + 1 @@ both: XOR gives 0, and the o
   </pre>
   <p data-pid="830c6c">And NAND's: nand(A, B) + A · B = 1, on every row.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;\mathrm{nand}(A,B) + A \cdot B = 1\end{aligned}"></div>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · XOR's sameness · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -179,6 +181,7 @@ A + B + C_{\text{in}} = (\htmlClass{new}{2 \cdot g + p}) + C_{\text{in}} @@ two-
   </pre>
   <p data-pid="b8c729">The last line needs its reason. OR's sameness is (g ∨ q) + g · q = g + q, so g ∨ q is g + q exactly when g · q = 0. And it is: if g = 1 then A and B are both 1, so their sum bit p is 0, so q = p · C<sub>in</sub> = 0. The two carries cannot both fire, and that licenses the OR gate. (It also means an XOR gate would do the same job there, since XOR and OR differ only on the row where both inputs are 1.) Toggle the inputs in the left picture and watch the carry out. It is 1 exactly when at least two of the three inputs are 1. <b>The carry is a majority vote.</b></p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;(g \lor q) + g \cdot q = g + q\\ &amp;g = 1\text{: } p = 0;\ q = p \cdot C_{\text{in}} = 0\\ &amp;g \cdot q = 0;\ \text{so } g \lor q = g + q\\ &amp;\neg\Diamond(g \land q)\text{: so OR will do} \quad\text{(3b3)}\end{aligned}"></div>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · the full adder · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -202,6 +205,7 @@ A + B = 01101_2 = 8 + 4 + 1 = 13 @@ read the sum bits, the carry out on the left
   <p data-pid="ea8991">Why it works, and not just for 6 and 7: every place obeys full-adder's sameness, and the places are worth powers of 2. Take two places and write A = 2 · A₁ + A₀ and B = 2 · B₁ + B₀ (4i's reading technique in twos). Multiply the twos place's sameness by 2 and add it to the ones place's sameness. The carry c₁ appears as 2 · c₁ on both sides: produced by the ones place and used by the twos place, worth the same to each. Cancel for plus cancels it. What is left is A + B + c₀ = 4 · c₂ + 2 · S₁ + S₀: the numbers on the left, the three-bit numeral c₂S₁S₀ on the right. Each further place adds one line and one more carry that cancels the same way, which is an induction on the number of places. Ripple technique: <b>full adders chained place by place, each carry out wired to the next carry in, add two numerals in twos of any length, and the last carry out is the top bit of the sum.</b></p>
   <p data-pid="bd753a">Four bits name numbers up to 15, so a sum of two of them can need five bits. 9 + 8 = 17 = 10001₂, and the final carry out is 1. A machine that keeps only four bits would report 0001, which is 1. That is <b>overflow</b>, a real source of real mistakes. The fifth bit is how the machine says it happened.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;9 + 8 = 17 = 10001_2\\ &amp;\text{four bits keep } 0001_2 = 1 \quad\text{overflow}\end{aligned}"></div>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · the carry ripples · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -223,6 +227,7 @@ A + B = 01101_2 = 8 + 4 + 1 = 13 @@ read the sum bits, the carry out on the left
   </pre>
   <p data-pid="3cc5a6">OR comes from not-through: A ∨ B = ¬(¬A ∧ ¬B) = nand(¬A, ¬B) = nand(nand(A, A), nand(B, B)), three NANDs. Marks are settled, so 1f's techniques may be used both ways here. Once NOT, AND and OR can be built, every table can be (the last section shows how), so NAND alone is <b>universal</b>. A logic with a single joining word was published in 1913, and the same thing had been noticed decades earlier in notes never published. Factories noticed for their own reason: one kind of gate, made in vast numbers, is cheaper than five kinds.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;A \lor B = \neg(\neg A \land \neg B)\\ &amp;= \mathrm{nand}(\mathrm{nand}(A,A), \mathrm{nand}(B,B))\end{aligned}"></div>
+  <section class="slides" id="sl6"><div class="eyebrow">The slides · one gate is enough · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -490,6 +495,34 @@ stepper('#sl1',[
 
 function fitRows(){ document.querySelectorAll('.rows .row').forEach(r=>{ const m=r.querySelector('.m'); if(!m) return; r.classList.remove('wide'); if(m.scrollWidth>m.clientWidth+2) r.classList.add('wide'); }); }
 Rung.ready(()=>{ setTimeout(fitRows,0); setTimeout(fitRows,700); }); window.addEventListener('resize',fitRows); if(document.fonts) document.fonts.ready.then(fitRows);
+stepper('#sl2',[
+  {k:'plain',kl:'the claim',t:R`[P \lor Q] + [P] \cdot [Q] = [P] + [Q]`,n:`Marks as the numbers 0 and 1.`},
+  {k:'teal',kl:'TT',t:R`1 + 1 \cdot 1 = 1 + 1`,n:`Both sides 1 + 1.`},
+  {k:'teal',kl:'TF, FT',t:R`1 + 0 = 1 + 0`,n:`Both sides 1.`},
+  {k:'teal',kl:'FF',t:R`0 + 0 = 0 + 0`,n:`Both sides 0.`}
+],{title:'The slides · the or line, on every row · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'the claim',t:R`(A \oplus B) + 2 \cdot A \cdot B = A + B`,n:`Check each row.`},
+  {k:'teal',kl:'neither, or one',t:R`0 + 0 = 0 + 0,\quad 1 + 0 = 1 + 0`,n:`Agree.`},
+  {k:'teal',kl:'both',t:R`0 + 2 = 1 + 1`,n:`The overlap counted twice makes up the 2.`}
+],{title:'The slides · XOR’s sameness · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'first two bits',t:R`A + B = 2 \cdot g + p`,n:`Two-bit-adder.`},
+  {k:'ember',kl:'then the carry in',t:R`p + C_{in} = 2 \cdot q + S`,n:`Two-bit-adder again.`},
+  {k:'ember',kl:'regroup',t:R`A + B + C_{in} = 2 \cdot (g + q) + S`,n:`Spread, turned about.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{2 \cdot (g \lor q) + S}`,n:`g and q are never both 1.`}
+],{title:'The slides · the full adder · ← → keys work'});
+stepper('#sl5',[
+  {k:'teal',kl:'the numbers',t:R`0110_2 = 6,\quad 0111_2 = 7`,n:`Line up the places.`},
+  {k:'teal',kl:'ones, twos',t:R`0 + 1 + 0 = 01_2,\quad 1 + 1 + 0 = 10_2`,n:`A carry leaves the twos.`},
+  {k:'teal',kl:'fours, eights',t:R`1 + 1 + 1 = 11_2,\quad 0 + 0 + 1 = 01_2`,n:`The carry arrives each time.`},
+  {k:'teal',kl:'so',t:R`\htmlClass{new}{01101_2 = 13}`,n:`6 + 7.`}
+],{title:'The slides · the carry ripples · ← → keys work'});
+stepper('#sl6',[
+  {k:'plain',kl:'one wire, both inputs',t:R`\mathrm{nand}(A, A) + A = 1`,n:`Since A · A = A.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\mathrm{nand}(A, A) = \neg A}`,n:`A NOT is one NAND.`},
+  {k:'ember',kl:'and then',t:R`\neg\,\mathrm{nand}(A, B) = A \land B`,n:`A NAND after a NAND is an AND.`}
+],{title:'The slides · one gate is enough · ← → keys work'});
 })();
 </script>
 <script src="tray.js"></script>
