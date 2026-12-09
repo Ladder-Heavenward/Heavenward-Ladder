@@ -62,6 +62,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{0 \in S(u) \text{ for each } u \text{ of the run}} \quad \blacksquare @@ the start-and-step shape
   </pre>
   <p data-pid="3cda83">3c7 read this off the listings: every number after 0 holds the least one, ∅, the set the run started from. Here it comes from the shape, with no listing written out.</p>
+  <section class="slides" id="sl15"><div class="eyebrow">The slides · start and step · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -81,6 +82,7 @@ y = u \Rightarrow y \subseteq S(u) @@ in-its-next again
 \htmlClass{new}{y \in S(u) \Rightarrow y \subseteq S(u)} \quad \blacksquare @@ the two cases, joined
   </pre>
   <p data-pid="45e2ca">So every member of 0, 1, 2, 3 and 4 is a part of it, and so on for each next one. 2 ∈ 4, and 2 = {0, 1} ⊆ 4.</p>
+  <section class="slides" id="sl16"><div class="eyebrow">The slides · members are parts · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -101,6 +103,7 @@ u \in u \text{ clashes with } u \notin u @@ the claim for u
 \htmlClass{new}{S(u) \notin S(u)} \quad \blacksquare @@ the supposition is refuted in both cases
   </pre>
   <p data-pid="11e1da">The step did not close on its own claim. The second case needed 3f2, for the same u. 3f2 holds for each number of the run by its own start and step, so it is there to use.</p>
+  <section class="slides" id="sl17"><div class="eyebrow">The slides · not its own member · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -125,6 +128,7 @@ m \in u \Rightarrow m \in S(u) @@ step: u is a part of S(u)
     <li data-pid="3a6eea">Each number is a part of every later one.</li>
     <li data-pid="c62d93">A member of a member of a number is a member of it.</li>
   </ul>
+  <section class="slides" id="sl18"><div class="eyebrow">The slides · starting further along · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -563,6 +567,30 @@ stepper('#sl14',[
 
 function fitRows(){ document.querySelectorAll('.rows .row').forEach(r=>{ const m=r.querySelector('.m'); if(!m) return; r.classList.remove('wide'); if(m.scrollWidth>m.clientWidth+2) r.classList.add('wide'); }); }
 Rung.ready(()=>{ setTimeout(fitRows,0); setTimeout(fitRows,700); }); window.addEventListener('resize',fitRows); if(document.fonts) document.fonts.ready.then(fitRows);
+stepper('#sl15',[
+  {k:'ember',kl:'start',t:R`0 \in S(0)`,n:`S(0) is named 1, and 1 holds 0.`},
+  {k:'ember',kl:'step',t:R`0 \in S(u) \Rightarrow 0 \in S(S(u))`,n:`S(u) is a part of its next.`},
+  {k:'teal',kl:'run it',t:R`0 \in 1,\ 0 \in 2,\ 0 \in 3,\ 0 \in 4`,n:`The step, once for each name.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{0 \in S(u)}`,n:`For each u of the run.`}
+],{title:'The slides · start and step · ← → keys work'});
+stepper('#sl16',[
+  {k:'ember',kl:'start',t:R`y \in 0 \Rightarrow y \subseteq 0`,n:`Nothing is in 0, so the if has a false first half.`},
+  {k:'ember',kl:'step',t:R`y \in S(u) \Rightarrow y \in u \lor y = u`,n:`Two cases.`},
+  {k:'ember',kl:'each case',t:R`y \subseteq u \subseteq S(u),\quad u \subseteq S(u)`,n:`The claim for u, and in-its-next.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{y \in S(u) \Rightarrow y \subseteq S(u)}`,n:`The two cases, joined.`}
+],{title:'The slides · members are parts · ← → keys work'});
+stepper('#sl17',[
+  {k:'ember',kl:'start',t:R`0 \notin 0`,n:`Nothing is in 0.`},
+  {k:'ember',kl:'step, supposed',t:R`S(u) \in S(u)`,n:`Then S(u) is in u, or S(u) is u.`},
+  {k:'ember',kl:'either way',t:R`u \in u`,n:`A clash with the claim for u.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{S(u) \notin S(u)}`,n:`The supposition is refuted in both cases.`}
+],{title:'The slides · not its own member · ← → keys work'});
+stepper('#sl18',[
+  {k:'ember',kl:'start',t:R`m \in S(m)`,n:`In-its-next.`},
+  {k:'ember',kl:'step',t:R`m \in u \Rightarrow m \in S(u)`,n:`u is a part of S(u).`},
+  {k:'teal',kl:'from 2',t:R`2 \in 3,\ 2 \in 4,\ 2 \in S(4)`,n:`The step, run from S(2).`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{m \in u \text{ for each } u \text{ after } m}`,n:`The same shape, started at S(m).`}
+],{title:'The slides · starting further along · ← → keys work'});
 })();
 </script>
 <script src="tray.js"></script>

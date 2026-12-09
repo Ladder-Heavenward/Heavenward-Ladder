@@ -61,6 +61,7 @@ T_n = h\Big(\tfrac12 f(a) + f(x_1) + \cdots + f(x_{n-1}) + \tfrac12 f(b)\Big) @@
     <div class="panel"><div class="chips" id="g16c"></div><canvas id="g16v"></canvas><div class="kn"><span class="m">n</span><input type="range" id="g16n" min="1" max="16" step="1" value="4"><output id="g16no"></output></div><div class="cap">Gold: the n slanted-top strips. Ink: the curve. The verdict sets the true error beside the fence (b − a)M h²/12, with M the largest |f″| on [0, 1].</div><div class="verdict" id="g16d"></div></div>
   </div>
   </section><!--/gwid 16j1-->
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · slanted tops · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -78,6 +79,7 @@ w(0) = w(h) = 0,\ \ w^{\prime} = \tfrac h2 - t,\ \ w^{\prime\prime} = -1 @@ a bu
 = -\big[(\tfrac h2 - t) f\big]_0^h - \int_0^h f = \tfrac h2\big(f(0) + f(h)\big) - \int_0^h f @@ parts again
 \htmlClass{new}{\int_0^h f - \tfrac h2\big(f(0)+f(h)\big) = -\int_0^h w f^{\prime\prime}} \quad \blacksquare @@ turn the line round
   </pre>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · one strip, exactly · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -95,6 +97,7 @@ n \text{ strips: } |T_n - \textstyle\int_a^b f| \le n \cdot \dfrac{M h^3}{12} = 
 \htmlClass{new}{x^2 \text{ on } [0,1],\ n = 4:\ \tfrac{1 \cdot 2 \cdot (1/4)^2}{12} = \tfrac{1}{96}} \quad \blacksquare @@ met exactly: f″ is the constant 2
   </pre>
   <p data-pid="8e7e8f">Slanted-top technique: <b>with |f″| ≤ M on [a, b], the slanted-top sum with strips of width h is within (b − a)M h²/12 of the area.</b> The error goes as h²: ten times the strips, a hundredth of the error. Flat tops do only as well as h.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · the fence · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -112,6 +115,7 @@ n = 250 \text{ strips suffice} @@ h = 1/250
 \htmlClass{new}{T_{250} \approx 1.11145} @@ good to the fifth place, guaranteed
   </pre>
   <p data-pid="41631d"><b>The fence says in advance how many strips buy a given accuracy,</b> which is what a machine needs: it cannot look at the answer to see whether it is good enough. Bending the tops into pieces of parabola, three heights per pair of strips, raises the power from h² to h⁴.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · no antiderivative · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -161,6 +165,35 @@ n = 250 \text{ strips suffice} @@ h = 1/250
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'ember',kl:'one strip',t:R`\tfrac{h}{2}\big(f(x_{i}) + f(x_{i+1})\big)`,n:`Average height times width.`},
+  {k:'ember',kl:'n strips',t:R`h\big(\tfrac12 f(a) + f(x_1) + \cdots + \tfrac12 f(b)\big)`,n:`Inside ends are counted twice, halved.`},
+  {k:'teal',kl:'a case',t:R`\textstyle\int_0^1 x^2\,dx,\ n = 4{:}\ \ T_4 = 0.34375`,n:`Against 1/3.`},
+  {k:'ember',kl:'the error',t:R`\htmlClass{new}{\tfrac{1}{96}}`,n:`The curve bends up, so the tops sit above.`}
+],{title:'The slides · slanted tops · ← → keys work'});
+stepper('#sl2',[
+  {k:'ember',kl:'a bump',t:R`w = \tfrac{t(h - t)}{2}`,n:`0 at both ends, and w″ = −1.`},
+  {k:'ember',kl:'parts, twice',t:R`\textstyle\int_0^h w f'' = \tfrac h2\big(f(0) + f(h)\big) - \int_0^h f`,n:`Each bracket falls out at the ends.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\textstyle\int_0^h f - \tfrac h2\big(f(0) + f(h)\big) = -\int_0^h w f''}`,n:`The error of one strip, exactly.`}
+],{title:'The slides · one strip, exactly · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'a bound on the bend',t:R`|f''| \le M`,n:`On the whole stretch.`},
+  {k:'ember',kl:'one strip',t:R`\tfrac{M h^3}{12}`,n:`M times the area under the bump.`},
+  {k:'ember',kl:'n strips',t:R`\htmlClass{new}{\tfrac{(b - a) M h^2}{12}}`,n:`Since nh = b − a.`},
+  {k:'teal',kl:'met exactly',t:R`\tfrac{1 \cdot 2 \cdot (1/4)^2}{12} = \tfrac{1}{96}`,n:`For x² with four strips.`}
+],{title:'The slides · the fence · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'wanted',t:R`\textstyle\int_0^1 \sqrt{1 + x^3}\,dx`,n:`To five places.`},
+  {k:'ember',kl:'a rough bound',t:R`|f''| \le \tfrac{15}{4}`,n:`Enough.`},
+  {k:'ember',kl:'solve the fence',t:R`\tfrac{15}{4} \cdot \tfrac{h^2}{12} \le 5 \times 10^{-6}`,n:`So h at most 0.004.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{T_{250} \approx 1.11145}`,n:`250 strips, good to the fifth place.`}
+],{title:'The slides · no antiderivative · ← → keys work'});
+})();
+</script>
 <!--gwjs 16j1--><script>
 (function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
 const FN={sq:{lab:'x²',f:x=>x*x,I:1/3,M:2},g:{lab:'√(1 + x³)',f:x=>Math.sqrt(1+x*x*x),I:1.111447971,M:15/4}}; let k='sq';

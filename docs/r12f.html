@@ -67,6 +67,7 @@ u - \tfrac nu = \tfrac{u^2 - n}{u} @@ one fraction (5h)
 \htmlClass{new}{\tfrac nu \lt \sqrt n \lt u,\ \text{width } \tfrac{u^2 - n}{u}} \quad \blacksquare @@ the lines above
   </pre>
   <p data-pid="18d8bd">Call u² − n the overshoot of u. A guess with overshoot 0 is the root. A small overshoot makes a narrow trap.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · two sides of the root · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -86,6 +87,7 @@ u'^2 - n = \tfrac{(u^2 + n)^2 - 4nu^2}{4u^2} @@ square it, and write n over 4u²
 \htmlClass{new}{u'^2 - n = \tfrac{(u^2 - n)^2}{4u^2} \ge 0} \quad \blacksquare @@ a square over a square
   </pre>
   <p data-pid="066916">After the first step every guess is above the root or on it, so the root-trap technique applies at every step after that. A guess below the root is no trouble: the first step lifts it over.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · the averaging step · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -106,6 +108,7 @@ u_3 = \tfrac{32257}{12192},\ \ u_3^2 - 7 = \tfrac{1}{148\,644\,864} @@ the overs
 \htmlClass{new}{\sqrt7 = 2.6457513 \ldots} \quad \blacksquare @@ the trap is now narrower than 3 in a billion
   </pre>
   <p data-pid="6e3731">From 8/3 on, the fractions come out one apart: 8² and 7 · 3² differ by 1, and so do 127² and 7 · 48². That is no accident of 7. Whenever an overshoot is 1 over a square, the next fraction’s top squared and n times its bottom squared differ by 1 again.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · root 7 with fractions · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -125,6 +128,7 @@ g \lt 10^{-k} \Rightarrow g^2 \lt 10^{-2k} @@ squaring doubles the count of zero
 \htmlClass{new}{g \lt 10^{-k} \Rightarrow g' \lt 10^{-2k}} \quad \blacksquare @@ 4n ≥ 1 for n ≥ 1/4
   </pre>
   <p data-pid="a3e057">For √7 the overshoots ran 2, 1/9, 1/2304, 1/148 644 864: about 0.1, then 0.0004, then 0.000000007. Bisection on [2, 3] needs 29 halvings to reach the width the third averaging step gave.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · how fast the trap closes · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -144,6 +148,7 @@ g' = \tfrac{29^2}{4 \cdot 5329} = \tfrac{841}{21316} \lt 0.04 @@ the square-over
 \htmlClass{new}{\sqrt{5300} = 72.80 \ldots} \quad \blacksquare @@ 10629/146 = 72.8013…, and the trap is narrower than 0.0006
   </pre>
   <p data-pid="4bac82">Long division does the rest by hand: n/u to as many places as you want, then the average. Carry two more places than the overshoot promises, and no more.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · choosing the start · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -202,6 +207,41 @@ u = 0 \text{ to start}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'too big',t:R`u^2 \gt n`,n:`So u is above √n.`},
+  {k:'ember',kl:'its partner',t:R`\big(\tfrac nu\big)^2 \lt n`,n:`So n/u is below √n.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\tfrac nu \lt \sqrt n \lt u}`,n:`A trap.`},
+  {k:'ember',kl:'its width',t:R`\tfrac{u^2 - n}{u}`,n:`One fraction.`}
+],{title:'The slides · two sides of the root · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'the average',t:R`u' = \tfrac{u^2 + n}{2u}`,n:`Of u and n/u.`},
+  {k:'ember',kl:'square it',t:R`u'^2 - n = \tfrac{(u^2 + n)^2 - 4nu^2}{4u^2}`,n:`Over one bottom.`},
+  {k:'ember',kl:'the top',t:R`(u^2 + n)^2 - 4nu^2 = (u^2 - n)^2`,n:`A square of a difference.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{u'^2 - n = \tfrac{(u^2 - n)^2}{4u^2} \ge 0}`,n:`The new guess is too big again, by the square of the old overshoot.`}
+],{title:'The slides · the averaging step · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'start',t:R`u_0 = 3,\quad 9 - 7 = 2`,n:`Overshoot 2.`},
+  {k:'ember',kl:'one step',t:R`u_1 = \tfrac83,\quad \tfrac{64}{9} - 7 = \tfrac19`,n:`Overshoot a ninth.`},
+  {k:'ember',kl:'two steps',t:R`u_2 = \tfrac{127}{48},\quad \text{overshoot } \tfrac{1}{2304}`,n:`127² and 7 · 48² are one apart.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\tfrac{336}{127} \lt \sqrt7 \lt \tfrac{127}{48}}`,n:`A trap 1/6096 wide.`}
+],{title:'The slides · root 7 with fractions · ← → keys work'});
+stepper('#sl4',[
+  {k:'ember',kl:'the overshoot',t:R`g' = \tfrac{g^2}{4u^2} \le \tfrac{g^2}{4n}`,n:`A bigger bottom.`},
+  {k:'ember',kl:'squaring',t:R`g \lt 10^{-k} \Rightarrow g^2 \lt 10^{-2k}`,n:`Twice the zeros after the point.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{g' \lt 10^{-2k}}`,n:`Each step doubles the places.`}
+],{title:'The slides · how fast the trap closes · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'root 5300',t:R`73^2 = 5329`,n:`The nearest square. Overshoot 29.`},
+  {k:'ember',kl:'one step',t:R`u' = \tfrac{10629}{146}`,n:`The average of 73 and 5300/73.`},
+  {k:'ember',kl:'its overshoot',t:R`\tfrac{29^2}{4 \cdot 5329} \lt 0.04`,n:`So the trap is narrower than 0.0006.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\sqrt{5300} = 72.80 \ldots}`,n:`From one step.`}
+],{title:'The slides · choosing the start · ← → keys work'});
+})();
+</script>
 <script>
 (function(){
 const {tex,col,stepper,plane}=Rung;

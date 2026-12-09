@@ -85,6 +85,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <div class="eqline c6" data-tex="\begin{aligned}&amp;|(mx + b) - (mw + b)| = |m|\,|x - w|\\ &amp;\delta = \varepsilon / |m|\end{aligned}"></div>
   <p data-pid="765555">Each line of the write-up is a line of the scratch work run the other way. The leftover was 2, the size of the step (the linear function falls by 2 per step across; the bars took the sign). In general |(mx + b) − (mw + b)| = |m||x − w| and δ = ε/|m| (8h5’s solving with bars). <b>The linear function stretches distances by |m|, and the answer undoes the stretch.</b> A step of 0 is the one case where the recipe divides by 0, and it does not need it: every δ wins.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · the linear function · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -162,6 +163,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <div class="eqline c6" data-tex="\begin{aligned}&amp;\sqrt x \text{ at } 0:\ \delta = \varepsilon^2,\ \text{no } c\varepsilon \text{ wins}\end{aligned}"></div>
   <p data-pid="8bf146"><b>So a first promise can do either job: bound the leftover, or keep the window where the function is defined.</b> Near 0 itself no multiple of ε wins for √x: the inputs must come within ε² (10e's root-at-0), because the root climbs faster than any linear function there.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · roots · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -399,6 +401,18 @@ stepper('#sl3',[
 
 function fitRows(){ document.querySelectorAll('.rows .row').forEach(r=>{ const m=r.querySelector('.m'); if(!m) return; r.classList.remove('wide'); if(m.scrollWidth>m.clientWidth+2) r.classList.add('wide'); }); }
 Rung.ready(()=>{ setTimeout(fitRows,0); setTimeout(fitRows,700); }); window.addEventListener('resize',fitRows); if(document.fonts) document.fonts.ready.then(fitRows);
+stepper('#sl4',[
+  {k:'plain',kl:'the goal',t:R`|(5 - 2x) - 3| \lt \varepsilon`,n:`Near 1, where the output is 3.`},
+  {k:'ember',kl:'collect',t:R`2\,|x - 1| \lt \varepsilon`,n:`2 − 2x = −2(x − 1).`},
+  {k:'ember',kl:'read off',t:R`\delta = \tfrac{\varepsilon}{2}`,n:`The leftover is the constant 2.`},
+  {k:'ember',kl:'forwards',t:R`\htmlClass{new}{|f(x) - 3| = 2\,|x - 1| \lt 2\delta = \varepsilon}`,n:`The write-up runs the scratch work backwards.`}
+],{title:'The slides · the linear function · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'near 4',t:R`|\sqrt x - 2|`,n:`The displacement x − 4 is hidden.`},
+  {k:'ember',kl:'the conjugate',t:R`\tfrac{|x - 4|}{\sqrt x + 2}`,n:`Times √x + 2 over itself.`},
+  {k:'ember',kl:'a ceiling',t:R`\le \tfrac{|x - 4|}{2}`,n:`√x is at least 0.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\delta = \min(4, 2\varepsilon)}`,n:`The 4 keeps the window where √x is defined.`}
+],{title:'The slides · roots · ← → keys work'});
 })();
 </script>
 <script src="tray.js"></script>
