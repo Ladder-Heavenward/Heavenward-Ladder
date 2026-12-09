@@ -54,6 +54,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{the transform settles, by comparison}} \quad \blacksquare @@ a smaller positive integrand settles too (16i)
   </pre>
   <p data-pid="500091">From here on, the transform of f is written F, or 𝓛f, and s is its letter. Every function of 24h has such a bound, so every one has a transform.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · the fade beats the growth · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -71,6 +72,7 @@ a = 0:\ \mathcal{L}\,1 = \dfrac1s @@ the flat line
 \htmlClass{new}{\mathcal{L}(\alpha f + \beta g) = \alpha F + \beta G} \quad \blacksquare @@ integrals add and scale (15e)
   </pre>
   <p data-pid="992cda">Growth-entry technique: <b>𝓛e^(at) = 1/(s − a) for s > a, and the transform of a sum of multiples is the same sum of multiples of transforms.</b></p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · the transform of a growth · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -89,6 +91,7 @@ e^{-st} f(t) \to 0 \text{ as } t \to \infty @@ the bound, s > c
 \htmlClass{new}{\mathcal{L}f^{\prime\prime} = s\,\mathcal{L}f^{\prime} - f^{\prime}(0) = s^2F - s f(0) - f^{\prime}(0)} \quad \blacksquare @@ the rule applied to f′
   </pre>
   <p data-pid="79deb3">The starting values enter the transform on their own. That is the change’s gift: no constants to fit afterwards.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · a slope becomes a multiplication · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -106,6 +109,7 @@ Y = \dfrac{y_0}{s-k} - \dfrac{kA}{s(s-k)} = \dfrac{y_0 - A}{s-k} + \dfrac{A}{s} 
 \htmlClass{new}{y = A + (y_0 - A)e^{kt}} @@ read each piece back from the table, as 24h1 found
   </pre>
   <p data-pid="fac2c8">Reading back assumed that only one function has a given transform. That is true for the functions on this rung, and 24j proves the part it needs.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · the first model equation again · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -155,5 +159,35 @@ Y = \dfrac{y_0}{s-k} - \dfrac{kA}{s(s-k)} = \dfrac{y_0 - A}{s-k} + \dfrac{A}{s} 
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'the bound',t:R`|f(t)| \le M e^{ct}`,n:`Growth no faster than this.`},
+  {k:'ember',kl:'faded',t:R`|e^{-st} f(t)| \le M e^{-(s-c)t}`,n:`For s above c.`},
+  {k:'ember',kl:'its area',t:R`\int_0^\infty M e^{-(s-c)t}\,dt = \tfrac{M}{s-c}`,n:`It settles.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{the transform settles}}`,n:`By comparison.`}
+],{title:'The slides · the fade beats the growth · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'set up',t:R`\mathcal{L}\,e^{at} = \int_0^\infty e^{-(s-a)t}\,dt`,n:`The exponents add.`},
+  {k:'ember',kl:'add it up',t:R`\htmlClass{new}{\mathcal{L}\,e^{at} = \tfrac{1}{s-a}}`,n:`For s above a, the top end gives 0.`},
+  {k:'teal',kl:'flat',t:R`\mathcal{L}\,1 = \tfrac1s`,n:`The case a = 0.`},
+  {k:'plain',kl:'and',t:R`\mathcal{L}(\alpha f + \beta g) = \alpha F + \beta G`,n:`Integrals add and scale.`}
+],{title:'The slides · the transform of a growth · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'parts',t:R`\int_0^\infty e^{-st} f'\,dt = \big[e^{-st} f\big]_0^\infty + s\int_0^\infty e^{-st} f\,dt`,n:`With u the fade.`},
+  {k:'ember',kl:'the far end',t:R`e^{-st} f(t) \to 0`,n:`The bound, s above c.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\mathcal{L}f' = sF(s) - f(0)}`,n:`The bracket at 0 gives −f(0).`},
+  {k:'ember',kl:'twice',t:R`\mathcal{L}f'' = s^2F - s f(0) - f'(0)`,n:`The same step on f′.`}
+],{title:'The slides · a slope becomes a multiplication · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'transform',t:R`sY - y_0 = kY - \tfrac{kA}{s}`,n:`Both sides.`},
+  {k:'ember',kl:'collect',t:R`Y(s - k) = y_0 - \tfrac{kA}{s}`,n:`Algebra only.`},
+  {k:'ember',kl:'split',t:R`Y = \tfrac{y_0 - A}{s-k} + \tfrac{A}{s}`,n:`Two table entries.`},
+  {k:'ember',kl:'read back',t:R`\htmlClass{new}{y = A + (y_0 - A)e^{kt}}`,n:`As 24h1 found.`}
+],{title:'The slides · the first model equation again · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

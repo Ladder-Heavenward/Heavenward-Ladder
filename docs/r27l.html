@@ -155,6 +155,7 @@ R = EA,\ \ B = E'^{-1}R' @@ E, E′ are the products of the row-move grids, each
   <p data-pid="1dbd78">The other way round is the row-move technique itself: grids with one lowest form have the answers of that form. Take A with rows (1, 1, 1), (1, 2, 3) and B with rows (2, 3, 4), (0, 1, 2), (1, 0, −1). Both come down to the rows (1, 0, −1), (0, 1, 2), with a row of zeros left over in B. So both have the answers z · (1, −2, 1), and (2, 3, 4) is the first row of A plus the second.</p>
   <p data-pid="9f5f97">With right sides that are not 0, an answer x of Ax = b is an answer (x, −1) of the grid [A | b] with right sides 0. So two systems that each have an answer have the same answers exactly when [A | b] and [B | c] have the same lowest form.</p>
   <p data-pid="e32366">The three row moves are more than are needed. A swap is four of the other two: add row 2 to row 1, take the new row 1 from row 2, add the new row 2 to row 1, and stretch row 2 by −1. The rows (r₁, r₂) become (r₁ + r₂, r₂), then (r₁ + r₂, −r₁), then (r₂, −r₁), then (r₂, r₁).</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · the lowest form from the answers · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -185,6 +186,7 @@ c_1 = \cdots = c_r = 0 @@ so the lead rows are free
   </pre>
   <p data-pid="1455ed">With letters for the right sides the technique says which right sides can be reached. Take A with rows (1, 1), (1, 2), (2, 3). Take row 1 from row 2, twice row 1 from row 3, then the new row 2 from the new row 3. The last row reads 0 0 | b₃ − b₁ − b₂. So Ax = b has an answer exactly when b₃ = b₁ + b₂, and what A reaches is that plane.</p>
   <p data-pid="ea046f">The same work cuts a system to fit a space. To find samenesses whose answers are exactly the mixes of (1, 0, 1) and (0, 1, 1), put the two vectors down as rows and solve for what they lose: z · (−1, −1, 1). The one sameness −x − y + z = 0 has both vectors as answers, and its answers have dimension 3 − 1 = 2 (27c2). So its answers are their mixes and nothing else.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · what the rows build · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -207,6 +209,7 @@ R \to \begin{pmatrix}I & C\\ 0 & 0\end{pmatrix} @@ column swaps bring the r lead
   </pre>
   <p data-pid="c0950f">The number r cannot come out two ways. An undoable Q reaches every list, so AQ reaches what A reaches. An undoable P loses nothing, so it matches what AQ reaches with what PAQ reaches, and matched spaces have one dimension (27d5). And Dᵣ reaches a space of dimension r.</p>
   <p data-pid="022b3e">So if A and B both reach dimension r, then P₁AQ₁ = Dᵣ = P₂BQ₂, and B = P₂⁻¹P₁AQ₁Q₂⁻¹. The grid with rows (1, 2, 3), (2, 4, 6) and the grid with rows (0, 0, 5), (0, 0, 0) each reach a line. Both come to the grid with rows (1, 0, 0), (0, 0, 0). Seen this way a grid has only one number worth keeping. The answers of Ax = b are not kept: the unknowns were changed to x = Qx′ on the way.</p>
+  <section class="slides" id="sl6"><div class="eyebrow">The slides · row and column moves together · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -280,6 +283,25 @@ stepper('#sl3',[
   {k:'ember',kl:'count',t:R`\textstyle\sum (n-k)(n-k+2) + \tfrac{n(n+1)}{2}`,n:`Down the stairs, then back up.`},
   {k:'ember',kl:'so',t:R`\htmlClass{new}{\sim n^3/3}`,n:`Twice the unknowns, eight times the work.`}
 ],{title:'The slides · undo and cost · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'same answers',t:R`Rx = 0,\quad R'x = 0`,n:`The lowest forms of A and B.`},
+  {k:'ember',kl:'read off',t:R`\text{same lead columns, same mixes}`,n:`Both come from the answers alone.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{R = R'}`,n:`Rows of zeros aside.`},
+  {k:'ember',kl:'and',t:R`\text{each row of } B \text{ is a mix of rows of } A`,n:`Through the undoable row-move grids.`}
+],{title:'The slides · the lowest form from the answers · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'row moves',t:R`\text{each new row is a mix of the old, and back}`,n:`The same space.`},
+  {k:'ember',kl:'lead rows',t:R`c_1(\text{lead row } 1) + \cdots + c_r(\text{lead row } r) = 0 \Rightarrow c_i = 0`,n:`Read the column of each lead.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{the lead rows are a basis; dimension } r}`,n:`The same r as the columns reach.`},
+  {k:'plain',kl:'with b',t:R`[A \mid b] \to [R \mid c]`,n:`The same moves.`},
+  {k:'ember',kl:'an answer',t:R`\htmlClass{new}{\text{exactly when } [A \mid b] \text{ gains no lead}}`,n:`No row says 0 = cᵢ with cᵢ not 0.`}
+],{title:'The slides · what the rows build · ← → keys work'});
+stepper('#sl6',[
+  {k:'plain',kl:'on the right',t:R`AE = A \text{ with the column move done}`,n:`Column moves are products too.`},
+  {k:'ember',kl:'rows first',t:R`A \to R,\quad r \text{ leads}`,n:`Lowest terms.`},
+  {k:'ember',kl:'then columns',t:R`R \to \begin{pmatrix}I & C\\ 0 & 0\end{pmatrix} \to \begin{pmatrix}I & 0\\ 0 & 0\end{pmatrix}`,n:`Swap, then clear C.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{PAQ = D_r}`,n:`Only r is left of A.`}
+],{title:'The slides · row and column moves together · ← → keys work'});
 })();
 </script>
 <script src="tray.js"></script>

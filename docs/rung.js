@@ -309,6 +309,9 @@ function brkTex(t){
         const c=s[i];
         if(c==='{'){ const j=close(s,i); if(j<0) return null; cur+=s.slice(i,j+1); i=j+1; prev='ord'; punct=false; continue; }
         if(c===BS){ const m=/^\\(?:[A-Za-z]+|.)/.exec(r); const tk=m?m[0]:c;
+          if(tk===BS+'begin'&&top){ /* a matrix or other block is one unbreakable piece; the line may still break around it */
+            let d=0, j=i, e=-1; const re=/\\(begin|end)\{[a-zA-Z*]+\}/g; re.lastIndex=i; let mm; while((mm=re.exec(s))){ if(mm[1]==='begin') d++; else if(--d===0){ e=mm.index+mm[0].length; break; } }
+            if(e<0) return null; cur+=s.slice(i,e); i=e; prev='ord'; punct=false; continue; }
           if(tk===BS+'begin'||tk===BS+BS) return null;
           if(tk===BS+'allowbreak'){ push(); i+=tk.length; continue; }
           if(tk===BS+'left') lr++; else if(tk===BS+'right') lr--; else if(tk===BS+'{') pd++; else if(tk===BS+'}') pd=Math.max(0,pd-1);
@@ -337,7 +340,26 @@ function brkTex(t){
   }catch(e){ return t; }
 }
 /* fitRow: a row that still cannot fit after breaking (a matrix, a long fraction) is set smaller, down to 62%, instead of scrolling sideways */
-function fitRow(el){ try{ el.style.fontSize=''; const cw=el.clientWidth, sw=el.scrollWidth; if(cw>0&&sw>cw+1) el.style.fontSize=Math.max(62,Math.floor(100*(cw-1)/sw))+'%'; }catch(e){} }
+/* fitting needs a width. A row or display in a part of the page not shown yet has none, a page can change its layout after the
+   first fit, and widths measured before the maths fonts arrive are wrong. So every fitted piece is watched: it is fitted again
+   when its width changes (0 to shown counts) and when fonts finish loading. */
+const fitLive=new Map(); let fitTimer=0;
+const fitWatch=(typeof ResizeObserver==='function')?new ResizeObserver(es=>es.forEach(e=>{ const el=e.target, w=Math.round(e.contentRect.width); if(!el.isConnected){ fitWatch.unobserve(el); fitLive.delete(el); return; } if(w>0&&Math.abs(w-(el._fitW||0))>1){ el._fitW=w; const f=fitLive.get(el); if(f){ try{ f(); }catch(x){} } } })):null;
+function fitKeep(el,f){ const had=fitLive.has(el); fitLive.set(el,f); if(!had&&fitWatch) fitWatch.observe(el); }
+try{ if(document.fonts&&document.fonts.addEventListener) document.fonts.addEventListener('loadingdone',()=>{ clearTimeout(fitTimer); fitTimer=setTimeout(()=>{ const todo=[]; fitLive.forEach((f,el)=>{ if(!el.isConnected){ fitLive.delete(el); if(fitWatch) fitWatch.unobserve(el); return; } const k=el.querySelector('.katex-display')||el; if(k.clientWidth>0&&k.scrollWidth>k.clientWidth+1) todo.push(f); }); todo.forEach(f=>{ try{ f(); }catch(e){} }); },80); }); }catch(e){}
+/* fitRow: a row that still cannot fit after breaking (a matrix, a long fraction) is set smaller, down to 62%, instead of scrolling sideways */
+function fitRow0(el){ let pc=100; el.style.fontSize=''; for(let i=0;i<4;i++){ const w=el.clientWidth, x=el.scrollWidth; if(w===0||x<=w+1||pc<=62) break; pc=Math.max(62,Math.floor(pc*(w-1)/x)); el.style.fontSize=pc+'%'; } }
+function fitRow(el){ try{ fitKeep(el,()=>fitRow0(el)); fitRow0(el); }catch(e){} }
+/* fitDisp: a display line too wide for its box is set again as lines that break (brkTex), centred, and only then made smaller */
+function fitDisp(el,t){ try{ if(!window.katex||!el.querySelector('.katex-display')) return; el._fitT=t; el.classList.remove('texfit'); el.style.fontSize='';
+    const KD={throwOnError:false,strict:false,trust:true};
+    const go=()=>{ if(!el.isConnected||el._fitT!==t) return;
+      if(el.classList.contains('texfit')){ if(el.clientWidth===0) return; el.classList.remove('texfit'); el.style.fontSize=''; katex.render(t,el,Object.assign({displayMode:true},KD)); }
+      const d=el.querySelector('.katex-display'); if(!d||d.clientWidth===0||d.scrollWidth<=d.clientWidth+1) return;
+      katex.render('\\displaystyle '+brkTex(String(t).replace(/^\s*\\displaystyle\s*/,'')).split('\\newline').join('\\newline\\displaystyle'),el,Object.assign({displayMode:false},KD));
+      el.classList.add('texfit'); fitRow0(el); };
+    fitKeep(el,go); go();
+  }catch(e){} }
 (function(){
 'use strict';
 const KO={throwOnError:false,strict:false,trust:true};
@@ -636,7 +658,7 @@ const KO={throwOnError:false,strict:false,trust:true};
    an \htmlClass{c}{...} is cut the same way and after its relations and before its + and −, each piece keeping the class;
    an aligned block whose lines each start with one & becomes plain lines (\newline), each wrapping on its own. */
 function tex(el,t,disp){ if(t==null) t=el.getAttribute('data-tex')||el.getAttribute('data-tex-inline')||el.textContent;
-  if(window.katex){ try{ katex.render(t,el,Object.assign({},KO,{displayMode:!!disp})); return; }catch(e){} } el.textContent=t; }
+  if(window.katex){ try{ katex.render(t,el,Object.assign({},KO,{displayMode:!!disp})); if(disp) fitDisp(el,t); return; }catch(e){} } el.textContent=t; }
 const ROLL=()=>!!window.LadderRoll&&!window.LADDER_DESK; /* embeds: the app rolls decks out; the desk keeps the page view */
 const CS=()=>getComputedStyle(document.documentElement);
 function col(n){ return CS().getPropertyValue(n.startsWith('--')?n:'--'+n).trim(); }
@@ -667,7 +689,7 @@ function renderAll(root){
     /* a proof line renders inline in display style, so a long line breaks at its relations and operators instead of scrolling sideways */
     if(el.matches('.rows .row .m')){ tex(el,'\\displaystyle '+brkTex(el.getAttribute('data-tex')),false); fitRow(el); return; }
     tex(el,el.getAttribute('data-tex'),true); });
-  root.querySelectorAll('[data-tex-inline]').forEach(el=>tex(el,el.getAttribute('data-tex-inline'),false));
+  root.querySelectorAll('[data-tex-inline]').forEach(el=>{ const t=el.getAttribute('data-tex-inline'); tex(el,el.matches('.givens>span')?brkTex(t):t,false); });
   root.querySelectorAll('.brkkey:empty').forEach(el=>el.innerHTML='<span class="ke">ember bar: this page’s trick</span><span class="kt">teal bar: a trick you have passed</span><span class="kp">dotted: a trick further up the ladder</span><span class="kw">red bar: a wrong proof, not allowed</span><span>orange in a line: the move being made · teal in a line: what is carried</span>');
 }
 

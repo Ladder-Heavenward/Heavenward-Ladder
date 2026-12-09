@@ -59,6 +59,7 @@ x_1 = x,\ x_2 = x^{\prime}:\ A = \begin{pmatrix} 0 & 1 \\ -2 & -3 \end{pmatrix} 
 v_1 = (1, -1),\ v_2 = (1, -2) @@ from (A − λ)v = 0
 \htmlClass{new}{\text{every path falls into the origin}} @@ both eigenvalues below 0
   </pre>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · straight-line solutions · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -83,6 +84,7 @@ v_1 = (1, -1),\ v_2 = (1, -2) @@ from (A − λ)v = 0
     <div class="panel"><canvas id="g27b"></canvas><div class="kn"><span class="m">tr</span><input type="range" id="g27t" min="-3" max="3" step="0.1" value="-1"><output id="g27to"></output></div><div class="kn"><span class="m">det</span><input type="range" id="g27d" min="-2" max="3" step="0.1" value="1.5"><output id="g27do"></output></div><div class="cap">Paths of x′ = Ax for A = [0 1; −det tr], which has that trace and determinant. Ember: forward in time; teal: backward. The figure above shows where the point sits on the plane.</div><div class="verdict" id="g27v"></div></div>
   </div>
   </section><!--/gwid 27i2-->
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · two numbers decide · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -100,6 +102,7 @@ u^{\prime} = -w,\ \ w^{\prime} = u @@ more foxes eat rabbits; more rabbits feed 
 \htmlClass{new}{\text{the two rise and fall a quarter turn apart, forever}} @@ foxes peak after rabbits
   </pre>
   <p data-pid="297440"><b>Near a balance, many pairs of quantities follow a straight statement, and its trace and determinant tell whether the balance holds, breaks or swings.</b> Lynx and hare pelts traded at Hudson’s Bay for a century show such swings, about ten years long.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · rabbits and foxes near balance · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -149,6 +152,31 @@ x = e^{At}x_0 \text{ means } e^{a_{ij}t} \text{ entry by entry}\,? @@ &lt;span c
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'one direction',t:R`(e^{\lambda t}v)' = \lambda e^{\lambda t} v = A(e^{\lambda t}v)`,n:`A solution.`},
+  {k:'ember',kl:'sums',t:R`x = c_1e^{\lambda_1 t}v_1 + c_2e^{\lambda_2 t}v_2`,n:`A is straight.`},
+  {k:'ember',kl:'every start',t:R`x(0) = c_1 v_1 + c_2 v_2 \text{ in one way}`,n:`So these are all the solutions.`},
+  {k:'teal',kl:'a case',t:R`x'' + 3x' + 2x = 0:\quad \lambda = -1,\ -2`,n:`As position and velocity.`},
+  {k:'teal',kl:'so',t:R`\htmlClass{new}{\text{every path falls into the origin}}`,n:`Both below 0.`}
+],{title:'The slides · straight-line solutions · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'the equation',t:R`\lambda^2 - (\operatorname{tr} A)\lambda + \det A = 0`,n:`Its two roots.`},
+  {k:'ember',kl:'a saddle',t:R`\det A \lt 0:\quad \lambda_1 \lt 0 \lt \lambda_2`,n:`In along one line, out along the other.`},
+  {k:'ember',kl:'a sink',t:R`\det A \gt 0,\ \operatorname{tr} A \lt 0,\ \operatorname{tr}^2 \ge 4\det`,n:`Every path falls in.`},
+  {k:'ember',kl:'a swirl',t:R`\operatorname{tr}^2 \lt 4\det:\quad \lambda = \alpha \pm i\beta`,n:`In if α is below 0.`}
+],{title:'The slides · two numbers decide · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'departures',t:R`u = \text{rabbits above balance},\ w = \text{foxes above}`,n:`Small.`},
+  {k:'ember',kl:'the statement',t:R`u' = -w,\quad w' = u`,n:`Each drives the other.`},
+  {k:'ember',kl:'two numbers',t:R`\operatorname{tr} = 0,\quad \det = 1`,n:`A swirl that neither grows nor fades.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{a quarter turn apart, forever}}`,n:`Foxes peak after rabbits.`}
+],{title:'The slides · rabbits and foxes near balance · ← → keys work'});
+})();
+</script>
 <!--gwjs 27i2--><script>
 (function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
 const T=()=>+$('g27t').value, D=()=>+$('g27d').value;

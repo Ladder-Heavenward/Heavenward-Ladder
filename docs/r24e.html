@@ -72,6 +72,7 @@ x = c:\ \text{both sides have slope } 0 @@ (x − c)/2 → 0 from the right; 0 f
     <div class="cap">Ink: the solution that rests at 0 until c, then grows like (x − c)²/4. Teal, faint: others with different c. Every one starts at the same place and obeys the same statement.</div>
     <div class="verdict" id="vd"></div>
   </section>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · one start, many futures · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -91,6 +92,7 @@ y = \tfrac{1}{1-x},\ y' = \tfrac{1}{(1-x)^2} = y^2,\ y(0) = 1 @@ the chain techn
 \htmlClass{new}{\text{no solution from } (0, 1) \text{ exists on } [0, 1]} \quad \blacksquare @@ it would have to be continuous at 1, hence bounded near 1
   </pre>
   <p data-pid="b9e8f5">Why did 24d not see this coming? Its h shrank as the rectangle grew: hM ≤ β and hL &lt; 1 with M = (1 + β)² and L = 2(1 + β). Each step forward is shorter than the one before, and the steps add up to less than 1. A tame rate fixes the future only for as long as the solution stays in bounds.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · a solution that runs off · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -138,6 +140,24 @@ y = \tfrac{1}{1-x} \text{ also solves it for } x > 1, \text{ so the solution con
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'the statement',t:R`y' = \sqrt{y},\quad y(0) = 0`,n:`Not tame at 0.`},
+  {k:'ember',kl:'wait, then leave',t:R`y = 0 \text{ for } x \le c,\quad y = \tfrac{(x-c)^2}{4} \text{ after}`,n:`Flat, then a climb.`},
+  {k:'ember',kl:'at the join',t:R`\text{both sides have slope } 0`,n:`It fits there too.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{each } c \ge 0 \text{ gives a solution}}`,n:`Endlessly many from one start.`}
+],{title:'The slides · one start, many futures · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'a solution',t:R`y = \tfrac{1}{1-x},\quad y' = y^2,\quad y(0) = 1`,n:`The chain technique.`},
+  {k:'ember',kl:'the only one',t:R`\text{any solution from } (0, 1) \text{ agrees with it}`,n:`Tame on every rectangle. The drift technique.`},
+  {k:'ember',kl:'it runs off',t:R`\tfrac{1}{1-x} \to \infty \text{ as } x \to 1^-`,n:`The bottom heads to 0.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{no solution from } (0, 1) \text{ lives on } [0, 1]}`,n:`It would be bounded near 1.`}
+],{title:'The slides · a solution that runs off · ← → keys work'});
+})();
+</script>
 <script>
 (function(){
 const {tex,col,stepper,plane}=Rung;

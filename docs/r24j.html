@@ -53,6 +53,7 @@ Y = \dfrac{s+3}{(s+1)(s+2)} = \dfrac{2}{s+1} - \dfrac{1}{s+2} @@ partial fractio
 \htmlClass{new}{y = 2e^{-t} - e^{-2t}} @@ check: y(0) = 1, y′(0) = −2 + 2 = 0
   </pre>
   <p data-pid="4ee5ee">Table-read-back technique: <b>when Y is a ratio of polynomials with the top of lower degree, split it into partial fractions and read each piece from the table.</b> The roots of the bottom, −1 and −2, are the growth rates 24h3 tried; the transform finds them and fits the starts in one pass.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · reading back by pieces · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -71,6 +72,7 @@ y = 1 - e^{-t} @@ read back
 \htmlClass{new}{\text{the level rises to } 1 \text{ litre and rests}} @@ in, 1 a minute; out, the level a minute
   </pre>
   <p data-pid="6716a8">A push that starts at t = 0 costs nothing extra: its transform is one more term on the right. That is why engineers reach for the transform whenever a switch is thrown.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · a push switched on · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -88,6 +90,7 @@ y = 1 - e^{-t} @@ read back
 \sum \dfrac{B_i}{s - a_i} = 0 \text{ for all large } s \Rightarrow \text{every } B_i = 0 @@ multiply by s − aⱼ and let s → aⱼ: Bⱼ = 0
 \htmlClass{new}{\text{the two sums are equal}} \quad \blacksquare @@ so reading back gives the one answer
   </pre>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · one transform, one function · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -105,6 +108,7 @@ s \to 0:\ \int_0^\infty y^{\prime}\,dt = \lim_{t\to\infty} y - y(0) @@ the fade 
 \htmlClass{new}{\text{tank: } sY = \tfrac{1}{s+1} \to 1} @@ the resting litre, with no reading back
   </pre>
   <p data-pid="541f94">Resting-value technique: <b>if y settles to a limit (22’s settling) and y′ has a transform near s = 0, the resting value is the limit of sY(s) as s goes to 0.</b> The condition matters: Y = 1/(s − 1) gives sY → 0, yet eᵗ never rests. Check the roots of the bottom of sY first: all of them below zero, and y settles.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · the far future, read off · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -154,5 +158,34 @@ s \to 0:\ \int_0^\infty y^{\prime}\,dt = \lim_{t\to\infty} y - y(0) @@ the fade 
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'the statement',t:R`y'' + 3y' + 2y = 0,\quad y(0) = 1,\ y'(0) = 0`,n:`Transform with both starts.`},
+  {k:'ember',kl:'algebra',t:R`Y(s^2 + 3s + 2) = s + 3`,n:`Collect Y.`},
+  {k:'ember',kl:'pieces',t:R`Y = \tfrac{2}{s+1} - \tfrac{1}{s+2}`,n:`Partial fractions.`},
+  {k:'ember',kl:'read back',t:R`\htmlClass{new}{y = 2e^{-t} - e^{-2t}}`,n:`Both starts check.`}
+],{title:'The slides · reading back by pieces · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'the tank',t:R`y' + y = 1,\quad y(0) = 0`,n:`In, 1 a minute. Out, the level a minute.`},
+  {k:'ember',kl:'transform',t:R`Y = \tfrac{1}{s(s+1)} = \tfrac1s - \tfrac{1}{s+1}`,n:`Partial fractions.`},
+  {k:'ember',kl:'read back',t:R`\htmlClass{new}{y = 1 - e^{-t}}`,n:`It rises to 1 litre and rests.`}
+],{title:'The slides · a push switched on · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'a sum',t:R`\sum A_i e^{a_i t} \ \text{has transform}\ \sum \tfrac{A_i}{s - a_i}`,n:`The aᵢ all different.`},
+  {k:'ember',kl:'same transform',t:R`\sum \tfrac{B_i}{s - a_i} = 0`,n:`Subtract the two sums.`},
+  {k:'ember',kl:'one at a time',t:R`\text{times } (s - a_j),\ s \to a_j:\quad B_j = 0`,n:`Every one.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{the two sums are equal}}`,n:`Reading back gives one answer.`}
+],{title:'The slides · one transform, one function · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'the slope entry',t:R`\mathcal{L}y' = sY - y(0)`,n:`From 24i3.`},
+  {k:'ember',kl:'let s shrink',t:R`\int_0^\infty y'\,dt = \lim_{t\to\infty} y - y(0)`,n:`The fade becomes 1.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\lim_{t\to\infty} y(t) = \lim_{s \to 0} sY(s)}`,n:`When y settles.`},
+  {k:'teal',kl:'the tank',t:R`sY = \tfrac{1}{s+1} \to 1`,n:`The resting litre, with no reading back.`}
+],{title:'The slides · the far future, read off · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

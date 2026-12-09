@@ -144,6 +144,7 @@ y_{n+1} = y_n - hk\,y_{n+1} \Rightarrow y_{n+1} = \tfrac{1}{1 + hk}\,y_n @@ back
   </pre>
   <p data-pid="77cd30">A statement is <i>stiff</i> when it holds a part that dies fast beside a part that moves slowly. Take y′ = −50(y − cos x) from y(0) = 0. Within a tenth of a unit the solution lies on cos x, nudged a little, and after that it is as gentle as cos x. A step of 0.1 would follow cos x well. But near the solution the statement is y′ ≈ −50y plus a slow part, so the forward walk needs 50h &lt; 2, that is h &lt; 0.04, to stay steady at all. At h = 0.03 its last step before 1 lands at x = 0.99 with 0.5654, against the true 0.5652 there. At h = 0.05 it gives −3325. Backward steps of 0.1 give 0.5563.</p>
   <p data-pid="91b22d">So small steps are not enough, or rather they are enough at a price that can be ruinous. A reaction in a flame can hold a step that dies in a millionth of a second beside one that takes a second. Forward steps would need half a million of them for each second, every one of them forced by a part of the solution that vanished long ago. The backward step costs more per step, since the new value must be solved for, and wins by taking steps sized to what is still happening.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · statements that punish the plain walk · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -239,6 +240,12 @@ stepper('#sl3',[
   {k:'ember',kl:'average',t:R`\htmlClass{new}{y_{n+1} = y_n + \tfrac{h}{2}\big(F(x_n, y_n) + F(x_{n+1}, \tilde y)\big)}`,n:`Average the two slopes.`},
   {k:'ember',kl:'y′ = ky',t:R`1 + u + \tfrac{u^2}{2}`,n:`Matches e^u to degree 2.`}
 ],{title:'The slides · looking ahead · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'forward',t:R`y_{n+1} = (1 - hk)\,y_n`,n:`So yₙ is a power of 1 − hk.`},
+  {k:'ember',kl:'too long a step',t:R`hk \gt 2:\quad |1 - hk| \gt 1`,n:`It passes every ceiling, swapping sign.`},
+  {k:'ember',kl:'backward',t:R`y_{n+1} = \tfrac{1}{1 + hk}\,y_n`,n:`Solve for the new value.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{0 \lt \tfrac{1}{1 + hk} \lt 1 \text{ for every } h}`,n:`Backward steps settle at 0.`}
+],{title:'The slides · statements that punish the plain walk · ← → keys work'});
 })();
 </script>
 <script src="tray.js"></script>
