@@ -73,6 +73,7 @@ x + y = 5,\ x + 5y = 11 \Rightarrow 4y = 6 @@ two lines meet (18c)
 \htmlClass{new}{\text{best corner } (3.5, 1.5),\ E = 9.5} @@ the best-corner technique (18g)
   </pre>
   <p data-pid="09c2f6">Best-corner technique: <b>every whole plan lies in the region, so none earns more than the best corner.</b> No whole plan earns more than 95 dollars. The question is how close a whole plan can come.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · the best corner is not whole · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -92,6 +93,7 @@ x + y = 5,\ x + 5y = 11 \Rightarrow 4y = 6 @@ two lines meet (18c)
   </pre>
   <p data-pid="f8135f"><b>Rounding the best corner can break the limits, and rounding down can leave much behind; the best whole plan can lie away from the corner.</b> Listing every whole plan works for a van. For a hundred trucks it does not: each yes-or-no choice doubles the list.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;\text{corner } (3.5, 1.5) \to (1, 2)\\ &amp;\text{not the nearest whole point}\end{aligned}"></div>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · rounding fails · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -110,6 +112,7 @@ y \ge 2:\ x + 5y \le 11 \Rightarrow x \le 1 @@ the weight limit squeezes
 \htmlClass{new}{(1, 2),\ E = 9 \ge 8} @@ whole, and it beats the other part’s ceiling
   </pre>
   <p data-pid="e27a2b">The part y ≤ 1 has ceiling 8, below the 9 in hand, so nothing there needs looking at again. Split technique: <b>split on a fractional count into its two whole sides, take each part’s best corner as its ceiling, and drop any part whose ceiling is below the best whole plan found.</b></p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · split, and use ceilings · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -128,6 +131,7 @@ y \ge 2:\ x + 5y \le 11 \Rightarrow x \le 1 @@ the weight limit squeezes
 \htmlClass{new}{\text{a good plan early makes more parts drop}} @@ so start from a rounded-down plan
   </pre>
   <p data-pid="a95c00">There is no promise. Some problems force a split after a split down to almost every plan, and no one knows a way that never does. In practice, ceilings close to the truth and a good plan found early drop most of the parts, and the splitting finishes in seconds where the list would take ages.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · why the ceilings save work · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -177,5 +181,32 @@ y \ge 2:\ x + 5y \le 11 \Rightarrow x \le 1 @@ the weight limit squeezes
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'two limits cross',t:R`x + y = 5,\ x + 5y = 11`,n:`Subtract: 4y = 6.`},
+  {k:'ember',kl:'corner',t:R`(3.5,\ 1.5)`,n:`Not whole.`},
+  {k:'ember',kl:'earnings',t:R`\htmlClass{new}{E = 3.5 + 6 = 9.5}`,n:`Against 5 and 8.8 elsewhere.`}
+],{title:'The slides · the best corner is not whole · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'round up',t:R`(4, 2):\ 4 + 2 \gt 5`,n:`Breaks the room limit.`},
+  {k:'ember',kl:'round down',t:R`(3, 1):\ E = 7`,n:`Allowed, but poor.`},
+  {k:'ember',kl:'best whole plan',t:R`\htmlClass{new}{(1, 2):\ E = 9}`,n:`Far from the corner.`}
+],{title:'The slides · rounding fails · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'y at most 1',t:R`(4, 1):\ E = 8`,n:`Whole: a plan in hand.`},
+  {k:'ember',kl:'y at least 2',t:R`x \le 1`,n:`The weight limit squeezes.`},
+  {k:'ember',kl:'its corners',t:R`8,\ 9,\ 8.8`,n:`Best at (1, 2).`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{(1, 2):\ E = 9}`,n:`Whole, and it beats 8.`}
+],{title:'The slides · split, and use ceilings · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'a part’s ceiling',t:R`\lt \text{best in hand}`,n:`No plan inside can win.`},
+  {k:'ember',kl:'so',t:R`\text{drop the part}`,n:`Unlisted.`},
+  {k:'ember',kl:'fifty choices',t:R`\htmlClass{new}{2^{50} \gt 10^{15}}`,n:`Too many to list.`}
+],{title:'The slides · why the ceilings save work · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

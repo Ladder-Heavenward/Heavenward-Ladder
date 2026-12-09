@@ -76,6 +76,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 (n - 1) + (n - 2) + \cdots + 1 + 0 @@ the passes over n, n − 1, …, 1 items, whatever the items are
 = \htmlClass{new}{\tfrac{n(n - 1)}{2}} \quad \blacksquare @@ doubled-sum (4k) with n − 1 in place of n
   </pre>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · selection sort · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -101,6 +102,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \text{a list and its reverse}:\ \text{inv} + \text{inv} = \tfrac{n(n - 1)}{2} @@ each of the n(n − 1)/2 pairs is out of order in exactly one of the two
 \text{average over the } n! \text{ orders} = \htmlClass{new}{\tfrac{n(n - 1)}{4}} \quad \blacksquare @@ the orders split into reversed pairs (arrangements, 4k); each pair averages n(n − 1)/4
   </pre>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · insertion sort · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -126,6 +128,7 @@ n = 1024:\ \ \tfrac{n(n - 1)}{2} = 523{,}776;\ \ M(n) = 9217 @@ about 57 times f
 n = 2^{20} \approx 10^6:\ \ 5.5 \times 10^{11} \text{ against } 2.0 \times 10^7 @@ at 10⁸ comparisons a second, 90 minutes against a fifth of a second
 \tfrac{n\log_2 n}{n(n - 1)/2} = \tfrac{2}{\ln 2}\cdot\tfrac{\ln n}{n - 1} \to 0 @@ log-loses-to-powers with p = 1: no fixed factor makes up the gap
   </pre>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · merge sort · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -207,6 +210,7 @@ n = 1024:\ \ 262\,144 \text{ against } 10\,240 @@ merge wins by 25 times
 \htmlClass{new}{\text{best of both: merge, but sort short runs by insertion}} @@ each wins where the line above says
   </pre>
   <p data-pid="07de9a">Size-choice technique: <b>count each sort’s steps at the size you have; use insertion for short lists and merge for long ones, and a good library does both, merging runs that it first sorts by insertion.</b> Shown in a run: timing both sorts on lists of 1,000, 2,000 and 4,000 numbers, insertion sort’s time multiplies by about 4 each time and merge sort’s by a little over 2, as the counts predict.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · choosing a sort by size · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -319,6 +323,29 @@ stepper('#sl1',[
   {k:'ember',kl:'the cap',t:R`p = 0.95:\ \ S \lt 20`,n:`S(64) ≈ 15.4.`},
   {k:'plain',kl:'outside the plan',t:R`N \text{ processors} \ne N\times`,n:`Unless p = 1.`}
 ],{title:'The slides · cost; selection; selection-count; insertion; insertion-range; inversions; insertion-average; merging; merge-count; how far apart; splitting; speed-up-limit; the cap; moves to watch out for · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'least of m',t:R`m - 1 \text{ comparisons}`,n:`Keep the least so far.`},
+  {k:'ember',kl:'the passes',t:R`(n - 1) + (n - 2) + \cdots + 1`,n:`Whatever the items.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\tfrac{n(n - 1)}{2}}`,n:`Always.`}
+],{title:'The slides · selection sort · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'item i',t:R`1 \text{ to } i - 1 \text{ comparisons}`,n:`It walks left.`},
+  {k:'ember',kl:'in all',t:R`n - 1 \le \text{count} \le \tfrac{n(n-1)}{2}`,n:`Sorted to reversed.`},
+  {k:'ember',kl:'a list and its reverse',t:R`\text{inv} + \text{inv} = \tfrac{n(n-1)}{2}`,n:`Each pair is inverted in one.`},
+  {k:'ember',kl:'on average',t:R`\htmlClass{new}{\tfrac{n(n - 1)}{4}}`,n:`Half the worst.`}
+],{title:'The slides · insertion sort · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'halve and merge',t:R`M(2^{k+1}) \le 2M(2^{k}) + 2^{k+1} - 1`,n:`Two halves, then one merge.`},
+  {k:'ember',kl:'claim',t:R`M(2^{k}) = k2^{k} - 2^{k} + 1`,n:`By induction on k.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{M(n) = n\log_2 n - n + 1}`,n:`For powers of 2.`},
+  {k:'teal',kl:'1024 items',t:R`523{,}776 \text{ against } 9217`,n:`About 57 times fewer.`}
+],{title:'The slides · merge sort · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'8 items',t:R`16 \text{ against } 24`,n:`Insertion wins.`},
+  {k:'ember',kl:'1024 items',t:R`262\,144 \text{ against } 10\,240`,n:`Merge wins.`},
+  {k:'ember',kl:'double n',t:R`4 \times \text{ against a little over } 2 \times`,n:`Why.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{merge, with insertion on short runs}}`,n:`The best of both.`}
+],{title:'The slides · choosing a sort by size · ← → keys work'});
 })();
 </script>
 <script src="tray.js"></script>

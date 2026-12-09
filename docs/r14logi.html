@@ -64,6 +64,7 @@ T(Q) = \tfrac{Kd}{Q} + \tfrac{h}{2}Q \text{ on } (0, \infty) @@ ordering cost a 
 Q_b = \sqrt{\tfrac{2Kd}{h}} = \sqrt{\tfrac{2 \cdot 50 \cdot 20}{0.008}} = \sqrt{250\,000} = 500 @@ equal-parts (14h), with k = Kd and m = h/2
 T(500) = 2 + 2 = \$4 \text{ a day} @@ the two parts equal: an order every 25 days
   </pre>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · the balance · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -88,6 +89,7 @@ T(Q_b) = hQ_b @@ the line above at Q = Q_b
   <tr><th>T/T(Q_b)</th><td>1.25</td><td>1.025</td><td>1</td><td>1.025</td><td>1.083</td><td>1.25</td></tr>
   </table></div>
   <p data-pid="ea21a4">An order half again too big costs about 8% more. Suppose the store guessed K at $100, twice the truth. Its formula then gives √2 Q_b, about 707 bags, and costs ½(√2 + 1/√2) ≈ 1.061 times the least: 6% more for a guess off by a factor of 2. <b>Near the best order, the cost curve is nearly level, so a rough guess of the costs gives nearly the least cost.</b> That is flat-top at work: at Q_b the slope of T is 0, so small misses climb almost nothing.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · what a wrong order costs · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -121,6 +123,7 @@ r = 93:\ \ s = 13 \text{ bags kept back} @@ covers 19 of 20; costs 13 × 0.008 �
   </pre>
   <p data-pid="f15f18"><b>The stock kept back buys a share of the cycles that do not run out, and each extra bag of it buys less than the last.</b> Going from 19 of 20 covered to 20 of 20 here takes 8 more bags, for one cycle in the records.</p>
   <p data-pid="89c589" data-gap="L2">All of this takes the daily sales d as known. It is a guess about days not yet lived. The plainest guess draws the best line through the past sales, as <a href="r13stat.html">13·stat</a> does, and reads it one season ahead. The misses of that line are what the stock kept back is for.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · the stock kept back · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -203,6 +206,7 @@ r = 93:\ \ s = 13 \text{ bags kept back} @@ covers 19 of 20; costs 13 × 0.008 �
 \htmlClass{new}{P(\text{at least } q) = \tfrac{30 - q}{20} \ge \tfrac13 \iff q \le 23.3:\ \text{stock } 23} @@ not the average of 19.5
   </pre>
   <p data-pid="61acb5">One-chance technique: <b>stock one more while the chance it sells is at least its cost over its price;</b> cheap stock and a fat margin mean stocking well above the average day. The same weighing, with the late fare in place of the price, sets an airline’s cheap seats.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · one chance to order · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -220,6 +224,7 @@ r = 93:\ \ s = 13 \text{ bags kept back} @@ covers 19 of 20; costs 13 × 0.008 �
 \htmlClass{new}{\text{order 500: saves about } \$495 \text{ a year}} @@ 12 490 − 11 995
   </pre>
   <p data-pid="7bdd32">Discount technique: <b>for each price, find the balanced order size, raise it to the smallest size that earns that price if it falls short, and add the year’s goods, ordering and holding costs; choose the price and size with the least total.</b> Shown in a store’s books: switching to orders of 500 at the discount price brings the year’s total to $11,995, as computed, against $12,490 before.</p>
+  <section class="slides" id="sl6"><div class="eyebrow">The slides · quantity discounts · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -327,6 +332,34 @@ stepper('#sl1',[
 ],{title:'The slides · the balance; the cost of a wrong order; the table; a wrong guess of K; the lead time; uneven sales; the stock kept back; pooling; moves to watch out for · ← → keys work'});
 function fitRows(){ document.querySelectorAll('.rows .row').forEach(r=>{ const m=r.querySelector('.m'); if(!m) return; r.classList.remove('wide'); if(m.scrollWidth>m.clientWidth+2) r.classList.add('wide'); }); }
 Rung.ready(()=>{ setTimeout(fitRows,0); setTimeout(fitRows,700); }); window.addEventListener('resize',fitRows); if(document.fonts) document.fonts.ready.then(fitRows);
+stepper('#sl2',[
+  {k:'plain',kl:'cost a day',t:R`T(Q) = \tfrac{Kd}{Q} + \tfrac h2 Q`,n:`Ordering plus holding.`},
+  {k:'ember',kl:'best order',t:R`Q_b = \sqrt{\tfrac{2Kd}{h}} = 500`,n:`Equal parts.`},
+  {k:'ember',kl:'cost there',t:R`\htmlClass{new}{T(500) = 2 + 2 = 4}`,n:`Dollars a day.`}
+],{title:'The slides · the balance · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'at the best',t:R`Kd = \tfrac h2 Q_b^{2}`,n:`From Q_b.`},
+  {k:'ember',kl:'rewrite',t:R`T(Q) = \tfrac h2 Q_b\Big(\tfrac{Q_b}{Q} + \tfrac{Q}{Q_b}\Big)`,n:`Put it in.`},
+  {k:'ember',kl:'the ratio',t:R`\htmlClass{new}{\tfrac{T(Q)}{T(Q_b)} = \tfrac12\Big(\tfrac{Q}{Q_b} + \tfrac{Q_b}{Q}\Big)}`,n:`Forgiving near the best.`}
+],{title:'The slides · what a wrong order costs · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'20 past sales',t:R`62 \text{ to } 101`,n:`Four-day sales, sorted.`},
+  {k:'ember',kl:'running total',t:R`F(80) = 11,\ F(93) = 19`,n:`How many were at most r.`},
+  {k:'ember',kl:'cover 19 of 20',t:R`r = 93`,n:`Order when stock reaches 93.`},
+  {k:'ember',kl:'kept back',t:R`\htmlClass{new}{93 - 80 = 13 \text{ bags}}`,n:`About ten cents a day.`}
+],{title:'The slides · the stock kept back · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'the q-th paper',t:R`+2 \text{ or } -1`,n:`Sold or not.`},
+  {k:'ember',kl:'stock it while',t:R`P(\text{sell}) \ge \tfrac13`,n:`The balance.`},
+  {k:'ember',kl:'here',t:R`\tfrac{30 - q}{20} \ge \tfrac13`,n:`So q ≤ 23.3.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{stock } 23}`,n:`Not the average of 19.5.`}
+],{title:'The slides · one chance to order · ← → keys work'});
+stepper('#sl6',[
+  {k:'plain',kl:'at $10',t:R`Q \approx 245`,n:`The balance.`},
+  {k:'ember',kl:'total',t:R`12\,000 + 245 + 245 = 12\,490`,n:`Goods, orders, holding.`},
+  {k:'ember',kl:'$9.50 from 500',t:R`11\,400 + 120 + 475 = 11\,995`,n:`Pushed up to the break.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{order } 500}`,n:`Saves about $495 a year.`}
+],{title:'The slides · quantity discounts · ← → keys work'});
 })();
 </script>
 <script src="tray.js"></script>

@@ -55,6 +55,7 @@ n = 128:\ (2^{128})! \text{ shuffles} @@ a real block
   </pre>
   <p data-pid="6e45e8">A key cannot list its shuffle: the list for 128-bit blocks would be longer than the world could store. The cipher must build the shuffle from small steps that the key steers.</p>
 <div class="eqline c6" data-tex="\text{key} \mapsto \text{a shuffle of } \{0, 1\}^n"></div>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · a key picks a shuffle · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -79,6 +80,7 @@ R\prime \oplus f(L\prime) = L \oplus f(R) \oplus f(R) = L @@ adding twice gives 
     <tr><th>toy, with f(r) = r² + 2, last two bits</th><td>01, 11</td><td>11</td><td>11, 10</td></tr>
     <tr><th>undo</th><td>11, 10</td><td>f(11) = 11</td><td>01, 11</td></tr>
   </table></div>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · a round that undoes itself · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -97,6 +99,7 @@ E^{-1} = \rho_1^{-1} \rho_2^{-1} \cdots \rho_r^{-1} @@ the undress-in-reverse te
 \htmlClass{new}{\text{undo: the same rounds, keys in reverse order}} @@ one machine does both jobs
   </pre>
   <p data-pid="06d61f">Stack technique: <b>the rounds compose to a shuffle, and it is undone by the same kind of rounds with the key pieces taken in reverse order.</b> The cipher of 1977 that guarded banks for twenty years ran 16 such rounds on 64-bit blocks.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · rounds stacked · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -115,6 +118,7 @@ E^{-1} = \rho_1^{-1} \rho_2^{-1} \cdots \rho_r^{-1} @@ the undress-in-reverse te
 \htmlClass{new}{\text{a good } f \text{ turns one bit into about half the bits}} @@ and more rounds give f more turns
   </pre>
   <p data-pid="637b70"><b>Rounds are stacked until changing any one bit of the input or the key changes about half the output bits, by no pattern a stranger could follow.</b> Short cuts in a cipher are found by tracking a change through too few rounds; designers add rounds well past the best such track known.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · every bit must reach every bit · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -133,6 +137,7 @@ p_i = E^{-1}(c_i) \oplus c_{i-1} @@ adding twice gives back
 \htmlClass{new}{p_i = p_j \not\Rightarrow c_i = c_j} @@ equal blocks no longer look equal
   </pre>
   <p data-pid="9cb619"><b>A good shuffle is not yet a good cipher: how the blocks are fed to it decides what leaks.</b> With a fresh v each time, even the same message sent twice looks different.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · the same block twice · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -182,5 +187,39 @@ E^{-1} = \rho_r^{-1} \cdots \rho_1^{-1}\,? @@ &lt;span class="vd vd-s"&gt;out of
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'a toy block',t:R`2^{4} = 16 \text{ blocks}`,n:`Four bits.`},
+  {k:'ember',kl:'shuffles',t:R`16! \approx 2.1 \times 10^{13}`,n:`Every order.`},
+  {k:'ember',kl:'a real block',t:R`(2^{128})!`,n:`Shuffles.`},
+  {k:'ember',kl:'a key picks',t:R`\htmlClass{new}{2^{128} \text{ of them}}`,n:`A tiny share.`}
+],{title:'The slides · a key picks a shuffle · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'the round',t:R`(L', R') = (R,\ L \oplus f(R))`,n:`Swap and add.`},
+  {k:'ember',kl:'carried across',t:R`R = L'`,n:`Known.`},
+  {k:'ember',kl:'add again',t:R`R' \oplus f(L') = L`,n:`Adding twice gives back.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{(L, R) = (R' \oplus f(L'),\ L')}`,n:`Undone, for any f.`}
+],{title:'The slides · a round that undoes itself · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'the cipher',t:R`E = \rho_r \cdots \rho_2 \rho_1`,n:`Shuffle after shuffle.`},
+  {k:'ember',kl:'undone',t:R`E^{-1} = \rho_1^{-1} \rho_2^{-1} \cdots \rho_r^{-1}`,n:`In reverse.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{same rounds, keys reversed}}`,n:`One machine does both.`}
+],{title:'The slides · rounds stacked · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'round 1',t:R`(R,\ L \oplus f(R))`,n:`The left knows only R.`},
+  {k:'ember',kl:'round 2',t:R`(L \oplus f(R),\ R \oplus f(\ldots))`,n:`Each half knows both.`},
+  {k:'ember',kl:'change one bit',t:R`\htmlClass{new}{\text{about half the bits change}}`,n:`With a good f and enough rounds.`}
+],{title:'The slides · every bit must reach every bit · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'first block',t:R`c_1 = E(p_1 \oplus v)`,n:`v fresh and random.`},
+  {k:'ember',kl:'the rest',t:R`c_i = E(p_i \oplus c_{i-1})`,n:`Add the last block first.`},
+  {k:'ember',kl:'undo',t:R`p_i = E^{-1}(c_i) \oplus c_{i-1}`,n:`Adding twice gives back.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{p_i = p_j \not\Rightarrow c_i = c_j}`,n:`Equal blocks no longer look equal.`}
+],{title:'The slides · the same block twice · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

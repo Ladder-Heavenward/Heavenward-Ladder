@@ -54,6 +54,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\text{each sliver adds speed } u \text{ times the share of the mass it is}} @@ later slivers count more: m is smaller
   </pre>
   <p data-pid="5291be">From here on, on this page, the <i>mass ratio</i> is the full mass m₀ over the empty mass m₁, and Δv the speed the burn adds.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · throwing mass backward · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -78,6 +79,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
     <div class="panel"><canvas id="g17v"></canvas><div class="kn"><span class="m">Δv/u</span><input type="range" id="g17x" min="0" max="4" step="0.05" value="1"><output id="g17xo"></output></div><div class="cap">Ember: m₀/m₁ = e^(Δv/u). The bar along the top is the full rocket; its ember part is the fuel.</div><div class="verdict" id="g17d"></div></div>
   </div>
   </section><!--/gwid 17phys22-->
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · adding up the slivers · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -95,6 +97,7 @@ u \approx 3.0 \text{ km/s} @@ kerosene burnt in oxygen
 \htmlClass{new}{\text{empty mass } \tfrac{1}{23} \approx 4\% \text{ of the full}} @@ tanks, engines and payload together
   </pre>
   <p data-pid="1af05d"><b>To reach orbit on kerosene, 96 parts in 100 of the rocket at lift-off must be propellant.</b> The tanks, engines and payload must fit in the other four, and tanks alone tend to weigh more than that.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · the price of orbit · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -113,6 +116,7 @@ R_1 R_2 = 23:\ R_1 = R_2 = \sqrt{23} \approx 4.8 @@ two modest ratios
 \htmlClass{new}{\text{stages turn one impossible ratio into a product of possible ones}} @@ nearly every orbital rocket stages
   </pre>
   <p data-pid="8a24f6"><b>Because the logs of the stages’ ratios add, a ratio no single tank could reach is the product of ratios each stage can.</b> Tsiolkovsky called the stages a rocket train.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · dropping empty tanks · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -130,6 +134,7 @@ e^{9.4/4.4} = e^{2.14} \approx 8.5 @@ against 23 for kerosene
 \htmlClass{new}{\text{the ratio falls exponentially as } u \text{ rises}} @@ u sits under the exponent
   </pre>
   <p data-pid="efe3d4"><b>Since the mass ratio is e to the Δv over u, a faster exhaust saves far more than a lighter rocket.</b> Hydrogen is bulky and must be kept at 20 degrees above absolute zero, so engineers trade u against tank size; ion engines carry probes across the solar system on a few hundred kilograms of gas.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · faster exhaust · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -165,6 +170,7 @@ u = 4\,400 \text{ m/s}:\ \approx 450 \text{ s} @@ hydrogen and oxygen
 \htmlClass{new}{\text{the measure enters as a power: a little more saves a lot of tank}} @@ the speed is in the power of e
   </pre>
   <p data-pid="0d5ce0">Engine-measure technique: <b>an engine’s exhaust speed over g, in seconds, is its measure, and it enters the rocket equation in the power, so each gain in it shrinks the fuel share sharply.</b> Shown in flight: a stage’s measured speed gain matches u ln(m₀/m₁) from its burnt propellant and its exhaust speed, once losses to gravity and air are added back.</p>
+  <section class="slides" id="sl6"><div class="eyebrow">The slides · the engine's own measure · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -196,6 +202,45 @@ u = 4\,400 \text{ m/s}:\ \approx 450 \text{ s} @@ hydrogen and oxygen
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'a sliver',t:R`\delta \text{ at speed } u`,n:`Thrown back.`},
+  {k:'ember',kl:'momentum',t:R`(m - \delta)\,\delta v \approx \delta \cdot u`,n:`Before equals after.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\delta v \approx u \cdot \tfrac{\delta}{m}}`,n:`Speed times its share of the mass.`}
+],{title:'The slides · throwing mass backward · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'add',t:R`\Delta v \to u \textstyle\int_{m_1}^{m_0} \tfrac{dm}{m}`,n:`Strips under 1/m.`},
+  {k:'ember',kl:'the area',t:R`\ln m_0 - \ln m_1`,n:`The log.`},
+  {k:'ember',kl:'so',t:R`\Delta v = u \ln\tfrac{m_0}{m_1}`,n:`The rocket equation.`},
+  {k:'ember',kl:'backwards',t:R`\htmlClass{new}{\tfrac{m_0}{m_1} = e^{\Delta v / u}}`,n:`Undo the log.`}
+],{title:'The slides · adding up the slivers · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'needed',t:R`\Delta v \approx 9.4 \text{ km/s}`,n:`To low orbit.`},
+  {k:'plain',kl:'exhaust',t:R`u \approx 3.0 \text{ km/s}`,n:`Kerosene and oxygen.`},
+  {k:'ember',kl:'ratio',t:R`e^{9.4/3.0} \approx 23`,n:`Full over empty.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\tfrac{1}{23} \approx 4\%}`,n:`Tanks, engines and payload together.`}
+],{title:'The slides · the price of orbit · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'two stages',t:R`\Delta v = u \ln R_1 + u \ln R_2`,n:`Each its own ratio.`},
+  {k:'ember',kl:'logs add',t:R`\Delta v = u \ln(R_1 R_2)`,n:`A product.`},
+  {k:'ember',kl:'for 23',t:R`R_1 = R_2 = \sqrt{23} \approx 4.8`,n:`Two modest ratios.`},
+  {k:'ember',kl:'each leaves',t:R`\htmlClass{new}{\tfrac{1}{4.8} \approx 21\%}`,n:`Buildable.`}
+],{title:'The slides · dropping empty tanks · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'hydrogen and oxygen',t:R`u \approx 4.4 \text{ km/s}`,n:`Lighter exhaust.`},
+  {k:'ember',kl:'ratio',t:R`e^{9.4/4.4} \approx 8.5`,n:`Against 23.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{the ratio falls fast as } u \text{ rises}}`,n:`u sits under the exponent.`}
+],{title:'The slides · faster exhaust · ← → keys work'});
+stepper('#sl6',[
+  {k:'plain',kl:'kerosene',t:R`\tfrac{3\,000}{9.81} \approx 306 \text{ s}`,n:`Exhaust speed over g.`},
+  {k:'plain',kl:'hydrogen',t:R`\tfrac{4\,400}{9.81} \approx 450 \text{ s}`,n:`The same way.`},
+  {k:'ember',kl:'for orbit',t:R`\htmlClass{new}{23 \text{ against } 8.5}`,n:`A little more saves a lot of tank.`}
+],{title:'The slides · the engine’s own measure · ← → keys work'});
+})();
+</script>
 <!--gwjs 17phys22--><script>
 (function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
 const P=plane($('g17v'),{x:[-0.45,4.1],y:[-5,70],grid:10,aspect:0.7,labels:false,draw:P=>{ P.axes(); const x=+$('g17x').value, r=Math.exp(x), fu=1-1/r;

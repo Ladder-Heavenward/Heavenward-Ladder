@@ -72,6 +72,7 @@ D = 30:\ 42 + 0.2 \cdot (-12) = 39.6 @@ a week below pulls it down
   </pre>
   <p data-pid="7a78e3">The rule rearranges as F<sub>new</sub> = aD + (1 − a)F: a mix of this week’s sales and the old forecast. With a = 1 it is last week alone; with a near 0 it barely moves.</p>
 <div class="eqline c6" data-tex="F_{\text{new}} = a D + (1 - a) F"></div>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · nudge the forecast · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -91,6 +92,7 @@ F_{t+1} = aD_t + (1 - a)F_t @@ the rule
 \htmlClass{new}{\text{the weights, with } (1 - a)^n \text{ on the old forecast, add to } 1} @@ a true average of the past
   </pre>
   <p data-pid="47165d">Smoothing technique: <b>the nudged forecast is an average of every past week, with the weight on each week falling by the factor 1 − a as it ages.</b> Since (1 − a)<sup>n</sup> heads to 0 (15i), the first forecast fades away.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · weights that fall by a ratio · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -110,6 +112,7 @@ a = 0.2:\ k = 0.693/0.223 \approx 3.1 @@ about three weeks
 \htmlClass{new}{a = 0.5:\ k = 1} @@ one week
   </pre>
   <p data-pid="44a5d4">Choosing a is choosing how long the past counts. <b>A large a follows a real change quickly and jumps with every odd week; a small a stays calm and is slow to see a change.</b> Shops try several and keep the one whose misses were smallest on old weeks.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · how long a week counts · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -129,6 +132,7 @@ D_t - F_t = g/a @@ the miss, every week
   </pre>
   <p data-pid="3e75ea">The rule averages the past, and on a rise the past is lower. <b>On a steady rise the nudged forecast trails by g/a every week.</b> The fix keeps a second number, the rise per week, nudged toward each new week’s rise in the same way, and adds it to the forecast.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;\text{level: nudged toward sales}\\ &amp;\text{rise: nudged toward the change in level}\\ &amp;\text{forecast} = \text{level} + \text{rise}\end{aligned}"></div>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · when sales keep rising · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -164,6 +168,7 @@ k = \ln 2 / \ln(1 - a)\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/
 \htmlClass{new}{a = 0.3:\ 51\% \text{ in 2 weeks},\ 76\% \text{ in 4}} @@ the lag
   </pre>
   <p data-pid="74a07f">Error-check technique: <b>track the mean error for bias and the mean size of error for accuracy; choose the nudge size that gives the smallest errors on past weeks, knowing that a nudge a closes the share 1 − (1 − a)ᵏ of a jump in k weeks.</b> Shown in a shop’s records: when sales jumped and stayed up, a forecast with nudge 0.3 had covered about half the jump after two weeks and three quarters after four, as the ratio said.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · error, bias, nudge size · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -195,5 +200,41 @@ k = \ln 2 / \ln(1 - a)\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'the nudge',t:R`F_{\text{new}} = F + a\,(D - F)`,n:`A share of the miss.`},
+  {k:'ember',kl:'a week of 50',t:R`40 + 0.2 \cdot 10 = 42`,n:`Pulled up.`},
+  {k:'ember',kl:'a week of 30',t:R`42 + 0.2 \cdot (-12) = 39.6`,n:`Pulled down.`},
+  {k:'ember',kl:'a week of 45',t:R`\htmlClass{new}{39.6 + 0.2 \cdot 5.4 = 40.68}`,n:`One stored number.`}
+],{title:'The slides · nudge the forecast · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'one step',t:R`F_{t+1} = aD_t + (1 - a)F_t`,n:`The nudge, regrouped.`},
+  {k:'ember',kl:'again',t:R`aD_t + a(1 - a)D_{t-1} + (1 - a)^{2} F_{t-1}`,n:`Unfold once.`},
+  {k:'ember',kl:'the weights',t:R`a,\ a(1 - a),\ a(1 - a)^{2},\ \ldots`,n:`Falling by a ratio.`},
+  {k:'ember',kl:'their sum',t:R`\htmlClass{new}{1 - (1 - a)^{n}}`,n:`With the old forecast's share, 1.`}
+],{title:'The slides · weights that fall by a ratio · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'weight halved',t:R`(1 - a)^{k} = \tfrac12`,n:`After k weeks.`},
+  {k:'ember',kl:'logs',t:R`k = \tfrac{\ln 2}{-\ln(1 - a)}`,n:`Log of a power.`},
+  {k:'ember',kl:'at 0.2',t:R`k \approx \tfrac{0.693}{0.223} \approx 3.1`,n:`About three weeks.`},
+  {k:'ember',kl:'at 0.5',t:R`\htmlClass{new}{k = 1}`,n:`One week.`}
+],{title:'The slides · how long a week counts · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'each week',t:R`F_{t+1} - F_t = a\,(D_t - F_t)`,n:`The nudge.`},
+  {k:'ember',kl:'sales rise by g',t:R`g = a\,(D_t - F_t)`,n:`The forecast must too.`},
+  {k:'ember',kl:'the miss',t:R`D_t - F_t = g/a`,n:`Every week.`},
+  {k:'ember',kl:'g = 2, a = 0.2',t:R`\htmlClass{new}{\text{always } 10 \text{ short}}`,n:`The forecast trails a rise.`}
+],{title:'The slides · when sales keep rising · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'errors',t:R`4,\ -2,\ 7,\ 3,\ 8`,n:`Mean 4: biased low.`},
+  {k:'ember',kl:'mean size',t:R`\tfrac{4 + 2 + 7 + 3 + 8}{5} = 4.8`,n:`Sizes averaged.`},
+  {k:'ember',kl:'after a jump',t:R`1 - (1 - a)^{k}`,n:`Share of the gap closed.`},
+  {k:'ember',kl:'at 0.3',t:R`\htmlClass{new}{51\% \text{ in 2 weeks},\ 76\% \text{ in 4}}`,n:`The lag.`}
+],{title:'The slides · error, bias, nudge size · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

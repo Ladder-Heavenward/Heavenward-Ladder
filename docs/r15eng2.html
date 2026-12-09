@@ -67,6 +67,7 @@ s\prime(u) = h \text{ during the rise, } 0 \text{ before and after} @@ the speed
 \htmlClass{new}{\text{acceleration at the joint: without bound}} @@ a hammer blow
   </pre>
   <p data-pid="5db2be">A jump in speed means the valve is struck: in an instant, it goes from still to moving. A real engine with this cam would hammer its valves and wear them out within hours.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · speed and acceleration as slopes · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -91,6 +92,7 @@ s\prime(u):\ 0 \to 2h \to 0 @@ continuous, no blow
     <div class="panel"><canvas id="w15v"></canvas><div class="kn"><span class="m">ramp</span><input type="range" id="w15w" min="0" max="0.2" step="0.01" value="0"><output id="w15wo"></output></div><div class="cap">Teal: the lift s, from 0 to h, across the rise. Ember: the acceleration s″, drawn at one eighth size. The knob spreads each change of acceleration over a ramp of that share of the turn; gold marks a jump.</div><div class="verdict" id="w15d"></div></div>
   </div>
   </section><!--/gwid 15eng23-->
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · a jump in acceleration is a knock · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -109,6 +111,7 @@ s\prime(u):\ 0 \to 2h \to 0 @@ continuous, no blow
 \htmlClass{new}{\text{lift at } u = 1:\ h} @@ the acceleration was chosen right
   </pre>
   <p data-pid="bfbc3a">Area-built profile technique: <b>choose the valve’s acceleration over the rise, add up the area under it to get the speed, and the area under the speed to get the lift; the cam’s shape is then cut to that lift.</b> The acceleration must have total area 0 (the valve ends still) and give lift h. Engineers design cams this way because acceleration is what the valve spring must control.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · lift from a chosen acceleration · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -133,6 +136,7 @@ s\prime\prime(u) = 60h\,u(1 - u)(1 - 2u) @@ acceleration: 0 at both ends
     <tr><th>smooth polynomial</th><td>about 1.88h</td><td>about 5.8h</td><td>none</td></tr>
   </table></div>
   <p data-pid="1b4118"><b>The smooth rise asks for a higher peak acceleration than the steady one, but never changes it in an instant, so the valve and spring never ring.</b> A test engineer running such a cam on a rig at high speed, with a laser tracking the valve, sees the valve follow the cam’s lift exactly, with no bounce at the seat.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · a lift with no jumps · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -182,6 +186,33 @@ s\prime\prime(u) = 60h\,u(1-u)\,? @@ &lt;span class="vd vd-c"&gt;outside the col
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'speed',t:R`s'(u) = h \text{ in the rise, } 0 \text{ outside}`,n:`A jump at the joint.`},
+  {k:'ember',kl:'a jump',t:R`\text{no slope there}`,n:`A joint.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{acceleration without bound}}`,n:`A hammer blow.`}
+],{title:'The slides · speed and acceleration as slopes · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'acceleration',t:R`+4h \text{ then } -4h`,n:`Chosen to end at h.`},
+  {k:'ember',kl:'speed',t:R`0 \to 2h \to 0`,n:`Continuous: no blow.`},
+  {k:'ember',kl:'but',t:R`\htmlClass{new}{\text{jumps of } 4h,\ 8h,\ 4h}`,n:`Each one a knock.`}
+],{title:'The slides · a jump in acceleration is a knock · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'speed at a half',t:R`4h \cdot \tfrac12 = 2h`,n:`A rectangle's area.`},
+  {k:'ember',kl:'lift at a half',t:R`\tfrac12 \cdot \tfrac12 \cdot 2h = \tfrac h2`,n:`A triangle's area.`},
+  {k:'ember',kl:'second half',t:R`\tfrac h2 \text{ more}`,n:`The mirror image.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{s(1) = h}`,n:`The acceleration was chosen right.`}
+],{title:'The slides · lift from a chosen acceleration · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'lift',t:R`s(u) = h\,(10u^{3} - 15u^{4} + 6u^{5})`,n:`From 0 to h.`},
+  {k:'ember',kl:'speed',t:R`s'(u) = 30h\,u^{2}(1 - u)^{2}`,n:`0 at both ends.`},
+  {k:'ember',kl:'acceleration',t:R`\htmlClass{new}{s''(u) = 60h\,u(1 - u)(1 - 2u)}`,n:`0 at both ends: no knock.`}
+],{title:'The slides · a lift with no jumps · ← → keys work'});
+})();
+</script>
 <!--gwjs 15eng23--><script>
 (function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
 const N=400;

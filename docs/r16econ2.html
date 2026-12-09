@@ -75,6 +75,7 @@ v < r < b:\ \text{a high bid wins and pays } r > v @@ overbidding can only cost
 \htmlClass{new}{b = v \text{ is never worse than any other bid}} @@ whatever Mike does
   </pre>
   <p data-pid="616cb9">Second-price technique: <b>when the winner pays the other’s bid, bidding your own worth is never worse than any other bid, whatever the others do.</b> Your bid decides only whether you win, never what you pay.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · second price: bid your worth · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -95,6 +96,7 @@ G\prime(b) = 2v - 4b @@ slopes of a sum (13)
   </pre>
   <p data-pid="c7e431">Mike’s half was a guess, and the answer is half again, so the pair is stuck in 7·econ’s sense: each bid is best against the other. First-price technique: <b>when the winner pays their own bid, each bidder shades below their worth; with two bidders and worths spread evenly, by half.</b></p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;\text{second price: bid } v\\ &amp;\text{first price: bid } v/2\end{aligned}"></div>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · first price: bid less · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -118,6 +120,7 @@ G\prime(b) = 2v - 4b @@ slopes of a sum (13)
 \htmlClass{new}{\tfrac12 \cdot \tfrac23 = \tfrac13} @@ the first-price average
   </pre>
   <p data-pid="46ef85">Equal-average technique: <b>with these bidders, the first-price rule and the second-price rule bring the seller the same average price, 1/3.</b> One rule asks for the truth and charges the second bid; the other charges the winner’s own bid, which the winner has shaded by just enough.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · which auction pays Evita more · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -135,6 +138,7 @@ G\prime(b) = 2v - 4b @@ slopes of a sum (13)
 \htmlClass{new}{\text{the winner pays } 12 \text{ for } 10} @@ winning picks the guess that was too high
   </pre>
   <p data-pid="948643">Winning is news: it says every other bidder guessed lower. <b>When the thing is worth the same to all and each only guesses it, bid below your guess, and further below when there are more bidders.</b> With more guessers, the highest guess lies further above the truth.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · the winner guessed too high · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -170,6 +174,7 @@ r = \tfrac12:\ \tfrac14 + \tfrac14 \cdot \tfrac23 = \tfrac{5}{12} @@ r = ½ put 
 \htmlClass{new}{\tfrac{5}{12} > \tfrac13 \text{ although one sale in four fails}} @@ 5/12 against 4/12
   </pre>
   <p data-pid="ed043d">Reserve technique: <b>a reserve trades the chance of no sale against a higher price when only one bidder is keen; with worths spread evenly up to 1, a reserve of ½ is best, whatever the number of bidders.</b> Shown in a run: a hundred thousand simulated sales between two bidders take on average 0.333 with no reserve and 0.417 with a reserve of ½, as the areas predict.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · a reserve price · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -201,5 +206,40 @@ r = \tfrac12:\ \tfrac14 + \tfrac14 \cdot \tfrac23 = \tfrac{5}{12} @@ r = ½ put 
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'rival below both',t:R`\text{win, pay } r`,n:`Either bid.`},
+  {k:'plain',kl:'rival above both',t:R`\text{lose}`,n:`Either bid.`},
+  {k:'ember',kl:'shaded, rival between',t:R`\text{lose } v - r \gt 0`,n:`Shading can only cost.`},
+  {k:'ember',kl:'raised, rival between',t:R`\text{pay } r \gt v`,n:`Overbidding can only cost.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{b = v}`,n:`Never worse than any other bid.`}
+],{title:'The slides · second price: bid your worth · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'chance of winning',t:R`2b`,n:`Mike bids half his worth.`},
+  {k:'ember',kl:'average gain',t:R`G(b) = (v - b) \cdot 2b`,n:`Gain times chance.`},
+  {k:'ember',kl:'flat',t:R`2v - 4b = 0`,n:`At the top.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{b = \tfrac v2}`,n:`Half his worth too.`}
+],{title:'The slides · first price: bid less · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'second price pays',t:R`\min(v, w)`,n:`The lower worth.`},
+  {k:'ember',kl:'its average',t:R`\textstyle\int_0^1 \big(v - \tfrac{v^{2}}{2}\big)\,dv = \tfrac13`,n:`Split the area at w = v.`},
+  {k:'plain',kl:'first price pays',t:R`\tfrac12 \max(v, w)`,n:`Half the higher worth.`},
+  {k:'ember',kl:'its average',t:R`\htmlClass{new}{\tfrac12 \cdot \tfrac23 = \tfrac13}`,n:`The same.`}
+],{title:'The slides · which auction pays Evita more · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'guesses',t:R`8,\ 10,\ 12`,n:`Right on average: 10.`},
+  {k:'ember',kl:'the winner',t:R`12`,n:`The highest guess.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{pays } 12 \text{ for } 10}`,n:`Winning picks the guess that was too high.`}
+],{title:'The slides · the winner guessed too high · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'no reserve',t:R`\tfrac13`,n:`The average lower worth.`},
+  {k:'ember',kl:'reserve a half',t:R`\tfrac14 + \tfrac14 \cdot \tfrac23 = \tfrac{5}{12}`,n:`One above, or both.`},
+  {k:'ember',kl:'compare',t:R`\htmlClass{new}{\tfrac{5}{12} \gt \tfrac{4}{12}}`,n:`Though one sale in four fails.`}
+],{title:'The slides · a reserve price · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>
