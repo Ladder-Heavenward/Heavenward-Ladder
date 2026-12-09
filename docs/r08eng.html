@@ -85,6 +85,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <div class="eqline c6" data-tex="\begin{aligned}&amp;h \in 20.0105 \pm 0.0105,\ s \in 19.9865 \pm 0.0065\\ &amp;h - s \in 0.024 \pm 0.017\end{aligned}"></div>
   <p data-pid="08d65e">So every good shaft fits every good hole, with between 7 and 41 μm to spare. Written about the middle, the hole is 20.0105 ± 0.0105, the shaft 19.9865 ± 0.0065, and the clearance 0.024 ± 0.017. The clearance's tolerance is the sum of the other two. That is no accident.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · a hole and a shaft · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -109,6 +110,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="3dfef4">By induction on the number of parts, the same is true for any number of them. A chain of parts set end to end, or packed on one shaft, has a length whose tolerance is the sum of all theirs. This is the <b>stack-up</b>. Five spacers of 10.00 ± 0.05 mm make a stack of 50.00 ± 0.25 mm.</p>
   <div class="eqline c6" data-tex="\begin{aligned}&amp;\text{all at } 10.05 \Rightarrow 50.25\text{: the bound is reached}\end{aligned}"></div>
   <p data-pid="bfa053">Is the sum too careful? No: it is reached. If every spacer is 10.05 mm, the stack is 50.25 mm. So no smaller number can be promised for every set of good parts. <b>The worst case of a stack is the sum of the tolerances, and good parts can reach it.</b> A designer who needs the stack within ±0.1 mm must make each spacer within ±0.02 mm, or use fewer parts.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · tolerances add · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -197,6 +199,7 @@ d - e = -0.0095 \lt 0 @@ no reading has a negative distance
 \htmlClass{new}{\text{go gauge } 20.000 \text{ must enter, no-go gauge } 20.021 \text{ must not}} @@ the two inequalities, checked in two seconds
   </pre>
   <p data-pid="207ea3">Fit technique: <b>the least gap is the smallest hole less the largest shaft, and the most gap the largest hole less the smallest shaft; both above zero is a free fit, both below a tight one, and between them the fit is left to chance.</b> Shown in a workshop: twenty shafts measured with a micrometer read between 19.981 and 19.992, every one between its limits, and each slides into every hole that took the go gauge and refused the no-go.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · fits and two gauges · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -292,6 +295,24 @@ stepper('#sl1',[
 ],{title:'The slides · n ± d; the fit; tolerances-add; the stack-up; the worst case reached; the guard band; measure twice; moves to watch out for · ← → keys work'});
 function fitRows(){ document.querySelectorAll('.rows .row').forEach(r=>{ const m=r.querySelector('.m'); if(!m) return; r.classList.remove('wide'); if(m.scrollWidth>m.clientWidth+2) r.classList.add('wide'); }); }
 Rung.ready(()=>{ setTimeout(fitRows,0); setTimeout(fitRows,700); }); window.addEventListener('resize',fitRows); if(document.fonts) document.fonts.ready.then(fitRows);
+stepper('#sl2',[
+  {k:'plain',kl:'hole',t:R`20.000 \le h \le 20.021`,n:`The drawing.`},
+  {k:'plain',kl:'shaft',t:R`19.980 \le s \le 19.993`,n:`The drawing.`},
+  {k:'ember',kl:'negate',t:R`-19.993 \le -s \le -19.980`,n:`The order turns about.`},
+  {k:'ember',kl:'add',t:R`\htmlClass{new}{0.007 \le h - s \le 0.041}`,n:`Always a gap.`}
+],{title:'The slides · a hole and a shaft · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'given',t:R`|x - p| \le d,\ |y - q| \le e`,n:`Two parts.`},
+  {k:'ember',kl:'regroup',t:R`(x + y) - (p + q) = (x - p) + (y - q)`,n:`On ℝ.`},
+  {k:'ember',kl:'triangle',t:R`\le |x - p| + |y - q|`,n:`Sizes.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{|(x + y) - (p + q)| \le d + e}`,n:`The same for a difference.`}
+],{title:'The slides · tolerances add · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'least gap',t:R`20.000 - 19.993 = 0.007`,n:`Smallest hole, largest shaft.`},
+  {k:'plain',kl:'most gap',t:R`20.021 - 19.980 = 0.041`,n:`The reverse.`},
+  {k:'ember',kl:'least above 0',t:R`\text{always free}`,n:`A clearance fit.`},
+  {k:'ember',kl:'gauges',t:R`\htmlClass{new}{20.000 \text{ enters},\ 20.021 \text{ does not}}`,n:`Two inequalities, checked by hand.`}
+],{title:'The slides · fits and two gauges · ← → keys work'});
 })();
 </script>
 <script src="tray.js"></script>

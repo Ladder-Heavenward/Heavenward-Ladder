@@ -75,6 +75,7 @@ B \land C \land D:\ 3 + 2 + 1 = 6 @@ passes
 \htmlClass{new}{\text{passes} \;\Leftrightarrow\; (A \land B) \lor (A \land C) \lor (B \land C \land D)} @@ an or of ands, as in rung 1
   </pre>
   <p data-pid="f182b1">The statement has a column (1e): 16 rows, one per group, with 1 where the motion passes. Seven rows have a 1: AB, AC, BCD, ABC, ABD, ACD and ABCD.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · the passing statement · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -94,6 +95,7 @@ B \land C \land D:\ 3 + 2 + 1 = 6 @@ passes
 \htmlClass{new}{\text{flip } D:\ 4 + 3 = 7} @@ still passes: D is not
   </pre>
 <div class="eqline c6" data-tex="\text{pivotal: } \text{passes}(\ldots, X = \text{T}, \ldots) \land \lnot\,\text{passes}(\ldots, X = \text{F}, \ldots)"></div>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · the pivots in A, B, D · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -121,6 +123,7 @@ A:\ 5,\quad B:\ 3,\quad C:\ 3,\quad D:\ 1 @@ from the table
 \htmlClass{new}{\text{power: } A\ \tfrac{5}{12},\ B\ \tfrac{3}{12},\ C\ \tfrac{3}{12},\ D\ \tfrac{1}{12}} @@ a ratio of counts (5j)
   </pre>
   <p data-pid="e7e761">Pivot-count technique: <b>a bloc’s power is the number of passing groups in which it is pivotal, over all the pivotal places of all the blocs.</b> Votes go 4, 3, 2, 1; power goes 5, 3, 3, 1. C, with 2 votes, has exactly the power of B, with 3: swap B for C in any group, and the group passes or fails just as before.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · power as a share · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -139,6 +142,7 @@ A:\ 5,\quad B:\ 3,\quad C:\ 3,\quad D:\ 1 @@ from the table
 \htmlClass{new}{\text{power: } A\ \tfrac{1}{2},\ B\ \tfrac{1}{2},\ C\ 0,\ D\ 0} @@ three votes between them, and no say
   </pre>
   <p data-pid="e6d238"><b>A bloc whose letter does not appear in the passing statement, once it is written as an or of the smallest passing groups, has no power, whatever its votes.</b> A committee’s secretary can find such a bloc in minutes by writing the passing statement out, and a committee setting its votes can check every bloc this way before it adopts them.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · votes and no power · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -188,5 +192,34 @@ A:\ 5,\quad B:\ 3,\quad C:\ 3,\quad D:\ 1 @@ from the table
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'A and B',t:R`4 + 3 = 7`,n:`Passes.`},
+  {k:'plain',kl:'A and C',t:R`4 + 2 = 6`,n:`Passes.`},
+  {k:'plain',kl:'B, C and D',t:R`3 + 2 + 1 = 6`,n:`Passes.`},
+  {k:'ember',kl:'passes when',t:R`\htmlClass{new}{(A \land B) \lor (A \land C) \lor (B \land C \land D)}`,n:`An or of ands.`}
+],{title:'The slides · the passing statement · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'the group',t:R`4 + 3 + 1 = 8`,n:`Passes.`},
+  {k:'ember',kl:'flip A',t:R`3 + 1 = 4`,n:`Fails: A is pivotal.`},
+  {k:'ember',kl:'flip B',t:R`4 + 1 = 5`,n:`Fails: B is pivotal.`},
+  {k:'ember',kl:'flip D',t:R`\htmlClass{new}{4 + 3 = 7}`,n:`Still passes: D is not.`}
+],{title:'The slides · the pivots in A, B, D · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'pivotal places',t:R`A\ 5,\ \ B\ 3,\ \ C\ 3,\ \ D\ 1`,n:`From the table.`},
+  {k:'ember',kl:'all of them',t:R`5 + 3 + 3 + 1 = 12`,n:`The whole.`},
+  {k:'ember',kl:'power',t:R`\htmlClass{new}{\tfrac{5}{12},\ \tfrac{3}{12},\ \tfrac{3}{12},\ \tfrac{1}{12}}`,n:`A ratio of counts.`}
+],{title:'The slides · power as a share · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'passes when',t:R`A \land B`,n:`Every passing group holds both.`},
+  {k:'ember',kl:'flip C',t:R`A \land B \text{ still true}`,n:`C never flips it.`},
+  {k:'ember',kl:'flip D',t:R`A \land B \text{ still true}`,n:`Nor does D.`},
+  {k:'ember',kl:'power',t:R`\htmlClass{new}{A\ \tfrac12,\ \ B\ \tfrac12,\ \ C\ 0,\ \ D\ 0}`,n:`Three votes, no say.`}
+],{title:'The slides · votes and no power · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

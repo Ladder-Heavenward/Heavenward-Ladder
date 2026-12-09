@@ -67,6 +67,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{R : C = M : N} @@ if the catch is a fair sample of the lake (6·stat)
   </pre>
   <p data-pid="06ea49">The second catch is a sample of the lake. If every fish was equally likely to be caught, marked or not, the sample’s share of marked fish is right on average, as 6·stat showed for a fair sample.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · two shares · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -90,6 +91,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
     <div class="panel"><div class="chips" id="w7bc"></div><canvas id="w7bv"></canvas><div class="kn"><span class="m">C</span><input type="range" id="w7bC" min="20" max="300" step="10" value="80"><output id="w7bCo"></output></div><div class="cap">A made-up lake of 800 trout, 100 of them marked and mixed in evenly. Each survey nets C and counts the marked, R. Bars: the estimates 100 × C ÷ R so far, in steps of 100. Gold line: the true 800.</div><div class="verdict" id="w7bd"></div></div>
   </div>
   </section><!--/gwid 7bio3-->
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · the size of the lake · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -127,6 +129,7 @@ R = 10:\ \dfrac{101 \cdot 81}{11} - 1 \approx 743 @@ close to 800 when R is not 
 \htmlClass{new}{R = 0:\ \dfrac{101 \cdot 81}{1} - 1 = 8\,180} @@ a number, but one the catch cannot vouch for
   </pre>
   <p data-pid="36110c"><b>When R is 0, the honest result is “bigger than this catch can tell”, not a number.</b> A lake of about M × C fish, here 8,000, would often give a net of 80 with no marked fish in it, so R = 0 does not even say the lake is bigger than that. Jean’s fix in the field is a bigger second catch, which makes R = 0 unlikely if the lake is the size she thinks.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · the corrected count · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -176,6 +179,27 @@ R = 0,\ \text{so } N = 0\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'the catch',t:R`R : C = 10 : 80`,n:`Marked among those caught.`},
+  {k:'plain',kl:'the lake',t:R`M : N = 100 : N`,n:`Marked among all.`},
+  {k:'ember',kl:'if the catch is fair',t:R`\htmlClass{new}{R : C = M : N}`,n:`The shares agree.`}
+],{title:'The slides · two shares · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'the proportion',t:R`\tfrac{10}{80} = \tfrac{100}{N}`,n:`From 7bio2.`},
+  {k:'ember',kl:'cross-multiply',t:R`10 \cdot N = 100 \cdot 80`,n:`Clear the bottoms.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{N = \tfrac{100 \cdot 80}{10} = 800}`,n:`About 800 trout.`}
+],{title:'The slides · the size of the lake · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'the correction',t:R`\tfrac{(M + 1)(C + 1)}{R + 1} - 1`,n:`One added to each.`},
+  {k:'ember',kl:'ten back',t:R`\tfrac{101 \cdot 81}{11} - 1 \approx 743`,n:`Close to 800.`},
+  {k:'ember',kl:'none back',t:R`\htmlClass{new}{\tfrac{101 \cdot 81}{1} - 1 = 8\,180}`,n:`A number the catch cannot vouch for.`}
+],{title:'The slides · the corrected count · ← → keys work'});
+})();
+</script>
 <!--gwjs 7bio3--><script>
 (function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
 const rng=s=>{ s=s>>>0; return ()=>{ s=(s*1664525+1013904223)>>>0; return (s+0.5)/4294967296; }; };

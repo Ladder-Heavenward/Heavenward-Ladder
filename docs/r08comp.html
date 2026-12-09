@@ -95,6 +95,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <div class="eqline c6" data-tex="\begin{aligned}&amp;\tfrac{1}{10} = 1.1001\,1001\,1001\ldots_2 \cdot 2^{-4}\end{aligned}"></div>
   <p data-pid="bfce8f">So in scientific form in twos, one tenth is 1.1001 1001 1001…₂ · 2⁻⁴, and the block 1001 never stops. A machine with any fixed count of bits must stop it somewhere.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · one tenth in twos · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -141,6 +142,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="ae6c66">st(0.1) is exact as a fraction: 3602879701896397/2⁵⁵. It is also the kept number of every real within half a gap of it. Which one the program meant is lost. The half-gap technique says how wide the loss can be. Be rigorous about that width, and the dot stops mattering.</p>
     <p class="bait" data-pid="4dd733">A billing program in Olympia adds three charges of 10, 20 and 30 cents, written in dollars, and compares the total with 60 cents. It reports a mismatch. Did anyone pay the wrong amount?</p>
   </aside>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · the kept number and its gap · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -174,6 +176,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="54691c">The 5-bit machine shows the same thing large enough to see. st(0.1) = 26/256 and st(0.2) = 26/128, both kept high. Their sum is 78/256 = 0.3046875. Between ¼ and ½ the gap is 1/64, and 0.3046875 is exactly halfway between 19/64 and 20/64. The tie goes to 20/64 = 0.3125. But st(0.3) = 19/64 = 0.296875. Again the two roads end one gap apart.</p>
   <div class="eqline c6" data-tex="\begin{aligned}&amp;10 \times \mathrm{st}(0.1) \to 0.9999999999999999\\ &amp;n \text{ additions: } n \text{ half-gaps}\end{aligned}"></div>
   <p data-pid="ca6c47">Errors pile up with the number of steps. Add st(0.1) to itself ten times on the 53-bit machine, keeping after each addition, and the result prints as 0.9999999999999999, one gap below 1. On the 5-bit machine the same ten additions end at 31/32. The bound grows with each step: n additions, each adding a half-gap of its own.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · how gaps add · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -194,6 +197,7 @@ c_3 \le x \lt c_3 + 0.001 @@ the digit technique (8·cb5): each cut-off loses be
   </pre>
   <div class="eqline c6" data-tex="\begin{aligned}&amp;\text{cut-offs: every loss one way}\\ &amp;10^6 \times 0.0005 \approx \text{several hundred points}\end{aligned}"></div>
   <p data-pid="bdb208"><b>Losses that all point one way add up; they never cancel.</b> Over some twenty months and well over a million updates, an average loss near 0.0005 a time is several hundred points. Rounding to the nearest would have pointed the moves both ways. How far moves that point both ways cancel is a question about chance, for the statistics rungs. Cutting off made it no question at all.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · the index that lost half · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -279,6 +283,7 @@ c_3 \le x \lt c_3 + 0.001 @@ the digit technique (8·cb5): each cut-off loses be
 \htmlClass{new}{0.1 \text{ added a million times} = 100000.00000133288} @@ the rounding errors all lean one way
   </pre>
   <p data-pid="a92dc8">Small-first technique: <b>when adding many numbers, add the small ones first, or carry the bits each addition drops into the next; never trust a long running total to every place.</b> Shown in a run: a loop adding 0.1 a million times prints 100000.00000133288, exactly the total predicted by rounding at each step, and a sum that carries the dropped bits prints 100000.0.</p>
+  <section class="slides" id="sl6"><div class="eyebrow">The slides · small numbers first · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -297,6 +302,7 @@ c_3 \le x \lt c_3 + 0.001 @@ the digit technique (8·cb5): each cut-off loses be
 \htmlClass{new}{127 + 1:\ 01111111 + 00000001 = 10000000 = -128} @@ two positives, a negative result
   </pre>
   <p data-pid="c51c54">Flip-and-add technique: <b>to make −x in a fixed count of bits, flip every bit of x and add one; the same adder then subtracts. Overflow has happened exactly when two numbers of the same sign add to a result of the other sign.</b> Shown on a chip: an eight-bit adder given 127 and 1 shows 10000000, which the chip reads as −128, and its overflow light comes on.</p>
+  <section class="slides" id="sl7"><div class="eyebrow">The slides · negatives in eight switches · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -423,6 +429,44 @@ stepper('#sl1',[
 
 function fitRows(){ document.querySelectorAll('.rows .row').forEach(r=>{ const m=r.querySelector('.m'); if(!m) return; r.classList.remove('wide'); if(m.scrollWidth>m.clientWidth+2) r.classList.add('wide'); }); }
 Rung.ready(()=>{ setTimeout(fitRows,0); setTimeout(fitRows,700); }); window.addEventListener('resize',fitRows); if(document.fonts) document.fonts.ready.then(fitRows);
+stepper('#sl2',[
+  {k:'plain',kl:'suppose',t:R`\tfrac{m}{2^{k}} = \tfrac{1}{10}`,n:`For contradiction.`},
+  {k:'ember',kl:'clear',t:R`10\,m = 2^{k}`,n:`So 5 divides a power of 2.`},
+  {k:'ember',kl:'then',t:R`5 \mid 2,\ \bot`,n:`5 is prime.`},
+  {k:'teal',kl:'doubling',t:R`1 \to 2 \to 4 \to 8 \to 6 \to 2`,n:`Remainders on 10 come round.`},
+  {k:'teal',kl:'so',t:R`\htmlClass{new}{\tfrac{1}{10} = 0.0\overline{0011}_2}`,n:`It never ends.`}
+],{title:'The slides · one tenth in twos · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'where',t:R`\tfrac{1}{16} \le \tfrac{1}{10} \lt \tfrac18`,n:`The gap there is 1/256.`},
+  {k:'ember',kl:'between',t:R`\tfrac{25}{256} \lt \tfrac{25.6}{256} \lt \tfrac{26}{256}`,n:`Two kept numbers.`},
+  {k:'ember',kl:'kept',t:R`\tfrac{26}{256} = 0.1015625`,n:`The nearer.`},
+  {k:'teal',kl:'in general',t:R`|\mathrm{st}(x) - x| \le \tfrac{g}{2}`,n:`Half a gap at most.`},
+  {k:'teal',kl:'so',t:R`\htmlClass{new}{|\mathrm{st}(x) - x| \le 2^{-s}\,x}`,n:`A fixed share of x.`}
+],{title:'The slides · the kept number and its gap · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'three errors',t:R`\mathrm{st}(w),\ \mathrm{st}(p),\ \mathrm{st}(q)`,n:`The sum and its two parts.`},
+  {k:'ember',kl:'each',t:R`\le u\,|w|,\ u\,|p|,\ u\,|q|`,n:`Half a gap.`},
+  {k:'ember',kl:'together',t:R`\htmlClass{new}{\le (2 + u)\,u\,(|p| + |q|)}`,n:`Triangle, twice.`},
+  {k:'teal',kl:'0.1 plus 0.2',t:R`0.30000000000000004`,n:`Both errors upward, then a tie.`},
+  {k:'teal',kl:'0.3 kept',t:R`0.29999999999999998`,n:`One gap below.`}
+],{title:'The slides · how gaps add · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'each cut-off',t:R`0 \le \text{loss} \lt 0.001`,n:`Always downward.`},
+  {k:'ember',kl:'after N',t:R`0 \le \text{loss} \lt 0.001\,N`,n:`Losses of one sign add.`},
+  {k:'ember',kl:'rounded instead',t:R`\pm 0.0005`,n:`Either way, so they cancel.`},
+  {k:'ember',kl:'the index',t:R`\htmlClass{new}{524.811 \text{ shown},\ 1098.892 \text{ true}}`,n:`With no trade to blame.`}
+],{title:'The slides · the index that lost half · ← → keys work'});
+stepper('#sl6',[
+  {k:'plain',kl:'one at a time',t:R`1 + 10^{-16} = 1`,n:`Inside the gap around 1.`},
+  {k:'ember',kl:'ten of them',t:R`1 + 10^{-16} + \cdots = 1`,n:`Each one lost.`},
+  {k:'ember',kl:'small first',t:R`\htmlClass{new}{(10 \cdot 10^{-16}) + 1 = 1.000000000000001}`,n:`Kept.`}
+],{title:'The slides · small numbers first · ← → keys work'});
+stepper('#sl7',[
+  {k:'plain',kl:'3',t:R`00000011`,n:`In twos.`},
+  {k:'ember',kl:'flip, add 1',t:R`11111101 = -3`,n:`Its negative.`},
+  {k:'ember',kl:'5 + (−3)',t:R`1\,00000010 \to 2`,n:`The carry is dropped.`},
+  {k:'ember',kl:'overflow',t:R`\htmlClass{new}{01111111 + 1 = 10000000 = -128}`,n:`Two positives, a negative result.`}
+],{title:'The slides · negatives in eight switches · ← → keys work'});
 })();
 </script>
 <script src="tray.js"></script>

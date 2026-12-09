@@ -70,6 +70,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 g(\text{THE}) = \htmlClass{new}{\text{ZIT}} @@ letter by letter
 g^{-1}(\text{ZIT}) = \htmlClass{keep}{\text{THE}} @@ there-and-back: read the table from right to left (9d's swapped pairs)
   </pre>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · a key is a bijection · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -89,6 +90,7 @@ g^{-1}(\text{ZIT}) = \htmlClass{keep}{\text{THE}} @@ there-and-back: read the ta
   </pre>
   <div class="eqline c6" data-tex="\begin{aligned}&amp;\text{shift by } k:\ x \mapsto (x + k) \bmod 26;\quad 26 \text{ shifts}\end{aligned}"></div>
   <p data-pid="19eece">The shifts of 4·crypt are among these keys. With letters as 0 to 25, the shift by k sends x to the remainder of x + k on division by 26. There are 26 shifts, counting the shift by 0, which hides nothing. A shift by j after a shift by k is the shift by the remainder of j + k (4·crypt's shifts-add), and the shift by 26 − k undoes the shift by k (its key-back). So 26 of the 26! keys are shifts, and a shift is fixed by where it sends one letter. A general key is fixed only by where it sends 25 letters; the 26th has one place left.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · counting the keys · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -111,6 +113,7 @@ f_c(g(x)) = \htmlClass{keep}{f_m(x)} \quad \blacksquare @@ one set of places, on
   </pre>
   <div class="eqline c6" data-tex="\begin{aligned}&amp;f_c(g(x)) = f_m(x)\\ &amp;\text{the tallies move, unchanged}\end{aligned}"></div>
   <p data-pid="7f6bc1">The key moves every tally to a new letter. It cannot change the tallies themselves: the cipher text's list of tallies, put in order, is the plain text's. A bar chart of the cipher text is the plain text's bar chart with its labels shuffled. Whoever knows the plain text's chart can put the labels back.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · the tallies travel · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -310,6 +313,21 @@ stepper('#sl1',[
 
 function fitRows(){ document.querySelectorAll('.rows .row').forEach(r=>{ const m=r.querySelector('.m'); if(!m) return; r.classList.remove('wide'); if(m.scrollWidth>m.clientWidth+2) r.classList.add('wide'); }); }
 Rung.ready(()=>{ setTimeout(fitRows,0); setTimeout(fitRows,700); }); window.addEventListener('resize',fitRows); if(document.fonts) document.fonts.ready.then(fitRows);
+stepper('#sl2',[
+  {k:'plain',kl:'the key',t:R`g:\ \text{A} \mapsto \text{Q},\ \text{B} \mapsto \text{W},\ \ldots`,n:`One letter for each.`},
+  {k:'ember',kl:'lock',t:R`g(\text{THE}) = \text{ZIT}`,n:`Letter by letter.`},
+  {k:'ember',kl:'unlock',t:R`\htmlClass{new}{g^{-1}(\text{ZIT}) = \text{THE}}`,n:`Read the table backwards.`}
+],{title:'The slides · a key is a bijection · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'keys',t:R`26! = 26 \cdot 25 \cdots 1`,n:`Orders of the alphabet.`},
+  {k:'ember',kl:'about',t:R`4.03 \times 10^{26}`,n:`Three figures.`},
+  {k:'ember',kl:'at a billion a second',t:R`\htmlClass{new}{1.3 \times 10^{10} \text{ years}}`,n:`Too many to try.`}
+],{title:'The slides · counting the keys · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'the cipher',t:R`c_i = g(m_i)`,n:`Letter by letter.`},
+  {k:'ember',kl:'one-to-one',t:R`c_i = g(x) \iff m_i = x`,n:`The same places.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{f_c(g(x)) = f_m(x)}`,n:`The tally goes with the letter.`}
+],{title:'The slides · the tallies travel · ← → keys work'});
 })();
 </script>
 <script src="tray.js"></script>

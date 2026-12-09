@@ -76,6 +76,7 @@ r(\text{id}) = s(\text{id}) \Rightarrow r = s @@ id is a key: the map is one-to-
   </pre>
   <p data-pid="461f64">Street is not a key: Claire’s row and Joy’s row both give Fernwood, so the street map sends two rows to one value and cannot run backwards. <b>A key is a column you can run backwards: one value, one row.</b></p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;\text{street}(r_1) = \text{street}(r_3),\ r_1 \ne r_3\\ &amp;\text{so street is not a key}\end{aligned}"></div>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · a key picks out one row · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -95,6 +96,7 @@ r \mapsto r \text{ restricted to } \{\text{name}\} @@ keep one column: 9d’s re
   </pre>
   <p data-pid="e6b09e">Restricting can make two rows equal. Ask “which streets have customers?” and Claire’s row and Joy’s both restrict to Fernwood. As a set, the answer lists Fernwood once. <b>An answer is a set too, so cutting columns can merge rows.</b></p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;\text{streets} = \{\text{Fernwood}, \text{Hill Road}\}\\ &amp;3 \text{ rows in, } 2 \text{ out}\end{aligned}"></div>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · asking a table a question · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -122,6 +124,7 @@ r \mapsto r \text{ restricted to } \{\text{name}\} @@ keep one column: 9d’s re
   </pre>
   <p data-pid="300d29">The customer column of the orders is a function from orders to ids, and id runs backwards to rows. Composed (9b), they send each order to its customer’s row, and then to the street: <b>following a key from one table into another is composing functions.</b></p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;\text{order} \xrightarrow{\ \text{customer}\ } \text{id} \xrightarrow{\ \text{id}^{-1}\ } \text{row} \xrightarrow{\ \text{street}\ } \text{street}\end{aligned}"></div>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · joining two tables · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -170,6 +173,7 @@ r \mapsto r \text{ restricted to } \{\text{name}\} @@ keep one column: 9d’s re
 \htmlClass{new}{\text{a billion rows: } 2^{30} > 10^9,\ \text{only } 30 \text{ looks}} @@ ten more looks for a thousand times the rows
   </pre>
   <p data-pid="a826c0">Halving-index technique: <b>keep the keys in order and look at the middle one each time; the count of looks is how many doublings it takes to pass the number of rows.</b> Real tables keep a hundred or so keys at each step, so three steps reach a million rows. Shown in a run: a store’s order table of a million rows, searched by order number through its index, finds the one order in 20 looks, where reading row by row took half a million on average.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · an index halves the search · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -201,5 +205,34 @@ r \mapsto r \text{ restricted to } \{\text{name}\} @@ keep one column: 9d’s re
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'the column',t:R`r \mapsto r(\text{id})`,n:`Rows to values.`},
+  {k:'ember',kl:'a key',t:R`r(\text{id}) = s(\text{id}) \Rightarrow r = s`,n:`One-to-one.`},
+  {k:'ember',kl:'onto its values',t:R`\text{restrict}`,n:`Then it runs backwards.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{id}^{-1}(23) = \text{Randy's row}}`,n:`One row.`}
+],{title:'The slides · a key picks out one row · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'sift',t:R`r(\text{street}) = \text{Fernwood}`,n:`Which rows?`},
+  {k:'ember',kl:'rows',t:R`\{r_1, r_3\}`,n:`Claire's and Joy's.`},
+  {k:'ember',kl:'keep one column',t:R`r \mapsto r(\text{name})`,n:`A restriction.`},
+  {k:'ember',kl:'answer',t:R`\htmlClass{new}{\{\text{Claire}, \text{Joy}\}}`,n:`The names.`}
+],{title:'The slides · asking a table a question · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'all pairs',t:R`3 \cdot 3 = 9`,n:`Orders with customers.`},
+  {k:'ember',kl:'the join',t:R`o(\text{customer}) = r(\text{id})`,n:`3 of the 9.`},
+  {k:'ember',kl:'sift again',t:R`\text{Fernwood, Friday}`,n:`Street and day.`},
+  {k:'ember',kl:'answer',t:R`\htmlClass{new}{\text{order } 501}`,n:`Claire's lemon cake.`}
+],{title:'The slides · joining two tables · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'each look',t:R`\text{halves what is left}`,n:`The middle row.`},
+  {k:'ember',kl:'a million rows',t:R`2^{20} \ge 1\,000\,000`,n:`At most 20 looks.`},
+  {k:'ember',kl:'a billion',t:R`\htmlClass{new}{2^{30} \gt 10^{9}}`,n:`Only 30 looks.`}
+],{title:'The slides · an index halves the search · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

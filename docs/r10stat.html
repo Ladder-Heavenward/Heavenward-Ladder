@@ -61,6 +61,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <p data-pid="e62f33">Right on average, and yet a single sample can land at 2.5 or 9.5. The six worst samples are the ones with both households from the same place.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;\Diamond(\text{both in town}): \text{ 3 of the 15 pairs}\\ &amp;\text{mean } 6,\ \text{spread} \approx 1.97\end{aligned}"></div>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · every sample of two · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -81,6 +82,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="778312">Sorted-pick technique: <b>when the groups differ from each other and are alike inside, picking from every group keeps the sample right on average and shrinks its spread.</b> The 6 worst samples were removed by the design, not by luck. A pair from one place is no longer possible.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;\lnot\Diamond(\text{both in town})\\ &amp;\text{spread } 1.97 \to 0.58\end{aligned}"></div>
   <p data-pid="a2d77c">The groups must be made before anyone is asked, from something known about every household in advance, such as where it is. Sorting by the answers would be 6stat5’s mistake again.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · sort first, then pick · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -101,6 +103,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <p data-pid="8ab942">Weights technique: <b>with groups of different sizes, weight each group’s mean by the group’s share of the whole, and the result is right on average.</b> Without the weights, a small group counts as much as a large one.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;\textstyle\sum_g \frac{N_g}{N} \cdot \bar x_g\\ &amp;N_g \text{ in group } g,\ N \text{ in all}\end{aligned}"></div>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · groups need weights · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -120,6 +123,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <p data-pid="499162">Two households on the same street are alike, so asking the second tells the baker little the first did not. <b>Picking whole groups that are alike inside spreads the answer more than picking the same number of people one by one.</b> Sorted picks want groups alike inside; whole-group picks want groups as mixed as the whole.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;\text{one by one: } 1.97\\ &amp;\text{one from each group: } 0.58\\ &amp;\text{one whole street: } 2.86\end{aligned}"></div>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · picking whole streets · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -169,5 +173,34 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'the 15 means',t:R`9 + 27 + 54 = 90`,n:`Added in three groups.`},
+  {k:'ember',kl:'their mean',t:R`90 / 15 = 6`,n:`Right on average.`},
+  {k:'ember',kl:'squared misses',t:R`27.5 + 27.5 + 3 = 58`,n:`From 6.`},
+  {k:'ember',kl:'spread',t:R`\htmlClass{new}{\sqrt{58/15} \approx 1.97}`,n:`Of a sample's mean.`}
+],{title:'The slides · every sample of two · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'the 9 means',t:R`5,\ 5.5,\ 5.5,\ 6,\ 6,\ 6,\ 6.5,\ 6.5,\ 7`,n:`One from each group.`},
+  {k:'ember',kl:'their mean',t:R`54 / 9 = 6`,n:`Still right on average.`},
+  {k:'ember',kl:'squared misses',t:R`1 + 4 \cdot 0.25 + 1 = 3`,n:`From 6.`},
+  {k:'ember',kl:'spread',t:R`\htmlClass{new}{\sqrt{3/9} \approx 0.58}`,n:`A third of the fair pick's.`}
+],{title:'The slides · sort first, then pick · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'weights',t:R`\tfrac46 \text{ town},\ \tfrac26 \text{ farm}`,n:`Each group's share.`},
+  {k:'ember',kl:'on average',t:R`\tfrac46 \cdot 3 + \tfrac26 \cdot 9`,n:`Each pick is right in its group.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{2 + 3 = 5}`,n:`The true mean.`}
+],{title:'The slides · groups need weights · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'street means',t:R`2.5,\ 6,\ 9.5`,n:`Equally likely.`},
+  {k:'ember',kl:'their mean',t:R`18 / 3 = 6`,n:`Right on average.`},
+  {k:'ember',kl:'squared misses',t:R`12.25 + 0 + 12.25 = 24.5`,n:`From 6.`},
+  {k:'ember',kl:'spread',t:R`\htmlClass{new}{\sqrt{24.5/3} \approx 2.86}`,n:`More than the fair pick's 1.97.`}
+],{title:'The slides · picking whole streets · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

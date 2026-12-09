@@ -54,6 +54,7 @@ r = \tfrac{404}{400} = 1.01 @@ both lines
 \htmlClass{new}{\text{hit share, line 2: } \tfrac{21}{40} = 0.525} @@ same ratio, fewer hits
   </pre>
   <p data-pid="2e80cc">The ratio alone does not settle the hit share: how much the output wanders from shift to shift matters too, as 8·stat’s spread would say.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · output against quota · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -72,6 +73,7 @@ r \text{ large}:\ h(r) \text{ above any share short of } 1 @@ far above, almost 
 \htmlClass{new}{h(1/r) = 1 - h(r)} @@ below quota by a ratio mirrors above by it
   </pre>
   <p data-pid="e9dc2f">The last line says a line averaging 400/1.05 parts misses as often as a line averaging 400 × 1.05 hits: the function treats “times 1.05” and “divided by 1.05” as mirror images.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · hit share from the ratio · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -90,6 +92,7 @@ h(1/r) = \dfrac{r^{-k}}{r^{-k} + 1} = \dfrac{1}{1 + r^k} = 1 - h(r) @@ multiply 
 \htmlClass{new}{\text{line 1, } k = 20:\ \dfrac{1.01^{20}}{1.01^{20} + 1} \approx \dfrac{1.22}{2.22} \approx 0.55} @@ fits its 22 of 40
   </pre>
   <p data-pid="6dbfbc">Output-ratio technique: <b>a line’s share of shifts meeting quota is close to rᵏ/(rᵏ + 1), where r is average output over quota and k is fitted from the line’s past months.</b> The same shape was first used in sport, to predict a team’s share of wins from its points scored over points allowed. Here it is carried over to a factory, where it does the same job.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · the ratio technique · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -125,6 +128,7 @@ h(1/r) = \dfrac{r^{-k}}{r^{-k} + 1} = \dfrac{1}{1 + r^k} = 1 - h(r) @@ multiply 
 \htmlClass{new}{\text{big } k \text{: a steep step at } r = 1;\ \text{small } k \text{: a gentle slope}} @@ k sets the steepness
   </pre>
   <p data-pid="e442ba"><b>For a steady line, a few percent more output turns many missed quotas into met ones; for an unsteady line, it is better to cut the scatter first.</b> A plant engineer comparing two lines with the same ratio fits k to each from a year of shift records and spends the improvement budget where k is small.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · steady and unsteady lines · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -174,5 +178,33 @@ h(r) = r^k\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; r�
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'both lines',t:R`r = \tfrac{404}{400} = 1.01`,n:`The same ratio.`},
+  {k:'ember',kl:'line 1',t:R`\tfrac{22}{40} = 0.55`,n:`Hits over chances.`},
+  {k:'ember',kl:'line 2',t:R`\htmlClass{new}{\tfrac{21}{40} = 0.525}`,n:`Same ratio, fewer hits.`}
+],{title:'The slides · output against quota · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'at quota',t:R`h(1) = \tfrac12`,n:`Half the shifts above.`},
+  {k:'ember',kl:'far below',t:R`h(r) \text{ near } 0`,n:`Almost no hits.`},
+  {k:'ember',kl:'far above',t:R`h(r) \text{ near } 1`,n:`Almost all.`},
+  {k:'ember',kl:'mirror',t:R`\htmlClass{new}{h(1/r) = 1 - h(r)}`,n:`Below by a ratio mirrors above.`}
+],{title:'The slides · hit share from the ratio · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'the fit',t:R`h(r) = \tfrac{r^{k}}{r^{k} + 1}`,n:`k positive.`},
+  {k:'ember',kl:'the middle',t:R`h(1) = \tfrac12`,n:`As wanted.`},
+  {k:'ember',kl:'mirror',t:R`h(1/r) = \tfrac{1}{1 + r^{k}} = 1 - h(r)`,n:`Multiply top and bottom by rᵏ.`},
+  {k:'teal',kl:'line 1, k = 20',t:R`\htmlClass{new}{\tfrac{1.22}{2.22} \approx 0.55}`,n:`Fits its 22 of 40.`}
+],{title:'The slides · the ratio technique · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'steady, k = 20',t:R`\tfrac{2.65}{3.65} \approx 0.73`,n:`At r = 1.05.`},
+  {k:'plain',kl:'unsteady, k = 4',t:R`\tfrac{1.22}{2.22} \approx 0.55`,n:`At r = 1.05.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{k \text{ sets the steepness}}`,n:`A steep step or a gentle slope.`}
+],{title:'The slides · steady and unsteady lines · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

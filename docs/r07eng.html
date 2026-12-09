@@ -71,6 +71,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\tfrac{9}{10} \times \tfrac{9}{10} = 0.81} @@ in a row, the chances of working multiply
   </pre>
   <p data-pid="2ebcc0">Two pumps in a row work 81 days in 100, worse than one pump’s 90. Every part added in a row is one more thing that can stop the water.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · two pumps in a row · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -89,6 +90,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <p data-pid="072608">Side by side, the water flows 99 days in 100, ten times fewer dry days than one pump. <b>Side by side, the chances of failing multiply; in a row, the chances of working multiply.</b> The first follows from the second by 1f’s pushing a not through: “not (P₁ or P₂)” is “not P₁ and not P₂”.</p>
 <div class="eqline c6" data-tex="\lnot(P_1 \lor P_2) \;\Leftrightarrow\; \lnot P_1 \land \lnot P_2"></div>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · two pumps side by side · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -115,6 +117,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
     <div class="panel"><div class="chips" id="w7c"></div><canvas id="w7v"></canvas><div class="cap">Tap a part to switch it off: it has failed. The chance at each gate is worked up from the parts below it, as in the tree above. A second power line fails only when both lines do.</div><div class="verdict" id="w7d"></div></div>
   </div>
   </section><!--/gwid 7eng4-->
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · a fault tree · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -184,6 +187,28 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'both work',t:R`9 \cdot 9 = 81`,n:`Of 100 pairs of days.`},
+  {k:'ember',kl:'chance',t:R`\tfrac{81}{100}`,n:`A ratio of counts.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\tfrac{9}{10} \cdot \tfrac{9}{10} = 0.81}`,n:`In a row, chances multiply.`}
+],{title:'The slides · two pumps in a row · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'both fail',t:R`1 \cdot 1 = 1`,n:`Of 100 pairs.`},
+  {k:'ember',kl:'chance',t:R`\tfrac{1}{100}`,n:`Both fail.`},
+  {k:'ember',kl:'water flows',t:R`\htmlClass{new}{1 - \tfrac{1}{100} = 0.99}`,n:`One minus all failing.`}
+],{title:'The slides · two pumps side by side · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'dry when',t:R`(\lnot P_1 \land \lnot P_2) \lor \lnot E \lor \lnot L`,n:`Pumps, power, pipe.`},
+  {k:'ember',kl:'both pumps fail',t:R`\tfrac{1}{100}`,n:`The and gate.`},
+  {k:'ember',kl:'nothing fails',t:R`\tfrac{99}{100} \cdot \tfrac{49}{50} \cdot \tfrac{199}{200} \approx 0.965`,n:`Every input works.`},
+  {k:'ember',kl:'dry',t:R`\htmlClass{new}{1 - 0.965 = 0.035}`,n:`About 1 day in 29.`}
+],{title:'The slides · a fault tree · ← → keys work'});
+})();
+</script>
 <!--gwjs 7eng4--><script>
 (function(){ const {plane,col}=Rung; const $=id=>document.getElementById(id); const f=(v,d)=>{ let s=(+v).toFixed(d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s.replace('-','−'); };
 const PT={p1:['pump 1',0.1],p2:['pump 2',0.1],E:['power',0.02],L:['pipe',0.005]}; const off={}; let two=false;

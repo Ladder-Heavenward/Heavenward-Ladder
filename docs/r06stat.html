@@ -73,6 +73,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 <div class="eqline c6" data-tex="\begin{aligned}&amp;\text{fair} \quad\text{﹀}\quad \text{each } k\text{-part equally likely}\end{aligned}"></div>
   <p data-pid="1fbd21">Write all 36 names on tickets, mix them in a drum, and draw 4 without putting any back. Every list of 4 different tickets in the order drawn is equally likely, and each part of 4 comes from 4 · 3 · 2 · 1 = 24 such lists. So each part is equally likely: a fair sample. A fair draw is a pick that looks at nothing about the members. In 6b's words, it treats them as socks.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;4 \cdot 3 \cdot 2 \cdot 1 = 24 \text{ lists per part} \quad\text{so fair}\end{aligned}"></div>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · samples of 4 from 36 · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -95,6 +96,7 @@ P(x \text{ is in}) = \binom{N-1}{k-1} \Big/ \binom{N}{k} @@ chance as a fraction
   </pre>
   <p data-pid="36cbf6">For Lane, 6545 of the 58 905 samples hold it, and 6545/58 905 = 4/36 = 1/9. Every county gets the same 1/9. The coast and the high desert are treated alike.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;\tfrac{6545}{58\,905} = \tfrac{4}{36} = \tfrac{1}{9} \quad\text{every county}\end{aligned}"></div>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · each member's chance · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -131,6 +133,7 @@ E\, X = m \cdot \tfrac{k}{N} @@ expected-values-add, m times
     <p data-pid="483ac3">Bigger samples pile closer to the middle. That is why a sample of a thousand voters can speak for a state, and a sample of 4 counties cannot speak for much.</p>
     <p class="bait" data-pid="e6b4ad">Draw 18 of the 36 counties fairly. How many coastal counties should you expect, and how likely is a sample with none?</p>
   </aside>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · right on average · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -153,6 +156,7 @@ E\, X = m \cdot \tfrac{k}{N} @@ expected-values-add, m times
   <p data-pid="984701">The expected counts are in the ratio of chance times number. When every member's chance is the same, that ratio is the town's own ratio, which is the fair-sample technique again. When the chance depends on the answer, the ratio tilts. <b>When the chance of being picked depends on the answer, the sample leans toward the answer that is easier to pick.</b> No amount of size fixes it: a million such answers lean exactly as far as 260.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;\text{expected counts} \propto \text{chance} \times \text{number}\\ &amp;\text{chance equal} \Rightarrow \text{the town\textquoteright s ratio}\end{aligned}"></div>
   <p data-pid="b0ea71">In 1936 an American magazine mailed about 10 million ballots before the presidential election. Its names came largely from telephone books, car registrations and its own subscribers, which in 1936 meant the better-off. About 2.4 million came back, from those who cared to answer. It forecast that the loser would win, with about 57 percent. The winner took about 61 percent of the vote. A much smaller poll, built to be fair, called it right.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · a tilted pick · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -313,6 +317,29 @@ stepper('#sl1',[
 
 function fitRows(){ document.querySelectorAll('.rows .row').forEach(r=>{ const m=r.querySelector('.m'); if(!m) return; r.classList.remove('wide'); if(m.scrollWidth>m.clientWidth+2) r.classList.add('wide'); }); }
 Rung.ready(()=>{ setTimeout(fitRows,0); setTimeout(fitRows,700); }); window.addEventListener('resize',fitRows); if(document.fonts) document.fonts.ready.then(fitRows);
+stepper('#sl2',[
+  {k:'plain',kl:'pick',t:R`4 \text{ of } 36`,n:`Order does not count.`},
+  {k:'ember',kl:'count',t:R`\tfrac{36 \cdot 35 \cdot 34 \cdot 33}{4 \cdot 3 \cdot 2 \cdot 1}`,n:`n choose k.`},
+  {k:'ember',kl:'samples',t:R`\htmlClass{new}{58\,905}`,n:`Each one a part.`}
+],{title:'The slides · samples of 4 from 36 · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'parts holding x',t:R`\tbinom{N-1}{k-1}`,n:`Pick the rest from the others.`},
+  {k:'ember',kl:'pairs, one way',t:R`\tbinom{N}{k} \cdot k`,n:`A part, then a member.`},
+  {k:'ember',kl:'the other way',t:R`N \cdot \tbinom{N-1}{k-1}`,n:`A member, then a part.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{P(x \text{ is in}) = \tfrac{k}{N}}`,n:`The same pairs, counted twice.`}
+],{title:'The slides · each member’s chance · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'count',t:R`X = X_1 + \cdots + X_m`,n:`One marker a member with the property.`},
+  {k:'ember',kl:'each',t:R`E\,X_i = \tfrac{k}{N}`,n:`Fair share.`},
+  {k:'ember',kl:'together',t:R`E\,X = m \cdot \tfrac{k}{N}`,n:`Expected values add.`},
+  {k:'ember',kl:'the share',t:R`\htmlClass{new}{E\,\tfrac{X}{k} = \tfrac{m}{N}}`,n:`The sample's share is right on average.`}
+],{title:'The slides · right on average · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'in favour',t:R`4000 \cdot \tfrac{1}{20} = 200`,n:`Expected to answer.`},
+  {k:'plain',kl:'against',t:R`6000 \cdot \tfrac{1}{100} = 60`,n:`Expected to answer.`},
+  {k:'ember',kl:'the poll',t:R`\tfrac{200}{260} = \tfrac{10}{13} \approx 77\%`,n:`In favour.`},
+  {k:'ember',kl:'the town',t:R`\htmlClass{new}{\tfrac{4000}{10\,000} = 40\%}`,n:`The pick was tilted.`}
+],{title:'The slides · a tilted pick · ← → keys work'});
 })();
 </script>
 <script src="tray.js"></script>

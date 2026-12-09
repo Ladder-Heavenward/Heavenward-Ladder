@@ -72,6 +72,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <div class="eqline c6" data-tex="\begin{aligned}&amp;570 \text{ letters};\quad \text{OTTER}:\ L = 5\end{aligned}"></div>
   <p data-pid="d8f001">The page's plain text is a passage of 570 letters about Monterey Bay: its deep canyon, the cold water that wells up each spring and summer, and the life and the fog that come with it. Under OTTER, its E's become S, X, X, I and V by turns. The tallies no longer travel with the letters. The plain text's top letter, E, makes up 12.6% of it; the cipher text's top letter, V, makes up only 7.4%. By 4k's counted-functions technique there are 26⁵, about 1.2 × 10⁷, keywords of 5 letters, and a longer keyword gives far more.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · several shifts in turn · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -94,6 +95,7 @@ L \mid 5:\ \ L = 5 \text{ or } L = 1 @@ L = 1 would be one shift, and 10·crypt'
   </pre>
   <div class="eqline c6" data-tex="\begin{aligned}&amp;\gcd \text{ of 80 distances}:\ 5\end{aligned}"></div>
   <p data-pid="9958d2">Not every repeat is honest. Two different plain stretches can meet different shifts and come out the same by accident. Over all 80 distances between repeated three-letter stretches in this cipher text, their greatest common divisor is 1: a few stray repeats spoil it. The cure is a tally, not a single divisor. Of the 80 distances, 73 are multiples of 5, 43 of 2 and 34 of 3. Five stands far above the rest.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · repeats give away the length · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -121,6 +123,7 @@ p_x(n)^2 \to P_x^2,\quad s_n \to \textstyle\sum_x P_x^2 @@ limits-multiply, then
   </pre>
   <div class="eqline c6" data-tex="\begin{aligned}&amp;\textstyle\sum_x P_x^2 \approx 0.066\end{aligned}"></div>
   <p data-pid="158397">With English's chart for the P_x, the sum of squares is about 0.066: that is where κ_E comes from. A short text wanders from it, as 10·crypt's shares did; a long one sits close. It is still a guess, resting on English's chart, which is a law and not a technique.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · counting coincidences · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -149,6 +152,7 @@ g(0.0440) \approx 5.0 @@ the κ the guess itself predicts for L = 5
   </pre>
   <div class="eqline c6" data-tex="\begin{aligned}&amp;g \text{ rational in } \kappa;\quad \text{endless break at } \kappa_{\text{flat}}\end{aligned}"></div>
   <p data-pid="d84696">g is a rational function of κ, so it is continuous at every input (11d). Its one break is at κ_flat, where the bottom is 0, and the break is of the endless kind (11f): as κ heads to κ_flat from above, g(κ) passes every bound. <b>Near κ_flat the estimate is useless: a tiny wobble in κ makes a huge change in L.</b> Here a change of 0.002 in κ moves the guess from 3.7 to 5.0. The cipher text's κ is only measured, from a few hundred letters, so g gives a place to start, and the column test decides.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · an estimate that breaks · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -319,6 +323,28 @@ stepper('#sl1',[
 
 function fitRows(){ document.querySelectorAll('.rows .row').forEach(r=>{ const m=r.querySelector('.m'); if(!m) return; r.classList.remove('wide'); if(m.scrollWidth>m.clientWidth+2) r.classList.add('wide'); }); }
 Rung.ready(()=>{ setTimeout(fitRows,0); setTimeout(fitRows,700); }); window.addEventListener('resize',fitRows); if(document.fonts) document.fonts.ready.then(fitRows);
+stepper('#sl2',[
+  {k:'plain',kl:'the key',t:R`\text{OTTER} = 14, 19, 19, 4, 17`,n:`Five shifts.`},
+  {k:'ember',kl:'add',t:R`\text{MONTE} \mapsto 26, 33, 32, 23, 21`,n:`Letter plus key letter.`},
+  {k:'ember',kl:'remainders by 26',t:R`\htmlClass{new}{\text{AHGXV}}`,n:`0, 7, 6, 23, 21.`}
+],{title:'The slides · several shifts in turn · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'KVX at',t:R`164,\ 189,\ 284,\ 349,\ \ldots`,n:`Places in the cipher text.`},
+  {k:'ember',kl:'distances',t:R`25,\ 95,\ 65,\ 35,\ 70,\ 10,\ 60`,n:`Each to the next.`},
+  {k:'ember',kl:'common divisor',t:R`\htmlClass{new}{5}`,n:`The key length divides it.`}
+],{title:'The slides · repeats give away the length · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'the count',t:R`\kappa_n = s_n \cdot \tfrac{n}{n-1} - \tfrac{1}{n-1}`,n:`From the tallies.`},
+  {k:'ember',kl:'far out',t:R`s_n \to \textstyle\sum_x P_x^{2}`,n:`Limits multiply and add.`},
+  {k:'ember',kl:'and',t:R`\tfrac{n}{n-1} \to 1,\ \ \tfrac{1}{n-1} \to 0`,n:`One over n.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\kappa_n \to \textstyle\sum_x P_x^{2}}`,n:`The language's own number.`}
+],{title:'The slides · counting coincidences · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'the model',t:R`\kappa \approx \kappa_{\text{flat}} + \tfrac{\kappa_E - \kappa_{\text{flat}}}{L}`,n:`Columns of L.`},
+  {k:'ember',kl:'backwards',t:R`L \approx \tfrac{\kappa_E - \kappa_{\text{flat}}}{\kappa - \kappa_{\text{flat}}}`,n:`Solve for L.`},
+  {k:'ember',kl:'this text',t:R`g(0.0459) \approx 3.7`,n:`A guess of 4.`},
+  {k:'ember',kl:'the true 5',t:R`\htmlClass{new}{g(0.0440) \approx 5.0}`,n:`A small change in κ, a big one in L.`}
+],{title:'The slides · an estimate that breaks · ← → keys work'});
 })();
 </script>
 <script src="tray.js"></script>

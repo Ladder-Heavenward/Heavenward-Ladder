@@ -83,6 +83,7 @@ L = \tfrac1T \textstyle\sum_{t \lt T} N(t) = \tfrac1T \sum_j W_j @@ item-hours
 10 \text{ pallets, stays } 1, 2, 2, 2, 2, 2, 3, 2, 2, 2 @@ by items: 20 pallet-hours, the same
 L = \tfrac{20}{6},\ \ \lambda = \tfrac{10}{6} \text{ per hour},\ \ W = 2 \text{ hours} @@ L = λW: 10/3 = (5/3) · 2
   </pre>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · a queue, counted by the hour · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -108,6 +109,7 @@ L_T = \lambda_T W_T - (\lambda_T W_T - L_T) \to \htmlClass{keep}{\lambda W - 0} 
   </pre>
   <div class="eqline c6" data-tex="\begin{aligned}&amp;N(t) \le M,\ W_j \le S:\ \text{the bounds}\end{aligned}"></div>
   <p data-pid="6a8f18">The bounds M and S are not decoration. A queue that grows without end has no M, and then L_T need not head anywhere; the slow step below makes one.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · the long run · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -130,6 +132,7 @@ L = 6 \times 2.5 = \htmlClass{new}{15} \text{ trucks on the road} @@ the queue i
   </pre>
   <div class="eqline c6" data-tex="\begin{aligned}&amp;6 \times 0.5 = 3 \text{ more trucks}\end{aligned}"></div>
   <p data-pid="09c1c3">Two things change the count, and the identity says by how much. More loads an hour raise λ, and the trucks rise in proportion. Longer trips raise W, and the trucks rise in proportion too. A half-hour wait at the cooler, on every trip, adds 6 × 0.5 = 3 trucks, bought only to stand in a line.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · the trucks · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -229,6 +232,7 @@ L = \lambda W \text{ over a window that ends full}\,? @@ &lt;span class="vd vd-l
   </pre>
   <p data-pid="770a19">The law costs the pit two more trucks for those weeks and spares the soft road about three quarters of its daily harm. The fourth power is a rule of thumb, not a law of nature: a later federal study of the same test data found nearer a third power for some roads. With a third power the cut loads still do 20 × 0.27 ≈ 5.5 against 13, under half the harm.</p>
   <p data-pid="a0a909">Fourth-power technique: <b>the harm one pass does to a road grows about as the fourth power of its axle load, so a small cut in each load spares the road far more than it adds in trips.</b></p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · spring thaw cuts the load · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -327,6 +331,32 @@ stepper('#sl1',[
 
 function fitRows(){ document.querySelectorAll('.rows .row').forEach(r=>{ const m=r.querySelector('.m'); if(!m) return; r.classList.remove('wide'); if(m.scrollWidth>m.clientWidth+2) r.classList.add('wide'); }); }
 Rung.ready(()=>{ setTimeout(fitRows,0); setTimeout(fitRows,700); }); window.addEventListener('resize',fitRows); if(document.fonts) document.fonts.ready.then(fitRows);
+stepper('#sl2',[
+  {k:'plain',kl:'pairs',t:R`(j, t):\ j \text{ in the queue at } t`,n:`One finite set.`},
+  {k:'ember',kl:'by hours',t:R`\textstyle\sum_{t \lt T} N(t)`,n:`Count each hour.`},
+  {k:'ember',kl:'by items',t:R`\textstyle\sum_j W_j`,n:`Count each stay.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{L = \lambda\,W}`,n:`Arrivals an hour times the average stay.`},
+  {k:'teal',kl:'pallets',t:R`\tfrac{20}{6} = \tfrac{10}{6} \cdot 2`,n:`20 pallet-hours both ways.`}
+],{title:'The slides · a queue, counted by the hour · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'the gap',t:R`0 \le \text{hours still to come} \le M\,S`,n:`Items still in at hour T.`},
+  {k:'ember',kl:'divide by T',t:R`0 \le \lambda_T W_T - L_T \le \tfrac{MS}{T}`,n:`As before.`},
+  {k:'ember',kl:'far out',t:R`\tfrac{MS}{T} \to 0`,n:`The squeeze.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{L = \lambda W}`,n:`In the long run.`}
+],{title:'The slides · the long run · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'a trip',t:R`2.5 \text{ hours}`,n:`Both ways, loading, unloading.`},
+  {k:'plain',kl:'loads',t:R`6 \text{ an hour}`,n:`For 10 hours: 60 trips.`},
+  {k:'ember',kl:'on the road',t:R`\htmlClass{new}{L = 6 \cdot 2.5 = 15}`,n:`Trucks.`},
+  {k:'ember',kl:'check',t:R`\tfrac{60 \cdot 2.5}{10} = 15`,n:`And a sixteenth for a breakdown.`}
+],{title:'The slides · the trucks · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'one pass',t:R`\text{damage} \propto (\text{axle load})^{4}`,n:`From road tests.`},
+  {k:'ember',kl:'9 t on a 5 t road',t:R`(9/5)^{4} \approx 10.5`,n:`Ten passes' harm in one.`},
+  {k:'ember',kl:'cut by 35%',t:R`0.65^{4} \approx 0.18`,n:`Under a fifth.`},
+  {k:'ember',kl:'260 t a day',t:R`13 \text{ trips} \to 20 \text{ trips}`,n:`Smaller loads.`},
+  {k:'ember',kl:'harm a day',t:R`\htmlClass{new}{20 \cdot 0.18 \approx 3.6 \text{ against } 13}`,n:`Two more trucks spare the road.`}
+],{title:'The slides · spring thaw cuts the load · ← → keys work'});
 })();
 </script>
 <script src="tray.js"></script>

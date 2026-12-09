@@ -60,6 +60,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \text{GPA} = \dfrac{\sum \text{grade} \times \text{credits}}{\sum \text{credits}} @@ a weighted average (5j)
 \htmlClass{new}{= \tfrac{49}{14} = 3.5} @@ the grade points over the credits
   </pre>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · a term's GPA · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -77,6 +78,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{g_{\text{new}} = \dfrac{g\,c + s\,t}{c + t}} @@ all the points over all the credits
   </pre>
   <p data-pid="bfa440">Only two numbers have to be kept between terms: the GPA so far and the credits so far.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · the running GPA · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -93,6 +95,7 @@ g_{\text{new}} = \dfrac{g\,c + s\,t}{c + t} = \dfrac{g\,(c + t) + (s - g)\,t}{c 
 \htmlClass{new}{g_{\text{new}} = g + \dfrac{t}{c + t}\,(s - g)} @@ old, plus a share of the surprise
   </pre>
   <p data-pid="e9f9c3">Running-update technique: <b>the new GPA is the old GPA plus this term’s share of all the credits so far, times how far this term’s GPA landed from the old.</b> A term that matches the old GPA changes nothing; a term above it pulls the GPA up, by a share of the gap and never all of it.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · a share of the surprise · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -111,6 +114,7 @@ g_{\text{new}} = 3.6 + \tfrac{1}{3}(2.0 - 3.6) \approx 3.07 @@ down more than ha
 \htmlClass{new}{g_{\text{new}} = 3.6 + \tfrac{1}{8}(2.0 - 3.6) = 3.4} @@ down a fifth of a point
   </pre>
   <p data-pid="c7e092"><b>The share t/(c + t) falls as credits pile up, so later terms move the GPA less.</b> An adviser reading a transcript knows this: a first-year GPA says little, and a fourth-year GPA is hard to move either way.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · the share shrinks · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -129,6 +133,7 @@ c = 105,\ g = 3.4:\ \text{range } 2.98 \text{ to } 3.48 @@ R = 15: width 0.5
 \htmlClass{new}{R \lt \tfrac{120\,\varepsilon}{4}:\ \ \dfrac{4R}{120} \lt \varepsilon} @@ the width is within any ε once few enough credits are left; at R = 0 it is 0
   </pre>
   <p data-pid="c846a3"><b>With R credits left of T, the final GPA lies in a range of width 4R/T, and the range shrinks to the final GPA as R runs out.</b> Pick any closeness, ε: once R is below εT/4, the final GPA is known to within ε. That has the shape of rung 10’s challenge and answer; R counts down in whole credits, so here the range reaches width 0 at the end rather than only heading toward it. A registrar can tell a student in their last term exactly which GPAs are still within reach.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · how far it can still move · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -178,5 +183,37 @@ g_{\text{new}} = g + (s - g)\,? @@ &lt;span class="vd vd-c"&gt;outside the colle
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'weighted average',t:R`\tfrac{\sum \text{grade} \cdot \text{credits}}{\sum \text{credits}}`,n:`Credits are the weights.`},
+  {k:'ember',kl:'this term',t:R`\htmlClass{new}{\tfrac{49}{14} = 3.5}`,n:`Grade points over credits.`}
+],{title:'The slides · a term’s GPA · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'so far',t:R`g \cdot c`,n:`Grade points: undo the division.`},
+  {k:'plain',kl:'a new term',t:R`s \cdot t`,n:`t credits at GPA s.`},
+  {k:'ember',kl:'new GPA',t:R`\htmlClass{new}{\tfrac{g\,c + s\,t}{c + t}}`,n:`All points over all credits.`}
+],{title:'The slides · the running GPA · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'new GPA',t:R`\tfrac{g\,c + s\,t}{c + t}`,n:`From 10stat22.`},
+  {k:'ember',kl:'add and take away gt',t:R`\tfrac{g\,(c + t) + (s - g)\,t}{c + t}`,n:`The same number.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{g + \tfrac{t}{c + t}\,(s - g)}`,n:`Old, plus a share of the surprise.`}
+],{title:'The slides · a share of the surprise · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'first year',t:R`\tfrac{15}{30 + 15} = \tfrac13`,n:`The term's share.`},
+  {k:'ember',kl:'a 2.0 term',t:R`3.6 + \tfrac13(2.0 - 3.6) \approx 3.07`,n:`Down half a point.`},
+  {k:'plain',kl:'final year',t:R`\tfrac{15}{105 + 15} = \tfrac18`,n:`A smaller share.`},
+  {k:'ember',kl:'a 2.0 term',t:R`\htmlClass{new}{3.6 + \tfrac18(2.0 - 3.6) = 3.4}`,n:`Down a fifth.`}
+],{title:'The slides · the share shrinks · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'lowest, highest',t:R`\tfrac{g\,c}{120},\ \ \tfrac{g\,c + 4R}{120}`,n:`R credits left.`},
+  {k:'ember',kl:'width',t:R`\tfrac{4R}{120}`,n:`Highest less lowest.`},
+  {k:'teal',kl:'15 left at 3.4',t:R`2.98 \text{ to } 3.48`,n:`Width 0.5.`},
+  {k:'ember',kl:'within ε once',t:R`\htmlClass{new}{R \lt \tfrac{120\,\varepsilon}{4}}`,n:`Few enough credits left.`}
+],{title:'The slides · how far it can still move · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

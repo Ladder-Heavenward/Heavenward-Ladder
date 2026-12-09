@@ -97,6 +97,7 @@ s_i \le s \le t \lt e_i \text{ for each } i @@ s is the greatest start; s is one
     <tr><th>start</th><th>09:00</th><th>09:30</th><th>10:00</th><th>10:15</th><th>11:00</th><th>11:30</th><th>12:00</th><th>12:30</th></tr>
     <tr><th>going on</th><td>1</td><td>2</td><td>3</td><td>4</td><td>2</td><td>3</td><td>3</td><td>3</td></tr>
   </table></div>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · the busiest start · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -118,6 +119,7 @@ s_i \le s \le t \lt e_i \text{ for each } i @@ s is the greatest start; s is one
   </pre>
   <p data-pid="a6eb6a">On Monday, A, B, C and D go on together at 10:15. So Monday's bookings do not fit in three rooms, however they are shuffled. The interview has to move. Notice what kind of proof that was. 7f's test: the statement wanted is a denial, and the supposition was refuted, so no rung 7 was used. The question had a settled answer all along.</p>
 <div class="eqline c6" data-tex="\begin{aligned}&amp;10{:}15:\ A, B, C, D \text{ going on}\\ &amp;4 &gt; 3 \text{ rooms, so no fit}\end{aligned}"></div>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · four will not fit in three · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -145,6 +147,7 @@ r \text{ meetings going on at } s @@ those r − 1, and M
 \htmlClass{new}{r \le w} \quad \blacksquare @@ w is the most going on at any moment
   </pre>
   <p data-pid="db40af">It is 6·logi's picking in turn, with an order that makes it work. There, picking down the board could strand a job. Here, picking in order of start never strands a meeting, because a meeting that finds every room busy proves the rooms were needed.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · first free room · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -215,6 +218,7 @@ A\ 9{:}00\text{ to }10{:}00,\ \ C\ 9{:}30\text{ to }10{:}30,\ \ B\ 10{:}00\text{
 \htmlClass{new}{\text{with the buffer: 3 rooms}} @@ the most at once, found at a start
   </pre>
   <p data-pid="8dbc8f">Buffer technique: <b>add the turnaround to the end of every booking, then find the most bookings at once; that count is the number of rooms or gates needed, and the procedure of 7logi4 assigns them.</b> Shown at an airport: a day’s arrivals, each stretched by its towing and cleaning time, fit into exactly the number of gates the stretched count gives, with none left idle at the busiest moment.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · a 15-minute buffer · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -326,6 +330,31 @@ stepper('#sl1',[
 
 function fitRows(){ document.querySelectorAll('.rows .row').forEach(r=>{ const m=r.querySelector('.m'); if(!m) return; r.classList.remove('wide'); if(m.scrollWidth>m.clientWidth+2) r.classList.add('wide'); }); }
 Rung.ready(()=>{ setTimeout(fitRows,0); setTimeout(fitRows,700); }); window.addEventListener('resize',fitRows); if(document.fonts) document.fonts.ready.then(fitRows);
+stepper('#sl2',[
+  {k:'plain',kl:'at t',t:R`M_1, \ldots, M_w \text{ going on}`,n:`Any moment.`},
+  {k:'ember',kl:'pick',t:R`s = \text{latest start}`,n:`A greatest member.`},
+  {k:'ember',kl:'each',t:R`s_i \le s \le t \lt e_i`,n:`Started by s, ends after it.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{all } w \text{ going on at } s}`,n:`The most is found at a start.`}
+],{title:'The slides · the busiest start · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'suppose',t:R`\text{fewer than } w \text{ rooms}`,n:`To be refuted.`},
+  {k:'ember',kl:'each',t:R`\text{has a room}`,n:`A schedule gives one.`},
+  {k:'ember',kl:'no two',t:R`\text{share a room}`,n:`They go on together.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{w \text{ matched into fewer},\ \bot}`,n:`No room.`}
+],{title:'The slides · four will not fit in three · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'first three',t:R`A \to 1,\ B \to 2,\ C \to 3`,n:`Each finds the open rooms busy.`},
+  {k:'ember',kl:'then',t:R`E \to 1,\ F \to 2`,n:`A and B have ended.`},
+  {k:'ember',kl:'then',t:R`G \to 3,\ H \to 1,\ D \to 2`,n:`Three rooms in all.`},
+  {k:'teal',kl:'room r opens at s',t:R`r - 1 \text{ busy at } s`,n:`So r going on.`},
+  {k:'teal',kl:'so',t:R`\htmlClass{new}{r \le w}`,n:`Never more than the most at once.`}
+],{title:'The slides · first free room · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'bookings',t:R`A\ 9{:}00,\ C\ 9{:}30,\ B\ 10{:}00`,n:`An hour each.`},
+  {k:'ember',kl:'no buffer',t:R`2 \text{ at once}`,n:`A leaves as B arrives.`},
+  {k:'ember',kl:'A to 10:15',t:R`A, C, B \text{ at } 10{:}00`,n:`The buffer added.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{3 \text{ rooms}}`,n:`Found at a start.`}
+],{title:'The slides · a 15-minute buffer · ← → keys work'});
 })();
 </script>
 <script src="tray.js"></script>

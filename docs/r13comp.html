@@ -80,6 +80,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 2^{33} = 8\,589\,934\,592 \lt 10^{10} \le 2^{34} @@ 10 places of √2 from [1, 2] take 34 halvings (halvings-width)
 \begin{aligned}&2^{52}:\ \text{the standard numbers}\\ &\quad\text{between } 1 \text{ and } 2 \text{ are spaced } 2^{-52}\end{aligned} @@ so halving [1, 2] stops at instruction 3 after 52 passes
   </pre>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · the halving program · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -112,6 +113,7 @@ x_0 = 0.1 @@ error about 0.043
 x_1 = 0.1(2 - 0.7) = 0.13 @@ error 0.0129 = 7 · 0.043² (reciprocal-step)
 x_2 = 0.1417,\ \ x_3 = 0.14284777,\ \ x_4 = 0.1428571422\cdots @@ errors about 0.0012, 0.0000094, 0.0000000006: the places double
   </pre>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · the tangent program · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -159,6 +161,7 @@ x = -2:\ t = -2 - \tfrac{-2}{10} = -1.8,\ f = -0.232 \Rightarrow [-1.8, -1];\ \t
 x = -1.8:\ t \approx -1.7699482,\ f \approx -0.0049 @@ round 3: the trap becomes [−1.76995, −1.58497] after one more halving
 t \approx -1.769292663,\ \ \text{then } \htmlClass{new}{-1.7692923542} @@ rounds 4 and 5: f about −0.0000023, then −0.0000000000005. The cycle never starts
   </pre>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · both at once · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -318,6 +321,27 @@ stepper('#sl1',[
   {k:'ember',kl:'the loan',t:R`i \approx 0.0050004`,n:`About 6% a year; the useless zero at 0 is kept out.`},
   {k:'plain',kl:'outside the collect',t:R`\text{width} \to 0\,?`,n:`Stop when the middle is an end.`}
 ],{title:'The slides · a program; the machine\'s numbers; the halving program; one bit per step; the tangent program; reciprocal-step; where each fails; the safe program; safe-step; the cycle caught; the loan; moves to watch out for · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'start',t:R`c \leftarrow p,\ d \leftarrow q`,n:`A trap.`},
+  {k:'ember',kl:'middle',t:R`m \leftarrow (c + d)/2`,n:`Test f there.`},
+  {k:'ember',kl:'keep',t:R`\text{the half with the sign change}`,n:`Still a trap.`},
+  {k:'ember',kl:'loop',t:R`\text{until } m = c \text{ or } m = d`,n:`No machine number between.`},
+  {k:'teal',kl:'ten places',t:R`\htmlClass{new}{2^{33} \lt 10^{10} \le 2^{34}}`,n:`34 halvings.`}
+],{title:'The slides · the halving program · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'the step',t:R`x \leftarrow x - f(x)/f'(x)`,n:`Follow the tangent line to 0.`},
+  {k:'teal',kl:'for a reciprocal',t:R`f(x) = \tfrac1x - k`,n:`Its zero is 1/k.`},
+  {k:'teal',kl:'the step',t:R`N(x) = x(2 - kx)`,n:`No division left.`},
+  {k:'teal',kl:'the error',t:R`\tfrac1k + e \mapsto \tfrac1k - ke^{2}`,n:`Squared each step.`},
+  {k:'teal',kl:'1/7',t:R`\htmlClass{new}{0.1,\ 0.13,\ 0.1417,\ 0.14284777}`,n:`The good places double.`}
+],{title:'The slides · the tangent program · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'try the tangent',t:R`t = x - f(x)/f'(x)`,n:`Split there if t is inside.`},
+  {k:'ember',kl:'else',t:R`\text{split at the middle}`,n:`The step flew off.`},
+  {k:'ember',kl:'and',t:R`d - c \le w/2`,n:`Halve again if the round did not.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{d - c \le (q - p)/2^{n}}`,n:`Never slower than halving.`},
+  {k:'teal',kl:'a run',t:R`-1.8,\ -1.7699,\ -1.7692923542`,n:`Five rounds.`}
+],{title:'The slides · both at once · ← → keys work'});
 })();
 </script>
 <script src="tray.js"></script>

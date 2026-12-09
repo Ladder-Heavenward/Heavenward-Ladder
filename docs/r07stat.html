@@ -52,6 +52,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{10\,000 - 10 = 9\,990} @@ well
   </pre>
   <p data-pid="113649">From here on, on this page, the share of people who have the illness is its <i>base rate</i>: here 1 in 1,000. Every count below starts from it.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · who is sick · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -75,6 +76,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
     <tr><th>well</th><td>500</td><td>9,490</td><td>9,990</td></tr>
     <tr><th>total</th><td>510</td><td>9,490</td><td>10,000</td></tr>
   </table></div>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · four groups · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -91,6 +93,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\approx \tfrac{1}{51} \approx 2\%} @@ about 2 in 100
   </pre>
   <p data-pid="259f84">Count-the-positives technique: <b>to find the chance that a positive result is right, count a large group through the test and divide the sick positives by all the positives.</b> Claire’s chance of being sick rose from 1 in 1,000 to about 1 in 51. The test did its job; it did not make her probably sick.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · sick, given positive · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -128,6 +131,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \htmlClass{new}{\dfrac{10}{10 + 25} = \dfrac{10}{35} \approx 29\%} @@ sick, given two positives
   </pre>
   <p data-pid="9de417">After the first positive, the 510 positives are the new group, with a base rate of 10 in 510. The second test starts from there. <b>Each positive result moves the guess, and the next result starts from the moved guess.</b> A third positive would take Claire past 8 in 10. Each yes is data; none is a verdict on its own.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · the second positive · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -177,5 +181,32 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'people',t:R`10\,000`,n:`Counted.`},
+  {k:'ember',kl:'sick',t:R`10\,000 \cdot \tfrac{1}{1000} = 10`,n:`One in a thousand.`},
+  {k:'ember',kl:'well',t:R`\htmlClass{new}{10\,000 - 10 = 9\,990}`,n:`The rest.`}
+],{title:'The slides · who is sick · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'sick, positive',t:R`10`,n:`The test catches all.`},
+  {k:'plain',kl:'sick, negative',t:R`0`,n:`It misses none.`},
+  {k:'ember',kl:'well, positive',t:R`9\,990 \cdot \tfrac{5}{100} \approx 500`,n:`False yeses.`},
+  {k:'ember',kl:'well, negative',t:R`\htmlClass{new}{9\,990 - 500 = 9\,490}`,n:`The rest of the well.`}
+],{title:'The slides · four groups · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'positive',t:R`10 + 500 = 510`,n:`Sick and well.`},
+  {k:'ember',kl:'sick among them',t:R`\tfrac{10}{510}`,n:`Both, over the given.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\approx \tfrac{1}{51} \approx 2\%}`,n:`About 2 in 100.`}
+],{title:'The slides · sick, given positive · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'sick',t:R`10 \text{ again}`,n:`All caught.`},
+  {k:'ember',kl:'well',t:R`500 \cdot \tfrac{5}{100} = 25`,n:`False yeses again.`},
+  {k:'ember',kl:'sick, given two',t:R`\htmlClass{new}{\tfrac{10}{35} \approx 29\%}`,n:`Up from 2%.`}
+],{title:'The slides · the second positive · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

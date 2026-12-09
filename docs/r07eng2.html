@@ -56,6 +56,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <p data-pid="872e50">Moving the zero adds the same number to every point, and rung 5 showed that a difference does not change when the same number is added to both. Nothing in the circuit knows which point was picked.</p>
   <p data-pid="3d6f55">The choice still matters for the working. A circuit with N joining points needs only N − 1 unknown pushes once one is called 0, and the sums are shortest when the zero is the point with the most wires on it.</p>
   <p data-pid="b5bdde">Zero technique: <b>push is a difference. Choose one point, call it 0, and measure every other point from it. Any point will do, and the differences come out the same.</b></p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · zero is chosen · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -72,6 +73,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 \text{0 }-\text{ 0 = 0} @@ hand on neutral. Nothing flows
 \htmlClass{new}{\text{240 }-\text{ 0 = 240}} @@ hand on live. Current flows through the person
   </pre>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · the ground under your feet · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -89,6 +91,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <p data-pid="7dd92e">That is less than a small lamp draws and far too little to trouble a fuse. It is enough to stop a heart.</p>
   <p data-pid="3c8a5d">Fault technique: <b>a fault that joins a live wire to a loose piece of metal makes no current and gives no sign until something joins that metal to ground.</b></p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · the fault nobody sees · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -111,6 +114,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <p data-pid="6660a6">The fuse does not protect Jean. It is far too slow and too coarse for 0.12 amperes. It protects the wire in the wall from burning. The third wire protects Jean, by turning a silent fault into one large enough for the fuse to end.</p>
   <p data-pid="f12e7d">Earth technique: <b>join every metal case to ground by a wire of low resistance. A live fault then drives a large current through that wire, which blows the fuse, and a person touching the case carries only their small share.</b></p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · the third wire · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -129,6 +133,7 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   </pre>
   <p data-pid="1a62a5">It works by subtraction and does not need to know where the leak is.</p>
   <p data-pid="abd96b">Some things have two pins on purpose. Jean’s charger has a plastic body and a second layer of insulation inside. There is no metal to become live, so there is nothing to tie to ground.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · counting what comes back · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -177,5 +182,37 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 
 </div>
 <script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'lower end 0',t:R`0 \text{ and } 9`,n:`A 9-volt battery.`},
+  {k:'plain',kl:'upper end 0',t:R`-9 \text{ and } 0`,n:`The same battery.`},
+  {k:'ember',kl:'difference',t:R`\htmlClass{new}{9}`,n:`Either way.`}
+],{title:'The slides · zero is chosen · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'feet',t:R`0`,n:`On the ground.`},
+  {k:'ember',kl:'hand on neutral',t:R`0 - 0 = 0`,n:`Nothing flows.`},
+  {k:'ember',kl:'hand on live',t:R`\htmlClass{new}{240 - 0 = 240}`,n:`Current flows through the person.`}
+],{title:'The slides · the ground under your feet · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'across her',t:R`240 \text{ V}`,n:`Body of the machine to ground.`},
+  {k:'plain',kl:'her resistance',t:R`2{,}000\ \Omega`,n:`Hand to feet.`},
+  {k:'ember',kl:'through her',t:R`\htmlClass{new}{240 / 2{,}000 = 0.12 \text{ A}}`,n:`And no fuse opens.`}
+],{title:'The slides · the fault nobody sees · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'the third wire',t:R`0.2\ \Omega`,n:`Body to ground.`},
+  {k:'ember',kl:'at the fault',t:R`240 / 0.2 = 1{,}200 \text{ A}`,n:`The fuse opens.`},
+  {k:'ember',kl:'Jean beside it',t:R`2{,}000\ \Omega`,n:`10,000 times the wire.`},
+  {k:'ember',kl:'her share',t:R`\htmlClass{new}{1 \text{ part in } 10{,}001}`,n:`Nearly all goes by the wire.`}
+],{title:'The slides · the third wire · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'sound',t:R`10.00 - 10.00 = 0`,n:`The guard is quiet.`},
+  {k:'ember',kl:'a leak',t:R`10.00 - 9.97 = 0.03`,n:`Going to ground some other way.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{the guard opens}}`,n:`Perhaps through someone.`}
+],{title:'The slides · counting what comes back · ← → keys work'});
+})();
+</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

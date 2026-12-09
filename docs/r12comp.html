@@ -86,6 +86,7 @@ S \to (S)S,\ \ S \to \varepsilon @@ brackets: the alphabet is the two brackets
 \text{sentences} \subseteq \{a^nb^n : n \ge 1\} @@ induction (4c); a sentence has no placeholder
 a^nb^n \in R(n) \text{ for } n \ge 1 \quad \blacksquare @@ apply S → aSb n − 1 times, then S → ab
   </pre>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · techniques that build strings · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -126,6 +127,7 @@ S \to aSBC,\ S \to aBC,\ CB \to BC,\ aB \to ab,\ bB \to bb,\ bC \to bc,\ cC \to 
   </pre>
   <p data-pid="7526c7"><b>Each family's languages are languages of the next, and each next family has languages the one before has not.</b> The first part is nearly plain from the table. A technique of the first family is a technique of the second. Between the second and the third, techniques like A → ε shorten strings, and the books show how to rewrite them away, the empty string aside. The second part is three walls. This page proves the first: aⁿbⁿ belongs to the second family and not the first. The other two walls have longer proofs, and this page only names them: aⁿbⁿcⁿ is in the third family and not the second, and the fourth has languages the third has not. The ladder of families has the accepted name the Chomsky hierarchy.</p>
   <p data-pid="5599e6">Each family has its machine. The first family's languages are exactly those a machine with no memory checks. The second's need a machine with a stack, a pile of symbols it can add to and take from at the top only. The third's need a memory as long as the input. The fourth's need a memory without end. This page builds the first machine.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · a grammar that reorders · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -149,6 +151,7 @@ S \to aSBC,\ S \to aBC,\ CB \to BC,\ aB \to ab,\ bB \to bb,\ bC \to bc,\ cC \to 
 1001:\ 0 \to 1 \to 2 \to 1 \to 0 @@ nine: yes
 1011:\ 0 \to 1 \to 2 \to 2 \to 2 @@ eleven: remainder 2, no
   </pre>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · the machine with no memory · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -172,6 +175,7 @@ y \text{ lies beyond } h_n \text{ and not beyond } h_{n+1} @@ 8g's order on the 
 h_{n+1} = h_n \pm 1 \Rightarrow \htmlClass{new}{y = h_{n+1}} \quad \blacksquare @@ no integer lies strictly between two neighbours: 4h's next-is-not-past, said for integers
   </pre>
   <p data-pid="cf45bc">So a walk that goes below 0 hits −1 first: −1 lies between h₀ = 0 and the first value below 0. <b>A checker of brackets need only count, and stop at −1.</b> 12a's in-between-value promised a zero between a sign change; step-walk promises a −1. The proof is easier because there is nothing between neighbouring integers to fall through.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · a count that never skips · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -265,6 +269,7 @@ a^ib^i \in L,\ \ a^jb^i \notin L @@ the machine says yes to both or to neither
 \htmlClass{new}{\text{brackets matched to any depth: no pattern can check it}} @@ unbounded count (12comp7)
   </pre>
   <p data-pid="1d4258">Pattern technique: <b>write what valid input looks like as a pattern of pieces, counts and optional parts; a memoryless machine checks it in one pass. What needs an unbounded count, like matched brackets, no pattern can check.</b> Shown in a run: the pattern, run over a test list of good and bad postcodes, accepts exactly the good ones and refuses every bad one.</p>
+  <section class="slides" id="sl6"><div class="eyebrow">The slides · a pattern that checks a postcode · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -362,6 +367,37 @@ stepper('#sl1',[
   {k:'ember',kl:'bounded and unbounded',t:R`\text{depth} \le k:\ \text{yes};\ \ \text{every depth}:\ \text{no}`,n:`The line is 12b's word: bounded.`},
   {k:'plain',kl:'outside the plan',t:R`\text{more states} \ne \text{enough states}`,n:`The proof works for every q.`}
 ],{title:'The slides · strings; a grammar; reachable by recursion; sentences; four families; the machine with no memory; remainder-machine; the depth walk; step-walk; bounded-depth; the no-memory wall; bounded and unbounded; moves to watch out for · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'the grammar',t:R`S \to aSb,\ \ S \to ab`,n:`Two techniques.`},
+  {k:'ember',kl:'a run',t:R`S,\ aSb,\ aaSbb,\ aaabbb`,n:`One technique a step.`},
+  {k:'ember',kl:'every stage',t:R`a^{k} S b^{k} \text{ or } a^{k} b^{k}`,n:`By induction.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{sentences} = \{a^{n} b^{n} : n \ge 1\}}`,n:`Exactly these.`}
+],{title:'The slides · techniques that build strings · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'start',t:R`S,\ aSBC,\ aaBCBC`,n:`Grow.`},
+  {k:'ember',kl:'swap',t:R`aaBBCC`,n:`CB becomes BC.`},
+  {k:'ember',kl:'lower',t:R`aabbCC,\ aabbcc`,n:`One letter at a time.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{a^{n} b^{n} c^{n}}`,n:`No technique shortens a string.`}
+],{title:'The slides · a grammar that reorders · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'the state',t:R`\text{remainder of } [w] \text{ by } 3`,n:`After reading w.`},
+  {k:'ember',kl:'a new digit',t:R`[wd] = 2[w] + d`,n:`Writing in twos.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{r \mapsto \text{remainder of } 2r + d}`,n:`Three states are enough.`},
+  {k:'teal',kl:'nine',t:R`0 \to 1 \to 2 \to 1 \to 0`,n:`1001: yes.`},
+  {k:'teal',kl:'eleven',t:R`0 \to 1 \to 2 \to 2 \to 2`,n:`1011: no.`}
+],{title:'The slides · the machine with no memory · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'claim',t:R`y \text{ between } h_0, h_n \Rightarrow y = h_i`,n:`For some i.`},
+  {k:'ember',kl:'the step',t:R`y \text{ beyond } h_n,\ \text{not beyond } h_{n+1}`,n:`The new case.`},
+  {k:'ember',kl:'neighbours',t:R`h_{n+1} = h_n \pm 1`,n:`No integer between.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{y = h_{n+1}}`,n:`It is hit.`}
+],{title:'The slides · a count that never skips · ← → keys work'});
+stepper('#sl6',[
+  {k:'plain',kl:'the pattern',t:R`\texttt{[0-9]\{5\}(-[0-9]\{4\})?}`,n:`Five digits, maybe four more.`},
+  {k:'ember',kl:'match',t:R`\texttt{94110},\ \ \texttt{94110-1234}`,n:`Both fit.`},
+  {k:'ember',kl:'no match',t:R`\texttt{9411},\ \ \texttt{94110-12}`,n:`Too short.`},
+  {k:'ember',kl:'beyond it',t:R`\htmlClass{new}{\text{brackets to any depth}}`,n:`An unbounded count.`}
+],{title:'The slides · a pattern that checks a postcode · ← → keys work'});
 })();
 </script>
 <script src="tray.js"></script>

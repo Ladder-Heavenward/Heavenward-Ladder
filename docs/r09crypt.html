@@ -93,6 +93,7 @@ A \oplus B = B \oplus A @@ four rows; "exactly one of" does not care about order
   </pre>
   <div class="eqline c6" data-tex="\begin{aligned}&amp;m \oplus 0 = m;\quad m \oplus m = 0;\quad m \oplus k = k \oplus m\\ &amp;(m \oplus k) \oplus j = m \oplus (k \oplus j)\end{aligned}"></div>
   <p data-pid="078990">Each fact is true at every place, so it is true for lists of bits, place by place. That is all the algebra the pad needs.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · exclusive or · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -119,6 +120,7 @@ k = 10110\ 00111\ 11001\ 01101 @@ twenty coin tosses, heads 1
 c = m \oplus k = \htmlClass{new}{11101\ 01001\ 11010\ 00101} @@ place by place. 11101 is 29 and 11010 is 26: no letter. The cipher text is bits, not letters
 c \oplus k = 01011\ 01110\ 00011\ 01000 = \htmlClass{keep}{\text{LODI}} @@ own-way-back
   </pre>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · the pad · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -140,6 +142,7 @@ m \oplus k = c \Rightarrow m \oplus (m \oplus k) = m \oplus c @@ only one key: �
   <div class="eqline c6" data-tex="\begin{aligned}&amp;k \mapsto k \oplus c = E_c:\\ &amp;\qquad\text{a bijection, keys} \to \text{messages}\end{aligned}"></div>
   <p data-pid="a35f03">Read it as a function. Fix the cipher text c. The function k ↦ k ⊕ c sends each key to the message it decrypts c into. It is E_c, so it undoes itself, so it is a bijection from the keys onto the messages of length n. Trying every key lists every message of that length, each exactly once. For LODI's cipher text, the key 10011 01001 10000 10111 gives OAKS, and 10001 01001 10110 00101 gives MAMA. Nothing in the list points at LODI.</p>
   <p data-pid="268db8">That is the exact sense of "hides everything". It needs the key to have been picked with no pattern an attacker could guess: coin tosses, not a phrase from a book. Then the attacker has no reason to prefer one key, and so none to prefer one message. The cipher text says how long the message is, and nothing else.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · why the pad hides everything · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -337,6 +340,24 @@ stepper('#sl1',[
 
 function fitRows(){ document.querySelectorAll('.rows .row').forEach(r=>{ const m=r.querySelector('.m'); if(!m) return; r.classList.remove('wide'); if(m.scrollWidth>m.clientWidth+2) r.classList.add('wide'); }); }
 Rung.ready(()=>{ setTimeout(fitRows,0); setTimeout(fitRows,700); }); window.addEventListener('resize',fitRows); if(document.fonts) document.fonts.ready.then(fitRows);
+stepper('#sl2',[
+  {k:'plain',kl:'with 0',t:R`A \oplus 0 = A`,n:`Two rows.`},
+  {k:'ember',kl:'with itself',t:R`\htmlClass{new}{A \oplus A = 0}`,n:`Never exactly one.`},
+  {k:'ember',kl:'order',t:R`A \oplus B = B \oplus A`,n:`Four rows.`},
+  {k:'ember',kl:'grouping',t:R`(A \oplus B) \oplus C = A \oplus (B \oplus C)`,n:`Eight rows: an odd number of 1s.`}
+],{title:'The slides · exclusive or · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'twice',t:R`(m \oplus k) \oplus k`,n:`Lock, then lock again.`},
+  {k:'ember',kl:'regroup',t:R`m \oplus (k \oplus k)`,n:`Eight rows.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{m \oplus 0 = m}`,n:`Its own way back.`},
+  {k:'teal',kl:'LODI',t:R`01011\ 01110\ 00011\ 01000`,n:`In fives.`},
+  {k:'teal',kl:'with the key',t:R`11101\ 01001\ 11010\ 00101`,n:`Bits, not letters.`}
+],{title:'The slides · the pad · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'some key',t:R`m \oplus (m \oplus c) = c`,n:`The key m ⊕ c works.`},
+  {k:'ember',kl:'only one',t:R`m \oplus k = c \Rightarrow k = m \oplus c`,n:`⊕ m on both sides.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{one key for each } m}`,n:`Every message fits the cipher text.`}
+],{title:'The slides · why the pad hides everything · ← → keys work'});
 })();
 </script>
 <script src="tray.js"></script>
