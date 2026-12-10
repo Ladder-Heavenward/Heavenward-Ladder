@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which of Rung 1’s Techniques Does a Qubit Keep?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style></style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="inf89.html">← ∞Ζ can a crystal be designed before it is made?</a><a href="inf91.html">next: ∞β what becomes of a truth table in a quantum computer? →</a></p>
+  <div class="tags"><span class="tag now">∞i · research front</span></div>
+  <h1>Which of Rung 1’s Techniques Does a Qubit Keep?</h1>
+  <p data-pid="5ae37b">Rung 1 gave every statement a row value: in each way the letters can come out, the statement holds or it does not. Rung 2 added “every” and “some”, and rung 3 added “necessary” and “possible”. All three took one thing for granted, so quietly that no page stated it: that every claim in play has its value at once, whether or not anyone looks. For a qubit that is false. Reading one thing about it can spoil what a second reading would have shown. So ask the three rungs again, of claims that can be tested on a quantum system. Which joining words still make sense, and which of their techniques survive? Is there an “if”? Do “every” and “some” exist? What are the worlds? The answers were begun in 1936 and are not finished. Most techniques survive. One entry of 1f3’s list, spread and over or, fails outright, and a weaker technique stands in for it. “If” survives in a damaged form, and gains a partner that rung 1 never had, an “and” in which order matters. “Some” exists and “every”, in the sense of arrows, does not. And the worlds turn out to be ones the ladder already drew at 3b8.</p>
+  <p class="gesture" data-pid="63e564">The claims that can be tested on a quantum system are the spaces inside its state space, joined by common part, sum and right angles; they keep most of rung 1’s techniques, lose spread and over or, and in a state space of dimension three or more cannot all be given a true or a false at once. If p is part of q, then q is p or (q and not p). “If p then q” is not p, or (p and q). “p and then q” is not “q and then p”. The worlds are the states, and one sees another when they are not at right angles.</p>
+</header>
+
+<section class="class step" data-step="inf90.1">
+  <h2 class="sthead"><span class="stno">inf90.1</span>A Claim Is a Space</h2>
+  <p data-pid="76309f">Start at a table, in rung 0’s words, before any vectors.</p>
+  <p data-pid="f2125e">Take a lens from a pair of polarized sunglasses. Polarized is the exact word: the lens lets through light that shakes along one line, and stops light that shakes across it. Light that has come through it is changed. It will surely get through another lens held the same way. It is surely stopped by a lens held crossways. Hold the other lens at a tilt, and some of the light gets through and some does not.</p>
+  <p data-pid="6a0393">Name three claims about a bit of light. Each is about what is sure.</p>
+  <ul>
+    <li data-pid="302256">U: it is sure to get through an upright lens.</li>
+    <li data-pid="85243d">S: it is sure to get through a sideways lens.</li>
+    <li data-pid="965f02">T: it is sure to get through a tilted lens.</li>
+  </ul>
+  <p data-pid="ea2284">Now join them, as rung 1 joined statements.</p>
+  <ul>
+    <li data-pid="941ea3"><b>not.</b> “Not U.” The same claim as S. Light sure to be stopped by the upright lens is light sure to pass the sideways one.</li>
+    <li data-pid="b987f6"><b>or.</b> “U or S.” So for all light, whatever it is.</li>
+    <li data-pid="d50910"><b>or, once more.</b> “T, and so (U or S).” So. Yet tilted light is not U, and it is not S. The “or” is so and neither side is.</li>
+    <li data-pid="e0924b"><b>and.</b> “T and U.” Never so. No light is sure of both lenses.</li>
+    <li data-pid="b7f789"><b>and.</b> “T and S.” Never so, the same way.</li>
+  </ul>
+  <p data-pid="3aabe4">Put two of those lines together.</p>
+  <ul>
+    <li data-pid="e35f5e">“T, and (U or S).” Since “U or S” is so for all light, this says only T. Some light makes it so.</li>
+    <li data-pid="baba75">“(T and U), or (T and S).” Each half is never so. So the whole is never so.</li>
+  </ul>
+  <p data-pid="ca0b30">In rung 1 those two statements say the same thing. Here the first can be so and the second cannot. Everything on this page is that table, said exactly.</p>
+  <p data-pid="bb5571">The word “sure” carries the weight. A claim is so only when its test cannot fail. That is how an “or” can be so with neither side so: the light is sure of neither lens, and it is still light, which is all that “U or S” asks.</p>
+  <p data-pid="aa1c8b">Now the same thing with vectors. The light at the table is a qubit: U is the line of |0⟩, S is the line of |1⟩, and T is the line of (|0⟩ + |1⟩)/√2.</p>
+  <p data-pid="9cf40e">41phys1 made a qubit’s states the vectors of size one in a plane of two turning dimensions. Take a claim that a reading can test: “a reading along |0⟩, |1⟩ gives 0”. It holds for sure in the state |0⟩ and its multiples, and in no other state. Those multiples are a line through 0. So the claim is a line. Every claim that one reading can test for sure is a space inside the plane (27a2): a set of vectors closed under adding and stretching.</p>
+  <p data-pid="9ab64f">In the plane of one qubit the claims are few in kind: 0 alone, each line through 0, and the whole plane. 0 alone is the claim that never holds. The whole plane is the claim that always does.</p>
+  <p data-pid="323315">From here on, on this page, the words “and”, “or” and “not” are given a further job, for claims on a quantum system. Their rung 1 jobs still hold for statements about those claims, and every proof on this page uses them in the rung 1 sense.</p>
+  <ul>
+    <li data-pid="0e9f72"><b>p and q</b>: the common part of the two spaces (2h9). In the plane of one qubit, two different lines have only 0 in common.</li>
+    <li data-pid="30207b"><b>p or q</b>: the sum of the two spaces, 27b’s U + W: every vector that is one of p’s plus one of q’s. Two different lines give the whole plane.</li>
+    <li data-pid="93127a"><b>not p</b>: every vector at right angles to all of p (31a1). For a line p, the line at right angles to it.</li>
+    <li data-pid="b2016c"><b>p is part of q</b>: every vector of p is in q (2e9). 0 alone is part of every line, and every line is part of the plane.</li>
+  </ul>
+  <p data-pid="d6d9d1">“Or” is where the new thing enters. The sum of two lines holds vectors that lie on neither. So “p or q” can hold in a state where p does not hold and q does not hold. Rung 1’s “or” never did that.</p>
+  <p data-pid="dd1eee">Kept-three technique: <b>for any claim p on a qubit, three entries of 1f3’s list are kept. Not-not: not not p is p. The either-way principle: p or not p is the whole plane. Clash: p and not p is 0 alone.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the kept-three technique">
+p \text{ a line}:\ \text{not } p = \text{the one line at right angles to } p @@ a plane
+\text{not not } p = \text{the line at right angles to that} = p @@ so not-not holds
+p \ne \text{not } p:\ p \text{ or not } p = \text{the whole plane} @@ the sum of two different lines
+p \text{ and not } p = 0 \text{ alone} @@ their common part
+0 \text{ alone},\ \text{the whole plane}:\ \text{each is the not of the other} @@ the three claims are checked directly
+\htmlClass{new}{\text{not-not, the either-way principle and clash are kept}} \quad \blacksquare @@ for every claim on a qubit
+  </pre>
+  <p data-pid="dcc1f0">So clash and the either-way principle both stand. Not-not stands in both directions, where rung 1 had to wait for rung 7 for one of them. What changes is what the second one means. The claim “p or not p” holds in every state. It does not follow that every state is in p or in not p. Most states are in neither.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · three lenses · ← → keys work</div></section>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · kept three · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3><div class="phkey"></div>
+    <ol class="stql">
+      <li><span class="qid">∞i.1.1</span><span class="ph understand">understand</span>Why is a testable claim about a qubit a line, the whole plane, or 0 alone? <br>What are “and”, “or” and “not” for such claims? <br>How can “p or not p” hold in a state that is in neither p nor not p?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="inf90.2">
+  <h2 class="sthead"><span class="stno">inf90.2</span>The Rewrite That Fails, and the Technique That Stands In</h2>
+  <p data-pid="e7e2c8">Take three claims. q: the line of |0⟩. r: the line of |1⟩. p: the line of (|0⟩ + |1⟩)/√2.</p>
+  <p data-pid="4831f7">They are the three lenses of inf90.1: q is U, r is S, and p is T. The technique below is the pair of statements from the table, proved.</p>
+  <p data-pid="5b83a6">No-spread technique: <b>for these three, p and (q or r) is p, and (p and q) or (p and r) is 0 alone.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the no-spread technique">
+q \text{ or } r = \text{the sum of the two lines} = \text{the whole plane} @@ two different lines
+p \text{ and } (q \text{ or } r) = p \text{ and the whole plane} = p @@ the common part
+p \text{ and } q = 0 \text{ alone},\quad p \text{ and } r = 0 \text{ alone} @@ two different lines have only 0 in common
+\htmlClass{new}{(p \text{ and } q) \text{ or } (p \text{ and } r) = 0 \text{ alone} \ne p} \quad \blacksquare @@ spread and over or fails
+  </pre>
+  <p data-pid="6d5e6e">1f3’s list has the technique spread and over or. For these claims it fails. It cannot simply be dropped, though, since without any technique of the kind almost nothing could be proved. A weaker one takes its place.</p>
+  <p data-pid="bcf9d3">Part-and-rest technique: <b>if p is part of q, then q is p or (q and not p).</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the part-and-rest technique">
+v \in q:\ v = a + b,\ a \in p,\ b \text{ at right angles to all of } p @@ the shadow of v on p (rung 31)
+a \in p,\ p \text{ part of } q:\ a \in q @@ p is part of q
+b = v - a,\ v \in q,\ a \in q:\ b \in q @@ a space holds its differences
+b \in \text{not } p:\ b \in (q \text{ and not } p) @@ the common part
+v = a + b \in p \text{ or } (q \text{ and not } p) @@ a vector of one plus a vector of the other
+p,\ (q \text{ and not } p) \text{ part of } q:\ \text{their sum holds nothing outside } q @@ both sit inside q
+\htmlClass{new}{q = p \text{ or } (q \text{ and not } p)} \quad \blacksquare @@ each is part of the other
+  </pre>
+  <p data-pid="58b72d">Read it as: a larger claim is the smaller one together with what is left over. Spread and over or says this and much more. Here only this much is true.</p>
+  <p data-pid="efb27d">When does spread and over or come back? Whenever the claims can all be read by one reading. Claims that can be read together have an accepted name: they are compatible, from the Latin for bearing with one another. It is this page’s one academy word. Lines that are each the same as, or at right angles to, each other spread perfectly well. Rung 1 is the logic of claims that can be checked together. Every set of such claims inside the quantum logic is a copy of rung 1, and the quantum logic is many copies of rung 1 that overlap and do not fit into one.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · no spread · ← → keys work</div></section>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · part and rest · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">∞i.2.1</span><span class="ph understand">understand</span>Follow p, q and r through both sides of spread and over or. <br>What does the part-and-rest technique say, and where in its proof is “p is part of q” used? <br>For which claims does spreading still hold?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="inf90.3">
+  <h2 class="sthead"><span class="stno">inf90.3</span>No Row for Every Claim</h2>
+  <p data-pid="11a788">1e6 made a row: one way for every letter to come out. Is there a row for the claims of a quantum system? That would be a marking of every line as true or false that respects the joining words. At the least it must do this: among any set of lines that are at right angles to one another and whose sum is the whole space, exactly one is marked true. Those lines are the outcomes of one reading, and a reading has one outcome.</p>
+  <p data-pid="ab76a6">For one qubit such a marking exists. Lines at right angles come in pairs, and one of each pair can be picked.</p>
+  <p data-pid="304626">For a state space of dimension three or more it was proved in 1967 that no such marking exists. The proof is not on this page. It exhibits a finite set of lines in a space of three dimensions, tangled so that every way of marking them breaks that demand at some reading. The first proof used 117 lines, and later ones use far fewer.</p>
+  <p data-pid="32e349">So there is no row. The value a reading gives is not a value the claim had beforehand, whatever the other readings. It depends on which other claims are read with it. This is the fact beneath the last footing: the copies of rung 1 overlap, and no single table sits behind them all.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">∞i.3.1</span><span class="ph understand">understand</span>What would a row for the claims of a quantum system have to do? <br>Why does one exist for a single qubit? <br>What was proved for dimension three or more, and what does it say about a value read off a system?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="inf90.4">
+  <h2 class="sthead"><span class="stno">inf90.4</span>“If”, and “And Then”</h2>
+  <p data-pid="4130e8">Rung 1 had if-as-or: “if p then q” may be written “not p, or q”. For spaces that will not do: with p and q two different lines that are not at right angles, “not p, or q” is the whole plane, though p is no part of q. The usual repair is this.</p>
+  <p data-pid="097edd">From here on, if p then q is the claim: not p, or (p and q).</p>
+  <p data-pid="a0eae7">If-is-part technique: <b>“if p then q” is the whole space exactly when p is part of q.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the if-is-part technique">
+(p \text{ and } q) \text{ part of } p:\ \text{not } p \text{ at right angles to } (p \text{ and } q) @@ the meaning of not
+\dim\big(\text{not } p \text{ or } (p \text{ and } q)\big) = \dim \text{not } p + \dim (p \text{ and } q) @@ spaces at right angles (rung 27)
+= (n - \dim p) + \dim (p \text{ and } q) @@ in a space of dimension n
+= n \text{ exactly when } \dim (p \text{ and } q) = \dim p @@ take n from both sides
+\htmlClass{new}{\text{exactly when } (p \text{ and } q) = p:\ p \text{ part of } q} \quad \blacksquare @@ (p and q) is part of p
+  </pre>
+  <p data-pid="229302">So this “if” is always true exactly when it should be. Carry-through also stands: from p, and “if p then q”, you may write q. But statements that cannot fail in rung 1 (1e9) can fail here. Take 1e’s free-if technique, written as one statement: “if p then (if q then p)”. Let p be the line of (|0⟩ + |1⟩)/√2 and q the line of |0⟩.</p>
+  <pre class="lines" data-k="ember" data-label="this page: free-if fails">
+\text{if } q \text{ then } p = \text{not } q \text{ or } (q \text{ and } p) @@ the meaning of if
+= \text{the line of } |1\rangle \text{ or } 0 \text{ alone} = \text{the line of } |1\rangle @@ two different lines have only 0 in common
+\text{if } p \text{ then (the line of } |1\rangle) = \text{not } p \text{ or } (p \text{ and the line of } |1\rangle) @@ the meaning of if
+= \text{not } p \text{ or } 0 \text{ alone} = \text{not } p @@ the same way
+\htmlClass{new}{\text{not } p \text{ is a line, and not the whole plane}} @@ so the statement fails
+  </pre>
+  <p data-pid="8c1cbf">Four other candidates for “if” can be built from “and”, “or” and “not” that agree with this one on when it is always true. They differ everywhere else, and none keeps all of rung 1’s techniques for “if”. That is the standing weakness of the logic: it has no “if” that one can freely reason with.</p>
+  <p data-pid="1970ac">It has something rung 1 lacks, though.</p>
+  <p data-pid="ddd02a">From here on, p and then q is the claim: q, and (p or not q).</p>
+  <p data-pid="ef408d">It is the shadow that p casts on q: where a state of p can be found after a reading that asked q and got yes. For p and q two different lines not at right angles, “p or not q” is the whole plane, so “p and then q” is q. By the same working “q and then p” is p. The order matters, because the first reading moved the state.</p>
+  <p data-pid="e337cb">This one can be seen at the table. Stack the lenses and look through them.</p>
+  <ul>
+    <li data-pid="4627ca">Upright, and then sideways: dark. Nothing gets through. After the upright lens the light is U, and U is “not S”.</li>
+    <li data-pid="72d452">Upright, and then tilted, and then sideways: light comes through. The tilted lens in the middle turned the light to T, and T is neither S nor “not S”, so some of it passes.</li>
+    <li data-pid="bdada5">Upright, and then sideways, and then tilted: dark again.</li>
+  </ul>
+  <p data-pid="31c9df">A lens put between two crossed lenses lets light through that was stopped before. So “U and then T” is T, and “T and then U” is U, and the two are different claims. No “and” of rung 1 could tell the order of its two sides.</p>
+  <p data-pid="70d311">The two new words are a pair. “p and then q” is part of r exactly when p is part of “if q then r”. In rung 1 the same holds with plain “and”: that is the technique hypotheses-in-turn, where an “if” whose hypothesis is an “and” is an “if” inside an “if”. So here “if” was never the partner of “and”. It is the partner of “and then”, in the sense of 48f3’s two maps that fix each other.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · if is part · ← → keys work</div></section>
+  <section class="slides" id="sl6"><div class="eyebrow">The slides · free-if fails · ← → keys work</div></section>
+  <section class="slides" id="sl7"><div class="eyebrow">The slides · and then · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">∞i.4.1</span><span class="ph understand">understand</span>What is “if p then q” for spaces, and when is it the whole space? <br>Follow the lines of the failing statement. <br>Work out “p and then q” and “q and then p” for two different lines not at right angles. What does the difference mean for readings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="inf90.5">
+  <h2 class="sthead"><span class="stno">inf90.5</span>Every and Some</h2>
+  <p data-pid="e672ad">Take a family of claims, p(x) for each x in some set. Two claims can be built from it at once.</p>
+  <ul>
+    <li data-pid="26006e">For every x, p(x): the common part of all the spaces p(x).</li>
+    <li data-pid="541fc6">For some x, p(x): the sum of all of them.</li>
+  </ul>
+  <p data-pid="e84c16">The first behaves as rung 2’s “every” did. The second carries the newness of “or”: “for some x, p(x)” can hold in a state where no single p(x) holds. Rung 2 said a “some” means an example exists (2c2). Here a “some” can be true with no example.</p>
+  <p data-pid="3b6fdd">There is a deeper sense of the two words. inf02 made “every” and “some” two sides of one arrow: each is a partner, on one side or the other, of carrying a claim back along a map. For quantum claims it was shown in 2009 that a “some” of that kind exists, and that an “every” of that kind cannot. The big common part is still there. What is missing is an “every” that fits with the maps.</p>
+  <p data-pid="c533c5">A whole theory of sets has also been built, in 1981, in which a statement’s value is a claim of this logic in place of a 0 or a 1. Inside it, the real numbers turn out to match the quantities that can be measured on the system.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">∞i.5.1</span><span class="ph understand">understand</span>What are “for every x” and “for some x” for a family of spaces? <br>How can “for some x, p(x)” hold with no example? <br>In what sense does “some” exist and “every” not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="inf90.6">
+  <h2 class="sthead"><span class="stno">inf90.6</span>Worlds at an Angle</h2>
+  <p data-pid="5c3794">3b8 drew worlds that see one another, and read “necessary” as true in every world seen and “possible” as true in some world seen. The quantum logic is a logic of exactly that kind, and the worlds are not far to seek.</p>
+  <p data-pid="31d9f6">Let the worlds be the states, each taken with all its multiples: the lines. From here on, a world w sees a world u when the two are not at right angles. That is: when a system in state w, asked whether it is in u, could answer yes.</p>
+  <ul>
+    <li data-pid="422fb7">Every world sees itself: sees is reflexive (2i12).</li>
+    <li data-pid="ab497b">If w sees u then u sees w: sees is symmetric.</li>
+    <li data-pid="7f9c15">Sees is not transitive. The line of |0⟩ sees the line of (|0⟩ + |1⟩)/√2, which sees the line of |1⟩. The line of |0⟩ does not see the line of |1⟩.</li>
+  </ul>
+  <p data-pid="fff0a2">By its own meaning, not p is the set of worlds that see no world of p. And the claims are picked out among all sets of worlds by one test.</p>
+  <p data-pid="f5011a">Seen-through technique: <b>for a claim p, a world w is in p exactly when every world that w sees, sees some world in p.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the seen-through technique">
+w \in p,\ w \text{ sees } u:\ u \text{ sees } w,\ w \in p @@ sees is symmetric: u sees a world in p
+w \notin p:\ \text{a vector of } w \text{ is } a + b,\ a \in p,\ b \text{ at right angles to all of } p @@ the shadow (rung 31)
+b \ne 0 @@ w is outside p
+u = \text{the line of } b:\ \langle a + b,\ b\rangle = \langle b,\ b\rangle \ne 0 @@ so w sees u
+u \text{ at right angles to all of } p:\ u \text{ sees no world in } p @@ the meaning of sees
+\htmlClass{new}{w \notin p:\ w \text{ sees a world that sees no world in } p} \quad \blacksquare @@ both directions are shown
+  </pre>
+  <p data-pid="3fa668">In rung 3’s words: a claim holds at a world exactly when □◇ of it is so there. So every technique of this logic can be turned into a statement of rung 3 about worlds that see one another, and checked there.</p>
+  <p data-pid="4d8bdd">How far that goes was settled in two steps. In 1974 it was proved that the logic with every technique but part-and-rest is exactly the logic of all such relations: any sees that is reflexive and symmetric. In 1984 it was proved that part-and-rest is different. No condition on the seeing, stated with “every” and “some” over the worlds, picks out the relations where it holds.</p>
+  <section class="slides" id="sl8"><div class="eyebrow">The slides · seen through · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">∞i.6.1</span><span class="ph understand">understand</span>What are the worlds, and when does one see another? <br>Which of 3b8’s conditions on seeing hold and which fails? <br>What does the seen-through technique say in rung 3’s words?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="inf90.7">
+  <h2 class="sthead"><span class="stno">inf90.7</span>Possibilities That Cancel</h2>
+  <p data-pid="88d437">3b3 made “possible” a “some”: one way is enough, and more ways can only help. For a qubit a reading is possible when its weight is not 0 (41phys1). And weights add before they are squared. From here on, the even-spread gate is the gate that sends |0⟩ to (|0⟩ + |1⟩)/√2 and |1⟩ to (|0⟩ − |1⟩)/√2. At the table of inf90.1 it carries U to T, upright light to tilted. 41·phys wrote this gate with a single letter. This page writes its name in full, in prose and in proof lines alike.</p>
+  <p data-pid="0ea0b8">Cancel technique: <b>the even-spread gate, run twice on |0⟩, gives |0⟩: after one run both readings are possible, and after two the reading 1 is impossible.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the cancel technique">
+|0\rangle \mapsto (|0\rangle + |1\rangle)/\sqrt2,\quad |1\rangle \mapsto (|0\rangle - |1\rangle)/\sqrt2 @@ the even-spread gate (inf27.1)
+\text{one run: weights } \tfrac{1}{\sqrt2},\ \tfrac{1}{\sqrt2} @@ each reading has chance ½
+\text{two runs: } \tfrac12(|0\rangle + |1\rangle) + \tfrac12(|0\rangle - |1\rangle) @@ the gate on each part
+\htmlClass{new}{\text{weight on } 1:\ \tfrac12 - \tfrac12 = 0,\quad \text{weight on } 0:\ \tfrac12 + \tfrac12 = 1} \quad \blacksquare @@ the two roads to 1 cancel
+  </pre>
+  <p data-pid="29e677">There are two roads to the reading 1, through 0 and through 1 in the middle. Each road alone makes it possible: block either one and the reading 1 turns up half the time. Together they make it impossible. In rung 3 two possibilities never make an impossibility. Here they can. That is the one fact on which every gain of a quantum computer rests.</p>
+  <section class="slides" id="sl9"><div class="eyebrow">The slides · cancel · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">∞i.7.1</span><span class="ph understand">understand</span>Follow |0⟩ through two runs of the even-spread gate. <br>Which two roads lead to the reading 1, and why do they cancel? <br>Which property of 3b3’s “possible” has failed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="inf90.8">
+  <h2 class="sthead"><span class="stno">inf90.8</span>What Is Argued Now</h2>
+  <p data-pid="a877c5"><b>Is this the logic of the world?</b> In the 1960s it was argued that this logic should replace rung 1’s, as curved geometry replaced flat. Few hold that now. The page itself is the reason: every proof above was carried out in rung 1’s logic, about spaces. The claims of a qubit are joined by new words with techniques of their own. Reasoning about them is not.</p>
+  <p data-pid="5cecfc"><b>Keep spreading, give up “p or not p”?</b> A second route, worked on since the late 1990s, takes the many overlapping copies of rung 1 as the points of a space and reads a logic off that space, in the manner of inf18 and inf19. The logic that comes out keeps spread and over or and loses the either-way principle: it is 7b8’s constructive logic. So there are two repairs for one break, and which says more about the physics is open.</p>
+  <p data-pid="63d09e"><b>What is the missing row good for?</b> inf90.3’s result began as a puzzle about hidden values. Since 2014 it has been studied as a resource: for one family of quantum computers it was shown that the cheap operations can all be explained by a row, and that the extra ingredient which gives the machine its power must be one for which no row exists. Whether that holds for quantum computers in general is open.</p>
+  <p data-pid="f112ad"><b>Logics of “after”.</b> “After a reading that gives p, q holds”, and “after this gate, q holds”, are words of rung 3’s kind over actions. Logics built on them since 2005 put “and then” at the centre and treat the claims and their joining words as what is left when the actions are forgotten.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">∞i.8.1</span><span class="ph understand">understand</span>Why is rung 1 still the logic in which this page’s proofs are made? <br>What are the two repairs for the failure of spreading, and what does each give up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="inf90.9">
+  <h2 class="sthead"><span class="stno">inf90.9</span>Moves to Watch Out For</h2>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{p or not p holds, and the state is not in p, so it is in not p}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the sum holds states that are in neither
+\text{spread and over or, on claims that are not compatible}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; inf90.2: p and (q or r) is p, and the two halves give 0 alone
+\text{for some x, p(x), so name the x}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a “some” here can hold with no example
+\text{if-as-or, on claims}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it comes out always true for claims where p is no part of q
+\text{p and then q, read as q and then p}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the first reading moved the state
+\text{the reading gave 0, so the claim was true before the reading}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; for dimension three or more there is no row: inf90.3
+\text{w sees u and u sees v, so w sees v}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; sees is not transitive
+\text{quantum logic shows rung 1 is false}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; rung 1 holds for every set of claims that can be checked together, and it is the logic every proof here was made in
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">∞i.9.1</span><span class="ph understand">understand</span>Which of these moves treats “or” as rung 1’s “or”? <br>Why does the order of “and then” matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="history themeend">
+  <div class="eyebrow">A short history · told from more than one side</div>
+  <h2>How we got here</h2>
+  <p data-pid="085b97">The logic was set out in 1936 by two mathematicians, one of whom had four years earlier given quantum theory its mathematical form. They noticed that the spreading rewrite failed and proposed a weaker technique. Their choice turned out to be wrong for spaces of endless dimension, and the part-and-rest technique replaced it in the years after.</p>
+  <p data-pid="206c24">For thirty years the subject belonged to mathematicians. Then a philosopher argued, in 1968, that the logic was not a curiosity but a discovery: that the world’s own logic is this one, and that the puzzles of quantum theory dissolve once rung 1 is given up. Critics answered on two fronts. The joining words here are new words and not the old ones with new techniques. And the logic has no workable “if”, so nobody can reason in it, only about it. The philosopher withdrew much of the claim decades later. Some hold that the critics won too completely, and that the question of what the logic tells us about the world was dropped and not answered.</p>
+  <p data-pid="9645ca">The proof that no row exists came in 1967 from two mathematicians, and a physicist had reached much the same point a year before by another road. For a long time it was read as a result about what cannot be. The turn to treating it as something a computer can use came after 2000.</p>
+</section>
+
+<nav class="nextrung"><a href="inf89.html">← ∞Ζ · can a crystal be designed before it is made?</a><a href="inf91.html">∞β · what becomes of a truth table in a quantum computer? →</a></nav>
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+<h3>The accepted names</h3><p>The claims of a system are the <i>closed subspaces</i> of its <i>Hilbert space</i>, and together they are a <i>Hilbert lattice</i>. “And” is the <i>meet</i>, “or” the <i>join</i>, “not” the <i>orthocomplement</i>. The spreading rewrite is <i>distributivity</i>, and part-and-rest is the <i>orthomodular law</i>; without it the logic is <i>orthologic</i>. Compatible claims are also said to be <i>commuting</i>, and a copy of rung 1 inside the lattice is a <i>Boolean subalgebra</i> or <i>context</i>. The no-row result is the <i>Kochen–Specker theorem</i>, and the dependence of a value on what is read with it is <i>contextuality</i>. The “if” is the <i>Sasaki hook</i> and “and then” the <i>Sasaki projection</i>; their pairing is an <i>adjunction</i>. The worlds and their seeing are an <i>orthoframe</i>, and the rung 3 logic of a sees that is reflexive and symmetric is the <i>modal logic B</i>. The even-spread gate is the <i>Hadamard gate</i>. The logics of “after” are <i>dynamic quantum logics</i>. The second repair is the <i>topos approach</i>.</p><h3>Rung 1’s names, and theirs</h3><p>The page uses the names of 1f3’s list. Spread and over or is <i>distributivity</i>. Not-not is <i>double negation</i>. The either-way principle is <i>excluded middle</i>. Clash is <i>non-contradiction</i>. If-as-or is <i>material implication</i>. Carry-through is <i>modus ponens</i>. Free-if is <i>weakening</i>, one of the paradoxes of material implication. Hypotheses-in-turn is <i>exportation</i>; as a pairing of “and” with “if” it is <i>residuation</i>, or the <i>deduction property</i>.</p><h3>Who said it first</h3><p>Garrett Birkhoff and John von Neumann, 1936. Usa Sasaki gave the hook and projection in 1954. Hilary Putnam argued that logic is empirical in 1968. Simon Kochen and Ernst Specker proved the no-row theorem in 1967; John Bell’s related argument is from 1966. Robert Goldblatt proved the 1974 and 1984 results on worlds. Gaisi Takeuti built the set theory in 1981. Chris Heunen showed in 2009 that “some” exists and “every” cannot; with Bart Jacobs he obtained the hook and “and then” as two sides of one arrow. Chris Isham and Jeremy Butterfield began the topos approach in 1998. Alexandru Baltag and Sonja Smets gave a dynamic quantum logic in 2005. Mark Howard, Joel Wallman, Victor Veitch and Joseph Emerson published the 2014 result on contextuality as a resource.</p><h3>A proof that is not allowed</h3><p>“The qubit is in the state (|0⟩ + |1⟩)/√2. The claim ‘it is 0 or it is 1’ holds in every state. So it is 0 or it is 1, and we do not know which.” Not allowed: “or” is the sum, and the state lies in the sum of the two lines and on neither. inf90.7 shows the difference can be tested: a qubit that was secretly 0 or secretly 1 would read 1 half the time after one more run of the even-spread gate, and this one never does.</p><h3>Sources</h3><p>The 2009 result on “some” and “every”, and the pairing of “if” with “and then”, were looked up when the page was drafted. The other dates and results on this page (1936, 1954, 1966, 1967 and the 117 lines, 1968, 1974, 1981, 1984, 1998, 2005, 2014) are not yet revisited against two sources each. The lens facts can be checked with two pairs of polarized sunglasses.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script>
+(function(){
+const {tex,col,stepper,plane}=Rung;
+const R=String.raw;
+const $=id=>document.getElementById(id);
+const fm=(v,d)=>{ if(v===null||!isFinite(v)) return '—'; let s=v.toFixed(d==null?4:d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s==='-0'?'0':s; };
+const mm=(v,d)=>fm(v,d).replace('-','−');
+const Nw='\\htmlClass{new}';
+
+
+stepper('#sl1',[
+  {k:'plain',kl:'three claims',t:R`U,\ S,\ T`,n:`Sure of the upright, the sideways, the tilted lens.`},
+  {k:'teal',kl:'one way',t:R`T \text{ and } (U \text{ or } S) = T`,n:`“U or S” is so for all light.`},
+  {k:'teal',kl:'the other',t:R`(T \text{ and } U) \text{ or } (T \text{ and } S)`,n:`Each half is never so.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{the two are not the same}}`,n:`In rung 1 they were.`}
+],{title:'The slides · three lenses · ← → keys work'});
+stepper('#sl2',[
+  {k:'ember',kl:'not',t:R`\text{not } p = \text{the line at right angles}`,n:`In a plane there is one.`},
+  {k:'ember',kl:'twice',t:R`\text{not not } p = p`,n:`Not-not.`},
+  {k:'ember',kl:'or',t:R`p \text{ or not } p = \text{the whole plane}`,n:`The either-way principle.`},
+  {k:'ember',kl:'and',t:R`\htmlClass{new}{p \text{ and not } p = 0 \text{ alone}}`,n:`Clash.`}
+],{title:'The slides · kept three · ← → keys work'});
+stepper('#sl3',[
+  {k:'ember',kl:'the sum',t:R`q \text{ or } r = \text{the whole plane}`,n:`Two different lines.`},
+  {k:'ember',kl:'one side',t:R`p \text{ and } (q \text{ or } r) = p`,n:`The common part with the plane.`},
+  {k:'ember',kl:'the halves',t:R`p \text{ and } q = 0 \text{ alone} = p \text{ and } r`,n:`Different lines meet only at 0.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{0 \text{ alone} \ne p}`,n:`The rewrite fails.`}
+],{title:'The slides · no spread · ← → keys work'});
+stepper('#sl4',[
+  {k:'ember',kl:'split',t:R`v = a + b`,n:`a in p, b at right angles to p.`},
+  {k:'ember',kl:'inside',t:R`a \in q,\quad b = v - a \in q`,n:`p is part of q.`},
+  {k:'ember',kl:'the rest',t:R`b \in (q \text{ and not } p)`,n:`In q, and at right angles to p.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{q = p \text{ or } (q \text{ and not } p)}`,n:`The smaller claim and what is left.`}
+],{title:'The slides · part and rest · ← → keys work'});
+stepper('#sl5',[
+  {k:'ember',kl:'if',t:R`\text{not } p \text{ or } (p \text{ and } q)`,n:`Two spaces at right angles.`},
+  {k:'ember',kl:'count',t:R`(n - \dim p) + \dim (p \text{ and } q)`,n:`Dimensions add.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{= n \text{ exactly when } p \text{ is part of } q}`,n:`The whole space.`}
+],{title:'The slides · if is part · ← → keys work'});
+stepper('#sl6',[
+  {k:'teal',kl:'inside',t:R`\text{if } q \text{ then } p = \text{the line of } |1\rangle`,n:`Not q, or 0 alone.`},
+  {k:'teal',kl:'outside',t:R`\text{if } p \text{ then (that line)} = \text{not } p`,n:`Not p, or 0 alone.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{a line, not the whole plane}}`,n:`Free-if fails.`}
+],{title:'The slides · free-if fails · ← → keys work'});
+stepper('#sl7',[
+  {k:'plain',kl:'and then',t:R`q \text{ and } (p \text{ or not } q)`,n:`The shadow p casts on q.`},
+  {k:'teal',kl:'one order',t:R`p \text{ and then } q = q`,n:`“p or not q” is the whole plane.`},
+  {k:'teal',kl:'the other',t:R`q \text{ and then } p = p`,n:`By the same working.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{the order matters}}`,n:`The first reading moved the state.`}
+],{title:'The slides · and then · ← → keys work'});
+stepper('#sl8',[
+  {k:'plain',kl:'sees',t:R`w \text{ sees } u:\ \langle w,\ u\rangle \ne 0`,n:`Not at right angles.`},
+  {k:'ember',kl:'inside',t:R`w \in p,\ w \text{ sees } u:\ u \text{ sees } w`,n:`Sees is symmetric.`},
+  {k:'ember',kl:'outside',t:R`w = a + b,\quad b \ne 0`,n:`b at right angles to all of p.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{w \text{ sees the line of } b}`,n:`Which sees no world in p.`}
+],{title:'The slides · seen through · ← → keys work'});
+stepper('#sl9',[
+  {k:'ember',kl:'one run',t:R`(|0\rangle + |1\rangle)/\sqrt2`,n:`Both readings possible.`},
+  {k:'ember',kl:'two runs',t:R`\tfrac12(|0\rangle + |1\rangle) + \tfrac12(|0\rangle - |1\rangle)`,n:`The gate on each part.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\tfrac12 - \tfrac12 = 0}`,n:`The reading 1 is impossible.`}
+],{title:'The slides · cancel · ← → keys work'});
+})();
+</script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

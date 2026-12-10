@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Becomes of a Truth Table in a Quantum Computer?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style></style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="inf90.html">← ∞i which of rung 1’s techniques does a qubit keep?</a><a href="index.html">next: the ladder →</a></p>
+  <div class="tags"><span class="tag now">∞β · research front</span></div>
+  <h1>What Becomes of a Truth Table in a Quantum Computer?</h1>
+  <p data-pid="b4361b">The page before this one asked what logic a qubit’s claims obey. This one asks the builder’s question. An ordinary computer is rung 1 made of metal: a wire for each letter and a gate for each joining word. A quantum computer has gates too, and each of them can be undone. “And” cannot. So does rung 1 fit inside such a machine? It does, with every gate rebuilt to keep what it was given. Next to those rebuilt gates stand others that no table has a column for, such as a gate which is not “not” and which, done twice, is “not”. Then the use. A statement’s circuit can be run on a weight spread over every row at once. That does not read every row. It lets the true rows be marked with a sign, and the marks be turned into chances. The result is a true row found in about the square root of the number of rows, the same gain for “every”, for “how many”, and for “every” and “some” in turns, and a proof that no method of the kind does better. Last, the tools run the other way: the logics of the page before are now used to write quantum programs and to check them.</p>
+  <p class="gesture" data-pid="e3d035">A quantum computer holds all of rung 1 in gates that can be undone, adds joining words that have no table, and answers “some row”, “every row” and “how many rows” in about √N askings of an N-row table and no fewer. The kept-and gate sends (a, b, c) to (a, b, c ⊕ ab). The root of “not” done twice is “not”. A statement’s circuit marks its true rows with a sign. One asking tells whether a one-letter column is the same in both rows. Flipping every weight about the average turns the marked row up.</p>
+</header>
+
+<section class="class step" data-step="inf91.1">
+  <h2 class="sthead"><span class="stno">inf91.1</span>A Gate That Can Be Undone</h2>
+  <p data-pid="a12821">41phys5 built gates on qubits, and every one is an undoable grid in 27d3’s sense. Whatever a quantum computer does to its rows, it can do backward. Rung 1’s “and” fails that test. From the output 0 nobody can say whether the inputs were 0 and 0, 0 and 1, or 1 and 0. Three rows went to one.</p>
+  <p data-pid="0d25be">In rung 0’s words: 1·phys wired two buttons in a line with a lamp, so that the lamp lights only when both are pressed. Joy sees the lamp dark. Which button is up? She cannot say. Randy’s, Jean’s, or both. The lamp has forgotten, and nothing done to the lamp will bring it back. A quantum gate is never allowed to forget.</p>
+  <p data-pid="4b94f2">The repair is to keep the inputs and write the answer on a third wire. From here on, a gate that does this is the kept-and gate: it writes “and” on a third wire and keeps what it was given. From here on, on this page, ⊕ means: one or the other and not both. On 0 and 1 that is adding on the clock of 2.</p>
+  <p data-pid="743174">Kept-and technique: <b>the gate that sends (a, b, c) to (a, b, c ⊕ ab) is its own undoing, and with c set to 0 its third wire comes out as a and b.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the kept-and technique">
+(a, b, c) \mapsto (a, b, c \oplus ab) \mapsto (a, b, c \oplus ab \oplus ab) @@ run it twice
+ab \oplus ab = 0 @@ on the clock of 2 (43a)
+(a, b, c) \mapsto (a, b, c) @@ the gate undoes itself, and it shuffles the eight rows of three wires among themselves
+\htmlClass{new}{c = 0:\ 0 \oplus ab = ab} \quad \blacksquare @@ 1 exactly when a and b are both 1
+  </pre>
+  <p data-pid="8ae478">With c set to 1 the third wire comes out as not (a and b). 1e16 built a statement for any column, and every such statement can be made from that one joining alone. So every statement of rung 1, on any number of letters, has a circuit of kept-and gates.</p>
+  <p data-pid="ae6364">The price is wires. Each “and” leaves its inputs lying about. They cannot be thrown away, since throwing away is not undoable, and a wire left dirty spoils the cancelling that every later footing depends on. They are cleared by a trick: run the circuit, copy the one answer wire onto a fresh wire with 41·phys’s copy gate, then run the whole circuit backward. Every spare wire returns to 0 and the answer is kept. Copying a 0 or a 1 this way is allowed. Copying a state that is spread over both is not (inf28.3).</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · kept and · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3><div class="phkey"></div>
+    <ol class="stql">
+      <li><span class="qid">∞β.1.1</span><span class="ph understand">understand</span>Why can no quantum gate be rung 1’s “and” on two wires? <br>What does the kept-and gate do with c = 0 and with c = 1? <br>Why must the spare wires be cleared, and how is it done?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="inf91.2">
+  <h2 class="sthead"><span class="stno">inf91.2</span>A Joining Word With No Table</h2>
+  <p data-pid="fab34e">The kept-and gate only shuffles rows. It is rung 1 in other clothes. A quantum computer has gates that are not shuffles, and some of them deserve to be called joining words though no table can hold them.</p>
+  <p data-pid="0f272d">Root-of-not technique: <b>the gate with grid ½ times (1 + i, 1 − i) over (1 − i, 1 + i), done twice, is “not”; and no one-letter column of rung 1, done twice, is “not”.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the root-of-not technique">
+\tfrac12\begin{pmatrix}1+i & 1-i\\ 1-i & 1+i\end{pmatrix} @@ the grid
+\text{its square, top left: } \tfrac14\big((1+i)^2 + (1-i)^2\big) = \tfrac14(2i - 2i) = 0 @@ multiply the grid by itself (27d2)
+\text{top right: } \tfrac14 \cdot 2(1+i)(1-i) = \tfrac14 \cdot 2 \cdot 2 = 1 @@ the same working
+\text{bottom row: } 1,\ 0 @@ by the same sums
+\begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix} @@ the grid that trades |0⟩ and |1⟩: “not”
+\text{same, not, always 0, always 1} @@ rung 1’s four one-letter columns
+\htmlClass{new}{\text{done twice: same, same, always 0, always 1}} \quad \blacksquare @@ none gives “not”
+  </pre>
+  <p data-pid="0ce20d">Run once on |0⟩, the gate gives weights ½(1 + i) and ½(1 − i), each of squared size ½. So half way to “not” is a state that reads 0 or 1 with even chance, and yet it is no coin: a second run gives 1 for sure. inf90.7 found the same with the even-spread gate.</p>
+  <p data-pid="77ced6">Once such gates are counted as joining words, a statement is a circuit, and two statements are the same when their circuits have the same grid. That is 1e14’s “same column, same statement” with a grid of 2ⁿ by 2ⁿ turning numbers where the column of 2ⁿ bits was. Logics built this way have been studied since about 2000.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · the root of not · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">∞β.2.1</span><span class="ph understand">understand</span>Check that the grid squares to “not”. <br>Why can no column of rung 1 do the same? <br>In what way is the state after one run unlike a tossed coin?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="inf91.3">
+  <h2 class="sthead"><span class="stno">inf91.3</span>A Weight on Every Row</h2>
+  <p data-pid="9ac872">inf27.2 gave m qubits one space of dimension 2ᵐ, with a basis vector |x⟩ for each way the m wires can come out. Those basis vectors are the rows of rung 1’s table. A state of the register has a part at every row, which 41·phys called its weight there, and by 41phys1 a reading gives row x with chance the squared size of its weight.</p>
+  <p data-pid="93bc55">So a statement’s circuit, run on such a state, acts on every row in one run. That is not a reading of every row. One reading gives one row. What the circuit can do is leave a mark on the weights.</p>
+  <p data-pid="1eb10c">Sign-mark technique: <b>if a circuit sends |x⟩|c⟩ to |x⟩|c ⊕ f(x)⟩, and the last wire is set to (|0⟩ − |1⟩)/√2, then the row |x⟩ comes out with its weight times −1 where f(x) = 1, and unchanged where f(x) = 0.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the sign-mark technique">
+f(x) = 0:\ |x\rangle|c\rangle \mapsto |x\rangle|c\rangle @@ the last wire is untouched, and nothing changes
+f(x) = 1:\ (|0\rangle - |1\rangle)/\sqrt2 \mapsto (|1\rangle - |0\rangle)/\sqrt2 @@ the last wire’s |0⟩ and |1⟩ trade places
+(|1\rangle - |0\rangle)/\sqrt2 = -1 \cdot (|0\rangle - |1\rangle)/\sqrt2 @@ −1 times what it was
+\htmlClass{new}{|x\rangle \mapsto (-1)^{f(x)}\,|x\rangle} \quad \blacksquare @@ the gate is straight (27d1), so the −1 may be moved onto the weight of |x⟩
+  </pre>
+  <p data-pid="213788">A sign changes no chance, since the size of −w is the size of w. The mark is there and cannot yet be read. The next two footings make it readable. From here on, one run of f’s circuit is one asking of f.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · the sign-mark · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">∞β.3.1</span><span class="ph understand">understand</span>In what sense does one run of a statement’s circuit act on every row, and why is that not a reading of every row? <br>What does the sign-mark put on the true rows, and why does it change no chance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="inf91.4">
+  <h2 class="sthead"><span class="stno">inf91.4</span>Same or Different, in One Asking</h2>
+  <p data-pid="7a42c6">Take a column f on one letter. It has two rows, f(0) and f(1). Randy wants to know one thing: are the two the same? That is a claim about every row at once. Row by row he must ask twice.</p>
+  <p data-pid="5f988b">Same-or-different technique: <b>the run even-spread, sign-mark, even-spread on |0⟩ reads 0 when f(0) = f(1) and reads 1 when they differ, with one asking of f.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the same-or-different technique">
+|0\rangle \mapsto (|0\rangle + |1\rangle)/\sqrt2 @@ the even-spread gate (inf27.1)
+\mapsto (s_0|0\rangle + s_1|1\rangle)/\sqrt2,\quad s_x = (-1)^{f(x)} @@ the sign-mark (inf91.3)
+s_0 = s_1:\ s_0(|0\rangle + |1\rangle)/\sqrt2 \mapsto s_0|0\rangle @@ the even-spread gate: the reading is 0
+\htmlClass{new}{s_0 = -s_1:\ s_0(|0\rangle - |1\rangle)/\sqrt2 \mapsto s_0|1\rangle} \quad \blacksquare @@ the even-spread gate: the reading is 1
+  </pre>
+  <p data-pid="176686">Randy has learned whether the rows agree and has not learned what either row is. He gave up the values to get the comparison. The idea was published in 1985 in a form that worked half the time, widened to many letters in 1992, and brought to the one-asking form above in 1998. It was the first sign that a quantum computer might answer a question about a whole table more cheaply than the table can be read.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · one asking · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">∞β.4.1</span><span class="ph understand">understand</span>Follow |0⟩ through the even-spread gate, the sign-mark and the even-spread gate again, for a column with f(0) = f(1) = 1, and for one with f(0) = 0 and f(1) = 1. <br>What has Randy learned, and what has he not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="inf91.5">
+  <h2 class="sthead"><span class="stno">inf91.5</span>Flipping About the Average</h2>
+  <p data-pid="8ba6f8">Take the statement A ∧ B. Its table has four rows, and it is true on one, the row 11. Joy does not know which. She may only run the circuit.</p>
+  <p data-pid="f7eb31">Average-flip technique: <b>on four rows with one true row, one sign-mark and one flip of every weight about the average of the weights leave the true row with weight 1.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the average-flip technique">
+\tfrac12,\ \tfrac12,\ \tfrac12,\ \tfrac12 @@ start with the even spread: each chance is ¼
+\tfrac12,\ \tfrac12,\ \tfrac12,\ -\tfrac12 @@ the sign-mark
+(\tfrac12 + \tfrac12 + \tfrac12 - \tfrac12)/4 = \tfrac14 @@ the average of the four weights
+w \mapsto 2 \cdot \tfrac14 - w:\ \tfrac12 \mapsto \tfrac12 - \tfrac12 = 0 @@ flip about the average: the first three
+-\tfrac12 \mapsto \tfrac12 + \tfrac12 = 1 @@ the last
+\htmlClass{new}{0,\ 0,\ 0,\ 1} \quad \blacksquare @@ a reading now gives row 11 with chance 1
+  </pre>
+  <p data-pid="a4fb80">The flip about the average is an undoable grid, so it is a gate. One asking found one row in four. Row by row, Joy would have needed two or three askings on average.</p>
+  <p data-pid="9c8a95">On N rows the same pair of moves is run again and again. Each round turns the state toward the true row by a fixed small angle, and after about (π/4)√N rounds the true row is all but sure. One round too many and the state turns past it. For a statement of n letters N = 2ⁿ, so the count of rounds is about 2 to the power n/2.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · the flip · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">∞β.5.1</span><span class="ph understand">understand</span>Follow the four weights through a sign-mark and a flip about the average. <br>Why must weights be allowed to be negative for this to work? <br>What happens if a second round is run on four rows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="inf91.6">
+  <h2 class="sthead"><span class="stno">inf91.6</span>Some, Every, How Many, and Turns of Both</h2>
+  <p data-pid="f8b1b3">inf91.5 answered a “some”: is there a row where the statement is true? Rung 2’s other questions about a table get the same treatment. Each line gives the question about an N-row table, the count row by row, the count with a quantum computer, and how.</p>
+  <ul>
+    <li data-pid="f9e2cf"><b>Is some row true?</b> Up to N askings row by row. About √N. By inf91.5.</li>
+    <li data-pid="1b0555"><b>Is every row true?</b> Up to N. About √N. Search for a false row: “every” is “not some not” (2c15, 2c16).</li>
+    <li data-pid="15bc0d"><b>How many rows are true, to within a set share?</b> About N. About √N. The turning of inf91.5 has a period that depends on the count, and inf27.3’s transform reads a period.</li>
+    <li data-pid="3d16cf"><b>Is a statement of “and” and “or” in turns, each of N letters used once, true?</b> About N to the power 0.75, with coins. About √N. Found in 2007 by treating the tree of “and” and “or” as a path for a wave.</li>
+  </ul>
+  <p data-pid="1877c8">The third line is worth a second look. The flip about the average turns the state at a rate set by how many rows are marked. So the count of true rows is a frequency, and it can be read the way inf27 read the period of a clock. “How many” is a pitch.</p>
+  <p data-pid="b9f05b">The fourth line is rung 2’s “every” and “some” taken in turns, as in a game: I have a move such that for every reply of yours I have a move. The gain is again a root.</p>
+  <p data-pid="284b1e">In every line the gain is the same size, and inf91.7 says why it cannot be larger.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">∞β.6.1</span><span class="ph understand">understand</span>How is a question about “every row” turned into a search? <br>Why can the count of true rows be read as a frequency? <br>What is the gain in each line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="inf91.7">
+  <h2 class="sthead"><span class="stno">inf91.7</span>The Limits</h2>
+  <p data-pid="1fd787"><b>No better than the root.</b> It was proved that any method which learns about f only by running its circuit needs a number of runs that grows as √N to find a true row. The proof is not on this page. So the search of inf91.5 is as good as any search can be.</p>
+  <p data-pid="402e63">Set that beside 41h3, where one question held all the others: is this statement true in some row? Row by row that takes up to 2ⁿ askings. The search takes about 2 to the power n/2. For 100 letters that is about 10¹⁵ rounds in place of 10³⁰. The doubling of 1g1 is softened to a doubling every two letters. It is not beaten.</p>
+  <p data-pid="ce002b"><b>Two cautions.</b> The bound is for methods that only run the circuit. A method that looks inside the statement might do better, and nobody has proved it cannot. And nobody has found one: no quantum method is known that settles such statements fast, and most who work on it expect there is none.</p>
+  <p data-pid="a85750"><b>A witness that is a state.</b> 41h2 checked a certificate: a row handed over, and a fast check that the statement is true there. The quantum counterpart hands over a state of many qubits, and a quantum computer checks it. The question “is there a state that passes?” has its own hardest case, as 41h3’s did, found in 1999: is there a state of n qubits that passes every one of a list of small checks, each on a few qubits? That is the quantum form of 41h3’s question, and it is believed to be harder.</p>
+  <p data-pid="987dae"><b>Turns give no more.</b> Let a checker trade quantum messages, back and forth, with a prover it does not trust. It was proved in 2009 that the statements it can be convinced of are exactly those with “every” and “some” in turns over the letters, which is what an ordinary checker with coins could already be convinced of. Here the quantum messages add nothing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">∞β.7.1</span><span class="ph understand">understand</span>What has been proved about searching, and for which methods? <br>What is the quantum form of a certificate? <br>Where was it proved that quantum means add nothing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="inf91.8">
+  <h2 class="sthead"><span class="stno">inf91.8</span>Logic as a Tool for Quantum Programs</h2>
+  <p data-pid="5affc9">So far logic was the thing computed. It is also the thing that keeps quantum programs right, and here the page before pays its way.</p>
+  <p data-pid="f96dfb"><b>A given used once.</b> inf08’s logic lets a given be used exactly once unless it is marked for copying. Quantum programming languages take that logic as their grammar for wires. A name that holds a qubit must be used once and no more, and the checker refuses, before the program ever runs, any program that would copy a qubit or drop one. Ordinary data carries inf08’s mark and may be used as often as wanted. The error it prevents is inf28.3’s, and it is caught on paper.</p>
+  <p data-pid="f2aff6"><b>Clearing the spare wires.</b> inf91.1 cleared its spare wires by running backward, by hand. A language published in 2020 does it without being asked, and its checker works out which wires can safely be cleared. That is the kept-and technique made into a point of grammar.</p>
+  <p data-pid="539890"><b>Claims before and after.</b> An ordinary program is proved right by saying what holds before each line and what holds after. For quantum programs the claims are those of inf90: spaces, or weights on them. A logic of this kind was set out in 2011, and with it inf91.5’s search has been proved line by line. Teleportation (inf12.5) was proved in the same spirit a few years earlier, with inf90.8’s logic of “after”.</p>
+  <p data-pid="e4d13d"><b>Rewriting pictures.</b> inf12.6 met two kinds of dot and a technique for fusing them. In 2017 and 2018 it was proved that a short fixed list of such picture rewrites is enough: every true sameness between two circuits on qubits can be reached by the rewrites alone. That is 1f3’s list of rewrites, complete, for circuits. Programs built on it now shrink real circuits before they are run.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">∞β.8.1</span><span class="ph understand">understand</span>Which demand of inf08’s logic do quantum programming languages enforce, and what error does it prevent? <br>What does “complete” mean for a list of picture rewrites?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="inf91.9">
+  <h2 class="sthead"><span class="stno">inf91.9</span>What Has Been Built, and What Has Not</h2>
+  <p data-pid="a45ab9">The kept-and gate is easy on paper and dear in a real machine. On a machine whose qubits are protected against error (inf28.6) it is among the costliest gates there are. That matters well beyond searching. Most of the gates in inf27’s factoring run are kept-and gates doing plain arithmetic on a clock, with rung 1’s logic and nothing else. So a great part of making that run possible is the craft of doing ordinary logic in few kept-and gates, and the published counts of what that run would cost have fallen many times over, largely by that craft.</p>
+  <p data-pid="140593">The search of inf91.5 has been run on real machines for tables of a few letters. No run has found a row that an ordinary computer could not find at once.</p>
+  <p data-pid="90c0eb">There is a harder doubt. A root is a small gain next to the gain of inf27. Each quantum step, once protected against error, is far slower than an ordinary step. A count published in 2021 argued that on the first generations of protected machines, a root gain is swallowed by the slowness for any problem that could be finished in days. Others answer that better codes and faster gates will move that line. It is argued now.</p>
+  <p data-pid="a721aa">The tools of inf91.8 are in regular use by the people who write circuits for the machines that exist.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">∞β.9.1</span><span class="ph understand">understand</span>Why does the cost of the kept-and gate matter for factoring? <br>Why is a root gain easier to lose than the gain of inf27? <br>What has been run, and what has not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="inf91.10">
+  <h2 class="sthead"><span class="stno">inf91.10</span>Moves to Watch Out For</h2>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the machine tries every row at once, so it reads off the true one}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one reading gives one row; the gain comes from weights that cancel, and it is a root
+\text{a quantum computer settles every statement fast}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; not known, and not expected
+\text{throw away the spare wires of a kept-and gate, or leave them dirty}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; not undoable, and the dirt stops the cancelling
+\text{clear a spare wire by copying a spread state}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only a 0 or a 1 can be copied (inf28.3)
+\text{run one round too many}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the state turns past the true row
+\text{after one run of the root of not the qubit is a tossed coin}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a coin run through the gate again stays a coin, and this reads 1 for sure
+\text{the one-asking run told me f(0)}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it told whether the rows agree, and neither value
+\text{quantum messages always help a checker}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; in turns with a prover they add nothing (inf91.7)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">∞β.10.1</span><span class="ph understand">understand</span>Why does running the circuit on every row not read every row? <br>What is lost when a spare wire is left dirty?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="history themeend">
+  <div class="eyebrow">A short history · told from more than one side</div>
+  <h2>How we got here</h2>
+  <p data-pid="a61465">The undoable gates came from a question about heat. In 1961 a physicist at an American computer company argued that erasing a bit must give off a least amount of heat, and that this, and not computing itself, is what a computer must pay for. A colleague showed in 1973 that any computation can be run with nothing erased, by keeping a record and then running backward. The kept-and gate was published in 1980. For years the heat argument was disputed, and some held that measuring, and not erasing, was the costly act. Careful experiments from 2012 on measured the heat of erasing and found the predicted least amount.</p>
+  <p data-pid="e4f003">The idea of a computer built on quantum gates was set out in 1985, with the first small case of a question answered in fewer askings. For a decade it was a curiosity. Two results changed that: the factoring method of 1994 and the search of 1996, the second found at a telephone company’s laboratory. The proof that the root cannot be beaten had been circulating since 1994, before there was a method to meet it. So the limit was known before the thing it limits.</p>
+  <p data-pid="832b11">What the search is worth has been argued ever since. To its admirers it is the widest quantum gain there is, since nearly every hard problem holds a search inside it. To its doubters a root is the kind of gain that a faster ordinary chip, or a cleverer ordinary method, takes back. Both are right about what they say, and the machines that would settle it do not exist yet.</p>
+</section>
+
+<nav class="nextrung"><a href="inf90.html">← ∞i · which of rung 1’s techniques does a qubit keep?</a><a href="index.html">the ladder →</a></nav>
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+<h3>The accepted names</h3><p>The kept-and gate is the <i>Toffoli gate</i>, or <i>controlled-controlled-NOT</i>; the copy gate of 41·phys is <i>CNOT</i>. Computing with undoable gates is <i>reversible computing</i>, and clearing spare wires by running backward is <i>uncomputation</i>. The even-spread gate is the <i>Hadamard gate</i>. The root of “not” is <i>√NOT</i>. Logics whose joining words are gates are <i>quantum computational logics</i>. A circuit that marks f is an <i>oracle</i>, and the sign-mark is <i>phase kickback</i>. The same-or-different run is <i>Deutsch’s algorithm</i>, and its many-letter form the <i>Deutsch–Jozsa algorithm</i>. The search is <i>Grover’s algorithm</i>, the flip about the average is the <i>diffusion step</i>, and the method in general is <i>amplitude amplification</i>; reading the count is <i>quantum counting</i>. The turns of “and” and “or” are a <i>game tree</i> or <i>NAND tree</i>. The question of 41h3 is <i>SAT</i>; the class of questions with a quantum witness is <i>QMA</i>, and its hardest case is the <i>local Hamiltonian problem</i>. The 2009 result is <i>QIP = PSPACE</i>. The used-once demand is <i>linear typing</i>. The logic of claims before and after is <i>quantum Hoare logic</i>. The pictures are the <i>ZX-calculus</i>. The heat of erasing is <i>Landauer’s bound</i>.</p><h3>Who said it first</h3><p>Rolf Landauer, 1961; Charles Bennett, 1973; Tommaso Toffoli, 1980. David Deutsch described the quantum computer and the first such run in 1985; Deutsch and Richard Jozsa widened it in 1992, and Richard Cleve, Artur Ekert, Chiara Macchiavello and Michele Mosca gave the one-asking form in 1998. Lov Grover, 1996. Charles Bennett, Ethan Bernstein, Gilles Brassard and Umesh Vazirani proved the root bound, published 1997. Gilles Brassard, Peter Høyer and Alain Tapp gave the counting in 1998. Edward Farhi, Jeffrey Goldstone and Sam Gutmann found the tree method in 2007. Alexei Kitaev gave the quantum witness and its hardest case in 1999. Rahul Jain, Zhengfeng Ji, Sarvagya Upadhyay and John Watrous proved the 2009 result. Maria Luisa Dalla Chiara, Roberto Giuntini and Roberto Leporini developed the logics with gates as joining words. Mingsheng Ying set out the 2011 logic of before and after. The language of 2020 is Silq, from a group in Zurich. The completeness of the picture rewrites is due to Emmanuel Jeandel, Simon Perdrix and Renaud Vilmart, to Kang Feng Ng and Quanlong Wang, and to Amar Hadzihasanovic. The 2021 count is by Ryan Babbush and others.</p><h3>A proof that is not allowed</h3><p>“The register holds all 2ⁿ rows, the circuit works out f on each, so after one run the answer for every row is known.” Not allowed: by 41phys1 a reading gives one row, with chance the squared size of its weight, and the rest is gone. One run and one reading give one value of f at a row picked by chance.</p><h3>Sources</h3><p>The dates and results on this page (1961, 1973, 1980, 1985, 1992, 1994, 1996, 1997, 1998, 1999, 2007, 2009, 2011, 2012, 2017 and 2018, 2020, 2021) are not yet revisited against two sources each. inf91.9 is the footing most likely to go stale: the 2021 count is put as what one paper argued, and no wider.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script>
+(function(){
+const {tex,col,stepper,plane}=Rung;
+const R=String.raw;
+const $=id=>document.getElementById(id);
+const fm=(v,d)=>{ if(v===null||!isFinite(v)) return '—'; let s=v.toFixed(d==null?4:d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s==='-0'?'0':s; };
+const mm=(v,d)=>fm(v,d).replace('-','−');
+const Nw='\\htmlClass{new}';
+
+
+stepper('#sl1',[
+  {k:'plain',kl:'and forgets',t:R`00,\ 01,\ 10 \mapsto 0`,n:`Three rows went to one.`},
+  {k:'ember',kl:'keep',t:R`(a, b, c) \mapsto (a, b, c \oplus ab)`,n:`The answer on a third wire.`},
+  {k:'ember',kl:'twice',t:R`c \oplus ab \oplus ab = c`,n:`Its own undoing.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{c = 0:\ ab}`,n:`Rung 1’s “and”, kept.`}
+],{title:'The slides · kept and · ← → keys work'});
+stepper('#sl2',[
+  {k:'ember',kl:'the grid',t:R`\tfrac12\begin{pmatrix}1+i & 1-i\\ 1-i & 1+i\end{pmatrix}`,n:`Not a shuffle of rows.`},
+  {k:'ember',kl:'top left',t:R`\tfrac14(2i - 2i) = 0`,n:`The squares cancel.`},
+  {k:'ember',kl:'top right',t:R`\tfrac14 \cdot 2 \cdot 2 = 1`,n:`(1 + i)(1 − i) = 2.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix}}`,n:`Done twice it is “not”.`}
+],{title:'The slides · the root of not · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'the circuit',t:R`|x\rangle|c\rangle \mapsto |x\rangle|c \oplus f(x)\rangle`,n:`The answer on the last wire.`},
+  {k:'ember',kl:'set',t:R`(|0\rangle - |1\rangle)/\sqrt2`,n:`The last wire.`},
+  {k:'ember',kl:'a true row',t:R`(|1\rangle - |0\rangle)/\sqrt2`,n:`−1 times what it was.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{|x\rangle \mapsto (-1)^{f(x)}\,|x\rangle}`,n:`A sign, and no chance changed.`}
+],{title:'The slides · the sign-mark · ← → keys work'});
+stepper('#sl4',[
+  {k:'ember',kl:'spread',t:R`(|0\rangle + |1\rangle)/\sqrt2`,n:`The even-spread gate.`},
+  {k:'ember',kl:'mark',t:R`(s_0|0\rangle + s_1|1\rangle)/\sqrt2`,n:`One asking of f.`},
+  {k:'teal',kl:'same',t:R`s_0 = s_1:\ s_0|0\rangle`,n:`The reading is 0.`},
+  {k:'teal',kl:'different',t:R`\htmlClass{new}{s_0 = -s_1:\ s_0|1\rangle}`,n:`The reading is 1.`}
+],{title:'The slides · one asking · ← → keys work'});
+stepper('#sl5',[
+  {k:'ember',kl:'spread',t:R`\tfrac12,\ \tfrac12,\ \tfrac12,\ \tfrac12`,n:`Each chance is ¼.`},
+  {k:'ember',kl:'mark',t:R`\tfrac12,\ \tfrac12,\ \tfrac12,\ -\tfrac12`,n:`The true row gets a sign.`},
+  {k:'ember',kl:'average',t:R`\tfrac14`,n:`Of the four weights.`},
+  {k:'ember',kl:'flip',t:R`\htmlClass{new}{0,\ 0,\ 0,\ 1}`,n:`Each w goes to ½ − w.`}
+],{title:'The slides · the flip · ← → keys work'});
+})();
+</script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
