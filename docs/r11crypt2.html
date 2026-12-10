@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11·crypt2 · Can the Key Run as Long as the Message?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r11chem4.html">← 11·chem4 how much steam does it take to dry something?</a><a href="r11stat2.html">next: 11·stat2 how tightly are two columns of a table tied? →</a></p>
+  <div class="tags"><span class="tag crypt">11·crypt2 · cryptography</span></div>
+  <h1>Can the Key Run as Long as the Message?</h1>
+  <p data-pid="f97fe5">Can the key run as long as the message? 9·crypt’s pad cannot be broken, because its key is as long as the message and drawn by chance, but the key must be carried, and never used twice. 11·crypt broke a short keyword by its repeats: the key ran out and started again, and the columns gave it away. This page tries five ways to stretch a short secret into a key that does not repeat within a message: let the message run on as its own key, read the key from a book, turn wheels whose sizes share no factor, add neighbouring digits, and dance a deck of cards. Each one beats 11·crypt’s length test. Each one still leaves a pattern that a guessed word, or a little arithmetic, can catch.</p>
+  <p class="gesture" data-pid="7f8bf1">Stretch a short secret into a long key, then add the key to the message letter by letter, as 11·crypt did. For each way of stretching, ask two things: does the key ever repeat, and if it does not, what pattern is left in it for a guessed word to catch?</p>
+</header>
+
+<section class="class step" data-step="11crypt21">
+  <h2 class="sthead"><span class="stno">11crypt21</span>The Message Keys Itself</h2>
+  <p data-pid="cddb2c">Joy wants to send Evita “bring the boat in at noon”. A short keyword would repeat, and 11·crypt’s repeats would give its length away. So Joy agrees a short start word with Evita, KELP, and after it lets the message itself run on as the key.</p>
+  <p data-pid="df88ab">From here on, on this page, a <i>self-keyed cipher</i> is one whose key is a start word of L letters followed by the plain text: the key letter at place i is the plain letter L places earlier, once i is L or more. Each letter is encrypted as in 11·crypt, by adding its key letter and taking the remainder by 26 (4·crypt).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a self-keyed message, start word KELP">
+\text{plain: BRINGTHEBOATINATNOON} @@ the message, letters only
+\text{key: KELP\,BRINGTHEBOATINAT} @@ start word, then the message
+\htmlClass{new}{\text{sent: LVTCHKPRHHHXJBAMVBOG}} @@ plain plus key, by 26
+  </pre>
+  <p data-pid="92748b">Self-key technique: <b>a key that runs on into the message never repeats, so no length shows; but one right guess of a plain word at its right place gives the plain letters a start word’s length before it and after it, and the whole text unrolls both ways.</b> Evita decrypts the same way forward: KELP opens BRIN, and BRIN is the key for the next four. Mike, who has only the sent text, guesses that BOAT is in it and slides it along, taking it away from four sent letters at each place.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sliding BOAT along the sent text">
+\text{place } 0:\ \text{KHTJ};\ \ 7:\ \text{QTHO} @@ nonsense: drop these places
+\text{place } 8:\ \htmlClass{new}{\text{GTHE}} @@ could be “...g the...”: keep
+\text{GTHE is the plain text at } 4\text{ to }7 @@ the key is the message four back
+\text{BOAT keys places } 12\text{ to }15:\ \text{INAT} @@ four on: “in at”
+\text{sent } 4\text{ to }7 - \text{GTHE} = \text{BRIN} @@ the plain text at 0 to 3
+\text{sent } 0\text{ to }3 - \text{BRIN} = \htmlClass{keep}{\text{KELP}} @@ the start word, and so everything
+  </pre>
+  <p data-pid="9caeb0">Each right guess is checked by the letters it unlocks: a wrong place gives nonsense at once, and a right one keeps giving words. The length L is not known to Mike, but there are only a few start-word lengths to try, and each is tried the same way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">11·crypt2.1.1</span><span class="ph understand">understand</span>Why does a self-keyed cipher show no key length, and how does one right guess of a plain word unroll the rest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="11crypt22">
+  <h2 class="sthead"><span class="stno">11crypt22</span>A Key Read From a Book</h2>
+  <p data-pid="cc1503">Sarah and Claire own the same book. Instead of a keyword they agree a page, and the key is the book’s text from the top of that page, as long as the message needs. Sarah sends “send the maps tonight”, and the page begins “the gulls cried over the harbour at dawn”.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a book-keyed message">
+\text{plain: SENDTHEMAPSTONIGHT} @@ the message
+\text{key: THEGULLSCRIEDOVERT} @@ the book, from the top of the page
+\htmlClass{new}{\text{sent: LLRJNSPECGAXRBDKYM}} @@ plain plus key, by 26
+  </pre>
+  <p data-pid="3eb2d6">From here on, on this page, a <i>book-keyed cipher</i> is one whose key is a stretch of ordinary writing as long as the message. It never repeats, so 11·crypt’s columns find nothing. But the key is writing, and writing has a pattern. Slide technique: <b>when the key is ordinary writing, guess a likely word, take it away from the sent text at each place in turn, and keep the places where what is left also reads as writing; there both the guess and the key are right.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: sliding MAPS along the sent text">
+\text{place } 0:\ \text{ZLCR};\ \ 1:\ \text{ZRUV};\ \ 2:\ \text{FJYA} @@ nonsense
+\text{place } 6:\ \text{DENO};\ \ 8:\ \text{QGLF} @@ nonsense, or nearly
+\text{place } 7:\ \htmlClass{new}{\text{SCRI}} @@ could be “...s cri...”: keep
+  </pre>
+  <p data-pid="d5a519">At place 7 the key reads SCRI, which a reader of English extends: a word ending in s, then “cri...”, perhaps “cried”. Guess the key goes on ED, take it away from the next two sent letters, and the message goes on TO: “maps to...”. Each guess at more key is a guess at more message, and each is checked against the other, so both texts grow together. The slide works only because the key is writing. A key of letters drawn by chance, as long as the message, is 9·crypt’s pad, and every place of the slide reads as well as every other.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">11·crypt2.2.1</span><span class="ph understand">understand</span>Why does the slide work on a key made of ordinary writing, and why does it find nothing when the key is drawn by chance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="11crypt23">
+  <h2 class="sthead"><span class="stno">11crypt23</span>Taking Away Instead of Adding</h2>
+  <p data-pid="09c054">Terry writes to Mike with the keyword FINN, but takes each plain letter away from its key letter instead of adding it. “Meet at noon” becomes TEJUFPAZRV. To read it, Mike takes each sent letter away from the same key letter, and the message comes back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: take-away, keyword FINN">
+c = k - m \bmod 26 @@ the key letter less the plain letter
+k - c = k - (k - m) = m @@ the same rule, run on the sent text
+\text{MEETATNOON} \mapsto \htmlClass{new}{\text{TEJUFPAZRV}} @@ lock
+\text{TEJUFPAZRV} \mapsto \text{MEETATNOON} @@ the same rule unlocks
+  </pre>
+  <p data-pid="21b3a8">From here on, on this page, a <i>take-away cipher</i> sends the key letter less the plain letter, by 26. Take-away technique: <b>a cipher that takes the plain letter away from the key letter is its own undo: the same rule, with the same key, turns the sent text back, so one table or one machine setting both locks and unlocks.</b></p>
+  <p data-pid="0da097">It is no harder to break. Under one key letter, m becomes k − m, which is a fixed swap of the alphabet: the letters in reverse order, then shifted. Each column still has the tallies of English on other letters (10·crypt), so with a short keyword 11·crypt’s repeats and columns break it exactly as before. Its use is convenience: the sender and the reader need the same steps, and no step to undo.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">11·crypt2.3.1</span><span class="ph understand">understand</span>What makes a take-away cipher its own undo, and why is it no harder to break than adding?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="11crypt24">
+  <h2 class="sthead"><span class="stno">11crypt24</span>Wheels Whose Sizes Share No Factor</h2>
+  <p data-pid="9f7bb8">A pocket cipher machine of the 1940s, about the size of a lunch box, had six wheels with 26, 25, 23, 21, 19 and 17 pins. Each pin could be set out or in. At each letter all six wheels stepped on one pin, and the pins showing at that moment fixed the key shift. The machine took the plain letter away from the key, as in footing 3, so one setting both locked and unlocked.</p>
+  <pre class="lines" data-k="ember" data-label="this page: when do the wheels come back together?">
+\text{wheels of } 4 \text{ and } 6:\ \text{together after } 12 @@ 12 is the least number both divide, not 24
+\text{wheels of } 3 \text{ and } 4:\ \text{together after } 12 = 3 \cdot 4 @@ no shared prime: the product
+26 = 2 \cdot 13,\ 25 = 5 \cdot 5,\ 21 = 3 \cdot 7 @@ 23, 19 and 17 are prime
+26 \cdot 25 \cdot 23 \cdot 21 \cdot 19 \cdot 17 @@ no prime shared by two wheels
+= \htmlClass{new}{101\,405\,850} @@ letters before the key repeats
+  </pre>
+  <p data-pid="beba3b">Wheel-period technique: <b>wheels stepped together all come back to their start only after a number of steps that every wheel size divides; when no two sizes share a prime, the least such number is the product of the sizes.</b> If each size divides n, each size’s prime list sits inside n’s (4j17, 4j18). With no prime shared, the lists never overlap, so all of them fit inside n’s together, and the product divides n.</p>
+  <p data-pid="2359a2">A key that repeats only after a hundred million letters beats 11·crypt in any message ever sent. The weak point is elsewhere. If two messages are sent from the same wheel setting, their keys are the same, and taking one sent text away from the other cancels the key, as 9·crypt’s pad used twice did.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two messages from one setting">
+c_1 - c_2 = (k - m_1) - (k - m_2) = m_2 - m_1 @@ the key is gone
+\text{guess TIDE in } m_1 \text{ at place } 3:\ \ m_2 \text{ has NGTH} @@ “...ng the...”: keep
+\Rightarrow m_1 \text{ and } m_2 \text{ grow together} @@ then the key, then the pins
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">11·crypt2.4.1</span><span class="ph understand">understand</span>When do wheels stepped together first come back to their start, and what still breaks a machine whose key never repeats within a message?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="11crypt25">
+  <h2 class="sthead"><span class="stno">11crypt25</span>Adding Neighbours Without Carry</h2>
+  <p data-pid="854083">Randy and Jean each remember a five-digit seed, 39157. To stretch it, each new digit is the digit five places back plus the digit after that one, keeping only the last digit, so 9 + 1 gives 0, never 10. The stream is added to the message, written as digits, by the same rule.</p>
+  <pre class="lines" data-k="ember" data-label="this page: stretching the seed 39157">
+3\ 9\ 1\ 5\ 7 @@ the seed
+3 + 9 \to 2,\ \ 9 + 1 \to 0,\ \ 1 + 5 \to 6 @@ add neighbours, keep the last digit
+\htmlClass{new}{2\ 0\ 6\ 2\ 9\ \ 2\ 6\ 8\ 1\ 1\ \ 8\ 4\ 9\ 2\ 9} @@ the stream runs on
+  </pre>
+  <p data-pid="a3bf48">From here on, on this page, a <i>neighbour-sum stream</i> is a list of digits whose next digit is d<sub>i</sub> + d<sub>i+1</sub>, by 10, five places on. Neighbour-sum technique: <b>a fixed rule run on a short seed stretches it into a key as long as wanted, but every digit is fixed by the five before it, so anyone who learns five digits in a row has the rest, forward and back.</b></p>
+<div class="eqline c6" data-tex="d_{i+5} = d_i + d_{i+1},\ \ d_i = d_{i+5} - d_{i+1} \bmod 10"></div>
+  <p data-pid="7e9ae5">The stream must also repeat in the end. There are only 10⁵ runs of five digits, so sooner or later the stream meets a run it has had, and from there it goes round again; from this seed it runs 16,401 digits first. A guessed word at a guessed place gives five stream digits, and the rest follow.</p>
+  <p data-pid="1d8c71">The seed itself can come from memory, as words of a poem both sides know. In the full poem method, words chosen from the poem were turned into orders of columns for 5crypt23’s column shuffle, not into a stream; the weakness is the same. Once the poem is known, every message keyed from it falls.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">11·crypt2.5.1</span><span class="ph understand">understand</span>How does a neighbour-sum stream stretch a short seed, and why does learning a short run of it give away all the rest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="11crypt26">
+  <h2 class="sthead"><span class="stno">11crypt26</span>A Deck of Cards as a Key Machine</h2>
+  <p data-pid="43f277">Mike and Terry each hold a deck of 52 cards and two jokers, put into the same order once, in private. To make a key letter, each runs the same fixed dance of moves on the deck, then reads one card. Its value, by 26, is the next shift. Nothing but a deck is carried, and a deck looks like nothing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one step of the dance">
+\text{1. move the first joker down one card} @@ 
+\text{2. move the second joker down two cards} @@ 
+\text{3. swap the cards above and below the jokers} @@ a three-way cut
+\text{4. cut by the bottom card’s value} @@ 
+\text{5. count down by the top card; read the next} @@ a joker read: dance again
+  </pre>
+  <p data-pid="35e781">From here on, on this page, a <i>deck stream</i> is the list of shifts read off by the dance. Deck technique: <b>a deck in an agreed order is a key with as many choices as there are orders of its cards, and a fixed dance of moves turns it into a stream of shifts as long as wanted; both ends make the same stream because the dance never looks at the message.</b></p>
+<div class="eqline c6" data-tex="54! \approx 2.3 \times 10^{71} \text{ orders (4k11)}"></div>
+  <p data-pid="b7cd1c">A huge count of keys is not enough by itself (10·crypt). The deck stream is still a stream and not a pad: two messages from one starting order cancel as in footing 4. A later check found that the dance gives the same shift twice running a little more often than one time in 26, a tilt a long message could show. And by hand, one slipped card spoils every letter after it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">11·crypt2.6.1</span><span class="ph understand">understand</span>What is the key of a deck stream, why do both ends make the same stream, and what can still break it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="11crypt27">
+  <h2 class="sthead"><span class="stno">11crypt27</span>Moves to Watch Out For</h2>
+  <p data-pid="3bdc66">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{no repeats, so no length, so safe}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a self-keyed text unrolls from one right guess of a word (11crypt21)
+\text{the slide gives readable key, so done}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the guess must also read as message; both texts must be writing (11crypt22)
+\text{take-away needs a separate undo}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the same rule with the same key turns the sent text back (11crypt23)
+\text{wheels of } 4 \text{ and } 6:\ \text{period } 24\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; they share the prime 2; both divide 12, and they meet there (11crypt24)
+\text{a long period rules out depth}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; two messages from one setting cancel the key at any period (11crypt24)
+\text{five stream digits leak, the rest stay secret}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; each digit is fixed by the five before it, forward and back (11crypt25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">11·crypt2.7.1</span><span class="ph understand">understand</span>Which move above trusts a long key period to keep two messages safe, and what does a shared starting setting do instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">11·crypt2.8.1</span><span class="tagq">do</span>Encrypt a short message of your own with a self-keyed cipher and a start word of your choosing, then break it as an attacker would, from one guessed word, and say how many places you had to try.</div>
+  <div class="chq"><span class="chid">11·crypt2.8.2</span><span class="tagq">make</span>Make three wheel sizes, each below thirty, whose wheels come back together as late as you can manage, and prove that no two of your sizes share a prime.</div>
+  <div class="chq"><span class="chid">11·crypt2.8.3</span><span class="tagq">converse</span>Wheel sizes with no shared prime come back together only after their product. Decide whether wheels that come back together only after the product of their sizes must share no prime, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">11·crypt2.8.4</span><span class="tagq">edge</span>Say what a neighbour-sum stream does from a seed of all zeros, and what a sender should check about a seed before using it.</div>
+  <div class="chq"><span class="chid">11·crypt2.8.5</span><span class="tagq">open</span>No one has proved that any short key can be stretched into a stream that no quick method can tell from chance. Say what such a proof would have to rule out, and why trying many attacks and failing does not settle it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r11chem4.html">← 11·chem4 · how much steam does it take to dry something?</a><a href="r11stat2.html">11·stat2 · how tightly are two columns of a table tied? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="33f446">The self-keyed cipher is the <b>autokey cipher</b>, and the start word is its <b>primer</b>. The book-keyed cipher is the <b>running key cipher</b>, and the slide is <b>crib dragging</b>, with the guessed word a <b>crib</b>. The take-away cipher is the <b>Beaufort cipher</b>, a <b>reciprocal</b> or <b>involutory</b> cipher. The wheel machine is the <b>M-209</b>, a <b>pin-and-lug</b> machine; its wheels’ sizes are <b>pairwise coprime</b>, the meeting point is their <b>least common multiple</b>, and two messages from one setting are <b>in depth</b>. The neighbour-sum stream is <b>chain addition</b>, a <b>lagged Fibonacci generator</b> by 10. The poem method is the <b>poem code</b>, and the deck stream is the <b>Solitaire</b> cipher, also called Pontifex.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5a68a9">Girolamo Cardano suggested using the message as its own key in the 1550s, and Blaise de Vigenère described the autokey cipher with a primer in 1586. William Friedman published a method for running key ciphers in 1918. The Beaufort cipher carries the name of Francis Beaufort, of the wind scale. Boris Hagelin designed the machine that became the M-209, made in large numbers in the 1940s. Chain addition was part of the VIC cipher, found in 1953 inside a hollowed coin. Leo Marks described the poem code and its weaknesses in <i>Between Silk and Cyanide</i> (1998). Bruce Schneier designed Solitaire for Neal Stephenson’s novel <i>Cryptonomicon</i> (1999), and Paul Crowley found its tilt toward repeated outputs the same year.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

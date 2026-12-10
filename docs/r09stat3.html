@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·stat3 · How Can You Tell When Numbers Are Lying?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09phys4.html">← 9·phys4 what does a camera do in a fraction of a second?</a><a href="r09stat4.html">next: 9·stat4 how do you boil many readings down to one score? →</a></p>
+  <div class="tags"><span class="tag stat">9·stat3 · statistics</span></div>
+  <h1>How Can You Tell When Numbers Are Lying?</h1>
+  <p data-pid="7794c4">How can you tell when numbers are lying? Most misleading numbers are not made up. They are a mean that could not come from the scores, ages that were guessed, a sensor that froze, a chart whose axis was cut, a percentage that moved because last year moved, or a count that people learned to push. Each leaves a mark that plain arithmetic can find. This page multiplies a mean back to its total (5stat1), counts ages that end in 0 or 5, puts four checks on a stream of readings with 8stat1’s spread, measures how much a chart stretches the truth, splits a yearly percentage into this month and last year (5h10), and ends with a list of questions to ask of any number that someone is paid to move.</p>
+  <p class="gesture" data-pid="a0643f">Run the number backwards to what it claims to come from, and see whether that could exist. Then ask what it compares with what: the axis against zero, this year against last year, the people counted against the people who left.</p>
+</header>
+
+<section class="class step" data-step="9stat31">
+  <h2 class="sthead"><span class="stno">9stat31</span>Can This Mean Exist?</h2>
+  <p data-pid="b2a111">A report says 28 people rated a film on a scale of whole numbers from 1 to 10, and the mean rating was 5.19. Every rating is whole, so the total of the 28 ratings is whole, and the mean is that total over 28 (5stat1).</p>
+  <p data-pid="f8217c">Multiply back. The mean was rounded to two places (5h9), so try the whole totals nearest to the product and see what means they give.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 28 ratings, mean 5.19">
+5.19 \times 28 = 145.32 @@ not whole
+145 \div 28 = 5.178\ldots \to 5.18 @@ one total down
+146 \div 28 = 5.214\ldots \to 5.21 @@ one total up
+\htmlClass{new}{\text{no total gives } 5.19} @@ the mean cannot exist
+  </pre>
+  <p data-pid="5f407e">Mean-back technique: <b>a mean of whole-number scores, rounded to some places, is possible only if some whole total over the sample size rounds to it; multiply back, try the whole totals on either side, and if none rounds to the reported mean, the mean or the sample size is wrong.</b> The check bites only while the gap between neighbouring means, one over the sample size, is wider than the rounding: with two places and a hundred or more people, every mean can occur.</p>
+<div class="eqline c6" data-tex="\text{gap between means} = \tfrac{1}{\text{sample size}}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat3.1.1</span><span class="ph understand">understand</span>How do you check whether a mean of whole-number scores could have come from the stated number of people, and when does the check stop telling you anything?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9stat32">
+  <h2 class="sthead"><span class="stno">9stat32</span>Ages That End in Nought or Five</h2>
+  <p data-pid="d7c0f6">Evita looks at a village headcount where people gave their own ages. Many could only guess, and a guess tends to land on 30, 35, 40. If ages were reported truly, about one person in five of a wide band of adults would have an age ending in 0 or 5, since one age in five does.</p>
+  <p data-pid="e80558">Take the ages 23 to 62: forty ages, of which eight end in 0 or 5. Count the people at those eight ages and compare with a fifth of everyone in the band. From here on, a headcount’s <i>rounding score</i> is that count over a fifth of the band, times 100.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the village">
+\text{aged } 23 \text{ to } 62:\ 1000 @@ everyone in the band
+\text{ages ending 0 or 5}:\ 350 @@ expected about 200
+\htmlClass{new}{\tfrac{350}{1000 / 5} \times 100 = 175} @@ the rounding score
+  </pre>
+  <p data-pid="bfb29c">Rounding-score technique: <b>to measure how much reported ages were rounded, divide the count at ages ending in 0 or 5 in a wide adult band by a fifth of the band’s count and multiply by 100: 100 means no rounding, 500 means every age was rounded.</b> The band starts after the young years and stops before the old ones, where the counts at neighbouring ages differ too much for a fifth to be a fair guess.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat3.2.1</span><span class="ph understand">understand</span>How is the rounding of reported ages scored by counting ages that end in nought or five, and why is the count kept to a band of adult ages?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9stat33">
+  <h2 class="sthead"><span class="stno">9stat33</span>Four Checks on a Stream of Readings</h2>
+  <p data-pid="6dbd9a">Jean’s weather station sends a temperature every ten minutes, and three stations nearby do the same. Before anyone uses a reading, four tests run on it, each a difference compared with a limit, using 8h4’s distance on the line.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>check</th><th>flag the reading when</th><th>what it catches</th></tr>
+    <tr><th>range</th><td>it lies outside what the air can do, say below −60 °C or above 60 °C</td><td>a broken wire, a wrong unit</td></tr>
+    <tr><th>step</th><td>it differs from the last reading by more than 3 °C</td><td>a spike</td></tr>
+    <tr><th>stuck</th><td>it has not changed at all for six hours</td><td>a frozen sensor</td></tr>
+    <tr><th>neighbour</th><td>it differs from the neighbours’ mean by more than three of their usual spreads (8stat1)</td><td>a sensor in the sun, a fault</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: one reading at 14:10">
+\text{reading } 31.8,\ \text{last } 24.1 @@ step: 7.7, more than 3
+\text{neighbours’ mean } 24.6,\ \text{spread } 0.8 @@ 
+\htmlClass{new}{31.8 - 24.6 = 7.2 > 3 \times 0.8} @@ flagged twice
+  </pre>
+  <p data-pid="c62ec7">Reading-check technique: <b>flag a reading that lies outside physical limits, jumps from the last reading by more than a set step, has not moved for longer than the quantity ever stays still, or lies further from nearby stations than a set number of their usual spreads.</b> A flag sends the reading to a person; it does not delete it, since a real storm can trip the step check.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat3.3.1</span><span class="ph understand">understand</span>What four checks can be run on each reading in a stream, what fault does each catch, and why does a flagged reading go to a person and not straight into the bin?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9stat34">
+  <h2 class="sthead"><span class="stno">9stat34</span>A Chart That Stretches the Truth</h2>
+  <p data-pid="25e08c">A shop’s poster shows sales of 50 boxes last year and 55 this year as two bars. The axis starts at 45, so the bars are 5 and 10 units tall: the second looks twice the first. Sales rose by a tenth.</p>
+  <p data-pid="e3ae57">From here on, a chart’s <i>stretch</i> is the change it shows over the change in the data, each as a share of where it started. An honest chart has a stretch of 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the poster">
+\text{shown: } \tfrac{10 - 5}{5} = 1 @@ the bar doubled
+\text{data: } \tfrac{55 - 50}{50} = 0.1 @@ sales rose a tenth
+\htmlClass{new}{\text{stretch} = 1 \div 0.1 = 10} @@ ten times too big
+  </pre>
+  <p data-pid="c8645b">The poster’s other tricks are as easy to measure. A box drawn twice as tall and twice as wide for twice the sales covers four times the paper, a stretch of 3 (a change of 3 shown for a change of 1). Two lines drawn against two different side scales can be made to cross, or not, wherever the maker likes, since each scale is chosen freely (9e1).</p>
+  <p data-pid="66fdb6">Stretch technique: <b>check where each axis starts, whether size is shown by length or by area, and whether two scales share one picture; then divide the change the chart shows by the change in the data, and redraw it from zero, with lengths, on one scale, until the stretch is 1.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat3.4.1</span><span class="ph understand">understand</span>What three things should you check on a chart before believing it, and how is the amount a chart stretches a change measured?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9stat35">
+  <h2 class="sthead"><span class="stno">9stat35</span>Last Year’s Jump in This Year’s Percentage</h2>
+  <p data-pid="969d82">A loaf costs 100 pence every month last year until June, when it jumps to 110. It stays at 110 all year. The news reports each month’s price against the same month a year before (5h10).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the loaf, against a year before">
+\text{May: } \tfrac{110}{100} \to \text{up } 10\% @@ last May was 100
+\text{June: } \tfrac{110}{110} \to \text{up } 0\% @@ last June was 110
+\htmlClass{new}{\text{this month’s change: none}} @@ the price never moved
+  </pre>
+  <p data-pid="d268a9">The yearly figure fell from 10% to nothing in one month, and the price did not move at all that month. What moved was the month it is compared with. From here on, the <i>base</i> of a yearly percentage is the figure twelve months back.</p>
+  <p data-pid="09a0c8">Base technique: <b>a jump or drop in a percentage taken against a year before can come from this month’s change or from the change in the base twelve months ago; to separate them, look at the change from last month, and at what the figure did a year before.</b> A fall in the yearly percentage means prices are rising more slowly, not that they fell.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat3.5.1</span><span class="ph understand">understand</span>How can a percentage taken against a year before drop sharply in a month when the figure itself did not move, and how do you separate the two causes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9stat36">
+  <h2 class="sthead"><span class="stno">9stat36</span>When the Count Becomes the Goal</h2>
+  <p data-pid="2bbe4e">Terry’s help desk is scored by the share of calls finished within three minutes. In a month the share rises from 60% to 90%. Callers are no happier: the quickest way to finish a call within three minutes is to end it, and some calls now ring back two or three times.</p>
+  <p data-pid="9f1413">The share was a fair sign of good help while nobody was paid to move it. Once it became the goal, people found ways to move the share without moving the help.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>question</th><th>at the help desk</th></tr>
+    <tr><th>What does the number leave out?</th><td>whether the problem was solved</td></tr>
+    <tr><th>Who can move it without moving the real thing?</th><td>anyone who can end a call</td></tr>
+    <tr><th>What would show the real thing?</th><td>calls that do not ring back within a week</td></tr>
+  </table></div>
+  <p data-pid="cc51f2">Target technique: <b>before trusting a number that someone is rewarded for, list what it leaves uncounted, who can move it without moving the thing it stands for, and a second number that would move only if the real thing did.</b> A number that cannot be measured is not therefore unimportant; leaving it out is a choice, and the list makes that choice plain.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat3.6.1</span><span class="ph understand">understand</span>What should you ask of a number once people are rewarded for moving it, and why can such a number rise while the thing it stood for gets worse?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9stat37">
+  <h2 class="sthead"><span class="stno">9stat37</span>Who Left, and Who Knew</h2>
+  <p data-pid="bb5fdf">Claire runs a reading club for a term and reports that the children who finished it gained two reading levels. Forty children started; twenty-five finished. The fifteen who left were mostly those who found it hardest. The tester also knew which children had been in the club.</p>
+  <p data-pid="b631c0">The mean gain is the mean over the children who stayed (5stat1), and staying was not a fair draw (6stat5). And a tester who knows the groups can lean, without meaning to, when a child’s answer is borderline.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the report counts">
+\text{started } 40,\ \text{finished } 25 @@ a share of 0.625
+\text{mean taken over } 25 @@ the 15 who left are missing
+\htmlClass{new}{\text{the tester knew the groups}} @@ a second lean
+  </pre>
+  <p data-pid="a93cc2">Who-left technique: <b>before trusting a mean taken after a programme, ask how many started and how many were counted at the end, whether those who left differed from those who stayed, and whether the person scoring knew which group each one was in.</b> Testing children who were not in the club, by a tester who does not know who was, removes the second lean; counting every starter, finished or not, removes much of the first.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat3.7.1</span><span class="ph understand">understand</span>What two questions should you ask of a result measured at the end of a programme, and how does each one change what the result can mean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9stat38">
+  <h2 class="sthead"><span class="stno">9stat38</span>Moves to Watch Out For</h2>
+  <p data-pid="3411e2">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the bars are drawn true, so the chart is fair}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; bars drawn true from a cut axis still stretch the change (9stat34)
+\text{twice the sales, so twice as tall and twice as wide}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; that is four times the area; scale one length only (9stat34)
+\text{the yearly figure fell, so prices fell}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the base rose a year ago; the price never moved this month (9stat35)
+\text{a mean to two places can always occur}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; with fewer than a hundred scores many means are impossible (9stat31)
+\text{the share of quick calls rose, so help improved}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the share can be moved by ending calls (9stat36)
+\text{report the mean of those who finished}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it leaves out who left, and they differed from who stayed (9stat37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat3.8.1</span><span class="ph understand">understand</span>Which move above reads a drop in a yearly percentage as a drop in the figure itself, and what moved instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·stat3.9.1</span><span class="tagq">do</span>Find a reported mean of whole-number scores with its sample size, in a paper or a news story, and check by multiplying back whether it could exist.</div>
+  <div class="chq"><span class="chid">9·stat3.9.2</span><span class="tagq">make</span>Make up a chart that stretches a small change into a big one by a cut axis, measure its stretch, and redraw it honestly.</div>
+  <div class="chq"><span class="chid">9·stat3.9.3</span><span class="tagq">converse</span>A mean that could not exist shows that something in the report is wrong. Decide whether a mean that could exist shows that the report is right, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">9·stat3.9.4</span><span class="tagq">edge</span>Say what the check on ages ending in nought or five reports for a group in which everyone was born in a single year, and why the check needs a wide band of ages.</div>
+  <div class="chq"><span class="chid">9·stat3.9.5</span><span class="tagq">open</span>Some things a group cares about have no good number at all. Say how you would judge a programme whose main aim cannot be counted, without counting only what is easy.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09phys4.html">← 9·phys4 · what does a camera do in a fraction of a second?</a><a href="r09stat4.html">9·stat4 · how do you boil many readings down to one score? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e435eb">Multiplying a mean back is the <b>GRIM test</b> (granularity-related inconsistency of means), with a cousin for spreads, the <b>GRIMMER</b> test. The rounding score is <b>Whipple’s index</b>; rounded ages are <b>age heaping</b>, and other measures of it are <b>Myers’s blended index</b> and the <b>ABCC index</b>. The four checks are the <b>range</b> (or gross error) check, the <b>step</b> (or temporal consistency) check, the <b>persistence</b> check and the <b>spatial</b> or buddy check, parts of the <b>automated quality control of meteorological observations</b>. The stretch is the <b>lie factor</b>; the charts are <b>misleading graphs</b>, with a <b>truncated axis</b>, area used for length, and a <b>dual axis</b> chart. A yearly percentage moved by last year is the <b>base effect</b>, and the yearly percentage is <b>year-on-year</b> change. A number that stops measuring once it becomes a goal is <b>Goodhart’s law</b>, or <b>Campbell’s law</b>; trusting only what can be counted is the <b>McNamara fallacy</b>. Leavers who differ from stayers cause <b>attrition bias</b>; a scorer who knows the groups causes <b>observer bias</b>, and keeping it from them is <b>blinding</b>. Counting every starter is <b>intention-to-treat</b> analysis.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="57f82e">Nick Brown and James Heathers published the GRIM test in 2016. George Chandler Whipple gave his index in a book on vital statistics in 1919. Darrell Huff collected chart tricks in <i>How to Lie with Statistics</i> in 1954, and Edward Tufte named the lie factor in 1983. Charles Goodhart stated his law in 1975, and Marilyn Strathern gave it the form “when a measure becomes a target, it ceases to be a good measure” in 1997. Donald Campbell stated his law in 1976, and Daniel Yankelovich named the McNamara fallacy in the early 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

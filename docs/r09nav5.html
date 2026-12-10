@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·nav5 · How Does Water Push on a Hull?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09nav4.html">← 9·nav4 how are flights planned with simple sums?</a><a href="r09nav6.html">next: 9·nav6 why is the air warmer on the far side of a mountain? →</a></p>
+  <div class="tags"><span class="tag nav">9·nav5 · navigation</span></div>
+  <h1>How Does Water Push on a Hull?</h1>
+  <p data-pid="f718b4">How does water push on a hull? A ship that takes on cargo sinks a little deeper, a ship holed below the waterline sinks deeper still, and a submarine that lets water into its tanks goes down and blows it out to come up. All of it follows from one balance: a floating body sinks until the water it pushes aside weighs as much as it does, and the push of water on a surface grows in step with the depth. This page turns that balance into sums with 5j’s ratios and 9e’s straight lines: how far a load sinks and tips a ship, how a surveyor weighs a cargo by reading the hull, what a ship’s “tons” measure, what a hole costs, how thick ice is from how high it floats, how full an oil tank may be filled so a hole lets no oil out, how deep a hull may go, how a submarine balances and surfaces, and how long it can stay down.</p>
+  <p class="gesture" data-pid="a9e425">Write every question as a balance of weights: what the body weighs against what the water it pushes aside weighs, a volume times a density. Where something is added, lost or moved, find the change in volume pushed aside and share it over the area of the waterline. Where depth matters, the push grows by the same amount for every metre down.</p>
+</header>
+
+<section class="class step" data-step="9nav51">
+  <h2 class="sthead"><span class="stno">9nav51</span>A Ship Sinks Until It Has Pushed Aside Its Own Weight</h2>
+  <p data-pid="e8ab1c">Randy lowers a toy boat into a brim-full bowl standing in a dish, and weighs the water that spills into the dish. It weighs the same as the boat. Load the boat and it sinks deeper and spills more, always its own weight. Why this must be so waits for 16cb12; here it is the measured fact the page builds on.</p>
+  <p data-pid="5afa81">A cargo ship’s waterline encloses 1200 m² of sea, and sea water weighs 1.025 tonnes a cubic metre. Sinking one more centimetre pushes aside a slab of sea 1200 m² by 0.01 m. From here on, a ship’s <i>sinking rate</i> is the tonnes of load that sink it one centimetre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sinking rate">
+1200 \times 0.01 \times 1.025 @@ area times depth times density
+= 12.3 \ \text{tonnes per cm} @@ the sinking rate
+\htmlClass{new}{246 \div 12.3 = 20 \ \text{cm}} @@ what 246 tonnes sinks it
+  </pre>
+  <p data-pid="e15981">Painted on the hull’s side is a mark for the deepest a ship may float in each season and water: deepest in fresh water and in warm calm seas, less deep in winter, when it needs more hull above the water to ride out heavy seas. The ship floats 20 cm above its summer mark, so it may load 20 cm’s worth, 246 tonnes, and no more.</p>
+  <p data-pid="e024a7">Sinking-rate technique: <b>a floating body sinks until the water it pushes aside weighs what it weighs; while the sides are upright, a load sinks it by the load over the sinking rate, the waterline area times one centimetre times the water’s density; and the load it may still take is the gap to the season’s mark times the sinking rate.</b> In fresh water, lighter by volume, the same ship floats deeper, which is why its fresh-water mark sits highest.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav5.1.1</span><span class="ph understand">understand</span>What sets how far a load sinks a floating ship, and how does the season’s mark on the hull limit the load?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9nav52">
+  <h2 class="sthead"><span class="stno">9nav52</span>A Load Away From the Middle Tips the Ship</h2>
+  <p data-pid="72b01d">The same ship takes 100 tonnes into a hold 30 m forward of its middle. It sinks evenly by 100 over 12.3, about 8 cm, but it also tips, going down at the bow and up at the stern. A load the same weight placed twice as far forward tips it twice as much: the tipping goes as the weight times its distance from the middle.</p>
+  <p data-pid="f3da13">From here on, the <i>trim</i> is the bow’s draught less the stern’s, and the ship’s <i>tipping rate</i> is the tonnes times metres that change the trim by one centimetre, read from the ship’s book. Here it is 150.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 100 tonnes, 30 m forward">
+100 \times 30 = 3000 @@ tonnes times metres
+3000 \div 150 = 20 \ \text{cm} @@ change of trim
+\text{bow: } +8 + 10 = +18 \ \text{cm} @@ sinking plus half the tip
+\htmlClass{new}{\text{stern: } +8 - 10 = -2 \ \text{cm}} @@ the stern rises a little
+  </pre>
+  <p data-pid="c66783">Tipping technique: <b>a load at a distance from the middle changes the trim by its weight times that distance over the tipping rate; half the change goes on the bow and half off the stern, on top of the even sinking.</b> Why a weight’s tipping goes as weight times distance is the turning effect of rung 12 (12phys3); and the point the ship tips about is near the middle, not at it, a refinement left to the ship’s book.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav5.2.1</span><span class="ph understand">understand</span>How does a load placed away from a ship’s middle change its trim, and how is the change shared between bow and stern?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9nav53">
+  <h2 class="sthead"><span class="stno">9nav53</span>Weighing a Cargo by Reading the Hull</h2>
+  <p data-pid="47e38a">A bulk carrier loads ore, and nobody can weigh the ship. A surveyor reads the draught marks on both sides at the bow, the middle and the stern, six readings, before loading and after. Each pair is averaged, which takes out any lean to one side.</p>
+  <pre class="lines" data-k="ember" data-label="this page: before loading">
+\text{bow } 4.12,\ \text{middle } 4.54,\ \text{stern } 4.88 @@ pair means, in metres
+\tfrac{4.12 + 6 \times 4.54 + 4.88}{8} = 4.53 @@ the weighted mean (9strc1)
+\text{book: } 9060 \ \text{t at } 4.53 \ \text{m} @@ in water of 1.025
+\htmlClass{new}{9060 \times \tfrac{1.015}{1.025} \approx 8972 \ \text{t}} @@ the dock water is 1.015
+  </pre>
+  <p data-pid="e68d3f">The middle draught counts six times over, because a long hull loaded heavy in the middle bends down there, and a plain mean of the ends would miss it. The ship’s book gives the weight at each draught in sea water; in the dock’s lighter water the same draught pushes aside the same volume but less weight, so the book’s figure is scaled by the ratio of the densities (5j).</p>
+  <p data-pid="66c3ef">After loading the same sums give 17,310 tonnes. The cargo is the difference, 8338 tonnes, less any change in the fuel, fresh water and ballast water aboard, which the surveyor sounds in each tank. Draught-reading technique: <b>average each pair of marks, weight the middle six times against the ends, read the weight for that draught from the ship’s book and scale it by the dock water’s density over the book’s; the cargo is the weight after less the weight before, less the change in everything else aboard.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav5.3.1</span><span class="ph understand">understand</span>Why does a surveyor weight the middle draught more than the ends, and why must the book’s weight be scaled by a ratio of densities?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9nav54">
+  <h2 class="sthead"><span class="stno">9nav54</span>Tons That Measure Room, Not Weight</h2>
+  <p data-pid="6f7a5a">Harbour dues and many rules go by a ship’s “tons”, but these are not tonnes of weight. An old rule worked them out from the length and the beam, the width, in feet, guessing the depth as half the beam.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the old rule, length 100, beam 30">
+(100 - \tfrac{3}{5} \cdot 30) \times 30 \times \tfrac{30}{2} @@ length less 3/5 beam, times beam, times half beam
+= 82 \times 30 \times 15 = 36\,900 @@ 
+\htmlClass{new}{36\,900 \div 94 \approx 392.6 \ \text{tons}} @@ the rule’s divisor
+  </pre>
+  <p data-pid="76f60b">Because the depth was never measured, a deep narrow ship paid as if shallow, and builders made ships deep and narrow. The rule that replaced it measured the room actually enclosed and counted each 100 cubic feet as one ton of room: 39,250 cubic feet of enclosed space is 392.5 tons. From here on, a ship’s <i>room tons</i> are its enclosed volume in units of 100 cubic feet; counting only the spaces that earn money gives a smaller figure for dues.</p>
+  <p data-pid="66b6c1">Room-tons technique: <b>a ship’s tons measure enclosed room, not weight: an old rule estimated it from length and beam alone, and a measured rule divides the enclosed volume by a fixed unit of room; a rule that leaves out a dimension rewards ships built big in that dimension.</b> The modern figure multiplies the volume by a factor that grows slowly with the volume, through a logarithm, which waits for rung 17.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav5.4.1</span><span class="ph understand">understand</span>What does a ship’s tonnage measure, and what happens to ship design when a measuring rule leaves out a dimension?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9nav55">
+  <h2 class="sthead"><span class="stno">9nav55</span>A Holed Compartment Is Lost Room to Float</h2>
+  <p data-pid="2425dd">A barge is a box 60 m long and 10 m wide, floating 2 m deep in a hull 3 m deep. A middle compartment 10 m long is holed below the waterline, and the sea comes in. That compartment no longer helps hold the barge up. Not all of it fills: cargo and frames take up room, and here nine tenths of the space can take water.</p>
+  <p data-pid="763134">From here on, a space’s <i>fill share</i> is the share of its volume that water can reach. The water lost from under the barge must be made up by sinking the rest deeper, and only the waterline of the sound compartments helps.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the holed barge">
+10 \times 10 \times 2 \times 0.9 = 180 \ \text{m}^3 @@ room lost below the waterline
+600 - 0.9 \times 100 = 510 \ \text{m}^2 @@ waterline still working
+180 \div 510 \approx 0.35 \ \text{m} @@ extra sinking
+\htmlClass{new}{2.35 < 3} @@ still afloat, 0.65 m to spare
+  </pre>
+  <p data-pid="a4422f">Lost-room technique: <b>a holed space stops holding the vessel up; its lost volume below the waterline is its volume there times its fill share, and the vessel sinks by that volume over the waterline area still working; if the new draught passes the hull’s depth, it does not float.</b> A full hold has a small fill share and costs less than an empty one. A holed end compartment also tips the vessel, by footing 2’s rule.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav5.5.1</span><span class="ph understand">understand</span>How does a holed compartment change how deep a vessel floats, and why does the share of the space that can fill matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9nav56">
+  <h2 class="sthead"><span class="stno">9nav56</span>How Thick Is Ice That Floats This High?</h2>
+  <p data-pid="904858">Sea ice floats with a little of its thickness above the water. Ice weighs about 900 kg a cubic metre and sea water 1025, so an ice slab floats when the sea it pushes aside weighs what the whole slab weighs. Jean measures that the ice surface stands 0.25 m above the water.</p>
+  <pre class="lines" data-k="ember" data-label="this page: freeboard 0.25 m, no snow">
+1025\,(h - 0.25) = 900\,h @@ sea pushed aside = ice
+125\,h = 256.25 @@ gather the h (5g)
+\htmlClass{new}{h = 2.05 \ \text{m}} @@ eight times the height above
+  </pre>
+  <p data-pid="35940c">From here on, ice’s <i>height above water</i> is the measure taken; the thickness is that times the sea’s density over the gap between the sea’s and the ice’s. Snow on top weighs the slab down: 0.2 m of snow at 330 kg a cubic metre adds 66 to the right-hand weight, and the same height above water then means 2.58 m of ice. Small errors in the height become eight times larger in the thickness.</p>
+  <p data-pid="22f09e">Ice-height technique: <b>floating ice of thickness h with height f above the water balances when the sea’s density times h less f equals the ice’s density times h plus the weight of any snow; solve the one equation for h.</b> Ice cover is reported in tenths of the sea surface, and each class of ice-going ship lists the cover and thickness it may enter, so the two measures together choose the ship.</p>
+<div class="eqline c6" data-tex="h = \dfrac{\rho_{\text{sea}} f + \text{snow}}{\rho_{\text{sea}} - \rho_{\text{ice}}}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav5.6.1</span><span class="ph understand">understand</span>How does the height of floating ice above the water give its thickness, and why does snow on top change the answer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9nav57">
+  <h2 class="sthead"><span class="stno">9nav57</span>The Push Grows With Depth: Tanks That Keep Their Oil</h2>
+  <p data-pid="bffd03">Stand a column of sea water on a square metre. Each metre of height adds 1.025 tonnes standing on that square metre, so the push on a surface grows by the same amount for every metre down: a straight line in the depth (9e4). The same is true of oil, with its own density.</p>
+  <p data-pid="0c7eff">An oil tanker floats 16 m deep, and its tanks have bottoms 2 m above the keel. If the tank bottom is holed, oil pushes down and out and the sea pushes up and in. From here on, a tank is <i>balanced</i> when its oil stands no higher than makes its push at the bottom less than the sea’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: oil of 0.85, sea of 1.025">
+(16 - 2) \times 1.025 = 14.35 @@ sea’s tonnes on each m²
+0.85\,h \le 14.35 @@ oil’s may not pass it (8g)
+\htmlClass{new}{h \le 16.9 \ \text{m}} @@ the highest oil level
+  </pre>
+  <p data-pid="18fa39">Balance technique: <b>the push of a still liquid on a surface is its density times its depth above that surface, for each unit of area; a tank whose oil push at the bottom is below the sea’s lets water in and no oil out through a hole there, so fill it only to the sea’s depth at the tank bottom times the sea’s density over the oil’s.</b> The oil may stand higher than the sea outside, here by almost 3 m, because it is lighter. A tanker with a deck dividing each tank keeps its lower tanks balanced while still carrying a full load.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav5.7.1</span><span class="ph understand">understand</span>Why does the push of water grow with depth, and how high may lighter oil be loaded in a tank so that a hole at its bottom lets no oil out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9nav58">
+  <h2 class="sthead"><span class="stno">9nav58</span>How Deep a Hull May Go</h2>
+  <p data-pid="6d0e82">Down in the sea the push on a submarine’s hull grows by 1 bar for every 10 m, on top of the 1 bar of air at the surface; ten bar make one megapascal, the unit steel strength is quoted in. A round hull’s steel can take a push of its strength times its wall thickness over its radius before it gives way: thicker walls take more, a wider hull less. Why that is waits for 16mech.</p>
+  <pre class="lines" data-k="ember" data-label="this page: radius 3 m, wall 0.03 m, steel 550">
+550 \times \tfrac{0.03}{3} = 5.5 \ \text{MPa} @@ strength times thickness over radius
+= 55 \ \text{bar} @@ 
+(55 - 1) \times 10 = 540 \ \text{m} @@ the depth where it gives way
+\htmlClass{new}{540 \div 1.5 = 360 \ \text{m}} @@ with a safety factor of 1.5
+  </pre>
+  <p data-pid="fa667a">From here on, the <i>giving-way depth</i> is where the push reaches what the hull can take, and the <i>working depth</i> is that divided by the builder’s safety factor. A hull is tested to its working depth, never near the other.</p>
+  <p data-pid="9ba08a">Depth-rating technique: <b>the push at depth is the surface push plus a fixed amount per metre; the push a round hull can take goes as the steel’s strength times wall thickness over radius; set the two equal for the giving-way depth and divide by the safety factor for the working depth.</b> Real hulls fail by buckling between their ring frames before the steel itself yields, so their figures come from tests as well as from this rule.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav5.8.1</span><span class="ph understand">understand</span>How do the push of water at depth and the shape of a hull give its working depth, and what does the safety factor do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9nav59">
+  <h2 class="sthead"><span class="stno">9nav59</span>Balancing a Submarine, and Blowing Its Tanks</h2>
+  <p data-pid="8b1f1a">A submarine under water pushes aside 2000 tonnes of sea and weighs 1800 tonnes with its tanks empty, so it floats up. Opening valves lets sea into its ballast tanks: with 200 tonnes in, it weighs what it pushes aside and hangs in the water. Small tanks at bow and stern then take water from one to the other until it lies level, by footing 2’s weight times distance.</p>
+  <p data-pid="fa4b16">To come up, air from high-pressure bottles drives the water out. Air squeezed to a higher push takes less room, in inverse proportion (5j3): at a fixed temperature push times volume stays the same, 9chem5’s law. From here on, an amount of air is measured by its push times its volume.</p>
+  <pre class="lines" data-k="ember" data-label="this page: blowing 195 m³ at 50 m">
+1 + 50 \div 10 = 6 \ \text{bar} @@ the push at 50 m
+6 \times 195 = 1170 @@ air needed, bar times m³
+V \times (200 - 6) \ge 1170 @@ bottles at 200 bar, emptied to 6
+\htmlClass{new}{V \ge 6.03 \ \text{m}^3} @@ bottle volume needed
+  </pre>
+  <p data-pid="e6355b">Ballast technique: <b>let in water until the vessel weighs what it pushes aside, level it by moving water between end tanks, and blow a tank with air whose push times volume, at the depth’s push, matches the tank; bottles give up air only down to the depth’s push, so their volume times their drop in push must reach that amount.</b> The deeper the tank, the more air the same tank costs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav5.9.1</span><span class="ph understand">understand</span>How does a submarine come to hang still in the water, and why does blowing the same tank take more air the deeper it is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9nav510">
+  <h2 class="sthead"><span class="stno">9nav510</span>How Long Under Water: Battery and Air</h2>
+  <p data-pid="9e530f">A submarine on its battery has 5000 kWh to spend. Its lights, air and pumps take 50 kW all the time; driving it takes power that goes as the cube of the speed, 400 kW at 10 knots. Hours under water are energy over total power, and distance is speed times hours.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>speed, knots</th><th>drive, kW</th><th>total, kW</th><th>hours</th><th>sea miles</th></tr>
+    <tr><th>2</th><td>3.2</td><td>53.2</td><td>94.0</td><td>188</td></tr>
+    <tr><th>4</th><td>25.6</td><td>75.6</td><td>66.1</td><td>265</td></tr>
+    <tr><th>6</th><td>86.4</td><td>136.4</td><td>36.7</td><td>220</td></tr>
+    <tr><th>10</th><td>400</td><td>450</td><td>11.1</td><td>111</td></tr>
+  </table></div>
+  <p data-pid="99b406">Slowest does not go farthest: crawling, the steady 50 kW eats the battery while little distance is made. From here on, the <i>farthest speed</i> is the one that covers most distance on one charge; the table puts it near 4 knots. Air runs out too: each person breathes about 0.84 kg of oxygen a day, and a chlorate candle gives it by a reaction whose mole ratio (5chem6) yields 96 g of oxygen from 213 g of chlorate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: six people, one day">
+6 \times 0.84 = 5.04 \ \text{kg} @@ oxygen needed
+96 \div 213 \approx 0.451 @@ oxygen per kg of chlorate
+\htmlClass{new}{5.04 \div 0.451 \approx 11.2 \ \text{kg}} @@ chlorate a day, at best
+  </pre>
+  <p data-pid="e01518">Endurance technique: <b>hours on a store of energy are the store over the total power, the steady load plus a drive power that goes as speed cubed; distance is speed times hours, and the farthest speed is found by tabling it; oxygen for a crew is people times each one’s daily need, and the chemical that supplies it is that over its yield by mass.</b> That the farthest speed is where drive power is half the steady load waits for rung 13’s rates of change. Real candles burn some iron to keep going and give less than the best yield.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav5.10.1</span><span class="ph understand">understand</span>Why is the slowest speed not the one that goes farthest on a battery, and how is the chemical needed to supply a crew’s oxygen worked out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9nav511">
+  <h2 class="sthead"><span class="stno">9nav511</span>Moves to Watch Out For</h2>
+  <p data-pid="c0b64c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{same sinking in fresh water}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; fresh water is lighter by volume, so the same load sinks the ship deeper (9nav51)
+\text{trim from the weight alone}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; tipping goes as weight times distance from the middle (9nav52)
+\text{plain mean of bow, middle, stern}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the middle counts six times against the ends, to catch the bend (9nav53)
+\text{share the lost room over the whole waterline}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the holed space’s waterline no longer works; use the sound part (9nav55)
+h = f \times \tfrac{900}{1025}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; thickness is the height times the sea’s density over the gap between densities (9nav56)
+\text{blow a tank with its volume of surface air}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; at depth the air must reach the depth’s push; it costs push times volume (9nav59)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav5.11.1</span><span class="ph understand">understand</span>Which move above shares lost room over the whole waterline, and which part of the waterline really does the work?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·nav5.12.1</span><span class="tagq">do</span>Take a box-shaped vessel of your own sizes, load it, hole one end compartment, and work out its new draughts at bow and stern using the sinking and tipping rules.</div>
+  <div class="chq"><span class="chid">9·nav5.12.2</span><span class="tagq">make</span>Make up an oil and a draught for which a tank may be filled right to its top and still be balanced, and say what that needs of the two densities.</div>
+  <div class="chq"><span class="chid">9·nav5.12.3</span><span class="tagq">converse</span>A ship’s sinking rate gives the sinking from a load. Given the sinking from a known load measured in two waters, recover the density of the second water, and say what the method assumes about the sides.</div>
+  <div class="chq"><span class="chid">9·nav5.12.4</span><span class="tagq">edge</span>Say what the ice-height rule gives when the ice’s density comes close to the sea’s, and what that means for measuring very dense ice from above.</div>
+  <div class="chq"><span class="chid">9·nav5.12.5</span><span class="tagq">open</span>Hulls fail by buckling as well as by yielding. Say what a model test could and could not tell you about the working depth of a full-sized hull.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09nav4.html">← 9·nav4 · how are flights planned with simple sums?</a><a href="r09nav6.html">9·nav6 · why is the air warmer on the far side of a mountain? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a1f536">The balance of footing 1 is <b>Archimedes’ principle</b>, the weight pushed aside the <b>displacement</b>, and the push of water the <b>buoyant force</b>. The sinking rate is <b>tonnes per centimetre immersion</b> (<b>TPC</b>), the tipping rate the <b>moment to change trim one centimetre</b> (<b>MCTC</b>), and a ship deeper at the bow is <b>trimmed by the head</b>. The season’s marks are the <b>load line</b> or <b>Plimsoll line</b>, and the hull above the water is the <b>freeboard</b>. Weighing by the marks is a <b>draft survey</b>; the weighted mean is the <b>mean of mean of means</b> or <b>quarter mean</b>, and the bend it catches is <b>hog</b> or <b>sag</b>. The old tons are <b>Builder’s Old Measurement</b> (<b>tons burthen</b>); room tons are <b>register tons</b> under the <b>Moorsom System</b>, and today’s figures are <b>gross tonnage</b> and <b>net tonnage</b>; yachts kept a variant, <b>Thames Measurement</b>. The fill share is <b>permeability</b>, and footing 5’s method is the <b>lost buoyancy method</b> of <b>damage stability</b>, the work of <b>damage control</b>. Ice measured from its height is by <b>sea ice freeboard</b>, cover in tenths is <b>ice concentration</b>, and the ship classes are <b>ice classes</b>, among them the <b>Polar Classes</b>; an <b>ice mass balance buoy</b> measures thickness from below and above. The push of a still liquid is <b>hydrostatic pressure</b>; balanced tanks are <b>hydrostatically balanced loading</b>, and the tanker with a dividing deck is the <b>mid-deck tanker</b>, one form being the <b>Coulombi egg tanker</b>, an alternative to the <b>double-hulled tanker</b>. The hull rule is the <b>hoop stress</b> of a <b>thin-walled pressure vessel</b>; the working depth is the <b>test depth</b> or <b>design depth</b>, the giving-way depth the <b>crush depth</b>. Ballast tanks include <b>main ballast tanks</b>, <b>saddle tanks</b> and <b>trim tanks</b>, opened at the bottom by <b>Kingston valves</b> and at the top by <b>vents</b>, with <b>diving planes</b> to steer up and down; hanging still is <b>neutral buoyancy</b>, and push times volume staying fixed is <b>Boyle’s law</b>. The steady load is the <b>hotel load</b>; the chlorate candle is a <b>chemical oxygen generator</b>, and ways of running a submarine’s engines under water without a <b>snorkel</b> are <b>air-independent propulsion</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5867ff">Archimedes set out the floating balance in <i>On Floating Bodies</i> in the third century BC. Samuel Plimsoll campaigned for a compulsory load line, which British law required from 1876; the International Load Line Convention followed in 1930 and was replaced in 1966. Builder’s Old Measurement was used in Britain from about 1720 until George Moorsom’s system of measured room replaced it in 1854. The International Convention on Tonnage Measurement of Ships was signed in 1969 and came into force in 1982. Robert Boyle published the law of push and volume in 1662.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

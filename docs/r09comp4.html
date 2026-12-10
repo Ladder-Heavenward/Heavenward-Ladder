@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·comp4 · What Can One Bit Tell You?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09comp3.html">← 9·comp3 how should data be split into tables?</a><a href="r09crypt2.html">next: 9·crypt2 can random bits hide who sent what? →</a></p>
+  <div class="tags"><span class="tag comp">9·comp4 · computing</span></div>
+  <h1>What Can One Bit Tell You?</h1>
+  <p data-pid="54d5d7">What can one bit tell you? A disc on a turning shaft is read by a row of light sensors, and a reading caught between two positions can be wildly wrong. A block of bits crosses a noisy wire and one of them flips. A coin on a board is turned to pass a message, and a team in hats must guess without speaking. Each time a single bit, a flip or a guess, has to carry a whole number, or a single wrong bit has to be found. This page builds on 4comp4’s ⊕, used place by place as in 9·crypt, and on 4·math2 and 4math55, which met the hats, the coins and the one-bit list. It writes the one-bit list as a function and runs it backwards, finds a flip where a bad row meets a bad column, shows why one flip among sixty-four coins carries six bits, builds a code that names its own flipped place and tells one flip from two, and turns that code into a plan for many guessers.</p>
+  <p class="gesture" data-pid="1fba25">Give every place a number in twos and read a word by the ⊕ of the numbers of the places holding 1. Flipping the bit at place c changes that reading by ⊕ c, and c ↦ reading ⊕ c is a bijection, as 9·crypt’s pad was. So one flip can set the reading to anything, and a reading that should be zero names the flipped place. A count kept even catches what the reading cannot: one flip from two.</p>
+</header>
+
+<section class="class step" data-step="9comp41">
+  <h2 class="sthead"><span class="stno">9comp41</span>A Count That Changes One Bit at a Time</h2>
+  <p data-pid="dfe6e0">Mike’s weather vane turns a disc read by three light sensors, so the disc tells one of eight directions as a word of three bits. Counted in plain twos (4i14), going from direction 3 to 4 is 011 to 100: all three bits change. The sensors never change at the same instant, so a reading caught mid-turn can show 111 or 000, a direction far from either.</p>
+  <p data-pid="f46991">Painted in 4math55’s one-bit list instead, neighbours differ in one bit, and a reading caught mid-turn is one of the two neighbours. The list need not be built by reflecting. Shift the number right one place, dropping its last bit (4j7’s halving, rounded down), and ⊕ it with the number.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>n</th><th>in twos</th><th>shifted right</th><th>n ⊕ shifted</th></tr>
+    <tr><th>0</th><td>000</td><td>000</td><td>000</td></tr>
+    <tr><th>1</th><td>001</td><td>000</td><td>001</td></tr>
+    <tr><th>2</th><td>010</td><td>001</td><td>011</td></tr>
+    <tr><th>3</th><td>011</td><td>001</td><td>010</td></tr>
+    <tr><th>4</th><td>100</td><td>010</td><td>110</td></tr>
+    <tr><th>5</th><td>101</td><td>010</td><td>111</td></tr>
+    <tr><th>6</th><td>110</td><td>011</td><td>101</td></tr>
+    <tr><th>7</th><td>111</td><td>011</td><td>100</td></tr>
+  </table></div>
+  <p data-pid="24420d">The last column is 4math55’s list for three bits, word for word. To run it backwards, take the code’s leftmost bit as the number’s leftmost bit; then each next bit of the number is the code’s bit there ⊕ the number’s bit just found. Shift-and-xor technique: <b>the one-bit list’s word for n is n ⊕ (n shifted right one place); this is a bijection on words of a given length, and it runs backwards by taking each bit of n as the ⊕ of the code’s bits from the left end down to that place.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the code 101 run backwards">
+1 @@ leftmost bit, as it is
+1 \oplus 0 = 1 @@ next code bit ⊕ the bit just found
+1 \oplus 1 = 0 @@ last code bit ⊕ the bit just found
+\htmlClass{new}{110 = 6} @@ and the table sends 6 to 101 (9d)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·comp4.1.1</span><span class="ph understand">understand</span>Why does a reading caught between two neighbours go badly wrong in plain twos and not in the one-bit list, and how is the list’s word for a number found and run backwards?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9comp42">
+  <h2 class="sthead"><span class="stno">9comp42</span>A Bad Row Meets a Bad Column</h2>
+  <p data-pid="26a487">Evita sends sixteen bits as a block of four rows of four. She adds a check bit to every row and every column, chosen to make each count of 1s even, and one in the corner for the checks themselves. Sarah, at the far end, counts again.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>a</th><th>b</th><th>c</th><th>d</th><th>row check</th></tr>
+    <tr><th>1</th><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+    <tr><th>2</th><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+    <tr><th>3</th><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>4</th><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+    <tr><th>column check</th><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+  </table></div>
+  <p data-pid="883392">On the way, the bit in row 3, column b flips from 1 to 0. Sarah finds row 3’s count odd and column b’s count odd, and every other count even. The flip sits where the bad row meets the bad column, and she flips it back.</p>
+  <p data-pid="adaa87">Crossing technique: <b>with an even-count check on every row and every column of a block, one flipped bit makes exactly one row and one column odd, and it sits at their crossing; two flips are always seen, but cannot always be placed.</b> Two flips in one row leave that row even and make two columns odd: no crossing to mend. Two flips in different rows and columns make two rows and two columns odd, with four crossings and no way to tell which two are wrong.</p>
+<div class="eqline c6" data-tex="\text{one flip: } 1 \text{ row} \times 1 \text{ column} \to 1 \text{ place}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·comp4.2.1</span><span class="ph understand">understand</span>How do even-count checks on the rows and columns of a block place a single flipped bit, and what can they and can they not do with two flips?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9comp43">
+  <h2 class="sthead"><span class="stno">9comp43</span>One Flip Carries Six Bits</h2>
+  <p data-pid="37bf66">Joy and Evita play 4math24’s coin game on a full board of sixty-four squares, numbered 0 to 63 in six bits. Heads show on squares 5, 12 and 33. The host points at square 19. Joy reads the board: the ⊕ of the numbers of the heads.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one flip to square 19">
+000101 \oplus 001100 \oplus 100001 @@ heads at 5, 12, 33
+= 101000 = 40 @@ the board’s reading
+101000 \oplus 010011 = 111011 = 59 @@ reading ⊕ target
+\htmlClass{new}{101000 \oplus 111011 = 010011 = 19} @@ coin 59 turned: Evita reads 19
+  </pre>
+  <p data-pid="6d389a">4math24 showed that the coin to turn is the one whose number has 1s where the reading and the target differ. Read as a function, there is more. Turning coin c, either way up, changes the reading by ⊕ c. Fix the board; then c ↦ reading ⊕ c is its own way back, as 9·crypt’s E<sub>k</sub> was, so it is a bijection from the sixty-four coins onto the sixty-four targets.</p>
+  <p data-pid="567d32">One-flip-each technique: <b>let a board’s reading be the ⊕ of the numbers of its heads; for each board and each target exactly one coin’s turn makes the reading the target, the coin numbered reading ⊕ target, because c ↦ reading ⊕ c is a bijection from coins to targets.</b> That is all one flip can carry: there are only as many flips as coins, so no plan can name more targets than there are coins. One flip of sixty-four coins carries exactly six bits.</p>
+<div class="eqline c6" data-tex="c \mapsto \text{reading} \oplus c:\ \text{coins} \to \text{targets}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·comp4.3.1</span><span class="ph understand">understand</span>Why can one flip among numbered places always set the reading to any chosen target, and why can one flip never carry more than the number of places allows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9comp44">
+  <h2 class="sthead"><span class="stno">9comp44</span>A Code That Names Its Own Flip</h2>
+  <p data-pid="c3b6ec">Computer memory stores words of bits, and now and then a stray particle flips one. Footing 3’s reading can find it. Number seven places 1 to 7. From here on, on this page, a <i>sound word</i> is a word whose reading, the ⊕ of the places holding 1, is 000. Put the four bits to be stored at places 3, 5, 6 and 7, and set places 1, 2 and 4 to make the word sound.</p>
+  <pre class="lines" data-k="ember" data-label="this page: storing 1, 0, 1, 1">
+\text{1s at } 3, 6, 7:\ 011 \oplus 110 \oplus 111 = 010 @@ the data alone
+\text{set place } 2:\ 010 \oplus 010 = 000 @@ now sound
+\text{word: } 0\,1\,1\,0\,0\,1\,1 @@ places 1 to 7
+\htmlClass{new}{\text{place 5 flips: reading } 101 = 5} @@ the reading names it
+  </pre>
+  <p data-pid="fabc04">One flip at place c changes the reading from 000 to c, so the reading names the flip. Two flips at places 5 and 6 give 101 ⊕ 110 = 011, naming place 3, which was never touched; mending it would make three wrong bits. So add a place 0 holding a bit that makes the count of 1s in all eight places even. One flip makes the count odd; two flips leave it even.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>count of 1s</th><th>reading</th><th>what happened</th><th>what to do</th></tr>
+    <tr><td>even</td><td>000</td><td>no flip</td><td>nothing</td></tr>
+    <tr><td>odd</td><td>any</td><td>one flip, at the place the reading names</td><td>mend it</td></tr>
+    <tr><td>even</td><td>not 000</td><td>two flips</td><td>report, do not mend</td></tr>
+  </table></div>
+  <p data-pid="f29758">Named-flip technique: <b>number the places from one up to one less than a power of two, keep the ⊕ of the places holding 1 at zero by setting the places that are powers of two, and a single flip makes that ⊕ name the flipped place; add one even-count bit over the whole word, and a reading that is not zero with the count still even shows two flips, to be reported and not mended.</b> Why three check bits for four data bits is the best a code can do, and the codes built the same way for longer words, are rung 44’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·comp4.4.1</span><span class="ph understand">understand</span>How does the ⊕ of the places holding a one name a single flipped bit, and how does one extra even-count bit tell one flip from two?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9comp45">
+  <h2 class="sthead"><span class="stno">9comp45</span>Hats and a Code</h2>
+  <p data-pid="981699">4math21’s line of hats used one even-or-odd call, a one-bit reading, and each player solved for her own bit. 4math23’s three players, guessing or passing, won 3 times in 4 by guessing only when the two hats they saw matched. That plan is footing 4’s code with three places: the sound words of places 1, 2, 3 are 000 and 111, since 1 ⊕ 2 ⊕ 3 = 0.</p>
+  <p data-pid="d27ba0">Seven players, Joy, Evita, Sarah, Claire, Randy, Jean and Terry, take places 1 to 7, and each gets a red or a blue hat by a coin toss. Write blue as 1. Each sees six hats. For each colour her own hat might be, she works out whether the word would be sound. If one colour would make it sound, she writes the other; if neither would, she passes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why exactly one player speaks">
+\text{true reading } r \ne 000 @@ the hats are not a sound word
+\text{player } r:\ \text{her other colour gives } 000 @@ she writes her true colour: right
+\text{player } j \ne r:\ r \text{ and } r \oplus j \text{ both} \ne 000 @@ she passes
+\htmlClass{new}{\text{lose only if } r = 000:\ 16 \text{ of } 128} @@ places 3, 5, 6, 7 free: 2⁴ of 2⁷ (4k9)
+  </pre>
+  <p data-pid="affa96">Code-guess technique: <b>number the players from one up to one less than a power of two and read the hats as bits; each player writes the colour that keeps the word from being sound when her other colour would make it sound, and passes otherwise; the team loses only when the hats already form a sound word.</b> Seven players win 112 times in 128, which is 7 in 8. As in 4math23, the wrong guesses are piled together: when the hats are sound, all seven guess wrong at once.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·comp4.5.1</span><span class="ph understand">understand</span>How does a code whose single flips are always named give a team of guessers a plan in which, most of the time, exactly one player speaks and is right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9comp46">
+  <h2 class="sthead"><span class="stno">9comp46</span>Moves to Watch Out For</h2>
+  <p data-pid="d32280">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{paint the sectors in plain twos}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; neighbours can differ in every bit, and a reading caught mid-turn can be far off (9comp41)
+\text{run the code back place for place}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; each bit of the number is the ⊕ of the code’s bits from the left down to it (9comp41)
+\text{two odd columns, no odd row: no flip}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two flips in one row leave it even; the block is wrong, though no crossing names where (9comp42)
+\text{one flip of } 64 \text{ coins could carry } 7 \text{ bits}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; sixty-four flips can name at most sixty-four targets (9comp43)
+\text{mend whatever place the reading names}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; with two flips the reading names a third place; check the even count first (9comp44)
+\text{every player guesses, to be safe}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one wrong guess loses; a player whose two colours both miss a sound word passes (9comp45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·comp4.6.1</span><span class="ph understand">understand</span>Which move above mends a bit before checking whether one flip or two occurred, and which check should come first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·comp4.7.1</span><span class="tagq">do</span>Write the one-bit list for four bits by shifting and ⊕, run three of its words back to their numbers, and check them against the list built by reflecting.</div>
+  <div class="chq"><span class="chid">9·comp4.7.2</span><span class="tagq">make</span>Make a block of bits of your own with row and column checks, and find two pairs of flips that leave exactly the same rows and columns odd.</div>
+  <div class="chq"><span class="chid">9·comp4.7.3</span><span class="tagq">converse</span>A single flip makes the reading of a sound word name the flipped place. Decide whether every reading that is not zero comes from exactly one single flip of a sound word, and say what that tells you about how many sound words there are.</div>
+  <div class="chq"><span class="chid">9·comp4.7.4</span><span class="tagq">edge</span>Say what the code with the extra even-count bit reports when three bits flip, and whether it can then be fooled into mending the wrong place.</div>
+  <div class="chq"><span class="chid">9·comp4.7.5</span><span class="tagq">open</span>For hat teams whose size is not one less than a power of two, the best plan is not known in general. Say what you would try for a team size of your choice, and how you would count its chance of winning.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09comp3.html">← 9·comp3 · how should data be split into tables?</a><a href="r09crypt2.html">9·crypt2 · can random bits hide who sent what? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="fa8468">The one-bit list is the <b>Gray code</b>, built by reflecting as the <b>binary reflected Gray code</b>; n ⊕ (n shifted right) is the usual conversion, and running it back is a <b>prefix XOR</b>. The vane’s disc is a <b>rotary encoder</b> or <b>shaft encoder</b>. An even-count check bit is a <b>parity bit</b>; checks on rows and columns make a <b>two-dimensional</b> or <b>multidimensional parity-check code</b>. The coin game is the <b>chessboard puzzle</b>, sometimes the <b>devil’s chessboard</b>. A sound word is a <b>codeword</b> of the <b>Hamming(7,4) code</b>, the reading is its <b>syndrome</b>, and with the even-count bit it becomes the <b>extended Hamming code</b>, which gives <b>single-error correction, double-error detection</b> (<b>SEC-DED</b>), used in <b>ECC memory</b>. The guessing game is a <b>hat puzzle</b>; the three-player form is <b>Ebert’s hat problem</b>, and the Hamming code is a <b>perfect code</b>, which is why its plan is best for teams one less than a power of two.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3ca8a0">Émile Baudot used a one-bit-at-a-time code in his telegraph of the 1870s. Frank Gray of Bell Labs filed his patent for the reflected code in 1947, granted in 1953. Richard Hamming, tired of relay computers that stopped at the first error over a weekend, devised his codes in the late 1940s and published them in 1950. Todd Ebert set the three-player hat game in his 1998 thesis, and Sara Robinson wrote it up in the <i>New York Times</i> in 2001. The first source of the chessboard puzzle is not settled.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

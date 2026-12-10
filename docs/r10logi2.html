@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10·logi2 · How Long Does a Part Sit in the Shop?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r10econ4.html">← 10·econ4 why should the same thing cost the same everywhere?</a><a href="r10logi3.html">next: 10·logi3 do gaps grow or die out along the line? →</a></p>
+  <div class="tags"><span class="tag logi">10·logi2 · logistics</span></div>
+  <h1>How Long Does a Part Sit in the Shop?</h1>
+  <p data-pid="385a75">How long does a part sit in the shop? Nobody follows one part around with a stopwatch. But anyone can count the piles, and anyone can count how many leave a day. 10·logi proved that the number waiting is how often items arrive times how long each stays (10logi1). Read the other way, a count of stock and a rate give the time each item sits, and a wanted time and a rate give the stock to keep. This page reads how long goods sit on a shelf, turns every pile along a line into days, sets the number of refill cards between two stations, caps the jobs in a shop, runs a queue by hand one customer at a time, and asks what rules about who goes first can and cannot change.</p>
+  <p class="gesture" data-pid="dddbe5">Count the stock, count the rate, divide: that is the time each item sits. Add the times pile by pile along a line, and set them beside the minutes of real work. To plan a loop, multiply the rate by the time round the loop. To see one customer’s wait, start from the last customer’s wait, add the last service, take away the gap, and never go below nothing.</p>
+</header>
+
+<section class="class step" data-step="10logi21">
+  <h2 class="sthead"><span class="stno">10logi21</span>How Long Stock Sits on the Shelf</h2>
+  <p data-pid="217f52">Terry runs a paint shop. On a usual day there are about 600 tins of white paint on the shelves, and Terry sells about 40 a day. Nobody writes down when each tin came in. Still, 10logi1’s queue identity says how long a tin sits, on average: the shelf is a queue, tins are its items, and the stay is the stock over the rate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a tin of white paint">
+W = L \div \lambda @@ the queue identity, read backwards (10logi1)
+600 \div 40 = \htmlClass{new}{15 \text{ days}} @@ tins over tins a day
+  </pre>
+  <p data-pid="2732e3">From here on, the <i>days of cover</i> of a stock are the stock over the sales per day: how many days the shelf would last with no delivery, and how many days a tin sits. Turned over, the year’s sales over the stock count how many times the shelf is emptied and filled in a year. From here on, that count is the <i>turns</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two shops, a year of 300 open days">
+\text{Terry: } 40 \times 300 = 12000 \text{ a year} @@ sales
+12000 \div 600 = 20 \text{ turns} @@ emptied 20 times
+\text{Jean: } 900 \text{ tins},\ 90 \text{ a day} @@ more stock
+900 \div 90 = \htmlClass{new}{10 \text{ days}} @@ yet each tin sits less
+  </pre>
+  <p data-pid="847137">Jean keeps more tins than Terry, and each tin sits a third less. Stock alone says nothing about time; stock over rate does. Days-of-cover technique: <b>an item sits on average for the stock divided by the rate it leaves at, and the turns in a period are the sales in that period divided by the stock, so the days of cover are the days in the period divided by the turns</b>. Both hold in the long run when the stock stays bounded (10logi2).</p>
+<div class="eqline c6" data-tex="300 \div 20 = 15 \text{ days}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·logi2.1.1</span><span class="ph understand">understand</span>How does a count of stock and a rate of sales give the time an item sits, and why does the larger stock not always sit longer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10logi22">
+  <h2 class="sthead"><span class="stno">10logi22</span>Every Pile, Turned Into Days</h2>
+  <p data-pid="a2537a">Evita’s workshop makes bicycle frames, and the shop that buys them takes 100 a day. A frame is cut, welded and painted. Evita walks the line from the delivery door to the shipping door and counts every pile, in frames’ worth: tube for 1,500 frames at the door, 300 cut frames before welding, 200 welded frames before paint, and 500 finished frames waiting to ship.</p>
+  <p data-pid="74bce1">From here on, a <i>lead-time ladder</i> is the list of piles along a line, each turned into days by dividing it by the daily rate the buyer takes, with the minutes of real work written beside. Each pile is a queue; its days are its stock over its rate, as in footing 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the frame line, 100 a day">
+1500 \div 100 = 15 \text{ days} @@ tube at the door
+300 \div 100 = 3 \text{ days} @@ before welding
+200 \div 100 = 2 \text{ days} @@ before paint
+500 \div 100 = 5 \text{ days} @@ finished, waiting
+15 + 3 + 2 + 5 = \htmlClass{new}{25 \text{ days}} @@ tube in to frame out
+  </pre>
+  <p data-pid="044c71">Now the work. Cutting a frame takes 2 minutes, welding 12 and painting 6: 20 minutes in all. Twenty-five days are 36,000 minutes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: work against waiting">
+2 + 12 + 6 = 20 \text{ minutes} @@ the real work
+25 \times 24 \times 60 = 36000 @@ minutes in 25 days
+36000 \div 20 = \htmlClass{new}{1800} @@ waiting is 1800 times the work
+  </pre>
+  <p data-pid="1be182">Ladder technique: <b>walk the line, divide each pile by the daily rate the buyer takes to turn it into days, add the days, and set the total beside the minutes of real work; the biggest rungs of days show where to cut stock first</b>. Here the tube at the door is 15 of the 25 days: faster welding would barely show.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·logi2.2.1</span><span class="ph understand">understand</span>How does a lead-time ladder turn piles of stock into days, and what does setting it beside the minutes of work show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10logi23">
+  <h2 class="sthead"><span class="stno">10logi23</span>How Many Refill Cards Go Round</h2>
+  <p data-pid="259cc9">Sarah assembles shelves and uses 60 brackets an hour. The brackets come from a press across the shop in bins of 40. When Sarah empties a bin, its card goes back to the press, the press fills a bin for that card, and the full bin comes back. Round trip: 4 hours. The press makes nothing without a card.</p>
+  <p data-pid="23fa5b">From here on, a <i>refill card</i> is a card that travels with one bin round a loop between two stations, and gives the station upstream leave to fill exactly one bin. The cards fix the stock in the loop: no card, no bin.</p>
+  <p data-pid="96eb6f">The loop is a queue whose items are brackets. By 10logi1, the brackets in the loop are the rate times the time round it. The cards must cover that, plus a margin for a slow trip, here a tenth. From here on, a number <i>rounded up</i> is the least whole number at or above it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cards for the bracket loop">
+60 \times 4 = 240 \text{ brackets} @@ used during one refill (10logi1)
+240 + 24 = 264 @@ a tenth more for a slow trip
+264 \div 40 = 6.6 @@ bins of 40
+\htmlClass{new}{7 \text{ cards}} @@ rounded up
+  </pre>
+  <p data-pid="fa3f61">Card technique: <b>the number of refill cards in a loop is the use per hour times the hours round the loop, plus a margin, divided by what one bin holds, rounded up; taking a card out lowers the stock, and starves the station unless the loop also gets faster</b>. Halve the round trip to 2 hours and the same sum gives 132 over 40, so 4 cards.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·logi2.3.1</span><span class="ph understand">understand</span>How is the number of refill cards in a loop set, and why does taking a card out help only when the loop gets faster?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10logi24">
+  <h2 class="sthead"><span class="stno">10logi24</span>A Cap on the Jobs in the Shop</h2>
+  <p data-pid="47021c">Claire runs a print shop with three steps, one machine each: setting a job takes 2 hours, printing 3 and binding 1. Her rule: a new job may start only when a finished one leaves. So the number of jobs in the shop never changes. From here on, that number is the <i>cap</i>.</p>
+  <p data-pid="0d01ae">A job alone in the shop takes 2 + 3 + 1 = 6 hours. The printer, the slowest step, passes on at most one job every 3 hours (10logi4). With a cap of N, the jobs leave at the lesser of N over 6 and one over 3 an hour, and by 10logi1 each job stays the cap over that rate.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>cap</th><th>jobs an hour</th><th>hours in the shop</th></tr>
+    <tr><th>1</th><td>1/6</td><td>6</td></tr>
+    <tr><th>2</th><td>1/3</td><td>6</td></tr>
+    <tr><th>3</th><td>1/3</td><td>9</td></tr>
+    <tr><th>4</th><td>1/3</td><td>12</td></tr>
+  </table></div>
+  <p data-pid="e42c78">Up to a cap of 2, each extra job adds output and no waiting. Past it, the printer is already busy all the time, and each extra job adds only 3 hours of waiting for every job. The cap where the two meet is the slow step’s rate times the bare work time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the cap stops paying">
+\tfrac13 \times 6 = \htmlClass{new}{2 \text{ jobs}} @@ slowest rate times bare time
+W = N \div \min(\tfrac{N}{6}, \tfrac13) @@ the identity, read backwards (10a4)
+  </pre>
+  <p data-pid="78a1bf">Cap technique: <b>with a fixed cap on the jobs in a shop, the jobs leave at no more than the lesser of the cap over the bare work time and the slowest step’s rate, and each job stays the cap over the rate it leaves at; past the slowest rate times the bare work time, a higher cap adds only waiting</b>. These are the best a shop can do with steady steps. Steps that wobble need a little more cap, and how much is a question of chance, taken up from rung 30.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·logi2.4.1</span><span class="ph understand">understand</span>With a cap on the jobs in a shop, what sets how many leave an hour and how long each stays, and when does a higher cap stop paying?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10logi25">
+  <h2 class="sthead"><span class="stno">10logi25</span>A Queue Run by Hand</h2>
+  <p data-pid="61e57e">Joy sells coffee from a cart. Each customer waits for the one before to be served. Joy writes down the gap between one customer’s arrival and the next, and how long each one takes to serve, in minutes.</p>
+  <p data-pid="ebebee">The first customer finds the cart free and waits 0. The next arrives a gap later. If the first customer’s wait plus service is longer than the gap, the next waits the difference; if shorter, the cart is free and the next waits 0. From here on, the <i>wait rule</i> is: the next wait is the greater of 0 and this wait, plus this service, less the gap to the next arrival (9g4’s max).</p>
+  <pre class="lines" data-k="ember" data-label="this page: six customers at the cart">
+w_1 = 0,\ s_1 = 3 @@ the cart is free
+w_2 = \max(0,\ 0 + 3 - 2) = 1 @@ gap 2, service 4
+w_3 = \max(0,\ 1 + 4 - 5) = 0 @@ gap 5, service 2
+w_4 = \max(0,\ 0 + 2 - 1) = 1 @@ gap 1, service 3
+w_5 = \max(0,\ 1 + 3 - 1) = 3 @@ gap 1, service 2
+w_6 = \max(0,\ 3 + 2 - 4) = \htmlClass{new}{1} @@ gap 4
+  </pre>
+  <p data-pid="bf8fd2">The waits add to 6 minutes over 6 customers, an average of 1. No clock times were needed: the rule runs from one customer to the next, as 9h’s steps did.</p>
+<div class="eqline c6" data-tex="w_{n+1} = \max(0,\ w_n + s_n - g_n)"></div>
+  <p data-pid="be4bff">Wait-rule technique: <b>each customer’s wait is the greater of 0 and the last customer’s wait plus the last service less the gap between their arrivals; when the services run longer than the gaps, the wait grows with every customer and passes every bound</b>, as 10logi4’s slow step did. With gaps and services that come by chance, where the waits head in the long run is a question for the statistics rungs, from rung 30.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·logi2.5.1</span><span class="ph understand">understand</span>How does the wait rule find each customer’s wait from the last, and what happens to the waits when services run longer than the gaps?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10logi26">
+  <h2 class="sthead"><span class="stno">10logi26</span>Who Waits, and Where</h2>
+  <p data-pid="adcefb">Randy cuts into the post office line ahead of 5 people. Every service takes 2 minutes. Randy saves the 5 services he skipped, 10 minutes. Each of the 5 now waits for one more service, 2 minutes each: 10 minutes. The total wait of the line is the same. Only who does the waiting changed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one person cuts in">
+\text{saved: } 5 \times 2 = 10 \text{ minutes} @@ by the one who cut in
+\text{lost: } 5 \times 2 = 10 \text{ minutes} @@ one service each, behind
+\htmlClass{new}{10 - 10 = 0} @@ the total is unchanged
+  </pre>
+  <p data-pid="b893f3">A paid place-holder does the same with a fee: Mike stands in the line for Randy, and hands him the place at the counter. The wait was moved from Randy to Mike. A return-time ticket moves it in space: the holder spends the wait elsewhere and comes back at a set time. The ride still serves as many people an hour as before, so by 10logi1 the tickets out are that rate times the wait. Fewer people stand at the door; nobody gets on sooner.</p>
+  <p data-pid="9fcd0d">A full hall that lets one in only as one leaves is footing 4’s cap, set on people. Inside, nobody waits; the waiting goes to the line in the street.</p>
+  <p data-pid="51839c">Who-waits technique: <b>when every service takes the same time, a rule about who goes first, or where they wait, moves waiting between people and places and leaves the total unchanged; only more service an hour shortens it</b>. When services differ, order does change the total, and a standing question below asks how.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·logi2.6.1</span><span class="ph understand">understand</span>Why does a rule about who goes first, or where people wait, leave the total wait unchanged when services take the same time, and what does shorten it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10logi27">
+  <h2 class="sthead"><span class="stno">10logi27</span>Filling the Empty Seats</h2>
+  <p data-pid="9d1c70">A fairground ride sends off one car of 4 seats every minute. Most riders come in groups of 3, and each group wants a car to itself. So one seat in every car goes empty, and the ride carries 3 people a minute, 180 an hour.</p>
+  <p data-pid="21d7a2">From here on, a <i>singles line</i> is a second line for people willing to ride apart from their group. The operator fills each empty seat from it. Now every car leaves full.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ride, an hour">
+60 \times 3 = 180 \text{ people} @@ groups only
+60 \times 4 = 240 \text{ people} @@ empty seats filled
+  </pre>
+  <p data-pid="a8e822">If the main line holds about 600 people all afternoon, the people leave it at the rate the ride takes them, and 10logi1 gives the wait.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the wait, line held at 600">
+600 \div 180 \times 60 = 200 \text{ min} @@ groups only
+600 \div 240 \times 60 = \htmlClass{new}{150 \text{ min}} @@ with the singles line
+  </pre>
+  <p data-pid="ea1741">Seat-filling technique: <b>a ride carries the seats filled per cycle times the cycles per hour, and a line of people who take any single seat fills the gaps that groups leave, raising the rate without a faster ride, so every wait in front of it shortens</b>. It is the one rule on this page that is not footing 6’s: it adds service, so it removes waiting instead of moving it. The single riders pay by riding apart from their group.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·logi2.7.1</span><span class="ph understand">understand</span>How does a line of single riders shorten the wait for everyone, when footing six’s rules only move waiting around?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10logi28">
+  <h2 class="sthead"><span class="stno">10logi28</span>Moves to Watch Out For</h2>
+  <p data-pid="952698">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{days of cover} = \text{sales} \div \text{stock}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; that is the turns in a day; days of cover are stock over daily sales (10logi21)
+\text{more stock, so each item sits longer}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a bigger shop with faster sales can hold each item less time (10logi21)
+\text{lead time} = \text{the minutes of work}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the piles between the steps hold most of the time, in days (10logi22)
+\text{cards} = \text{use in a refill} \div \text{bin, rounded down}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; rounding down runs the station dry before a bin returns; round up, with a margin (10logi23)
+\text{a higher cap, so more jobs leave}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; past the slowest rate times the bare work time, a higher cap adds only waiting (10logi24)
+\text{return-time tickets shorten the wait}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; they move the wait away from the door; the ride’s rate, and so the wait, is unchanged (10logi26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·logi2.8.1</span><span class="ph understand">understand</span>Which move above trusts a higher cap on jobs to raise output, and what does the slowest step do to that trust?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">10·logi2.9.1</span><span class="tagq">do</span>Choose a shop or kitchen you can watch, count one stock and its daily use, and find its days of cover and its turns in a year.</div>
+  <div class="chq"><span class="chid">10·logi2.9.2</span><span class="tagq">make</span>Make up a line of four steps with piles between them, and a daily rate, so that the lead-time ladder shows the slowest step is not where the most days sit.</div>
+  <div class="chq"><span class="chid">10·logi2.9.3</span><span class="tagq">converse</span>The cap technique says a shop past a certain cap gains no output. Decide whether a shop whose output stops growing when the cap is raised must have a step that is busy all the time, and give a reason.</div>
+  <div class="chq"><span class="chid">10·logi2.9.4</span><span class="tagq">edge</span>Two customers with different service times are in a queue. Say how the order they are served in changes the total wait, and which order makes it least.</div>
+  <div class="chq"><span class="chid">10·logi2.9.5</span><span class="tagq">open</span>Return-time tickets do not shorten the wait, yet people who use them report a better day. Say what a planner would measure, besides time in the line, to judge whether such tickets are worth running.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r10econ4.html">← 10·econ4 · why should the same thing cost the same everywhere?</a><a href="r10logi3.html">10·logi3 · do gaps grow or die out along the line? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="22ffa6">Days of cover are <b>days of supply</b> or <b>days of inventory</b>, and turns are <b>inventory turnover</b>. The lead-time ladder is part of a <b>value stream map</b>; the total days are the <b>lead time</b> and the minutes of work the <b>process time</b>. Refill cards are <b>kanban</b>, and the card technique is the <b>kanban formula</b>. A cap on the jobs in a shop is <b>CONWIP</b> (constant work in process), and the cap where the two rates meet is the <b>critical work in process</b>. The wait rule is <b>Lindley’s recursion</b> or the <b>Lindley equation</b>. Cutting in is <b>queue jumping</b>; a paid place-holder is a <b>line stander</b>; return-time tickets are a <b>virtual queue</b>; a hall that lets one in as one leaves runs a <b>one in, one out policy</b>; the singles line is a <b>single rider line</b>. The queue identity of 10·logi is <b>Little’s law</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ecbfd0">Taiichi Ohno built the kanban system at Toyota from the late 1940s into the 1950s. Mike Rother and John Shook set out value stream mapping in <i>Learning to See</i> in 1998, from Toyota’s material and information flow diagrams. Mark Spearman, David Woodruff and Wallace Hopp described CONWIP in 1990, and Hopp and Spearman’s <i>Factory Physics</i> (1996) gave the best-case rates of footing 4. Dennis Lindley published the wait rule in 1952. Disney began its return-time FastPass tickets in 1999.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

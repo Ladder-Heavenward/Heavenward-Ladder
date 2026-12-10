@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10·nav · How Far Apart Must Aircraft Stay?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r10logi3.html">← 10·logi3 do gaps grow or die out along the line?</a><a href="r10stat3.html">next: 10·stat3 how do you get more from the same sample? →</a></p>
+  <div class="tags"><span class="tag nav">10·nav · navigation</span></div>
+  <h1>How Far Apart Must Aircraft Stay?</h1>
+  <p data-pid="ade4da">How far apart must aircraft stay? Over the ocean at night, hundreds of airliners fly the same few tracks at the same speeds, and nobody on the ground can see them on a screen. Near a busy airport they land a minute or two apart. Every pair has to be kept apart, and the rules that do it are sums: a gap in height, a gap side by side, or a gap in time turned into miles. This page writes “apart” as an or of three gaps, counts the levels a smaller height gap opens, turns a time gap into miles and follows it as a faster aircraft closes, reads a spacing from the classes of two aircraft in a line, says what a route’s navigation figure promises, and finds the lowest safe height on a leg from the ground below and the radio ahead.</p>
+  <p class="gesture" data-pid="1f1bc7">Two aircraft are apart if their heights differ by the vertical minimum, or their tracks by the side minimum, or their places along one track by the along-track minimum: one is enough. Turn every gap into the same units with 5j’s ratios, follow it to the point where it is least, and check it there. Where two needs set a height, take the greater.</p>
+</header>
+
+<section class="class step" data-step="10nav1">
+  <h2 class="sthead"><span class="stno">10nav1</span>Apart by Height</h2>
+  <p data-pid="131abc">Claire is a controller over the ocean. Two airliners on the same track, at the same speed, may sit one above the other for hours, so long as their heights differ by enough. Above 29,000 feet the rule was for many years 2,000 feet. Once aircraft could hold their height closely enough, the rule became 1,000 feet, up to 41,000 feet.</p>
+  <p data-pid="9fb631">From here on, a <i>level</i> is a height that aircraft are allowed to cruise at, and the <i>height gap</i> is the least difference allowed between two levels. The levels in a band are its bottom, then every height gap up to its top.</p>
+  <pre class="lines" data-k="ember" data-label="this page: levels from 29,000 to 41,000 feet">
+12000 \div 2000 + 1 = 7 \text{ levels} @@ the old height gap
+12000 \div 1000 + 1 = \htmlClass{new}{13 \text{ levels}} @@ the halved height gap
+  </pre>
+  <p data-pid="fbdfe8">Halving the gap nearly doubled the levels, and with them the aircraft that can share a track at once. From here on, two aircraft are <i>apart</i> when their heights differ by at least the height gap, or their tracks by at least the side gap of footing 2, or their places along one track by at least the along-track gap of footing 3. It is 1c’s or: any one gap will do.</p>
+<div class="eqline c6" data-tex="\text{apart} = V \lor S \lor A"></div>
+  <p data-pid="57f8e2">Height technique: <b>aircraft whose heights differ by at least the height gap are apart wherever they are, and the levels in a band number its height over the gap, plus one; a smaller gap, flown closely enough, fits more aircraft into the same sky</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·nav.1.1</span><span class="ph understand">understand</span>What does it mean for two aircraft to be apart, and how does the height gap set the number of levels in a band?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10nav2">
+  <h2 class="sthead"><span class="stno">10nav2</span>Apart Side by Side</h2>
+  <p data-pid="65387b">Over the ocean, airliners fly parallel tracks set a fixed side gap apart, for many years 60 nautical miles. A nautical mile is about 1.85 kilometres, and a knot is a nautical mile an hour. Aircraft on tracks that far apart are apart at any height, by footing 1’s or.</p>
+  <p data-pid="bbfacb">Satellite navigation now holds an airliner within a few metres of its track’s centre line. That brought a new worry: two aircraft on one track, one at the wrong level by mistake, would no longer pass a little to one side of each other. They would meet exactly.</p>
+  <p data-pid="290ed4">From here on, an <i>offset</i> is a deliberate step to one side of the centre line. Over the ocean, crews may fly 1 or 2 nautical miles to the right of it. The offset is tiny against the side gap, so it never brings an aircraft near the next track, and huge against the navigation error, so two aircraft on one track seldom line up exactly.</p>
+  <pre class="lines" data-k="ember" data-label="this page: an offset against the gaps">
+2 \div 60 = \tfrac{1}{30} \text{ of the side gap} @@ tiny: tracks stay apart
+2 \text{ NM} \approx 3700 \text{ m} @@ far more than a few metres of error
+  </pre>
+  <p data-pid="6c01bc">Side technique: <b>aircraft whose tracks are at least the side gap apart are apart at any height, and a small step aside, much smaller than the side gap and much larger than the navigation error, keeps aircraft on one track from lining up exactly</b>. With radar, a controller can steer an aircraft onto a new heading to open a side gap; the plane geometry of that turn waits for rung 18.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·nav.2.1</span><span class="ph understand">understand</span>When are aircraft on different tracks apart, and why does a small step aside help aircraft on the same track?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10nav3">
+  <h2 class="sthead"><span class="stno">10nav3</span>A Time Gap Turned Into Miles</h2>
+  <p data-pid="d79476">Without radar, Claire cannot see the gap between two aircraft on one track and one level. She keeps it in minutes instead: the second must pass each reporting point at least 10 minutes after the first. Terry’s airliner passes the first point at a ground speed of 480 knots, and Evita’s follows 12 minutes later at 500 knots.</p>
+  <p data-pid="7d0f78">From here on, the <i>along-track gap</i> is the distance between two aircraft on one track. A time gap turns into miles by 5j’s ratios: speed times time. At 480 knots, 10 minutes are 80 nautical miles, and 12 minutes are 96.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gap at the first point">
+480 \times \tfrac{10}{60} = 80 \text{ NM} @@ the minimum, in miles
+480 \times \tfrac{12}{60} = 96 \text{ NM} @@ the gap at the start
+  </pre>
+  <p data-pid="b0849d">Evita is 20 knots faster, so she closes 20 nautical miles every hour. The gap only shrinks, so it is least at the far end of the crossing, 5 hours on. That is where it must be checked.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gap after 5 hours">
+96 - 20 \times 5 = 96 - 100 = -4 @@ Evita would be ahead
+\htmlClass{new}{\text{not apart}} @@ slow her, or move her to another level
+  </pre>
+  <p data-pid="52c7d6">Time-gap technique: <b>a time gap is a distance of speed times time; when the follower is faster, the gap after a time is the starting gap less the difference of speeds times the time, and it is least at the end, so it must meet the minimum there</b>. With radar the controller reads the gap in miles directly, and steers or slows the follower to keep it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·nav.3.1</span><span class="ph understand">understand</span>How is a time gap between aircraft on one track turned into miles, and where must the gap be checked when the follower is faster?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10nav4">
+  <h2 class="sthead"><span class="stno">10nav4</span>Spacing by Wake Class</h2>
+  <p data-pid="b6bcc3">A heavy airliner leaves two spinning tails of air behind its wing tips, strong enough to roll a small aircraft that flies into them. So Sarah, a controller lining aircraft up to land, spaces them by class: heavy, medium or light. The spacing depends on the pair: who leads, and who follows.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>leader, then follower</th><th>spacing, nautical miles</th></tr>
+    <tr><th>heavy, then heavy</th><td>4</td></tr>
+    <tr><th>heavy, then medium</th><td>5</td></tr>
+    <tr><th>heavy, then light</th><td>6</td></tr>
+    <tr><th>medium, then light</th><td>5</td></tr>
+    <tr><th>any other pair</th><td>3</td></tr>
+  </table></div>
+  <p data-pid="9db0aa">From here on, the <i>stream length</i> of a line of aircraft is the sum of the spacings between each one and the next. Two heavies and two lights can be lined up two ways.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four aircraft, two orders">
+\text{H L H L: } 6 + 3 + 6 = 15 \text{ NM} @@ heavy and light mixed
+\text{H H L L: } 4 + 6 + 3 = \htmlClass{new}{13 \text{ NM}} @@ grouped by class
+  </pre>
+  <p data-pid="5f5f54">At an approach speed of 150 knots, a nautical mile takes 0.4 minutes. Spacings averaging 5 nautical miles land 30 aircraft an hour; averaging 4, they land 37 and a half.</p>
+  <pre class="lines" data-k="ember" data-label="this page: aircraft an hour">
+150 \div 5 = 30 \text{ an hour} @@ speed over average spacing
+150 \div 4 = 37.5 \text{ an hour} @@ 
+  </pre>
+  <p data-pid="712f0a">Wake technique: <b>the spacing behind each aircraft is read from the pair of classes, leader then follower; the stream length is the sum of the spacings, grouping like classes can shorten it, and at one approach speed the aircraft landed an hour are the speed over the average spacing</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·nav.4.1</span><span class="ph understand">understand</span>How is the spacing between two aircraft in a landing line set, and why can the order of the line change how many land in an hour?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10nav5">
+  <h2 class="sthead"><span class="stno">10nav5</span>How Wide Is a Route?</h2>
+  <p data-pid="bb6699">Jean flies a route marked with a navigation figure of 4 nautical miles. That is a promise about her aircraft and crew: for at least 95 of every 100 parts of the flying time, the aircraft is within 4 nautical miles of the route’s centre line. It does not promise never to stray further.</p>
+  <p data-pid="862b11">From here on, a route’s <i>stay-within figure</i> is the width either side of the centre line that an aircraft must stay inside for at least 95 per cent of its flying time (9h2’s per cent). It is checked by counting: log the aircraft’s distance from the line once a minute, and count the minutes inside.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a log of 400 minutes">
+389 \text{ of } 400 \text{ minutes within } 4 \text{ NM} @@ the count
+389 \div 400 = 97.25\% @@ at least 95%: the promise is kept
+  </pre>
+  <p data-pid="9d57b3">A tighter figure lets tracks sit closer. Aircraft flying to a figure of 10 nautical miles may use ocean tracks 50 nautical miles apart; to a figure of 4, with the reports that go with it, 30 apart. The side gap of footing 2 shrinks with the figure.</p>
+  <pre class="lines" data-k="ember" data-label="this page: tracks against the figure">
+\text{figure } 10:\ \text{tracks } 50 \text{ NM apart} @@ 
+\text{figure } 4:\ \text{tracks } \htmlClass{new}{30 \text{ NM apart}} @@ more tracks over the same ocean
+  </pre>
+  <p data-pid="410e0f">Stay-within technique: <b>a route’s navigation figure is a width that the aircraft stays inside for at least 95 per cent of its flying time, checked by counting the time inside; the tighter the figure, the closer tracks may be set</b>. How often an aircraft strays far past the figure is a question of chance, taken up from rung 30.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·nav.5.1</span><span class="ph understand">understand</span>What does a route’s navigation figure promise, how is the promise checked, and why does a tighter figure let tracks sit closer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10nav6">
+  <h2 class="sthead"><span class="stno">10nav6</span>The Lowest Safe Height on a Leg</h2>
+  <p data-pid="12f178">Mike plans the lowest height for a leg over flat country near the sea, flown by a radio beacon. Two things set it. The aircraft must clear everything below it: the tallest thing near the leg is a mast 1,240 feet high, and the rule asks for 1,000 feet above it. And the aircraft must hear the beacon all along the leg.</p>
+  <p data-pid="1e5000">Radio of this kind travels in straight lines, so the curve of the Earth hides a low aircraft from a far beacon. From here on, the <i>radio reach</i> of a height is the distance at which a straight line from it just grazes the Earth. A working rule gives it in nautical miles as 1.23 times the square root of the height in feet (8f, 8i). A beacon and an aircraft hear each other when their reaches add to at least the distance between them. Why the square root comes in needs a right triangle, at rung 18.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the beacon, its aerial 25 ft up">
+1.23 \times \sqrt{25} = 6.15 \text{ NM} @@ the beacon’s reach
+\text{far end of the leg: } 55 \text{ NM away} @@ 
+1.23 \times (\sqrt{1600} + 5) \approx 55.4 @@ 1,600 ft: heard
+1.23 \times (\sqrt{1500} + 5) \approx 53.8 @@ 1,500 ft: not heard
+  </pre>
+  <p data-pid="ca6938">So the radio asks for about 1,600 feet, and the ground for 1,240 + 1,000 = 2,240 feet. The leg must meet both, so its lowest height is the greater, rounded up to the next hundred feet.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lowest height on the leg">
+\max(2240,\ 1600) = 2240 @@ both needs met (9g4)
+\htmlClass{new}{2300 \text{ ft}} @@ rounded up to a hundred
+  </pre>
+  <p data-pid="a0f74c">Lowest-height technique: <b>the lowest height on a leg is the greater of the tallest obstacle near it plus the clearance, and the least height whose radio reach, added to the beacon’s, covers the farthest point of the leg from the beacon</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·nav.6.1</span><span class="ph understand">understand</span>What two needs set the lowest safe height on a leg, and how are they combined?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10nav7">
+  <h2 class="sthead"><span class="stno">10nav7</span>Moves to Watch Out For</h2>
+  <p data-pid="3c915d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{apart only if } V \land S \land A\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; one gap is enough: apart is V or S or A (10nav1)
+\text{gap at the first point is fine, so all is fine}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a faster follower closes the gap; check it at the end, where it is least (10nav3)
+10 \text{ min} = 80 \text{ NM at any speed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; miles are speed times time, so the same minutes give different miles (10nav3)
+\text{spacing set by the follower’s class alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the spacing is read from the pair, leader then follower (10nav4)
+\text{figure } 4 \text{: never more than } 4 \text{ NM off}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the promise is inside the width for at least 95% of the time, not always (10nav5)
+\text{lowest height} = \text{obstacle} + 1000\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the radio may ask for more; take the greater of the two needs (10nav6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·nav.7.1</span><span class="ph understand">understand</span>Which move above checks the gap between aircraft on one track at the wrong place, and where must it be checked instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">10·nav.8.1</span><span class="tagq">do</span>Choose a long ocean crossing, estimate its flying time and the speeds of two aircraft on one track, and find the time gap they need at the start so that they are still apart at the end.</div>
+  <div class="chq"><span class="chid">10·nav.8.2</span><span class="tagq">make</span>Make up a landing line of six aircraft of mixed wake classes, and find the order that makes the stream length least.</div>
+  <div class="chq"><span class="chid">10·nav.8.3</span><span class="tagq">converse</span>Grouping like classes shortened the stream in the example. Decide whether grouping like classes always gives the shortest stream, and give a reason or a line that breaks it.</div>
+  <div class="chq"><span class="chid">10·nav.8.4</span><span class="tagq">edge</span>Two aircraft on one track fly at exactly the same speed. Say where their along-track gap is least, and what that means for where it must be checked.</div>
+  <div class="chq"><span class="chid">10·nav.8.5</span><span class="tagq">open</span>A navigation figure promises nothing about the rare moments outside it. Say what a planner would need to know, beyond the figure, to decide how close two tracks may safely be set.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r10logi3.html">← 10·logi3 · do gaps grow or die out along the line?</a><a href="r10stat3.html">10·stat3 · how do you get more from the same sample? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="168aab">Being apart is <b>separation</b>, and the gaps are <b>separation minima</b>: vertical, lateral and longitudinal. The halved height gap is <b>reduced vertical separation minima</b> (RVSM), and the levels are <b>flight levels</b>. The offset is a <b>strategic lateral offset procedure</b> (SLOP). Keeping a time gap without radar is <b>procedural control</b>; steering by radar is <b>vectoring</b>. The spacing by class is <b>wake turbulence separation</b>, by <b>wake turbulence category</b>. The stay-within figure is a <b>required navigation performance</b> (RNP) or <b>navigation specification</b> value, with its 95 per cent <b>containment</b>. The obstacle height is the <b>minimum obstruction clearance altitude</b>, and the lowest height that also keeps the beacon heard is the <b>minimum en route altitude</b>; radio reach is the <b>radio horizon</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d0d4d0">The 1,000-foot height gap above 29,000 feet began over the North Atlantic in 1997, across Europe in 2002, and over the United States in 2005. The lateral offset procedure was brought in over the oceans in the early 2000s. ICAO set out required navigation performance in the 1990s, and the 50 and 30 nautical mile track spacings for figures of 10 and 4 followed.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

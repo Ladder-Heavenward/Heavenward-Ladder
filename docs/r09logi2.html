@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·logi2 · Where Is the Break-Even Between Two Choices?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09logi.html">← 9·logi is the project on budget and on time?</a><a href="r09math.html">next: 9·math what do the numbers in a name or a size tell you? →</a></p>
+  <div class="tags"><span class="tag logi">9·logi2 · logistics</span></div>
+  <h1>Where Is the Break-Even Between Two Choices?</h1>
+  <p data-pid="3eeb37">Where is the break-even between two choices? A farmer deciding what to grow at a given distance from the market, a baker choosing between two sites for a depot, a commuter choosing between bus, train and car, a power company choosing which kind of plant to build: each choice has a cost, or a rent, that changes with one quantity, and the best choice changes where two costs are equal. Each cost here is 9e4’s climbing kind, a start plus a step times the quantity. Two climbing kinds with different steps meet at exactly one input, found with 5g’s same change to both sides, and on one side of that input one is lower, on the other side the other. This page draws rent lines and reads rings of farmland off their crossings, finds the break-even output between two sites, weighs fare against time, picks power plants by the hours they will run, and shares a plain among market towns.</p>
+  <p class="gesture" data-pid="71dfac">Write each option’s cost as a start plus a step times the quantity that varies. Draw the lines on one plane. Where two lines cross, set them equal and solve: that input is the break-even. The best option at each input is the lowest line there (or the highest, for a rent), and the chain of best pieces is what you read the choice off.</p>
+</header>
+
+<section class="class step" data-step="9logi21">
+  <h2 class="sthead"><span class="stno">9logi21</span>Rings of Land Around a Market</h2>
+  <p data-pid="67b080">Jean farms on a wide, even plain with one market town at its centre. Whatever she grows must be carted to town, and the cartage per hectare grows with the distance. What a hectare can pay as rent is what its crop sells for, less the cost of growing it, less the cost of carting it.</p>
+  <p data-pid="eec40d">From here on, a crop’s <i>rent line</i> gives the rent a hectare of it can pay against the distance d from market, in km. Vegetables sell dear but are heavy and spoil, so their line starts high and falls fast. Firewood falls more slowly, and grain more slowly still.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rent per hectare a year, d in km">
+\text{vegetables: } 600 - 50d @@ starts high, falls fast
+\text{firewood: } 360 - 20d @@ 
+\text{grain: } 200 - 8d @@ starts low, falls slowly
+600 - 50d = 360 - 20d \Rightarrow d = 8 @@ vegetables meet firewood (5g)
+360 - 20d = 200 - 8d \Rightarrow d = 13\tfrac13 @@ firewood meets grain
+\htmlClass{new}{200 - 8d = 0 \Rightarrow d = 25} @@ past this, no farming pays
+  </pre>
+  <p data-pid="ffe4f7">At each distance the landlord lets the land to whoever pays most, so the crop grown is the highest line there. Vegetables win out to 8 km, firewood from 8 to 13⅓ km, grain from 13⅓ to 25 km, and beyond 25 km the land is left wild. Around the town the crops lie in rings.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>distance, km</th><th>0</th><th>8</th><th>10</th><th>13⅓</th><th>20</th><th>25</th></tr>
+    <tr><th>vegetables</th><td>600</td><td>200</td><td>100</td><td>−67</td><td>−400</td><td>−650</td></tr>
+    <tr><th>firewood</th><td>360</td><td>200</td><td>160</td><td>93</td><td>−40</td><td>−140</td></tr>
+    <tr><th>grain</th><td>200</td><td>136</td><td>120</td><td>93</td><td>40</td><td>0</td></tr>
+  </table></div>
+  <p data-pid="a91512">Ring technique: <b>draw each use’s rent as a falling line against distance from the centre; the use at each distance is the highest line there, and the edges of the rings are where the highest line changes, found by setting two lines equal.</b> A crop with a steeper line ends up nearer the centre, whatever its start, as long as its line is highest somewhere.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·logi2.1.1</span><span class="ph understand">understand</span>How are rings of land use read off a set of rent lines, and why does the use with the steepest line sit nearest the centre?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9logi22">
+  <h2 class="sthead"><span class="stno">9logi22</span>Break-Even Between Two Sites</h2>
+  <p data-pid="a96ee6">Terry’s bakery needs a depot. A site in town has high rent but short delivery runs: 40,000 pounds a year plus 3 pounds per crate delivered. A site by the ring road has low rent but longer runs: 25,000 a year plus 5 per crate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two sites, q crates a year">
+\text{town: } 40\,000 + 3q @@ 
+\text{ring road: } 25\,000 + 5q @@ 
+40\,000 + 3q = 25\,000 + 5q @@ the costs are equal
+\htmlClass{new}{q = 7500} @@ the break-even output
+  </pre>
+  <p data-pid="873f9b">From here on, the <i>break-even</i> between two options is the input at which their costs are equal. Below 7,500 crates a year the ring road is cheaper: its low rent matters more than its runs. Above, the town site is cheaper, and the gap grows by 2 pounds with every crate.</p>
+  <p data-pid="ad8e15">Site technique: <b>write each site’s yearly cost as its fixed cost plus its cost per unit times the output; the site with the lower fixed cost wins below the break-even and the site with the lower cost per unit wins above it.</b> Terry expects 9,000 crates, but his record (5logi72) shows output has fallen short before. If it might fall below 7,500, the choice is closer than it looks.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·logi2.2.1</span><span class="ph understand">understand</span>Which of two sites wins below the break-even output and which above, and what fixes the break-even?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9logi23">
+  <h2 class="sthead"><span class="stno">9logi23</span>Fare and Time in One Figure</h2>
+  <p data-pid="522290">Claire can go to work by bus, train or car. The bus costs 3 pounds, rides for 60 minutes and means 15 minutes of waiting. The train costs 6, rides for 40 and means 10 of waiting. The car costs 9 in fuel and parking and takes 35 minutes door to door. Cheap and slow, or dear and quick: to compare them she needs one figure.</p>
+  <p data-pid="a0d6a2">From here on, an option’s <i>all-in cost</i> is its money cost plus the minutes it takes times v, the value of one minute to the traveller. Minutes spent waiting feel longer than minutes riding, so planners often count each waiting minute twice.</p>
+  <pre class="lines" data-k="ember" data-label="this page: all-in cost, v pounds a minute">
+\text{bus: } 3 + v(60 + 2 \cdot 15) = 3 + 90v @@ waiting counted twice
+\text{train: } 6 + v(40 + 2 \cdot 10) = 6 + 60v @@ 
+\text{car: } 9 + 35v @@ no waiting
+3 + 90v = 6 + 60v \Rightarrow v = 0.10 @@ bus meets train
+\htmlClass{new}{6 + 60v = 9 + 35v \Rightarrow v = 0.12} @@ train meets car
+  </pre>
+  <p data-pid="0986cd">Each all-in cost is a line against v. Below 10 pence a minute (6 pounds an hour) the bus is cheapest; between 10 and 12 pence, the train; above 12 pence (7.20 an hour), the car. The choice is read off the lowest line, and the crossings are the values of time at which a traveller would switch.</p>
+  <p data-pid="f39e82">All-in technique: <b>add money, minutes weighted by a value of time, and waiting weighted more, into one money figure for each option; drawn against the value of time, the lowest line gives the choice, and the crossings are where travellers switch.</b> A planner who speeds up the train by 10 minutes lowers its line by 10v, which moves both crossings and wins over travellers from both sides.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·logi2.3.1</span><span class="ph understand">understand</span>How are fare, riding time and waiting time made into one figure, and what do the crossings of the all-in cost lines tell a planner?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9logi24">
+  <h2 class="sthead"><span class="stno">9logi24</span>Which Power Plant for Which Hours</h2>
+  <p data-pid="6f8e85">A power company must build enough plant to meet a town’s demand at every hour of the year, 8,760 hours. Some plants cost a lot to build but little to run; others are cheap to build but burn dear fuel. Which is best depends on how many hours a year the plant will run.</p>
+  <p data-pid="729178">From here on, a plant’s <i>yearly cost line</i> gives the cost of one unit of its capacity for a year, its building cost spread over the years plus its running cost per hour times the hours h it runs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: yearly cost per unit of capacity">
+\text{base: } 300 + 0.02h @@ dear to build, cheap to run
+\text{middle: } 150 + 0.05h @@ 
+\text{peak: } 60 + 0.10h @@ cheap to build, dear to run
+60 + 0.10h = 150 + 0.05h \Rightarrow h = 1800 @@ peak meets middle
+\htmlClass{new}{150 + 0.05h = 300 + 0.02h \Rightarrow h = 5000} @@ middle meets base
+  </pre>
+  <p data-pid="642303">The lowest line wins: peak plant for capacity that runs under 1,800 hours a year, middle from 1,800 to 5,000, base above 5,000. Now sort the town’s hours from the busiest down. The table says, for each level of demand, for how many hours a year demand is at least that much.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>demand at least, megawatts</th><th>400</th><th>700</th><th>900</th><th>1000</th></tr>
+    <tr><th>hours a year</th><td>8760</td><td>5000</td><td>1800</td><td>0</td></tr>
+  </table></div>
+  <p data-pid="d86db2">Plant technique: <b>draw each plant’s yearly cost against the hours it runs, take the lowest line at each number of hours, and read the crossings against the hours each level of demand lasts: capacity needed for longer than the upper crossing is base, between the crossings middle, and below the lower crossing peak.</b> Here demand is at least 700 megawatts for 5,000 hours, so 700 megawatts of base; at least 900 for 1,800 hours, so 200 of middle; and the last 100 megawatts, needed fewer than 1,800 hours, are peak.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·logi2.4.1</span><span class="ph understand">understand</span>How are a plant’s yearly cost lines and the record of how long each level of demand lasts used together to choose the mix of plants?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9logi25">
+  <h2 class="sthead"><span class="stno">9logi25</span>Market Towns on a Plain</h2>
+  <p data-pid="1a40ed">On an even plain, two villages each have a baker, with the same prices. Shoppers walk to the nearer, so the boundary between their trade is the line halfway between them. With many villages spread evenly, each baker’s market is the set of places nearer to it than to any other. Circles of trade would leave gaps or overlap; the shapes that fit together with neither are hexagons, six-sided.</p>
+  <p data-pid="16d0aa">Bigger goods, a doctor or a furniture shop, need more shoppers, so they sit only in some of the places, the towns, and each town’s market covers several villages’ markets. From here on, the <i>share count</i> is how many village markets one town’s market holds, counting its own.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three ways villages sit around a town">
+\text{at the corners: } 1 + 6 \times \tfrac13 = 3 @@ each corner shared by three towns
+\text{on the edges: } 1 + 6 \times \tfrac12 = 4 @@ each edge shared by two
+\htmlClass{new}{\text{inside: } 1 + 6 = 7} @@ each village wholly one town’s
+  </pre>
+  <p data-pid="be011a">Villages at the corners of each town’s hexagon put as many villages as possible near a town, best for shoppers. Villages halfway along the edges sit on the straight roads between towns, best for carting. Villages wholly inside each town’s hexagon belong to exactly one town, best for governing. With a share count of 3, a city above the towns serves 3 towns’ markets, so 9 village markets, then 27: steps that multiply, as 9h1 counted.</p>
+  <p data-pid="b3adb5">Market technique: <b>each centre’s market is the set of places nearer to it than to any other; on an even plain the markets are hexagons, and where the smaller centres sit, at corners, on edges or inside, fixes how many smaller markets each larger one serves: 3, 4 or 7.</b> The areas of the hexagons, and how far apart the towns must be, wait for rung 18’s distances.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·logi2.5.1</span><span class="ph understand">understand</span>Why do market areas on an even plain come out as hexagons, and how does where the smaller centres sit fix how many smaller markets a larger one serves?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9logi26">
+  <h2 class="sthead"><span class="stno">9logi26</span>Moves to Watch Out For</h2>
+  <p data-pid="33e0e6">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the cheaper fixed cost always wins}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it wins only below the break-even; above, the lower cost per unit wins (9logi22)
+\text{the crop with the highest start goes nearest town}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the steepest line goes nearest, so long as it is highest somewhere (9logi21)
+\text{compare fares only}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; minutes and waiting count, weighted by a value of time (9logi23)
+\text{build all base plant: cheapest to run}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; capacity used few hours a year costs less as peak plant (9logi24)
+3 + 90v = 6 + 60v \Rightarrow v = 10\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the same change to both sides gives 30v = 3, so v = 0.10 (9logi23)
+\text{markets as circles}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; circles leave gaps or overlap; nearest-centre markets fit as hexagons (9logi25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·logi2.6.1</span><span class="ph understand">understand</span>Which move above trusts the option with the lower fixed cost at every input, and what decides the winner instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·logi2.7.1</span><span class="tagq">do</span>Find two ways of doing a regular trip or job near you, write each one’s cost as a start plus a step, and find the break-even.</div>
+  <div class="chq"><span class="chid">9·logi2.7.2</span><span class="tagq">make</span>Make up rent lines for three uses such that one use is never highest anywhere and so gets no ring at all.</div>
+  <div class="chq"><span class="chid">9·logi2.7.3</span><span class="tagq">converse</span>Two climbing kinds with different steps cross exactly once. Decide whether three such lines must give three pieces on the lowest chain, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">9·logi2.7.4</span><span class="tagq">edge</span>Two options have the same step but different starts. Say where their break-even is, and what that means for the choice.</div>
+  <div class="chq"><span class="chid">9·logi2.7.5</span><span class="tagq">open</span>Real plains have rivers, hills and roads. Say which parts of the rings and the hexagons you would expect to survive them, and what you would look for on a map to test it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09logi.html">← 9·logi · is the project on budget and on time?</a><a href="r09math.html">9·math · what do the numbers in a name or a size tell you? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="fae155">Choosing a site by its costs is <b>location theory</b>. The rent lines are <b>bid rent curves</b> and the rings are <b>von Thünen’s rings</b>, from the <b>von Thünen model</b>; the break-even between sites is <b>break-even analysis</b> or <b>locational cost-volume-profit analysis</b>. The all-in cost is the <b>generalised cost</b>, the value of one minute is the <b>value of time</b>, and the double count of waiting is a <b>waiting time weight</b>. The yearly cost lines are <b>screening curves</b>, the sorted record of demand is the <b>load duration curve</b>, and choosing the mix of plant is <b>generation expansion planning</b>; base, middle and peak are <b>base load</b>, <b>intermediate</b> or <b>mid-merit</b>, and <b>peaking</b> plant. Market towns on a plain are <b>central place theory</b>, the share count is the <b>K value</b>, and the corner, edge and inside ways are the <b>marketing</b>, <b>transport</b> and <b>administrative principles</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d7d07e">Johann Heinrich von Thünen set out the rings in <i>Der isolierte Staat</i> in 1826. Alfred Weber gave a theory of the location of industry in 1909. Walter Christaller published central place theory in 1933, from his study of southern Germany, and August Lösch developed the hexagonal market areas in 1940. Transport economists built generalised cost and the value of time into travel planning in the 1960s. Power companies have chosen plant by screening curves since the middle of the twentieth century.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

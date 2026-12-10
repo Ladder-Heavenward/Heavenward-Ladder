@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·logi2 · What Can You Read Off a Chart of Time?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08logi.html">← 8·logi how full can the lorries be?</a><a href="r08logi3.html">next: 8·logi3 why can a new road slow everyone down? →</a></p>
+  <div class="tags"><span class="tag logi">8·logi2 · logistics</span></div>
+  <h1>What Can You Read Off a Chart of Time?</h1>
+  <p data-pid="3a40c9">What can you read off a chart of time? A builder’s wall plan with a bar for every trade, a team’s count of jobs still to do, a sheet showing where each road crew is on each day, a signal box’s sheet of trains, a bus company’s list of which bus runs which trip, a weather office’s grid of where the rain is at each hour: each one sets something against time, on squared paper, one column for each day or hour. Read along a row and a stretch is a duration, the change from one column to the next is a rate, as 5j measured rates, and two rows that want the same place or the same worker in the same column are a clash. This page builds six such charts, each from a table of numbers this ladder already owns, and reads off them what each one is for: the finish and the spare days of a job, the day work will run out, the start that keeps two crews apart, the place two trains meet, the buses a timetable needs, and the speed of a moving band of rain.</p>
+  <p class="gesture" data-pid="5f651b">Put time across, in equal columns. Give each task, crew, train, bus or place its own row. Fill a cell when the thing is busy, or write in it where the thing is. Then read: how long a run of filled cells is, how much a row changes per column, and where two rows want the same thing at once.</p>
+</header>
+
+<section class="class step" data-step="8logi21">
+  <h2 class="sthead"><span class="stno">8logi21</span>Tasks as Bars Along a Strip of Days</h2>
+  <p data-pid="165524">Claire is refitting a kitchen. Stripping the old units (A) takes 2 days. New wiring (B, 3 days) and new pipes (C, 2 days) can start once A is done. Plastering (D, 2 days) waits for both B and C. The new units take 4 days to arrive (G), ordered on day 0, and fitting them (E, 2 days) waits for D and for G. From here on, a task’s <i>earliest start</i> is the soonest it can begin once every task it waits for has ended, and a task’s <i>slack</i> is how many days it can slip without moving the finish.</p>
+  <pre class="lines" data-k="ember" data-label="this page: earliest starts, in days from day 0">
+A:\ 0 \quad G:\ 0 @@ they wait for nothing
+B:\ 2 \quad C:\ 2 @@ after A
+D:\ \max(2 + 3,\ 2 + 2) = 5 @@ the later of B and C (8b4)
+E:\ \max(5 + 2,\ 0 + 4) = 7 @@ the later of D and G
+\htmlClass{new}{\text{finish} = 7 + 2 = 9} @@ E ends
+  </pre>
+  <p data-pid="e37341">Now work back from day 9. A task must end by the latest start of everything that waits for it, so C must end by D’s latest start, day 5, and may start on day 3: one day of slack. G must end by day 7: three days of slack. A, B, D and E have none. On the chart, a filled cell is a working day and an open box is a day of slack.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>task</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
+    <tr><th>A</th><td>■</td><td>■</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><th>B</th><td></td><td></td><td>■</td><td>■</td><td>■</td><td></td><td></td><td></td><td></td></tr>
+    <tr><th>C</th><td></td><td></td><td>■</td><td>■</td><td>□</td><td></td><td></td><td></td><td></td></tr>
+    <tr><th>D</th><td></td><td></td><td></td><td></td><td></td><td>■</td><td>■</td><td></td><td></td></tr>
+    <tr><th>G</th><td>■</td><td>■</td><td>■</td><td>■</td><td>□</td><td>□</td><td>□</td><td></td><td></td></tr>
+    <tr><th>E</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>■</td><td>■</td></tr>
+  </table></div>
+  <p data-pid="b6df85">Bar-chart technique: <b>start each task at the latest end among the tasks it waits for, end it at the earliest latest start among the tasks that wait for it, and draw it as a bar along a strip of days with its slack beside it; the tasks with no slack make a chain whose length is the finish, and two bars in one column that need one worker are a clash.</b> If Mike must do both B and C, days 3 and 4 hold two of his bars; C’s single day of slack cannot clear that, so the finish moves. For a job of hundreds of linked tasks, rung 42 finds the chain with no slack in general.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·logi2.1.1</span><span class="ph understand">understand</span>How are a task’s earliest start and its slack found, and which tasks make the chain that sets the finish?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8logi22">
+  <h2 class="sthead"><span class="stno">8logi22</span>Work Left Against Days</h2>
+  <p data-pid="4ee04e">Terry’s team must clear 90 small jobs in 10 working days. Each evening they write down how many jobs are left. After four days the record reads 90, 84, 79, 72, 70. From here on, a team’s <i>pace</i> is the jobs it clears per day, found from the record as jobs cleared over days taken: a ratio, as in 5j.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the finish from the pace">
+\text{pace} = \tfrac{90 - 70}{4} = 5 @@ jobs a day
+\tfrac{70}{5} = 14 \text{ more days} @@ jobs left over pace
+\text{finish: day } 4 + 14 = 18 @@ eight days past the end
+\htmlClass{new}{\tfrac{70}{6} \to 12 \text{ a day needed}} @@ six days left, rounded up
+  </pre>
+  <p data-pid="f6731c">The planned pace was 90 over 10, which is 9 a day, so by day 4 the plan wanted 54 jobs left. The team is 16 jobs above the plan: behind. Write both in one table, a row for the plan and a row for the record, and the gap between them is how far behind the team is on each day.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>day</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+    <tr><th>plan</th><td>90</td><td>81</td><td>72</td><td>63</td><td>54</td></tr>
+    <tr><th>left</th><td>90</td><td>84</td><td>79</td><td>72</td><td>70</td></tr>
+    <tr><th>behind</th><td>0</td><td>3</td><td>7</td><td>9</td><td>16</td></tr>
+  </table></div>
+  <p data-pid="b51475">Work-left technique: <b>record the work left at the end of each day; the work cleared over the days taken is the pace, the work left over the pace is the days still needed, and the work left over the days remaining is the pace needed to finish on time.</b> A day when the work left goes up is new work added, not slow work, and it is written as a step up in the record, apart from the pace. Drawn on squared paper the record falls in steps; reading it as a line on the plane waits for rung 9, and its slope for rung 13.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·logi2.2.1</span><span class="ph understand">understand</span>How is the finish day read from a record of work left, and what does a day when the work left rises mean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8logi23">
+  <h2 class="sthead"><span class="stno">8logi23</span>Crews as Places Along the Road</h2>
+  <p data-pid="73615d">Randy runs two crews resurfacing 12 km of road. The scraping crew (S) strips the old surface at 2 km a day, starting at km 0 on day 0. The laying crew (L) lays new surface at 3 km a day, and must stay at least 1 km behind the scrapers, for its own safety and theirs. From here on, a crew’s <i>place rule</i> gives its place along the road as its rate times the days since it started, and the <i>gap</i> between two crews is the place of the one in front less the place of the one behind.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two crews on 12 km">
+S:\ 2t \qquad L:\ 3(t - s) @@ km at day t; L starts at s
+\text{gap} = 2t - 3(t - s) @@ leader less follower
+s = 1:\ \text{gap} = 3 - t @@ below 1 km after day 2
+S \text{ ends at day } 6:\ 3(6 - s) \le 11 @@ the tightest moment
+\htmlClass{new}{s \ge \tfrac73 \text{ days}} @@ start L then
+  </pre>
+  <p data-pid="df050c">Each day L gains 3 − 2 = 1 km on S, the closing speed of 5math73, so the gap only shrinks, and it is smallest on S’s last day. Start L at day 2 and a third and the gap is exactly 1 km on that day and more on every day before. Start it at day 1 and the crews clash on day 2.</p>
+  <p data-pid="ecb187">Place-rule technique: <b>write each crew as a place rule; the gap between two crews changes each day by the difference of their rates, so with a faster follower the gap is smallest at the leader’s last place and with a slower one at the first place, and the follower’s start is set so the gap there is at least the buffer.</b> A planner with a row of crews, one behind another on a long road or up the floors of a tall building, gives every crew the same rate where she can: equal rates keep every gap fixed, and the buffer is set once.</p>
+<div class="eqline c6" data-tex="\text{gap shrinks by } (\text{rate}_L - \text{rate}_S) \text{ a day}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·logi2.3.1</span><span class="ph understand">understand</span>How does the gap between two crews change from day to day, and where must the buffer be checked when the follower is faster?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8logi24">
+  <h2 class="sthead"><span class="stno">8logi24</span>Where Two Trains Meet on One Track</h2>
+  <p data-pid="752be7">A single track runs 90 km from West to East, with one passing loop at km 60, where two trains can stand side by side. Train A leaves West at 8:00 at 60 km an hour. Train B leaves East at 8:30 at 40 km an hour. They cannot pass on the open track. Write t for the hours since 8:00. A’s place rule is 60t; B’s place, measured from West, is 90 less its distance run.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one track, two trains">
+A:\ 60t \qquad B:\ 90 - 40(t - \tfrac12) @@ km from West
+60t = 110 - 40t @@ the same place (5g8)
+t = 1.1:\ \text{km } 66 \text{ at } 9{:}06 @@ six km past the loop
+\text{at the loop: A } 9{:}00,\ \text{B } 9{:}15 @@ km 60 from each rule
+\htmlClass{new}{\text{A waits } 15 \text{ min at km } 60} @@ then runs on
+  </pre>
+  <p data-pid="efc43d">The crossing falls on open track, so it cannot stand. A reaches the loop first, at 9:00, and waits there until B arrives at 9:15. A then runs the last 30 km and reaches East at 9:45, a quarter of an hour late. The working table for the signal box lists each train’s time at each place.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>place</th><th>train A</th><th>train B</th></tr>
+    <tr><th>West, km 0</th><td>8:00</td><td></td></tr>
+    <tr><th>loop, km 60</th><td>9:00 to 9:15</td><td>9:15</td></tr>
+    <tr><th>East, km 90</th><td>9:45</td><td>8:30</td></tr>
+  </table></div>
+  <p data-pid="354c0a">Meeting technique: <b>on a single track, find where two trains running toward each other would meet by setting their place rules equal; if that place is not a loop, hold the train that reaches the nearest loop first until the other has arrived there.</b> On the signal box’s chart each train is a run of cells slanting across place and time, and every meeting must sit on a loop’s row.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·logi2.4.1</span><span class="ph understand">understand</span>How is the meeting place of two trains on a single track found, and what is done when it falls between loops?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8logi25">
+  <h2 class="sthead"><span class="stno">8logi25</span>Chaining Trips Into a Day’s Work for Each Bus</h2>
+  <p data-pid="b3e7bc">Evita runs two bus routes from one terminus, Market. Route 1 runs out to Hill and back in 60 minutes; Route 2 runs to Bay and back in 40. Every bus rests 10 minutes at Market before its next trip. The public timetable gives the departures from Market: Route 1 at 7:00, 7:40 and 9:00; Route 2 at 7:20, 8:20 and 8:50. From here on, a bus’s <i>day’s work</i> is the list of trips it runs, in order, each one starting at Market no sooner than 10 minutes after the last one ended.</p>
+  <p data-pid="575d3a">Stretch each trip by the 10-minute rest, as 7logi7 stretched each booking by its buffer, and count the most trips under way at once. Run each route with its own buses and Route 1 needs 2, Route 2 needs 2: four buses. Let a bus change routes at Market and count both routes together.</p>
+  <pre class="lines" data-k="ember" data-label="this page: trips with their rest, both routes">
+\text{R1: } 7{:}00\text{ to }8{:}10,\ 7{:}40\text{ to }8{:}50 @@ the 60 minutes and the rest
+\text{R2: } 7{:}20\text{ to }8{:}10,\ 8{:}20\text{ to }9{:}10 @@ the 40 minutes and the rest
+\text{at } 7{:}40:\ \text{three under way} @@ the most at once (7logi2)
+\htmlClass{new}{3 \text{ buses, not } 4} @@ one bus saved
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>bus</th><th>first trip</th><th>second trip</th></tr>
+    <tr><th>a</th><td>R1 7:00</td><td>R2 8:20</td></tr>
+    <tr><th>b</th><td>R2 7:20</td><td>R2 8:50</td></tr>
+    <tr><th>c</th><td>R1 7:40</td><td>R1 9:00</td></tr>
+  </table></div>
+  <p data-pid="27e8c1">Day’s-work technique: <b>stretch every trip by the rest it needs, take the trips in order of start and give each one a bus that is free at its terminus, as 7logi4 gave rooms; the buses needed are the most stretched trips under way at once, and letting buses change routes at a shared terminus counts all the routes together, which never needs more buses than the routes counted apart, and often fewer.</b> Bus a runs a Route 1 trip and then a Route 2 trip: a change of route, made at Market, that saves the company a bus and a driver. 5logi51’s loop time over spacing gives the same count when every trip of a route is spaced evenly.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·logi2.5.1</span><span class="ph understand">understand</span>How is a timetable turned into a day’s work for each vehicle, and why can letting vehicles change routes at a shared terminus save one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8logi26">
+  <h2 class="sthead"><span class="stno">8logi26</span>A Grid of Places and Hours for the Weather</h2>
+  <p data-pid="640d47">Jean keeps a weather grid for five towns along a line from west to east, 300 km apart: P, Q, R, S and T. Each row is a time, six hours apart, and a ■ marks a town where rain is falling.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>hour</th><th>P</th><th>Q</th><th>R</th><th>S</th><th>T</th></tr>
+    <tr><th>0</th><td>■</td><td></td><td></td><td></td><td></td></tr>
+    <tr><th>6</th><td>■</td><td>■</td><td></td><td></td><td></td></tr>
+    <tr><th>12</th><td></td><td>■</td><td>■</td><td></td><td></td></tr>
+    <tr><th>18</th><td></td><td></td><td>■</td><td>■</td><td></td></tr>
+  </table></div>
+  <p data-pid="ba1626">The rain makes a streak that leans to the east as it goes down the grid. Its front reaches Q at hour 6, R at hour 12 and S at hour 18: three towns on, 900 km, in 18 hours.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the speed of the rain band">
+\tfrac{900 \text{ km}}{18 \text{ h}} = 50 \text{ km/h} @@ places crossed over hours taken
+\text{leans east} \Rightarrow \text{moves east} @@ the way it leans
+\htmlClass{new}{\text{T: rain about hour } 24} @@ 300 km more at that speed
+  </pre>
+  <p data-pid="b072e5">Place-and-hour technique: <b>set places across and times down, mark where a thing is at each time, and a thing moving steadily leaves a leaning streak; its speed is the distance crossed over the time taken, and its direction is the way the streak leans.</b> A forecaster at T also keeps a strip for her own town alone, rows of pressure, wind and rain against the same hours, and reads its coming hours off the strip of a town upwind, shifted by the time the streak takes to cross the gap. Read as a line on the plane, the streak’s lean is a slope, which rung 13 builds.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·logi2.6.1</span><span class="ph understand">understand</span>How are the speed and direction of a moving band read from a grid of places against times?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8logi27">
+  <h2 class="sthead"><span class="stno">8logi27</span>Moves to Watch Out For</h2>
+  <p data-pid="f48817">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{start a task when the first thing it waits for ends}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it must wait for the last of them: the latest end (8logi21)
+\text{the work left went up, so the team slowed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a rise is new work added, kept apart from the pace (8logi22)
+\text{the faster crew closes at its own rate}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the gap closes at the difference of the two rates (8logi23)
+\text{check the buffer at the first place only}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with a faster follower the gap is smallest at the leader’s last place (8logi23)
+\text{two trains meet halfway}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the meeting place comes from both place rules set equal (8logi24)
+\text{each route keeps its own buses}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it runs, but counting the routes together can save a vehicle (8logi25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·logi2.7.1</span><span class="ph understand">understand</span>Which move above starts a task too early, and which rule fixes the earliest start of a task that waits for several others?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·logi2.8.1</span><span class="tagq">do</span>Make a bar chart for a job of your own with six tasks, at least one task that waits for two others, and one that waits for nothing; mark the earliest starts, the slack and the chain with no slack.</div>
+  <div class="chq"><span class="chid">8·logi2.8.2</span><span class="tagq">make</span>Make a public timetable for two routes from one terminus where counting the routes together saves no vehicle at all, and say what about the timetable makes that so.</div>
+  <div class="chq"><span class="chid">8·logi2.8.3</span><span class="tagq">converse</span>Every task with slack is off the chain that sets the finish. Decide whether every task off that chain must have slack, and give a reason or a job that shows otherwise.</div>
+  <div class="chq"><span class="chid">8·logi2.8.4</span><span class="tagq">edge</span>Two crews on one road have exactly equal rates. Say where the buffer must be checked, and what happens to the gap if the follower starts late by one day.</div>
+  <div class="chq"><span class="chid">8·logi2.8.5</span><span class="tagq">open</span>A record of work left gives a pace from past days. Say what you would want to know about the work still to do before trusting that pace to give the finish, and how you would test it as the days go by.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08logi.html">← 8·logi · how full can the lorries be?</a><a href="r08logi3.html">8·logi3 · why can a new road slow everyone down? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f7a463">A bar chart of tasks along a strip of days is a <b>Gantt chart</b>; a task’s earliest start and latest start are its <b>early start</b> and <b>late start</b>, its slack is its <b>total float</b>, and the chain with no slack is the <b>critical path</b>, found in general by the <b>critical path method</b>. A record of work left against days is a <b>burndown chart</b>, its twin counting work done is a <b>burn-up chart</b>, and the pace is often called <b>velocity</b>. Crews as place rules is the <b>linear scheduling method</b>, also called <b>line of balance</b>, and the chart is a <b>time-distance diagram</b>; for trains it is a <b>train graph</b> or <b>graphical timetable</b>, and a loop is a <b>passing loop</b>. A bus’s day’s work is a <b>block</b> or <b>vehicle working</b>, the rest is <b>layover</b>, a change of route at a shared terminus is <b>interlining</b>, and the whole task is <b>vehicle scheduling</b>; the places where a public timetable gives times are <b>timing points</b>, the full sheet of trips is the <b>working timetable</b>, and a stop served only when asked is a <b>request stop</b>. The grid of places across and times down is a <b>Hovmöller diagram</b>, and the strip for one town is a <b>meteogram</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2e0266">Karol Adamiecki drew task bars against time, his harmonogram, from 1896, and Henry Gantt’s charts spread from about 1910 to 1915. James Kelley and Morgan Walker set out the critical path method in 1957 to 1959. Charles Ibry is credited with the graphical train timetable on French lines in the 1840s. Line-of-balance charts were used for production in the 1940s. Ernest Aabo Hovmöller published the diagram that bears his name in 1949. Burndown charts came into use with Scrum teams around the year 2000.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

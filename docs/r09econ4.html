@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·econ4 · What Does an Option Pay When It Expires?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09econ3.html">← 9·econ3 what happens to a share when the company splits it?</a><a href="r09econ5.html">next: 9·econ5 what do traders read into a price chart? →</a></p>
+  <div class="tags"><span class="tag econ">9·econ4 · economics</span></div>
+  <h1>What Does an Option Pay When It Expires?</h1>
+  <p data-pid="c28708">What does an option pay when it expires? A right to buy a share at 50 is worth nothing if the share ends below 50, and worth 1 for every 1 above. Its payoff is a function of the final price (9a), level and then climbing, with one kink. Every contract on this page is built from such pieces: a share, a bond, a right to buy, a right to sell, added and taken away. This page draws the two basic payoffs with 8b4’s max, adds them into shapes that cap a loss, give up a gain or bet on a big move, finds the price at which a lender calls for more cash, takes apart a convertible bond and two products sold to savers, pays out on cold days, shares losses down slices of a pool of loans, and sets a margin from the worst case on a grid.</p>
+  <p class="gesture" data-pid="fa71ca">Write each piece as a function of the final price: a share is the climbing kind with step 1 (9e4), a right to buy at k is max(0, s − k), a right to sell at k is max(0, k − s). Payoffs add, so a position is the sum of its pieces, and on each stretch between kinks the steps add. To build a shape, read its steps stretch by stretch and choose the pieces that give them.</p>
+</header>
+
+<section class="class step" data-step="9econ41">
+  <h2 class="sthead"><span class="stno">9econ41</span>A Right to Buy, and a Right to Sell</h2>
+  <p data-pid="25b3f9">Terry pays 4 today for the right, not the duty, to buy one share of a shipping firm at 50 in three months. If the share ends at 62 he buys at 50 and is 12 ahead; at 45 he lets the right lapse. Sarah pays 3 for the right to sell a share at 50 on the same day: it pays her when the share ends below 50.</p>
+  <p data-pid="65be91">From here on, a <i>right to buy</i> at k pays the greater of 0 and the final price s less k, and a <i>right to sell</i> at k pays the greater of 0 and k less s (8b4’s max). The price paid today is taken off to get the profit.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>final price</th><th>40</th><th>45</th><th>50</th><th>55</th><th>62</th></tr>
+    <tr><th>Terry’s right to buy</th><td>0</td><td>0</td><td>0</td><td>5</td><td>12</td></tr>
+    <tr><th>Terry’s profit</th><td>−4</td><td>−4</td><td>−4</td><td>1</td><td>8</td></tr>
+    <tr><th>Sarah’s right to sell</th><td>10</td><td>5</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>Sarah’s profit</th><td>7</td><td>2</td><td>−3</td><td>−3</td><td>−3</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: the two payoffs at expiry">
+\text{buy at } k:\ \max(0,\ s - k) @@ level, then step 1
+\htmlClass{new}{\text{sell at } k:\ \max(0,\ k - s)} @@ step −1, then level
+  </pre>
+  <p data-pid="8fe0bb">Expiry technique: <b>at expiry a right to buy at k pays max(0, s − k) and a right to sell at k pays max(0, k − s), each a function of the final price made of two climbing pieces joined at k; profit is the payoff less the price paid, and the buyer’s profit is the seller’s loss.</b> Seen as 9e’s graph, each is two straight pieces with one kink at k.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ4.1.1</span><span class="ph understand">understand</span>What does a right to buy and a right to sell pay at expiry as functions of the final price, and how is profit found from payoff?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ42">
+  <h2 class="sthead"><span class="stno">9econ42</span>A Share Held With an Option</h2>
+  <p data-pid="78b4bd">Joy owns a share bought at 50. She sells a right to buy it at 55 for 3, and keeps the 3 whatever happens. If the share ends above 55 it is called away at 55. Her profit is the share’s gain, plus 3, less the right she sold.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s share with a right to buy sold">
+s - 50 + 3 - \max(0,\ s - 55) @@ share, fee, right sold
+s \le 55:\ s - 47 @@ step 1
+\htmlClass{new}{s \ge 55:\ 8} @@ step 1 − 1 = 0: capped
+  </pre>
+  <p data-pid="c15881">Jean owns the same share and fears a fall. She buys a right to sell at 45 for 2. Below 45 each pound the share loses the right gains.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s share with a right to sell bought">
+s - 50 - 2 + \max(0,\ 45 - s) @@ share, fee, right bought
+s \le 45:\ -7 @@ step 1 − 1 = 0: a floor
+\htmlClass{new}{s \ge 45:\ s - 52} @@ step 1
+  </pre>
+  <p data-pid="7ecb45">Adding-payoffs technique: <b>the payoff of a position is the sum of its pieces’ payoffs, and on each stretch between kinks its step is the sum of the pieces’ steps; a right to buy sold against a share held turns the step to 0 above its price and caps the gain, and a right to sell bought turns it to 0 below its price and puts a floor under the loss.</b> Joy is paid 3 to give up the gain above 55; Jean pays 2 to be safe below 45.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ4.2.1</span><span class="ph understand">understand</span>How do the steps of a share and an option add stretch by stretch, and what does selling a right to buy or buying a right to sell do to a share held?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ43">
+  <h2 class="sthead"><span class="stno">9econ43</span>Spreads and a Bet on a Big Move</h2>
+  <p data-pid="40e408">Claire thinks the shipping share will rise from 50, but not past 60. She buys a right to buy at 50 for 4 and sells a right to buy at 60 for 1. Mike thinks it will move a long way and has no idea which way. He buys a right to buy at 50 for 4 and a right to sell at 50 for 3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s and Mike’s positions">
+\text{Claire: } \max(0, s - 50) - \max(0, s - 60) - 3 @@ 
+\ \ \text{steps } 0,\ 1,\ 0:\ -3 \text{ to } 7 @@ kinks at 50 and 60
+\text{Mike: } \max(0, s - 50) + \max(0, 50 - s) - 7 @@ 
+\htmlClass{new}{\ \ = |s - 50| - 7} @@ the absolute value (9e5)
+  </pre>
+  <p data-pid="4a72b9">Mike’s two rights add to 9e5’s absolute value moved to 50: step −1 below, step 1 above. He gains if the share ends more than 7 from 50 either way, and loses up to 7 if it stays put. Claire pays 3 for a gain of at most 7, between the two kinks.</p>
+  <p data-pid="7df898">Building technique: <b>to build a payoff of a chosen shape, read its step on each stretch; at each kink where the step rises by one, buy a right to buy at that price, or sell a right to sell, and where it falls by one, sell a right to buy, or buy a right to sell; a right to buy plus a right to sell at the same price is the absolute value of the final price less that price.</b> Every shape made of climbing pieces can be built this way, with shares and the bank for the first piece.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ4.3.1</span><span class="ph understand">understand</span>How is a payoff of a chosen shape built from rights to buy and to sell, and what shape do a right to buy and a right to sell at the same price make together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ44">
+  <h2 class="sthead"><span class="stno">9econ44</span>Borrowing to Buy, and Selling What You Do Not Own</h2>
+  <p data-pid="7c2675">Randy buys 100 shares at 50, 5,000 in all, with 2,500 of his own and 2,500 lent by his broker. If the shares rise a tenth to 55 he gains 500 on his 2,500: a fifth. A fall of a tenth costs him a fifth just as fast.</p>
+  <p data-pid="e90cc4">The broker requires that Randy’s own part, the holding less the loan, stay at least a quarter of the holding. Below that price the broker calls for more cash. That is a linear inequality (8g4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s call price">
+100p - 2500 \ge 0.25 \times 100p @@ own part at least a quarter
+75p \ge 2500 @@ collect
+\htmlClass{new}{p \ge 33.33} @@ below this, a call for cash
+  </pre>
+  <p data-pid="b26e72">Evita sells 100 shares she has borrowed, at 50, and must buy them back later. Her profit at a final price s is 100 times 50 less s: step −100, with a gain no larger than 5,000 and no limit to the loss as the price climbs.</p>
+<div class="eqline c6" data-tex="\text{short: } 100(50 - s)"></div>
+  <p data-pid="8ef84f">Margin technique: <b>buying with a loan multiplies the step of the gain on one’s own money by the holding over one’s own part; a call for cash comes at the price where the holding less the loan equals the required fraction of the holding, found by a linear inequality; selling a borrowed share has step −1 a share, a capped gain and an unbounded loss.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ4.4.1</span><span class="ph understand">understand</span>How does buying with borrowed money change the gain and loss on one’s own money, where does a call for cash come, and why is the loss on a sold borrowed share unbounded?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ45">
+  <h2 class="sthead"><span class="stno">9econ45</span>A Bond You May Turn Into Shares</h2>
+  <p data-pid="601e21">A railway firm sells bonds that repay 1,000 at the end, and the holder may instead turn each bond into 20 shares. Today the shares trade at 40, so the bond is worth 800 as shares. As a plain bond, with the right left out, it would trade at 900. It sells at 950.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the railway bond today">
+\text{as shares: } 20 \times 40 = 800 @@ the worth as shares
+\text{as a bond: } 900 @@ the floor
+\htmlClass{new}{950 - 800 = 150} @@ paid above the worth as shares
+  </pre>
+  <p data-pid="11c034">At the end the holder takes the better: 1,000, or 20 shares at the final price s. That is 8b4’s max of a level line and a climbing one, a bond plus 20 rights to buy at 50. Before the end its price sits above both the floor and the worth as shares, and the gap pays for the right to choose later.</p>
+<div class="eqline c6" data-tex="\text{at the end: } \max(1000,\ 20s)"></div>
+  <p data-pid="7c24cd">Convertible technique: <b>a bond that may be turned into a fixed count of shares is worth at least the greater of its worth as a plain bond and its worth as shares, the count times the share price; at the end it pays the greater of the repayment and the shares, a bond plus rights to buy at the repayment over the count.</b> How much the right to choose is worth before the end is rung 30’s; the plain bond’s worth is rung 15’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ4.5.1</span><span class="ph understand">understand</span>What sets the least a bond that may turn into shares is worth, and what does it pay at the end as a sum of simpler pieces?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ46">
+  <h2 class="sthead"><span class="stno">9econ46</span>Taking a Saver’s Product Apart</h2>
+  <p data-pid="d6e2e6">Jean’s bank offers a five-year note for 1,000: “your 1,000 back for sure, plus the rise in a share index”. Take it apart. A bond that repays 1,000 in five years costs 850 today (rung 15 says why). What is left, 150, buys rights to buy the index, each costing 120 for a gain of 1,000 times the index’s rise in parts of a whole.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s note, taken apart">
+1000 - 850 = 150 @@ left after the bond
+\tfrac{150}{120} = 1.25 @@ rights the money could buy
+\text{the note gives a share of } 0.9 @@ what the bank promises
+\htmlClass{new}{0.35 \times 120 = 42} @@ the bank’s hidden fee
+  </pre>
+  <p data-pid="7cfefe">Another note pays a high fixed return but repays in shares if the share falls below a set price: that is a bond with a right to sell sold, and the saver is paid the fee for bearing the fall. A third kind gives a big step on the rise but ends at once, worthless, if the price ever touches a barrier: a right to buy that dies on the way.</p>
+  <p data-pid="7e5f57">Taking-apart technique: <b>a packaged product pays a sum of a bond and rights to buy or to sell; price each piece, add, and the gap to the product’s price is the seller’s fee, while the money left after the bond over a right’s price is the share of the rise the product could give.</b> Pricing the pieces needs rungs 15 and 30; the sum needs only footing 2.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ4.6.1</span><span class="ph understand">understand</span>How is a product sold to savers taken apart into a bond and options, and how are its fee and its share of the rise found from the pieces?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ47">
+  <h2 class="sthead"><span class="stno">9econ47</span>Paying on Warm Winters</h2>
+  <p data-pid="f68b9f">Claire sells gas for heating, and a warm winter cuts her sales. From here on, a day’s <i>heating degrees</i> are the greater of 0 and 18 less the day’s mean temperature, so a day at 10 counts 8 and a day at 20 counts 0. Over a winter they add to a season count D.</p>
+  <p data-pid="f69b78">Claire buys a contract that pays 20 for each heating degree the season falls short of 1,500, with a cap of 40,000. To price it she looks at five past winters and averages what it would have paid (5stat1’s mean).</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the contract would have paid">
+\text{pay} = \min(40000,\ 20\max(0,\ 1500 - D)) @@ a right to sell, capped
+D:\ 1450,\ 1620,\ 1380,\ 1560,\ 1510 @@ five past winters
+\text{pay: } 1000,\ 0,\ 2400,\ 0,\ 0 @@ 
+\htmlClass{new}{\text{mean} = \tfrac{3400}{5} = 680} @@ a first price
+  </pre>
+  <p data-pid="7c9c63">Degree-day technique: <b>a weather contract pays a fixed amount per degree of a seasonal count above or below a set level, often capped, a right to buy or to sell on the count; averaging what it would have paid in past seasons gives a first price.</b> Five winters are few, and winters warm over decades; how far to trust such an average is rung 30’s question.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ4.7.1</span><span class="ph understand">understand</span>How does a weather contract turn a season’s count of heating degrees into a payment, and how do past seasons give a first price?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ48">
+  <h2 class="sthead"><span class="stno">9econ48</span>Slices of a Pool of Loans</h2>
+  <p data-pid="66a381">A bank pools 100 loans of 1 each and sells the pool in three slices. The bottom slice takes the first 5 of losses, the middle slice the next 10, the top slice anything beyond 15. Each slice’s loss is a function of the pool’s loss L in pieces.</p>
+  <pre class="lines" data-k="ember" data-label="this page: each slice’s loss, for a pool loss L">
+\text{bottom: } \min(L,\ 5) @@ 
+\text{middle: } \min(\max(L - 5,\ 0),\ 10) @@ 
+\htmlClass{new}{\text{top: } \max(L - 15,\ 0)} @@ the three add to L
+  </pre>
+  <p data-pid="659391">Whether the top slice is safe depends on how the loans fail together. Shrink the pool to two loans, each failing with chance one in ten, and a top slice that loses only if both fail. If the failures are unlinked, the chance of both is the product (5stat4); if they always come together, it is one in ten.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two loans, top slice">
+\text{unlinked: } \tfrac{1}{10} \times \tfrac{1}{10} = \tfrac{1}{100} @@ chance-product (5stat4)
+\htmlClass{new}{\text{linked: } \tfrac{1}{10}} @@ ten times as likely
+  </pre>
+  <p data-pid="3e7dbc">Slice technique: <b>losses on a pool pass up through slices, each taking losses between its lower and upper points, a function made of max and min; a top slice is safe only if the loans rarely fail together, since linked failures make a large loss about as likely as one failure.</b> Counting the chances for a hundred loans is rung 30’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ4.8.1</span><span class="ph understand">understand</span>How do a pool’s losses pass up through its slices, and why does the safety of the top slice depend on whether loans fail together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ49">
+  <h2 class="sthead"><span class="stno">9econ49</span>The Worst Case on a Grid</h2>
+  <p data-pid="19e896">Mike holds 100 shares at 50 and has bought 100 rights to sell at 45. His broker does not add up a margin for each piece. It moves the share price across a grid, works out the whole book’s loss at each point, and asks for the worst.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>share moves to</th><th>35</th><th>40</th><th>45</th><th>50</th><th>55</th><th>60</th></tr>
+    <tr><th>shares</th><td>−1,500</td><td>−1,000</td><td>−500</td><td>0</td><td>500</td><td>1,000</td></tr>
+    <tr><th>rights to sell, at expiry</th><td>1,000</td><td>500</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>whole book</th><td>−500</td><td>−500</td><td>−500</td><td>0</td><td>500</td><td>1,000</td></tr>
+  </table></div>
+  <p data-pid="ef4c3b">The worst point of the book is a loss of 500, while the shares alone would lose 1,500 at the bottom of the grid. The rights to sell cut the margin, and a broker that charged each piece alone would never see it. A real grid also moves how much prices are expected to swing, which changes what the rights are worth before expiry; that part is rung 30’s.</p>
+  <p data-pid="3e759f">Grid technique: <b>to set a margin for a whole book, value every position at each point of a grid of price moves, add them at each point, and take the worst total loss; positions that offset each other lower the margin, which a margin per position cannot see.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ4.9.1</span><span class="ph understand">understand</span>How is a margin set from the worst loss on a grid of moves, and why can it be lower than the sum of margins for each position?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ410">
+  <h2 class="sthead"><span class="stno">9econ410</span>Moves to Watch Out For</h2>
+  <p data-pid="ecb861">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{payoff at expiry} = \text{profit}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; take off the price paid for the right (9econ41)
+\text{sell a right to buy on a share: still all the gain}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; above the right’s price the step falls to 0 (9econ42)
+\text{a right to buy plus a right to sell: no risk}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; together they pay the absolute value, less two fees, and lose if the price stays put (9econ43)
+\text{short a share: loss at most its price}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the loss on a sold borrowed share has no limit as the price climbs (9econ44)
+\text{“your money back”, so no fee}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; price the bond and the rights; the gap is the fee (9econ46)
+\text{top slice safe, loans each rarely fail}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; linked failures make a big loss as likely as one (9econ48)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ4.10.1</span><span class="ph understand">understand</span>Which move above forgets that a sold borrowed share has no limit to its loss, and what in its payoff shows it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·econ4.11.1</span><span class="tagq">do</span>Choose a share price, two exercise prices and fees, build the payoff of buying a right to buy at the lower price and selling one at the higher, and give its step on each stretch and its best and worst profit.</div>
+  <div class="chq"><span class="chid">9·econ4.11.2</span><span class="tagq">make</span>Make a position from rights to buy and to sell that pays nothing outside a band of final prices and pays most at the middle of the band, and list its pieces from its steps.</div>
+  <div class="chq"><span class="chid">9·econ4.11.3</span><span class="tagq">converse</span>A right to buy plus a right to sell at the same price pays the absolute value of the final price less that price. Decide whether every payoff with a single kink and steps of minus one and one must be built that way, and give a reason or a different building.</div>
+  <div class="chq"><span class="chid">9·econ4.11.4</span><span class="tagq">edge</span>A broker requires an own part of nothing at all. Say where the call for cash then comes, and what happens to the lender below that price.</div>
+  <div class="chq"><span class="chid">9·econ4.11.5</span><span class="tagq">open</span>How strongly loans fail together changes with the times, and estimating it from quiet years is hard. Say what you would measure to judge whether a top slice is as safe as its sellers say.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09econ3.html">← 9·econ3 · what happens to a share when the company splits it?</a><a href="r09econ5.html">9·econ5 · what do traders read into a price chart? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="375f35">A right to buy is a <b>call option</b>, a right to sell a <b>put option</b>, the agreed price the <b>strike price</b>, and the end date <b>expiry</b>; the payoff pictures are <b>payoff diagrams</b>. A share held with a call sold is a <b>covered call</b>, with a put bought a <b>protective put</b>; Claire’s position is a <b>bull call spread</b>, Mike’s a <b>long straddle</b>, and the whole family are <b>options strategies</b>. Buying with a broker’s loan is <b>buying on margin</b>, the multiplied step <b>leverage</b>, the required own part the <b>maintenance margin</b>, the call for cash a <b>margin call</b>, and selling a borrowed share <b>short selling</b>. A bond that turns into shares is a <b>convertible bond</b>; the count is the <b>conversion ratio</b>, the worth as shares the <b>conversion value</b> or <b>parity</b>, the worth as a plain bond the <b>bond floor</b>, and the gap above parity the <b>conversion premium</b>. Jean’s note is a <b>principal-protected note</b>, built from a <b>zero-coupon bond</b> and calls, and its share of the rise is the <b>participation rate</b>; the high-return note that may repay in shares is a <b>reverse convertible</b>, and the right that dies at a barrier a <b>knock-out</b> option or <b>turbo</b>; such products are <b>structured products</b>. A weather contract is a <b>weather derivative</b>, the count <b>heating degree days</b>, the amount per degree the <b>tick value</b>, and pricing by past seasons <b>burn analysis</b>. Selling a pool in slices is <b>securitisation</b>, the slices are <b>tranches</b> (equity, mezzanine, senior), the order of losses the <b>waterfall</b>, and linked failures <b>default correlation</b>. The grid margin is <b>scenario-based margin</b>, as in <b>SPAN</b> and <b>portfolio margining</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1756e9">Louis Bachelier studied option payoffs on the Paris exchange in his 1900 thesis. The Chicago Board Options Exchange opened in 1973, with listed calls. Fischer Black, Myron Scholes and Robert Merton priced options in 1973, the business of rung 30. The Chicago Mercantile Exchange introduced its scenario margin system, SPAN, in 1988, and the first weather derivatives were traded in 1997. Pools of home loans were first sold in slices in the United States in the 1970s and 1980s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

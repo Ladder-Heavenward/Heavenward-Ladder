@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·cvl3 · How Thick Must a Road Be?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09cvl2.html">← 9·cvl2 how does plumbing keep clean water clean?</a><a href="r09econ.html">next: 9·econ when should a cost count? →</a></p>
+  <div class="tags"><span class="tag cvl">9·cvl3 · civil engineering</span></div>
+  <h1>How Thick Must a Road Be?</h1>
+  <p data-pid="2c1908">How thick must a road be? A lane into a quarry carries a hundred loaded lorries a day and breaks up within a few years, while a busy street of cars outlasts it by decades. A soft clay field needs far more stone over it than a gravel bank does, a runway must say which planes it can take, and a road across open plains vanishes under drifts unless a fence stops the snow first. Each answer is a function in 9a’s sense, read as 9e read graphs: wear as a power of the load (9e5), traffic as steps that multiply (9h), thickness as a function of the ground’s strength, read off a chart. This page counts traffic in standard axles, reads a thickness from the ground, picks a mix of stone and tar, scores a worn surface and a runway, measures roughness and sag, and sites a fence against drifting snow and sand.</p>
+  <p class="gesture" data-pid="a1700c">Turn every load into a count of one standard load, using the fourth power of the ratio of loads. Add the counts over the road’s life, growing by a fixed percent each year. Read the cover each layer needs from its strength and that count, off a chart that is a function given by its pairs. Then, once the road is built, score it by taking away for each fault, and plot the score against age to see when it must be renewed.</p>
+</header>
+
+<section class="class step" data-step="9cvl31">
+  <h2 class="sthead"><span class="stno">9cvl31</span>Counting Lorries in Standard Axles</h2>
+  <p data-pid="8cf8c4">Randy runs a quarry. His lorries leave full and come back empty, and the lane they use cracks and sinks in ruts while the village street beside it, with ten times as many cars, stays smooth. Tests on long loops of road driven day and night showed why: the wear an axle does grows with about the fourth power of its load.</p>
+  <p data-pid="d91380">From here on, a <i>standard axle</i> is one axle carrying about 8 tonnes, and an axle’s <i>wear count</i> is its load over 8 tonnes, raised to the fourth power, as 9e5 raised inputs to a power. Standard-axle technique: <b>count a road’s traffic as standard axles: each axle adds its load over the standard load to the fourth power, so a load half again as heavy counts about five times, and a light car counts almost nothing.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: one of Randy’s lorries, full">
+(\tfrac{6}{8})^4 \approx 0.32 @@ front axle, 6 tonnes
+(\tfrac{10}{8})^4 \approx 2.44, \text{ twice} @@ two middle axles
+(\tfrac{8}{8})^4 = 1 @@ rear axle
+\htmlClass{new}{0.32 + 4.88 + 1 \approx 6.2} @@ one lorry, in standard axles
+(\tfrac{0.5}{8})^4 = \tfrac{1}{65\,536} @@ one car axle
+  </pre>
+  <p data-pid="e21fea">A road is built to last its whole life, and lorry traffic grows. A rise of a fixed percent a year is steps that multiply (9h2), and the years add up by 9h4’s ratio-sum.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 100 full lorries a day, up 3% a year, 20 years">
+100 \times 6.2 \times 365 = 226\,300 @@ standard axles in year one
+\tfrac{1.03^{20} - 1}{0.03} \approx 26.87 @@ the twenty years, by ratio-sum
+\htmlClass{new}{226\,300 \times 26.87 \approx 6.1 \text{ million}} @@ the life’s count
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·cvl3.1.1</span><span class="ph understand">understand</span>How is a heavy axle turned into a count of standard axles, and why do light vehicles hardly count when a road is sized?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9cvl32">
+  <h2 class="sthead"><span class="stno">9cvl32</span>Cover Read From the Ground’s Strength</h2>
+  <p data-pid="d1b27a">Joy’s county must rebuild a lane across a wet clay field. Clay that soaks up water is weak: a lorry’s wheel pushes it aside. So the lane is built in layers: crushed stone on the clay, finer stone on that, and a tar surface on top, each layer spreading the wheel’s load over a wider patch of the layer below.</p>
+  <p data-pid="0faca3">From here on, a soil’s <i>bearing score</i> is the push needed to drive a standard plunger a set depth into a soaked sample, as a percent (5h10) of the push the same plunger needs in a standard crushed rock. Engineers keep a chart, worked out from roads that lasted and roads that failed, of the <i>cover</i> a layer needs above it: its rows are bearing scores, its columns are millions of standard axles. The chart below has the shape of real ones; its figures are for practice.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>bearing score</th><th>1 million</th><th>3 million</th><th>10 million</th><th>30 million</th></tr>
+    <tr><th>3%</th><td>620 mm</td><td>700 mm</td><td>790 mm</td><td>880 mm</td></tr>
+    <tr><th>5%</th><td>500 mm</td><td>560 mm</td><td>640 mm</td><td>710 mm</td></tr>
+    <tr><th>10%</th><td>360 mm</td><td>400 mm</td><td>460 mm</td><td>510 mm</td></tr>
+    <tr><th>30%</th><td>200 mm</td><td>220 mm</td><td>250 mm</td><td>280 mm</td></tr>
+  </table></div>
+  <p data-pid="67b089">Cover technique: <b>read the cover each layer needs from its own bearing score and the road’s count of standard axles, rounding to the weaker row and the heavier column; the cover over the ground is the whole thickness, and the cover over each layer is what must sit above it, so each layer’s thickness is the difference.</b> The chart is a function given only by its pairs, as 9a4 allowed, and nothing between its rows is promised.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s lane, 6.1 million standard axles">
+\text{clay } 5\%:\ 640 \text{ mm over the clay} @@ round up to 10 million
+\text{coarse stone } 30\%:\ 250 \text{ mm over it} @@ its own row
+\htmlClass{new}{640 - 250 = 390 \text{ mm of coarse stone}} @@ the rest above it
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·cvl3.2.1</span><span class="ph understand">understand</span>How is each layer’s thickness found from a cover chart, and why is the chart read at the weaker row and the heavier column?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9cvl33">
+  <h2 class="sthead"><span class="stno">9cvl33</span>A Mix Chosen From Several Curves</h2>
+  <p data-pid="75bf62">Evita’s plant makes the tar-and-stone surface. Too little tar and the stones ravel loose; too much and the surface creeps into ruts on a hot day. To choose, she mixes trial batches at five tar contents, presses each hot into a short cylinder, and tests them.</p>
+  <p data-pid="92a5da">From here on, a trial’s <i>strength</i> is the greatest load the hot cylinder carries when squeezed across its side; its <i>squash</i> is how far it gives at that load; its <i>packing</i> is its mass per cubic metre; and its <i>air share</i> is the percent of it that is air. Each is a function of the tar content, read as 9e3 read a graph from its points.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>tar, % of mix</th><th>strength, kN</th><th>squash, mm</th><th>packing, kg/m³</th><th>air share</th></tr>
+    <tr><th>4.0</th><td>8.6</td><td>2.2</td><td>2310</td><td>6.2%</td></tr>
+    <tr><th>4.5</th><td>9.8</td><td>2.6</td><td>2330</td><td>5.0%</td></tr>
+    <tr><th>5.0</th><td>9.6</td><td>3.0</td><td>2345</td><td>4.0%</td></tr>
+    <tr><th>5.5</th><td>8.9</td><td>3.5</td><td>2350</td><td>3.2%</td></tr>
+    <tr><th>6.0</th><td>8.0</td><td>4.2</td><td>2340</td><td>2.5%</td></tr>
+  </table></div>
+  <p data-pid="ca8f3b">Mix technique: <b>take the tar content at the highest strength, at the highest packing, and at the target air share, and average the three; then check every measure at that content against its limits, and move the choice within the range where all of them pass.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s choice">
+4.5,\ \ 5.5,\ \ 5.0 @@ top strength, top packing, 4% air
+\tfrac{4.5 + 5.5 + 5.0}{3} = 5.0 @@ the average (5stat1)
+\htmlClass{new}{9.6 \ge 8,\ \ 2 \le 3.0 \le 3.5} @@ strength and squash pass
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·cvl3.3.1</span><span class="ph understand">understand</span>How is a tar content chosen from several measured curves, and why is the choice checked against every limit afterwards?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9cvl34">
+  <h2 class="sthead"><span class="stno">9cvl34</span>Scoring a Worn Surface by Deductions</h2>
+  <p data-pid="50eef5">Terry looks after the roads of a town. Each spring he walks a sample of short stretches and notes every fault: cracks in a net like a crocodile’s back, potholes, patches, ruts, each with how bad it is and how much of the stretch it covers.</p>
+  <p data-pid="f1b163">From here on, a fault’s <i>deduction</i> is the points a chart takes away for that kind of fault, at that badness and that spread. Faults overlap in their harm, so a total of several deductions is first cut down by a second chart before it is taken from 100. Deduction technique: <b>score a stretch as 100 less its corrected total deduction, so a perfect surface scores 100 and a failed one near 0; average the stretches for the road.</b></p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>fault</th><th>badness, spread</th><th>deduction</th></tr>
+    <tr><th>net cracking</th><td>medium, 2%</td><td>33</td></tr>
+    <tr><th>potholes</th><td>low, 0.5%</td><td>20</td></tr>
+    <tr><th>patching</th><td>low, 5%</td><td>8</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: one of Terry’s stretches">
+33 + 20 + 8 = 61 @@ total deduction
+61 \to 38 @@ corrected, three faults
+\htmlClass{new}{100 - 38 = 62} @@ the stretch’s score
+  </pre>
+  <p data-pid="6d2450">Scores fall in named bands, so a council can compare roads without walking them: on the usual scale, 56 to 70 is fair, and below 41 is poor or worse.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·cvl3.4.1</span><span class="ph understand">understand</span>How is a stretch of road scored from its faults, and why is the total of the deductions corrected before it is taken away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9cvl35">
+  <h2 class="sthead"><span class="stno">9cvl35</span>A Plane’s Number Against the Runway’s</h2>
+  <p data-pid="fc3238">Claire runs a small airport. A heavier jet than usual asks to land, and she must say yes or no without testing her runway again. Each plane and each runway carries a number on one scale, so she compares two numbers.</p>
+  <p data-pid="36c426">From here on, a plane’s <i>load number</i> says how hard it bears on a standard runway built on a stated kind of ground, and a runway’s <i>strength number</i> says the heaviest load number it carries day after day. Each runway also states its kind (rigid concrete or flexible tar) and its class of ground, and the plane’s number is read for that kind and class. Load-number technique: <b>a plane may use a runway freely when its load number for that runway’s kind and ground class is no more than the runway’s strength number.</b></p>
+  <p data-pid="2bc59c">A plane’s load number is listed at its empty mass and at its full mass, and between the two it is taken as the climbing kind of function of 9e4, fixed by its two points.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 22 empty at 40 t, 46 full at 78 t">
+\tfrac{46 - 22}{78 - 40} = \tfrac{24}{38} \approx 0.63 @@ the step (9e4)
+22 + 0.63 \times (66 - 40) \approx 38.4 @@ at 66 tonnes
+\htmlClass{new}{38.4 \le 42} @@ Claire’s runway: yes
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·cvl3.5.1</span><span class="ph understand">understand</span>How is a plane’s load number found at a mass between empty and full, and what must it be compared with before the plane may land?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9cvl36">
+  <h2 class="sthead"><span class="stno">9cvl36</span>Roughness Felt by a Standard Car</h2>
+  <p data-pid="dcc510">Mike drives a survey van with a laser that records the height of the road surface every few centimetres. He does not ask whether the van rode well. A computer runs the heights through one fixed make-believe car with one wheel, one spring and one shock absorber, the same for every road in the world.</p>
+  <p data-pid="0262f0">From here on, a road’s <i>roughness score</i> is how far that standard car’s body moves up and down against its wheel, all the moves added regardless of direction, over each kilometre driven at a set speed, in metres per kilometre. Roughness technique: <b>score roughness as the standard car’s total up-and-down travel per length of road; a smooth new road scores near 1, and the score climbs as the road wears.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s kilometre, in tenths">
+0.16 + 0.21 + 0.18 + \cdots + 0.25 @@ travel in metres, ten tenths
+= 2.3 \text{ m} @@ added as 4k7 added a list
+\htmlClass{new}{\tfrac{2.3 \text{ m}}{1 \text{ km}} = 2.3 \text{ m/km}} @@ the roughness score
+  </pre>
+  <p data-pid="dde72a">Before such vans, panels of drivers rode each road and gave it a mark out of 5, and roughness readings were matched to their marks. Shorter bumps are read as texture: the finest grain grips tyres, coarser grain drains water, and still coarser grain makes noise and shakes the car.</p>
+  <p data-pid="73c970">Adding the travel over tenths is a rough count. The exact score adds it over every point of the road, a sum under a curve that waits for rung 15, and working out how the standard car moves over the measured heights waits for later rungs too.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·cvl3.6.1</span><span class="ph understand">understand</span>What does a roughness score add up, and why is it measured with a standard make-believe car and not with the vehicle that carries the instruments?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9cvl37">
+  <h2 class="sthead"><span class="stno">9cvl37</span>A Sag Under a Dropped Weight, and a Score Against Age</h2>
+  <p data-pid="e138f5">Jean’s crew tows a trailer that drops a heavy weight onto a plate on the road, about as hard as a lorry wheel passing. Sensors in a line away from the plate read how far the surface dips at each.</p>
+  <p data-pid="460d07">From here on, the <i>sag bowl</i> is the dips read along that line. Sag technique: <b>a deep dip under the plate means the road is weak somewhere; the far sensors read the deep layers, since only the ground far down spreads the load that wide, so a deep bowl with shallow edges blames the upper layers, and deep edges blame the ground.</b> Working back from the bowl to the stiffness of each layer waits for rung 16.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>age, years</th><th>0</th><th>2</th><th>4</th><th>6</th><th>8</th></tr>
+    <tr><th>score</th><td>100</td><td>95</td><td>88</td><td>80</td><td>70</td></tr>
+  </table></div>
+  <p data-pid="4ee0a5">Scores read year after year on roads alike, as footing 4 read them, give a function of age. It falls faster as a road ages, since cracks let in water. Renewal technique: <b>plot the score of like roads against age, read the age at which it reaches the level the owner will not accept, and plan the next layer of tar for then; across a whole network, rank roads by what each treatment buys, because a thin coat on a fair road costs less than rebuilding a failed one.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: renew at a score of 70">
+\text{falls } 5,\ 7,\ 8,\ 10 \text{ per two years} @@ faster each time
+\htmlClass{new}{\text{score } 70 \text{ at year } 8} @@ plan the new layer
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·cvl3.7.1</span><span class="ph understand">understand</span>What does the shape of the sag bowl tell about which layer is weak, and how does a curve of score against age time the next renewal?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9cvl38">
+  <h2 class="sthead"><span class="stno">9cvl38</span>A Fence That Holds the Drift</h2>
+  <p data-pid="35e4a2">Sarah’s road crosses open grassland, and in winter the wind carries snow across it in sheets until drifts block it. A fence made of slats with about as much gap as slat slows the wind, and the snow drops behind it in a long drift, mostly downwind of the fence.</p>
+  <p data-pid="35c75e">From here on, a fence’s <i>setback</i> is its distance upwind of the road, and its <i>hold</i> is the snow its drift can store per metre of fence. Fence technique: <b>set a half-open fence about 35 of its own heights upwind of the road, so the drift ends before the road; and since its hold grows as about the square of its height, choose the height whose hold covers the snow the wind carries across each metre in a season.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s fence">
+\text{the snow is } 2.5 \times \text{a } 1.5 \text{ m fence’s hold} @@ last winter’s drifts
+1.5 \times \sqrt{2.5} \approx 1.5 \times 1.58 \approx 2.4 \text{ m} @@ hold as height squared (8f3)
+\htmlClass{new}{35 \times 2.4 = 84 \text{ m upwind}} @@ the setback
+  </pre>
+  <p data-pid="a9a46c">A higher fence holds far more than a longer row of low fences of the same material, because the hold goes as the square of the height. On beaches the same half-open fences catch blowing sand, and the sand they trap builds a dune that guards the land behind it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·cvl3.8.1</span><span class="ph understand">understand</span>Where should a fence against blowing snow stand, and why does a small rise in its height buy a large rise in what it holds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9cvl39">
+  <h2 class="sthead"><span class="stno">9cvl39</span>Moves to Watch Out For</h2>
+  <p data-pid="438b26">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{twice the load, twice the wear}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; wear goes as the fourth power of the load, so twice the load is sixteen times the wear (9cvl31)
+\text{count every vehicle as one}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each axle counts as its load ratio to the fourth power; cars hardly count (9cvl31)
+\text{read the chart at the average ground}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; read at the weaker row and the heavier column, or the road fails where the ground is weakest (9cvl32)
+\text{tar at the strongest trial}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; average the three contents, then check every measure against its limits (9cvl33)
+100 - (33 + 20 + 8)\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the total deduction is corrected for overlapping faults before it is taken from 100 (9cvl34)
+\text{the fence beside the road}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the drift forms downwind of the fence, so it stands about 35 heights upwind (9cvl38)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·cvl3.9.1</span><span class="ph understand">understand</span>Which move above treats wear as growing in step with the load, and what does the standard-axle count say instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·cvl3.10.1</span><span class="tagq">do</span>Make up a lorry with axles of your own choosing, count it in standard axles, and find how much lighter its heaviest axle must be loaded to halve its count.</div>
+  <div class="chq"><span class="chid">9·cvl3.10.2</span><span class="tagq">make</span>Make up trial results for a tar mix whose three tar contents average to a choice that fails one limit, and say how you would move the choice to pass every limit.</div>
+  <div class="chq"><span class="chid">9·cvl3.10.3</span><span class="tagq">converse</span>A plane whose load number is below the runway’s strength number may use it freely. Decide whether a plane whose number is a little above may never use it, and say what an owner would weigh in allowing it now and then.</div>
+  <div class="chq"><span class="chid">9·cvl3.10.4</span><span class="tagq">edge</span>A road carries almost no lorries, only cars. Say what the standard-axle count and the cover chart then give, and what else would decide the road’s thickness.</div>
+  <div class="chq"><span class="chid">9·cvl3.10.5</span><span class="tagq">open</span>The fourth power came from one set of test roads with the lorries and tyres of their day. Say what you would measure on today’s roads to test whether the power still holds, and what would make it differ.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09cvl2.html">← 9·cvl2 · how does plumbing keep clean water clean?</a><a href="r09econ.html">9·econ · when should a cost count? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9b774f">Sizing a road’s layers is <b>pavement design</b> within <b>pavement engineering</b>. A standard axle is an <b>equivalent single axle load</b> (ESAL) or <b>equivalent standard axle</b> (ESA), the wear count is a <b>load equivalency factor</b>, and the fourth power is the <b>fourth power law</b>. The bearing score is the <b>California bearing ratio</b> (CBR), the ground is the <b>subgrade</b>, the coarse and fine stone layers are the <b>sub-base</b> and <b>base course</b>, and reading cover from CBR is the <b>CBR method</b>. The trial cylinders are <b>Marshall briquettes</b>, the method is the <b>Marshall mix design</b> or <b>Marshall stability method</b>; strength is <b>Marshall stability</b>, squash is <b>flow</b>, packing is <b>bulk density</b> or <b>unit weight</b>, and the air share is <b>air voids</b>; the tar is <b>bitumen</b> or <b>asphalt binder</b>, and its share the <b>binder content</b>. The score by deductions is the <b>pavement condition index</b> (PCI), with <b>deduct values</b>, a <b>corrected deduct value</b> and <b>alligator cracking</b> for net cracking. The load and strength numbers are the <b>aircraft classification number</b> and <b>pavement classification number</b> (the <b>ACN-PCN method</b>), now replaced by the <b>aircraft classification rating</b> and <b>pavement classification rating</b> (<b>ACR-PCR</b>). The roughness score is the <b>International Roughness Index</b> (IRI), the standard car the <b>quarter-car model</b>, the panels’ mark the <b>present serviceability index</b> (PSI), and the grains of texture are <b>microtexture</b>, <b>macrotexture</b> and <b>megatexture</b> of <b>road texture</b>. The dropped weight is the <b>falling weight deflectometer</b> (FWD), the sag bowl the <b>deflection basin</b>, working back to stiffness is <b>backcalculation</b>; the score against age is <b>pavement performance modelling</b>, ranking treatments is <b>pavement management</b>, and a new layer of tar is an <b>overlay</b>. The fence is a <b>snow fence</b> or, on a beach, a <b>sand fence</b>, and its hold is its <b>storage capacity</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ab4791">The fourth power law came from the AASHO Road Test, run near Ottawa, Illinois, from 1958 to 1960, which also gave the present serviceability index of W. N. Carey and P. E. Irick (1960). The California bearing ratio was devised by O. J. Porter of the California Division of Highways around 1929 and taken up for airfield design in the 1940s. Bruce Marshall of the Mississippi State Highway Department devised his mix test around 1939. The pavement condition index was developed by M. Y. Shahin and colleagues in the 1970s and is set out in the standard ASTM D6433. The ACN-PCN method was adopted by the International Civil Aviation Organization in 1981, and ACR-PCR replaced it from 2024. The International Roughness Index came out of the World Bank’s road roughness experiment in Brazil in 1982, written up by M. W. Sayers and colleagues in 1986. Ronald Tabler’s work in Wyoming set the rules for snow fence height and setback, gathered in his guide of 1991; his measurements put the hold as growing a little faster than the square of the height.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·meas2 · How Does One Meter Measure Anything?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08math.html">← 8·math can golden steps write every number?</a><a href="r08meas3.html">next: 8·meas3 how do you make things fit without a perfect ruler? →</a></p>
+  <div class="tags"><span class="tag meas">8·meas2 · measuring instruments</span></div>
+  <h1>How Does One Meter Measure Anything?</h1>
+  <p data-pid="aa94a2">How does one meter measure anything? A bench meter holds one coil that swings its needle fully across the scale for a tiny current. 7phys4 gave it a bypass and a top-up resistor to read amps and volts, balanced voltages along a wire, and took the leads out with four wires. But every range has a price, the meter itself can be wrong, a sensor may sit far down a cable, a lamp is not the same resistor cold as hot, and the parts on the bench come only in certain sizes. This page counts what each range costs, checks a meter against a balance, cancels long leads with four wires or three, finds a lamp’s switch-on current, tests insulation with too much push on purpose, sends a reading down a wire as a current, and finds why resistors come in the sizes they do and how to read a size off their coloured bands.</p>
+  <p class="gesture" data-pid="4b0a88">Ask of every reading what the meter takes from the circuit it reads: current from a voltage, voltage from a current. Where the taking spoils the reading, arrange for the meter to take nothing, or for the thing that spoils it to cancel. Then ask what the reading is compared with: a balance, a standard size, a fixed share of a span.</p>
+</header>
+
+<section class="class step" data-step="8meas21">
+  <h2 class="sthead"><span class="stno">8meas21</span>What Each Range Costs</h2>
+  <p data-pid="545355">Claire’s meter swings fully at 50 μA, and its coil is 2,000 Ω. With 7phys41’s top-up resistor she makes it a voltage meter. On every range it draws 50 μA at full scale, so the whole row must be the range over 50 μA: 20,000 Ω for each volt of range. From here on, a meter’s <i>ohms for each volt</i> is one over its full-scale current, and its resistance on a voltage range is that figure times the range.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one meter, two ranges">
+\tfrac{1}{0.000\,05} = 20\,000\ \Omega \text{ per V} @@ one over full-scale current
+10\ \text{V range: } 200\,000\ \Omega @@ 
+50\ \text{V range: } 1\,000\,000\ \Omega @@ a higher range, a larger row
+  </pre>
+  <p data-pid="728f8d">She reads the middle of a divider of two 100,000 Ω resistors across 10 V. The true middle is 5 V (8elec1). Her meter lies side by side with the lower resistor and pulls the middle down, as 8elec5 warned.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the meter sags the divider">
+10\ \text{V range: lower half } 66\,667\ \Omega @@ side by side (7phys4)
+\tfrac{66\,667}{166\,667} \cdot 10 = 4.0\ \text{V} @@ reads 4.0, not 5
+50\ \text{V range: lower half } 90\,909\ \Omega @@ 
+\htmlClass{new}{\tfrac{90\,909}{190\,909} \cdot 10 = 4.76\ \text{V}} @@ truer, on a coarser scale
+  </pre>
+  <p data-pid="29773b">Range-cost technique: <b>a meter reads volts with a resistance of its ohms for each volt times the range, and reads amps with its full-scale coil voltage taken across it; it reads true only where that resistance is far above the resistances around the point, or that voltage far below the voltages in the loop.</b> As an ammeter, Claire’s coil takes 50 μA times 2,000 Ω, a tenth of a volt, at full scale on every current range, since the bypass carries the same voltage as the coil.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·meas2.1.1</span><span class="ph understand">understand</span>What sets a voltage meter’s resistance on each range, and why does a higher range disturb a reading less but read it less finely?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8meas22">
+  <h2 class="sthead"><span class="stno">8meas22</span>Checking a Meter Against a Balance</h2>
+  <p data-pid="aa15b2">A meter’s scale can be wrong: a spring weakens, a magnet ages, a top-up resistor drifts. Mike checks his voltage meter against 7phys45’s slide wire. He joins an adjustable supply across the meter and, at the same time, balances the same supply on the wire against a standard cell. At the balance point the wire draws nothing from the supply, so it reads the true voltage while the meter reads its own.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>true, from the balance</th><th>meter reads</th><th>true less reading</th></tr>
+    <tr><td>2.00 V</td><td>1.96 V</td><td>+0.04 V</td></tr>
+    <tr><td>4.00 V</td><td>3.95 V</td><td>+0.05 V</td></tr>
+    <tr><td>6.00 V</td><td>5.97 V</td><td>+0.03 V</td></tr>
+    <tr><td>8.00 V</td><td>8.02 V</td><td>−0.02 V</td></tr>
+    <tr><td>10.00 V</td><td>10.06 V</td><td>−0.06 V</td></tr>
+  </table></div>
+  <p data-pid="8da9da">From here on, a <i>correction</i> is the true value less the meter’s reading at one point of its scale. The table of corrections is kept with the meter, and each later reading has the correction of the nearest point added.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the meter’s class">
+\text{largest gap: } 0.06\ \text{V} @@ at full scale
+\htmlClass{new}{\tfrac{0.06}{10} = 0.6\%} @@ within 1% of full scale
+  </pre>
+  <p data-pid="c98ab4">Null-check technique: <b>to check a meter, give it voltages read at the same moment by a balance that draws no current, at points across its whole scale, and keep the true value less the reading at each; the largest gap, as a share of full scale, is how far any reading may be trusted.</b> One point checked tells nothing about the others: a meter right at full scale can be wrong in the middle.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·meas2.2.1</span><span class="ph understand">understand</span>Why is a null balance a fair judge of a meter, and why must a meter be checked at several points across its scale?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8meas23">
+  <h2 class="sthead"><span class="stno">8meas23</span>Leads That Cancel: Four Wires, or Three in a Bridge</h2>
+  <p data-pid="12d3d3">Terry reads a tank’s temperature with a platinum coil 50 m away. The coil is 100 Ω at freezing and rises by 0.385 Ω for each degree. Each lead to it is 1 Ω. Read through two leads, the 2 Ω of copper looks like five degrees of warmth that is not there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two leads in the reading">
+100 + 1 + 1 = 102\ \Omega @@ the leads in a row (7phys4)
+\htmlClass{new}{\tfrac{2}{0.385} \approx 5.2 \text{ degrees}} @@ the error
+  </pre>
+  <p data-pid="df44bd">Four wires cure it, two to carry the current and two to read the voltage, as 7phys47 did for a short bar. But four long wires cost copper. In a balance bridge (7phys44) three are enough. One lead runs in a row with the coil in its arm; a second, of the same copper and length, runs in a row with the adjustable resistor in the arm beside it; the third joins the coil’s far end to the meter, which carries no current at balance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: equal ratio arms, at balance">
+R_{\text{coil}} + 1 = R_{\text{set}} + 1 @@ equal arms, equal ratios
+\htmlClass{new}{R_{\text{coil}} = R_{\text{set}}} @@ the leads cancel
+  </pre>
+  <p data-pid="6f2180">Lead-cancel technique: <b>to read a distant resistance without its leads, carry the current and sense the voltage on separate pairs; or, in a bridge with equal ratio arms, put one lead in the sensor’s arm and an equal lead in the arm beside it, so that they cancel at balance, and let the remaining lead carry only the meter’s zero current.</b> The three-lead form cancels only when the two leads match and the ratio arms are equal.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·meas2.3.1</span><span class="ph understand">understand</span>How do separate pairs of wires, or a bridge with one extra lead, take the resistance of long leads out of a reading?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8meas24">
+  <h2 class="sthead"><span class="stno">8meas24</span>A Lamp Is a Different Resistor When Cold</h2>
+  <p data-pid="dcd2a6">A car’s brake lamp is marked 12 V, 21 W. Running, it draws its power over its voltage (7phys6), and its hot resistance is its voltage over that current (7phys3). But Randy reads its resistance on the bench, cold, and finds about half an ohm, not seven.</p>
+  <p data-pid="c9bacb">From here on, a material’s <i>share for each degree</i> is the fraction of its cold resistance that its resistance grows by for each degree it warms. For the metal of a lamp’s filament it is about 0.0045, and the filament runs about 2,500 degrees above the room.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a brake lamp, cold and hot">
+I = \tfrac{21}{12} = 1.75\ \text{A} @@ running current
+R_{\text{hot}} = \tfrac{12}{1.75} = 6.86\ \Omega @@ 
+1 + 0.0045 \cdot 2500 = 12.25 @@ hot over cold
+R_{\text{cold}} = \tfrac{6.86}{12.25} = 0.56\ \Omega @@ 
+\htmlClass{new}{\tfrac{12}{0.56} \approx 21\ \text{A at switch-on}} @@ twelve times the running current
+  </pre>
+  <p data-pid="fa6385">The surge lasts only until the filament glows, a small part of a second, but it is what blows a fuse sized to the running current, and it is the moment most lamps fail. A <i>surge limiter</i> is a part in a row with the load whose resistance is large when cold and falls as it warms, like 8elec2’s heat-sensing bead.</p>
+  <pre class="lines" data-k="ember" data-label="this page: hold the surge to 5 A">
+\tfrac{12}{0.56 + R} \le 5 @@ the surge allowed
+0.56 + R \ge 2.4 @@ 
+\htmlClass{new}{R \ge 1.84\ \Omega \text{ cold}} @@ and small once warm
+  </pre>
+  <p data-pid="28327c">Cold-resistance technique: <b>a resistance grows by a fixed share of its cold value for each degree, R = R₀(1 + share × rise); so a part that runs hot draws, at switch-on, its running current times its hot resistance over its cold one, and a limiter that is large cold and small warm holds that surge down.</b> A motor’s switch-on surge has a second cause, the push its turning coil makes back, which waits for rung 28’s magnetism.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·meas2.4.1</span><span class="ph understand">understand</span>Why does a part that runs hot draw far more current at the moment it is switched on, and how does a limiter hold that surge down?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8meas25">
+  <h2 class="sthead"><span class="stno">8meas25</span>Too Much Push, on Purpose</h2>
+  <p data-pid="647cb8">Jean has mended a heater that runs from the 230 V mains, and before it goes back on the wall she tests the insulation between its live parts and its metal case. Her tester puts 500 V across that insulation, the live pins joined together and the case, and reads the current. The proportion law turns the reading into a resistance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: an insulation reading">
+I = 2.5\ \mu\text{A at } 500\ \text{V} @@ 
+R = \tfrac{500}{0.000\,002\,5} = 200\ \text{M}\Omega @@ the proportion law (7phys3)
+\text{rule: } 1\ \text{M}\Omega \text{ per kV, at least } 1\ \text{M}\Omega @@ 
+\htmlClass{new}{200 \ge 1: \text{ it passes}} @@ two hundred times the floor
+  </pre>
+  <p data-pid="c8cd94">A reading in megohms says how good the insulation is at a moderate push. It does not say whether a weak spot would break through at a high one. For that a factory puts a set overvoltage across new insulation, often twice the working voltage plus 1,000 V, for a set time, a minute, and passes the part if the current stays under a set limit throughout. A careful tester works with the part unplugged and the case joined to the tester only.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a withstand test">
+2 \cdot 230 + 1000 = 1460\ \text{V} @@ for one minute
+\htmlClass{new}{\text{pass: current stays under the limit}} @@ no breakthrough
+  </pre>
+  <p data-pid="a9268b">Insulation-test technique: <b>test insulation by putting a set voltage across it and reading the current: at a moderate voltage, the voltage over the current is its resistance, to be compared with a megohm for each kilovolt of working voltage and never less than one; at a set overvoltage for a set time, a current that stays under its limit shows it will not break through.</b> A battery tester works on the same plan from the other side: it puts a set load on the battery and reads the voltage that holds up under it, because a cell with a large hidden resistance (7phys42) reads well with no load and fails with one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·meas2.5.1</span><span class="ph understand">understand</span>What does a resistance reading at a moderate voltage tell about insulation, and what does holding a high voltage for a set time tell that it cannot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8meas26">
+  <h2 class="sthead"><span class="stno">8meas26</span>A Reading Sent as a Current</h2>
+  <p data-pid="326005">A water tank stands 300 m from Evita’s control room. A sensor at the tank measures its depth, 0 to 5 m, and sends it down a long pair of wires. If it sent a voltage, the wire’s resistance would take a share of it on the way. So it sends a current instead: 4 mA for an empty tank and 20 mA for a full one.</p>
+  <p data-pid="00ba85">The sensor, the wires and a 250 Ω resistor in the control room make one loop, and a single loop carries one current all the way round (7phys5). So the current that reaches the resistor is the current the sensor set, whatever the wires’ resistance, as long as the supply can push it. From here on, a <i>live zero</i> is a bottom of range that is sent as a current above zero, so that no current at all means a fault.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 12 mA arrives">
+\tfrac{12 - 4}{20 - 4} = \tfrac{8}{16} = \tfrac12 @@ its share of the current’s span
+\htmlClass{new}{0 + \tfrac12 \cdot (5 - 0) = 2.5\ \text{m}} @@ the same share of the depth’s span
+0.012 \cdot 250 = 3\ \text{V} @@ what the room’s input sees
+  </pre>
+  <p data-pid="a2affe">The supply must push the top current through everything. With 24 V, and a sensor that needs at least 10 V across it to work, the rest of the loop may take 14 V at 20 mA.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the loop’s budget">
+\tfrac{24 - 10}{0.020} = 700\ \Omega @@ the most the loop may hold
+\htmlClass{new}{700 - 250 = 450\ \Omega \text{ for wire}} @@ 
+  </pre>
+  <p data-pid="3adaed">Current-loop technique: <b>send a reading as a current round one loop, so that every part carries it and the wire’s resistance drops out while the supply can still push the top current; send the bottom of the range as a current above zero, so that none means a fault; and turn a current back into a reading by giving the reading the same share of its span as the current has of its own.</b> The two ends of the span are the zero and the span set on the sensor; changing them rescales the same current to a new range.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·meas2.6.1</span><span class="ph understand">understand</span>Why does a reading sent as a current arrive unharmed by the wire’s resistance, and why is the bottom of the range sent as a current above zero?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8meas27">
+  <h2 class="sthead"><span class="stno">8meas27</span>Sizes That Step by Equal Shares</h2>
+  <p data-pid="4c745d">Joy keeps resistors in a drawer of twelve boxes for each tenfold: 1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2, then 10, 12, 15 and so on. Each is made within a tenth of its marked size. The steps grow as the sizes grow, because each step is the same share of the size, not the same amount.</p>
+  <p data-pid="8a010d">Twelve equal multiplying steps must make ten, so each step multiplies by the twelfth root of ten (8f4, 8i2), about 1.21. A size and the next differ by about a fifth, and a band of a tenth either side of each reaches out to meet its neighbours’ bands.</p>
+  <pre class="lines" data-k="ember" data-label="this page: twelve steps to the tenfold">
+\sqrt[12]{10} \approx 1.212 @@ the step (8f4)
+1.0 \pm 10\%:\ 0.90 \text{ to } 1.10 @@ 
+1.2 \pm 10\%:\ 1.08 \text{ to } 1.32 @@ the bands touch
+\htmlClass{new}{1.5 \pm 10\%:\ 1.35 \text{ to } 1.65} @@ and the next
+  </pre>
+  <p data-pid="c4458c">So every resistor a factory makes, whatever its true size, lands inside some box’s band, and nothing is thrown away. A drawer of six boxes uses the sixth root of ten with bands of a fifth; a drawer of twenty-four uses the twenty-fourth root with bands of a twentieth. Machine parts use the same plan with the fifth, tenth, twentieth or fortieth root: 1, 1.6, 2.5, 4, 6.3. A few of the resistor sizes, such as 2.7 to 4.7, sit a little off the exact roots, because the list was in use before the rule was written down.</p>
+  <p data-pid="35fa20">Equal-share technique: <b>space n standard sizes in each tenfold by multiplying by the n-th root of ten, so that every step is the same share of the size; with a tolerance of about half that share, each size’s band reaches its neighbours’, and every part made falls within some size’s band.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·meas2.7.1</span><span class="ph understand">understand</span>Why do standard sizes step by equal shares rather than equal amounts, and how is the number of sizes in each tenfold matched to the tolerance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8meas28">
+  <h2 class="sthead"><span class="stno">8meas28</span>A Size Read Off Coloured Bands</h2>
+  <p data-pid="5f7656">A resistor is too small to print digits on, so its size is painted on as bands. Each colour stands for a digit, and the bands are read from the end they crowd toward.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>colour</th><th>digit</th><th>as the power of ten</th><th>as the tolerance</th></tr>
+    <tr><th>black</th><td>0</td><td>× 1</td><td></td></tr>
+    <tr><th>brown</th><td>1</td><td>× 10</td><td>1%</td></tr>
+    <tr><th>red</th><td>2</td><td>× 100</td><td>2%</td></tr>
+    <tr><th>orange</th><td>3</td><td>× 1,000</td><td></td></tr>
+    <tr><th>yellow</th><td>4</td><td>× 10,000</td><td></td></tr>
+    <tr><th>green</th><td>5</td><td>× 100,000</td><td></td></tr>
+    <tr><th>blue</th><td>6</td><td>× 1,000,000</td><td></td></tr>
+    <tr><th>violet</th><td>7</td><td></td><td></td></tr>
+    <tr><th>grey</th><td>8</td><td></td><td></td></tr>
+    <tr><th>white</th><td>9</td><td></td><td></td></tr>
+    <tr><th>gold</th><td></td><td>× 0.1</td><td>5%</td></tr>
+    <tr><th>silver</th><td></td><td>× 0.01</td><td>10%</td></tr>
+  </table></div>
+  <p data-pid="4754ea">Sarah picks up one banded yellow, violet, red, gold. The first two bands are the digits, the third is the power of ten that multiplies them, written as in 8phys2, and the last, set a little apart, is the tolerance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: yellow, violet, red, gold">
+\text{yellow, violet: } 47 @@ the digits
+\text{red: } \times 10^{2} @@ the power of ten
+\htmlClass{new}{4700\ \Omega \pm 5\%} @@ gold: the tolerance
+  </pre>
+  <p data-pid="db0a89">Colour-band technique: <b>read the bands from the end they crowd toward: the first bands are the digits, the next is the power of ten that multiplies them, and the last, set apart, is the tolerance.</b> Gold and silver are never digits, so a gold or silver band always marks the far end. Close resistors carry three digit bands before the power of ten. The digits read always name one of the last footing’s standard sizes, which is a check that the bands were read the right way round.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·meas2.8.1</span><span class="ph understand">understand</span>In what order are the coloured bands on a resistor read, and how do the standard sizes help check that they were read the right way round?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8meas29">
+  <h2 class="sthead"><span class="stno">8meas29</span>Moves to Watch Out For</h2>
+  <p data-pid="1f954a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the higher range reads it finer}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a higher range draws less and reads truer, but its scale is coarser (8meas21)
+\text{right at full scale, so right everywhere}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one point checked says nothing of the others; check across the scale (8meas22)
+\text{three leads cancel with any arms}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the leads cancel only with equal ratio arms and matched leads (8meas23)
+\text{size the fuse to the running current}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the cold filament draws many times that at switch-on (8meas24)
+\text{no current, so the tank is empty}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; empty is the live zero; no current means a broken loop (8meas26)
+\text{each size is the last plus a step}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; standard sizes multiply by one step, so the steps grow with the size (8meas27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·meas2.9.1</span><span class="ph understand">understand</span>Which move above reads a reading of no current as the bottom of the range, and what does a live zero say it means instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·meas2.10.1</span><span class="tagq">do</span>Take a meter you can use, measure the middle of a divider of two equal large resistors on two ranges, and work out from the meter’s ohms for each volt what each range should read.</div>
+  <div class="chq"><span class="chid">8·meas2.10.2</span><span class="tagq">make</span>Make up a drawer of standard sizes with a step and a tolerance of your own choosing, and show that every size between the first and the tenfold falls in some band.</div>
+  <div class="chq"><span class="chid">8·meas2.10.3</span><span class="tagq">converse</span>A part that passes a withstand test held no breakthrough at the overvoltage. Decide whether a part with a high resistance reading at a moderate voltage must pass a withstand test, and give a reason.</div>
+  <div class="chq"><span class="chid">8·meas2.10.4</span><span class="tagq">edge</span>Say what a current loop sends, and what the receiving end reads, when the sensor’s reading sits exactly at the bottom of its range, and when the supply is too weak to push the top current through the loop.</div>
+  <div class="chq"><span class="chid">8·meas2.10.5</span><span class="tagq">open</span>Every meter is checked against something better, and that against something better still. Say where such a chain of checks can end, and what makes the last thing in it trustworthy.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08math.html">← 8·math · can golden steps write every number?</a><a href="r08meas3.html">8·meas3 · how do you make things fit without a perfect ruler? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9b1cd9">Ohms for each volt is a meter’s <b>sensitivity</b> or <b>ohms per volt</b> rating; the sag a voltage meter causes is the <b>loading effect</b>, and the voltage an ammeter takes is its <b>burden voltage</b>. Checking against a balance is <b>calibration</b> against a <b>potentiometer</b>, a <b>null method</b>; the largest gap as a share of full scale is the meter’s <b>accuracy class</b>. Separate drive and sense pairs are <b>four-terminal sensing</b> or <b>Kelvin sensing</b>; the platinum coil is a <b>resistance thermometer</b> (an RTD, here a <b>Pt100</b>), and the bridge with one extra lead is the <b>three-wire connection</b> or <b>lead compensation</b>. The share for each degree is the <b>temperature coefficient of resistance</b>, the switch-on surge is <b>inrush current</b>, and the surge limiter an <b>inrush current limiter</b>, often an <b>NTC thermistor</b>. The megohm reading is an <b>insulation resistance test</b>, made with a <b>megohmmeter</b>; the overvoltage test is a <b>dielectric withstand test</b> or <b>hipot test</b>; reading a battery under load is a <b>load test</b> by a <b>battery tester</b>. The reading sent as a current is a <b>4 to 20 mA current loop</b>, with a <b>live zero</b>, and its two ends are set by <b>zero and span</b> adjustment. Sizes stepping by equal shares are <b>preferred numbers</b>: the <b>Renard series</b> R5, R10, R20 and R40 for machine parts and the <b>E series</b> E6, E12 and E24 for electronic parts. The bands are the <b>electronic colour code</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d7ef4f">Jacques-Arsène d’Arsonval built the moving-coil meter in 1882, and Edward Weston made it a portable, rugged instrument later that decade. Werner von Siemens proposed a platinum resistance thermometer in 1871, and Hugh Longbourne Callendar made it precise from 1887, adding compensating leads in the 1890s. Sydney Evershed built portable insulation testers from 1889, sold as the Megger from 1903. Charles Renard proposed his series in the 1870s to cut the number of cable sizes his workshops kept, and it became the international standard for preferred numbers in the 1950s. The resistor colour code was set by the Radio Manufacturers Association in the 1920s, and the E series by the International Electrotechnical Commission in 1952. The 4 to 20 mA loop replaced air-pressure signals in factories in the 1950s and 1960s and was standardised in the early 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·strc2 · How Stiff Is a Mix of Fibres and Glue?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09stat5.html">← 9·stat5 which picture suits which data?</a><a href="r09concl.html">next: 9·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag strc">9·strc2 · structural engineering</span></div>
+  <h1>How Stiff Is a Mix of Fibres and Glue?</h1>
+  <p data-pid="922631">How stiff is a mix of fibres and glue? 9strc found two bounds: pulled along long fibres, a mix is as stiff as the weighted average of its parts; pulled across, as soft as the weighted average of their softnesses. A car bracket of nylon filled with chopped glass, or a boat hull laid up by hand, sits somewhere between. This page finds where, with one rational function of 9g that runs from one bound to the other; works out how long a fibre must be before the glue can load it fully; weighs a panel to find its share of fibre and of trapped air; times how long resin takes to fill a mould; and sizes the taper of a glued repair.</p>
+  <p class="gesture" data-pid="dc5a8b">The glue does not pull a fibre directly: it grips the fibre’s skin and drags. So a short fibre is never fully loaded, and a long fibre is loaded along all but its ends. Balance the pull a fibre can carry across its end against the grip along its skin; balance the pull a skin carries against the grip along a glue line. Most of this page is one such balance after another.</p>
+</header>
+
+<section class="class step" data-step="9strc21">
+  <h2 class="sthead"><span class="stno">9strc21</span>Short Fibres Sit Between the Bounds</h2>
+  <p data-pid="ae6ef4">Terry’s car bracket is nylon, stiffness 3 GPa, filled with chopped glass fibres, stiffness 72 GPa, at fibre share 0.3. 9strc’s two bounds put its stiffness along the fibres between about 4.2 and 23.7 GPa: a wide window.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 9strc’s bounds, glass in nylon">
+0.3 \times 72 + 0.7 \times 3 = 23.7 @@ along: stiffnesses average
+\tfrac{1}{E} = \tfrac{0.3}{72} + \tfrac{0.7}{3} \approx 0.2375 @@ across: softnesses average
+\htmlClass{new}{E \approx 4.21 \text{ GPa}} @@ the lower bound
+  </pre>
+  <p data-pid="4376f1">From here on, the <i>shape number</i> ξ is a number from 0 upward that says how well the fibres’ shape lets them share the pull. Write r for the fibre’s stiffness over the glue’s. Shape-number technique: <b>the stiffness of a mix with fibre share f is the glue’s stiffness times (1 + ξηf)/(1 − ηf), where η = (r − 1)/(r + ξ); at ξ = 0 it is the across bound, as ξ grows it comes ever closer to the along bound, and every value in between lies inside the bounds.</b></p>
+<div class="eqline c6" data-tex="\tfrac{E}{E_m} = \dfrac{1 + \xi\eta f}{1 - \eta f},\ \ \eta = \dfrac{r - 1}{r + \xi}"></div>
+  <pre class="lines" data-k="ember" data-label="this page: r = 24, f = 0.3">
+\xi = 0:\ E \approx 4.21 @@ the across bound
+\xi = 2:\ E \approx 6.25 @@ round fibres, pulled across
+\xi = 40:\ E \approx 17.9 @@ fibres 20 widths long, along
+\htmlClass{new}{\xi = 1000:\ E \approx 23.4} @@ very long: near 23.7
+  </pre>
+  <p data-pid="047792">The formula is fitted, not derived: engineers take ξ near 2 for pull across round fibres, and near twice the fibre’s length over its width for pull along. That the values come as close as you like to the along bound is a limit, the work of rung 10. Short fibres lose about a quarter of the stiffness long ones would give here: the next footing finds why.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·strc2.1.1</span><span class="ph understand">understand</span>How does the shape number move a short-fibre mix between the two bounds, and what values of it are used for pull along and pull across?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9strc22">
+  <h2 class="sthead"><span class="stno">9strc22</span>How Long Must a Fibre Be?</h2>
+  <p data-pid="5b3c5c">Moulding Terry’s bracket chops its glass fibres short. The glue can load a fibre only by gripping its skin, and it grips no harder than a fixed shear stress τ, a pull per area along the skin. The fibre breaks at its strength σ, a pull per area across its end. Each fibre is a thin cylinder of width d.</p>
+  <pre class="lines" data-k="ember" data-label="this page: grip along half the fibre against its breaking pull">
+\tau \times \pi d \times \tfrac{l}{2} @@ grip on the skin from one end to the middle
+\sigma \times \tfrac{\pi d^2}{4} @@ the pull that breaks the fibre
+\htmlClass{new}{l_c = \dfrac{\sigma d}{2\tau}} @@ set equal, solve for l
+  </pre>
+  <p data-pid="9be476">From here on, the <i>full-load length</i> l<sub>c</sub> is the shortest fibre the glue can pull up to its breaking stress in the middle. Glass of strength 2,000 MPa and width 0.012 mm, in glue that grips at 20 MPa, gives 2000 × 0.012/40 = 0.6 mm.</p>
+  <p data-pid="5e49cf">The pull in a fibre climbs steadily from nothing at each end. A fibre longer than l<sub>c</sub> reaches σ after l<sub>c</sub>/2 from each end and stays there; a shorter one never reaches it. Average the pull along the fibre in each case, as the area of a trapezium or a triangle over its length, and you get a function by cases (9b).</p>
+  <pre class="lines" data-k="ember" data-label="this page: average pull as a share of σ">
+l < l_c:\ \ \tfrac{l}{2l_c} @@ a triangle: half its peak
+l \ge l_c:\ \ 1 - \tfrac{l_c}{2l} @@ a trapezium: lose the ends
+l = l_c:\ \tfrac12, \quad l = 5l_c:\ 0.9 @@ both pieces give a half at l_c
+\htmlClass{new}{l = 10l_c:\ 0.95} @@ twice as long again for half the rest
+  </pre>
+  <p data-pid="a24883">Full-load technique: <b>a fibre in glue is loaded to its strength only if it is at least σd/(2τ) long; below that length it carries on average l/(2l<sub>c</sub>) of its strength, above it 1 − l<sub>c</sub>/(2l), so fibres many times the full-load length are needed to use most of their strength.</b> Pellets for injection moulding keep fibres under a millimetre after the screw has broken them; a dough of resin and chopped fibre pressed in a mould keeps them many times longer.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·strc2.2.1</span><span class="ph understand">understand</span>How does balancing the grip along a fibre’s skin against its breaking pull give the full-load length, and what share of its strength does a shorter fibre carry?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9strc23">
+  <h2 class="sthead"><span class="stno">9strc23</span>Weighing a Panel for Its Fibre and Its Air</h2>
+  <p data-pid="94468d">Mike lays glass cloth and epoxy in a mould for a panel, seals a plastic bag over it and pumps the air out. The cloth weighed 600 grams; the cured panel weighs 1,000 grams, so it holds 400 grams of epoxy. Glass has density 2.5 grams per cubic centimetre and epoxy 1.2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: volumes from weights">
+\tfrac{600}{2.5} = 240 \text{ cm}^3 @@ glass
+\tfrac{400}{1.2} \approx 333 \text{ cm}^3 @@ epoxy
+\tfrac{240}{573} \approx 0.42 @@ fibre share by volume
+\htmlClass{new}{\tfrac{590 - 573}{590} \approx 0.028} @@ air, from the panel’s volume of 590
+  </pre>
+  <p data-pid="7054f7">He finds the panel’s whole volume, 590 cubic centimetres, by the water it pushes aside when sunk. The glass and epoxy fill only 573 of it; the rest is trapped air. Shares technique: <b>turn each part’s weight into a volume by dividing by its density; the fibre share is the fibre’s volume over the sum, and the air share is the measured volume less that sum, over the measured volume.</b> Weight shares and volume shares differ whenever the densities differ, and stiffness follows volume shares.</p>
+  <p data-pid="188017">The bag squeezes the stack because air presses on its outside and almost nothing presses back: at most one atmosphere, about 0.1 MPa, roughly the weight of ten tonnes on every square metre. An oven that also fills with pressed gas squeezes several times harder, pushing out more resin and shrinking the air bubbles, so its panels have more fibre and less air.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·strc2.3.1</span><span class="ph understand">understand</span>How do weights and densities give a panel’s fibre share and air share, and why does a harder squeeze improve both?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9strc24">
+  <h2 class="sthead"><span class="stno">9strc24</span>How Long the Resin Takes to Fill the Mould</h2>
+  <p data-pid="db670a">Sarah’s workshop makes panels by closing dry cloth in a two-sided mould and pushing resin in at one edge. The resin creeps through the cloth like water through sand, and its front slows as it goes.</p>
+  <p data-pid="60bb21">The rule for flow through a packed bed is a ratio: the speed of the front is in proportion to the pressure drop over the length already filled, times how easily the bed lets fluid through, over how thick the fluid is.</p>
+<div class="eqline c6" data-tex="\text{speed} = \tfrac{k}{\mu} \times \dfrac{\text{pressure drop}}{\text{length filled}}"></div>
+  <p data-pid="e5e7f4">Compare a mould twice as long, at the moment each front has gone the same share of its mould. The long mould’s front has gone twice as far, so the same drop is spread over twice the length and pushes half as fast. Twice the distance at half the speed takes four times as long. Fill-time technique: <b>at a fixed pressure, the time to fill a mould from one edge goes as its length squared, in proportion to the resin’s thickness, and inversely with the pressure and with how easily the cloth lets resin through.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: a mould that fills in 10 minutes">
+\text{twice as long: } 10 \times 2^2 = 40 @@ minutes
+\text{twice the pressure: } 10 \div 2 = 5 @@ 
+\htmlClass{new}{\text{resin half as thick: } 5} @@ warm the resin
+  </pre>
+  <p data-pid="650295">Resin also begins to set after a while, so a long mould is fed from several edges at once. The exact fill time, with its factor of a half, comes from running change backwards at rung 16.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·strc2.4.1</span><span class="ph understand">understand</span>Why does doubling the length of a mould fed from one edge multiply the fill time by more than two, and what else shortens it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9strc25">
+  <h2 class="sthead"><span class="stno">9strc25</span>A Glued Repair on a Shallow Taper</h2>
+  <p data-pid="2e11d8">Claire repairs a hole in an aircraft’s carbon skin, 2 mm thick. She grinds the skin round the hole into a shallow taper and glues in a patch built up to match, so that the pull passes from skin to patch through a long, thin glue line.</p>
+  <p data-pid="0e5520">Per unit width, the skin carries its strength σ times its thickness t. The glue line runs along the taper, of length L, and can carry its shear strength τ times L. From here on, the <i>slope</i> of a taper is its thickness over its length, t/L. For a shallow taper the glue line is very nearly L long; its exact length is 8f’s square root of L² + t².</p>
+  <pre class="lines" data-k="ember" data-label="this page: the skin’s pull against the glue’s grip">
+\tau L \ge \sigma t @@ the glue must hold what the skin carries
+\tfrac{t}{L} \le \tfrac{\tau}{\sigma} @@ divide by σL
+\tfrac{12}{600} = \tfrac{1}{50} @@ hot, wet glue against the skin
+\htmlClass{new}{L = 50 \times 2 = 100 \text{ mm}} @@ each side of the hole
+  </pre>
+  <p data-pid="8f4dc1">Taper technique: <b>a glued taper repair is as strong as the skin when its slope is no steeper than the glue’s shear strength over the skin’s tensile strength; the taper’s length is the thickness over that slope, and the patch spans the hole plus the taper on each side.</b> A hole 30 mm wide needs a patch 30 + 2 × 100 = 230 mm across.</p>
+  <p data-pid="32c1e0">The glue is judged at its weakest, hot and damp, which is why aircraft repairs use slopes near 1 in 50 where a boat’s may use 1 in 12. The small pull straight across the glue line, which grows with the slope, is found with the angles of rung 21.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·strc2.5.1</span><span class="ph understand">understand</span>How is the steepest safe slope of a glued taper repair found, and how does it fix the size of the patch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9strc26">
+  <h2 class="sthead"><span class="stno">9strc26</span>Moves to Watch Out For</h2>
+  <p data-pid="1b59d1">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{short fibres stiffen as much as long}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a small shape number puts the mix well below the along bound (9strc21)
+l_c = \tfrac{\sigma d}{\tau}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the grip builds from each end over half the fibre, giving σd/(2τ) (9strc22)
+l = l_c \Rightarrow \text{full strength}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; at the full-load length a fibre carries on average half its strength (9strc22)
+\text{weight share} = \text{volume share}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; divide each weight by its density before taking shares (9strc23)
+\text{twice the length, twice the time}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the front slows as it goes: twice the length takes four times as long (9strc24)
+\text{a steeper taper is stronger}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a steeper taper shortens the glue line and raises its shear (9strc25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·strc2.6.1</span><span class="ph understand">understand</span>Which move above expects a fibre exactly as long as the full-load length to carry its full strength, and what does it carry on average?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·strc2.7.1</span><span class="tagq">do</span>For a fibre and a glue of your choosing, find both bounds and the shape-number stiffness for short fibres pulled along, and check that it lies between them.</div>
+  <div class="chq"><span class="chid">9·strc2.7.2</span><span class="tagq">make</span>Design a moulding plan that keeps chopped fibres long enough to carry most of their strength, and say which step of the plan breaks them shortest.</div>
+  <div class="chq"><span class="chid">9·strc2.7.3</span><span class="tagq">converse</span>The shape-number formula always lies between the bounds. Decide whether every stiffness between the bounds comes from some shape number, and give a reason.</div>
+  <div class="chq"><span class="chid">9·strc2.7.4</span><span class="tagq">edge</span>Say what the full-load length becomes as the glue’s grip falls toward nothing, and what that means for a fibre that has come loose from its glue.</div>
+  <div class="chq"><span class="chid">9·strc2.7.5</span><span class="tagq">open</span>Say how you would measure the grip between a single fibre and its glue, and what makes such a test hard to trust.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09stat5.html">← 9·stat5 · which picture suits which data?</a><a href="r09concl.html">9·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b5511e">The shape-number formula is the <b>Halpin-Tsai equations</b>, and ξ the <b>shape factor</b> or reinforcement factor. The full-load length is the <b>critical fibre length</b>, and the two-piece average is the <b>Kelly-Tyson</b> treatment, built on the <b>shear-lag</b> picture of the glue dragging the fibre; τ is the <b>interfacial shear strength</b>. Pellets of chopped fibre in plastic make <b>short fibre thermoplastics</b>, and the dough is <b>bulk moulding compound</b>. Footing 3’s air share is the <b>void content</b>, the bag is <b>vacuum bagging</b> and the pressed-gas oven an <b>autoclave</b>. Footing 4 is <b>resin transfer moulding</b> governed by <b>Darcy’s law</b>, with k the <b>permeability</b> and μ the <b>viscosity</b>. Footing 5 is a <b>scarf repair</b>, and the slope is the <b>scarf ratio</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4fad3b">Henry Darcy published his law of flow through sand in 1856, from work on the fountains of Dijon. Harvey Cox set out the shear-lag picture in 1952. Anthony Kelly and W. R. Tyson gave the critical length and its average pull in 1965. John Halpin and Stephen Tsai proposed their equations in 1969, and Halpin and J. L. Kardos reviewed them in 1976.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

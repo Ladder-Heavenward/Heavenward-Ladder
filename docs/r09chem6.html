@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·chem6 · How Does a Mass Spectrometer Weigh a Molecule?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09chem5.html">← 9·chem5 what can a gas’s volume and speed tell you?</a><a href="r09chem7.html">next: 9·chem7 how is crude oil or coal split and judged? →</a></p>
+  <div class="tags"><span class="tag chem">9·chem6 · chemistry</span></div>
+  <h1>How Does a Mass Spectrometer Weigh a Molecule?</h1>
+  <p data-pid="28b991">How does a mass spectrometer weigh a molecule? 5chem43 and 5chem55 used one as a balance that weighs molecules one at a time, and took the machine as a given. No balance pan is that small. The machine gives each molecule a charge, pushes it with a voltage, and times or steers it: a heavy ion is slow, a light one is quick, and the time is a function of the mass over the charge. This page chooses how to put the charge on, turns a flight time into a mass with 8f’s square roots, evens out ions that started a little fast, reads a protein’s mass from a ladder of charges, sorts thousands of peaks into families by what is left after a rescaling, compares two samples by the heights of paired peaks, and separates ions of equal mass by their shape.</p>
+  <p class="gesture" data-pid="33c07b">Every reading is a function run backwards (9d): the machine hands you a time, a frequency or a drift, and you want the mass over the charge that made it. Write the function, check it climbs, and invert it. Where one reading fixes only the ratio, a second reading of the same molecule with a different charge, or a twin with a known extra mass, fixes the rest.</p>
+</header>
+
+<section class="class step" data-step="9chem61">
+  <h2 class="sthead"><span class="stno">9chem61</span>Hard or Soft: Putting the Charge On</h2>
+  <p data-pid="0549c3">Mike has a flask of acetone and two ways to charge it. In the first, a beam of electrons pushed through about 70 volts (7phys2) slams into each molecule and knocks an electron out. So much energy goes in that most molecules fly apart, and the spectrum is a crowd of pieces with a weak peak for the whole molecule. In the second, he lets a gas full of ions that carry a spare hydrogen ion drift through the acetone. A spare hydrogen ion hops onto an acetone molecule, and the spectrum is one strong peak one dalton above the whole molecule’s mass.</p>
+  <p data-pid="a173c5">From here on, a <i>hard</i> way of charging is one that puts in far more energy than a bond can hold, and a <i>soft</i> way is one that puts in barely enough to add or take a charge. From here on, a molecule’s <i>grip</i> on a hydrogen ion is the energy, per mole, that it would take to pull the ion off again. The hop goes from the weaker grip to the stronger, and the difference in grip is energy left in the new ion, ready to break it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: who hands a hydrogen ion to acetone">
+\text{grip, kJ per mole: acetone } 812 @@ the sample
+\text{methane } 544:\ 812 - 544 = 268 @@ hops; much left over, some break
+\text{isobutene } 802:\ 812 - 802 = 10 @@ hops gently: one clean peak
+\htmlClass{new}{\text{ammonia } 854 > 812} @@ no hop: ammonia keeps it
+  </pre>
+  <p data-pid="790da7">Charging technique: <b>choose hard charging when the pieces are wanted, as a fingerprint to look up, and soft charging when the whole molecule’s mass is wanted; a hydrogen ion hops from a gas ion to the sample only when the sample’s grip is stronger, and the smaller the difference in grip, the fewer molecules break.</b> A gas with a grip just below the sample’s gives a clean peak one dalton high; a gas with a grip above it passes over the sample, so it picks out only the strongest grippers in a mixture.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>way of charging</th><th>what gives the charge</th><th>hard or soft</th></tr>
+    <tr><th>electron beam</th><td>an electron knocked out</td><td>hard</td></tr>
+    <tr><th>ion gas, by a spray at open air</th><td>a hydrogen ion hops on</td><td>soft</td></tr>
+    <tr><th>slow electrons</th><td>an electron caught, by molecules that hold halogens</td><td>soft, negative ions</td></tr>
+    <tr><th>fast atoms on a liquid film</th><td>a hydrogen ion knocked loose with the molecule</td><td>soft</td></tr>
+    <tr><th>a strong field at a sharp tip</th><td>an electron pulled out</td><td>very soft</td></tr>
+    <tr><th>a hot metal strip</th><td>an electron handed to the metal</td><td>for single atoms</td></tr>
+    <tr><th>a spark</th><td>everything torn to atoms</td><td>hardest</td></tr>
+  </table></div>
+  <p data-pid="0f8327">On a hot metal strip an atom leaves as an ion when the metal grips electrons more strongly than the atom does, and the share that leaves charged rises very steeply with that difference over the temperature. That steep rise is an exponential, and rung 17 carries it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·chem6.1.1</span><span class="ph understand">understand</span>When is hard charging the better choice and when is soft, and what decides whether a hydrogen ion hops from a gas ion to the sample?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9chem62">
+  <h2 class="sthead"><span class="stno">9chem62</span>A Flight Time Is a Square Root</h2>
+  <p data-pid="0cb114">Randy’s machine pushes every ion through 20,000 volts and lets it coast down an empty tube one metre long. 7phys2 says a voltage is energy per charge, and 7chem3 says a mole of single charges is 96,500 coulombs. So a mole of ions that each carry one charge picks up 96,500 times 20,000 joules, whatever they weigh.</p>
+  <p data-pid="402fb1">A given from physics, which 14·phys sets out: a body of mass m moving at speed v has energy of motion one half of m times v squared. Put all the energy into motion and solve for the speed with 8f’s square root.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a mole of ions of 1000 g, one charge each">
+E = 96\,500 \times 20\,000 \approx 1.93 \times 10^{9}\ \text{J} @@ charge times voltage (7phys2)
+\tfrac12 \times 1\ \text{kg} \times v^2 = 1.93 \times 10^{9} @@ all of it becomes motion
+v = \sqrt{3.86 \times 10^{9}} \approx 62\,000\ \text{m/s} @@ square root (8f)
+\htmlClass{new}{t = \tfrac{1\ \text{m}}{62\,000\ \text{m/s}} \approx 16\ \mu\text{s}} @@ time down the tube
+  </pre>
+  <p data-pid="b5280f">Do it for any mass m and any number of charges z. The energy is z times the push, the speed is the square root of twice that over m, and the time is the length over the speed. So the time is a constant times the square root of m over z, and nothing else about the ion matters.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the time for any ion">
+v = \sqrt{2zV/m} @@ z charges, voltage V
+\htmlClass{new}{t = L\sqrt{\tfrac{m}{2zV}} = a\sqrt{m/z}} @@ a fixed by the machine
+  </pre>
+  <p data-pid="dfb98c">Flight-time technique: <b>ions given the same push per charge reach a detector at times proportional to the square root of their mass over charge; time one ion of known mass to find the constant, then for every other ion, mass over charge is the time over the constant, squared.</b> An ion four times as heavy takes twice as long, 32 microseconds here. The function from m/z to time climbs, so 9d runs it backwards without a doubt about which mass made which time.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·chem6.2.1</span><span class="ph understand">understand</span>Why does the flight time depend only on mass over charge, and how is one ion of known mass used to read all the others?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9chem63">
+  <h2 class="sthead"><span class="stno">9chem63</span>A Mirror That Evens the Arrivals, and the Other Balances</h2>
+  <p data-pid="d1a0b3">Randy’s ions do not all start alike. Some are a little faster than the rest, so ions of one mass arrive spread out in time, and two near masses blur into one peak. He puts an ion mirror at the end of the tube: a field that pushes back, so each ion slows, stops, turns and comes back down a second tube to the detector.</p>
+  <p data-pid="582618">In the mirror the push back is steady, so each ion loses speed at a steady rate, as 9phys3’s ball gained it. The time to stop is its speed over that rate, and it takes as long again to come back out. So a faster ion spends longer in the mirror, while it spends less time in the tubes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: time for an ion of speed v">
+\text{tubes: } \tfrac{L}{v} @@ shrinks as v grows
+\text{mirror: } \tfrac{2v}{k} @@ grows as v grows (9phys3)
+\htmlClass{new}{t = \tfrac{L}{v} + \tfrac{2v}{k}} @@ set k so the two changes cancel
+  </pre>
+  <p data-pid="e0cbb4">Mirror technique: <b>a field that turns ions back keeps the faster ones longer, since they go deeper before they stop, and the slower ones shorter; a mirror set to the right strength makes ions of one mass but slightly different speeds arrive together.</b> Waiting a moment before the push, so the ions spread out first and the slow ones can be pushed harder, does the same job at the start of the flight.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>balance</th><th>what it reads</th><th>where the ladder takes it</th></tr>
+    <tr><th>flight tube</th><td>time, as the square root of m/z</td><td>this page</td></tr>
+    <tr><th>orbit trap</th><td>how often an ion swings round a central rod, which falls as m/z grows</td><td>rung 24</td></tr>
+    <tr><th>four-rod filter</th><td>only one m/z passes a stable path between rods with an alternating voltage</td><td>rung 24</td></tr>
+    <tr><th>ion trap</th><td>ions held by such a voltage and spilled out one m/z at a time</td><td>rung 24</td></tr>
+    <tr><th>crossed fields</th><td>only one speed goes straight through</td><td>with magnets, later</td></tr>
+    <tr><th>two balances in a row</th><td>pick one ion, break it in gas, weigh the pieces (5chem43)</td><td>this page</td></tr>
+  </table></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·chem6.3.1</span><span class="ph understand">understand</span>Why does a mirror that turns ions back make ions of one mass but different speeds arrive together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9chem64">
+  <h2 class="sthead"><span class="stno">9chem64</span>A Ladder of Charges Gives the Whole Mass</h2>
+  <p data-pid="84abd5">Claire sprays a protein solution from a fine needle held at a high voltage. The liquid at the tip is drawn into a sharp cone and throws off tiny charged drops; as each drop dries, its charge crowds onto the protein, and each protein leaves carrying many extra hydrogen ions, some with 9, some 10, some 11. The spectrum is a row of peaks, each at a different m/z, all from one protein.</p>
+  <p data-pid="013688">Each extra hydrogen ion adds one dalton (5chem4) and one charge. A protein of mass M carrying n of them sits at m/z equal to M plus n, over n. Two neighbouring peaks differ by one charge, and the one at higher m/z has fewer. Claire’s two tallest neighbours are at 1701 and 1546.45.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two neighbours, two unknowns">
+1701\,n = M + n @@ n charges
+1546.45\,(n+1) = M + n + 1 @@ one more charge
+1701n - 1546.45(n+1) = -1 @@ take the first from the second
+154.55\,n = 1545.45 \Rightarrow n = 10 @@ 
+\htmlClass{new}{M = 10 \times 1700 = 17\,000\ \text{Da}} @@ from the first line
+  </pre>
+  <p data-pid="7f0a23">Charge-ladder technique: <b>for two neighbouring peaks of one molecule, at p₁ above p₂, the charge of the higher is n = (p₂ − 1)/(p₁ − p₂) rounded to a whole number, and the mass is n(p₁ − 1); do it for every neighbouring pair of the ladder and take the mean of the masses.</b> The rounding is a check: if n comes out far from whole, the two peaks are not neighbours from one molecule.</p>
+<div class="eqline c6" data-tex="n = \tfrac{p_2 - 1}{p_1 - p_2}, \quad M = n(p_1 - 1)"></div>
+  <p data-pid="3d8f4c">Each pair gives the mass again, with its own small error, so the mean of the pairs (5·stat) is surer than any one. A small molecule carries one charge and sits at its own mass plus one; that peak, the whole molecule with its charge, is what soft charging was chosen to keep.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·chem6.4.1</span><span class="ph understand">understand</span>How do two neighbouring peaks of one charged molecule give both its charge and its mass, and why is it better to use the whole ladder?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9chem65">
+  <h2 class="sthead"><span class="stno">9chem65</span>Rescale, Then Sort by What Is Left</h2>
+  <p data-pid="da2ff2">Jean has a spectrum of crude oil from a balance fine enough to read four decimal places, and it holds thousands of peaks. Oil is made of families: within a family each molecule has one more CH₂ than the last. On 5chem4’s whole numbers CH₂ weighs 14; on the fine scale, with carbon exactly 12 and hydrogen 1.007825, it weighs 14.01565.</p>
+  <p data-pid="bf78b3">From here on, a peak’s <i>family mass</i> is its mass times 14 over 14.01565, so that CH₂ weighs exactly 14, and its <i>leftover</i> is its family mass less the nearest whole number (5h). Adding CH₂ then adds exactly 14 to the family mass and nothing to the leftover.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three families, each two members">
+\text{C}_{10}\text{H}_{22}: 142.1721 \to 142.0134 @@ leftover +0.0134
+\text{C}_{11}\text{H}_{24}: 156.1878 \to 156.0134 @@ leftover +0.0134
+\text{C}_{10}\text{H}_{20}: 140.1565 \to 140.0000 @@ leftover 0
+\text{C}_{11}\text{H}_{22}: 154.1721 \to 154.0000 @@ leftover 0
+\text{C}_{7}\text{H}_{8}: 92.0626 \to 91.9598 @@ leftover −0.0402
+\htmlClass{new}{\text{C}_{8}\text{H}_{10}: 106.0782 \to 105.9598} @@ leftover −0.0402
+  </pre>
+  <p data-pid="87d362">Leftover technique: <b>multiply every mass by 14 over the fine mass of CH₂; molecules that differ only by CH₂ units then share one leftover, so sorting the peaks by leftover sorts them into families, and within a family the whole part counts the CH₂ units.</b> Each pair of hydrogens taken away, by a ring or a double bond, moves the leftover by the same step, so the families line up in order of how many rings and double bonds they hold.</p>
+  <p data-pid="dea3ca">Jean draws the plane of 9e1 with the whole part across and the leftover up. Each family is a row of dots at one height, and the thousands of peaks become a few dozen rows. The fine masses here are each molecule’s mass with the most common atom of every element, 12 for carbon and not 5chem12’s mixed mean.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·chem6.5.1</span><span class="ph understand">understand</span>Why does multiplying every mass by one factor sort a mixture into families, and what does the whole part tell you within a family?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9chem66">
+  <h2 class="sthead"><span class="stno">9chem66</span>Twins of Known Extra Mass Compare Two Samples</h2>
+  <p data-pid="f6f296">Sarah wants to know which proteins rise when cells are starved. She grows one dish of cells on food whose lysine has six heavy carbons of 13 daltons, and a second dish on ordinary food, starves the heavy dish, and mixes equal numbers of cells. Every protein piece that ends in lysine now comes as twins six daltons apart, three apart in m/z at two charges, and the twins behave alike in every other way (5chem12).</p>
+  <p data-pid="f9e4de">From here on, a <i>twin pair</i> is two peaks of one molecule that differ only by heavy atoms put in on purpose. The height of a peak goes with how many ions made it, so the ratio of the twins’ heights is the ratio of the amounts in the two dishes (5j).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one piece, heavy against light">
+\text{heavy } 600,\ \text{light } 300 @@ heights at two charges, 3 apart
+\htmlClass{new}{600 : 300 = 2 : 1} @@ twice as much after starving
+  </pre>
+  <p data-pid="70b539">Twin technique: <b>label one sample with heavy atoms and leave the other light, mix in a known ratio, and read each molecule’s amount ratio from the heights of its twin peaks; a label that is not perfectly pure shifts part of each height into its neighbour’s channel, so take the known spill out before taking the ratio.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: tags that spill five percent">
+\text{read: } A = 95,\ B = 55 @@ A spills 5% into B
+x = 95 \div 0.95 = 100 @@ A’s true amount
+y = 55 - 0.05 \times 100 = 50 @@ B less A’s spill
+\htmlClass{new}{100 : 50 = 2 : 1,\ \text{not } 95 : 55} @@ the spill hid a factor
+  </pre>
+  <p data-pid="62f50e">Other labels weigh the same on every sample and break, in the second balance of footing 3, into small pieces of different masses, one for each sample; the pieces’ heights are compared the same way. Setting the balance to watch only one mass, or one ion and one of its pieces, and comparing with a heavy twin added in a known amount, turns the ratio into an amount.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·chem6.6.1</span><span class="ph understand">understand</span>How does a pair of peaks that differ only by heavy atoms compare two samples, and why must a known spill between channels be taken out first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9chem67">
+  <h2 class="sthead"><span class="stno">9chem67</span>Same Mass, Different Shape</h2>
+  <p data-pid="231b91">Terry has a protein that can be folded tight or opened out, with the same mass and the same charge either way, so footing 2’s tube cannot tell them apart. He lets the ions drift through a tube of still gas pulled by a steady field. A gate of fine wires opens for an instant and lets a puff of ions in; the field pulls them, the gas bumps them back, and each kind settles to a steady drift speed.</p>
+  <p data-pid="dfb4b1">From here on, an ion’s <i>pull ratio</i> is its drift speed over the field. The opened-out ion meets more gas, so it drifts slower and arrives later: Terry’s folded ions arrive at 10 milliseconds and the opened ones at 14.</p>
+  <pre class="lines" data-k="ember" data-label="this page: drift through a gas">
+v = K \cdot E,\quad t = L / v @@ pull ratio K, field E
+\tfrac{t_{\text{open}}}{t_{\text{tight}}} = \tfrac{14}{10} = 1.4 @@ same charge, same gas
+\htmlClass{new}{\text{target: about } 1.4 \text{ times as big}} @@ for a heavy ion in a light gas
+  </pre>
+  <p data-pid="6fd9a3">Drift technique: <b>time ions through a gas in a steady field; for ions of the same charge in the same gas, drift time grows with the target an ion offers to the gas, so ions of equal mass but different shape arrive apart; to compare runs, scale the pull ratio to one temperature and pressure, as 9chem4 held the rest.</b> How the target, the masses and the gas’s own motion combine in one formula needs the mean free path of rung 15.</p>
+  <p data-pid="fdbc38">Gas packed more tightly bumps more, so the pull ratio falls as pressure rises and rises with temperature. Another kind of drift cell swaps the field between strong and weak many times a second and lets through only the ions whose pull ratio changes in one way with the strength, a filter rather than a stopwatch.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·chem6.7.1</span><span class="ph understand">understand</span>How does a drift through gas separate ions of equal mass and charge, and why must the pull ratio be scaled before two runs are compared?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9chem68">
+  <h2 class="sthead"><span class="stno">9chem68</span>Moves to Watch Out For</h2>
+  <p data-pid="b2367b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{use the hardest charging, so every ion shows}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; hard charging breaks the molecule, and the whole-molecule peak may vanish (9chem61)
+\text{twice the time, so twice the mass}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; time goes as the square root of m/z, so twice the time is four times the m/z (9chem62)
+\text{faster ions spend less time in the mirror}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a faster ion goes deeper before it stops and spends longer turning (9chem63)
+M = p \times n \text{ for each peak}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each peak also carries n hydrogen ions: M = n(p − 1) (9chem64)
+\text{read the twins’ heights as they stand}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a label that spills into its neighbour must be taken out first (9chem66)
+\text{same m/z, so same drift time}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; drift time follows the target the ion offers the gas, not its mass alone (9chem67)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·chem6.8.1</span><span class="ph understand">understand</span>Which move above treats a flight time as if it grew in step with mass, and what does the true function say instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·chem6.9.1</span><span class="tagq">do</span>Given the flight times of two ions of known mass over charge, decide whether the flight function also has a small fixed delay added, and find both the constant and the delay.</div>
+  <div class="chq"><span class="chid">9·chem6.9.2</span><span class="tagq">make</span>Make up a molecule and a ladder of four charge states for it, give the peaks to a friend, and check that the charge-ladder technique gets back your mass from every neighbouring pair.</div>
+  <div class="chq"><span class="chid">9·chem6.9.3</span><span class="tagq">converse</span>Molecules that differ only by CH₂ units share a leftover after rescaling. Decide whether two molecules that share a leftover must differ only by CH₂ units, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">9·chem6.9.4</span><span class="tagq">edge</span>Say what happens to the charge-ladder technique when two neighbouring peaks come from molecules of two different masses, and what sign in the arithmetic warns you.</div>
+  <div class="chq"><span class="chid">9·chem6.9.5</span><span class="tagq">open</span>A drift time gives the target an ion offers to a gas. Say what you would need to know, beyond the drift time, to decide the actual shape of a folded protein, and whether any number of drift readings could settle it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09chem5.html">← 9·chem5 · what can a gas’s volume and speed tell you?</a><a href="r09chem7.html">9·chem7 · how is crude oil or coal split and judged? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="5cdcf3">The machine is a <b>mass spectrometer</b>, and its readings are a <b>mass spectrum</b> in <b>m/z</b>; the whole molecule with its charge is the <b>molecular ion</b>, and the peak one dalton up is the <b>protonated molecule</b>, written [M+H]⁺. Hard charging by an electron beam is <b>electron ionization</b>; soft charging by a reagent gas is <b>chemical ionization</b>, at open air <b>atmospheric-pressure chemical ionization</b>, and the grip is <b>proton affinity</b>. The other ways in footing 1’s table are <b>electron capture ionization</b>, <b>fast atom bombardment</b>, <b>field desorption</b>, <b>thermal ionization</b> (whose steep law is the <b>Saha-Langmuir equation</b>) and <b>spark ionization</b>; a heated spray is <b>thermospray</b>. The flight tube is <b>time-of-flight mass spectrometry</b>; the mirror is a <b>reflectron</b>, and waiting before the push is <b>delayed extraction</b>. The orbit trap is the <b>Orbitrap</b>, the four-rod filter a <b>quadrupole mass analyzer</b>, the ion traps the <b>quadrupole ion trap</b> and <b>linear ion trap</b>, crossed fields a <b>Wien filter</b>, and two balances in a row <b>tandem mass spectrometry</b>, as in a <b>triple quadrupole mass spectrometer</b> or a <b>hybrid mass spectrometer</b>. The needle spray is <b>electrospray ionization</b>, its cone the <b>Taylor cone</b>, and weighing proteins this way <b>protein mass spectrometry</b>. The family mass is the <b>Kendrick mass</b>, the leftover the <b>Kendrick mass defect</b>, the fine masses <b>monoisotopic masses</b>, and the study of oil this way <b>petroleomics</b>; the hump of molecules that will not separate by older means is the <b>unresolved complex mixture</b>. The heavy food is <b>stable isotope labeling by amino acids in cell culture</b> (SILAC); labels of one weight that break into reporter pieces are <b>isobaric labeling</b>, as in the <b>tandem mass tag</b> and <b>iTRAQ</b>; comparing without labels is <b>label-free quantification</b>; watching one mass is <b>selected ion monitoring</b>, one ion and one piece <b>selected reaction monitoring</b>; the field as a whole is <b>quantitative proteomics</b>. The drift is <b>ion mobility spectrometry</b>, the pull ratio the <b>electrical mobility</b> (scaled, the <b>reduced mobility</b>), the target the <b>collision cross section</b>, the wire gate a <b>Bradbury-Nielsen shutter</b>, and the swapping field <b>high-field asymmetric waveform ion mobility spectrometry</b> (FAIMS).</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a20ad4">J. J. Thomson weighed charged atoms in crossed fields from 1912, and Francis Aston built the first mass spectrograph in 1919. William Stephens proposed timing the flight in 1946, and William Wiley and Ian McLaren improved it in 1955; Boris Mamyrin built the reflectron in 1973. Wolfgang Paul described the four-rod filter and the trap in 1953; Alexander Makarov built the Orbitrap around 2000. Burnaby Munson and Frank Field introduced chemical ionization in 1966. John Fenn showed in 1989 that electrospray weighs whole proteins, and Koichi Tanaka gave large molecules a soft charge by laser; they shared a Nobel Prize in 2002. Geoffrey Taylor described the cone in 1964. Edward Kendrick proposed his mass scale in 1963. Matthias Mann’s group introduced SILAC in 2002, and iTRAQ and tandem mass tags appeared in 2003 and 2004. Bradbury and Nielsen described their wire gate in 1936.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

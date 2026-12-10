@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·stat5 · Which Picture Suits Which Data?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09stat4.html">← 9·stat4 how do you boil many readings down to one score?</a><a href="r09strc2.html">next: 9·strc2 how stiff is a mix of fibres and glue? →</a></p>
+  <div class="tags"><span class="tag stat">9·stat5 · statistics</span></div>
+  <h1>Which Picture Suits Which Data?</h1>
+  <p data-pid="3c08f9">Which picture suits which data? 9stat drew one list as a histogram, a running total, a pie and a stemplot. Real data come in other shapes: parts inside parts, a table counted by two questions, five scores for every case, members who belong to several groups at once, a year that repeats, a queue that fills and empties. Every chart turns numbers into lengths, areas, positions or colours, and each turning suits some data and hides something in others. This page first fixes the table a chart is drawn from, then meets the drawing for parts, for a two-way table, for many scores, for many groups, for a season, for a flow of work, and for a hospital ward, and says for each what it shows and what it hides.</p>
+  <p class="gesture" data-pid="c38d35">Ask two questions of the data before drawing: what is one row, and what must add up to what. Parts of a whole want areas that add to the whole; a two-way table wants areas cut two ways; many scores want one axis each; a season wants the months pulled apart; a queue wants two running totals. Then ask what the drawing changes when nothing in the data changes: an order of axes, a choice of scale. A drawing that changes on its own is read with care.</p>
+</header>
+
+<section class="class step" data-step="9stat51">
+  <h2 class="sthead"><span class="stno">9stat51</span>Wide Tables and Narrow Tables</h2>
+  <p data-pid="34d381">Jean weighs her cats Serena and Murphy and her dogs Gomez and Finn on the first of each month. She writes one row per animal and one column per month: three months, four rows, twelve weights.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>animal</th><th>March</th><th>April</th><th>May</th></tr>
+    <tr><th>Serena</th><td>4.1</td><td>4.2</td><td>4.0</td></tr>
+    <tr><th>Murphy</th><td>5.3</td><td>5.5</td><td>5.6</td></tr>
+    <tr><th>Gomez</th><td>30.2</td><td>30.0</td><td>29.5</td></tr>
+    <tr><th>Finn</th><td>12.4</td><td>12.8</td><td>13.1</td></tr>
+  </table></div>
+  <p data-pid="f97b6c">Her vet wants the same weights as one row per weighing: who, which month, and the weight. Twelve rows, three columns. From here on, a <i>key column</i> is a column that says whose reading a row holds and which reading it is; the one column left holds the readings themselves.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>animal</th><th>month</th><th>kilograms</th></tr>
+    <tr><td>Serena</td><td>March</td><td>4.1</td></tr>
+    <tr><td>Serena</td><td>April</td><td>4.2</td></tr>
+    <tr><td>Serena</td><td>May</td><td>4.0</td></tr>
+    <tr><td>Murphy</td><td>March</td><td>5.3</td></tr>
+    <tr><td>⋮</td><td>⋮</td><td>⋮</td></tr>
+  </table></div>
+  <p data-pid="682ca6">Reshape technique: <b>a wide table has one row per subject and one column per measurement; a narrow table has one row per reading, with key columns naming the subject and the measurement and one column of values. Each rebuilds the other with no reading lost, and the narrow table has one row for every filled cell of the wide one.</b></p>
+  <p data-pid="e254fb">A line for each animal across the months reads the narrow table: each row is a point, and the animal column picks the line. A scatter of March against May, as 8stat4 paired two lists, reads the wide table: each row is already a pair. So the first question before any chart is which form it draws from.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat5.1.1</span><span class="ph understand">understand</span>What is the difference between a wide table and a narrow one, and how do you decide which form a chart needs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9stat52">
+  <h2 class="sthead"><span class="stno">9stat52</span>Parts Inside Parts, as Areas</h2>
+  <p data-pid="7b98ba">Claire’s household spent 24,000 in a year: housing 9,600, food 4,800, transport 3,600 and other things 6,000. Of the food, 3,600 went on groceries and 1,200 on eating out. She wants one picture that shows both the parts and the parts of a part.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a rectangle of 10 by 6 squares, 400 each">
+\tfrac{9600}{400} = 24 \text{ squares: } 4 \times 6 @@ housing, a strip
+\tfrac{6000}{400} = 15,\ \ \tfrac{4800}{400} = 12 @@ other, food
+\tfrac{3600}{400} = 9 \text{ squares} @@ transport
+\htmlClass{new}{12 = 9 + 3} @@ food cut again: groceries, eating out
+  </pre>
+  <p data-pid="8ba792">From here on, a <i>nested rectangle chart</i> is a rectangle for the whole, cut into rectangles whose areas are in proportion to the parts, each cut again for its own parts. Nested-rectangle technique: <b>cut the whole rectangle into strips with areas in proportion to the parts, cut each strip again across for its parts, and so on; at every level the pieces add to the piece they sit in, so a missing amount shows as an empty patch.</b></p>
+  <p data-pid="c35bb3">Areas show nesting at a glance but compare less exactly than lengths: two bars side by side are easier to rank than two rectangles of different shapes. So a nested chart answers “what is inside what”, and a bar chart answers “which is bigger”.</p>
+  <p data-pid="c3ec64">Over several years the same parts can be stacked as bands, one above another, each as thick as its part that year, with the top edge the total. Only the lowest band sits on a flat edge; every band above rides on the wobbles of those below, so it is read by its thickness, not its height. Parts that flow from one group to another are 5·math2’s flow bands, and they may be bent round a ring; at every join the widths out still add to the width in.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat5.2.1</span><span class="ph understand">understand</span>How does a chart of nested rectangles show parts inside parts, and what does it show less well than a bar chart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9stat53">
+  <h2 class="sthead"><span class="stno">9stat53</span>A Two-Way Table as Tiles, and Three Shares on a Triangle</h2>
+  <p data-pid="5e2924">Terry asks 200 people how they get to work. 120 are under forty: 36 cycle, 48 take the bus, 36 drive. 80 are forty or over: 8 cycle, 24 take the bus, 48 drive. That is a two-way table, 4stat3’s counting by two questions at once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: columns by age, tiles by travel">
+\text{widths: } \tfrac{120}{200} = 0.6,\ \ \tfrac{80}{200} = 0.4 @@ one column per age group
+\text{under forty: } 0.3,\ 0.4,\ 0.3 @@ heights inside the column
+\text{forty and over: } 0.1,\ 0.3,\ 0.6 @@ 
+\htmlClass{new}{0.4 \times 0.6 = 0.24 = \tfrac{48}{200}} @@ a tile’s area is its cell’s share
+  </pre>
+  <p data-pid="f82a2c">Tile technique: <b>cut a square into columns as wide as each group’s share, then cut each column into tiles as tall as the shares inside that group; each tile’s area is its cell’s share of the whole, and where the cuts fail to line up across the columns, the answer to one question changes with the answer to the other.</b> Here the cuts do not line up: older people drive more.</p>
+  <p data-pid="83eed4">Soil is sand, silt and clay, three shares that add to one. Once two are known the third is fixed, so a soil is a point on a flat triangle: each corner is all of one part, the side opposite a corner is none of that part, and the middle is a third of each.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>drawing</th><th>data it suits</th><th>what carries the number</th></tr>
+    <tr><th>shaded grid</th><td>a grid of numbers</td><td>the shade of each cell</td></tr>
+    <tr><th>scatter of discs</th><td>three measures per case</td><td>two positions and a disc’s area</td></tr>
+    <tr><th>back-to-back age bars</th><td>counts by age for two groups</td><td>bar lengths, one group each side</td></tr>
+    <tr><th>mirrored smooth outline</th><td>the shape of a list</td><td>a smoothed histogram, mirrored</td></tr>
+    <tr><th>widening forecast bands</th><td>a forecast</td><td>bands that widen with time ahead</td></tr>
+    <tr><th>scatter grid</th><td>many columns</td><td>one scatter for every pair</td></tr>
+  </table></div>
+  <p data-pid="279888">How a histogram is smoothed into a mirrored outline waits for rung 15, and how wide each forecast band should be waits for 32·stat2’s series that remember yesterday.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat5.3.1</span><span class="ph understand">understand</span>How does a chart of tiles show a two-way table, and what does it mean when the cuts in neighbouring columns fail to line up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9stat54">
+  <h2 class="sthead"><span class="stno">9stat54</span>Many Scores per Case: Spokes, and What Their Order Hides</h2>
+  <p data-pid="3fd60e">Mike scores two bikes out of ten on speed, comfort, price and lightness. Bike A scores 8, 2, 8, 2; bike B scores 5, 5, 5, 5. He draws four spokes at right angles from a centre, marks each score on its spoke, and joins the marks into a four-sided shape.</p>
+  <p data-pid="a6e93b">With spokes at right angles the shape is four right triangles, each with two neighbouring scores as its short sides, so its area is half the sum of the products of neighbours.</p>
+  <pre class="lines" data-k="ember" data-label="this page: bike A, two orders of the same spokes">
+\tfrac12(8{\cdot}2 + 2{\cdot}8 + 8{\cdot}2 + 2{\cdot}8) = 32 @@ speed, comfort, price, lightness
+\tfrac12(8{\cdot}8 + 8{\cdot}2 + 2{\cdot}2 + 2{\cdot}8) = 50 @@ speed, price, comfort, lightness
+\htmlClass{new}{\tfrac12(4 \times 25) = 50} @@ bike B, in any order
+  </pre>
+  <p data-pid="2121e6">Spoke technique: <b>a spoke drawing puts each measure on its own spoke and joins the marks; its shape and area depend on the order of the spokes and the scale of each, not only on the scores, so fix one order and one scale for every case and compare spoke by spoke, never by area.</b> In one order bike A looks worse than B; in the other they tie.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>drawing</th><th>how it shows many measures</th><th>what it hides</th></tr>
+    <tr><th>parallel axes</th><td>one upright axis per measure, a broken line per case</td><td>only neighbouring axes are easy to compare</td></tr>
+    <tr><th>faces</th><td>each measure moves one feature of a cartoon face</td><td>the eye weighs some features more</td></tr>
+    <tr><th>a line per subject</th><td>each subject’s readings over time</td><td>a crowd of lines tangles</td></tr>
+    <tr><th>stacked small curves</th><td>one small histogram per group, overlapping</td><td>tops of the back curves are hidden</td></tr>
+    <tr><th>folded bands</th><td>a long line cut into bands of shade</td><td>the reader must unfold it</td></tr>
+  </table></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat5.4.1</span><span class="ph understand">understand</span>Why can the same scores give a spoke drawing two different areas, and how should cases be compared on such a drawing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9stat55">
+  <h2 class="sthead"><span class="stno">9stat55</span>Many Groups: A Column of Dots for Every Overlap</h2>
+  <p data-pid="eac978">Sarah’s sports club has 60 members, and each signs up for any of running, swimming, cycling and climbing. Two groups overlap in a drawing of two circles, as 2stat3 drew; three still fit. Four circles cannot be drawn so that every mix of in and out gets its own region.</p>
+  <p data-pid="11d87e">Each member is in or out of each group, so with four groups there are 2 × 2 × 2 × 2 = 16 mixes, one of them “in none”. From here on, an <i>overlap column</i> is one column of four dots, one row per group, filled where the mix is in that group and empty where it is out, with a bar above for how many members have exactly that mix.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>mix (run, swim, cycle, climb)</th><th>members</th></tr>
+    <tr><th>● ○ ○ ○</th><td>14</td></tr>
+    <tr><th>○ ● ○ ○</th><td>9</td></tr>
+    <tr><th>● ● ○ ○</th><td>8</td></tr>
+    <tr><th>● ○ ● ○</th><td>7</td></tr>
+    <tr><th>○ ○ ● ○</th><td>6</td></tr>
+    <tr><th>● ● ● ○</th><td>5</td></tr>
+    <tr><th>○ ○ ○ ●</th><td>4</td></tr>
+    <tr><th>○ ● ○ ●</th><td>3</td></tr>
+    <tr><th>● ○ ○ ●</th><td>2</td></tr>
+    <tr><th>● ● ● ●</th><td>1</td></tr>
+    <tr><th>○ ○ ○ ○</th><td>1</td></tr>
+  </table></div>
+  <p data-pid="db832c">Overlap-column technique: <b>for many groups, draw one overlap column for each mix that occurs, sorted by its count; the counts add to the members, and a group’s size is the sum of the counts in every column where its dot is filled.</b> Running has 14 + 8 + 7 + 5 + 2 + 1 = 37 members. Mixes that never occur take no room, which is why the drawing stays readable with many groups.</p>
+<div class="eqline c6" data-tex="|\text{run}| = 14 + 8 + 7 + 5 + 2 + 1 = 37"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat5.5.1</span><span class="ph understand">understand</span>Why do overlapping circles fail for many groups, and how does a column of dots with a bar show every mix and every group’s size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9stat56">
+  <h2 class="sthead"><span class="stno">9stat56</span>A Season, Month by Month</h2>
+  <p data-pid="bcdff7">Randy’s ice cream stall has three years of monthly sales, 36 numbers. Drawn as one line, they make a wave every year, and it is hard to tell whether July is growing or the whole wave is just tall.</p>
+  <p data-pid="ccde5e">He rewrites the sales as a narrow table with key columns year and month (footing 1), then pulls the months apart: twelve small panels side by side, January to December, each holding that month’s three sales in year order, with a flat line at their mean (5stat1).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>month</th><th>year 1</th><th>year 2</th><th>year 3</th><th>mean</th></tr>
+    <tr><th>January</th><td>20</td><td>22</td><td>24</td><td>22</td></tr>
+    <tr><th>April</th><td>45</td><td>46</td><td>44</td><td>45</td></tr>
+    <tr><th>July</th><td>80</td><td>84</td><td>94</td><td>86</td></tr>
+    <tr><th>October</th><td>40</td><td>38</td><td>36</td><td>38</td></tr>
+  </table></div>
+  <p data-pid="2dfff5">Month-panel technique: <b>to see a season, split the series into one short series per month, set them side by side in month order, and draw each one’s mean; the mean lines trace the seasonal shape, and the slope inside each panel shows whether that month is changing from year to year.</b> July climbs, October falls, April holds: a single line of 36 points shows none of this clearly.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat5.6.1</span><span class="ph understand">understand</span>How does splitting a monthly series into one panel per month show both the season and the change within each month?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9stat57">
+  <h2 class="sthead"><span class="stno">9stat57</span>Arrivals and Departures as Two Running Totals</h2>
+  <p data-pid="496127">Evita’s bike repair shop logs the bikes that come in and the bikes that go out each day. She keeps 9stat3’s running total of each: bikes arrived so far, and bikes gone so far.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>day</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+    <tr><th>arrived so far</th><td>3</td><td>5</td><td>9</td><td>10</td><td>13</td><td>15</td></tr>
+    <tr><th>gone so far</th><td>1</td><td>4</td><td>6</td><td>9</td><td>11</td><td>15</td></tr>
+    <tr><th>in the shop</th><td>2</td><td>1</td><td>3</td><td>1</td><td>2</td><td>0</td></tr>
+  </table></div>
+  <p data-pid="54e2ce">Drawn against the days, the two running totals never cross: nothing leaves before it comes. The fifth bike came in on day 2, and the gone total first reached 5 on day 3, so if bikes leave in the order they came, the fifth stayed one day.</p>
+  <p data-pid="f75896">Two-totals technique: <b>draw the running totals of arrivals and of departures on one graph against time; the up-and-down gap at a time is the number inside, and the sideways gap at a count is how long that item stayed, when items leave in the order they came.</b> A gap that widens up and down is work piling up, and a gap that widens sideways is waiting getting longer.</p>
+  <p data-pid="7dc55a">With more stages (waiting, being fixed, ready to collect) each stage gets its own running total, stacked; the thickness of each band at a time is how many items sit in that stage.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat5.7.1</span><span class="ph understand">understand</span>What does the up-and-down gap between running totals of arrivals and departures count, and what does the sideways gap measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9stat58">
+  <h2 class="sthead"><span class="stno">9stat58</span>A Hospital Ward on One Dot</h2>
+  <p data-pid="9a43c7">Joy manages a ward of 20 beds. In a year of 365 days it took 1,460 patients, who used 5,840 bed-days between them. Two numbers describe it: the mean stay, and the empty bed-days per patient between one leaving and the next arriving.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one ward, one year">
+\text{stay} = \tfrac{5840}{1460} = 4 \text{ days} @@ bed-days used per patient
+20 \times 365 - 5840 = 1460 @@ bed-days left empty
+\text{gap} = \tfrac{1460}{1460} = 1 \text{ day} @@ empty days per patient
+\text{full share} = \tfrac{4}{4 + 1} = 0.8 @@ beds in use
+\htmlClass{new}{\tfrac{365}{4 + 1} = 73} @@ patients per bed per year
+  </pre>
+  <p data-pid="888f0d">Plot the gap across and the stay up: the ward is the dot at 1 across, 4 up. Every ward with full share 0.8 has stay four times its gap, so all such wards lie on one line through the zero point, step 4 (9e’s same ratio). Every ward with 73 patients per bed has stay plus gap equal to 5, a line falling one for one that meets both axes at 5 (9e’s two points, one line).</p>
+  <p data-pid="7b4b06">Ward-dot technique: <b>plot mean stay up and empty days per patient across; wards with one full share lie on one line through the zero point, with step the full share over the empty share, and wards with one count of patients per bed lie on one line falling one for one, meeting both axes at the days of the year over that count. Each dot sits on one of each, so one dot reads both.</b></p>
+  <p data-pid="28225b">A second ward with stay 6 and gap 2 has full share 0.75 and only 365/8, about 46, patients per bed. On the drawing it sits further from the zero point, on a flatter line through it: a manager sees at once which ward turns its beds over faster.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat5.8.1</span><span class="ph understand">understand</span>On a drawing of mean stay against empty days per patient, which wards share a line through the zero point and which share a line falling one for one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9stat59">
+  <h2 class="sthead"><span class="stno">9stat59</span>Moves to Watch Out For</h2>
+  <p data-pid="f44b89">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one line per subject from the wide table}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a line per subject reads the narrow table, one point per row (9stat51)
+\text{the cuts line up, so the questions are tied}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; cuts that line up mean the answer to one question does not change with the other (9stat53)
+\text{bigger spoke area, better case}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the area changes with the order of the spokes when the scores do not (9stat54)
+\text{draw five groups as five circles}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; beyond three, circles cannot give every mix its own region (9stat55)
+\text{the up-and-down gap is the waiting time}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; that gap counts items inside; the sideways gap is the time (9stat57)
+\text{same full share, same patients per bed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a line through the zero point holds wards that turn beds over at different rates (9stat58)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat5.9.1</span><span class="ph understand">understand</span>Which move above reads the up-and-down gap between two running totals as a time, and what does that gap count instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·stat5.10.1</span><span class="tagq">do</span>Take readings of your own with several subjects and several measurements, write them as a wide table and as a narrow one, and draw from each the chart that form serves best.</div>
+  <div class="chq"><span class="chid">9·stat5.10.2</span><span class="tagq">make</span>Make up scores for two cases on five measures such that the first case has the larger spoke area in one order of the spokes and the smaller in another.</div>
+  <div class="chq"><span class="chid">9·stat5.10.3</span><span class="tagq">converse</span>Cuts that line up across the columns of a tile chart mean the two questions are untied. Decide whether the converse holds: must untied questions always give cuts that line up?</div>
+  <div class="chq"><span class="chid">9·stat5.10.4</span><span class="tagq">edge</span>Say what a drawing of two running totals shows when items do not leave in the order they came, and what the sideways gap then measures.</div>
+  <div class="chq"><span class="chid">9·stat5.10.5</span><span class="tagq">open</span>Say how you would test whether people judge the parts of a nested rectangle chart as accurately as the lengths of a bar chart, and what result would make you prefer one.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09stat4.html">← 9·stat4 · how do you boil many readings down to one score?</a><a href="r09strc2.html">9·strc2 · how stiff is a mix of fibres and glue? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="859bc3">Wide and narrow tables are <b>wide and narrow</b> (or <b>long</b>) <b>data</b>; turning one into the other is <b>pivoting</b> and <b>melting</b>, and a narrow table with one reading per row is <b>tidy data</b>. The nested rectangle chart is a <b>treemap</b>; stacked bands are a <b>stacked area chart</b>, or a <b>streamgraph</b> when stacked about a wavy middle; flow bands are a <b>Sankey diagram</b>, and bent round a ring a <b>chord diagram</b>. The tile chart is a <b>mosaic plot</b> (in business, a <b>Marimekko chart</b>) and the triangle of three shares a <b>ternary plot</b>; the rows of footing 3’s table are the <b>heat map</b>, <b>bubble chart</b>, <b>population pyramid</b>, <b>violin plot</b>, <b>fan chart</b> and <b>scatterplot matrix</b>. The spoke drawing is a <b>radar chart</b> (or <b>spider</b> or <b>star chart</b>); its neighbours are <b>parallel coordinates</b> and the <b>hammock plot</b>, <b>Chernoff faces</b>, the <b>spaghetti plot</b>, the <b>ridgeline plot</b> and the <b>horizon chart</b>. Overlap columns make an <b>UpSet plot</b>. Footing 6 draws a <b>seasonal subseries plot</b>, footing 7 a <b>cumulative flow diagram</b>, and footing 8 a <b>Barber-Johnson diagram</b>, whose numbers are the <b>average length of stay</b>, the <b>turnover interval</b>, <b>bed occupancy</b> and <b>throughput</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3dfcc5">Matthew Sankey drew flow bands for a steam engine in 1898. Francis Amasa Walker’s statistical atlas of 1874 printed population pyramids. Georg von Mayr drew an early radar chart in 1877. Herman Chernoff proposed faces in 1973. John Hartigan and Beat Kleiner named the mosaic plot in 1981. Ben Shneiderman invented the treemap around 1990, to show the files on a disk. William Cleveland and Irma Terpenning described the seasonal subseries plot in 1982. Barry Barber and David Johnson published their ward diagram in 1973. The Bank of England began printing fan charts for its inflation forecasts in 1996. Jerry Hintze and Ray Nelson named the violin plot in 1998. Alexander Lex, Nils Gehlenborg and colleagues published the UpSet plot in 2014, the same year Hadley Wickham set out tidy data.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

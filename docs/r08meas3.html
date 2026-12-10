@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·meas3 · How Do You Make Things Fit Without a Perfect Ruler?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08meas2.html">← 8·meas2 how does one meter measure anything?</a><a href="r08nav.html">next: 8·nav how do you carry a height across the land? →</a></p>
+  <div class="tags"><span class="tag meas">8·meas3 · measuring instruments</span></div>
+  <h1>How Do You Make Things Fit Without a Perfect Ruler?</h1>
+  <p data-pid="21efee">How do you make things fit without a perfect ruler? 8meas gave every part a size and a tolerance, and checked a hole with two gauges. But the gauges had to be made, the flat table they were checked on had to be made, and the part had to sit in the same place every time it was measured. None of these can start from a perfect ruler, because there is none. This page makes a true flat from three rough plates, holds a part with exactly as many contacts as it has ways to move, shapes the tooling so a part can go in only one way, builds limit gauges so that a bent or oval hole cannot pass, carries a size out of a hole to be read, and reads the thickness of a wall from one side by its echo.</p>
+  <p class="gesture" data-pid="b76fba">Where there is no master to copy, compare things with each other and use an argument by cases to show what must come out. Where a part must sit the same way every time, count the ways it can move and stop each one once. Where a size cannot be reached, carry it to a tool that can be read, and read only the difference from a known size.</p>
+</header>
+
+<section class="class step" data-step="8meas31">
+  <h2 class="sthead"><span class="stno">8meas31</span>A True Flat From Three Rough Plates</h2>
+  <p data-pid="9ce465">Mike has three iron plates, planed roughly flat, and nothing truer to check them against. He smears a thin film of blue on one, rubs a second face down on it, and scrapes away the spots where the blue has come off on the second, which are its high spots. Then he does the same for each pair in turn: A on B, B on C, C on A, again and again, until every pair shows blue all over.</p>
+  <p data-pid="d47b55">Why three? Two plates can be rubbed until they fit perfectly and still be curved: one a gentle bulge, the other the matching hollow. From here on, two surfaces <i>fit</i> when they touch all over: a bulge fits only the hollow of the same curve, and a flat only a flat. Three plates that all fit each other must all be flat, by cases on plate A (7e7).</p>
+  <pre class="lines" data-k="ember" data-label="this page: A fits B, B fits C, C fits A">
+A \text{ bulge} \Rightarrow B \text{ hollow} @@ A fits B
+B \text{ hollow} \Rightarrow C \text{ bulge} @@ B fits C
+C \text{ bulge},\ A \text{ bulge}: \text{ no fit} @@ a clash
+A \text{ hollow}: \text{ the same, turned over} @@ a clash again
+\htmlClass{new}{A \text{ flat} \Rightarrow B, C \text{ flat}} @@ only flats remain
+  </pre>
+  <p data-pid="79e73a">The argument is 7math5’s colour count in another dress: bulge and hollow must take turns round the ring of fits, and a ring of three cannot take turns. Real plates can also twist, so the pairs are rubbed turned round against each other as well, and a twist cannot fit itself in every turn.</p>
+  <p data-pid="35cb8d">Three-plate technique: <b>to make a true flat with no master, work three surfaces at once, rubbing and scraping each pair in turn until every pair fits all over: two surfaces can fit as a bulge and a hollow, but three cannot all fit each other unless all three are flat.</b> The flat comes from the comparison, not from any tool, and every surface plate in a workshop descends from flats made this way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·meas3.1.1</span><span class="ph understand">understand</span>Why can two surfaces fit each other and both be curved, and why must three that all fit each other be flat?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8meas32">
+  <h2 class="sthead"><span class="stno">8meas32</span>Exactly as Many Contacts as Ways to Move</h2>
+  <p data-pid="637193">A three-legged stool never rocks on an uneven floor; a four-legged chair often does. Three points always settle, and a fourth is one too many unless its leg is exactly the right length. The same count tells how to hold a part so that it sits the same way every time.</p>
+  <p data-pid="cde266">From here on, a body’s <i>ways to move</i> are six: slide along, across, and up and down, and turn about each of those three directions. Each point the body rests against, pressed home, stops one of them. A body held by exactly six well-placed points cannot move, and none of the points fights another.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a block on six pins">
+3 \text{ pins under it} @@ stop up, and two tippings
+2 \text{ pins along one side} @@ stop one slide, one turn
+1 \text{ pin at the end} @@ stops the last slide
+\htmlClass{new}{3 + 2 + 1 = 6} @@ every way to move, once
+  </pre>
+  <p data-pid="63a33b">An instrument that is lifted off and put back, a telescope’s mirror or a dial on its stand, often rests on three balls sitting in three grooves that point to the middle. Each ball touches the two sides of its groove, so three balls make six contacts, and the instrument drops back to the same place every time without being forced.</p>
+<div class="eqline c6" data-tex="3 \text{ balls} \times 2 \text{ sides} = 6"></div>
+  <p data-pid="1a4c90">Six-contact technique: <b>hold a body by exactly one contact for each way it can move, six in all, placed so that each stops a different way; fewer let it wander, and more fight each other, so that it rocks or is strained out of shape.</b> Count the ways each contact stops to check a holder. Which six placings truly stop all six, and not one way twice, needs directions as arrows, which wait for rung 27.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·meas3.2.1</span><span class="ph understand">understand</span>How many ways can a solid body move, and what goes wrong when it is held by fewer contacts, or by more?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8meas33">
+  <h2 class="sthead"><span class="stno">8meas33</span>Tooling That Allows Only the Right Way</h2>
+  <p data-pid="873dc2">A wall plug with two flat pins of different widths goes into its socket only one way round. Nobody has to remember which pin is which: the wrong way does not fit. The same idea runs through every workshop.</p>
+  <p data-pid="2c1220">From here on, a <i>holder</i> is tooling that grips a part in one place while it is worked, and a <i>guide</i> is tooling that leads the tool to the right place on the part, as a plate with a hardened hole leads a drill. Jean’s holder for a rectangular plate is a pocket of the plate’s size. Count the ways the plate drops in.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a plain plate in a pocket">
+2 \text{ ends} \times 2 \text{ faces} = 4 \text{ ways} @@ end for end, face up or down
+\text{one way right, three wrong} @@ 
+\text{add one pin off the middle} @@ the plate has a hole to match
+\htmlClass{new}{1 \text{ way in}} @@ the wrong three do not fit
+  </pre>
+  <p data-pid="3af814">Where a wrong choice cannot be made impossible, make it plain. A tray with one hollow for each screw of a job shows a screw left over before the job is passed on; a counter that will not release the part until every hole has been drilled stops it going on unfinished.</p>
+  <p data-pid="b9e2ed">Mistake-proofing technique: <b>shape the tooling so that every wrong way of loading the part or placing the tool is impossible or shows at once: count the ways the part could go in, add a feature that only the right way passes, and let the guide, not the worker’s eye, put the tool in place.</b> The count is 7c’s finite search: with few ways, every one can be listed and checked.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·meas3.3.1</span><span class="ph understand">understand</span>How does counting the ways a part could be loaded lead to tooling that admits only the right one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8meas34">
+  <h2 class="sthead"><span class="stno">8meas34</span>Limit Gauges That a Bent Hole Cannot Fool</h2>
+  <p data-pid="b34ea9">Randy’s holes must be 20.000 to 20.021 mm across, as in 8meas2. He checks each with two plugs, as 8meas6 did: the go end at 20.000 must enter, and the no-go end at 20.021 must not. But one hole has come out oval, 20.005 mm across one way and 20.030 mm across the other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: an oval hole and two no-go plugs">
+\text{round no-go plug: } 20.021 @@ 
+20.021 \gt 20.005 @@ blocked by the narrow way
+\text{plug refused: hole passed} @@ wrongly
+\text{no-go pin across one width: } 20.021 @@ tried in several directions
+\htmlClass{new}{20.021 \lt 20.030: \text{ pin enters}} @@ hole rightly refused
+  </pre>
+  <p data-pid="58c5b1">The go end needs the opposite form. A hole that is round but slightly bent along its length may take a short go plug and still refuse the long shaft that must run through it. So the go plug is made full length and full round, the shape of the shaft at its largest. From here on, the <i>tightest limit</i> of a part is the size at which it holds most metal: the smallest hole or the largest shaft.</p>
+  <p data-pid="a73251">Full-and-point technique: <b>check a part with a go gauge at its tightest limit made full form, as long and round as the part that must mate with it, and a no-go gauge at its other limit that touches one size at a time, tried in several directions; the go gauge shows the mate will enter, and the no-go gauge shows that no single size is past its limit.</b> For a shaft the forms change places: a full ring as go, and a pair of jaws as no-go.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·meas3.4.1</span><span class="ph understand">understand</span>Why is a go gauge made full form while a no-go gauge touches one size at a time, and what kind of faulty hole does each catch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8meas35">
+  <h2 class="sthead"><span class="stno">8meas35</span>Carry the Size Out to Be Read</h2>
+  <p data-pid="957d42">A cylinder in an engine is too deep for a caliper’s jaws. Terry sets a bore gauge, a rod with a dial and a sprung plunger, in a ring of 50.000 mm and turns the dial to zero. Then she slides it into the cylinder and rocks it gently. The dial swings, and the smallest reading is the one square across the bore, since every tilted path is longer.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a bore gauge">
+\text{zeroed in a ring: } 50.000 @@ the known size
+\text{rocked in the bore, least: } +0.012 @@ square across
+\htmlClass{new}{50.000 + 0.012 = 50.012\ \text{mm}} @@ only the difference was read
+  </pre>
+  <p data-pid="8cb714">The same carrying works in other forms. A thread of soft plastic laid across a crank journal and squeezed by its bearing cap spreads to a width that is read against a printed scale, and the width gives the gap the oil will fill. A flat notched gauge held against a cutting tool shows whether its point has the right angle by whether light shows between them. In each, the size is moved to something that can be read outside.</p>
+  <p data-pid="b2a349">Transfer technique: <b>to measure a size you cannot reach, set a tool against a known size, carry it to the unknown, and read only the difference; where the tool can tilt, take the least reading across a hole or the greatest across a shaft.</b> The known size carries the accuracy, so the dial need only read small differences well.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·meas3.5.1</span><span class="ph understand">understand</span>How does a tool set against a known size measure a hole it cannot read directly, and why is the least reading the one to keep?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8meas36">
+  <h2 class="sthead"><span class="stno">8meas36</span>A Wall Read by Its Echo</h2>
+  <p data-pid="df28cd">A steel tank’s wall has rusted from the inside, where nobody can reach. Sarah presses a small probe on the outside. It sends a click of sound into the steel, the click bounces off the inner face, and the probe times the echo. Sound crosses steel at about 5,900 metres a second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: an echo in steel">
+\text{echo after } 0.000\,003\,4\ \text{s} @@ 
+5900 \cdot 0.000\,003\,4 = 0.020\ \text{m} @@ there and back
+\htmlClass{new}{\tfrac{0.020}{2} = 0.010\ \text{m}} @@ the wall is 10 mm
+  </pre>
+  <p data-pid="031792">The speed of sound differs from one metal to another, and a little with warmth, so the gauge is first set on a step of the same steel whose thickness is known: a transfer again, from the known step to the unknown wall.</p>
+  <p data-pid="dd1a51">Echo technique: <b>to measure a wall from one side, time an echo from its far face, multiply by the speed in the material, and halve, since the sound went there and back; set the speed first on a piece of the same material of known thickness.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·meas3.6.1</span><span class="ph understand">understand</span>How does the time of an echo give a wall’s thickness from one side, and why is the gauge first set on a known piece of the same material?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8meas37">
+  <h2 class="sthead"><span class="stno">8meas37</span>Moves to Watch Out For</h2>
+  <p data-pid="604342">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{two plates fit, so both are flat}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; two can fit as a bulge and a hollow; it takes three (8meas31)
+\text{more contacts hold it better}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; past six they fight each other, so the part rocks or is strained (8meas32)
+\text{the worker will see it is upside down}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; make the wrong way impossible or plain, not a matter of watching (8meas33)
+\text{a full round no-go plug}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; an oval hole too big one way refuses it and passes; no-go touches one size (8meas34)
+\text{keep the first bore gauge reading}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; rock the gauge and keep the least reading, the one square across (8meas35)
+\text{thickness} = \text{speed} \times \text{time}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the sound went there and back, so halve it (8meas36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·meas3.7.1</span><span class="ph understand">understand</span>Which move above makes a no-go gauge full form, and what kind of faulty hole would that gauge pass?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·meas3.8.1</span><span class="tagq">do</span>Take two flat-looking surfaces at home, a tile and a glass pane, smear one lightly with chalk or ink, rub them together, and say what the marks show about which is high where.</div>
+  <div class="chq"><span class="chid">8·meas3.8.2</span><span class="tagq">make</span>Make a holder on paper for an L-shaped part, with exactly one contact for each way it can move, and add one feature so that it can be loaded only one way.</div>
+  <div class="chq"><span class="chid">8·meas3.8.3</span><span class="tagq">converse</span>Three surfaces that are all flat all fit each other. Decide whether four surfaces, rubbed so that each fits the next round a ring of four, must all be flat, and give a reason.</div>
+  <div class="chq"><span class="chid">8·meas3.8.4</span><span class="tagq">edge</span>Say what the transfer technique gives when the hole is exactly the known size, and what an echo gauge reads when the wall has rusted through to a pit that scatters the sound.</div>
+  <div class="chq"><span class="chid">8·meas3.8.5</span><span class="tagq">open</span>Every flat, gauge and standard in a workshop is checked against another. Say whether a chain of comparisons with no perfect master can ever be shown to be good enough, and what you would count as showing it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08meas2.html">← 8·meas2 · how does one meter measure anything?</a><a href="r08nav.html">8·nav · how do you carry a height across the land? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b76013">The true flat is a <b>surface plate</b>, made by the <b>three-plate method</b>, by <b>scraping</b> and <b>lapping</b> against a film of <b>engineer’s blue</b>. The six ways to move are the <b>six degrees of freedom</b>, and holding by exactly one contact for each is <b>exact constraint</b> or <b>kinematic design</b>; six pins as three, two and one are the <b>3-2-1 principle</b>, the three balls in three grooves a <b>Maxwell kinematic coupling</b> (with a cone, a groove and a flat, a <b>Kelvin coupling</b>), and too many contacts <b>over-constraint</b>. A holder is a <b>fixture</b> and a guide a <b>jig</b>, with a <b>drill bushing</b>; shaping tooling against mistakes is <b>mistake-proofing</b> or <b>poka-yoke</b>, and the plug with unequal pins a <b>polarised plug</b>. Two-ended limit gauges are <b>go/no-go gauges</b>; the tightest limit is the <b>maximum material condition</b>, and full-form go with point no-go is the <b>Taylor principle</b>. The bore gauge is a <b>dial bore gauge</b>, the squeezed thread <b>Plastigauge</b>, the notched gauge a <b>centre gauge</b> or fishtail gauge, and the echo gauge an <b>ultrasonic thickness gauge</b> using the <b>pulse-echo</b> method.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="72a094">Joseph Whitworth described making true planes from three plates by scraping in a paper to the British Association in 1840. James Clerk Maxwell set out kinematic mounts in 1876, and the Kelvin coupling is named for William Thomson. Shigeo Shingo developed mistake-proofing at Toyota in the early 1960s and gave it the name poka-yoke. William Taylor patented the principle of full-form go and point no-go gauges in 1905. Ultrasonic flaw and thickness gauging grew from Sergei Sokolov’s proposals in the late 1920s and Floyd Firestone’s pulse-echo patent of the early 1940s. Plastigauge was introduced in the mid twentieth century; no first date is settled here.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

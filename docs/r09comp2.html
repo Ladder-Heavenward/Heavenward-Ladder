@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·comp2 · How Do You Ask a Table a Question?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09chem8.html">← 9·chem8 how is a paint made, and why does it dry?</a><a href="r09comp3.html">next: 9·comp3 how should data be split into tables? →</a></p>
+  <div class="tags"><span class="tag comp">9·comp2 · computing</span></div>
+  <h1>How Do You Ask a Table a Question?</h1>
+  <p data-pid="a0259b">How do you ask a table a question? 9·comp kept a bakery’s orders and customers in tables, asked them questions by sifting and restricting, and joined them through a key. Real questions ask for more: each customer’s running total beside every order, the hotels nothing beats on price and walk, a total that stays true as orders come and go, last month’s sales by town, and where an order was sent before anyone knew the customer had moved. This page answers each one with the tools of rungs 2, 4, 8 and 9: a question is a function on rows, and its answer must not depend on the order in which the table is changed. It works a figure out for every row from its neighbours, keeps only the rows nothing beats, sets rules that fire on a change, hands out numbers safely, catches an update chasing its own rows, sums facts at any level, and keeps two clocks on every row.</p>
+  <p class="gesture" data-pid="82f2ae">Treat every question as a function. A figure for each row is a sum over a sift of its neighbours; the rows nothing beats are a sift by “no other row is at least as good everywhere”; a figure kept up to date is adjusted by a rule on every change. An update is a function of the table as it stood before the update began. A total at any level is a composing followed by a grouped sum. History is two stretches of days on every row, and a question about the past is a sift by both.</p>
+</header>
+
+<section class="class step" data-step="9comp21">
+  <h2 class="sthead"><span class="stno">9comp21</span>A Figure for Every Row, Worked From Its Neighbours</h2>
+  <p data-pid="262e44">The bakery of 9·comp wants each order printed with its customer’s running total: what that customer has spent so far, up to and including this order. Claire ordered on days 1, 3 and 4, spending 12, 8 and 5; Randy ordered on days 2 and 4, spending 20 and 6.</p>
+  <p data-pid="9cb8bb">Summing each customer’s orders gives one row per customer: Claire 25, Randy 26. That answer has lost the orders. The bakery wants every order kept, each with a figure beside it. From here on, on this page, a row’s <i>group</i> is the set of rows with the same customer, a class of 9c’s class map, and its <i>reach</i> is the part of its group the figure looks at: here, the group’s rows up to its own day.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s running total">
+w(r) = \textstyle\sum_{s \in \text{reach}(r)} s(\text{amount}) @@ a sum over a sift (4d)
+\text{day } 1:\ 12 @@ reach: one row
+\text{day } 3:\ 12 + 8 = 20 @@ reach: two rows
+\htmlClass{new}{\text{day } 4:\ 20 + 5 = 25} @@ three rows; Randy’s never counted
+  </pre>
+  <p data-pid="b0414a">Running-figure technique: <b>to give each row a figure worked from its neighbours, sift the rows of its group that fall in its reach, apply a sum, a count or a mean to them, and attach the result to the row; the table keeps every row.</b> Change the reach and the figure changes job. With a reach of the row and the one before it, the mean is a moving average. With a reach of the whole group and a count of the rows that spent more, plus one, the figure is the row’s rank in its group.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>order</th><th>customer</th><th>day</th><th>amount</th><th>running total</th><th>rank</th><th>mean with the one before</th></tr>
+    <tr><th>1</th><td>Claire</td><td>1</td><td>12</td><td>12</td><td>1</td><td>12</td></tr>
+    <tr><th>2</th><td>Claire</td><td>3</td><td>8</td><td>20</td><td>2</td><td>10</td></tr>
+    <tr><th>3</th><td>Claire</td><td>4</td><td>5</td><td>25</td><td>3</td><td>6.5</td></tr>
+    <tr><th>4</th><td>Randy</td><td>2</td><td>20</td><td>20</td><td>1</td><td>20</td></tr>
+    <tr><th>5</th><td>Randy</td><td>4</td><td>6</td><td>26</td><td>2</td><td>13</td></tr>
+  </table></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·comp2.1.1</span><span class="ph understand">understand</span>How does a figure worked from a row’s neighbours differ from a grouped sum, and what part do the group and the reach play?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9comp22">
+  <h2 class="sthead"><span class="stno">9comp22</span>The Rows Nothing Beats</h2>
+  <p data-pid="093bd6">Joy wants a hotel by the sea, cheap and close to the beach. Six hotels list a price for a night and the minutes of walk to the sand. No hotel is best on both, so she wants to strike out the hotels that are plainly worse than another and look only at the rest.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>hotel</th><th>price</th><th>minutes of walk</th></tr>
+    <tr><th>Reef</th><td>70</td><td>10</td></tr>
+    <tr><th>Dune</th><td>80</td><td>6</td></tr>
+    <tr><th>Tide</th><td>95</td><td>7</td></tr>
+    <tr><th>Gull</th><td>100</td><td>3</td></tr>
+    <tr><th>Pier</th><td>110</td><td>5</td></tr>
+    <tr><th>Shore</th><td>120</td><td>1</td></tr>
+  </table></div>
+  <p data-pid="407c84">From here on, on this page, one row <i>beats</i> another when it is at least as good on every column and better on at least one. Dune beats Tide, cheaper and closer; Gull beats Pier. The rows left are those no row beats, a sift with 2c’s every and some.</p>
+<div class="eqline c6" data-tex="\{r : \lnot\,\exists s\ (s \text{ beats } r)\}"></div>
+  <p data-pid="136fb5">Unbeaten-rows technique: <b>to keep the rows nothing beats, compare each row with a list of rows unbeaten so far, dropping it if one beats it and dropping the list rows it beats; with two columns, sort by the first and sweep, keeping a row exactly when its second column is better than every row before it.</b> The sweep on Joy’s hotels, cheapest first: Reef, best walk 10; Dune, 6 is better, kept; Tide, 7 is not, dropped; Gull, 3, kept; Pier, 5, dropped; Shore, 1, kept. Four hotels are left, and each is the right pick for someone.</p>
+  <p data-pid="9a12c4">Ties on the first column are sorted by the second, so the better of two equal prices comes first. How few comparisons a sort can take is rung 17’s question; with three or more columns the sweep no longer works and the list method does the job.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·comp2.2.1</span><span class="ph understand">understand</span>When does one row beat another, and how does sorting by one column let a single sweep find the rows nothing beats when there are two columns?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9comp23">
+  <h2 class="sthead"><span class="stno">9comp23</span>A Column Worked Out, and a Rule That Fires</h2>
+  <p data-pid="a04569">Each order row holds a price and a count. The bakery also wants the order’s total. Stored as a third column, it can disagree with the other two the day someone corrects a price, the trouble 9comp5 warned of. Instead the total can be a column worked out from the row each time it is read: a function of the row, composed from two column maps (9b).</p>
+<div class="eqline c6" data-tex="\text{total}(r) = r(\text{price}) \cdot r(\text{count})"></div>
+  <p data-pid="7819eb">Some figures depend on other rows. The customer table keeps each customer’s spending, so the shop need not sum all orders whenever it looks. A rule keeps it true: when an order is added, add its total to its customer’s spending; when one is removed, take it away; when one is changed, take the old total away and add the new.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s spending, kept by a rule">
+\text{start: } 25 @@ three orders
+\text{added, total } 9:\ 25 + 9 = 34 @@ the add rule
+\text{changed, } 8 \to 10:\ 34 - 8 + 10 = 36 @@ the change rule
+\htmlClass{new}{\text{removed, total } 5:\ 36 - 5 = 31} @@ the remove rule
+  </pre>
+  <p data-pid="da5b56">Rule-that-fires technique: <b>a figure that depends only on its own row need not be stored, since a function of the row cannot disagree with it; a stored figure that depends on other rows stays true if a rule runs on every add, change and remove of those rows and adjusts it by the difference.</b> The same kind of rule can write the old row and the time into a log table before every change, so the shop can always say who changed what.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·comp2.3.1</span><span class="ph understand">understand</span>Why can a column worked out from its own row never disagree with it, and what must a rule do on each kind of change to keep a figure that depends on other rows true?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9comp24">
+  <h2 class="sthead"><span class="stno">9comp24</span>Handing Out the Next Number</h2>
+  <p data-pid="e45c34">Terry and Mike take orders on two tills at once. Each new order needs a number nobody has used. Each till reads the largest number in the table, 503, adds one and writes 504. Both read before either wrote, so two orders share 504.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two tills, one number">
+\text{Terry reads } 503 @@ 
+\text{Mike reads } 503 @@ before Terry writes
+\text{Terry writes } 504,\ \text{Mike writes } 504 @@ 
+\htmlClass{new}{r \ne s,\ r(\text{order}) = s(\text{order})} @@ not a key any more (9comp2)
+  </pre>
+  <p data-pid="cc267a">The fault is that reading and writing are two steps, and another till can come between them. The cure keeps one counter, and makes taking the next number a single step that nobody can split: give back the counter’s value and add one to it, together.</p>
+  <p data-pid="39d832">Next-number technique: <b>to hand out key numbers to many users at once, keep one counter and make “take its value and add one” a single step no other user can come between; the numbers taken climb with the order of taking, so no two are equal.</b> A number taken for an order that is then abandoned is never handed out again, so the numbers can have gaps. A key needs different values in different rows (9comp2), not a value for every number.</p>
+<div class="eqline c6" data-tex="\text{first taken} \lt \text{second taken} \Rightarrow \text{numbers differ}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·comp2.4.1</span><span class="ph understand">understand</span>Why can two users who read the largest number and add one end with the same key, and what makes a single counter safe?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9comp25">
+  <h2 class="sthead"><span class="stno">9comp25</span>An Update That Chases Its Own Rows</h2>
+  <p data-pid="0a3c17">The bakery decides that every baker paid under 400 a week gets a tenth more. The update reads the pay through an index kept in pay order (9comp7), lowest first, and changes each row as it reaches it. Sarah is paid 300 and becomes 330. Her row moves up the index, ahead of the reader, which reaches it again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one row met again and again">
+300 \to 330 @@ under 400: a tenth more
+330 \to 363 @@ met again further up
+363 \to 399.30 @@ and again
+\htmlClass{new}{399.30 \to 439.23} @@ over 400 at last: four rises, not one
+  </pre>
+  <p data-pid="d28b31">The answer depended on the order the rows were visited. Read the rows by name and Sarah gets one rise; read them by pay and she gets four. A question must not depend on such things. Write the update as a function of the table as it stood: S is the sift of rows the condition picks, u is the change, and the new table is built from the old one only.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the update as a function">
+S = \{r \in T : r(\text{pay}) \lt 400\} @@ sifted from the old table (2f)
+T^{\prime} = (T \setminus S) \cup \{u(r) : r \in S\} @@ every row in S changed once
+\htmlClass{new}{\text{Sarah: } 300 \to 330} @@ and no more
+  </pre>
+  <p data-pid="0a80d8">Read-then-write technique: <b>an update must be a function of the table as it stood before the update began: first find every row the condition picks, then change them, and never let a change feed a search that is still running.</b> A database does this by listing the rows first, or by reading through an index the update does not change.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·comp2.5.1</span><span class="ph understand">understand</span>How can an update that changes rows while it searches them visit a row more than once, and what order of work makes its answer the same whatever order the rows are read in?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9comp26">
+  <h2 class="sthead"><span class="stno">9comp26</span>Facts Round a Star, Totals at Any Level</h2>
+  <p data-pid="d54edc">The bakery’s owner wants sales by town and month, then by shop and day for the one town that slipped. Each sale is a row of a sales table: day, shop, cake and amount. Side tables say more about each: a day’s month, a shop’s town, a cake’s kind. The sales table sits in the middle with a key into each side table, like the points of a star.</p>
+  <p data-pid="e22652">A total by town and month composes the sale’s shop with the shop’s town, and the sale’s day with the day’s month (9b), then sums the sales in each class of the same town and month. Going up a level is one more composing; going down is one fewer.</p>
+<div class="eqline c6" data-tex="\text{sale} \xrightarrow{\ \text{shop}\ } \text{shop} \xrightarrow{\ \text{town}\ } \text{town}"></div>
+  <p data-pid="0d41aa">Star technique: <b>keep one row per fact with a key into a side table for each way of looking at it, and get a total at any level by composing each key with its side table’s level and summing within each class; to filter fast, keep for each value a word of bits, one bit per fact, and and the words place by place.</b> With three side tables, each kept or dropped, there are 2 · 2 · 2 = 8 ways to group (4k9), and a shop busy with questions can keep all eight totals ready.</p>
+  <pre class="lines" data-k="ember" data-label="this page: lemon cakes sold at Fernwood">
+\text{lemon:}\ \ 1\,0\,1\,1\,0\,0 @@ one bit per sale, as 4comp10’s word
+\text{Fernwood:}\ \ 1\,1\,0\,1\,0\,1 @@ 
+\htmlClass{new}{\text{both:}\ \ 1\,0\,0\,1\,0\,0} @@ and, place by place: sales 1 and 4
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·comp2.6.1</span><span class="ph understand">understand</span>How does a table of facts with keys into side tables give a total at any level, and how do words of bits answer a filter on two values?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9comp27">
+  <h2 class="sthead"><span class="stno">9comp27</span>When It Was True, and When We Knew</h2>
+  <p data-pid="7f4380">Joy moves from Fernwood to Hill Road on day 40 but tells the bakery on day 45. An order delivered on day 42 went to Fernwood. If the bakery simply overwrites her street, its tables later say that order went to Hill Road, and nobody can tell why the driver went where he did.</p>
+  <p data-pid="0b0191">From here on, on this page, a row’s <i>true-stretch</i> is the interval of days (8g3) when the fact held in the world, and its <i>held-stretch</i> is the interval of days when the table said so. A correction never overwrites: it closes the old row’s held-stretch and adds new rows.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>street</th><th>true-stretch</th><th>held-stretch</th></tr>
+    <tr><td>Fernwood</td><td>[1, ∞)</td><td>[1, 45)</td></tr>
+    <tr><td>Fernwood</td><td>[1, 40)</td><td>[45, ∞)</td></tr>
+    <tr><td>Hill Road</td><td>[40, ∞)</td><td>[45, ∞)</td></tr>
+  </table></div>
+  <p data-pid="b676d6">Two-clocks technique: <b>give each row two intervals, when its fact was true and when the table held it; “what did we believe on one day about another” is the sift of rows whose held-stretch contains the first day and whose true-stretch contains the second.</b> Asked on day 43 about day 42, the sift finds the first row: Fernwood, which is why the driver went there. Asked on day 50 about day 42, it finds the third: Hill Road, the truth. Keeping only the true-stretch keeps the world’s history; keeping both keeps the table’s mistakes as well.</p>
+<div class="eqline c6" data-tex="\{r : 43 \in r(\text{held}),\ 42 \in r(\text{true})\}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·comp2.7.1</span><span class="ph understand">understand</span>What do the two intervals on a row record, and how does a sift by both answer what a table believed on one day about another?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9comp28">
+  <h2 class="sthead"><span class="stno">9comp28</span>Moves to Watch Out For</h2>
+  <p data-pid="230efa">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{group by customer for running totals}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; grouping leaves one row per customer; the running figure keeps every row (9comp21)
+\text{beaten on one column, so struck out}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a row is struck out only when one row is at least as good on every column (9comp22)
+\text{store the total beside price and count}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works until a price is corrected and the total is not; a worked-out column cannot disagree (9comp23)
+\text{read the largest number, add one}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; two users can read the same number before either writes; taking must be one step (9comp24)
+\text{change each row as the search finds it}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a changed row can move ahead of the search and be changed again; find all, then change (9comp25)
+\text{overwrite the street when she moves}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the table forgets where earlier orders went; close the held-stretch and add rows (9comp27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·comp2.8.1</span><span class="ph understand">understand</span>Which move above lets a change feed a search that is still running, and what order of work prevents it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·comp2.9.1</span><span class="tagq">do</span>Make a table of your own with two groups and at least five rows, and work out for every row its running total, its rank in its group and its mean with the row before.</div>
+  <div class="chq"><span class="chid">9·comp2.9.2</span><span class="tagq">make</span>Make a table of things scored on two columns in which every row is one that nothing beats, and another in which only one row is.</div>
+  <div class="chq"><span class="chid">9·comp2.9.3</span><span class="tagq">converse</span>Each row nothing beats is the best pick for someone. Decide whether, with two columns, every such row is the cheapest under some fixed weighing of the two columns added together, and give a reason or a table that breaks it.</div>
+  <div class="chq"><span class="chid">9·comp2.9.4</span><span class="tagq">edge</span>A rule that fires on a change of a table itself changes a row of the same table. Say what can happen, and what a database must forbid or limit.</div>
+  <div class="chq"><span class="chid">9·comp2.9.5</span><span class="tagq">open</span>A table that keeps two intervals on every row never forgets anything. Say what you would weigh in deciding whether the keepers of a database should ever be allowed to remove old rows, and who should decide.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09chem8.html">← 9·chem8 · how is a paint made, and why does it dry?</a><a href="r09comp3.html">9·comp3 · how should data be split into tables? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="af77ea">A figure worked from a row’s neighbours is a <b>window function</b>; the group is the <b>partition</b>, the reach is the <b>window frame</b>, and the three figures are the <b>running total</b> (cumulative sum), <b>RANK</b> and the <b>moving average</b>. The rows nothing beats are the <b>skyline</b>, given by the <b>skyline operator</b>; “beats” is <b>dominance</b>, the rows are <b>Pareto-optimal</b> and together form the <b>Pareto front</b>; the list method is the <b>block-nested-loop</b> algorithm and the sweep is <b>sort-filter-skyline</b>. A column worked out from its row is a <b>virtual</b>, <b>computed</b> or <b>generated column</b>; a rule that fires on a change is a <b>database trigger</b>, and the log is an <b>audit trail</b>. A counter that hands out keys is an <b>AutoNumber</b>, <b>identity column</b> or <b>sequence</b>; two tills reading before either writes is a <b>race condition</b>, and a step nobody can split is <b>atomic</b>. The update that chases its rows is the <b>Halloween problem</b>. Facts round side tables are a <b>star schema</b> of a <b>fact table</b> and <b>dimension tables</b>; totals at every level form an <b>OLAP cube</b>, going up a level is <b>roll-up</b> and down is <b>drill-down</b>; words of bits per value are a <b>bitmap index</b>, and keeping each column together is a <b>column-oriented database</b>. Overwriting is a <b>slowly changing dimension</b> of type 1 and adding a dated row is type 2; the true-stretch is <b>valid time</b>, the held-stretch is <b>transaction time</b>, and a table with both is <b>bitemporal</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="56746d">Don Chamberlin, Pat Selinger and Morton Astrahan met the chasing update at IBM while building System R, and named it for the day they found it, 31 October 1976. Vilfredo Pareto wrote of choices no other beats in 1906; Stephan Börzsönyi, Donald Kossmann and Konrad Stocker proposed the skyline operator for databases in 2001. Edgar F. Codd coined “OLAP” in 1993; Jim Gray and others defined the data cube in 1996, and Ralph Kimball set out star schemas and slowly changing dimensions in <i>The Data Warehouse Toolkit</i>, 1996. Triggers entered the SQL standard in 1999 and window functions in 2003. Richard Snodgrass and others shaped the vocabulary of valid and transaction time in the late 1980s and 1990s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

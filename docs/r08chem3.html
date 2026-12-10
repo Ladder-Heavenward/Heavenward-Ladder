@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·chem3 · What Does a Voltmeter on a Cell Really Read?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08chem2.html">← 8·chem2 how strong is the mix?</a><a href="r08chem4.html">next: 8·chem4 how do you count molecules with a burette? →</a></p>
+  <div class="tags"><span class="tag chem">8·chem3 · chemistry</span></div>
+  <h1>What Does a Voltmeter on a Cell Really Read?</h1>
+  <p data-pid="ec2e9b">What does a voltmeter on a cell really read? 6chem7 read a cell’s voltage from a table and found the same number on a bench meter. But push two metals into a lemon and the meter’s number sinks as soon as a lamp is joined. Clamp two metals together in dry air and the meter reads nothing, though their surfaces stand at different voltages. Read one cell against two different reference cells and you get two different numbers. This page finds what the meter loses to a cell’s insides, which voltages a meter can read at all, how to move a reading from one reference to another, and how to read one electrode while a current flows through it. Each answer is a difference, and every loss is a current times a resistance: 7phys3’s proportion law and 7phys5’s loop law, applied to cells.</p>
+  <p class="gesture" data-pid="501101">Walk round the loop from one lead of the meter to the other and list every step in voltage on the way: at each joint between two materials, and across each resistance carrying current. The meter reads their sum. A step it cannot reach alone is read against a steady one, and changing the steady one shifts every reading by the same amount. A drop across a resistance is the current times that resistance; take it off.</p>
+</header>
+
+<section class="class step" data-step="8chem31">
+  <h2 class="sthead"><span class="stno">8chem31</span>A Fruit Cell Under Load</h2>
+  <p data-pid="ef8621">Evita pushes a zinc-coated nail and a copper coin into a lemon. Her meter, which draws almost no current, reads 0.90 V. She joins a 1000 Ω resistor across the two metals and the meter falls to 0.45 V. The zinc gives up electrons (6chem4); the copper does not dissolve, it is only the plate where the lemon’s hydrogen ions take them (8chem1).</p>
+  <p data-pid="ae2e97">From here on, a cell’s <i>push</i> is what the meter reads when no current flows, and its <i>hidden resistance</i> is the resistance inside it that every current must cross, as in 7phys42. The meter reads the push less the current times the hidden resistance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one lemon, two readings">
+I = \tfrac{0.45}{1000} = 0.00045\ \text{A} @@ the proportion law on the resistor (7phys3)
+0.90 - 0.45 = 0.45\ \text{V} @@ spent inside the lemon
+\htmlClass{new}{r = \tfrac{0.45}{0.00045} = 1000\ \Omega} @@ the hidden resistance
+  </pre>
+  <p data-pid="fbc491">A red light-emitting diode glows faintly at 0.0002 A once it has 1.8 V across it. Lemons in a row add their pushes and their hidden resistances (7phys4), so n lemons give 0.90n less 0.0002 times 1000n. 8g4 solves the inequality.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how many in a row">
+0.90n - 0.2n \ge 1.8 @@ push less the drop inside
+0.7n \ge 1.8,\quad n \ge 2.57 @@ divide by a positive (8g)
+\htmlClass{new}{n = 3} @@ the least whole number of lemons
+  </pre>
+  <p data-pid="d8ec1f">Loaded-cell technique: <b>a cell’s reading under load is its push less the current times its hidden resistance; find the hidden resistance from the fall in reading over the current, and for cells in a row add both the pushes and the hidden resistances before asking what the load gets.</b> A fruit cell has a fair push and a huge hidden resistance, which is why it lights a diode and not a torch bulb.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chem3.1.1</span><span class="ph understand">understand</span>Why does a cell’s reading fall when it gives current, and what must be added when cells are joined in a row?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chem32">
+  <h2 class="sthead"><span class="stno">8chem32</span>Steps Round a Loop</h2>
+  <p data-pid="eb36ef">Mike clamps a strip of zinc to a strip of copper in dry air and joins the free ends to his meter’s two copper leads. It reads zero. Yet a fine probe held just outside the two bare surfaces, touching neither, finds them a few tenths of a volt apart.</p>
+  <p data-pid="3f9404">From here on, a piece of material’s <i>inside level</i> is the voltage within it, its <i>outside level</i> is the voltage just outside its surface, and its <i>skin step</i> is the first less the second, set up by the charges at its surface. A <i>joint step</i> is the jump in inside level where two materials touch.</p>
+<div class="eqline c6" data-tex="\text{inside} = \text{outside} + \text{skin}"></div>
+  <p data-pid="af6be0">Round Mike’s loop the inside level jumps at the zinc to copper joint and at each lead, and comes back to where it started, so the steps add to nothing (7phys5’s loop law): the meter reads zero. Put a liquid into the loop, as in a cell, and the steps no longer cancel. The meter reads their sum, between two leads of the same copper, where the two skin steps are alike and drop out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what a meter can reach">
+\text{reading} = \text{sum of joint steps} @@ round the loop, lead to lead
+\text{one joint step alone: never} @@ any meter adds joints of its own
+\htmlClass{new}{\text{outside to outside: yes}} @@ read by a probe that touches neither
+  </pre>
+  <p data-pid="cf74a8">Loop technique: <b>a voltmeter reads the difference in inside level between its two leads, which are the same metal, and that is the sum of every joint step round the loop; the step at a single joint between two different materials can never be read alone, while the difference between two outside levels can.</b> This is why 6chem7’s table lists every half against one agreed half: only differences are ever measured.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chem3.2.1</span><span class="ph understand">understand</span>Which voltages can a meter read and which can it never read alone, and why does a loop of metals alone read zero?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chem33">
+  <h2 class="sthead"><span class="stno">8chem33</span>Changing the Reference</h2>
+  <p data-pid="fb8c85">Terry checks a buried steel pipe protected by a small current. The rule his company uses says the pipe must read at least 0.85 V below a copper in copper sulfate electrode set on the soil above it. His kit has a silver chloride electrode instead, and the pipe reads 0.75 V below it.</p>
+  <p data-pid="6c62d4">From here on, a <i>steady half</i> is a half-cell built so that its own step never changes, even while a meter draws a tiny current through it. Each common one stands a fixed amount above the agreed hydrogen half of 6chem7.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>steady half</th><th>above the hydrogen half</th></tr>
+    <tr><th>hydrogen</th><td>0 V</td></tr>
+    <tr><th>silver chloride, strong salt</th><td>0.20 V</td></tr>
+    <tr><th>calomel, strong salt</th><td>0.24 V</td></tr>
+    <tr><th>copper in copper sulfate</th><td>0.32 V</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: one pipe, three scales">
+-0.75\ \text{V against silver chloride} @@ Terry’s reading
+-0.75 + 0.20 = -0.55\ \text{V} @@ against hydrogen: add its offset
+\htmlClass{new}{-0.55 - 0.32 = -0.87\ \text{V}} @@ against copper: take that offset off
+  </pre>
+  <p data-pid="5f161b">Scale technique: <b>to move a reading from one steady half to another, add the first half’s height above hydrogen and take off the second’s; every reading on one scale moves by the same amount.</b> The pipe reads 0.87 V below copper sulfate, past the 0.85 V asked for. A further scale follows the acidity of the water, moving 0.059 V for each step of acidity; that step is a logarithm, and waits for 17·chem.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chem3.3.1</span><span class="ph understand">understand</span>How is a reading moved from one reference to another, and why does every reading move by the same amount?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chem34">
+  <h2 class="sthead"><span class="stno">8chem34</span>Reading One Electrode While Current Flows</h2>
+  <p data-pid="9884cb">Claire studies how fast a steel sample rusts in salt water, and needs the steel’s own voltage while current flows through it. With only two plates in the liquid, the reading also holds the second plate, whose step changes as it carries current, and the drop across the liquid between them.</p>
+  <p data-pid="2d470b">So she uses three. From here on, the <i>test plate</i> is the electrode being studied, the <i>return plate</i> the one that carries the current back, and a steady half, its tip close to the test plate, sits on a meter that draws almost nothing. It is 7phys47’s drive pair and sense pair, built in a liquid.</p>
+  <p data-pid="e84f34">Only the thin layer of liquid between the steady half’s tip and the test plate still carries current inside the sensing loop. Claire’s current is 0.002 A and that layer’s resistance 25 Ω.</p>
+  <pre class="lines" data-k="ember" data-label="this page: taking off the drop">
+0.002 \cdot 25 = 0.050\ \text{V} @@ current times the liquid’s resistance (7phys3)
+0.650\ \text{V read} @@ against the steady half
+\htmlClass{new}{0.650 - 0.050 = 0.600\ \text{V}} @@ the steel’s own step
+  </pre>
+  <p data-pid="b729c3">She also dissolves plenty of a salt that takes no part in the change. Its ions carry nearly all the current, so the liquid’s resistance and the drop both shrink, and the dissolved iron moves away by spreading out, not by being dragged along by the current. Three-plate technique: <b>carry the current through a test plate and a return plate, read the test plate against a steady half that draws no current, set the steady half’s tip close, add an inert salt to carry the current, and take off the current times the liquid’s remaining resistance.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chem3.4.1</span><span class="ph understand">understand</span>Why are three electrodes used to read one electrode under current, and what is still taken off the reading at the end?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8chem35">
+  <h2 class="sthead"><span class="stno">8chem35</span>Moves to Watch Out For</h2>
+  <p data-pid="accf92">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{reading under load} = \text{push}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a loaded cell loses current times its hidden resistance (8chem31)
+\text{lemons side by side raise the voltage}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; side by side shares the current; in a row the pushes add (8chem31)
+\text{a meter reads one joint step}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; any meter adds joints of its own; it reads only a sum round the loop (8chem32)
+\text{new scale} = \text{old} - \text{offset of the first}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; add the first half’s height above hydrogen, take off the second’s (8chem33)
+\text{the steady half carries the current}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the return plate carries it; the steady half only senses (8chem34)
+\text{tip far from the test plate}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; allowed, but a thicker layer of liquid adds to the drop to be taken off (8chem34)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·chem3.5.1</span><span class="ph understand">understand</span>Which move above treats a cell’s reading under load as its push, and what does the reading lose?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·chem3.6.1</span><span class="tagq">do</span>Build a cell from two different metals and an acid, read it alone and with a known resistor across it, and work out its push and hidden resistance.</div>
+  <div class="chq"><span class="chid">8·chem3.6.2</span><span class="tagq">make</span>Make a table of three steady halves of your own invention, each with a height above the agreed zero, and convert a reading taken against one of them to the other two.</div>
+  <div class="chq"><span class="chid">8·chem3.6.3</span><span class="tagq">converse</span>A loop of metals alone reads zero. Decide whether a loop that reads zero must hold no liquid, and give a reason or a loop that shows otherwise.</div>
+  <div class="chq"><span class="chid">8·chem3.6.4</span><span class="tagq">edge</span>Say what a three-electrode reading gives when no current flows at all, and which part of the method then stops mattering.</div>
+  <div class="chq"><span class="chid">8·chem3.6.5</span><span class="tagq">open</span>No meter can read the step at a single joint. Say what it would mean to know that step, and whether any measurement could ever give it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08chem2.html">← 8·chem2 · how strong is the mix?</a><a href="r08chem4.html">8·chem4 · how do you count molecules with a burette? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="fe6799">A cell’s push is its <b>electromotive force</b> or <b>open-circuit voltage</b>, and its hidden resistance is its <b>internal resistance</b>; the fruit cell is the <b>lemon battery</b>. The inside level is the <b>inner potential</b> or <b>Galvani potential</b>, the outside level the <b>outer potential</b> or <b>Volta potential</b>, and the skin step the <b>surface potential</b>; a joint step is a <b>Galvani potential difference</b>, and the measurable difference of outside levels a <b>Volta potential difference</b> or <b>contact potential</b>, read by a <b>Kelvin probe</b>. A steady half is a <b>reference electrode</b>: the <b>standard hydrogen electrode</b>, the <b>silver chloride electrode</b>, the <b>saturated calomel electrode</b> and the <b>copper/copper(II) sulfate electrode</b>; the scale that follows acidity is the <b>reversible hydrogen electrode</b>. The test plate is the <b>working electrode</b>, the return plate the <b>counter</b> or <b>auxiliary electrode</b>, the inert salt the <b>supporting electrolyte</b>, the drop the <b>iR drop</b> across the <b>uncompensated resistance</b>, and the instrument that runs the three a <b>potentiostat</b>. Protecting a pipe by a current is <b>cathodic protection</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="6a7555">Luigi Galvani reported his frog-leg experiments in 1791, and Alessandro Volta, arguing that the voltage came from the contact of two metals, built his pile in 1800. William Thomson, Lord Kelvin, measured the contact potential between two facing metal plates in 1898. The calomel electrode came into laboratory use in the 1890s, and the hydrogen electrode was made the agreed zero in the early twentieth century. The −0.85 V copper sulfate rule for buried steel dates from Robert Kuhn’s work in 1933.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·stat3 · How Should a Group Weigh Its Guesses?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08stat2.html">← 8·stat2 what is a treatment worth?</a><a href="r08stat4.html">next: 8·stat4 how far out is too far out? →</a></p>
+  <div class="tags"><span class="tag stat">8·stat3 · statistics</span></div>
+  <h1>How Should a Group Weigh Its Guesses?</h1>
+  <p data-pid="349657">How should a group weigh its guesses? A forecaster says “70% chance of rain” every morning; a room of people guess the weight of a cake; a committee must pick one of two plans. Some guesses are better than others, and some ways of pooling them are better than others. This page scores a stated chance by its squared miss, checks whether “seventy percent” comes true seven times in ten, shows with 8stat1’s squared misses exactly when a crowd beats its members, runs a meeting by rounds, by motions and by private ranking, finds what a group loses by talking only about what all of it knows, adds pleasures and pains over everyone, and ends with forecasts that change what they forecast.</p>
+  <p class="gesture" data-pid="2c4736">Score each guess by how far it misses, squared, and average the scores. Pool guesses so that each member’s own knowledge reaches the pool before anyone else’s view can bend it. And when a forecast changes what people do, judge it by what would have happened had they done nothing.</p>
+</header>
+
+<section class="class step" data-step="8stat31">
+  <h2 class="sthead"><span class="stno">8stat31</span>Scoring a Stated Chance by Its Squared Miss</h2>
+  <p data-pid="cb7467">Terry forecasts rain for five days, as chances: 0.9, 0.7, 0.2, 0.6 and 0.1. It rained on the first two days only. Write 1 for a day it rained and 0 for a day it did not, and square the miss between his chance and what happened.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s five days">
+(0.9 - 1)^2 = 0.01,\ \ (0.7 - 1)^2 = 0.09 @@ rain, rain
+(0.2 - 0)^2 = 0.04,\ \ (0.6 - 0)^2 = 0.36 @@ dry, dry
+(0.1 - 0)^2 = 0.01 @@ dry
+\htmlClass{new}{\tfrac{0.51}{5} = 0.102} @@ saying 0.5 every day scores 0.25
+  </pre>
+  <p data-pid="2947b3">From here on, a forecaster’s <i>miss score</i> is the mean, over the forecasts, of the squared gap between the stated chance and what happened, written 1 or 0. Lower is better: 0 is a perfect record, and saying one half every time scores a quarter.</p>
+  <p data-pid="748895">The score rewards honesty. Suppose the forecaster believes the chance is q but states p. By 5stat3’s price of a gamble, the score to expect is q(1 − p)² + (1 − q)p², and completing the square (8i) shows it is least when p = q.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why stating your belief pays">
+q(1 - p)^2 + (1 - q)p^2 @@ the score to expect
+= p^2 - 2qp + q @@ 5i, multiplied out
+\htmlClass{new}{= (p - q)^2 + q(1 - q)} @@ least at p = q (8f)
+  </pre>
+  <p data-pid="17472a">Miss-score technique: <b>score a list of stated chances by the mean of their squared misses against what happened, so that lower is better, and a forecaster expects the best score only by stating the chance they believe.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat3.1.1</span><span class="ph understand">understand</span>How is a list of stated chances scored by its squared misses, and why does a forecaster expect the best score only by stating the chance they truly believe?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat32">
+  <h2 class="sthead"><span class="stno">8stat32</span>Seventy Percent Should Come True Seven Times in Ten</h2>
+  <p data-pid="1a0471">Claire’s firm gives a chance that each job will finish on time. Over a year she sorts the jobs by the chance stated and counts how many of each kind did finish on time.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>chance stated</th><th>jobs</th><th>on time</th><th>share on time</th></tr>
+    <tr><th>0.9</th><td>20</td><td>11</td><td>0.55</td></tr>
+    <tr><th>0.7</th><td>10</td><td>6</td><td>0.6</td></tr>
+    <tr><th>0.5</th><td>10</td><td>5</td><td>0.5</td></tr>
+  </table></div>
+  <p data-pid="dc249a">From here on, a forecaster is <i>true to their word</i> when, among the forecasts at each stated chance, the share that came true is close to that chance. Claire’s firm is true to its word at one half and far too sure at nine in ten.</p>
+  <p data-pid="1a61b9">The fix is 5logi72’s record of like jobs. The firm’s record says about 55% of such jobs finish on time. Start every forecast from the record, and move away from it only for a difference the job can name.</p>
+  <p data-pid="bc9c58">True-to-word technique: <b>sort a forecaster’s past forecasts by the chance stated, compare each stated chance with the share that came true, and where they part, start future forecasts from the record of like cases.</b> Being true to one’s word is not enough on its own: saying the record’s chance every time is true to its word but tells no job from another, which the miss score of footing 1 catches.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat3.2.1</span><span class="ph understand">understand</span>How do you check whether a forecaster’s stated chances come true as often as they say, and why is matching the record not enough on its own?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat33">
+  <h2 class="sthead"><span class="stno">8stat33</span>A Crowd Beats Its Average Member</h2>
+  <p data-pid="82e640">At Joy’s fête, five people guess the weight of a cake in grams: 700, 760, 820, 880 and 1,040. It weighs 800. The crowd’s guess is their mean, 840. 8stat1’s squared-misses technique, with c the true weight, splits the members’ misses into two parts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five guesses, true weight 800">
+\text{misses: } -100, -40, 20, 80, 240 @@ mean of squares 15200
+\text{from the mean: } -140, -80, -20, 40, 200 @@ mean of squares 13600: the spread
+\text{crowd’s miss: } (840 - 800)^2 = 1600 @@ 
+\htmlClass{new}{15200 = 13600 + 1600} @@ 8stat1, divided by n
+  </pre>
+  <p data-pid="3a51e7">Crowd technique: <b>the crowd’s squared miss equals its members’ mean squared miss less the spread of their guesses, so the crowd’s mean is never worse than its average member, and is better by exactly how much the guesses differ.</b> A crowd whose members all lean the same way, because they heard the same rumour, has little spread and keeps the lean; the gain comes from guesses that differ for different reasons.</p>
+<div class="eqline c6" data-tex="(\bar x - t)^2 = \tfrac1n \textstyle\sum (x_i - t)^2 - \sigma^2"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat3.3.1</span><span class="ph understand">understand</span>How does the squared miss of a crowd’s mean guess compare with its members’ misses, and what kind of crowd gains most from pooling?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat34">
+  <h2 class="sthead"><span class="stno">8stat34</span>Rounds of Guesses Behind a Screen</h2>
+  <p data-pid="34b95a">Mike asks seven builders how many weeks a repair will take. None knows who the others are. Their first guesses are 4, 6, 7, 8, 9, 12 and 20. Mike sends back the median and quartiles (5stat2), and asks those outside the quartiles for their reasons.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two rounds, in weeks">
+\text{round 1: } 4, 6, 7, 8, 9, 12, 20 @@ median 8; quartiles 6, 12
+\text{reasons sent round with the summary} @@ unsigned
+\text{round 2: } 6, 7, 8, 8, 9, 10, 12 @@ median 8; quartiles 7, 10
+\htmlClass{new}{\text{stop: the quartiles barely moved}} @@ report 8, with 7 to 10
+  </pre>
+  <p data-pid="5d4f62">From here on, a <i>screened round</i> is one in which each member answers alone, unnamed, and then sees only a summary of all the answers and the reasons given for the far ones. Screened-round technique: <b>gather unnamed estimates, send back their median, quartiles and the reasons for the far answers, let each member revise alone, and repeat until the answers stop moving.</b> The screen keeps the loudest or most senior voice from pulling the rest; the reasons let a far answer that knows something persuade.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat3.4.1</span><span class="ph understand">understand</span>How do repeated unnamed rounds with a summary bring a group’s estimates together, and what does keeping the answers unnamed protect against?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat35">
+  <h2 class="sthead"><span class="stno">8stat35</span>Motions in a Fixed Order</h2>
+  <p data-pid="5f638d">Jean chairs her allotment club. Randy moves to buy a shed. Before it is voted, Evita moves to amend it to “a green shed”, and then Sarah moves to put the whole matter off until next month. Three motions are open at once. Which is voted first?</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>rank</th><th>motion</th><th>may be made while open</th></tr>
+    <tr><th>1</th><td>end the meeting</td><td>anything below</td></tr>
+    <tr><th>2</th><td>put it off to a set time</td><td>amend, main</td></tr>
+    <tr><th>3</th><td>amend</td><td>main</td></tr>
+    <tr><th>4</th><td>main motion</td><td>nothing else open</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: the club’s three motions">
+\text{open: main, then amend, then put off} @@ each ranks above the last
+\text{vote “put off”: it fails} @@ the last made goes first
+\text{vote “amend”: it passes} @@ the motion is now a green shed
+\htmlClass{new}{\text{vote the main motion, as amended}} @@ it passes
+  </pre>
+  <p data-pid="a571af">Motion-order technique: <b>rank the kinds of motion in a fixed order; a new motion may be made only if it ranks above every motion still open, and the open motions are settled from the last made back to the first.</b> The fixed order means everyone knows what is being voted and nothing is voted twice. A group that decides by agreement instead of votes records a decision only when no member stands in its way; a member who disagrees but will not stop it says so and stands aside.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat3.5.1</span><span class="ph understand">understand</span>How does a fixed order of motions decide which open motion is voted first, and what does a group that decides by agreement do instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat36">
+  <h2 class="sthead"><span class="stno">8stat36</span>Write Alone, Then Pool</h2>
+  <p data-pid="dbd194">Sarah’s team must pick one idea for a garden project. Each of four members first writes ideas alone, in silence. Then each reads out one idea in turn until all are listed, the team asks only what each means, and each member privately ranks a top three: 3 points for first, 2 for second, 1 for third.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four private rankings of P, Q, R and S">
+\text{Sarah: Q, P, R;\ Joy: P, Q, S} @@ 
+\text{Terry: R, Q, P;\ Mike: Q, S, P} @@ 
+P:\ 2 + 3 + 1 + 1 = 7 @@ 
+Q:\ 3 + 2 + 2 + 3 = 10 @@ 
+\htmlClass{new}{R:\ 4,\ \ S:\ 3} @@ Q is chosen
+  </pre>
+  <p data-pid="bbdd52">A quicker version gives each member a few dots to place on the listed ideas, more than one on an idea if they wish, and counts the dots. A large gathering can go further and let members set the list itself, each running a talk on a topic they raise and moving freely between talks.</p>
+  <p data-pid="d84963">Write-alone technique: <b>have each member write ideas alone before any are heard, list them one per member in turn, discuss only to make each clear, and choose by adding private rankings or dots.</b> As in 5logi74, writing alone first stops the first speaker setting the list, and private ranking stops a vote following the room.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat3.6.1</span><span class="ph understand">understand</span>Why does a group have each member write ideas alone before any are heard, and how are private rankings turned into a choice?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat37">
+  <h2 class="sthead"><span class="stno">8stat37</span>What Everyone Already Knew</h2>
+  <p data-pid="11f070">Three members, Joy, Claire and Randy, choose between two suppliers. Supplier A has four good points, and all three know all four. Supplier B has six good points, but each member knows only two, a different two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: good points each member knows">
+\text{each alone: A } 4,\ \text{B } 2 @@ so each prefers A
+\text{talk only of shared points: A } 4,\ \text{B } 0 @@ the group picks A
+\htmlClass{new}{\text{pool everything: A } 4,\ \text{B } 6} @@ B was better
+  </pre>
+  <p data-pid="6fe271">Talk tends to run to what all already know: a point all hold is more likely to be mentioned, and it is agreed with when it is. A point held by one member is mentioned less and doubted more. So the group chooses as each member would alone, and the better choice, spread across members, stays hidden.</p>
+  <p data-pid="0df756">Hidden-points technique: <b>when good points for one choice are spread one to a member and those for the other are known to all, discussion that runs to shared points picks the worse choice; so ask each member to list what only they know before any choice is discussed.</b> A table of who knows which point, filled in before the vote, shows the hidden total.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat3.7.1</span><span class="ph understand">understand</span>How can a group pick the worse of two choices when each member knows different points about one of them, and what step guards against it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat38">
+  <h2 class="sthead"><span class="stno">8stat38</span>Adding Pleasures and Pains</h2>
+  <p data-pid="2d69d9">Randy’s council can spend its budget on a one-day fair or on mending a road. Each choice brings some pleasure and some pain. For each, the council scores how strong it is, how many days it lasts, how sure it is, how soon it comes, and how many people it touches.</p>
+  <pre class="lines" data-k="ember" data-label="this page: strength × days × sureness × soonness × people">
+\text{fair: } 2 \times 1 \times 0.9 \times 1 \times 3000 = 5400 @@ enjoyment
+\text{fair: } -1 \times 1 \times 1 \times 1 \times 200 = -200 @@ noise for neighbours
+\text{road: } 1 \times 300 \times 0.8 \times 0.5 \times 400 = 48000 @@ smoother trips, next year
+\text{road: } -2 \times 20 \times 1 \times 1 \times 400 = -16000 @@ closed while mended
+\htmlClass{new}{5200 \text{ against } 32000} @@ the road wins
+  </pre>
+  <p data-pid="70024d">Sureness is a chance, so each product is 5stat3’s price of a gamble for one consequence, and the total is a sum of prices (5stat3’s expected-values-add).</p>
+  <p data-pid="679ef8">Pleasure-sum technique: <b>score each consequence of an act for strength, length, sureness, soonness and the number of people touched, multiply the scores, add them over every consequence with pains taken as negative, and compare acts by their totals.</b> The totals are only as good as the strength scores, and one person’s “strength 2” need not equal another’s; the method makes that guess visible but cannot remove it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat3.8.1</span><span class="ph understand">understand</span>How are the pleasures and pains of an act turned into one total, and what does the method leave to guesswork?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat39">
+  <h2 class="sthead"><span class="stno">8stat39</span>A Warning That Hides Its Own Proof</h2>
+  <p data-pid="dd9e13">A river is forecast to flood Evita’s town. Building sandbag walls costs 2. Without them the flood would do damage of 10; with them, 1. The town builds, the water rises, and the damage is small. Some say the warning was a fuss about nothing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the town loses, each response">
+\text{build: } 2 + 1 = 3 @@ what was seen
+\text{do nothing: } 10 @@ never seen
+\htmlClass{new}{\text{the warning saved } 7} @@ the gap between the two
+  </pre>
+  <p data-pid="4f260f">The outcome depends on the response, and the response depends on the forecast. A warning heeded makes its own evidence vanish: the harm it foretold never comes, because it was heeded. A forecast can even undo itself, as 7econ47’s café forecast did, when acting on it makes it false.</p>
+  <p data-pid="f96f61">Heeded-warning technique: <b>write the outcome as depending on the response to a forecast, and judge the forecast by the outcome had nobody responded, read from a comparison such as like places that did not respond, never from the outcome alone.</b> Small harm after a warning is what a good warning, well heeded, looks like.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat3.9.1</span><span class="ph understand">understand</span>Why can a warning that was heeded leave no evidence that it was needed, and how should such a warning be judged?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat310">
+  <h2 class="sthead"><span class="stno">8stat310</span>Safer Gear, Bolder Use</h2>
+  <p data-pid="e64429">A fleet of taxis is fitted with brakes that stop the wheels locking. Tests show a crash with the new brakes injures 30% fewer people. A year on, Mike finds injuries per kilometre driven fell by only 16%. The drivers, feeling safer, drove closer and faster, and crashed more often.</p>
+  <pre class="lines" data-k="ember" data-label="this page: injuries per kilometre, after over before">
+\text{injuries per crash: } \times 0.7 @@ the brakes
+\text{crashes per kilometre: } \times 1.2 @@ bolder driving
+0.7 \times 1.2 = 0.84 @@ a fall of 16%, not 30%
+\htmlClass{new}{\tfrac{0.30 - 0.16}{0.30} \approx 0.47} @@ about half the gain given back
+  </pre>
+  <p data-pid="f2adae">From here on, the <i>share given back</i> is the part of a safety gain that changed behaviour takes away: the expected fall less the seen fall, over the expected fall.</p>
+  <p data-pid="de8a34">Given-back technique: <b>split a harm rate into parts that multiply, such as how often an event happens and how much harm each brings, compare each part before and after a safety change, and the share given back is the expected fall less the seen fall, over the expected fall.</b> Other changes over the same year can move the rates too, so a fleet without the new brakes, watched over the same year, is the fair comparison.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat3.10.1</span><span class="ph understand">understand</span>How is a harm rate split into parts to show how much of a safety gain changed behaviour gives back, and what comparison makes the estimate fair?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat311">
+  <h2 class="sthead"><span class="stno">8stat311</span>Moves to Watch Out For</h2>
+  <p data-pid="60aa48">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{say } 0.95 \text{ when you believe } 0.8\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it raises the score to expect; the squared miss is least at the chance believed (8stat31)
+\text{true to its word, so a good forecaster}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the record’s chance every time is true to its word and tells no case apart (8stat32)
+\text{the crowd beats every member}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it beats the average member; one member can still be nearer (8stat33)
+\text{open discussion, then a show of hands}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the first speaker sets the list and the vote follows the room; write alone first (8stat36)
+\text{talk about what we all know}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the points held by one member each stay hidden (8stat37)
+\text{little harm came, so the warning was wrong}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; judge it by the outcome had nobody responded (8stat39)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat3.11.1</span><span class="ph understand">understand</span>Which move above judges a heeded warning by what happened after it, and which comparison should it use instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·stat3.12.1</span><span class="tagq">do</span>Keep a week of your own forecasts, as chances, for things you can check by evening, and work out your miss score. Compare it with the score of saying one half every time.</div>
+  <div class="chq"><span class="chid">8·stat3.12.2</span><span class="tagq">make</span>Make up a crowd of guesses whose mean is further from the truth than one member’s guess, and check that it still beats the members’ average squared miss.</div>
+  <div class="chq"><span class="chid">8·stat3.12.3</span><span class="tagq">converse</span>Stating the chance you believe gives the best squared miss to expect. Decide whether scoring by the plain size of the miss instead also rewards stating your belief, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">8·stat3.12.4</span><span class="tagq">edge</span>Every member of a crowd gives the same guess. Say what the crowd technique gives, and what pooling such a crowd gains.</div>
+  <div class="chq"><span class="chid">8·stat3.12.5</span><span class="tagq">open</span>A forecast of a crowded day makes people stay home, and a forecast of a quiet one brings them out. Say what you would publish, and how you would test whether it helps.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08stat2.html">← 8·stat2 · what is a treatment worth?</a><a href="r08stat4.html">8·stat4 · how far out is too far out? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c97fa8">The miss score is the <b>Brier score</b>, and a score that is best when the forecaster states their belief is a <b>proper scoring rule</b>. Being true to one’s word is <b>calibration</b>, and starting from the record of like cases is <b>reference class forecasting</b>, the cure for the <b>planning fallacy</b>. Footing 3 is the <b>wisdom of the crowd</b>, and its split is the <b>diversity prediction</b> result. Screened rounds are the <b>Delphi method</b>. The fixed order of motions is the <b>order of precedence</b> in <b>Robert’s Rules of Order</b>, and deciding by agreement is <b>consensus decision-making</b>. Writing alone then ranking is the <b>nominal group technique</b>, the dots are <b>dot-voting</b>, and a gathering that sets its own list is <b>open space technology</b>. The hidden better choice is a <b>hidden profile</b>, and talk running to what all know is <b>shared information bias</b>. Adding pleasures and pains is the <b>felicific calculus</b>, or <b>hedonic calculus</b>. A heeded warning that looks needless is the <b>preparedness paradox</b>, a forecast that undoes itself is a <b>self-defeating prophecy</b>, and giving back a safety gain is <b>risk compensation</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="750a91">Glenn Brier proposed his score for weather forecasts in 1950. Francis Galton reported the median of a crowd’s guesses at an ox’s weight in 1907, and Scott Page set out the diversity prediction result in 2007. Daniel Kahneman and Amos Tversky named the planning fallacy in 1979. Norman Dalkey and Olaf Helmer developed the Delphi method at the RAND Corporation in the 1950s and published it in 1963. Henry Martyn Robert published his <i>Rules of Order</i> in 1876. Andre Delbecq and Andrew Van de Ven described the nominal group technique in 1971, and Harrison Owen open space technology in the 1980s. Garold Stasser and William Titus showed hidden profiles in 1985. Jeremy Bentham listed the circumstances of a pleasure in 1789. Robert K. Merton wrote of self-fulfilling and self-defeating prophecies in the 1940s. Sam Peltzman argued for offsetting behaviour in 1975, and a study of Munich taxis with anti-lock brakes in the 1980s found it in drivers.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

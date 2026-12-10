@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·nav2 · How Does a Clock Stay Right?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09nav.html">← 9·nav how high is the tide between the tables?</a><a href="r09nav3.html">next: 9·nav3 how do you measure a speed by the clock? →</a></p>
+  <div class="tags"><span class="tag nav">9·nav2 · navigation</span></div>
+  <h1>How Does a Clock Stay Right?</h1>
+  <p data-pid="152509">How does a clock stay right? No clock keeps perfect time. A ship’s clock that gains a few seconds a day can still find the ship’s place to a mile, a pendulum clock in a cold hall can lose seconds it gained in a warm one, and a computer’s clock must be set over a line whose delay nobody can see. This page judges a clock by its rate and carries its error forward by steps that add (9h1), finds the length of a pendulum that beats seconds, cancels the growth of a warm rod with a second metal, evens a spring’s push with a cone, sets a clock by messages sent out and back, and works out with the quadratic formula (8i4) how long a clock left on its own stays inside its allowance.</p>
+  <p class="gesture" data-pid="10e8d3">A clock is judged not by its error but by how its error changes. Find the change per day, the rate, from two checks against a better clock, and the error on any later day is a straight line through those checks (9e4). When the rate itself drifts, the error bends upward, and the bend is a square in time.</p>
+</header>
+
+<section class="class step" data-step="9nav21">
+  <h2 class="sthead"><span class="stno">9nav21</span>A Clock Judged by Its Rate</h2>
+  <p data-pid="3c16f0">Mike’s ship carries a sea clock in a padded box. On 1 March a radio time signal at noon finds it reading 12:00:12, so it is 12 s fast. On 11 March the signal finds it 32 s fast. It has gained 20 s in 10 days.</p>
+  <p data-pid="da1b76">From here on, a clock’s <i>error</i> is what it reads less the true time, and its <i>rate</i> is the change in its error per day, both signed (5b): positive when it gains.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sea clock’s error, day by day">
+\text{rate} = \tfrac{32 - 12}{10} = +2.0\ \text{s a day} @@ two checks
+e(n) = 12 + 2.0\,n @@ steps that add (9h1)
+\text{1 April: } n = 31,\ \ e = 12 + 62 @@ 
+\htmlClass{new}{= 74\ \text{s fast}} @@ take it off every reading
+  </pre>
+  <p data-pid="4fef38">Rate technique: <b>check a clock against a better one on two days, take the change in its error over the days between as its rate, and carry the error forward as the first error plus the rate times the days since; a good clock need not have zero rate, only a steady one.</b> Uncorrected, 74 s is about a third of a degree of the Earth’s turning (5nav61), which at the equator is about 18 sea miles of longitude.</p>
+  <p data-pid="bbfcd4">The sea clock never leaves its box. To time a sight of the Sun on deck, the navigator carries a small watch, compares it with the sea clock just before and just after, and takes the sea clock’s time through the watch.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav2.1.1</span><span class="ph understand">understand</span>What is a clock’s rate, how is it found from two checks, and how is the error carried to a later day?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9nav22">
+  <h2 class="sthead"><span class="stno">9nav22</span>The Length That Beats Seconds</h2>
+  <p data-pid="76b660">Claire’s tall clock has a pendulum just under a metre long, and each swing from one side to the other takes one second. From here on, a pendulum’s <i>beat</i> is the time of one swing one way.</p>
+  <p data-pid="ce6f0a">Measured pendulums show one law of lengths: the length goes with the square of the beat. Double the beat and the length is four times; halve it and the length is a quarter. At middle latitudes the pendulum that beats seconds is about 0.994 m long.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the law of lengths">
+\tfrac{L_2}{L_1} = \big(\tfrac{T_2}{T_1}\big)^2 @@ direct proportion to the square (5j3)
+\text{beat } \tfrac12\ \text{s}: \ 0.994 \times \tfrac14 @@ 
+\htmlClass{new}{\approx 0.249\ \text{m}} @@ a mantel clock’s pendulum
+  </pre>
+  <p data-pid="3ede1b">A rod too long by a small share s makes the beat longer by about half that share, since the beat goes with the square root of the length (8f3) and the square of one plus half of s is one plus s, plus a quarter of s squared, which is tiny. Claire’s rod, 0.1 mm too long, gives a share of about one part in 9940.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a rod 0.1 mm too long">
+(1 + \tfrac s2)^2 = 1 + s + \tfrac{s^2}4 \approx 1 + s @@ so the beat grows by s/2
+\tfrac s2 \approx \tfrac{1}{19\,880} @@ 
+\htmlClass{new}{86\,400 \times \tfrac{1}{19\,880} \approx 4.3\ \text{s lost a day}} @@ seconds in a day
+  </pre>
+  <p data-pid="9174ec">Seconds-length technique: <b>a pendulum’s length goes with the square of its beat, so the seconds length fixes every other; and a small share of extra length slows the clock by half that share.</b> Things fall a little less strongly near the equator, so the seconds pendulum there is shorter, about 0.991 m, against about 0.996 m near the poles; a length defined by it would differ from place to place. Why the square, and what sets the length, is 24·phys’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav2.2.1</span><span class="ph understand">understand</span>How does a pendulum’s length depend on its beat, and how much does a small share of extra length slow the clock?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9nav23">
+  <h2 class="sthead"><span class="stno">9nav23</span>Two Metals That Cancel</h2>
+  <p data-pid="713d47">Claire’s clock stands in a hall that is 10 degrees warmer in summer than in winter. A steel rod grows by about 12 millionths of its length for each degree it warms. From here on, a metal’s <i>growth per degree</i> is that share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a plain steel rod, 10 degrees warmer">
+\text{share} = 0.000\,012 \times 10 = 0.000\,12 @@ growth per degree times degrees
+\text{beat longer by } 0.000\,06 @@ half the share (9nav22)
+\htmlClass{new}{86\,400 \times 0.000\,06 \approx 5.2\ \text{s lost a day}} @@ 
+  </pre>
+  <p data-pid="fb079a">A gridiron cancels it. Steel rods hang down from the top; from their foot, brass rods, which grow about 19 millionths per degree, stand up and carry the bob. Steel’s growth lowers the bob and brass’s raises it. They cancel when the steel length times its growth equals the brass length times its, and the difference of the lengths is the working length.</p>
+  <pre class="lines" data-k="ember" data-label="this page: steel down, brass up (5g8)">
+12\,L_s = 19\,L_b @@ growths cancel
+L_s - L_b = 0.994 @@ the working length
+L_s\big(1 - \tfrac{12}{19}\big) = 0.994 @@ put one in the other
+\htmlClass{new}{L_s \approx 2.70\ \text{m},\ \ L_b \approx 1.70\ \text{m}} @@ so three runs of steel, two of brass
+  </pre>
+  <p data-pid="5686cb">Cancel technique: <b>arrange two metals so the one growing downward and the one growing upward give equal growths, each length times its growth per degree, and the working length between them stays fixed as the temperature changes.</b> A jar of mercury as the bob does the same: the mercury rises in its jar as the rod lowers it. A rod of a nickel steel that grows only about 1.2 millionths per degree, a tenth of steel’s, needs no partner for most clocks: 10 degrees then costs about half a second a day.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav2.3.1</span><span class="ph understand">understand</span>How do two metals in one pendulum cancel each other’s growth, and what balance fixes their lengths?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9nav24">
+  <h2 class="sthead"><span class="stno">9nav24</span>A Cone That Evens the Spring</h2>
+  <p data-pid="9bff30">Jean’s old pocket watch is driven by a coiled spring in a drum. Fully wound, the spring pulls the drum hard; nearly run down, it pulls half as hard. A watch’s beat shifts a little with the push it gets, so an even push keeps better time.</p>
+  <p data-pid="606c72">The drum pulls a fine chain wound on a cone. When the spring is strong, the chain comes off the cone’s narrow end; as the spring weakens, the chain pulls at wider and wider places. From here on, a pull’s <i>turning effect</i> is the pull times its distance from the axle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one turning effect, 36 units">
+\text{pull} \times \text{radius} = 36 @@ held the same
+\text{pull } 12 \Rightarrow \text{radius } 3\ \text{mm} @@ fully wound
+\text{pull } 9 \Rightarrow \text{radius } 4\ \text{mm} @@ halfway
+\htmlClass{new}{\text{pull } 6 \Rightarrow \text{radius } 6\ \text{mm}} @@ nearly run down
+  </pre>
+  <p data-pid="33d8a3">Cone technique: <b>to give an even turning effect from a pull that weakens, take the chain off at a radius in inverse proportion to the pull (5j3), so the pull times the radius stays the same.</b> The radius at each turn is fixed this way; the shape of the cone’s side between the turns needs how the pull falls as the chain unwinds and the summing of rung 16.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav2.4.1</span><span class="ph understand">understand</span>How does the cone give an even turning effect from a spring that weakens, and what kind of proportion fixes its radius?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9nav25">
+  <h2 class="sthead"><span class="stno">9nav25</span>Setting a Clock by Messages Out and Back</h2>
+  <p data-pid="18b927">Sarah’s computer asks a time server for the time. The message takes time to travel, and nobody can see how long. So it stamps four times: when it sends, by its own clock; when the server receives and when it replies, by the server’s clock; and when the reply comes back, by its own clock.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>stamp</th><th>what happens</th><th>clock</th><th>reads, s</th></tr>
+    <tr><th>t₁</th><td>computer sends</td><td>computer</td><td>10.000</td></tr>
+    <tr><th>t₂</th><td>server receives</td><td>server</td><td>10.130</td></tr>
+    <tr><th>t₃</th><td>server replies</td><td>server</td><td>10.131</td></tr>
+    <tr><th>t₄</th><td>computer receives</td><td>computer</td><td>10.061</td></tr>
+  </table></div>
+  <p data-pid="61f263">From here on, the <i>offset</i> is the server’s clock less the computer’s, and the <i>delay</i> is the time spent travelling, out and back. Each leg’s difference of stamps is its travel plus or minus the offset; take the two legs together and one or the other cancels.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four stamps, signed (5b)">
+\text{offset} = \tfrac{(t_2 - t_1) + (t_3 - t_4)}{2} @@ travel cancels
+= \tfrac{0.130 + 0.070}{2} = 0.100\ \text{s} @@ server ahead
+\text{delay} = (t_4 - t_1) - (t_3 - t_2) @@ offset cancels
+\htmlClass{new}{= 0.061 - 0.001 = 0.060\ \text{s}} @@ out and back
+  </pre>
+  <p data-pid="36e5e9">Out-and-back technique: <b>stamp a message out and its reply back, two stamps on each clock; half the sum of the two legs’ differences is the offset, and the round trip less the time at the far end is the delay, provided the trip takes equally long each way.</b> If it does not, the offset is wrong by half the difference of the two legs, and no stamps can show it. Two labs can also compare clocks by both timing one satellite’s signal: in the difference of their readings, the satellite’s own error cancels. What “at the same time” means for distant clocks is 29·phys’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav2.5.1</span><span class="ph understand">understand</span>How do four stamps give a clock’s offset and the delay, and what must be assumed about the two legs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9nav26">
+  <h2 class="sthead"><span class="stno">9nav26</span>A Clock Left on Its Own</h2>
+  <p data-pid="d1ebeb">Terry looks after a phone mast whose clock is steered by satellite signals. A storm cuts the signal. The clock now runs on its own, and the network needs it within a microsecond, 1000 ns, of true time.</p>
+  <p data-pid="99cde1">When the signal went, the clock was 100 ns off and running 20 ns an hour fast. Its rate is not quite steady: as its crystal ages the rate grows by 1 ns an hour every hour. From here on, a clock’s <i>ageing</i> is that steady growth of its rate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the error after t hours">
+\text{rate at } t:\ 20 + t @@ steps that add (9h1)
+\text{mean rate: } \tfrac{20 + (20 + t)}{2} = 20 + \tfrac t2 @@ over equal hours (5j9)
+x(t) = 100 + 20t + \tfrac12 t^2 @@ start, plus mean rate times t
+100 + 20t + \tfrac12 t^2 = 1000 @@ the allowance
+t^2 + 40t - 1800 = 0 @@ times two, rearranged
+\htmlClass{new}{t = -20 + \sqrt{2200} \approx 26.9\ \text{h}} @@ the positive root (8i4)
+  </pre>
+  <p data-pid="8b898c">On its first rate alone the clock would last 45 h. The ageing costs it 18 of them, and the square in time overtakes any straight line in the end. Holdover technique: <b>a clock left on its own drifts by its starting error, plus its rate times the time, plus half its ageing times the time squared; set that equal to the allowance and the positive root of the quadratic is how long it stays inside.</b> A clock with smaller rate and ageing at the moment the signal goes, because it was steered well, holds over longer; a clock checked by messages (9nav25) can be steered back before it runs out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav2.6.1</span><span class="ph understand">understand</span>How does a clock’s error grow when it is left on its own, and how is the time it stays inside its allowance found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9nav27">
+  <h2 class="sthead"><span class="stno">9nav27</span>Moves to Watch Out For</h2>
+  <p data-pid="9f5b7e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the clock gains, so it is useless}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a steady rate is carried forward and taken off; only an unsteady rate spoils a clock (9nav21)
+\text{error} = \text{rate} \times \text{days}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; add the error on the day of the first check (9nav21)
+\text{half the beat, half the length}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the length goes with the square of the beat: a quarter (9nav22)
+\text{steel and brass rods of equal length}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; each length times its growth per degree must match, so the brass is shorter (9nav23)
+\text{offset} = t_2 - t_1\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that leg holds the travel time as well; take both legs (9nav25)
+\text{left alone, the error grows in a straight line}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; ageing adds a term in the square of the time (9nav26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav2.7.1</span><span class="ph understand">understand</span>Which move above reads the offset from one leg alone, and why do two legs remove the travel time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·nav2.8.1</span><span class="tagq">do</span>Given a clock’s errors on two check days, find its rate and its error on a later day, then say how many miles of longitude that error would cost a navigator at the equator.</div>
+  <div class="chq"><span class="chid">9·nav2.8.2</span><span class="tagq">make</span>Make a gridiron from steel and a metal of your choosing, with its growth per degree, and find the lengths of the two metals that keep the seconds length fixed.</div>
+  <div class="chq"><span class="chid">9·nav2.8.3</span><span class="tagq">converse</span>Four stamps give the offset if the legs take equal time. Given the true offset, find how long each leg took, and say why a clock that knew its offset could measure each leg separately.</div>
+  <div class="chq"><span class="chid">9·nav2.8.4</span><span class="tagq">edge</span>Find a clock whose ageing is negative, its rate falling, and decide whether its error must ever leave its allowance, and what the quadratic says when it never does.</div>
+  <div class="chq"><span class="chid">9·nav2.8.5</span><span class="tagq">open</span>No set of stamps exchanged between two clocks can show whether the two legs took equal time. Say what else, outside the stamps, could tell you, and whether any measurement could settle it without assuming something.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09nav.html">← 9·nav · how high is the tide between the tables?</a><a href="r09nav3.html">9·nav3 · how do you measure a speed by the clock? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="fd5771">The sea clock is a <b>marine chronometer</b>, its rate the <b>daily rate</b> and its error the <b>chronometer error</b>, found by <b>rating</b> against time signals; the small watch carried on deck is a <b>hack watch</b> or <b>comparing watch</b>, and the lab’s standard an <b>observatory chronometer</b>. The pendulum that beats seconds is the <b>seconds pendulum</b>, and the law of lengths comes from the pendulum’s <b>period</b>. Growth per degree is the <b>coefficient of thermal expansion</b>; the steel and brass frame is the <b>gridiron pendulum</b>, the jar the <b>mercury pendulum</b>, and the nickel steel <b>invar</b>. The cone is a <b>fusee</b>, driven by the <b>mainspring</b> in its <b>barrel</b>; the turning effect is <b>torque</b>, and a beat that does not change with the push is <b>isochronism</b>. Setting a clock by four stamps is <b>Cristian’s algorithm</b> and the <b>Network Time Protocol</b>, with its <b>offset</b> and <b>round-trip delay</b>; the equal-legs assumption is <b>Einstein synchronisation</b>, and two labs timing one satellite use <b>common-view time transfer</b> or <b>two-way satellite time and frequency transfer</b>; networks use the <b>Precision Time Protocol</b> and the <b>White Rabbit</b> project. A clock left on its own is in <b>holdover</b>; a clock steered by satellites is a <b>GPS-disciplined oscillator</b>, its rate the <b>frequency offset</b> and its ageing the <b>aging rate</b>; the telecom allowances are set in ITU-T recommendations such as <b>G.8261</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b058df">Christiaan Huygens built the pendulum clock in 1656. John Wilkins proposed a measure of length from the seconds pendulum in 1668, and Jean Richer found in 1672 at Cayenne that his clock lost about two and a half minutes a day; the French Academy weighed the seconds pendulum for the metre in 1791 and chose a share of the meridian instead. George Graham made the mercury pendulum in 1721 and John Harrison the gridiron about 1726; Harrison’s sea watch H4 was tried at sea from 1761. Charles-Édouard Guillaume found invar in 1896 and received the Nobel Prize in physics for it in 1920. The fusee was in use in the fifteenth century. Albert Einstein set out the equal-legs synchronisation in 1905; David Mills published the Network Time Protocol in 1985, and Flaviu Cristian his algorithm in 1989.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

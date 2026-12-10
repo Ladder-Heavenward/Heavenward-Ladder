@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·comp3 · How Should Data Be Split Into Tables?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09comp2.html">← 9·comp2 how do you ask a table a question?</a><a href="r09comp4.html">next: 9·comp4 what can one bit tell you? →</a></p>
+  <div class="tags"><span class="tag comp">9·comp3 · computing</span></div>
+  <h1>How Should Data Be Split Into Tables?</h1>
+  <p data-pid="4dc989">How should data be split into tables? 9comp5 split the bakery’s data so that each fact sits in one place, reached through a key. But data does not always arrive as rows. A menu is a tree of kinds inside kinds; a cake and a loaf are both products with different details; an order line belongs to its order and to nothing else; and some facts tie three things together at once. This page compares storing links as owners and members with storing them as tables, puts a tree into a table two ways, fits kinds with kinds under them into tables, gives a dependent row a key built from its owner’s, and tests when a three-way table may be split into three two-way ones. Every split is judged by 9’s functions: what determines what, and whether the pieces join back to exactly the whole.</p>
+  <p class="gesture" data-pid="43220a">A one-to-many link is a function from the many to the one: store it as an owner holding its members, or as a column naming the owner. A tree is the same function, a parent for each node; numbering a walk round it turns “everything below” into one interval. A kind with kinds under it goes to one table, one per kind or one per leaf: count the empty cells and the joins. Split a three-column table into its two-column shadows only when a rule makes the join of the shadows give the table back, no more and no less.</p>
+</header>
+
+<section class="class step" data-step="9comp31">
+  <h2 class="sthead"><span class="stno">9comp31</span>Owners, Members and Rings</h2>
+  <p data-pid="2b19e3">Before tables, the bakery’s records could have been kept as a tree: each customer record holds its orders beneath it, and each order holds its lines. Asking for Claire’s orders is quick: find Claire and read down. Asking who ordered lemon cake is slow: every customer, every order and every line must be read, since lemon sits only at the bottom.</p>
+  <p data-pid="e56630">A second kind of store lets a record have more than one owner. An order line is owned by its order and also by its cake. Each owner holds a ring: it points to its first member, each member to the next, the last back to the owner. Now “who ordered lemon” walks lemon’s ring, and from each line steps to its order and on to the customer.</p>
+  <pre class="lines" data-k="ember" data-label="this page: who ordered lemon, by rings">
+\text{lemon} \to \text{line} \to \text{line} \to \text{lemon} @@ round lemon’s ring
+\text{line} \mapsto \text{its order} @@ each member has one owner: a function (9a)
+\htmlClass{new}{\text{order} \mapsto \text{its customer}} @@ compose (9b): line to customer
+  </pre>
+  <p data-pid="b4c1b2">Owner-ring technique: <b>a one-to-many link can be stored as owner and member records, each owner holding a ring through its members; a question that follows the rings is fast, but each walk is written out step by step, and a question the rings were not built for must visit everything.</b> In a table store the same link is a column naming the owner, a function from members to owners, and a question is a sift and a join (9comp4); the database chooses the walk. A single table with every fact copied into every row, the simplest store of all, brings back 9comp5’s copies that disagree.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·comp3.1.1</span><span class="ph understand">understand</span>How do owner and member rings store a one-to-many link, and what does a table store gain by writing the link as a column instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9comp32">
+  <h2 class="sthead"><span class="stno">9comp32</span>A Tree in a Table</h2>
+  <p data-pid="cd81e9">The bakery’s menu is a tree: everything splits into cakes and breads; cakes into sponges and fruit cake; sponges into lemon and carrot; breads into rye and sourdough. Stored with a parent column, each row names the kind it sits under: a function from kinds to kinds. “Everything that is a cake” then takes one question per level: the children of cakes, then their children, and so on until none are left.</p>
+  <p data-pid="38c710">Another way numbers a walk round the tree, the walk of 7comp1: go down to the next child not yet visited while there is one, otherwise go back up. Count every step, and write the count on a node when the walk arrives and again when it leaves. From here on, on this page, those are a node’s <i>arrive</i> and <i>leave</i> numbers.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>kind</th><th>arrive</th><th>leave</th></tr>
+    <tr><th>everything</th><td>1</td><td>18</td></tr>
+    <tr><th>cakes</th><td>2</td><td>11</td></tr>
+    <tr><th>sponges</th><td>3</td><td>8</td></tr>
+    <tr><th>lemon</th><td>4</td><td>5</td></tr>
+    <tr><th>carrot</th><td>6</td><td>7</td></tr>
+    <tr><th>fruit cake</th><td>9</td><td>10</td></tr>
+    <tr><th>breads</th><td>12</td><td>17</td></tr>
+    <tr><th>rye</th><td>13</td><td>14</td></tr>
+    <tr><th>sourdough</th><td>15</td><td>16</td></tr>
+  </table></div>
+  <p data-pid="36eee6">Walk-numbering technique: <b>number each node of a tree on a walk round it, once on arriving and once on leaving; the nodes below a node are exactly those whose arrive number lies strictly between its two numbers, so “everything below” is one interval test.</b> Below cakes are the kinds whose arrive number is in the interval (2, 11) of 8g3: sponges, lemon, carrot and fruit cake, found in one sift. The price is paid on every insert: a new kind placed last under breads takes 17 and 18, so breads must now leave at 19 and everything at 20. Every number from the new kind onward moves up by two.</p>
+<div class="eqline c6" data-tex="\{n : 2 \lt \text{arrive}(n) \lt 11\}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·comp3.2.1</span><span class="ph understand">understand</span>How do the numbers from a walk round a tree turn “everything below a node” into a single interval test, and what does an insert cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9comp33">
+  <h2 class="sthead"><span class="stno">9comp33</span>A Kind With Kinds Under It</h2>
+  <p data-pid="8d20d8">Every product of the bakery has a name and a price. A cake also has an icing; a loaf also has a flour. A program treats cakes and loaves as two kinds of product, sharing the first two details. Tables have no “kind of”, so the bakery must choose how to lay this out. Take three cakes and two loaves.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>layout</th><th>tables</th><th>empty cells</th><th>joins to see one cake whole</th><th>to list every product</th></tr>
+    <tr><th>one table for all</th><td>1</td><td>5</td><td>0</td><td>read one table</td></tr>
+    <tr><th>one per kind, with product</th><td>3</td><td>0</td><td>1</td><td>read one table</td></tr>
+    <tr><th>one per leaf kind</th><td>2</td><td>0</td><td>0</td><td>merge two tables</td></tr>
+  </table></div>
+  <p data-pid="1c1678">In one table every cake has an empty flour cell and every loaf an empty icing cell. One table per kind keeps product, cake and loaf apart, sharing the product key, so a cake is seen whole only by joining. One table per leaf kind writes name and price into both the cake table and the loaf table, and “every product under 5” must read both and take their union (2g).</p>
+  <p data-pid="f824e9">Kind-layout technique: <b>to fit a kind with kinds under it into tables, choose one table for all, one per kind sharing a key, or one per leaf kind; count for each the empty cells, the joins a common question needs and the tables a whole-family question must merge, and choose by the questions asked most.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·comp3.3.1</span><span class="ph understand">understand</span>What are the three ways to fit a kind with kinds under it into tables, and what does each cost in empty cells, joins and merges?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9comp34">
+  <h2 class="sthead"><span class="stno">9comp34</span>Rows That Belong to Another Row</h2>
+  <p data-pid="8e5690">An order has lines: line 1 is two lemon cakes, line 2 a rye loaf. Order 501 has lines 1 and 2, and so does order 502. The line number alone repeats, so it is no key (9comp2). A line exists only inside its order and is named by the order’s number with its own.</p>
+<div class="eqline c6" data-tex="(\text{order}, \text{line}) \mapsto \text{row}\ \text{one-to-one}"></div>
+  <p data-pid="aa1aae">Owner’s-key technique: <b>a row that exists only inside another row takes a key built from its owner’s key and a number of its own, so that removing the owner tells the database exactly which rows to remove with it.</b> A shop note is harder. Some notes are about an order and some about a customer, and storing “which table” and “which number” in two columns means no key can be checked: the number could name a row of either table. Two columns, one a key into each table, one of them always empty, let the database check each.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a note about one of two things">
+(\text{kind}, \text{number}) @@ cannot be checked as a key
+\htmlClass{new}{(\text{order or empty},\ \text{customer or empty})} @@ each checked, exactly one filled
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·comp3.4.1</span><span class="ph understand">understand</span>Why does a row that exists only inside another take a key built from its owner’s, and why is a single column that may point into either of two tables a poor key?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9comp35">
+  <h2 class="sthead"><span class="stno">9comp35</span>Three-Way Facts and Their Shadows</h2>
+  <p data-pid="c2aef5">9comp5 split by what determines what: a customer’s id determines her street, a function from ids to streets, so the street is stored once with the id. Some tables need splitting even though no column determines another. The bakery records which baker bakes which cake for which shop, and its rule is: if a baker bakes a cake, and supplies a shop, and the shop sells that cake, then the baker bakes that cake for that shop.</p>
+  <p data-pid="ff6623">From here on, on this page, a table’s <i>shadow</i> on two columns is the table restricted to those columns, 9comp3’s keeping of some columns. Under the rule, the three-way table is exactly the join of its three shadows: the triples whose three pairs each appear in a shadow.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>baker</th><th>cake</th><th>shop</th><th>in the join of the shadows?</th></tr>
+    <tr><td>Jean</td><td>lemon</td><td>Fernwood</td><td>yes</td></tr>
+    <tr><td>Jean</td><td>carrot</td><td>Fernwood</td><td>yes</td></tr>
+    <tr><td>Jean</td><td>lemon</td><td>Hill Road</td><td>yes</td></tr>
+    <tr><td>Terry</td><td>lemon</td><td>Fernwood</td><td>yes</td></tr>
+    <tr><td>Jean</td><td>carrot</td><td>Hill Road</td><td>no: carrot is not sold at Hill Road</td></tr>
+    <tr><td>Terry</td><td>lemon</td><td>Hill Road</td><td>no: Terry does not supply Hill Road</td></tr>
+  </table></div>
+  <p data-pid="d218be">Three-shadows technique: <b>a three-column table may be split into its three two-column shadows exactly when the join of the shadows gives back the table and nothing more; split only when a rule of the business makes this hold for every table the business could have, not just today’s.</b> Split, each fact sits once: when Terry starts supplying Hill Road, one row in one shadow says so, and the join adds his lemon cakes there by itself. Kept whole, someone must remember to add that row by hand.</p>
+  <p data-pid="1ae36a">Without the rule the split can lie. A table of Jean, lemon, Fernwood; Jean, carrot, Hill Road; and Terry, carrot, Fernwood has shadows whose join also gives Jean, carrot, Fernwood, a row nobody wrote. That table must stay whole.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·comp3.5.1</span><span class="ph understand">understand</span>When may a three-column table be split into its three two-column shadows, and why must the test rest on a rule rather than on the rows of the day?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9comp36">
+  <h2 class="sthead"><span class="stno">9comp36</span>Splitting to the End, and Merging Back</h2>
+  <p data-pid="14b5da">The bakery’s page that prints an order joins orders, customers and cakes thousands of times a day, and a cake’s name changes perhaps once a year. Copying the cake’s name into every order row saves a join on every print. That is a merge back, and it brings back copies that can disagree, as 9comp5 warned.</p>
+  <p data-pid="8653bf">Splitting can be pushed the other way, to its end. Split until every rule the tables must obey follows from their keys and from which values each column may hold; then any change that respects the keys and the values breaks no rule. Split further, to tables of a key and one other column each, and each column can carry its own two intervals of 9·comp2 and change on its own.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one column, one table">
+(\text{cake}, \text{name}) @@ 
+(\text{cake}, \text{price}) @@ each changes on its own
+(\text{cake}, \text{icing}) @@ 
+\htmlClass{new}{\text{cake row} = \text{join of the three}} @@ the key joins them back
+  </pre>
+  <p data-pid="aefd75">Split-or-merge technique: <b>split tables until every rule follows from keys and allowed values; merge back only tables that are read together far more often than they change, and keep each copy equal with a rule that fires on every change of the original.</b> For the cake name that rule is 9·comp2’s rule that fires: when a cake is renamed, rename it in every order row.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·comp3.6.1</span><span class="ph understand">understand</span>What is gained by splitting until every rule follows from keys and allowed values, and when is it worth merging tables back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9comp37">
+  <h2 class="sthead"><span class="stno">9comp37</span>Moves to Watch Out For</h2>
+  <p data-pid="049351">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a question the rings were not built for}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it must visit every record; only the walks the rings were laid out for are quick (9comp31)
+\text{insert a kind and keep the other numbers}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; every number to the right of the new kind moves up by two (9comp32)
+\text{one table for all kinds, no cost}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it saves joins but leaves an empty cell for every detail a kind lacks (9comp33)
+\text{key an order line by its line number}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; line numbers repeat across orders; the key needs the order’s number too (9comp34)
+\text{today’s shadows join back, so split}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the split must hold for every table the business could have, by a rule (9comp35)
+\text{copy the cake’s name into every order}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it saves a join, but a rule must rename every copy when the cake is renamed (9comp36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·comp3.7.1</span><span class="ph understand">understand</span>Which move above splits a three-column table because of the rows it holds today, and what must the split rest on instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·comp3.8.1</span><span class="tagq">do</span>Draw a tree of your own with at least eight nodes, number it on a walk round it, and use the numbers to list everything below two nodes of your choice.</div>
+  <div class="chq"><span class="chid">9·comp3.8.2</span><span class="tagq">make</span>Make a three-column table that equals the join of its three two-column shadows, then change one row so that it no longer does.</div>
+  <div class="chq"><span class="chid">9·comp3.8.3</span><span class="tagq">converse</span>If a table equals the join of its three two-column shadows, decide whether it must also equal the join of some two of them, and give a reason or a table that breaks it.</div>
+  <div class="chq"><span class="chid">9·comp3.8.4</span><span class="tagq">edge</span>A kind in the middle of a tree is removed. Say what becomes of the kinds below it under a parent column and under walk numbers, and what each store must do to remain a tree.</div>
+  <div class="chq"><span class="chid">9·comp3.8.5</span><span class="tagq">open</span>Say how you would decide, for a database of your own, which tables to merge back for speed, and what you would measure before and after the merge.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09comp2.html">← 9·comp2 · how do you ask a table a question?</a><a href="r09comp4.html">9·comp4 · what can one bit tell you? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="525ef1">A store of records held beneath records is the <b>hierarchical database model</b>; owners holding rings of members is the <b>network model</b> of <b>CODASYL</b>, where an owner and its members form a <b>set</b>, drawn as a <b>Bachman diagram</b>; one table with everything copied is a <b>flat-file database</b>. A parent column is the <b>adjacency list model</b>; walk numbers are the <b>nested set model</b>, also called <b>modified preorder tree traversal</b>, and the walk is a <b>depth-first traversal</b>. The trouble of fitting a program’s kinds into tables is the <b>object-relational impedance mismatch</b>; the three layouts are <b>single-table inheritance</b>, <b>class-table inheritance</b> and <b>concrete-table inheritance</b>. A row that exists only inside another is a <b>weak entity</b> with a <b>partial key</b>; a column that may point into either of two tables is a <b>polymorphic association</b>. “Determines” is a <b>functional dependency</b>; a shadow is a <b>projection</b>; a table equal to the join of its shadows obeys a <b>join dependency</b>, and splitting by them all gives <b>fifth normal form</b> (project-join normal form); rows a bad split invents are <b>spurious tuples</b>. Rules that follow from keys and allowed values give <b>domain-key normal form</b>; a key and one column per table is <b>sixth normal form</b>; merging back is <b>denormalization</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="183e39">Charles Bachman built the Integrated Data Store at General Electric in the early 1960s and drew his diagrams in 1969; the CODASYL Data Base Task Group reported in 1969 and 1971. IBM built IMS, a hierarchical store, from 1966 with partners in the Apollo programme. Peter Chen named weak entities in his entity-relationship model of 1976. Ronald Fagin defined fifth normal form in 1979 and domain-key normal form in 1981. Joe Celko spread the nested set model in <i>SQL for Smarties</i>, 1995. C. J. Date, Hugh Darwen and Nikos Lorentzos set out sixth normal form in 2003.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·stat2 · What Is a Treatment Worth?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08phys5.html">← 8·phys5 how much energy does one bit of light carry?</a><a href="r08stat3.html">next: 8·stat3 how should a group weigh its guesses? →</a></p>
+  <div class="tags"><span class="tag stat">8·stat2 · statistics</span></div>
+  <h1>What Is a Treatment Worth?</h1>
+  <p data-pid="3358fe">What is a treatment worth? A trial gives a new pill to one group and a dummy pill to another, and counts who has a stroke in five years. The answer comes back as two risks, one for each group. A doctor wants to know how many people must take the pill for one to be spared; a patient wants to know whether the change is big enough to feel; a health service wants to know what each good year costs. This page compares two risks by their gap and by their ratio, sorts patients by how much they stand to gain, sets the smallest change that matters, merges two losses so the whole never passes all, and counts healthy years and their price, ending with a group of patients walked year by year through well, ill and dead.</p>
+  <p class="gesture" data-pid="a466c4">Write each group’s risk as a fraction of the group (5stat3). Subtract them for the gap a treatment makes, divide them for the share it prevents, and turn the gap upside down for the number who must be treated. Then weigh each year by how good it is, add the years, and divide the extra cost by the extra years.</p>
+</header>
+
+<section class="class step" data-step="8stat21">
+  <h2 class="sthead"><span class="stno">8stat21</span>The Risk Gap and the Number Who Must Take It</h2>
+  <p data-pid="27cb4b">In Joy’s trial, 1,000 people took the pill and 1,000 took a dummy. Over five years, 20 of the dummy group had a stroke and 12 of the pill group did. Each group’s risk is its count over its size, a chance in 5stat3’s sense.</p>
+  <p data-pid="0c0b1d">From here on, the <i>risk gap</i> of a treatment is the risk without it less the risk with it, and the <i>number to treat</i> is one over the risk gap: how many people must take it for one of them to be spared.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s trial, five years">
+\text{without: } \tfrac{20}{1000} = 0.02 @@ the dummy group
+\text{with: } \tfrac{12}{1000} = 0.012 @@ the pill group
+\text{gap: } 0.02 - 0.012 = 0.008 @@ 8 strokes fewer per 1,000
+\htmlClass{new}{\tfrac{1}{0.008} = 125} @@ 125 take it for five years to spare one
+  </pre>
+  <p data-pid="a43ee4">Risk-gap technique: <b>subtract the risk with a treatment from the risk without it, over the same time, and one over that gap is the number of people who must be treated for one to be spared.</b> The time must be named: the same pill taken for one year spares fewer, and its number to treat is larger.</p>
+<div class="eqline c6" data-tex="\text{number to treat} = \dfrac{1}{\text{risk without} - \text{risk with}}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat2.1.1</span><span class="ph understand">understand</span>What is the risk gap of a treatment, how does it give the number who must be treated for one to be spared, and why must the time be named?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat22">
+  <h2 class="sthead"><span class="stno">8stat22</span>The Share a Treatment Prevents</h2>
+  <p data-pid="5f65a0">Evita reads a vaccine trial. Of those left unvaccinated, 5 in 100 fell ill over the winter; of the vaccinated, 1 in 100. The ratio of the two risks is 1 over 5. So the vaccinated kept a fifth of the risk, and four fifths of it was taken away.</p>
+  <p data-pid="55f9ae">From here on, the <i>risk ratio</i> is the risk with the treatment over the risk without it, and the <i>share prevented</i> is one less the risk ratio: the share of the cases among the untreated that the treatment would have prevented.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s vaccine trial">
+\text{ratio: } \tfrac{0.01}{0.05} = 0.2 @@ a fifth of the risk is kept
+\text{share prevented: } 1 - 0.2 = 0.8 @@ 80 in every 100 cases
+\tfrac{0.05 - 0.01}{0.05} = 0.8 @@ the gap over the risk without: the same
+\htmlClass{new}{\text{number to treat: } \tfrac{1}{0.04} = 25} @@ the gap, read upside down
+  </pre>
+  <p data-pid="2881c1">Share-prevented technique: <b>the share of cases a treatment prevents is one less the ratio of the risk with it to the risk without it, which is also the risk gap over the risk without it.</b> The share says how well the treatment works for those who would have fallen ill; the number to treat says how many must take it, and a rare illness makes that number large even when the share is high.</p>
+<div class="eqline c6" data-tex="1 - \tfrac{r_1}{r_0} = \tfrac{r_0 - r_1}{r_0}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat2.2.1</span><span class="ph understand">understand</span>How is the share of cases a treatment prevents found from two risks, and why can a treatment prevent a large share and still need many people treated to spare one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat23">
+  <h2 class="sthead"><span class="stno">8stat23</span>Who Gains, and Who Gains Nothing</h2>
+  <p data-pid="f620c4">Sarah’s clinic sorts its patients by their risk of a heart attack over ten years without a drug: low, middle and high. The drug cuts every group’s risk to 0.6 of what it was, but it brings a harm of its own, worth 0.003 of risk, to everyone who takes it.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>group</th><th>risk without</th><th>risk with</th><th>gain</th></tr>
+    <tr><th>low</th><td>0.005</td><td>0.006</td><td>−0.001</td></tr>
+    <tr><th>middle</th><td>0.02</td><td>0.015</td><td>0.005</td></tr>
+    <tr><th>high</th><td>0.10</td><td>0.063</td><td>0.037</td></tr>
+  </table></div>
+  <p data-pid="7bc25d">The risk with the drug is 0.6 times the risk without, plus 0.003. A group gains when that is less than the risk without. 8g4’s linear inequalities give the line between gaining and losing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the drug starts to help">
+0.6\,r + 0.003 \lt r @@ gain: with is less than without
+0.003 \lt 0.4\,r @@ take 0.6 r from both sides (8g)
+\htmlClass{new}{r \gt 0.0075} @@ below this risk, the drug does harm
+  </pre>
+  <p data-pid="a977d9">From here on, the <i>no-gain line</i> is where a group’s risk with a treatment equals its risk without. Who-gains technique: <b>set each group’s risk with a treatment beside its risk without, and its gain is how far it falls short of the no-gain line; a group at or above the line gains nothing, so the risk without that puts a group on the line is the risk below which the treatment should not be given.</b> Drawing each group as a point against that line waits for rung 18’s plane.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat2.3.1</span><span class="ph understand">understand</span>How does setting each group’s risk with a treatment beside its risk without show who gains, and how is the risk found below which a treatment does more harm than good?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat24">
+  <h2 class="sthead"><span class="stno">8stat24</span>The Smallest Change That Matters</h2>
+  <p data-pid="380a67">Claire runs a trial of a pain cream. Patients mark their pain from 0 to 10. After a month, the cream group’s pain has fallen 0.4 points more than the dummy group’s, and the trial is big enough that 0.4 is surely not chance. But would a patient notice 0.4 points?</p>
+  <p data-pid="89835b">From here on, the <i>smallest change that matters</i> is the least change in a score that patients themselves count as a real change. It can be set two ways. Ask patients after treatment whether they feel “a little better”, and take the mean change of those who say yes. Or, with no such answers, take half the standard deviation (8stat1) of the scores at the start.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s pain trial">
+\text{“a little better”: mean fall } 1.5 @@ the patients’ own anchor
+\sigma \text{ at the start} = 2.4,\ \ \tfrac12\sigma = 1.2 @@ the rule of half a spread
+\htmlClass{new}{0.4 \lt 1.2 \lt 1.5} @@ real, but too small to matter
+  </pre>
+  <p data-pid="64eb19">Smallest-change technique: <b>set the threshold for a change that matters before reading the result, from patients’ own “a little better” or from half the starting spread, and judge the result against that threshold instead of against no change at all.</b> A result can be surely not chance and still too small to matter; and a mean change below the threshold can still hide some patients who changed by more, which needs the whole list, not its mean.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat2.4.1</span><span class="ph understand">understand</span>How is the smallest change that matters set, and why is a trial result judged against it rather than against no change at all?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat25">
+  <h2 class="sthead"><span class="stno">8stat25</span>Two Losses Joined</h2>
+  <p data-pid="a7b870">Mike’s knee injury costs him 30% of the use of his whole body, as a doctor rates it, and a hand injury costs 20%. Adding gives 50%. But the hand loss comes out of what the knee left him: 20% of the remaining 70%, which is 14%. Joined, the loss is 44%.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s two losses">
+0.3 + 0.2 \times (1 - 0.3) = 0.44 @@ knee first
+0.2 + 0.3 \times (1 - 0.2) = 0.44 @@ hand first: the same
+1 - 0.44 = 0.7 \times 0.8 @@ what is left multiplies (8econ3)
+  </pre>
+  <p data-pid="edc99e">Joining technique: <b>two losses A and B, each a share of the whole, join as A + B(1 − A); this equals 1 − (1 − A)(1 − B), so the order does not matter and the total never passes the whole.</b> What is left after both is the product of what each leaves, and a product of two numbers between 0 and 1 is between 0 and 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the order does not matter">
+A + B(1 - A) = A + B - AB @@ 5i, multiplied out
+1 - (1 - A)(1 - B) = A + B - AB @@ the same three terms
+\htmlClass{new}{(1 - A)(1 - B) \ge 0} @@ so the join is at most 1 (8g)
+  </pre>
+  <p data-pid="da478a">Three or more losses join one at a time, each out of what is left, and the order still does not matter, because what is left is a product.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat2.5.1</span><span class="ph understand">understand</span>How are two losses that are each a share of the whole joined, and why does the order not matter and the total never pass the whole?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat26">
+  <h2 class="sthead"><span class="stno">8stat26</span>Years Weighed by How Good They Are</h2>
+  <p data-pid="001078">Randy has a kidney illness. With treatment A he can expect 2 years in good health, then 3 years much limited. With treatment B he can expect 5 years, all moderately limited. Which gives more?</p>
+  <p data-pid="a61685">From here on, a <i>health weight</i> is a number from 0 to 1 for how good a state of health is, with 1 for full health and 0 for death, and a <i>quality year</i> is a year lived at full health, or more years at a lower weight that add to the same: a year at weight w counts as w quality years.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s two treatments">
+A:\ 2 \times 0.9 + 3 \times 0.6 = 3.6 @@ two stretches, each years times weight
+B:\ 5 \times 0.8 = 4.0 @@ one stretch
+\htmlClass{new}{4.0 - 3.6 = 0.4} @@ B gives 0.4 quality years more
+  </pre>
+  <p data-pid="67128f">Quality-year technique: <b>split the expected years into stretches of one health weight, multiply each stretch’s years by its weight, and add; two treatments are compared by their totals.</b> Drawn as weight against time, each stretch is a rectangle and the total is the area under the steps. When the weight changes smoothly instead of in steps, the area under the curve is rung 15’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat2.6.1</span><span class="ph understand">understand</span>How are years of life weighed by how good they are, and how does that let two treatments with different lengths and qualities of life be compared?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat27">
+  <h2 class="sthead"><span class="stno">8stat27</span>Where the Weights Come From</h2>
+  <p data-pid="8106ba">Where does a weight such as 0.6 come from? Ask people. Terry is asked to picture living 10 years with a limiting illness, and to say how many years of full health would be just as good. He says 7.</p>
+  <pre class="lines" data-k="ember" data-label="this page: trading time">
+10 \times w = 7 \times 1 @@ the two lives are just as good
+\htmlClass{new}{w = 0.7} @@ Terry’s weight for the illness
+  </pre>
+  <p data-pid="906d19">Jean is asked another way. She can live the rest of her life with the illness for certain, or take a treatment that gives full health with chance p and death with chance 1 − p. She finds the p at which she cannot choose between them: 0.8. By 5stat3’s price of a gamble, the treatment is worth p × 1 + (1 − p) × 0 = p, so her weight is 0.8.</p>
+<div class="eqline c6" data-tex="w = p \cdot 1 + (1 - p) \cdot 0 = p"></div>
+  <p data-pid="9f40b8">Weight-finding technique: <b>find a health weight by asking how many years of full health would be just as good as a stretch in that state, and dividing; or by asking what chance of full health, against death, would make a gamble just as good as the state for certain, and taking that chance.</b> The two ways need not agree, since the second also measures how much a person dislikes risk; a report names which it used.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat2.7.1</span><span class="ph understand">understand</span>What are the two ways of asking people for a health weight, and why might they give different weights for the same state?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat28">
+  <h2 class="sthead"><span class="stno">8stat28</span>Years Lost to Illness</h2>
+  <p data-pid="e7afbf">Joy’s town report counts the harm one illness did in a year. It killed two people, aged 45 and 60, and left 50 others living a year with it at a harm weight of 0.2: a year with it counts as a fifth of a year lost.</p>
+  <p data-pid="ce7a51">From here on, the <i>years lost to illness</i> are the years cut short by its deaths (6stat55), plus the years lived with it times its harm weight. Here the reference age is 75. A quality year counts health gained, so more is better; a year lost to illness counts health lost, so less is better.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one illness, one year">
+\text{cut short: } (75 - 45) + (75 - 60) = 45 @@ the deaths (6stat55)
+\text{lived with: } 50 \times 1 \times 0.2 = 10 @@ people times years times harm
+\htmlClass{new}{45 + 10 = 55} @@ years lost to illness
+  </pre>
+  <p data-pid="5220d5">Years-lost technique: <b>add the years cut short by an illness’s deaths to the years lived with it, each weighed by how much harm it does, so that death and lasting illness are counted on one scale.</b> A harm weight is one less a health weight, so the same questions of footing 7 can set it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat2.8.1</span><span class="ph understand">understand</span>How are deaths and years lived with an illness counted on one scale, and how does that count differ from counting quality years?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat29">
+  <h2 class="sthead"><span class="stno">8stat29</span>Extra Cost Over Extra Health</h2>
+  <p data-pid="7787a6">Evita’s health service must choose a treatment for one illness. The old one costs 2,000 per patient and gives 4 quality years. A new one costs 12,000 and gives 4.5. Another new one costs 15,000 and gives 4.3.</p>
+  <p data-pid="906b3f">From here on, the <i>price of a quality year</i> between two treatments is the extra cost over the extra quality years, from the cheaper to the dearer. A treatment is <i>beaten outright</i> when another costs no more and gives no fewer quality years, and is better in one of the two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three treatments, per patient">
+\text{third: } 15000,\ 4.3 @@ costs more and gives less than the second
+\text{third is beaten outright} @@ set it aside
+\tfrac{12000 - 2000}{4.5 - 4} = \tfrac{10000}{0.5} @@ second against old
+\htmlClass{new}{= 20000 \text{ per quality year}} @@ compare with what the service will pay
+  </pre>
+  <p data-pid="4ba742">Price-per-year technique: <b>set aside every treatment beaten outright, sort the rest by cost, and between each neighbour and the next divide the extra cost by the extra quality years; a treatment is worth buying when that price is below what the service has decided a quality year is worth.</b> The signs of the two differences sort every comparison into four kinds: dearer and better, which needs the price; cheaper and better, which wins; dearer and worse, which loses; cheaper and worse, which needs the price read the other way. Drawing the four kinds as quarters of a plane waits for rung 18.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat2.9.1</span><span class="ph understand">understand</span>How is the price of a quality year found between two treatments, and which treatments are set aside before any price is worked out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat210">
+  <h2 class="sthead"><span class="stno">8stat210</span>A Group Walked Year by Year</h2>
+  <p data-pid="9412c5">Sarah follows 1,000 patients, all well at the start. Each year, 10% of the well fall ill and 2% of the well die; 20% of the ill die, and the rest stay ill. A well year counts 1 quality year and an ill year 0.6.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 1,000 patients, three years">
+\text{start: well } 1000,\ \text{ill } 0 @@ 
+\text{year 1: well } 880,\ \text{ill } 100 @@ 1000 less 100 ill, less 20 dead
+\text{year 2: well } 774,\ \text{ill } 168 @@ 88 fall ill; 80 of the 100 ill live
+\text{year 3: well } 681,\ \text{ill } 212 @@ 77 fall ill; 134 of the 168 live
+  </pre>
+  <p data-pid="418030">From here on, a <i>group walk</i> follows a whole group through a few states of health in steps of a year, moving a fixed share of each state to each other state at every step. Count each year’s states at its end, and add the quality years.</p>
+  <pre class="lines" data-k="ember" data-label="this page: quality years from the walk">
+880 + 0.6 \times 100 = 940 @@ year 1
+774 + 0.6 \times 168 \approx 875 @@ year 2
+681 + 0.6 \times 212 \approx 808 @@ year 3
+\htmlClass{new}{\approx 2623 \text{ for } 1000 \text{ patients}} @@ about 2.6 each, over three years
+  </pre>
+  <p data-pid="dd5c9b">Group-walk technique: <b>split a group into states, move a fixed share from each state to each other state every year, count the group in each state year by year, and add each year’s count times the state’s weight and cost.</b> Running two treatments through the same walk, with their own shares, gives the quality years and costs that footing 9 compares. Writing the shares as one block of numbers and the walk as one multiplication is rung 27’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat2.10.1</span><span class="ph understand">understand</span>How does walking a whole group through states of health year by year give its quality years, and what must be fixed for each step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat211">
+  <h2 class="sthead"><span class="stno">8stat211</span>Moves to Watch Out For</h2>
+  <p data-pid="fbd4a2">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{risk cut by } 40\% \Rightarrow 40 \text{ in } 100 \text{ spared}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the share prevented is of the risk, not of the people; the number spared comes from the risk gap (8stat21)
+\text{number to treat} = \tfrac{1}{\text{risk ratio}}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; one over the gap, not over the ratio (8stat22)
+\text{it helps on average, so give it to all}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a group below the no-gain line is harmed (8stat23)
+\text{surely not chance} \Rightarrow \text{it matters}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; judge the change against the smallest change that matters, not against none (8stat24)
+30\% + 20\% \text{ loss} = 50\%\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the second loss comes out of what the first left: 44% (8stat25)
+\text{price per year against the cheapest, skipping neighbours}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it gives a number, but each price is worked between neighbours once the beaten are set aside (8stat29)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat2.11.1</span><span class="ph understand">understand</span>Which move above reads the share of the risk taken away as a share of the people spared, and which footing gives the number spared instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·stat2.12.1</span><span class="tagq">do</span>Take a trial report that gives two risks over a stated time, and work out the risk gap, the number to treat, the risk ratio and the share prevented. Say which of them a headline would choose, and why.</div>
+  <div class="chq"><span class="chid">8·stat2.12.2</span><span class="tagq">make</span>Make up two treatments for which the one that prevents the larger share of cases needs more people treated to spare one.</div>
+  <div class="chq"><span class="chid">8·stat2.12.3</span><span class="tagq">converse</span>Joining two losses never gives more than adding them. Decide whether, for losses between none and the whole, it can ever give exactly the same, and say when.</div>
+  <div class="chq"><span class="chid">8·stat2.12.4</span><span class="tagq">edge</span>A treatment costs less and gives fewer quality years than the one in use. Say what the price of a quality year means then, and how a service should read it.</div>
+  <div class="chq"><span class="chid">8·stat2.12.5</span><span class="tagq">open</span>Different people give different health weights to the same state, and the two ways of asking disagree. Say what you would test to decide whose weights a health service should use.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08phys5.html">← 8·phys5 · how much energy does one bit of light carry?</a><a href="r08stat3.html">8·stat3 · how should a group weigh its guesses? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c7a1f1">The risk gap is the <b>absolute risk reduction</b> or <b>risk difference</b>, the number to treat is the <b>number needed to treat</b>, the risk ratio is the <b>relative risk</b>, and one less it is the <b>relative risk reduction</b>; for a vaccine it is <b>vaccine efficacy</b>, and the gap over the risk of the exposed is the <b>attributable fraction among the exposed</b>. Footing 3’s table, drawn against the no-gain line, is a <b>L’Abbé plot</b>, and the rule it reads is the <b>Effect Model law</b>. The smallest change that matters is the <b>minimal important difference</b> or <b>minimal clinically important difference</b>; the patients’ answer method is <b>anchor-based</b> and half the spread is <b>distribution-based</b>. Joining losses is the <b>combined values</b> rule of <b>impairment rating</b>. A quality year is a <b>quality-adjusted life year</b> (<b>QALY</b>), and a health weight is a <b>utility</b>. Footing 7’s two ways are the <b>time trade-off</b> and the <b>standard gamble</b>. Years lost to illness are <b>disability-adjusted life years</b> (<b>DALYs</b>), the sum of <b>years of life lost</b> and <b>years lived with disability</b>. The price of a quality year is the <b>incremental cost-effectiveness ratio</b> (<b>ICER</b>), the four kinds are the quarters of the <b>cost-effectiveness plane</b>, being beaten outright is <b>dominance</b>, and the treatments left are the <b>efficiency frontier</b>. A group walk is a <b>Markov cohort model</b>, and the states are <b>health states</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1db602">Major Greenwood and George Udny Yule wrote the vaccine share prevented in 1915. Morton Levin set out the share of a disease due to an exposure in 1953. Andreas Laupacis, David Sackett and Robin Roberts proposed the number needed to treat in 1988. Kristan L’Abbé, Allan Detsky and Keith O’Rourke drew the plot in 1987, and Jean-Pierre Boissel and colleagues named the Effect Model law in the 2000s. Roman Jaeschke, Joel Singer and Gordon Guyatt defined the minimal clinically important difference in 1989, and Geoffrey Norman and colleagues reported half a standard deviation as a common threshold in 2003. The American Medical Association’s <i>Guides to the Evaluation of Permanent Impairment</i> printed the combined values chart from 1971. Richard Zeckhauser and Donald Shepard named the quality-adjusted life year in 1976. John von Neumann and Oskar Morgenstern built the standard gamble in 1944, and George Torrance, Warren Thomas and David Sackett the time trade-off in 1972. Milton Weinstein and William Stason set out the cost per quality year in 1977. Christopher Murray and Alan Lopez built the DALY for the World Bank’s report of 1993. J. Robert Beck and Stephen Pauker brought Markov models to medical decisions in 1983.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

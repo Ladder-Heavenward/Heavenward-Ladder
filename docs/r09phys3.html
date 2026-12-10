@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·phys3 · How Does an Instrument Turn a Reading Into a Number?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09phys2.html">← 9·phys2 can a whole circuit be swapped for one battery and one resistor?</a><a href="r09phys4.html">next: 9·phys4 what does a camera do in a fraction of a second? →</a></p>
+  <div class="tags"><span class="tag phys">9·phys3 · physics</span></div>
+  <h1>How Does an Instrument Turn a Reading Into a Number?</h1>
+  <p data-pid="5f04f2">How does an instrument turn a reading into a number? A dial, a float, a column of mercury or a count of teeth is not yet a speed, a temperature or a pressure. Between the reading and the number sits one law, and most often it is one of rung 9’s functions: one over x, a square root, a line, or a function run backwards (9d). This page reads speed off a watch’s rim, temperature off sinking floats and off thermometers that remember, tension off a wire’s pitch, a gauge’s error off known weights, thin gas by squeezing it (9chem5), flammable gas off a heated bead, an engine’s air off the gas law (9chem3), and a mix of two seawaters off a straight line.</p>
+  <p class="gesture" data-pid="b209b3">For each instrument, name what it shows and what you want, and find the law between them. Draw the scale from the law; where the law runs the wrong way, run it backwards.</p>
+</header>
+
+<section class="class step" data-step="9phys31">
+  <h2 class="sthead"><span class="stno">9phys31</span>A Scale Marked One Over the Time</h2>
+  <p data-pid="508c42">Claire’s watch has a ring of numbers round its rim. She starts the stopwatch hand as her car passes one kilometre post and stops it at the next. The hand stops at 45 seconds, and the rim beside it reads 80: the car was doing 80 km an hour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rim’s law">
+\text{speed} = \tfrac{1 \text{ km}}{t \text{ s}} @@ distance over time (5j)
+= \tfrac{3600}{t} \text{ km an hour} @@ 3600 s in an hour
+\htmlClass{new}{\tfrac{3600}{45} = 80} @@ the rim at 45 s
+  </pre>
+  <p data-pid="fbacf9">From here on, a <i>speed rim</i> is a scale marked, at each time t on the dial, with the number 3600 over t. It is 9e5’s one over x, stretched and wrapped round a dial: crowded where times are long, spread out where they are short. The rim usually starts at 60, the full minute, and stops near 500, since a kilometre in less than about seven seconds is too quick to time by hand.</p>
+  <p data-pid="3d1883">Speed-rim technique: <b>a scale that marks, at each time t, the number 3600 over t turns the time taken for one unit of distance or work into a rate per hour; for any other amount, multiply the rim’s reading by the amount.</b> Two kilometres in 45 seconds is 160 km an hour. A factory times one item off its line and reads items per hour the same way.</p>
+<div class="eqline c6" data-tex="\text{rate} = \text{amount} \times \tfrac{3600}{t}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys3.1.1</span><span class="ph understand">understand</span>What law is a speed rim drawn from, why is it crowded at one end, and how is it read for an amount other than one unit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys32">
+  <h2 class="sthead"><span class="stno">9phys32</span>Floats That Sink in Turn</h2>
+  <p data-pid="1435a3">Joy has a tall glass tube of clear liquid with coloured glass floats in it, each with a tag: 18, 20, 22, 24 and 26 °C. On a cool morning most float at the top. As the room warms they sink one by one.</p>
+  <p data-pid="97afa9">From here on, on this page, the <i>heaviness</i> of a liquid or a float is its mass per litre. A float sinks when the liquid round it is less heavy than the float, and rises when it is heavier; why waits for rung 16. The liquid swells as it warms, so its heaviness falls. Say it is 0.800 kg per litre at 20 °C and loses 0.001 per degree.</p>
+  <pre class="lines" data-k="ember" data-label="this page: each float’s tag">
+h(T) = 0.800 - 0.001\,(T - 20) @@ heaviness, a falling line (9e)
+\text{float of } 0.798:\ h(T) = 0.798 @@ when it is matched
+\htmlClass{new}{T = 22} @@ run backwards (9d): its tag
+  </pre>
+  <p data-pid="72d348">Each float is made a little less heavy than the last, and each tag is the temperature at which the liquid matches it: 9d’s function run backwards. At 23 °C the liquid is 0.797, so the float of 0.798 has sunk and the float of 0.796 still floats. The temperature lies between the highest sunk tag and the lowest tag still up.</p>
+  <p data-pid="afe58b">Sinking-float technique: <b>sealed floats, each a little less heavy than the last, in a liquid that grows less heavy as it warms: each float sinks once the liquid is warmer than the temperature at which it matches the float, so the temperature lies between the tag of the highest float sunk and the tag of the lowest float still up.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys3.2.1</span><span class="ph understand">understand</span>How is each float’s tag found from the liquid’s heaviness, and how do the sunk and floating tags bracket the temperature?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys33">
+  <h2 class="sthead"><span class="stno">9phys33</span>Thermometers That Remember</h2>
+  <p data-pid="2ebe26">Terry, on a survey ship, needs the temperature of the sea deep down, read on deck. The first deep-sea thermometers were a U of glass: a bulb of spirit on one side swells as it warms and pushes a thread of mercury round the U. On each side a tiny steel marker rides on the mercury’s end, is pushed along, and stays at the farthest point it reached: one marker keeps the warmest, the other the coldest. Lowered on a line, it keeps the coldest it met. That fails where a cold layer lies above a warmer one, since only the coldest is kept, not where it was.</p>
+  <p data-pid="fa4944">So he lowers a thermometer that, at the chosen depth, is turned upside down: the mercury thread breaks at a narrow neck, and the part beyond the neck keeps the reading at the turn, whatever it meets on the way up.</p>
+  <p data-pid="65bf51">Two are sent down together. One is in a strong glass jacket and reads the true temperature. The other is open to the sea, and the water’s squeeze on its bulb makes it read high, by a fixed amount per metre of depth: a line through 0 (9e). Say it reads 0.01 degree high per metre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: depth from the pair">
+\text{jacketed: } 4.20,\ \ \text{open: } 14.20 @@ °C, on deck
+\text{depth} = \tfrac{14.20 - 4.20}{0.01} @@ difference over the rise per metre
+\htmlClass{new}{= 1000 \text{ m}} @@ where it turned
+  </pre>
+  <p data-pid="57d15e">Remembering technique: <b>a thermometer can keep a reading made at another time or place: markers pushed by the column stay at its farthest reach each way; a thread that breaks when the thermometer turns over keeps the reading at the turn; and a jacketed and an open thermometer turned together give the depth as the difference of their readings over the open one’s rise per metre.</b> The same ship’s laboratory uses two more: one with a long scale only a few degrees wide, set to any starting point by letting mercury into or out of a store, reads changes to a hundredth of a degree; and a sealed bulb of liquid reads temperature as the pressure of its vapour, whose uneven scale waits for rung 30.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys3.3.1</span><span class="ph understand">understand</span>How can a thermometer keep a reading taken earlier, and how does a jacketed and open pair give the depth at which they turned?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys34">
+  <h2 class="sthead"><span class="stno">9phys34</span>Tension From a Wire’s Pitch</h2>
+  <p data-pid="6f312c">Inside a concrete dam, Randy’s sensors are steel wires a few centimetres long, held taut between two anchors cast into the concrete. A small coil plucks each wire and listens to its note. When the concrete stretches, the anchors part a hair, the tension rises and so does the pitch.</p>
+  <p data-pid="6a32ab">6phys13 gave a string’s pull from its pitch: T = μ(2Lf)², with μ the mass per metre, L the length and f the frequency. The length and mass per metre are fixed when the sensor is made, so the tension is in proportion to the square of the frequency, and the frequency to the square root of the tension (9e5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a rise in pitch">
+T = 4\mu L^2 \cdot f^2 @@ 6phys13, spread out
+f \to 1.1 f @@ pitch up by a tenth
+T \to 1.21\, T @@ the square of 1.1
+\htmlClass{new}{f = \tfrac{1}{2L}\sqrt{T/\mu}} @@ run backwards (9d)
+  </pre>
+  <p data-pid="5ab9ab">Pitch-tension technique: <b>a wire held at a fixed length reads its tension through its pitch: the tension is in proportion to the square of the frequency, so a rise of one tenth in pitch is a rise of about a fifth in tension.</b> A frequency is read by counting cycles, and a count is not spoilt by a long or damp cable, which is why such sensors still read true after decades in concrete.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys3.4.1</span><span class="ph understand">understand</span>How does a wire held at a fixed length report its tension, and why does a small rise in pitch mean a larger rise in tension?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys35">
+  <h2 class="sthead"><span class="stno">9phys35</span>Known Weights on a Known Piston</h2>
+  <p data-pid="e646cf">Sarah checks a workshop pressure gauge. Her tester is a vertical piston, 1 cm² in area, fitting closely in a cylinder of oil, with the gauge joined to the same oil. She stacks a 10 kg mass on the piston and spins it so it does not stick. A kilogram weighs about 9.8 newtons, and a pascal is a newton on each square metre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pressure the weights make">
+\text{weight} \approx 10 \times 9.8 = 98 \text{ N} @@ 
+1 \text{ cm}^2 = 0.0001 \text{ m}^2 @@ 5j’s prefixes, squared
+P = \tfrac{98}{0.0001} = 980\,000 \text{ Pa} @@ weight over area
+\htmlClass{new}{= 980 \text{ kPa};\ \text{gauge: } 990} @@ reads 10 kPa high
+  </pre>
+  <p data-pid="8e2c7a">She repeats with 5, 15 and 20 kg and writes each pair (true, gauge). If the pairs lie on a line, two of them fix it (9e), the others check it, and running it backwards (9d) turns any later gauge reading into a true pressure. A load cell, which gives a voltage for the force on it, is checked the same way, with known masses hung from it.</p>
+  <p data-pid="37c27f">Known-weight technique: <b>to check an instrument, make the quantity it reads from something you know: known weights on a piston of known area press the oil with their weight over the area; read the instrument at several such points, and the line through the pairs, run backwards, corrects every later reading.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys3.5.1</span><span class="ph understand">understand</span>How do known weights on a piston make a known pressure, and how do several such readings correct a gauge?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys36">
+  <h2 class="sthead"><span class="stno">9phys36</span>Squeeze a Thin Gas Until It Can Be Read</h2>
+  <p data-pid="ea7cd8">Mike pumps the air out of a glass vessel. A mercury column reads pressures down to about a millimetre of mercury; his vessel is far below that. His gauge traps 200 mL of the gas, then pushes mercury up into the trap until the gas is squeezed into a fine closed tube of 0.02 mL, at the same temperature. Now the gas holds up a column of 5 mm of mercury.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Boyle run backwards">
+p \cdot 200 = P \cdot 0.02 @@ PV fixed (9chem5)
+P = 5 @@ mm of mercury, read
+p = 5 \times \tfrac{0.02}{200} @@ run backwards
+\htmlClass{new}{p = 0.0005} @@ mm of mercury in the vessel
+  </pre>
+  <p data-pid="1a75ba">Squeeze technique: <b>to read a pressure too thin for a column, trap a known volume of the gas and squeeze it at a fixed temperature into a known small volume; its pressure rises by the ratio of the volumes until a column can read it, and the first pressure is that reading times the small volume over the large.</b> Vapour that turns to liquid when squeezed, such as water, escapes this count, so the gauge reads such a vessel low.</p>
+  <p data-pid="c81cef">Below about a millionth of the open air, other gauges take over: one reads the pressure from how fast a heated wire loses heat, one from the current of charged molecules made by a stream of electrons, and one from the push of molecules from a warm plate on a light vane. Their laws wait for rung 30.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys3.6.1</span><span class="ph understand">understand</span>How does squeezing a trapped sample let a column read a pressure too thin for it, and which vapours does the count miss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys37">
+  <h2 class="sthead"><span class="stno">9phys37</span>A Bead That Burns the Gas</h2>
+  <p data-pid="47da1a">Jean carries a gas monitor into a sewer before work. Its flammable gas cell holds two tiny heated beads. One is coated with a catalyst that burns any flammable gas touching it; the other is matched to it but cannot burn anything. Burning warms the first bead and raises its resistance. The two sit in a balance bridge (7phys44), so the bridge stays balanced in clean air and its off-balance voltage grows with the gas.</p>
+  <p data-pid="acdd09">From here on, a gas’s <i>lowest burnable mix</i> is the smallest share of it in air that can carry a flame. The monitor is scaled from 0 to 100% of that share. For methane it is about 5% of the air, so a reading of 20% means about 1% methane. Alarms are commonly set at 10% and 20%, far below anything that will burn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reading a gas the cell was not set on">
+\text{methane: } 20\% \text{ of lowest mix} @@ about 1 % of the air
+\text{another gas: reading} \times \text{factor} @@ the maker’s table
+\htmlClass{new}{20\% \times 1.5 = 30\%} @@ its true share
+  </pre>
+  <p data-pid="e61acd">A cell set on methane answers less strongly to most heavier gases, so the maker lists a factor for each: multiply the reading by it. Jean’s monitor has a second cell, for carbon dioxide, which does not burn. Carbon dioxide absorbs a band of infrared light, and the cell shines that band through the air inside it: each equal step of path lets through the same share of what reaches it, steps that multiply (9h). Rung 17 reads the gas from that share in general.</p>
+  <p data-pid="01d19d">Heated-bead technique: <b>a heated bead that burns the gas, set in a balance bridge against a matched bead that cannot, gives a voltage that grows with the gas, scaled as a share of the lowest burnable mix; a reading for any gas but the one the cell was set on is multiplied by the maker’s factor for it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys3.7.1</span><span class="ph understand">understand</span>How does a pair of heated beads in a bridge read flammable gas, and how is a reading corrected for a gas other than the one the cell was set on?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys38">
+  <h2 class="sthead"><span class="stno">9phys38</span>An Engine’s Sums</h2>
+  <p data-pid="e9927d">Evita’s car engine has a computer that must give each cylinder the right amount of petrol, about one gram for each 14.7 grams of air. It cannot weigh the air. It reads the pressure and temperature in the pipe that feeds the cylinders, and knows each cylinder’s volume, so the gas law (9chem3) gives the moles of air, and air has about 29 g per mole.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cylinder’s air and fuel">
+n = \tfrac{PV}{RT} = \tfrac{60 \times 0.5}{8.314 \times 300} @@ 60 kPa, 0.5 L, 300 K
+n \approx 0.012 \text{ mol} \to 0.35 \text{ g} @@ 29 g per mole (5chem)
+\text{fuel} = 0.35 \div 14.7 \approx 24 \text{ mg} @@ 
+\htmlClass{new}{24 \div 4 = 6 \text{ ms}} @@ injector gives 4 mg a ms
+  </pre>
+  <p data-pid="523f15">The fuel is given as a time: how long the injector stays open. When to open it, and when to fire the spark, comes from counting. A wheel on the crank has 60 tooth places spaced evenly, with 2 teeth left out. A sensor sees each tooth pass. The gap marks one place on the turn; each tooth after it is 6° on, so 15 teeth past the gap is 90°.</p>
+  <pre class="lines" data-k="ember" data-label="this page: angle and speed by counting">
+360^\circ \div 60 = 6^\circ \text{ per tooth} @@ 
+1 \text{ ms per tooth} \to 60 \text{ ms a turn} @@ 
+\htmlClass{new}{1000 \text{ turns a minute}} @@ 60000 ms over 60
+  </pre>
+  <p data-pid="00fafe">Engine-sum technique: <b>an engine computer finds the air in each cylinder from the feed pipe’s pressure and temperature by the gas law, gives fuel in a fixed ratio to it as the time an injector stays open, and places both on the turn by counting teeth from a gap on a wheel on the crank.</b> A real cylinder fills less than its full volume, and the computer carries a table of how much less. A sensor bolted to the engine listens for the sharp knock of fuel burning too early, and the computer then fires the spark a little later.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys3.8.1</span><span class="ph understand">understand</span>How does an engine computer get each cylinder’s air without weighing it, and how does it know where on the turn the crank is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys39">
+  <h2 class="sthead"><span class="stno">9phys39</span>Two Waters Mixed Lie on a Line</h2>
+  <p data-pid="445ed8">Oceanographers name a body of seawater by its temperature and its salt, in grams per kilogram. Each sample is a pair (salt, temperature), a point on a chart (9e1). Water A, from the surface, is 35.5 g/kg at 10 °C; water B, from the deep, is 34.5 g/kg at 2 °C. Mix one part A with three parts B.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the mix">
+\text{salt: } \tfrac14 \cdot 35.5 + \tfrac34 \cdot 34.5 = 34.75 @@ weighted mean (5chem)
+\text{temp: } \tfrac14 \cdot 10 + \tfrac34 \cdot 2 = 4 @@ the same shares
+\htmlClass{new}{(34.75,\ 4)} @@ a quarter of the way from B
+  </pre>
+  <p data-pid="7016f2">Both readings move from B towards A by the same quarter, so the mix lies on the straight segment between the two points, a quarter of the way along. Run backwards, a sample on the segment gives its shares from either reading: salt 35.0 means half and half. Three waters mixed lie inside the triangle of their points.</p>
+  <p data-pid="47df1b">Mixing-line technique: <b>plot each water as a pair (salt, temperature); a mix of two waters lies on the straight segment between them, at the place set by the shares, since its salt and its temperature are the same weighted mean; run backwards, the place gives the shares.</b> The chart is also ruled with curves of equal heaviness, so a glance shows which water will sink below which. Because those curves bend, two waters of equal heaviness can mix into one that is heavier than both, and sinks.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys3.9.1</span><span class="ph understand">understand</span>Why does a mix of two waters lie on the straight segment between their points on a salt and temperature chart, and how are the shares read back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys310">
+  <h2 class="sthead"><span class="stno">9phys310</span>Moves to Watch Out For</h2>
+  <p data-pid="b591a2">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{two units timed, read the rim as it is}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the rim reads a rate for one unit; multiply by the amount (9phys31)
+\text{warmer liquid, so the floats rise}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; warming makes the liquid less heavy, so floats sink in turn (9phys32)
+\text{twice the pitch, twice the tension}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; tension goes as the square of the frequency: four times (9phys34)
+\text{the column reads the vessel’s pressure}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it reads the squeezed gas; multiply by the small volume over the large (9phys36)
+\text{one cell’s reading fits every gas}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is scaled on one gas; others need the maker’s factor (9phys37)
+\text{a mix lies halfway between}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only for equal shares; the place follows the shares (9phys39)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys3.10.1</span><span class="ph understand">understand</span>Which move above trusts a sensor’s reading for a gas it was not set on, and what does the correction need?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·phys3.11.1</span><span class="tagq">do</span>Draw a speed rim for timing one unit of distance over every time from a long one down to the shortest a hand can time, and say where its marks crowd.</div>
+  <div class="chq"><span class="chid">9·phys3.11.2</span><span class="tagq">make</span>Make up a set of sinking floats and a liquid whose heaviness falls in a line with temperature, so that the tags step by equal amounts, and give each float’s heaviness.</div>
+  <div class="chq"><span class="chid">9·phys3.11.3</span><span class="tagq">converse</span>A mix of two waters lies on the segment between them. Decide whether a sample that lies on the segment between two waters must be a mix of those two, and give a reason or a third water that breaks it.</div>
+  <div class="chq"><span class="chid">9·phys3.11.4</span><span class="tagq">edge</span>Say what a squeeze gauge reads when the vessel holds only a vapour that turns to liquid when squeezed, and what the jacketed and open thermometer pair reads at the surface.</div>
+  <div class="chq"><span class="chid">9·phys3.11.5</span><span class="tagq">open</span>Some instruments rest on a law that holds only over a range. Choose an instrument and say how you would find, by experiment, where its law stops holding.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09phys2.html">← 9·phys2 · can a whole circuit be swapped for one battery and one resistor?</a><a href="r09phys4.html">9·phys4 · what does a camera do in a fraction of a second? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="cacc35">The speed rim is a <b>tachymeter</b> scale on a watch’s <b>bezel</b>. The sinking floats are a <b>Galileo thermometer</b>, and heaviness is <b>density</b>. The U that keeps the warmest and coldest is <b>Six’s thermometer</b>, or a <b>maximum minimum thermometer</b>; the one that breaks its thread on turning is a <b>reversing thermometer</b>, sent down on a <b>Nansen bottle</b>, in <b>protected</b> and <b>unprotected</b> pairs. The narrow-range one is a <b>Beckmann thermometer</b>, and the bulb of vapour a <b>vapour pressure thermometer</b>. The wire sensor is a <b>vibrating wire</b> strain gauge or piezometer; the piston tester a <b>deadweight tester</b>; the force sensor a <b>load cell</b>. The squeeze gauge is a <b>McLeod gauge</b>, the heated wire a <b>Pirani gauge</b>, the electron stream a <b>hot-filament ionization gauge</b> and the vane a <b>Knudsen gauge</b>. The heated bead is a <b>pellistor</b> or <b>catalytic bead sensor</b>; the lowest burnable mix is the <b>lower flammable limit</b>, also called the <b>lower explosive limit</b> (LEL), and the factor a <b>correction</b> or <b>response factor</b>. The infrared cell is an <b>infrared point sensor</b> or <b>NDIR</b> sensor, used in <b>carbon dioxide sensors</b>; household <b>carbon monoxide detectors</b> mostly use a small electrochemical cell. Steps that multiply in a gas are the <b>Beer-Lambert law</b>. The pipe sensor is a <b>MAP sensor</b> (manifold absolute pressure), the wheel and its sensor a <b>crankshaft position sensor</b> on a <b>60-2</b> wheel, the filling share the <b>volumetric efficiency</b>, the ratio 14.7 the <b>stoichiometric</b> ratio, and the early burn <b>engine knocking</b>; the computer also reads a <b>throttle position sensor</b> and works an <b>idle air control actuator</b>. The salt and temperature chart is a <b>temperature-salinity diagram</b>, a <b>water mass</b> is a named body of seawater, and the heavier mix of two equal waters is <b>cabbeling</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="df33cd">Watches with tachymeter scales were made from the early twentieth century. The sinking-float thermometer was made by the Accademia del Cimento in Florence in the 1650s, and named for Galileo only later. James Six described his thermometer in 1782. Negretti and Zambra made the reversing thermometer in 1874, and Fridtjof Nansen’s water bottle carried them from about 1910. Ernst Otto Beckmann made his thermometer about 1888. Herbert McLeod described his gauge in 1874, Marcello Pirani his in 1906, and Martin Knudsen his in 1910. Alan Baker developed the pellistor in Britain in 1959, for mines. Bosch put electronic fuel injection with a manifold pressure sensor into series cars in 1967. Björn Helland-Hansen drew the temperature-salinity diagram in 1916.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

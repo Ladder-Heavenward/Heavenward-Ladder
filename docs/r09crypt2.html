@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·crypt2 · Can Random Bits Hide Who Sent What?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09comp4.html">← 9·comp4 what can one bit tell you?</a><a href="r09cvl.html">next: 9·cvl how much water does a catchment give? →</a></p>
+  <div class="tags"><span class="tag crypt">9·crypt2 · cryptography</span></div>
+  <h1>Can Random Bits Hide Who Sent What?</h1>
+  <p data-pid="eee543">Can random bits hide who sent what? 9·crypt hid a message by joining it to coin tosses with exclusive or. The same move can hide other things: which of three friends spoke, which line of a list somebody read, what a picture shows, and even which key is the true one. Each time the coin tosses come in twice and cancel, by 9crypt2’s A ⊕ A = 0, so the thing that matters still comes out at the end while every single piece looks like coin tosses. This page runs a round in which a ring of people learns that one of them spoke but not who, fetches a line from two copies of a list without either copy learning which, splits a picture onto two sheets that show it only when laid together, opens a pad’s cipher text to a harmless message with a second key, and agrees a signal that looks like giving in.</p>
+  <p class="gesture" data-pid="6afbbc">Give every piece of the work its own coin tosses, and arrange for each toss to be used exactly twice. Join all the pieces with ⊕: the tosses cancel and the answer is left. Then look at one piece on its own. By 9crypt4’s one-key-each, a piece joined to a toss nobody else has could stand for anything, so it gives nothing away.</p>
+</header>
+
+<section class="class step" data-step="9crypt21">
+  <h2 class="sthead"><span class="stno">9crypt21</span>A Sum That Says Someone Spoke, Not Who</h2>
+  <p data-pid="0d778a">Joy, Evita and Sarah finish dinner, and the waiter tells them the bill is paid. Either one of them paid quietly, or Claire, who could not come, paid from home as a gift. They want to know which, without learning which of the three, if one of them did.</p>
+  <p data-pid="01ea8a">Each pair of neighbours at the round table tosses a coin behind a menu, so only those two see it: a for Joy and Evita, b for Evita and Sarah, c for Sarah and Joy, heads 1. Each then says aloud the ⊕ of the two coins she saw, and ⊕ 1 more if she paid. From here on, that is a <i>shared-coin round</i>. Every coin is seen by two people and so is said twice.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the three sayings joined">
+(a \oplus c) \oplus (a \oplus b) \oplus (b \oplus c) @@ each coin twice
+= (a \oplus a) \oplus (b \oplus b) \oplus (c \oplus c) @@ turn and regroup (9crypt2)
+\htmlClass{new}{= 0} @@ A ⊕ A = 0; add each payer’s 1 on top
+  </pre>
+  <p data-pid="4e8a87">Say a = 1, b = 0, c = 1, and Evita paid. Joy says 1 ⊕ 1 = 0, Evita says 1 ⊕ 0 ⊕ 1 = 0, Sarah says 0 ⊕ 1 = 1. The three joined give 1: one of them paid. Joy knows a and c but not b. Evita’s saying is b ⊕ (her flip) and Sarah’s is b ⊕ (her flip), each with a and c taken off. If b was 0, Evita paid; if b was 1, Sarah paid. The coin b is a key Joy never saw, so by one-key-each both stories fit, one coin each.</p>
+  <p data-pid="dc337d">Shared-coin technique: <b>when each pair of neighbours in a ring shares a secret coin and each person says the ⊕ of her coins, flipped if she has something to say, every coin is said twice and cancels; the ⊕ of all the sayings is the ⊕ of what was said, and to anyone who lacks a coin, the people on either side of it are equally likely speakers.</b> A longer message takes one round per bit, with fresh coins each round. Two speakers in one round cancel, 1 ⊕ 1 = 0, and the table hears nothing, so the ring must take turns or try again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·crypt2.1.1</span><span class="ph understand">understand</span>In a shared-coin round, why does joining all the sayings show only whether someone spoke, and what does the ring hear when two people speak in the same round?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9crypt22">
+  <h2 class="sthead"><span class="stno">9crypt22</span>Asking for One Line Without Saying Which</h2>
+  <p data-pid="debd7b">Mike wants one line of a list of eight yes-or-no answers, kept as a word of bits by two firms that do not talk to each other. Asking for line 4 outright tells a firm what interests him. He tosses a coin for each of the eight places, counting from 0 as 9crypt1 did, and gets a word q. He sends q to the first firm, and q with place 4 flipped to the second: q ⊕ 00001000, 4comp10’s mask for place 4.</p>
+  <p data-pid="24b920">From here on, a <i>parity answer</i> to a word q is the ⊕ of the list’s bits at the places where q has a 1. Each firm sends back its parity answer, one bit. Every place in both words is counted twice and cancels; the only place in one word and not the other is place 4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s two questions">
+x = 1\,0\,1\,1\,\htmlClass{keep}{1}\,1\,0\,0 @@ the list, places 0 to 7
+q = 0\,1\,1\,0\,0\,1\,1\,0:\ 0 \oplus 1 \oplus 1 \oplus 0 = 0 @@ places 1, 2, 5, 6
+q\prime = 0\,1\,1\,0\,1\,1\,1\,0:\ 0 \oplus 1 \oplus 1 \oplus 1 \oplus 0 = 1 @@ places 1, 2, 4, 5, 6
+\htmlClass{new}{0 \oplus 1 = 1 = x(4)} @@ the line wanted
+  </pre>
+  <p data-pid="01986e">Each firm on its own sees one word of eight bits. The first sees coin tosses. The second sees q ⊕ (the mask), and flipping one fixed place is 9crypt3’s own-way-back, a bijection, so every word is as likely as every other, whichever line Mike wants. Two-keeper technique: <b>to fetch one place of a list held by two keepers who do not talk, send one a word of coin tosses and the other the same word with that place flipped; each returns its parity answer, the two answers joined give the bit wanted, and each keeper alone sees a word in which every place is equally likely.</b></p>
+  <p data-pid="7b8654">If the firms compare notes, q ⊕ q′ is the mask, and it names the place. And this plain form sends as many bits as the list holds, no fewer than fetching the whole list; cleverer layouts of the same idea send far fewer, and doing it with one keeper takes tools of a later cryptography rung.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·crypt2.2.1</span><span class="ph understand">understand</span>How do two parity answers to two coin-tossed words give one bit of a list, and why does neither keeper on its own learn which place was wanted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9crypt23">
+  <h2 class="sthead"><span class="stno">9crypt23</span>Two Sheets That Show a Picture Together</h2>
+  <p data-pid="d8f140">Randy wants to send Jean a small black-and-white picture by two couriers, each carrying one clear sheet printed with dots, so that a courier who looks sees nothing. Laid one on the other, the sheets should show the picture.</p>
+  <p data-pid="5630b2">The pad would print the picture ⊕ coin tosses on one sheet and the coin tosses on the other. But stacked sheets do not compute ⊕. Dark on dark stays dark, so a stacked dot is dark when either sheet’s dot is dark: that is or, 4comp3’s gate, and or cannot be run back. So split every dot into two halves side by side. From here on, a dot’s <i>pattern</i> is which half is dark: left or right.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>picture dot</th><th>first sheet</th><th>second sheet</th><th>stacked</th></tr>
+    <tr><th>light</th><td>left (coin)</td><td>left, the same</td><td>half dark</td></tr>
+    <tr><th>light</th><td>right (coin)</td><td>right, the same</td><td>half dark</td></tr>
+    <tr><th>dark</th><td>left (coin)</td><td>right, the other</td><td>wholly dark</td></tr>
+    <tr><th>dark</th><td>right (coin)</td><td>left, the other</td><td>wholly dark</td></tr>
+  </table></div>
+  <p data-pid="aa9ef7">Split-dot technique: <b>split every dot into two halves; give the first sheet a coin-tossed pattern with one dark half, and the second sheet the same pattern for a light dot and the other pattern for a dark one; stacked, the sheets act as or, so dark dots come out wholly dark and light dots half dark, while each sheet alone is coin tosses.</b> The second sheet’s pattern is the first’s ⊕ the picture’s dot: one-key-each again, so each courier holds a sheet that fits every picture equally well.</p>
+<div class="eqline c6" data-tex="\text{second} = \text{first} \oplus \text{picture}"></div>
+  <p data-pid="93e2b4">The price is in what Jean sees: the picture is twice as wide, and its light parts are grey, not white. The eye still reads the dark shapes against the grey.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·crypt2.3.1</span><span class="ph understand">understand</span>Why must each dot be split in two when sheets are stacked, and how is the second sheet’s pattern chosen so that neither sheet alone shows anything?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9crypt24">
+  <h2 class="sthead"><span class="stno">9crypt24</span>A Second Key That Opens to Something Harmless</h2>
+  <p data-pid="d50189">Sarah keeps her diary on a pad, as 9crypt3 built it, with a key of coin tosses as long as the diary. One page says where she has hidden Jean’s birthday present. Jean finds the cipher text and teases her for the key.</p>
+  <p data-pid="b17082">Sarah picks a harmless page of the same length, m′, saying she spent the day reading. She works out k′ = c ⊕ m′ and hands it over. Jean decrypts, c ⊕ k′, and reads the harmless page.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean opens the diary">
+c \oplus k\prime = c \oplus (c \oplus m\prime) @@ k′ as Sarah made it
+= (c \oplus c) \oplus m\prime @@ regroup (9crypt2)
+\htmlClass{new}{= m\prime} @@ the harmless page
+  </pre>
+  <p data-pid="574da0">Second-key technique: <b>for any cipher text c of the pad and any message m′ of the same length, the key k′ = c ⊕ m′ opens c to m′, and nothing in the cipher text or the key shows whether it is the true key.</b> That is 9crypt4’s one-key-each read the other way: every message of that length has exactly one key that fits, and a true key of coin tosses looks no different from a made one.</p>
+  <p data-pid="63270f">It works only for the true pad. With a short key, 9crypt5’s short-key technique says most messages fit no key at all, so a harmless page of Sarah’s choosing would almost never have one. And she must keep k′ as carefully as k: two different false keys handed over on two days give her away.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·crypt2.4.1</span><span class="ph understand">understand</span>Why does every message of the right length have a key that opens a pad’s cipher text to it, and why does a short key not allow this?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9crypt25">
+  <h2 class="sthead"><span class="stno">9crypt25</span>A Signal That Looks Like Giving In</h2>
+  <p data-pid="5ca51f">Mike’s shop has an alarm with a keypad, and the alarm company has given him two codes. Either one stops the siren in exactly the same way, with the same beep and the same green light. The second also sends a quiet message to the company: someone is making him do this.</p>
+  <p data-pid="23ac09">From here on, an <i>under-pressure signal</i> is a second signal, agreed in advance, that looks and acts the same as the ordinary one to anyone watching, and tells the other side that the sender is being made to act.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>what Mike enters</th><th>what a watcher sees</th><th>what the company learns</th></tr>
+    <tr><th>the everyday code</th><td>siren stops, green light</td><td>all is well</td></tr>
+    <tr><th>the second code</th><td>siren stops, green light</td><td>help is needed</td></tr>
+  </table></div>
+  <p data-pid="9d3410">Under-pressure technique: <b>agree two signals that look and act the same to an onlooker, one meaning “all is well” and one meaning “I am made to do this”; demanding the signal gains the onlooker nothing, because both give the same result in front of them.</b> It is footing 4’s idea in another form: what the sender hands over seems to comply, and only the side holding the agreement can tell the difference.</p>
+  <p data-pid="4c08eb">Both codes must be as easy to recall under strain as each other, and neither may show itself by a pause, a different sound or a light. Anything the onlooker can see or hear that differs is a leak.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·crypt2.5.1</span><span class="ph understand">understand</span>What makes an under-pressure signal useful, and what must be the same about it and the ordinary signal?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9crypt26">
+  <h2 class="sthead"><span class="stno">9crypt26</span>Moves to Watch Out For</h2>
+  <p data-pid="266d6b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{two speak at once: the total shows both}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two flips cancel, so the round sounds as if nobody spoke (9crypt21)
+\text{one keeper may hold both words}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the two words joined are the mask, which names the place (9crypt22)
+\text{stacked sheets join by } \oplus\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; dark on dark stays dark: stacking is or, so each dot needs two halves (9crypt23)
+\text{the false key looks made up}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is as patternless as the true key, by one-key-each (9crypt24)
+\text{a short key can be denied too}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with fewer keys than messages, most harmless messages fit no key (9crypt24)
+\text{the second code may beep differently}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; any difference the onlooker sees or hears gives the signal away (9crypt25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·crypt2.6.1</span><span class="ph understand">understand</span>Which move above lets one keeper hold both query words, and what does that keeper then learn?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·crypt2.7.1</span><span class="tagq">do</span>Run a shared-coin round for four people sitting in a ring, with coins of your own tossing and one speaker, and check that the sayings joined give what was said while each person’s saying alone could have come from either neighbour.</div>
+  <div class="chq"><span class="chid">9·crypt2.7.2</span><span class="tagq">make</span>Make a pair of split-dot sheets for a small picture of your own and show, dot by dot, what each sheet holds and what the stack shows.</div>
+  <div class="chq"><span class="chid">9·crypt2.7.3</span><span class="tagq">converse</span>Each keeper alone sees a word of coin tosses. Decide whether two pieces that each look like coin tosses on their own must also tell nothing when put together, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">9·crypt2.7.4</span><span class="tagq">edge</span>In a shared-coin round, the two people on either side of one speaker pool their coins. Say what they learn about her, and what they still cannot learn about the rest of the ring.</div>
+  <div class="chq"><span class="chid">9·crypt2.7.5</span><span class="tagq">open</span>Say how a ring could share out turns at shared-coin rounds, so that two never speak at once, without anyone saying openly who wants a turn, and what would still be unsure.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09comp4.html">← 9·comp4 · what can one bit tell you?</a><a href="r09cvl.html">9·cvl · how much water does a catchment give? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="af8d34">The shared-coin round is the <b>dining cryptographers protocol</b>, and a network that runs it is a <b>DC-net</b>; two speakers in one round make a <b>collision</b>, and the set of people who could have spoken is the <b>anonymity set</b>. Fetching a line without saying which is <b>private information retrieval</b> (PIR); the two-keeper form with parity answers is <b>two-server information-theoretic PIR</b>, and the keepers must be <b>non-colluding</b>. The split-dot sheets are <b>visual cryptography</b>, each sheet is a <b>share</b>, the halves are <b>subpixels</b>, the drop from white to grey is the loss of <b>contrast</b>, and this scheme is the <b>2-out-of-2 scheme</b>; printing two by two squares instead of halves keeps the picture’s shape. A second key that opens to a harmless message is <b>deniable encryption</b>, and an under-pressure signal is a <b>duress code</b>, on an alarm a <b>duress code</b> or <b>duress PIN</b> that raises a <b>silent alarm</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0ef44a">David Chaum set out the dining cryptographers in 1988, with three cryptographers at dinner wondering who paid. Moni Naor and Adi Shamir introduced visual cryptography in 1994. Benny Chor, Oded Goldreich, Eyal Kushilevitz and Madhu Sudan defined private information retrieval and gave the two-server scheme in 1995. Ran Canetti, Cynthia Dwork, Moni Naor and Rafail Ostrovsky named and studied deniable encryption in 1997.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

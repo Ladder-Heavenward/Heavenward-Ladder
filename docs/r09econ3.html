@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·econ3 · What Happens to a Share When the Company Splits It?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09econ2.html">← 9·econ2 what does one item really cost to make?</a><a href="r09econ4.html">next: 9·econ4 what does an option pay when it expires? →</a></p>
+  <div class="tags"><span class="tag econ">9·econ3 · economics</span></div>
+  <h1>What Happens to a Share When the Company Splits It?</h1>
+  <p data-pid="fa69f1">What happens to a share when the company splits it? Overnight the count of shares doubles and the price halves, and nobody is richer. But when a firm sells new shares cheap, pays a dividend, buys its own shares back, pays for another firm in shares or takes in a new investor, someone usually does gain, and someone is diluted. This page follows one ratio through every step: the firm’s value over its count of shares, a function of the two (9a). It keeps an index running through a split, finds the price after a cheap issue, a dividend and a buyback, counts the shares a merger, options or a start-up’s rounds add, reads a deal’s chance from its price, shares a sale down a ladder of claims, and finds how few shares can hold half the votes.</p>
+  <p class="gesture" data-pid="4bdbf1">Write value per share as the firm’s value over its count of shares. At each step ask what happens to the top, what happens to the bottom, and who paid for the change. A step that changes only the bottom, by the same factor for everyone, moves nobody’s wealth; a step that adds shares at a price below value per share moves wealth from the holders who did not buy to the ones who did.</p>
+</header>
+
+<section class="class step" data-step="9econ31">
+  <h2 class="sthead"><span class="stno">9econ31</span>Splitting a Share</h2>
+  <p data-pid="dd27e3">Mike owns 100 shares of a bicycle maker, priced at 80 each. The firm earns 4 a year for each share. It announces a split: each share becomes two. The next morning Mike has 200 shares at 40, and the firm earns 2 for each.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s holding, before and after">
+100 \times 80 = 8000 @@ before
+200 \times 40 = 8000 @@ after: count doubled, price halved
+\htmlClass{new}{\tfrac{4}{80} = \tfrac{2}{40}} @@ earnings over price unchanged
+  </pre>
+  <p data-pid="c6ecc3">From here on, <i>earnings per share</i> is the firm’s yearly earnings over its count of shares. A free share handed out for every four held does the same thing as turning four shares into five: the count grows by a quarter and the price falls to four fifths, so 80 becomes 64.</p>
+  <p data-pid="6c9607">Split technique: <b>a split, or a free issue of shares to every holder in proportion, multiplies the count of shares by some factor and divides the price per share and the earnings per share by the same factor; every holder’s value and share of the firm stay the same.</b> It is 5j’s scaling: the ratio of top to bottom does not change when both are multiplied alike.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ3.1.1</span><span class="ph understand">understand</span>What does a split or a free issue in proportion do to the count, the price and the earnings per share, and why is no holder richer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ32">
+  <h2 class="sthead"><span class="stno">9econ32</span>New Shares Sold Cheap</h2>
+  <p data-pid="d1f289">The bicycle maker needs money. It has 4,000 shares at 10, worth 40,000 in all. It offers each holder the right to buy one new share for every four held, at 5. If all take it up, 1,000 new shares bring in 5,000.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the price after the cheap issue">
+\tfrac{4000 \times 10 + 1000 \times 5}{4000 + 1000} @@ value over count
+= \tfrac{45000}{5000} = 9 @@ the price after
+\htmlClass{new}{9 - 5 = 4 \text{ for each right}} @@ what the right to buy is worth
+  </pre>
+  <p data-pid="067b67">Evita holds 400 shares and does not take up her rights. Her shares fall from 4,000 in value to 3,600, and her part of the firm from a tenth to 400 over 5,000. She has lost 400, unless she sells her rights: 100 rights at 4 bring back exactly 400.</p>
+  <p data-pid="c90592">Cheap-issue technique: <b>after new shares are sold below the price, the price per share falls to the old value plus the money raised, over the old count plus the new; a holder who neither buys nor sells the right to buy loses the gap, and the right is worth the new price less what a new share costs.</b> It is a weighted mean of the two prices (5stat6), weighted by the counts.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ3.2.1</span><span class="ph understand">understand</span>How is the price after a cheap issue of new shares found, and what does a holder lose by ignoring the right to buy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ33">
+  <h2 class="sthead"><span class="stno">9econ33</span>A Dividend Leaves the Price, and a Buyback</h2>
+  <p data-pid="289a43">Sarah owns shares in a water company priced at 50. It pays a dividend of 2 a share to whoever holds the share on a set day. The next morning, when buying the share no longer brings the dividend, the price opens near 48. The cash left the firm, so each share is worth less by about the cash it carried, before taxes and the day’s news.</p>
+  <p data-pid="64dc20">The firm could hand out cash another way: buy back its own shares. It has 1,000 shares worth 60,000, 15,000 of that in cash, and earnings of 6,000 a year, of which 300 is interest on the cash. It spends the 15,000 on its own shares.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the water company buys back shares">
+\text{at } 60:\ 250 \text{ shares, } \tfrac{45000}{750} = 60 @@ price unchanged
+\tfrac{6000}{1000} = 6 \ \to\ \tfrac{5700}{750} = 7.6 @@ earnings per share up
+\htmlClass{new}{\text{at } 75:\ 200 \text{ shares, } \tfrac{45000}{800} = 56.25} @@ those who stay pay those who sell
+  </pre>
+  <p data-pid="ff05a9">Payout technique: <b>paying out cash takes its value from the firm, so a dividend lowers the price per share by about the dividend, and a buyback at the price per share leaves it unchanged; a buyback above the price moves value from holders who keep their shares to holders who sell.</b></p>
+  <p data-pid="555bc9">The buyback raised earnings per share from 6 to 7.6 at an unchanged price. That is the bottom of a ratio shrinking faster than the top, not a better firm. Earnings per share alone cannot tell a firm that earns more from one that has fewer shares.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ3.3.1</span><span class="ph understand">understand</span>What does paying out cash as a dividend or a buyback do to the price per share, and why can earnings per share rise without the firm doing better?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ34">
+  <h2 class="sthead"><span class="stno">9econ34</span>A Loan Repaid in Ever More Shares</h2>
+  <p data-pid="03b646">A small mining firm borrows 100,000 from a lender who may turn the loan into shares at nine tenths of the share price on the day. At a price of 10 the loan becomes 100,000 over 9, about 11,111 shares. At 5 it becomes about 22,222; at 1, about 111,111.</p>
+  <pre class="lines" data-k="ember" data-label="this page: shares the loan becomes, at price x">
+\text{shares} = \tfrac{100000}{0.9x} @@ one over x, scaled (9e5)
+x = 10:\ 11111, \quad x = 5:\ 22222 @@ halve the price, double the shares
+\htmlClass{new}{x = 1:\ 111111} @@ no ceiling
+  </pre>
+  <p data-pid="5111d0">Floating-price technique: <b>a loan that turns into shares at a fraction of the price on the day turns into the amount over that fraction of the price, which grows without bound as the price falls; each new share dilutes the old holders, and if the lender sells the shares the price falls again.</b> 9e5’s one over x passes any bound near 0, and that is the danger: the old holders’ share of the firm can be pressed toward nothing.</p>
+  <p data-pid="909799">A fixed conversion price, the usual kind, sets a ceiling on the new shares. The floating kind has none, which is why such loans are called a spiral by those who have watched one run.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ3.4.1</span><span class="ph understand">understand</span>Why can a loan that converts at a fraction of the day’s share price dilute the old holders without limit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ35">
+  <h2 class="sthead"><span class="stno">9econ35</span>Two Ways to Build an Index</h2>
+  <p data-pid="5b6ecb">Jean tracks three shares: A at 100, B at 40 and C at 10. A has 1 million shares out, B 5 million and C 20 million. She wants one number for how the three are doing.</p>
+  <p data-pid="96a50e">One way adds the prices and divides by a number, the divisor, here 3: the index is 50. Another adds the firms’ whole values, price times count, and sets a start at 100.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s two indexes, A rises a tenth">
+\text{prices: } \tfrac{100 + 40 + 10}{3} = 50 \to \tfrac{160}{3} = 53.3 @@ up a fifteenth
+\text{values: } 100 + 200 + 200 = 500 \text{ million} @@ 
+\htmlClass{new}{510 \text{ over } 500: \text{ up a fiftieth}} @@ A is a small firm
+  </pre>
+  <p data-pid="fb3978">Then A splits two for one and its price falls to 50. Nobody lost, but the sum of prices falls to 100, and 100 over 3 is 33.3. Jean changes the divisor so the index does not jump: 100 over the new divisor must still be 50, so the divisor becomes 2. The value index needs no change, since a split leaves value alone.</p>
+<div class="eqline c6" data-tex="\tfrac{50 + 40 + 10}{d} = 50, \quad d = 2"></div>
+  <p data-pid="36fe72">Index technique: <b>a price index adds prices over a divisor, so dear shares weigh most; a value index adds price times count, so big firms weigh most; at a split or any change that is not a price move, choose the new divisor so the index reads the same just before and just after.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ3.5.1</span><span class="ph understand">understand</span>How do a price index and a value index weigh their shares differently, and how is an index kept from jumping at a split?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ36">
+  <h2 class="sthead"><span class="stno">9econ36</span>Counting the Dividends Too</h2>
+  <p data-pid="1925ec">Jean’s value index rose from 100 to 104 in a year, and over the year the firms paid dividends worth 2 points of it. A holder who spent the dividends on more shares ended up with more than 4 per hundred.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s index with dividends put back">
+\text{price only: } 100 \to 104 @@ 
+\text{with dividends: } 100 \to 106 @@ dividends bought more shares
+\htmlClass{new}{\text{two such years: } 100 \times 1.06^2 \approx 112.4} @@ steps that multiply (9h1)
+  </pre>
+  <p data-pid="4b47c1">For one holding the same count is the holder’s return: the end price less the start price, plus the dividends, over the start price. Two other weightings answer other questions. Equal weights put the same money in every share, so small firms count as much as large. Weights by sales or by what the books say the firm owns ignore the market price, so a share that has grown dear does not grow its own weight.</p>
+<div class="eqline c6" data-tex="\tfrac{\text{end} - \text{start} + \text{dividends}}{\text{start}}"></div>
+  <p data-pid="ee9544">Total-return technique: <b>an index that puts each dividend back into the shares that paid it grows by price change plus dividends each period, and those growths multiply over periods; a price-only index leaves the dividends out and understates what a holder earned.</b> The choice of weights, by value, equally, or by sales or books, is a choice of question, and the answers differ.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ3.6.1</span><span class="ph understand">understand</span>What does an index that puts dividends back add to a price-only index, and what question does each choice of weights answer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ37">
+  <h2 class="sthead"><span class="stno">9econ37</span>Selling New Shares to the Public</h2>
+  <p data-pid="8ccd8e">A software firm offers 1,000 shares to the public for the first time. Buyers say how many they would take at what price: 300 at 24, 400 more at 22, 500 more at 20, 600 more at 18.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bids, counted from the top">
+\text{at } 24: 300, \quad \text{at } 22: 700 @@ running total of shares wanted
+\text{at } 20: 1200 \ge 1000 @@ enough at last
+\htmlClass{new}{\text{everyone pays } 20} @@ the bids at 20 share 300
+  </pre>
+  <p data-pid="f4c3f6">One clearing price is the auction way: the highest price at which the running total of bids reaches the shares on offer, paid by every winner. The usual way instead has a bank gather the bids, set a price, and choose who gets how many, often below that clearing price. The first day’s rise above the price is the money the firm left with the first buyers: shares sold times the gap.</p>
+  <p data-pid="61bc12">The bank also sells 1,150 shares, 150 more than exist for sale, and holds an option to buy those 150 from the firm at the offer price. If the price rises it uses the option. If the price falls it buys 150 in the market instead, and that buying holds the price up.</p>
+  <p data-pid="b4591a">Clearing-price technique: <b>to sell a fixed number of shares to a book of bids at one price, run down the bids from the highest, adding up the shares wanted, and take the price at which the running total first reaches the number on offer; selling extra shares with an option to cover them lets the seller either issue more or buy back, whichever way the price moves.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ3.7.1</span><span class="ph understand">understand</span>How is one clearing price found from a book of bids, and how does selling extra shares with an option to cover them steady the price?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ38">
+  <h2 class="sthead"><span class="stno">9econ38</span>Paying for a Firm in Shares</h2>
+  <p data-pid="56daf7">Terry’s firm, worth 40 a share with 5 million shares and earnings of 10 million, wants to buy a smaller one with 2 million shares at 30 and earnings of 3 million. It offers a fifth more than the price, 36, paid in its own shares: 36 over 40 is 0.9 of Terry’s shares for each target share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s offer, paid in shares">
+2 \text{ million} \times 0.9 = 1.8 \text{ million new} @@ the swap ratio
+\tfrac{10}{5} = 2 \ \to\ \tfrac{13}{6.8} \approx 1.91 @@ earnings per share fall
+\htmlClass{new}{\text{target at } 20,\ \text{offer } 24:\ \tfrac{13}{6.2} \approx 2.10} @@ earnings per share rise
+  </pre>
+  <p data-pid="6dc2e8">Whether earnings per share rise depends on two ratios. Terry’s shares cost 20 times their earnings. At 36 the target costs 24 times its earnings, dearer, so each new share brings less earning than an old one; at 24 a share it costs 16 times, cheaper, and earnings per share rise.</p>
+  <p data-pid="322f34">Swap-ratio technique: <b>paying for a firm in shares issues the price per target share over the buyer’s price, times the target’s count, in new shares; the buyer’s earnings per share rise when the price paid over the target’s earnings is below the buyer’s own price over earnings, and fall when it is above.</b> A rise in earnings per share is not a sign of a good deal; it says only which firm’s earnings were cheaper.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ3.8.1</span><span class="ph understand">understand</span>How many new shares does paying for a firm in shares issue, and what decides whether the buyer’s earnings per share rise or fall?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ39">
+  <h2 class="sthead"><span class="stno">9econ39</span>Shares That Options Would Add</h2>
+  <p data-pid="b18fd7">Terry’s staff hold options to buy 1,000 shares at 20 each, and the shares trade at 50. If they buy, the firm gets 20,000. Picture the firm spending that 20,000 on its own shares at 50: it buys back 400. The options add 1,000 shares and take back 400.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the options counted">
+1000 \times 20 = 20000 @@ money the options bring in
+\tfrac{20000}{50} = 400 \text{ bought back} @@ 
+\htmlClass{new}{1000 - 400 = 600 \text{ added}} @@ count for earnings per share
+  </pre>
+  <p data-pid="0c0d73">Options-count technique: <b>options to buy n shares at a price below the share price add n less the shares their money would buy back at the share price; options at or above the share price add none, since nobody would use them.</b> In letters, n times one less the option price over the share price.</p>
+<div class="eqline c6" data-tex="n\left(1 - \tfrac{k}{p}\right) \text{ when } k \lt p"></div>
+  <p data-pid="202455">Earnings per share counted with these shares added is the careful figure, and it can only be lower than the plain one. A reader comparing two firms compares the careful figures.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ3.9.1</span><span class="ph understand">understand</span>How many shares do options to buy below the share price add to the count, and why do options above the price add none?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ310">
+  <h2 class="sthead"><span class="stno">9econ310</span>A Bidder Diluted on Purpose</h2>
+  <p data-pid="580e3e">A bidder has bought 200,000 of a firm’s 1 million shares, at 50. The firm’s board has a standing plan: once anyone passes a fifth, every other holder may buy one new share for each share held, at 25. The bidder may not.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the plan set off">
+800000 \text{ new shares at } 25 @@ every other holder buys
+\text{bidder: } \tfrac{200000}{1600000} = \tfrac{1}{8} @@ down from a fifth
+\tfrac{50 \text{ million} + 20 \text{ million}}{1.6 \text{ million}} = 43.75 @@ footing 2’s price after
+\htmlClass{new}{200000 \times 43.75 = 8.75 \text{ million}} @@ the bidder lost 1.25 million
+  </pre>
+  <p data-pid="41728b">Plan technique: <b>a right for every holder but one to buy new shares cheap is footing 2’s cheap issue with one holder left out: that holder’s share of the firm shrinks by the new count, and the value it loses goes to the holders who bought.</b> Its use is as a threat: a bidder must talk to the board, which can withdraw the plan, rather than buy past the line.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ3.10.1</span><span class="ph understand">understand</span>How does a right for every holder but one to buy new shares cheap shrink that holder’s stake and value?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ311">
+  <h2 class="sthead"><span class="stno">9econ311</span>What the Gap to the Offer Says</h2>
+  <p data-pid="8ae51b">A firm agrees to be bought for 36 a share in cash, paid in some months. Its shares trade at 34, not 36. Randy thinks that if the deal fails, the shares will fall back to about 26. The 2 of gap is the market’s worry that the deal may fail.</p>
+  <p data-pid="de7f73">Treat the price as 5stat3’s price of a gamble: the chance p of 36 and the chance one less p of 26.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chance in the price">
+34 = 36p + 26(1 - p) @@ price of the gamble (5stat3)
+34 - 26 = 10p @@ 
+\htmlClass{new}{p = 0.8} @@ the market’s chance the deal closes
+  </pre>
+  <p data-pid="253672">Deal-chance technique: <b>a target’s price between the offer and the price it would fall back to reads as the chance of closing times the offer plus the chance of failing times the fallback; the chance is the price less the fallback, over the offer less the fallback.</b> It leaves out the months of waiting, which rung 15 prices, so it is a rough reading. A fee the target must pay the buyer if it walks away for another bidder, agreed in the deal, changes what failure is worth to each side and so the reading too.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ3.11.1</span><span class="ph understand">understand</span>How is the market’s chance that a deal closes read from the target’s price, and what does the plain reading leave out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ312">
+  <h2 class="sthead"><span class="stno">9econ312</span>Price Paid Against What Was Bought</h2>
+  <p data-pid="33a78e">Claire’s firm buys a bakery chain for 72 million. Like chains sold lately went for 9 times a year’s operating earnings, and this chain earns 8 million: 72 million, so the price matches what like buyers paid. On the day of the deal the chain’s buildings, ovens and stock are valued at 60 million, and it owes 20 million to its suppliers and lenders.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what Claire’s firm bought">
+9 \times 8 = 72 \text{ million} @@ by like sales
+60 - 20 = 40 \text{ million} @@ what is owned less what is owed
+\htmlClass{new}{72 - 40 = 32 \text{ million}} @@ paid for the name and the customers
+  </pre>
+  <p data-pid="5dcc60">From here on, the <i>name-and-customers part</i> is the price paid less the fair value of what is owned, less what is owed. Price-paid technique: <b>price a firm by the ratio of price to earnings in like sales times its own earnings; then split the price paid into the fair value of each thing owned, less what is owed, and the part left over, which is paid for things the books cannot list.</b> The part left over is often large, and if the firm later earns less than was hoped, it is written down.</p>
+  <p data-pid="9aa665">Part of the 72 million lies above what the chain’s shares were worth on the market before the deal. That part is paid for control, the right to run the chain, because a single owner can change what a crowd of holders cannot; like sales include such a part, which is why their ratios run above the market’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ3.12.1</span><span class="ph understand">understand</span>How is a firm priced by like sales, and how is the price paid split into what was bought and the part left over?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ313">
+  <h2 class="sthead"><span class="stno">9econ313</span>A Start-Up’s Rounds</h2>
+  <p data-pid="8ff094">Joy and Claire start a firm with 600,000 shares between them. An investor offers 2 million for a quarter of the firm after the money goes in. From here on, the <i>value after</i> is the firm’s value with the new money in, and the <i>value before</i> is the value after less the new money.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first round">
+\text{after} = \tfrac{2 \text{ million}}{1/4} = 8 \text{ million} @@ 
+\text{before} = 8 - 2 = 6 \text{ million} @@ 
+\htmlClass{new}{\text{price} = \tfrac{6 \text{ million}}{600000} = 10} @@ 200,000 new shares
+  </pre>
+  <p data-pid="8d434d">The investor then asks that a pool of shares for future staff, 15 per hundred of the firm after the round, come out of the value before. Now the founders hold 60 per hundred: 600,000 is 60 per hundred of 1 million shares, so the investor gets 250,000 for 2 million, at 8 a share. The pool made the founders’ shares worth 4.8 million, not 6 million.</p>
+  <p data-pid="336221">A second round raises 5 million for a quarter again. Every old holder is multiplied by three quarters: the founders go from 60 per hundred to 45.</p>
+<div class="eqline c6" data-tex="0.6 \times 0.75 = 0.45"></div>
+  <p data-pid="19487e">Rounds technique: <b>the value after a round is the new money over the share it buys, the value before is that less the new money, and each round multiplies every old holder’s share by one less the share sold; a pool for staff taken from the value before comes out of the founders’ share, not the investor’s.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ3.13.1</span><span class="ph understand">understand</span>How are the values before and after a round found, and how does each round and a staff pool change the founders’ share?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ314">
+  <h2 class="sthead"><span class="stno">9econ314</span>Who Is Paid First When the Firm Is Sold</h2>
+  <p data-pid="dce0f0">Joy and Claire’s investor from footing 13 holds a quarter of the shares, with a right to take its 2 million back first if the firm is sold, or to take its quarter instead, whichever is more. The founders get what is left. The investor’s part, for a sale price s, is a function in pieces.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the investor’s part of a sale s">
+s \le 2:\ s @@ all of it
+2 \le s \le 8:\ 2 @@ its money back
+\htmlClass{new}{s \ge 8:\ \tfrac{s}{4}} @@ its quarter is more
+  </pre>
+  <p data-pid="cad5f1">In one line it is max(min(s, 2), s/4), 8b4’s greater and lesser. A fund that backs many firms has a like ladder: its own investors first get their money back with 8 per hundred on top, and the managers then take a fifth of everything beyond.</p>
+<div class="eqline c6" data-tex="\text{managers: } 0.2 \times \max(0,\ R - 1.08C)"></div>
+  <p data-pid="22fec3">Ladder technique: <b>when a sale or a return is shared down a ladder of claims, each claim is a function of the total in climbing pieces joined at the points where one claim is full and the next begins; write each with max and min, and the pieces add to the total.</b> Each piece is 9e4’s climbing kind on its stretch of the line.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ3.14.1</span><span class="ph understand">understand</span>How is a sale shared down a ladder of claims, and why is each holder’s part a function made of climbing pieces?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ315">
+  <h2 class="sthead"><span class="stno">9econ315</span>Ten Votes a Share</h2>
+  <p data-pid="4e1d3c">A family keeps control of its newspaper with two kinds of share: the public’s carry one vote each, the family’s carry ten. Both kinds get the same dividend. How small a part of the shares can still hold half the votes?</p>
+  <p data-pid="7db636">Say the family holds b shares out of 100. Its votes are 10b; all the votes are 10b plus 100 less b.</p>
+  <pre class="lines" data-k="ember" data-label="this page: half the votes">
+10b \ge \tfrac{1}{2}(10b + 100 - b) @@ at least half
+20b \ge 100 + 9b @@ times 2, collect
+\htmlClass{new}{b \ge \tfrac{100}{11} \approx 9.1} @@ a linear inequality (8g4)
+  </pre>
+  <p data-pid="7e90f5">Ten-votes technique: <b>when one kind of share carries k votes and the other one, a holder of the first kind holds at least half the votes once its part of all shares reaches one over k plus one.</b> With ten votes, just over a eleventh of the money holds half the say.</p>
+<div class="eqline c6" data-tex="b \ge \tfrac{1}{k + 1}"></div>
+  <p data-pid="6c965b">Cash and control have come apart: the family bears a small share of any loss and makes every decision. That is why some indexes refuse such firms, and why some markets cap the votes a share may carry.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ3.15.1</span><span class="ph understand">understand</span>With one kind of share carrying many votes, what is the smallest part of all shares that holds half the votes, and why does that matter to the other holders?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ316">
+  <h2 class="sthead"><span class="stno">9econ316</span>Moves to Watch Out For</h2>
+  <p data-pid="e8566c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{after a split, buy: the price fell}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a split divides price and earnings per share alike (9econ31)
+\text{ignore the rights: nothing changes}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but the shares fall to the price after; sell the rights (9econ32)
+\text{earnings per share up, so the firm did better}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a buyback or a cheap target shrinks the bottom of the ratio (9econ33)
+\text{keep the divisor through a split}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; set the new divisor so the index reads the same just before and after (9econ35)
+\text{count every option as a new share}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; take away the shares their money would buy back (9econ39)
+\text{a quarter of the shares, so a quarter of any sale}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a right to its money first changes the part below the crossing (9econ314)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ3.16.1</span><span class="ph understand">understand</span>Which move above trusts a rise in earnings per share, and what can raise it without the firm doing better?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·econ3.17.1</span><span class="tagq">do</span>Choose a firm’s value, count of shares and an issue of new shares at a price below value per share, find the price after, and check that a holder who sells the rights to buy ends where they began.</div>
+  <div class="chq"><span class="chid">9·econ3.17.2</span><span class="tagq">make</span>Make up three shares for which a price index and a value index move in opposite directions on the same day, and say which share causes it.</div>
+  <div class="chq"><span class="chid">9·econ3.17.3</span><span class="tagq">converse</span>A buyback at the price per share leaves the price unchanged. Decide whether a buyback that leaves the price unchanged must have been at the price per share, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">9·econ3.17.4</span><span class="tagq">edge</span>An option to buy has its price exactly equal to the share price. Say how many shares the options-count technique adds, and why that is the right count at that edge.</div>
+  <div class="chq"><span class="chid">9·econ3.17.5</span><span class="tagq">open</span>Whether firms that keep control in few hands with many-vote shares do better or worse for their other holders is still argued. Say what you would measure, and over how long, to decide.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09econ2.html">← 9·econ2 · what does one item really cost to make?</a><a href="r09econ4.html">9·econ4 · what does an option pay when it expires? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c1e78a">A split is a <b>stock split</b>; a free issue in proportion is a <b>bonus issue</b> or <b>scrip issue</b>. Earnings over the count of shares is <b>earnings per share</b>. A cheap issue to holders is a <b>rights issue</b>, the price after is the <b>theoretical ex-rights price</b>, and the loss of a holder’s share is <b>dilution</b>. The price drop on the first day without the dividend is the <b>ex-dividend</b> drop; a buyback by offer to all holders is a <b>tender offer</b> or <b>share repurchase</b>. A loan that converts at a fraction of the day’s price is a <b>floating-price</b> or <b>death spiral convertible</b>. The two indexes are <b>price-weighted</b> and <b>capitalisation-weighted</b> (value-weighted); the divisor is the <b>index divisor</b>; with dividends put back it is a <b>total return index</b>, and a holder’s return so counted is <b>total shareholder return</b>; the other weights make <b>equal-weight</b> and <b>fundamentally weighted indexes</b>. A first sale to the public is an <b>initial public offering</b>, by <b>bookbuilding</b> or by <b>Dutch auction</b>; the first day’s rise is <b>underpricing</b>, and the extra shares with their option are the <b>greenshoe</b> or <b>over-allotment option</b>. The shares per target share are the <b>exchange ratio</b> (swap ratio), the extra over the market price the <b>control premium</b>, and the test of footing 8 <b>accretion/dilution analysis</b>. The options count is the <b>treasury stock method</b>, giving <b>diluted earnings per share</b>. The standing plan is a <b>shareholder rights plan</b> or <b>poison pill</b>. Trading on the gap is <b>merger arbitrage</b>, and the fee for walking away a <b>break fee</b> or <b>termination fee</b>. Pricing by like sales is <b>comparable transactions</b> or <b>precedent transactions</b>; splitting the price is <b>purchase price allocation</b>, and the part left over is <b>goodwill</b>, cut by an <b>impairment</b>. Values before and after are <b>pre-money</b> and <b>post-money valuation</b>, the staff pool the <b>option pool</b>, the list of holders the <b>capitalization table</b>; the ladder of claims is a <b>liquidation preference</b> and <b>distribution waterfall</b>, and the managers’ fifth over the bar is <b>carried interest</b> over a <b>hurdle rate</b>. Many-vote shares are <b>super-voting</b> or <b>dual-class shares</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="53086b">Charles Dow began his price-weighted average of railway and industrial shares in the 1880s and 1890s. Standard and Poor’s value-weighted index of 500 shares began in 1957. Martin Lipton devised the shareholder rights plan in 1982. Roger Ibbotson measured the first-day rise of new shares in 1975. The fundamentally weighted index was set out by Robert Arnott and colleagues in 2005. The greenshoe is named for the Green Shoe Manufacturing Company, whose 1963 offering first used it.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

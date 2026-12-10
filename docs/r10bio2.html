@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10·bio2 · How Many Receptors Does a Drug Need to Fill?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r10phys.html">← 10·phys can a runner ever catch a tortoise?</a><a href="r10econ2.html">next: 10·econ2 how fast are prices really rising? →</a></p>
+  <div class="tags"><span class="tag bio">10·bio2 · biology</span></div>
+  <h1>How Many Receptors Does a Drug Need to Fill?</h1>
+  <p data-pid="db1ae4">How many receptors does a drug need to fill? A drug acts by sitting in a receptor, a pocket on a cell, the way 10bio’s substrate sits in an enzyme. The share of pockets filled follows 10bio’s curve: it climbs toward all of them and never gets there. Yet some drugs give the full effect with a tenth of the pockets filled, and others never give it even with every pocket full. This page reads the same saturating curve, with its ceiling and its half-way point, in eight settings: a drug that tops out low, a tissue with pockets to spare, a metal and a harmless ion fighting for a fish’s gill, two drugs given together, antibodies that clump only in the right proportion, a cell that checks its work twice, an enzyme with two substrates, and a predator with only so much time to eat.</p>
+  <p class="gesture" data-pid="9cae43">Write the share filled as c/(K + c), the busy share of 10bio3. Then ask what happens after filling: does the effect follow the share, or pass through a second curve? Ask who else wants the pocket: a rival multiplies K by 1 + (rival)/(its K), as in 10bio12. And ask where the time goes: if each catch or each check costs time, the ceiling is one over that time.</p>
+</header>
+
+<section class="class step" data-step="10bio21">
+  <h2 class="sthead"><span class="stno">10bio21</span>A Drug That Tops Out Below the Full Effect</h2>
+  <p data-pid="ee8eae">Sarah tests two drugs that relax strips of airway muscle in a dish. Drug P relaxes a strip completely at a high enough dose. Drug Q, which fills the same receptors, never relaxes it more than four tenths of the way, however much she adds.</p>
+  <p data-pid="7f29af">Each drug fills receptors as 10bio3’s substrate filled enzymes: at concentration c, with holding constant K, the share filled is c/(K + c), which heads to 1 far out (10bio4) and is a half at c = K (10bio5). From here on, a drug’s <i>top</i> α is its effect with every receptor filled, as a share of the tissue’s full effect.</p>
+  <pre class="lines" data-k="ember" data-label="this page: effect when the effect follows the share filled">
+\text{effect} = \alpha\,\tfrac{c}{K + c} @@ top times share filled
+\lim_{c \to \infty} \alpha\,\tfrac{c}{K + c} = \alpha @@ top-speed of 10bio4
+\htmlClass{new}{\alpha_P = 1,\ \ \alpha_Q = 0.4} @@ no dose of Q gives more
+  </pre>
+  <p data-pid="0a5b0e">Partial-top technique: <b>the share of receptors a drug fills at concentration c is c/(K + c); a drug whose effect with every receptor filled is a share α of the full effect has effect α times its share filled, so when α is below 1 no dose of it reaches the full effect.</b></p>
+  <p data-pid="8ed3e0">A drug with a low top also sits in pockets a full drug could use. Given with drug P, drug Q competes as 10bio12’s blocker did, and pulls the strip’s relaxation down toward its own top: a drug that helps alone can get in the way of a better one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·bio2.1.1</span><span class="ph understand">understand</span>What does it mean for a drug to have a top below the full effect, and why can no dose of such a drug reach the full effect?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10bio22">
+  <h2 class="sthead"><span class="stno">10bio22</span>Pockets to Spare</h2>
+  <p data-pid="899033">In some tissues a drug gives half its effect when only a few pockets are filled. A tissue does not pass the share filled straight to the effect: the signal runs through a chain inside the cell, and the chain saturates too.</p>
+  <p data-pid="c83109">Model the chain as a second curve of the same kind. From here on, the <i>pass-on number</i> τ says how strongly the tissue turns the share filled p into effect, and the effect is τp/(1 + τp). The drug’s effect is the composite of two functions (9b1), worked inside out (9f1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one curve inside another">
+\tfrac{\tau p}{1 + \tau p},\ \ p = \tfrac{c}{K + c} @@ the two curves
+= \dfrac{\tau c}{(K + c) + \tau c} @@ times (K + c) top and bottom
+= \dfrac{\tau c}{K + (1 + \tau) c} @@ collect c
+\htmlClass{new}{= \tfrac{\tau}{1 + \tau}\cdot\dfrac{c}{\frac{K}{1 + \tau} + c}} @@ divide by 1 + τ
+  </pre>
+  <p data-pid="86c202">Pocket-to-spare technique: <b>when a tissue turns the share filled p into effect as τp/(1 + τp), the drug’s effect is the same curve with its top lowered to τ/(1 + τ) and its half-effect concentration moved down from K to K/(1 + τ); a large pass-on number gives nearly the full effect with half of it at a small share filled, and a small one gives a drug that tops out low.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: K = 100, two tissues">
+\tau = 9:\ \text{top } 0.9,\ \text{half at } c = 10 @@ 
+c = 10:\ p = \tfrac{10}{110} \approx 0.09 @@ a tenth of the pockets
+\htmlClass{new}{\tau = \tfrac12:\ \text{top } \tfrac13} @@ the same drug tops out low
+  </pre>
+  <p data-pid="97d3d9">The test in the lab: knock out some pockets for good with a blocker that never lets go. In a tissue with pockets to spare the curve first moves to higher doses and keeps its top; only when the spare pockets run out does the top fall.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·bio2.2.1</span><span class="ph understand">understand</span>How does passing the share filled through a second saturating curve let a tissue give half its effect at a small share filled, and how does the same model give a drug that tops out low?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10bio23">
+  <h2 class="sthead"><span class="stno">10bio23</span>Calcium Guards the Gill</h2>
+  <p data-pid="18f625">Jean keeps trout in two ponds with the same copper in the water. In the soft pond the fish sicken; in the hard pond, whose water carries much more calcium, they do not. Copper harms a trout where it sits on sites in the gill, and calcium sits on the same sites.</p>
+  <p data-pid="18a275">This is 10bio12’s blocker read the other way round: the harmless ion, at concentration a with holding constant K<sub>a</sub>, competes with the metal, at concentration x with holding constant K<sub>x</sub>. The metal’s share of the sites is its share filled with K<sub>x</sub> multiplied by 1 + a/K<sub>a</sub>.</p>
+<div class="eqline c6" data-tex="\text{metal share} = \dfrac{x}{x + K_x\big(1 + \frac{a}{K_a}\big)}"></div>
+  <pre class="lines" data-k="ember" data-label="this page: round numbers, harm at a metal share of 0.2">
+x = K_x\big(1 + \tfrac{a}{K_a}\big)\tfrac{0.2}{0.8} @@ solve for x (10bio5 backwards)
+\text{soft: } 1 + \tfrac{100}{200} = 1.5 @@ 
+\text{hard: } 1 + \tfrac{2000}{200} = 11 @@ 
+\htmlClass{new}{\tfrac{11}{1.5} \approx 7.3} @@ times the copper for the same harm
+  </pre>
+  <p data-pid="dff1a9">Shared-site technique: <b>when a harmful metal and a harmless ion compete for one site, the metal’s share of the sites is x/(x + K<sub>x</sub>(1 + a/K<sub>a</sub>)), so the metal needed to do a set harm rises in proportion to 1 + a/K<sub>a</sub>: water rich in the competing ion protects.</b> Other ions in the water compete too, and dissolved plant matter holds some metal away from the gill, so water limits for a metal are set for each water’s make-up, not as one number.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·bio2.3.1</span><span class="ph understand">understand</span>Why does water rich in a harmless competing ion protect a fish from a metal, and how does the competition change the metal needed to do a set harm?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10bio24">
+  <h2 class="sthead"><span class="stno">10bio24</span>Two Drugs Given Together</h2>
+  <p data-pid="324be1">Evita’s lab tests two drugs against bacteria. Drug A alone stops half the growth at 8 milligrams per litre; drug B alone at 2. Given together, half the growth is stopped by 2 of A with 0.5 of B. Is that better than the two just adding?</p>
+  <p data-pid="5ac5c6">If B is simply a stronger form of A, four times as strong, then any mix that stops half the growth satisfies a/8 + b/2 = 1: the doses lie on the straight line through (8, 0) and (0, 2), 9e’s two points, one line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: equal-effect doses against the line">
+\tfrac{a}{8} + \tfrac{b}{2} = 1 @@ the line of plain adding
+\tfrac{2}{8} + \tfrac{0.5}{2} = 0.5 @@ the measured pair
+\htmlClass{new}{0.5 < 1} @@ below the line: together they do more
+  </pre>
+  <p data-pid="6bf607">Another yardstick treats the drugs as separate chances (5stat4). If A alone stops 30% of the growth and B alone 40%, and each acts as if the other were not there, the growth that escapes both is 0.7 × 0.6 = 0.42, so together they should stop 0.58. A mix that stops more works with the other; less, against it.</p>
+<div class="eqline c6" data-tex="1 - (1 - 0.3)(1 - 0.4) = 0.58"></div>
+  <p data-pid="05073f">Drug-pair technique: <b>two drugs merely add when every pair of doses giving a set effect lies on the straight line joining the doses of each alone that give it, so that a/A + b/B = 1; if they act as independent chances, the expected effect of shares p and q is 1 − (1 − p)(1 − q); a mix beating its yardstick works with the other, and one falling short works against it.</b> The two yardsticks can give different verdicts on the same mix, so a report names which it used.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·bio2.4.1</span><span class="ph understand">understand</span>What are the two yardsticks for judging whether two drugs work together, and what does a pair of equal-effect doses below the straight line show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10bio25">
+  <h2 class="sthead"><span class="stno">10bio25</span>Antibodies Clump Only in the Right Proportion</h2>
+  <p data-pid="168cad">Mike puts the same amount of an antibody in a row of tubes and adds more and more of the substance it binds, its target. A cloudy clump settles out. Its weight rises with the target added, peaks, and then falls again, until at a large excess of target the tubes stay clear.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>target added</th><th>little</th><th>more</th><th>matched</th><th>excess</th><th>large excess</th></tr>
+    <tr><th>clump (round numbers)</th><td>60</td><td>110</td><td>160</td><td>90</td><td>20</td></tr>
+  </table></div>
+  <p data-pid="e93c07">Each antibody has two arms; each target has several spots an arm can hold. A clump is a net, and a net needs each molecule tied to at least two others. With antibody to spare, every spot on a target gets its own antibody, holding by one arm: small, loose pieces. With target to spare, each arm grabs a different target and nothing ties further: small pieces again. Only near matched proportion do bridges join into a net heavy enough to settle.</p>
+  <p data-pid="ceead7">Two arms hold far harder than one. If one arm lets go a share 0.1 of the time, and the arms let go independently, both are off at once only 0.1 × 0.1 = 0.01 of the time (5stat4), and while one arm is off the other keeps the target close enough to be caught again.</p>
+<div class="eqline c6" data-tex="0.1 \times 0.1 = 0.01"></div>
+  <p data-pid="9724e6">Clump technique: <b>a fixed amount of antibody clumps most with its target where arms and spots are in matched proportion, and less on either side, because a net needs each molecule bridged to two others; and a target held by several arms is lost only when all let go at once, so the grip of many arms is far stronger than the grip of one.</b> One arm’s hold is its holding constant; the pull of many arms together is a separate measure.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·bio2.5.1</span><span class="ph understand">understand</span>Why does the clump between an antibody and its target peak at matched proportion and fall on both sides, and why do several arms together hold far harder than one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10bio26">
+  <h2 class="sthead"><span class="stno">10bio26</span>Checking Twice Squares the Error</h2>
+  <p data-pid="8fa375">A cell building a protein picks each next piece from a crowd of nearly alike pieces. The right piece and a wrong one both sit briefly in the slot, and the wrong one falls off about a hundred times as readily. One look at the slot lets a wrong piece through about once in a hundred tries.</p>
+  <p data-pid="9b2144">Measured errors are nearer one in ten thousand. The fix is a second look. After the first look, the cell spends energy on a one-way step that marks whichever piece is sitting there; the marked piece must then stay in the slot a while longer before it is used, and a wrong piece again falls off a hundred times as readily.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a wrong piece’s chance, check by check">
+\text{one check: } e = \tfrac{1}{100} @@ the slot’s preference
+\text{two checks: } e \times e @@ steps that multiply (9h1)
+\htmlClass{new}{\tfrac{1}{100} \times \tfrac{1}{100} = \tfrac{1}{10000}} @@ 
+  </pre>
+  <p data-pid="8bc401">Double-check technique: <b>if each check lets a wrong piece through at a share e of the rate for a right one, two checks separated by a one-way step let it through at about e × e; the step must spend energy and run one way only, or the wrong piece could slip back and skip the second check.</b> Accuracy is bought with energy, and with time: right pieces are also lost at the second check.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·bio2.6.1</span><span class="ph understand">understand</span>How does a second check, separated from the first by a one-way step, square the error share, and why must that step spend energy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10bio27">
+  <h2 class="sthead"><span class="stno">10bio27</span>Two Substrates: Parallel Lines or Lines That Cross</h2>
+  <p data-pid="9433cb">Some enzymes join two substrates, A and B. One kind holds both at once and works on them together. Another kind takes a piece from A, lets A’s remains go, and only then picks up B and hands it the piece. 10bio8’s reciprocal plot tells them apart.</p>
+  <p data-pid="5ec740">Hold B at a fixed concentration b and plot 1/v against u = 1/a. For the holds-both kind, the model gives a step that changes with b; for the hands-on kind, the step is the same at every b.</p>
+  <pre class="lines" data-k="ember" data-label="this page: round constants, three fixed amounts of B">
+\text{holds both: } 2 + 6u,\ \ 1.5 + 4u,\ \ 1.25 + 3u @@ steps change
+u = -\tfrac14:\ \ 0.5,\ \ 0.5,\ \ 0.5 @@ all meet at one point
+\htmlClass{new}{\text{hands on: } 2 + 2u,\ \ 1.5 + 2u,\ \ 1.25 + 2u} @@ one step: never meet
+  </pre>
+  <p data-pid="d0fd83">Two-substrate technique: <b>plot 1/v against 1/a at several fixed amounts of the second substrate; lines with one step, which never meet (9e’s same step), mark an enzyme that hands a piece from the first substrate to the second in two separate stages, and lines whose step changes with the second substrate, meeting at one point, mark an enzyme that holds both at once.</b></p>
+  <p data-pid="8aa7c0">The full rate laws come from 10bio3’s balance written for every form of the enzyme; this footing reads their reciprocal lines, which is all the test needs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·bio2.7.1</span><span class="ph understand">understand</span>How do lines on the reciprocal plot at several fixed amounts of the second substrate tell an enzyme that holds both substrates at once from one that hands a piece on in two stages?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10bio28">
+  <h2 class="sthead"><span class="stno">10bio28</span>A Predator With Only So Much Time</h2>
+  <p data-pid="f0786b">Terry, blindfolded, taps a table for paper discs scattered on it, picks up each one he finds, sets it aside, and taps on. He searches 2 square metres of table a minute, and each disc takes him half a minute to handle. In ten minutes, how many does he gather when there are N discs per square metre?</p>
+  <pre class="lines" data-k="ember" data-label="this page: search time plus handling time">
+\text{caught} = 2N \times \text{search time} @@ found while searching
+\text{search time} = 10 - \tfrac12\,\text{caught} @@ the rest is handling
+\text{caught} = \dfrac{20N}{1 + N} @@ solve for caught
+\htmlClass{new}{N = 1:\ 10,\quad N = 4:\ 16} @@ ceiling 20, half at N = 1
+  </pre>
+  <p data-pid="fc80ec">Handling-time technique: <b>a predator that searches at rate r and spends h on each prey eats rN/(1 + rhN) per unit time at prey density N: 10bio’s curve, with ceiling 1/h set by handling alone (10bio4) and half the ceiling at N = 1/(rh) (10bio5).</b> More prey cannot push the catch past the ceiling: past a point the predator is always busy eating.</p>
+  <p data-pid="4f9b51">Animals that feed by straining water handle almost nothing, and their catch climbs as a straight line until their gut is full. Others hunt little when prey is scarce and learn to look when it is common, and their catch starts slow, climbs, and levels off: r itself grows with N.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·bio2.8.1</span><span class="ph understand">understand</span>How does splitting a predator’s time into searching and handling give a catch that levels off, and what sets its ceiling and its half-way point?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10bio29">
+  <h2 class="sthead"><span class="stno">10bio29</span>Moves to Watch Out For</h2>
+  <p data-pid="128bb1">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a big enough dose of any drug gives the full effect}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a drug whose top is below the full effect never reaches it (10bio21)
+\text{half the effect, so half the receptors filled}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with pockets to spare, half the effect comes at a small share filled (10bio22)
+\text{the calcium takes the metal out of the water}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the calcium competes for the gill’s sites; the metal stays in the water (10bio23)
+\tfrac{a}{A} + \tfrac{b}{B} < 1 \text{ means they clash}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; below the line of plain adding the drugs do more together, not less (10bio24)
+\text{more target, more clump}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; past matched proportion the clump falls (10bio25)
+\text{two checks halve the error}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two checks multiply the error share by itself (10bio26)
+\text{parallel lines: both held at once}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; parallel lines mark the enzyme that hands a piece on in two stages (10bio27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·bio2.9.1</span><span class="ph understand">understand</span>Which move above reads equal-effect doses below the straight line of plain adding as two drugs that work against each other, and what do they show instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">10·bio2.10.1</span><span class="tagq">do</span>Choose a holding constant and a pass-on number for a tissue of your own, and find the drug’s top, its half-effect concentration, and the share of receptors filled at that concentration.</div>
+  <div class="chq"><span class="chid">10·bio2.10.2</span><span class="tagq">make</span>Make up two drugs and a set of equal-effect dose pairs that the straight-line yardstick calls plain adding but the independent-chances yardstick calls working together.</div>
+  <div class="chq"><span class="chid">10·bio2.10.3</span><span class="tagq">converse</span>Parallel lines on the reciprocal plot follow from the hands-on model. Decide whether parallel lines prove that model, or whether another model could give them too.</div>
+  <div class="chq"><span class="chid">10·bio2.10.4</span><span class="tagq">edge</span>Say what the predator’s catch becomes when handling takes no time at all, and what kind of feeder that describes.</div>
+  <div class="chq"><span class="chid">10·bio2.10.5</span><span class="tagq">open</span>The two yardsticks for drug pairs can disagree on the same data. Say what an experiment would need to show to decide which yardstick suits a given pair.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r10phys.html">← 10·phys · can a runner ever catch a tortoise?</a><a href="r10econ2.html">10·econ2 · how fast are prices really rising? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="da76f3">The share filled is <b>receptor occupancy</b>, given by the <b>Hill-Langmuir equation</b>; a drug that fills receptors and acts is an <b>agonist</b>, one with a top below the full effect a <b>partial agonist</b>, and the top is its <b>intrinsic activity</b>. Pockets to spare are <b>spare receptors</b> or a <b>receptor reserve</b>, and the two-curve model is the <b>operational model of agonism</b>, τ its <b>transducer ratio</b>; with a top and a half-effect dose fitted, the curve is the <b>Emax model</b>. Footing 3 is the <b>biotic ligand model</b>. The straight line of footing 4 is an <b>isobologram</b> and plain adding is <b>Loewe additivity</b>; the chances yardstick is <b>Bliss independence</b>; working together is <b>synergy</b> and against, <b>antagonism</b>. The clump is a <b>precipitin reaction</b> peaking at the <b>zone of equivalence</b>, explained by the <b>lattice hypothesis</b>; one arm’s hold is <b>affinity</b> and many arms’ is <b>avidity</b>. Footing 6 is <b>kinetic proofreading</b>. The holds-both kind is a <b>ternary complex</b> (or sequential) mechanism and the hands-on kind a <b>ping-pong</b> (or double displacement) mechanism. Footing 8 is the <b>functional response</b>: straight to a cap is <b>type I</b>, the curve <b>type II</b> or <b>Holling’s disc equation</b>, the slow start <b>type III</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d84c0a">Alfred Clark applied the occupancy curve to drugs in 1926. Everhardus Ariëns named intrinsic activity in 1954, and Robert Stephenson separated filling from effect in 1956; Robert Furchgott used blockers that never let go to count spare receptors in 1966. James Black and Paul Leff published the operational model in 1983. Siegfried Loewe and Hans Muischnek drew equal-effect lines in 1926, and Chester Bliss set out independent action in 1939. John Marrack proposed the lattice in 1934, and Michael Heidelberger and Forrest Kendall measured the clump curve in 1935. John Hopfield in 1974 and Jacques Ninio in 1975 explained proofreading. W. W. Cleland named the two-substrate mechanisms in 1963. C. S. Holling gave the disc equation in 1959, from an assistant picking up sandpaper discs blindfolded. Dominic Di Toro and colleagues set out the biotic ligand model in 2001.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

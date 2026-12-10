@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·nav4 · How Are Flights Planned With Simple Sums?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09nav3.html">← 9·nav3 how do you measure a speed by the clock?</a><a href="r09nav5.html">next: 9·nav5 how does water push on a hull? →</a></p>
+  <div class="tags"><span class="tag nav">9·nav4 · navigation</span></div>
+  <h1>How Are Flights Planned With Simple Sums?</h1>
+  <p data-pid="f30317">How are flights planned with simple sums? Before an aircraft leaves, someone has worked out how much it can carry in a day, how far it can go and still turn back, whether to fill up here or there, what height to fly at and whether the runway is long enough. None of it needs more than 5g’s equations, 5h’s rounding and percent, 9e’s straight lines and 8g’s inequalities. This page counts the tonnes an airlift moves and finds the narrowest part of the route, finds the place where going on and going back take equal time and the last place from which the fuel still gets you home, decides when cheap fuel is worth carrying, picks a cruising height by the direction of flight and a safe height over the ground, and checks a runway by four distances.</p>
+  <p class="gesture" data-pid="027875">Write each limit as a rate times a time, or as a distance at one speed against a distance at another. Where two of them must agree, set them equal and solve; where one must not pass another, write the inequality and check it. Round every answer the safe way: aircraft and heights up, what a route can carry down.</p>
+</header>
+
+<section class="class step" data-step="9nav41">
+  <h2 class="sthead"><span class="stno">9nav41</span>Tonnes a Day, and the Narrowest Part</h2>
+  <p data-pid="426df4">An island’s ferry stops for the winter, and food and fuel go by air. Each aircraft carries 9 tonnes, a round trip of flying out, unloading, flying back and loading takes 3 hours, and the airfields work 18 hours a day. The island needs 600 tonnes a day.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one aircraft, one day">
+18 \div 3 = 6 \ \text{round trips} @@ hours over hours a trip
+6 \times 9 = 54 \ \text{tonnes} @@ trips times load
+600 \div 54 \approx 11.1 @@ aircraft needed
+\htmlClass{new}{12 \ \text{aircraft}} @@ round up (5h9): eleven fall short
+  </pre>
+  <p data-pid="1f0e6e">But every load must land and be unloaded on the island. It has two unloading stands, and an aircraft stands for 30 minutes, so each stand takes 2 aircraft an hour. From here on, a route’s <i>flow</i> is the tonnes a day one of its parts can pass: the fleet, the runway, the stands.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the stands can pass">
+2 \times 2 = 4 \ \text{landings an hour} @@ two stands
+4 \times 18 = 72 \ \text{landings a day} @@ 
+72 \times 9 = 648 \ \text{tonnes} @@ the stands’ flow
+\htmlClass{new}{12 \times 54 = 648 \ \text{tonnes}} @@ the fleet’s flow: the same
+  </pre>
+  <p data-pid="547fc2">Flow technique: <b>a fleet’s flow is aircraft times round trips a day times load, with round trips a day the working hours over the round-trip time; every other part of the route has its own flow, its rate of handling times the hours times the load; and the route carries only the least of them.</b> A thirteenth aircraft would add nothing here: it would wait for a stand. To carry more, widen the narrowest part first.</p>
+<div class="eqline c6" data-tex="\text{route} = \text{least of the flows}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav4.1.1</span><span class="ph understand">understand</span>How is the daily flow of an air route worked out, and why does adding aircraft sometimes add nothing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9nav42">
+  <h2 class="sthead"><span class="stno">9nav42</span>Where Going On and Going Back Take Equal Time</h2>
+  <p data-pid="1e3bfc">Jean flies 600 km over sea to the island, into a wind. Her ground speed, her speed over the sea below, is 250 km/h going out and 350 km/h coming home with the wind behind her. If something goes wrong on the way, she wants the help that is closest in time, ahead or behind.</p>
+  <p data-pid="114340">Let x be her distance from home. Going back takes x over the home speed; going on takes the rest of the way over the out speed. From here on, the <i>equal-time point</i> is the x at which the two are the same.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 600 km, 250 out, 350 home">
+\dfrac{x}{350} = \dfrac{600 - x}{250} @@ back time = on time
+250x = 350\,(600 - x) @@ cross-multiply (5j)
+600x = 210\,000 @@ gather the x (5g)
+\htmlClass{new}{x = 350 \ \text{km}} @@ past halfway
+  </pre>
+  <p data-pid="13cef9">Equal-time technique: <b>the equal-time point lies at the whole distance times the home ground speed over the sum of the two ground speeds; with a headwind out it lies past halfway, with a tailwind out short of it.</b> In still air the two speeds agree and it falls at halfway, a case worth checking by 5j10.</p>
+<div class="eqline c6" data-tex="x = D \cdot \dfrac{H}{O + H}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav4.2.1</span><span class="ph understand">understand</span>Where does the equal-time point lie between two places, and which way does a wind move it from halfway?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9nav43">
+  <h2 class="sthead"><span class="stno">9nav43</span>The Last Place You Can Still Turn Back</h2>
+  <p data-pid="d995d9">Jean also has fuel for 3 hours of flying beyond the reserve she must always keep. How far out can she go and still get home on it? Let t be her hours out and u her hours back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 3 hours, 250 out, 350 home">
+t + u = 3 @@ the fuel’s hours
+250\,t = 350\,u @@ out and back the same distance
+250\,t = 350\,(3 - t) @@ put u = 3 − t
+t = 1050 \div 600 = 1.75 \ \text{h} @@ 
+\htmlClass{new}{250 \times 1.75 = 437.5 \ \text{km}} @@ the turning distance
+  </pre>
+  <p data-pid="2b97ae">From here on, the <i>last turning point</i> is the farthest distance from which the fuel still brings you home. Drawn as 9e drew lines, her distance out rises with time along a line of step 250 and the way back falls along a line of step −350; the turning point is where the falling line, started there, reaches home just as the fuel runs out.</p>
+  <p data-pid="c258db">Last-turn technique: <b>with hours of fuel E, ground speed out O and home H, the hours out to the last turning point are E times H over O plus H, and its distance is O times that; two equations in two unknowns (5g8), one for the fuel and one for the equal distances.</b> An aircraft that must come back to where it started, as for a search, works out how far it can range by the same two equations.</p>
+<div class="eqline c6" data-tex="d = E \cdot \dfrac{O \cdot H}{O + H}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav4.3.1</span><span class="ph understand">understand</span>Which two facts give the two equations for the last turning point, and why does the home speed appear in its distance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9nav44">
+  <h2 class="sthead"><span class="stno">9nav44</span>Carrying Cheap Fuel</h2>
+  <p data-pid="9f297a">Fuel costs 700 a tonne where Mike’s flight starts and 1000 a tonne on the island, two hours away. He could load extra fuel at home for the next leg. But extra weight burns extra fuel: roughly 3% of the extra is burned for every hour it is carried.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 10 extra tonnes, two hours">
+0.97^2 \approx 0.941 @@ what survives two hours (9h2)
+10 \times 0.941 = 9.41 \ \text{t} @@ arrives on the island
+10 \times 700 = 7000 @@ paid at home
+\htmlClass{new}{9.41 \times 1000 = 9410} @@ its price on the island
+  </pre>
+  <p data-pid="d6c0aa">He saves about 2410. From here on, to <i>carry fuel across</i> is to load more than the leg needs because it is cheaper where you are. It pays exactly when the home price is less than the island price times the share that survives.</p>
+<div class="eqline c6" data-tex="\dfrac{\text{price here}}{\text{price there}} &lt; (1 - r)^{t}"></div>
+  <p data-pid="1e8ce7">Carry-across technique: <b>carried fuel survives a leg of t hours as the factor (1 − r) to the power t, where r is the share of the extra burned each hour; carry fuel across when the price ratio, here over there, is below that factor, and not when it is above.</b> At 960 a tonne at home the ratio is 0.96, above 0.941, and the extra burn eats the saving. The landing weight the aircraft may not pass caps how much can be carried in any case.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav4.4.1</span><span class="ph understand">understand</span>When does carrying cheap fuel across a leg pay, and what makes the answer change with the length of the leg?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9nav45">
+  <h2 class="sthead"><span class="stno">9nav45</span>Cruising Heights by Direction</h2>
+  <p data-pid="decbcc">A direction of flight is written as degrees turned clockwise from north, 0 to 359, read off the compass: east is 90, south 180, west 270. Two aircraft flying towards each other must never be at the same height. The rule that keeps them apart looks only at the direction.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>direction of flight</th><th>cruise at</th></tr>
+    <tr><th>0 to 179</th><td>an odd number of thousands of feet: 3000, 5000, 7000</td></tr>
+    <tr><th>180 to 359</th><td>an even number of thousands: 4000, 6000, 8000</td></tr>
+  </table></div>
+  <p data-pid="3dd5b0">From here on, the <i>direction rule</i> is this table. Terry flies at 75 and wants about 6000 ft; he must choose 5000 or 7000. Claire flies the other way at 255 and takes 6000. Any two aircraft on opposite headings are now at least 1000 ft apart.</p>
+  <p data-pid="7564f6">Direction-rule technique: <b>split the directions into two halves and give one half the odd thousands and the other the even thousands; aircraft flying in opposite halves are then always at least a thousand feet apart, and those in the same half, going the same general way, close on each other slowly.</b> Pilots flying by sight, outside cloud, add 500 ft to the same table, so they sit halfway between the others.</p>
+<div class="eqline c6" data-tex="\text{odd} \ne \text{even} \Rightarrow \text{at least } 1000 \ \text{ft apart}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav4.5.1</span><span class="ph understand">understand</span>How does the direction rule keep aircraft on opposite headings apart, and why does it need to look only at the direction?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9nav46">
+  <h2 class="sthead"><span class="stno">9nav46</span>A Safe Height, and Where the Altimeter Changes</h2>
+  <p data-pid="bb8091">Evita’s route passes within a few miles of a mast whose top is 2340 ft above the sea. She adds a fixed margin of 1000 ft over the highest thing near the route and rounds up to the next hundred. From here on, a route’s <i>safe height</i> is that figure. Her height above the ground at any moment is her height above the sea less the ground’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the mast and the margin">
+2340 + 1000 = 3340 @@ highest thing plus margin
+\htmlClass{new}{3400 \ \text{ft}} @@ round up, never down
+  </pre>
+  <p data-pid="8137aa">An altimeter reads height from air pressure. Low down, pilots set it to the day’s pressure at the sea, so it reads height above the sea. Above a fixed height, here 3000 ft, everyone sets one standard pressure, so that all aircraft read alike and the direction rule works between them. On a day when the sea’s pressure is 20 units of pressure below standard, the standard setting reads about 30 ft high for each unit.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a low-pressure day">
+20 \times 30 = 600 \ \text{ft} @@ how much the standard setting reads high
+5000 - 600 = 4400 \geq 3400 @@ safe
+\htmlClass{new}{3000 - 600 = 2400 < 3400} @@ not safe: below the margin
+  </pre>
+  <p data-pid="05a5b1">Safe-height technique: <b>add a fixed margin to the highest thing near the route and round up; below the change-over height read heights against the day’s sea pressure, above it against the standard; and on a low-pressure day subtract the standard setting’s over-reading, a fixed number of feet for each unit of pressure, before comparing a level with the safe height.</b> Evita, flying at 75, takes 5000 ft. The lowest standard level that still lies above the change-over height on the day is where pilots climbing switch their setting.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav4.6.1</span><span class="ph understand">understand</span>Why is a safe height rounded up, and why must the day’s pressure be allowed for before a standard level is compared with it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9nav47">
+  <h2 class="sthead"><span class="stno">9nav47</span>Four Distances for One Runway</h2>
+  <p data-pid="a33e53">A runway is 2500 m of paved strip. Beyond its far end lies 100 m of strong ground an aircraft may stop on but not take off from, and past the end a 300 m stretch clear of anything to hit, which an aircraft may climb over. At the near end the first 200 m may not be landed on, because of trees beyond.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the four distances">
+\text{run: } 2500 @@ the paved strip
+\text{take-off: } 2500 + 300 = 2800 @@ with the clear stretch
+\text{stop: } 2500 + 100 = 2600 @@ with the stopping ground
+\htmlClass{new}{\text{landing: } 2500 - 200 = 2300} @@ less the moved threshold
+  </pre>
+  <p data-pid="3dc6c0">From here on, these are a runway’s <i>four distances</i>. An aircraft that needs 2400 m of ground run, 2700 m to be in the air at a safe height, and 2550 m to stop if it abandons the take-off may use this runway, because each need is at most its distance (8g). If it needed 2650 m to stop, it may not, however long the take-off distance.</p>
+<div class="eqline c6" data-tex="\text{need} \le \text{distance, for all four}"></div>
+  <p data-pid="0e3cff">Four-distance technique: <b>a runway declares a run, a take-off distance that adds the clear stretch, a stopping distance that adds the stopping ground, and a landing distance that takes away any moved threshold; an aircraft may use it only if each of its own needs is at most the matching distance.</b> Rule books also cap how much clear stretch may be counted. A bed of soft crushable blocks past the end stops an aircraft that runs off; how long a bed must be follows from the aircraft’s energy and the drag of the blocks, which waits for rung 16’s work (16phys3).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav4.7.1</span><span class="ph understand">understand</span>What do the four declared distances of a runway add or take away, and what must an aircraft’s needs satisfy before it may use the runway?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9nav48">
+  <h2 class="sthead"><span class="stno">9nav48</span>Moves to Watch Out For</h2>
+  <p data-pid="e24854">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{more aircraft, more tonnes}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the route carries only the least of its flows; past the stands’ flow extra aircraft wait (9nav41)
+\text{equal-time point at halfway}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only in still air; into a headwind it lies past halfway (9nav42)
+\text{last turn at half the fuel’s hours}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; out and back at different ground speeds; solve the two equations (9nav43)
+\text{cheaper here, so carry it}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; part of the carried fuel is burned; compare the price ratio with the share that survives (9nav44)
+\text{safe height } 3340 \to 3300\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a safe height is rounded up, never down (9nav46)
+\text{add the clear stretch to the landing distance}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the clear stretch counts only for taking off (9nav47)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·nav4.8.1</span><span class="ph understand">understand</span>Which move above treats a turning point or an equal-time point as halfway, and what does a wind do to each?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·nav4.9.1</span><span class="tagq">do</span>Plan a flight over water into a wind of your choosing: find its equal-time point and its last turning point, and say which comes first along the way.</div>
+  <div class="chq"><span class="chid">9·nav4.9.2</span><span class="tagq">make</span>Make up an air route with a fleet, a runway and unloading stands such that the runway, not the stands or the fleet, is its narrowest part.</div>
+  <div class="chq"><span class="chid">9·nav4.9.3</span><span class="tagq">converse</span>The last turning point needs the fuel’s hours and both ground speeds. Given a last turning point and both ground speeds, recover the hours of fuel, and say whether the answer is always one number.</div>
+  <div class="chq"><span class="chid">9·nav4.9.4</span><span class="tagq">edge</span>Say what happens to the equal-time point and the last turning point when the home ground speed becomes very large beside the out speed, and check your answer with the formulas.</div>
+  <div class="chq"><span class="chid">9·nav4.9.5</span><span class="tagq">open</span>The share of carried fuel burned each hour is a rough figure that changes with the aircraft and the height. Say what you would measure to decide whether it is close enough to base a carry-across decision on.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09nav3.html">← 9·nav3 · how do you measure a speed by the clock?</a><a href="r09nav5.html">9·nav5 · how does water push on a hull? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="109b8f">The equal-time point is the <b>equal time point</b> or <b>critical point</b>; the last turning point is the <b>point of no return</b> (or <b>point of safe return</b>), and how far an aircraft can go out and back is its <b>radius of action</b>. A sustained route of supply by air is an <b>airlift</b> or <b>airbridge</b>. Carrying fuel across is <b>tankering</b>. The direction rule is the <b>semicircular</b> or <b>hemispherical cruising level rule</b>, a case of <b>vertical separation</b>; a standard-setting height is a <b>flight level</b>, the change-over height is the <b>transition altitude</b> and the lowest flight level above it the <b>transition level</b>; the day’s sea pressure is <b>QNH</b>. A safe height is a <b>minimum safe altitude</b> or <b>minimum obstacle clearance altitude</b>, and height above the ground is <b>height above ground level</b>; the height on an approach by which a pilot must see the runway or climb away is the <b>decision height</b>. The four distances are the <b>declared distances</b>: <b>TORA</b>, <b>TODA</b>, <b>ASDA</b> and <b>LDA</b>; the stopping ground is a <b>stopway</b>, the clear stretch a <b>clearway</b>, the moved threshold a <b>displaced threshold</b>, and the bed of crushable blocks an <b>engineered materials arrestor system</b>. A runway on a hilltop with drops at its ends is a <b>tabletop runway</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d81fe5">The airlift that supplied West Berlin ran from June 1948 to September 1949 and carried about 2.3 million tonnes; William H. Tunner organised its flying as a steady flow with fixed intervals between landings. The International Civil Aviation Organization set out the cruising level rules in Annex 2 of its convention, Rules of the Air, first adopted in 1948, and the declared distances in Annex 14, Aerodromes. The first arrestor bed of crushable blocks went in at New York’s Kennedy airport in 1996.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·math · Can Golden Steps Write Every Number?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08logi3.html">← 8·logi3 why can a new road slow everyone down?</a><a href="r08meas2.html">next: 8·meas2 how does one meter measure anything? →</a></p>
+  <div class="tags"><span class="tag math">8·math · mathematics</span></div>
+  <h1>Can Golden Steps Write Every Number?</h1>
+  <p data-pid="1fca49">Can golden steps write every number? Count the ways to pave a path two slabs wide and the counts come out 1, 2, 3, 5, 8, 13, each the sum of the two before. Those numbers turn up in a quick way to change miles into kilometres and in a game of taking counters, and a cousin of their ratio sets the shape of a sheet of printer paper. Every whole number is a sum of them, in exactly one way if no two neighbours are used, just as 4i wrote every number in tens. Their ratios close in on one real number, built on 8i’s quadratic formula, and that number’s whole-part multiples split the counting numbers into two lists that never meet. This page counts pavings, writes numbers in golden steps and in powers of the golden ratio, wins two games by them, reads a number from the beat of two drummers, meets the golden ratio’s kin, and ends with numerals that need no minus sign, no zero, or no long carry.</p>
+  <p class="gesture" data-pid="570d3a">Take the biggest piece that fits, and repeat on what is left: 4i’s greedy split, with golden steps or powers of a real in place of tens. Then ask what the greedy rule never does, such as use two neighbours, and use that to prove the split is the only one.</p>
+</header>
+
+<section class="class step" data-step="8math1">
+  <h2 class="sthead"><span class="stno">8math1</span>Paving a Strip Two Slabs Wide</h2>
+  <p data-pid="3673ca">Sarah paves a garden path 2 units wide and n units long with slabs 1 unit by 2. A slab can lie across the path or along it. A path 1 long takes one slab across; a path 2 long takes two across or two along: 2 ways. A path 3 long has 3 ways.</p>
+  <p data-pid="e209c8">Look at the left end of any paving. Either one slab lies across it, and the rest is a path n − 1 long; or two slabs lie along it, side by side, and the rest is a path n − 2 long. No paving does both, and every paving does one, so the ways add (4k5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: pavings of a path 2 wide">
+T(n) = T(n - 1) + T(n - 2) @@ across, or two along
+T(1) = 1,\ T(2) = 2 @@ counted by hand
+T(3) = 3,\ T(4) = 5,\ T(5) = 8 @@ each the sum of the two before
+\htmlClass{new}{T(10) = 89} @@ eight more additions
+  </pre>
+  <p data-pid="b7bcc1">From here on, the <i>golden steps</i> are 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, and on, each the sum of the two before it, defined by 4d’s repeating with 4h13’s reach back two places. Paving technique: <b>when every arrangement of a strip begins with one of two pieces, one leaving a strip one shorter and the other a strip two shorter, the count of arrangements is the sum of the counts for the two shorter strips; for a strip two wide paved with pieces one by two, the counts are the golden steps.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·math.1.1</span><span class="ph understand">understand</span>Why does the count of pavings of a strip two wide obey a rule that reaches back two places, and what two cases does it rest on?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8math2">
+  <h2 class="sthead"><span class="stno">8math2</span>Every Number as a Sum of Golden Steps</h2>
+  <p data-pid="104238">Evita changes miles into kilometres in her head. A mile is just over 1.6 km, and the golden steps grow by about that much each time: 5 miles is about 8 km, 8 miles about 13 km. For 100 miles she splits 100 into golden steps, moves each one up a step, and adds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 100 miles in golden steps">
+100 = 89 + 11,\ \ 11 = 8 + 3 @@ the biggest step that fits, each time
+100 = 89 + 8 + 3 @@ no two neighbours
+144 + 13 + 5 = 162 @@ each moved up one step
+\htmlClass{new}{100 \text{ miles} \approx 162 \text{ km}} @@ the true figure is about 161
+  </pre>
+  <p data-pid="4ea9d4">From here on, a <i>golden-step sum</i> for a number is a sum of different golden steps, no two of them neighbours in the list. The greedy rule always gives one: after taking the biggest step G that fits, what is left is less than the step before G, or the next step up would have fitted, so the next part taken is never G’s neighbour.</p>
+  <p data-pid="57b9a3">Golden-step technique: <b>every counting number has exactly one golden-step sum, and the greedy rule finds it.</b> For the “exactly one”: by 4h12’s strong induction, a sum of non-neighbouring golden steps all below a step G is less than G, since its biggest part is at most the step before G, and the rest add to less than the step before that. So the biggest part of any golden-step sum for a number must be the biggest step that fits, and the rest is the one golden-step sum of what is left.</p>
+<div class="eqline c6" data-tex="G_{k-1} + (\text{less than } G_{k-2}) &lt; G_k"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·math.2.1</span><span class="ph understand">understand</span>What is a golden-step sum, and why can a number have only one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8math3">
+  <h2 class="sthead"><span class="stno">8math3</span>Take the Smallest Part</h2>
+  <p data-pid="084a01">Mike and Terry play with one heap of 20 counters. The first move takes any number but not the whole heap. After that, each move takes at least one counter and at most twice what the last move took. Whoever takes the last counter wins. Mike moves first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a heap of 20">
+20 = 13 + 5 + 2 @@ the golden-step sum
+\text{take } 2:\ 18 = 13 + 5 @@ the smallest part
+\text{Terry may take } 1 \text{ to } 4 @@ twice 2 at most
+\htmlClass{new}{4 < 5:\ \text{the } 5 \text{ cannot go at once}} @@ parts are more than twice apart
+  </pre>
+  <p data-pid="3ba4cb">Mike takes 2, the smallest part. The next part, 5, is more than twice 2, because two golden steps that are not neighbours are more than twice apart. Terry cannot take the whole 5, and whatever he takes, Mike can again take the smallest part of what is left within the limit, so Mike is the one who empties the heap. A heap that is itself a golden step is a lost position for the player to move, in 4math1’s sense: its one part cannot be taken whole.</p>
+  <p data-pid="3ca6c8">Smallest-part technique: <b>in the game where each move takes at most twice the last, the player to move wins exactly when the heap is not a golden step, and a winning move takes the smallest part of the heap’s golden-step sum.</b> The full proof follows the smallest part through every reply; it is a strong induction on the heap (4h12).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·math.3.1</span><span class="ph understand">understand</span>In the game where each move takes at most twice the last, which heaps are lost for the player to move, and which move wins from the others?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8math4">
+  <h2 class="sthead"><span class="stno">8math4</span>Writing in Powers of the Golden Ratio</h2>
+  <p data-pid="2155af">Divide each golden step by the one before: 2, 1.5, 1.67, 1.6, 1.625, 1.615. The quotients close in on a number x for which x squared is x plus one, since each step is the two before added. 8i’s quadratic formula finds it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the golden ratio">
+x^2 = x + 1 @@ each step the two before added
+x = \tfrac{1 + \sqrt5}{2} \approx 1.618 @@ the positive root (8i4)
+\varphi^{k+1} + \varphi^k = \varphi^{k+2} @@ times φᵏ
+2\varphi^k = \varphi^{k+1} + \varphi^{k-2} @@ from the line above, used twice
+  </pre>
+  <p data-pid="118f00">From here on, the <i>golden ratio</i> is this number, written φ. A numeral in golden powers is a row of digits 0 and 1, each place worth a power of φ, the places after the point worth φ to the powers below zero (8i2). Two neighbouring 1s can be cleared into one 1 a place up, and a 2 can be cleared into a 1 a place up and a 1 two places down.</p>
+  <pre class="lines" data-k="ember" data-label="this page: whole numbers in golden powers">
+2 = 2\varphi^0 = \varphi^1 + \varphi^{-2} @@ clear the 2
+2 = 10.01 @@ φ + (2 − φ)
+3 = 2 + 1 = 11.01 = 100.01 @@ clear the two 1s
+\htmlClass{new}{4 = 101.01} @@ φ² + 1 + φ⁻²
+  </pre>
+  <p data-pid="a3159b">Golden-power technique: <b>every whole number can be written in powers of φ with digits 0 and 1 and no two neighbouring 1s: add 1 at the units place and clear each 2 and each pair of neighbouring 1s with the two rules above until none is left.</b> Whole numbers need only finitely many places; most other reals need endlessly many, and those wait for rung 22’s endless sums.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·math.4.1</span><span class="ph understand">understand</span>How do the two clearing rules follow from the golden ratio’s defining sameness, and how is a whole number written in golden powers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8math5">
+  <h2 class="sthead"><span class="stno">8math5</span>Two Lists That Share Out the Counting Numbers</h2>
+  <p data-pid="9392a2">From here on, the <i>whole part</i> of a positive real α, written ⌊α⌋, is the greatest whole number at most α: 8e’s counting passes α, so 4h14’s least member gives the first number past it, and the whole part is the one before. Write the whole parts of φ, 2φ, 3φ, and on, and of φ², 2φ², 3φ², and on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the whole parts of nφ and nφ²">
+\lfloor n\varphi \rfloor:\ 1, 3, 4, 6, 8, 9, 11, 12 @@ φ ≈ 1.618
+\lfloor n\varphi^2 \rfloor:\ 2, 5, 7, 10, 13, 15 @@ φ² ≈ 2.618
+\tfrac{1}{\varphi} + \tfrac{1}{\varphi^2} = 1 @@ divide φ² = φ + 1 by φ²
+\htmlClass{new}{\text{every number, in one list only}} @@ none missed, none twice
+  </pre>
+  <p data-pid="850e67">Split-list technique: <b>if α and β are positive reals, neither a fraction, with 1/α + 1/β = 1, then every counting number is in exactly one of the lists ⌊nα⌋ and ⌊nβ⌋.</b> The members of the first list below a number m are those with n below m/α: ⌊m/α⌋ of them. The second has ⌊m/β⌋. The two quotients add to m and neither is whole, so their whole parts add to m − 1. Below every m sit exactly m − 1 members of the two lists together, so each m is in exactly one. φ is no fraction, as 4j19’s argument for two shows for five.</p>
+  <p data-pid="ac4b7f">Mike and Terry play a second game: two heaps; a move takes any number from one heap, or the same number from both; whoever takes the last counter wins. The lost positions are the pairs (⌊nφ⌋, ⌊nφ²⌋): (0, 0), (1, 2), (3, 5), (4, 7), (6, 10), (8, 13). Every number is in exactly one pair, and the differences 0, 1, 2, 3 are all different, so no move joins two lost pairs, and from every other position one move reaches a lost pair. Two-heap technique: <b>in the two-heap game, the player to move loses exactly at the pairs of whole parts of nφ and nφ².</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·math.5.1</span><span class="ph understand">understand</span>When do two lists of whole parts share out the counting numbers with none missed and none repeated, and how does that give the lost positions of the two-heap game?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8math6">
+  <h2 class="sthead"><span class="stno">8math6</span>Win When the Ratio Passes the Golden Ratio</h2>
+  <p data-pid="753fdf">Joy and Randy play with two numbers, 25 and 7. A move takes a multiple of the smaller from the larger, leaving it at least 0. Whoever makes a 0 wins. It is 4j12’s gcd recipe, played as a game: from 25 and 7 Joy may move to 18 and 7, 11 and 7, or 4 and 7.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 25 and 7">
+\tfrac{25}{7} > \varphi @@ the mover can win
+\tfrac{11}{7} \approx 1.57 < \varphi @@ leave this
+\text{Randy’s only move: } 7, 4 @@ take 7 once
+\htmlClass{new}{\tfrac74 = 1.75 > \varphi} @@ Joy’s turn again, and she can win
+  </pre>
+  <p data-pid="290f75">When the larger is less than φ times the smaller, there is only one move, to the smaller and the difference, and the new ratio is more than φ, because 1/φ is φ − 1. When the larger is more than φ times the smaller, either its one move already leaves a ratio below φ, or the mover can choose between the last two multiples, and one of them leaves a ratio below φ or makes a 0.</p>
+  <p data-pid="b5b7a8">Ratio technique: <b>in the take-a-multiple game, the player to move wins exactly when the two numbers are equal or the larger is more than φ times the smaller; the winning move leaves a ratio below φ.</b> The ratio can never equal φ, since φ is no fraction.</p>
+<div class="eqline c6" data-tex="\tfrac{a}{b} &lt; \varphi \;\Rightarrow\; \tfrac{b}{a - b} &gt; \varphi"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·math.6.1</span><span class="ph understand">understand</span>In the take-a-multiple game, when can the player to move win, and why can the ratio of the two numbers never equal the golden ratio?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8math7">
+  <h2 class="sthead"><span class="stno">8math7</span>Two Drummers Write a Word</h2>
+  <p data-pid="c68c31">Claire beats a drum once a second, R. Jean beats √2 times as often, at every 1/√2 of a second, J. Write the beats in the order they come. Between two of Claire’s beats Jean beats once or twice; the count in second n is ⌊n√2⌋ − ⌊(n − 1)√2⌋.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the beats, Jean √2 times as often">
+\text{J R J R J J R J R J J R J R J R J J R} @@ in order
+\text{J per second: } 1, 1, 2, 1, 2, 1, 1, 2 @@ one or two
+\text{runs of 1s between 2s: } 2, 1, 2, 1, 2 @@ one or two again
+\htmlClass{new}{\sqrt2 = 1 + \tfrac{1}{2 + \tfrac{1}{2 + \cdots}}} @@ whole part 1, then 2s
+  </pre>
+  <p data-pid="a4d871">From here on, the <i>whole-part-and-flip</i> recipe for a real α takes its whole part, flips what is left (8d’s reciprocal), and repeats. For √2 the whole part is 1; the rest flipped is 1/(√2 − 1), which is √2 + 1 by 5i’s difference of squares, with whole part 2; and its rest flips back to √2 + 1, so every later term is 2.</p>
+  <p data-pid="dd21b7">Drummer technique: <b>for two beats at rates whose ratio α is not a fraction, the count of fast beats in each slow interval takes only the two values ⌊α⌋ and ⌊α⌋ + 1; the runs of the lower count between two higher ones have lengths a − 1 or a, where a is the second term of the whole-part-and-flip recipe.</b> Grouping the word again and again reads every term; why it does, and the endless recipe itself, are rung 43’s. Drawn on squared paper, the word records which grid lines a straight line crosses; the line in the plane is 9e’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·math.7.1</span><span class="ph understand">understand</span>What two values can the count of fast beats in each slow interval take, and what does the length of the runs between them tell you?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8math8">
+  <h2 class="sthead"><span class="stno">8math8</span>The Golden Ratio’s Kin</h2>
+  <p data-pid="1dda7a">Fold a sheet of printer paper in half across its long side and the half has the same shape as the whole. So long over short equals short over half the long, and the long side is √2 times the short. Cut a square off one end: what is left has long over short equal to √2 + 1. Cut two squares off that, and the same shape is left again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the paper sheet">
+\tfrac{L}{S} = \tfrac{S}{L/2} \Rightarrow L^2 = 2S^2 @@ same shape when folded
+S = 1:\ \text{rest } 1 \text{ by } \sqrt2 - 1 @@ one square cut off
+\tfrac{1}{\sqrt2 - 1} = \sqrt2 + 1 @@ the rest’s long over short
+\htmlClass{new}{x = 2 + \tfrac1x,\ x = 1 + \sqrt2} @@ two squares off, same shape
+  </pre>
+  <p data-pid="f1270e">A rectangle that keeps its shape when n squares are cut off has long over short x with x = n + 1/x. From here on, that x is the <i>n-th kin</i> of the golden ratio. Multiply by x and 8i’s formula solves it; its whole-part-and-flip recipe is n, then n, then n forever, because what is left after the whole part flips back to x.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the kin">
+x^2 - nx - 1 = 0 @@ times x
+x = \tfrac{n + \sqrt{n^2 + 4}}{2} @@ the positive root (8i4)
+n = 1:\ \varphi,\quad n = 2:\ 1 + \sqrt2 @@ golden, and the paper’s
+\htmlClass{new}{n = 3:\ \tfrac{3 + \sqrt{13}}{2}} @@ the next of the family
+  </pre>
+  <p data-pid="144811">Kin technique: <b>the solution of x = n + 1/x is (n + √(n² + 4))/2; it is the shape of a rectangle that keeps its shape when n squares are cut off, and its whole-part-and-flip terms are all n.</b> The second kin is also how much wider a regular eight-sided sign is than one of its sides; that measure waits for rung 18’s geometry.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·math.8.1</span><span class="ph understand">understand</span>What sameness defines the golden ratio’s kin, and why are all the terms of its whole-part-and-flip recipe the same?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8math9">
+  <h2 class="sthead"><span class="stno">8math9</span>Numerals With No Sign, No Zero, or No Long Carry</h2>
+  <p data-pid="fc4c5a">A spreadsheet names its columns A to Z, then AA, AB, and on to ZZ, then AAA. There is no digit for zero: it is base twenty-six with digits worth 1 to 26. From here on, a <i>no-zero numeral</i> in base b uses digits 1 to b; to write a number, divide by b, and when the remainder is 0 write the digit b and take one off the quotient. Column 28 is 26 + 2: AB.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three numerals">
+28 = 26 \cdot 1 + 2:\ \text{AB} @@ no zero, base twenty-six
+6 = 16 - 8 - 2 = 11010_{(-2)} @@ base −2, digits 0 and 1
+-5 = -8 + 4 - 2 + 1 = 1111_{(-2)} @@ no minus sign needed
+\htmlClass{new}{10 = 7 + 3 = 110} @@ places worth 1, 3, 7, 15
+  </pre>
+  <p data-pid="8bd82d">In base −2 the places are worth 1, −2, 4, −8, 16, and on. Split by −2 with 4j7’s remainder kept at 0 or 1, as 5b’s integers allow, and every integer, negative or not, gets digits 0 and 1 and no sign. 8math29’s both-pans numerals did the same job with digits −1, 0 and 1 in base three, and 4math59’s factorial places number every ordering.</p>
+  <p data-pid="a5fa85">From here on, a <i>one-carry numeral</i> has places worth 1, 3, 7, 15, and on, each one less than a power of two, with digits 0, 1 and 2, and a 2 only as the lowest digit that is not 0. To add one: if there is a 2, make it 0 and add one to the place above; otherwise add one at the units. Counting runs 0, 1, 2, 10, 11, 12, 20, 100. Numeral technique: <b>every whole number has exactly one numeral of each of these kinds: no-zero digits 1 to b, base −2 with digits 0 and 1 for every integer, and one-carry places one less than the powers of two, where adding one changes at most two digits.</b> Bases that are not real numbers wait for rung 25.</p>
+  <p data-pid="d69d02">A counter kept by a computer in one-carry form can count up without a long chain of carries: each count touches at most two places, where counting in twos (4i14) can carry all the way along.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·math.9.1</span><span class="ph understand">understand</span>How is a number written with no digit for zero, how does base minus two avoid a sign, and why does adding one to a one-carry numeral change at most two digits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8math10">
+  <h2 class="sthead"><span class="stno">8math10</span>Moves to Watch Out For</h2>
+  <p data-pid="d75640">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+100 = 55 + 34 + 8 + 3\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; 55 and 34 are neighbours; the greedy split is 89 + 8 + 3 (8math2)
+\text{take the largest part of the heap}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the winning move takes the smallest part (8math3)
+\varphi^2 = 2\varphi\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; φ squared is φ plus one (8math4)
+\text{lost pairs are } (n, 2n)\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; they are the whole parts of nφ and nφ² (8math5)
+\text{always take as many as you can}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; win by leaving a ratio below φ (8math6)
+\text{a negative number needs a minus sign}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; base −2 writes every integer with digits 0 and 1 (8math9)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·math.10.1</span><span class="ph understand">understand</span>Which move above breaks the rule against neighbouring parts, and how does the greedy rule avoid it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·math.11.1</span><span class="tagq">do</span>Write each number from one to thirty as a golden-step sum, and check that no two neighbours appear in any of them.</div>
+  <div class="chq"><span class="chid">8·math.11.2</span><span class="tagq">make</span>Make a counting problem about strips, of your own, whose count obeys a rule reaching back three places, and give its first few counts.</div>
+  <div class="chq"><span class="chid">8·math.11.3</span><span class="tagq">converse</span>Two lists of whole parts that share out the counting numbers come from reals whose reciprocals add to one. Decide whether every pair of lists that share out the counting numbers must come from two such reals, and give a reason or a pair that shows otherwise.</div>
+  <div class="chq"><span class="chid">8·math.11.4</span><span class="tagq">edge</span>Decide what happens to the split-list technique when both reals are equal, and say which step of the proof fails.</div>
+  <div class="chq"><span class="chid">8·math.11.5</span><span class="tagq">open</span>The two-drummer word for a ratio that is no fraction never repeats. Say what you would test, by hand, to decide whether a long word of two letters could have come from two drummers at all.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08logi3.html">← 8·logi3 · why can a new road slow everyone down?</a><a href="r08meas2.html">8·meas2 · how does one meter measure anything? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="12135d">The golden steps are the <b>Fibonacci numbers</b>, and the paving count is the number of <b>domino tilings</b> of a 2 by n strip. A golden-step sum is the <b>Zeckendorf representation</b>, and its existence and uniqueness carry Zeckendorf’s name; the mile rule is a known use of it. The take-at-most-twice game is <b>Fibonacci nim</b>. The golden ratio is φ, and a numeral in golden powers is a numeral in the <b>golden ratio base</b> or <b>phinary</b>, one case of a <b>non-integer base of numeration</b>. The whole part is the <b>floor</b>, the lists of whole parts are <b>Beatty sequences</b>, and their sharing out of the counting numbers carries the names of <b>Beatty</b> and <b>Rayleigh</b>; the two-heap game is <b>Wythoff’s game</b>. The take-a-multiple game is <b>Euclid’s game</b>. The drummers’ word is a <b>cutting sequence</b>, an example of a <b>Sturmian word</b>, and the whole-part-and-flip recipe gives the <b>continued fraction</b>. The kin are the <b>metallic means</b>; the second is the <b>silver ratio</b>, and the paper is the <b>A series</b> of the ISO 216 standard. No-zero numerals are <b>bijective numeration</b>, base −2 is <b>negabinary</b>, a both-pans numeral is <b>balanced ternary</b>, factorial places are the <b>factorial number system</b>, and the one-carry numeral is <b>skew binary</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ca70d8">Leonardo of Pisa (Fibonacci) gave the step numbers in <i>Liber Abaci</i> in 1202, and the paving count is far older in the counting of verse rhythms in India. Édouard Zeckendorf published the golden-step sum in 1972, though it was known to Gerrit Lekkerkerker in 1952. Willem Wythoff published his game in 1907, and Samuel Beatty posed the split-list problem in 1926; Lord Rayleigh had stated it in 1894. Robert Whinihan published Fibonacci nim in 1963, and Alfred Cole and Anthony Davie Euclid’s game in 1969. George Bergman wrote of the golden ratio base in 1957, at the age of twelve. Elwin Christoffel studied the drummers’ words in 1875, and Marston Morse and Gustav Hedlund named Sturmian words in 1940. Vittorio Grünwald described base −2 in 1885. Eugene Myers used skew binary for lists in 1983.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

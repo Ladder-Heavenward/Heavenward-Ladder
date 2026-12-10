@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·cvl · How Much Water Does a Catchment Give?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09crypt2.html">← 9·crypt2 can random bits hide who sent what?</a><a href="r09cvl2.html">next: 9·cvl2 how does plumbing keep clean water clean? →</a></p>
+  <div class="tags"><span class="tag cvl">9·cvl · civil engineering</span></div>
+  <h1>How Much Water Does a Catchment Give?</h1>
+  <p data-pid="1ca423">How much water does a catchment give? All the rain that falls on the ground draining to one river point either runs off down the river, dries back into the air, or stays in the soil and rock for a while. Nobody can measure all three over a whole valley, so engineers measure what they can and let the budget give the rest, as 8cvl31’s water ledger did for a town. This page closes a valley’s yearly budget, reads how much of the rain dries away from a curve, averages rain gauges by the ground each covers and checks one against its neighbours, scales a pan’s loss to a reservoir, splits a storm into runoff and soak, follows a flood wave down a river, works out a crop’s water and a tank for a roof, and sizes stores that hold water in sand and in ice.</p>
+  <p class="gesture" data-pid="d44d2c">Write every amount of water as a depth spread over the ground it fell on: volume over area. Then rain in equals water out plus water kept, for one stretch of ground and one stretch of time. Every method on this page fills in one line of that sum, or runs the sum month by month to find how big a store must be.</p>
+</header>
+
+<section class="class step" data-step="9cvl1">
+  <h2 class="sthead"><span class="stno">9cvl1</span>Every Drop Goes Somewhere</h2>
+  <p data-pid="7b1c4c">Terry keeps the gauging station where a river leaves a valley of 50 square kilometres. In one year the gauges in the valley caught 800 millimetres of rain. His river carried 12.5 million cubic metres past the station, and the wells in the valley stood higher at the end of the year than at the start, by enough to hold 30 millimetres more water.</p>
+  <p data-pid="5fc7b7">From here on, a <i>catchment</i> is all the ground that drains to one point of a river, and a <i>depth over the catchment</i> is a volume of water divided by the catchment’s area, so it can be set beside the rain.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s valley, a year">
+50\ \text{km}^2 = 50{,}000{,}000\ \text{m}^2 @@ front parts (8phys9)
+\tfrac{12{,}500{,}000\ \text{m}^3}{50{,}000{,}000\ \text{m}^2} = 0.25\ \text{m} @@ 250 mm of runoff
+800 - 250 - 30 = \htmlClass{new}{520\ \text{mm}} @@ dried into the air
+  </pre>
+  <p data-pid="532970">Catchment technique: <b>over one catchment and one stretch of time, rain equals runoff plus water dried into the air plus the change in what is stored, each as a depth over the catchment; measure three and the fourth is what balances, so it carries all their errors.</b> Over many years the store rises and falls about as much as it gains, and rain less runoff is close to what dries away.</p>
+<div class="eqline c6" data-tex="\text{rain} = \text{runoff} + \text{dried} + \text{change in store}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·cvl.1.1</span><span class="ph understand">understand</span>What are the lines of a catchment’s water budget, how is each written so they can be added, and why does the line found last carry the others’ errors?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9cvl2">
+  <h2 class="sthead"><span class="stno">9cvl2</span>Two Ceilings on Drying</h2>
+  <p data-pid="a6d391">Next to Terry’s valley lies one with no river gauge. Its rain is 600 millimetres a year. A wet field there, never short of water, would lose 1,200 millimetres a year to sun and wind. Terry wants its runoff.</p>
+  <p data-pid="e98c50">Drying has two ceilings. It cannot be more than the rain, because there is nothing else to dry; and it cannot be more than a wet field would lose, because the sun and air can only do so much. From here on, a catchment’s <i>drying power</i> is what a wet field there would lose in a year, and its <i>dryness</i> is drying power over rain.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>dryness</th><th>0.5</th><th>1</th><th>2</th><th>3</th></tr>
+    <tr><th>share of rain dried away</th><td>0.44</td><td>0.69</td><td>0.89</td><td>0.96</td></tr>
+  </table></div>
+  <p data-pid="9c2349">Measured over hundreds of catchments, the share of the rain that dries away is close to one function of the dryness, the table above, drawn as a curve that stays under both ceilings and bends toward each. Terry’s neighbour has dryness 1,200 over 600, which is 2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ungauged valley">
+\tfrac{1200}{600} = 2 \to 0.89 @@ read the curve (9e)
+0.89 \times 600 \approx 534\ \text{mm} @@ dried away
+\htmlClass{new}{600 - 534 = 66\ \text{mm}} @@ runoff, over many years
+  </pre>
+  <p data-pid="774726">Dryness-curve technique: <b>the share of a catchment’s rain that dries away is read from one curve of its dryness, which stays below the water ceiling (all the rain) and the drying ceiling (the drying power); rain less that share gives the long-run runoff where there is no river gauge.</b> The curve has a formula, but it is built from functions of rung 17, so this page reads it from the table.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·cvl.2.1</span><span class="ph understand">understand</span>What are the two ceilings on how much of a catchment’s rain can dry away, and how does the dryness curve give runoff where nothing is measured?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9cvl3">
+  <h2 class="sthead"><span class="stno">9cvl3</span>Rain Over the Whole Catchment</h2>
+  <p data-pid="5df9bd">Terry’s valley has three rain gauges. In the year of footing 1 they caught 900, 700 and 600 millimetres. A plain mean, 733, counts each gauge alike, but the 900 gauge stands for much more of the valley than the 600 one.</p>
+  <p data-pid="b9ae2c">From here on, a gauge’s <i>patch</i> is the part of the catchment nearer to it than to any other gauge. Terry’s map gives the patches as 20, 18 and 12 square kilometres.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the valley’s rain">
+900 \times 20 + 700 \times 18 + 600 \times 12 @@ each gauge times its patch
+= 18{,}000 + 12{,}600 + 7{,}200 = 37{,}800 @@ 
+\htmlClass{new}{\tfrac{37{,}800}{50} = 756\ \text{mm}} @@ over the whole area
+  </pre>
+  <p data-pid="480ac3">Patch technique: <b>rain over a catchment is the mean of its gauges, each weighted by its patch, the part of the ground nearer to it than to any other gauge; it differs from the plain mean whenever gauges stand for unequal ground.</b> It is a weighted mean, as 9strc1 weighted fibre and resin. Drawing the patches on a map needs the geometry of rung 18, which also carries lines of equal rain drawn between gauges.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·cvl.3.1</span><span class="ph understand">understand</span>How is a catchment’s rain found from gauges that cover unequal ground, and why can it differ from the plain mean of the gauges?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9cvl4">
+  <h2 class="sthead"><span class="stno">9cvl4</span>A Gauge Checked Against Its Neighbours</h2>
+  <p data-pid="ecf629">One of the gauges was moved after three years, from beside a wall to an open field. Terry suspects its readings changed with the move. He sets its running totals beside the running totals of the mean of the gauges around it, as 9stat3 kept running totals.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>year</th><th>neighbours’ total</th><th>moved gauge’s total</th></tr>
+    <tr><th>1</th><td>700</td><td>630</td></tr>
+    <tr><th>2</th><td>1,500</td><td>1,350</td></tr>
+    <tr><th>3</th><td>2,100</td><td>1,890</td></tr>
+    <tr><th>4</th><td>2,800</td><td>2,660</td></tr>
+    <tr><th>5</th><td>3,600</td><td>3,540</td></tr>
+    <tr><th>6</th><td>4,200</td><td>4,200</td></tr>
+  </table></div>
+  <p data-pid="bcea8b">Drawn as points, the first three lie on one straight line and the last three on another. For the first years the gauge’s total climbs 0.9 for every 1 of its neighbours’, and after the move 1.1: the step of 9e4’s climbing kind, read from two points.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two steps">
+\tfrac{1890}{2100} = 0.9 @@ before the move
+\tfrac{4200 - 1890}{4200 - 2100} = \tfrac{2310}{2100} = 1.1 @@ after the move
+\htmlClass{new}{770 \times \tfrac{0.9}{1.1} = 630} @@ year 4, set back to the old footing
+  </pre>
+  <p data-pid="b12b0a">Running-total check technique: <b>draw one gauge’s running total against the running total of its neighbours’ mean; while nothing changes, the points lie on one straight line, a bend marks when the gauge or its setting changed, and later readings are scaled by the old step over the new.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·cvl.4.1</span><span class="ph understand">understand</span>How do running totals show that a rain gauge’s readings changed, and how are its later readings put back on the old footing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9cvl5">
+  <h2 class="sthead"><span class="stno">9cvl5</span>What a Pan Loses, and a Lake</h2>
+  <p data-pid="09a550">Jean looks after a reservoir of 2 square kilometres. Beside it stands an open metal pan of water, refilled each morning, and the drop in its level is the day’s loss. Over a year the drops add to 1,800 millimetres. A small pan in the sun warms more than a deep lake, so it loses more. From here on, a pan’s <i>lake factor</i> is the share of the pan’s loss that a lake nearby loses; for this kind of pan it is about 0.7.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s reservoir, a year">
+0.7 \times 1800 = 1260\ \text{mm} = 1.26\ \text{m} @@ the lake’s depth lost
+1.26 \times 2{,}000{,}000 = 2{,}520{,}000\ \text{m}^3 @@ volume lost
+0.9 \times 0.8 \times 2{,}520{,}000 \approx 1{,}810{,}000 @@ saved by a cover
+  </pre>
+  <p data-pid="a2ec61">Jean could float a cover of black plastic balls over nine tenths of the water; she reckons it stops eight tenths of the loss where it lies. A porous-plate gauge, a wet clay disc fed from a tube of water, reads the same way on a field and is scaled by its own factor.</p>
+  <p data-pid="2a51d2">Pan technique: <b>a lake’s or reservoir’s yearly loss is the pan’s yearly loss times the lake factor times the water’s area; a cover saves the share of the area it covers times the share of the loss it stops there.</b> Working the loss out from the weather alone, without a pan, needs the curve of how much water air can hold, which rung 17 carries.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·cvl.5.1</span><span class="ph understand">understand</span>How is a reservoir’s yearly loss found from a pan, and how is the saving from a cover worked out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9cvl6">
+  <h2 class="sthead"><span class="stno">9cvl6</span>Rain Into Runoff and Soak</h2>
+  <p data-pid="441925">Claire has a field and a paved yard, and a storm drops 50 millimetres on both. Hardly any runs off the field; nearly all runs off the yard. Engineers give each kind of ground a number from about 30 to 100, its <i>runoff number</i> from here on: high for paving, lower for ploughed land, lowest for deep sandy woodland.</p>
+  <p data-pid="cbdecc">The runoff number fixes how much the ground can hold, S millimetres. The first fifth of S is caught by leaves, puddles and the first soaking before anything runs off. Of the rest of the storm, runoff takes a share that grows as the ground fills.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s field, runoff number 80">
+S = \tfrac{25400}{80} - 254 = 63.5\ \text{mm} @@ what the field can hold
+0.2\,S = 12.7,\quad 0.8\,S = 50.8 @@ 
+\tfrac{(50 - 12.7)^2}{50 + 50.8} = \tfrac{37.3^2}{100.8} @@ 
+\htmlClass{new}{\approx 13.8\ \text{mm runs off}} @@ the rest soaks in or is held
+  </pre>
+  <p data-pid="3e6f27">For the yard, runoff number 98, S is about 5.2 millimetres and the same steps give about 44 millimetres of runoff, nearly all the storm. Runoff-number technique: <b>a ground’s runoff number fixes what it can hold, S = 25400 over the number, less 254, in millimetres; the first fifth of S is held before runoff starts, and from a storm P larger than that the runoff is (P − 0.2S)² over (P + 0.8S).</b></p>
+<div class="eqline c6" data-tex="Q = \dfrac{(P - 0.2S)^2}{P + 0.8S}"></div>
+  <p data-pid="dc3e59">How fast the ground soaks water falls through a storm as it wets, along a curve of rung 17; this page takes only the storm’s total.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·cvl.6.1</span><span class="ph understand">understand</span>What does a ground’s runoff number fix, and how does it split a storm into runoff and what is held?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9cvl7">
+  <h2 class="sthead"><span class="stno">9cvl7</span>A Flood Wave Down a River</h2>
+  <p data-pid="00f62c">Randy lives in a town some way down the river from Terry’s station. When a flood passes the station, Randy wants to know how high and how late it will reach him. The stretch of river between them holds water like a long tank, filling as the wave comes in and emptying after.</p>
+  <p data-pid="40d15a">The engineers give the stretch three weights, worked out from how long water takes to travel it and how the stored water leans toward the front of the wave: 0.05, 0.43 and 0.52, adding to 1. Each new outflow at Randy’s town is 0.05 of the new inflow, plus 0.43 of the last inflow, plus 0.52 of the last outflow, every six hours.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>hour</th><th>into the stretch, m³/s</th><th>out at the town, m³/s</th></tr>
+    <tr><th>0</th><td>10</td><td>10</td></tr>
+    <tr><th>6</th><td>30</td><td>11.0</td></tr>
+    <tr><th>12</th><td>70</td><td>22.1</td></tr>
+    <tr><th>18</th><td>50</td><td>44.1</td></tr>
+    <tr><th>24</th><td>30</td><td>45.9</td></tr>
+    <tr><th>30</th><td>20</td><td>37.8</td></tr>
+  </table></div>
+<div class="eqline c6" data-tex="O_{\text{new}} = 0.05\,I_{\text{new}} + 0.43\,I_{\text{last}} + 0.52\,O_{\text{last}}"></div>
+  <p data-pid="bed745">Routing technique: <b>to follow a flood down a stretch of river, find each new outflow as fixed weights times the new inflow, the last inflow and the last outflow, the weights adding to 1, one time step after another; the wave comes out lower and later than it went in.</b> Each row is made from the row before, a function defined by repeating (4d8). Where the weights come from, a stretch’s storage changing at a rate, is carried by rung 24.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·cvl.7.1</span><span class="ph understand">understand</span>How is a flood’s outflow from a stretch of river worked out step by step, and what happens to the wave’s peak on the way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9cvl8">
+  <h2 class="sthead"><span class="stno">9cvl8</span>What a Crop Drinks</h2>
+  <p data-pid="37b7de">Evita grows a field of maize through a four-month season. A weather station nearby gives the month’s <i>standard drying</i>: what a short, well-watered grass would lose, in millimetres. A crop drinks less when young and more at full leaf. From here on, a crop’s <i>crop factor</i> for a stage is the share of the standard drying it uses then.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>month</th><th>standard drying, mm</th><th>crop factor</th><th>crop need, mm</th><th>useful rain, mm</th></tr>
+    <tr><th>1</th><td>120</td><td>0.4</td><td>48</td><td>40</td></tr>
+    <tr><th>2</th><td>150</td><td>0.8</td><td>120</td><td>30</td></tr>
+    <tr><th>3</th><td>180</td><td>1.15</td><td>207</td><td>10</td></tr>
+    <tr><th>4</th><td>150</td><td>0.7</td><td>105</td><td>20</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s season">
+48 + 120 + 207 + 105 = 480\ \text{mm} @@ the crop’s need
+480 - 100 = \htmlClass{new}{380\ \text{mm}} @@ to be watered
+\tfrac{207 - 10}{30} \approx 6.6\ \text{mm a day} @@ the thirstiest month
+\tfrac{50}{6.6} \approx 7.6 \to \text{every 7 days} @@ soil holds 50 mm in reach
+  </pre>
+  <p data-pid="db420d">Crop technique: <b>a crop’s need for each stage is the standard drying times its crop factor; less the rain that soaks in where the roots reach, that is the depth to water; the gap between waterings is what the soil can hold within the roots’ reach over the daily need.</b> On a hectare, 10,000 square metres, 380 millimetres is 3,800 cubic metres. Where water is short, a farmer may give less than the need at the stages the crop bears best and keep the full need for the stage that sets the grain.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·cvl.8.1</span><span class="ph understand">understand</span>How is a crop’s water need found through a season, and how are the depth and the gap between waterings worked out from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9cvl9">
+  <h2 class="sthead"><span class="stno">9cvl9</span>A Tank for a Roof</h2>
+  <p data-pid="03b7f7">Sarah’s house has a roof of 100 square metres and a tank for its rain. Some rain splashes off or wets the roof, so she counts eight tenths. Every millimetre of rain on a square metre is one litre, so each millimetre gives her 100 times 0.8, 80 litres. She uses 3,000 litres a month.</p>
+  <p data-pid="53c39a">Her wet months fill the tank and spill; from May to September less comes in than she uses. From here on, a <i>tank tally</i> is a running record, month by month, of what is in the tank: last month’s amount, plus what came in, less what was used, never more than the tank holds (the rest spills) and never less than empty.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>month</th><th>rain, mm</th><th>in, litres</th><th>in the tank at the end</th></tr>
+    <tr><th>April</th><td>50</td><td>4,000</td><td>9,000 (full)</td></tr>
+    <tr><th>May</th><td>20</td><td>1,600</td><td>7,600</td></tr>
+    <tr><th>June</th><td>10</td><td>800</td><td>5,400</td></tr>
+    <tr><th>July</th><td>5</td><td>400</td><td>2,800</td></tr>
+    <tr><th>August</th><td>10</td><td>800</td><td>600</td></tr>
+    <tr><th>September</th><td>30</td><td>2,400</td><td>0</td></tr>
+    <tr><th>October</th><td>70</td><td>5,600</td><td>2,600</td></tr>
+  </table></div>
+  <p data-pid="ca508d">Tank technique: <b>a roof gives its area times the rain times the share that reaches the tank; run a tank tally through the year, and the smallest tank that never runs dry is the one that, full when the dry months begin, just reaches empty at their end: the sum of the months’ use less inflow through the dry run.</b> Sarah’s dry run lacks 1,400, 2,200, 2,600, 2,200 and 600 litres, 9,000 in all, so she buys a little more than 9,000 to keep a margin.</p>
+<div class="eqline c6" data-tex="\text{next} = \text{last} + \text{in} - \text{use}, \text{ capped}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·cvl.9.1</span><span class="ph understand">understand</span>How is a roof’s yield worked out, and how does a month-by-month tally find the smallest tank that never runs dry?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9cvl10">
+  <h2 class="sthead"><span class="stno">9cvl10</span>Water Kept in Sand</h2>
+  <p data-pid="5e8969">Jean visits a village by a river that runs only a few weeks a year. The villagers have built a low stone wall across its sandy bed. Each flood leaves sand behind the wall, and the water stays in the spaces between the grains long after the river is dry, out of the sun.</p>
+  <p data-pid="12b9ba">From here on, sand’s <i>pore share</i> is the part of its volume that is space between grains, and its <i>giving share</i> is the part of its volume that drains out to a well. For coarse sand they are about 0.35 and 0.25. The sand behind the wall reaches back 100 metres, across 20 metres, about 2 metres deep.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sand behind the wall">
+100 \times 20 \times 2 = 4{,}000\ \text{m}^3 @@ sand
+0.35 \times 4000 = 1400\ \text{m}^3 @@ water held
+\htmlClass{new}{0.25 \times 4000 = 1000\ \text{m}^3} @@ water a well can draw
+  </pre>
+  <p data-pid="cd9b68">Sand-store technique: <b>water stored in sand is the sand’s volume times its pore share, and the water a well can draw is the volume times the smaller giving share; the rest clings to the grains.</b> A low earth bank across a slope that holds the rain until it soaks into the ground works by the same budget: what it keeps is what reaches the wells below.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·cvl.10.1</span><span class="ph understand">understand</span>How much water does a body of sand hold, and why can a well draw only part of it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9cvl11">
+  <h2 class="sthead"><span class="stno">9cvl11</span>Water Kept as Ice</h2>
+  <p data-pid="c6d60d">In a cold, dry mountain valley, farmers need water in spring, when the streams are still frozen. Through the winter they spray stream water from a pipe up into the freezing air, and it builds a tall cone of ice. The sun melts ice from its surface, and a tall cone shows far less surface than the same ice spread in a sheet.</p>
+  <p data-pid="509b30">Mike’s survey of one cone gives 2,000 cubic metres of ice and 800 square metres of surface. The same ice as a sheet half a metre thick would cover 4,000 square metres. Through the spring the sun takes about 2 centimetres a day from each square metre it reaches.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cone against sheet">
+800 \times 0.02 = 16\ \text{m}^3 \text{ a day} @@ the cone
+4000 \times 0.02 = 80\ \text{m}^3 \text{ a day} @@ the sheet
+\htmlClass{new}{\tfrac{2000}{16} = 125,\ \tfrac{2000}{80} = 25 \text{ days}} @@ how long each lasts
+  </pre>
+  <p data-pid="c31fa6">Ice-store technique: <b>a store of ice loses its surface times the melt per day, so the same ice heaped tall with little surface lasts longer, and gives its water later, than the same ice spread thin.</b> Working out a cone’s volume and surface from its height and width waits for rungs 15 and 21; here the survey gives them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·cvl.11.1</span><span class="ph understand">understand</span>Why does a tall heap of ice last longer than the same ice spread thin, and what two figures fix how long it lasts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9cvl12">
+  <h2 class="sthead"><span class="stno">9cvl12</span>Moves to Watch Out For</h2>
+  <p data-pid="298be1">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{runoff} = \text{volume} \div \text{rain}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; runoff as a depth is volume over the catchment’s area (9cvl1)
+\text{dried} > \text{rain over many years}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; drying can never pass either ceiling (9cvl2)
+\text{catchment rain} = \text{plain mean of gauges}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each gauge counts by the patch it stands for (9cvl3)
+\text{pan loss} = \text{lake loss}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a small pan warms more; scale by the lake factor (9cvl5)
+\text{runoff} = \text{rain} \times \text{a share, from the start}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the first fifth of what the ground holds is caught before any runs off (9cvl6)
+\text{tank} = \text{a year’s use less a year’s inflow}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the tank must carry the dry run, not the year (9cvl9)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·cvl.12.1</span><span class="ph understand">understand</span>Which move above sizes a tank from the whole year’s totals, and what part of the year decides the size instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·cvl.13.1</span><span class="tagq">do</span>Close a year’s water budget for a catchment of your own choosing, with rain, runoff and change in store, and say which line you found last and which way an error in each other line would push it.</div>
+  <div class="chq"><span class="chid">9·cvl.13.2</span><span class="tagq">make</span>Make up a roof, a monthly rain record and a use such that a tank tally shows two separate dry runs in one year, and find the smallest tank that never runs dry.</div>
+  <div class="chq"><span class="chid">9·cvl.13.3</span><span class="tagq">converse</span>A tall heap of ice lasts longer than a thin sheet of the same ice. Decide whether a heap that lasts longer must always have less surface, and say what else could make one heap last longer than another.</div>
+  <div class="chq"><span class="chid">9·cvl.13.4</span><span class="tagq">edge</span>A storm is smaller than the first fifth of what the ground can hold. Say what the runoff-number method gives, and what that means on the ground.</div>
+  <div class="chq"><span class="chid">9·cvl.13.5</span><span class="tagq">open</span>The dryness curve is an average over many catchments, and real ones sit above and below it. Say what you would measure to find why one catchment dries away more of its rain than the curve says.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09crypt2.html">← 9·crypt2 · can random bits hide who sent what?</a><a href="r09cvl2.html">9·cvl2 · how does plumbing keep clean water clean? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="7cf68a">The budget is the <b>water balance</b> of a <b>catchment</b> (<b>drainage basin</b>, <b>watershed</b>); runoff as a depth is <b>runoff depth</b>, drying into the air is <b>evapotranspiration</b>, and the store is <b>soil moisture</b> and <b>groundwater storage</b>. Drying power is <b>potential evapotranspiration</b>, dryness is the <b>aridity index</b> (often written the other way up, rain over drying power), and the curve is <b>Budyko’s curve</b>, in the <b>Budyko framework</b>. Patches are <b>Thiessen polygons</b> (<b>Voronoi cells</b>), the patch-weighted mean is the <b>Thiessen polygon method</b>, and lines of equal rain are <b>isohyets</b>. The running-total check is the <b>double-mass curve</b> or <b>double-mass analysis</b>. The pan is a <b>Class A evaporation pan</b>, the lake factor is the <b>pan coefficient</b>, the porous-plate gauge is an <b>atmometer</b>, and floating balls are <b>shade balls</b>; the estimate from weather is the <b>Penman equation</b> (<b>Penman-Monteith</b>). The runoff number is the <b>SCS curve number</b> (now <b>NRCS curve number</b>), S is the <b>potential maximum retention</b>, and the first fifth is the <b>initial abstraction</b>; the falling soak rate is <b>Horton’s equation</b>. Routing with three weights is the <b>Muskingum method</b>. Standard drying is <b>reference evapotranspiration</b>, the crop factor is the <b>crop coefficient</b>, useful rain is <b>effective rainfall</b>, and giving less than the need on purpose is <b>deficit irrigation</b>. A roof and tank is <b>rainwater harvesting</b>, and the tank tally is a <b>mass curve</b> or <b>behavioural model</b>; the giving share is <b>specific yield</b> and the pore share <b>porosity</b>. The wall in sand is a <b>sand dam</b>, the earth bank a <b>johad</b>, and the ice cone an <b>ice stupa</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0b90ea">Mikhail Budyko published his curve in 1948 and in his book of 1974. Alfred Thiessen set out the polygon method in 1911. Robert Horton gave his soak curve in the 1930s, and Howard Penman his evaporation estimate in 1948. The curve number method came from the United States Soil Conservation Service in 1954, and the Muskingum method from work on the Muskingum River in Ohio in the 1930s, written up by Gerald McCarthy in 1938. The crop coefficient method is set out in the Food and Agriculture Organization’s Irrigation and Drainage Paper 56 of 1998, by Richard Allen and others. Sonam Wangchuk built the first ice stupa in Ladakh in 2013 and 2014.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

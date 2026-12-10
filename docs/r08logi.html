@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·logi · How Full Can the Lorries Be?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08eng2.html">← 8·eng2 how do you find and cut the waste in a job?</a><a href="r08logi2.html">next: 8·logi2 what can you read off a chart of time? →</a></p>
+  <div class="tags"><span class="tag logi">8·logi · logistics</span></div>
+  <h1>How Full Can the Lorries Be?</h1>
+  <p data-pid="b3514a">How full can the lorries be? A depot has a pile of loads and a yard of lorries, a dock has jobs and a few bays to do them in, a ship has boxes for three ports. Trying every way to pack them is hopeless once there are more than a handful, so planners use quick rules: biggest first, the first lorry with room, the bay that is free first. A quick rule is only half the answer. The other half is a floor: a number, worked from the total size alone, that no packing can beat. If the rule lands on the floor, it is best; if not, the gap says how far from best it can be. This page packs a pallet layer, fills lorries three ways, shares loads between two lorries, hands jobs to bays, groups tasks into stations and stows a ship, each time with 8g’s inequalities and a floor.</p>
+  <p class="gesture" data-pid="936cd2">Work out the floor first: the total size over what one lorry, bay or station holds, rounded up, and no less than the biggest single item. Then run the quick rule and compare. Where the rule can be shown never to pass the floor by more than a set share, you know how good it is before you see the answer.</p>
+</header>
+
+<section class="class step" data-step="8logi1">
+  <h2 class="sthead"><span class="stno">8logi1</span>Boxes on a Pallet Layer</h2>
+  <p data-pid="e0689c">Joy ships cartons 400 mm by 300 mm on pallets 1200 mm by 1000 mm. Laid one way round, 3 cartons fit along and 3 across, with a strip 100 mm wide left over. Laid the other way, 4 fit along and 2 across, with 200 mm left over.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one carton way round, then the other">
+1200 \div 400 = 3,\ 1000 \div 300 \to 3 @@ remainder 100 (4j7)
+3 \times 3 = 9 @@ one way
+1200 \div 300 = 4,\ 1000 \div 400 \to 2 @@ remainder 200
+\htmlClass{new}{4 \times 2 = 8} @@ the other way
+  </pre>
+  <p data-pid="0ff3f6">The floor of the pallet holds 1200 × 1000 squares of a millimetre, and a carton covers 400 × 300 of them, so no layer can hold more than their ratio, rounded down: 10. Neither way round reaches it. A mixed layer does: a block 600 mm deep of cartons one way, 3 by 2, and a block 400 mm deep the other way, 4 by 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a mixed layer meets the ceiling">
+\tfrac{1200 \times 1000}{400 \times 300} = 10 @@ no layer holds more
+3 \times 2 + 4 \times 1 = 10 @@ blocks 600 deep and 400 deep
+\htmlClass{new}{600 + 400 = 1000} @@ the blocks fill the depth
+  </pre>
+  <p data-pid="55353e">From here on, a <i>layer pattern</i> is a way of laying one layer of cartons on a pallet. Layer technique: <b>count the cartons both ways round, then try splitting the pallet into blocks laid different ways; no pattern holds more than the pallet’s floor over the carton’s, rounded down, so a pattern that reaches that number is best.</b> Stacked layers on one pallet move as a single load, lifted once.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·logi.1.1</span><span class="ph understand">understand</span>How do you count the cartons in a pallet layer both ways round and mixed, and what number can no layer pattern beat?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8logi2">
+  <h2 class="sthead"><span class="stno">8logi2</span>The First Lorry With Room</h2>
+  <p data-pid="ab6a4b">Randy has loads of 2, 5, 4, 7, 1, 3 and 8 tonnes to send, in that order, and lorries that carry 10 tonnes. The loads add to 30, so at least 3 lorries are needed. From here on, the <i>floor</i> of a packing is the total size over one lorry’s room, rounded up: no packing uses fewer lorries.</p>
+  <p data-pid="2a199d">First he keeps only one lorry open, and starts a new one whenever a load does not fit: the loads go 2 and 5, then 4, then 7 and 1, then 3, then 8, five lorries. Then he lets each load go into the first lorry, of all those started, that has room.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one open lorry, then the first with room">
+[2,5]\ [4]\ [7,1]\ [3]\ [8] @@ one open: 5 lorries
+[2,5,1]\ [4,3]\ [7]\ [8] @@ first with room: 4
+\htmlClass{new}{30 \div 10 = 3} @@ the floor
+  </pre>
+  <p data-pid="b63dd9">First-with-room technique: <b>put each load in the first lorry that has room, starting a new lorry only when none has; at most one lorry ends half full or less, so the lorries used are less than twice the total over one lorry’s room, plus one.</b> If two lorries were each half full or less, the later one’s first load would have fitted in the earlier. So every lorry but one holds more than half, and the rest is 8g’s adding of inequalities.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why first-with-room is never far off">
+(k - 1) \cdot \tfrac{C}{2} < \text{total} @@ k lorries, all but one over half
+\htmlClass{new}{k < \tfrac{2 \cdot \text{total}}{C} + 1} @@ multiply by a positive (8g2)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·logi.2.1</span><span class="ph understand">understand</span>Why does putting each load in the first lorry with room never end with two lorries half full or less, and what bound on the number of lorries follows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8logi3">
+  <h2 class="sthead"><span class="stno">8logi3</span>Biggest First</h2>
+  <p data-pid="c127c2">Randy sorts the same loads from biggest to smallest, 8, 7, 5, 4, 3, 2, 1, and puts each in the first lorry with room. The 8 and 7 open two lorries, the 5 a third; the 4 joins the 5, the 3 the 7, the 2 the 8, the 1 the 5 and 4.</p>
+<div class="eqline c6" data-tex="[8,2]\ [7,3]\ [5,4,1] \text{: on the floor}"></div>
+  <p data-pid="f0e44b">Three lorries, the floor, so this packing is best. Big loads placed late are the ones that force new lorries; placed first, they leave the small ones to fill the gaps. From here on, <i>biggest first</i> means sorting the loads from biggest to smallest before the first-with-room rule runs.</p>
+  <p data-pid="633b78">Biggest-first technique: <b>sort the loads from biggest to smallest, then put each in the first lorry with room; it never needs more than about eleven ninths of the best number of lorries, plus less than one.</b> It is not always best. Loads of 6, 5, 3, 2, 2 and 2 tonnes go [6, 3], [5, 2, 2], [2]: three lorries, but [6, 2, 2] and [5, 3, 2] need only two. The proof of the eleven ninths is long; this page uses its result.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·logi.3.1</span><span class="ph understand">understand</span>Why does sorting the loads from biggest to smallest before filling help, and is the result always the best packing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8logi4">
+  <h2 class="sthead"><span class="stno">8logi4</span>Two Lorries, Even Loads</h2>
+  <p data-pid="0ebdf7">Evita has two lorries and loads of 8, 7, 6, 5 and 4 tonnes, 30 in all, and wants the heavier lorry as light as it can be. No split can make it lighter than half the total, 15, or lighter than the biggest load. First she tries biggest first: each load goes to the lighter lorry so far.</p>
+  <pre class="lines" data-k="ember" data-label="this page: biggest load to the lighter lorry">
+8 \mid 7 \ \to\ 8 \mid 13 \ \to\ 13 \mid 13 @@ 6, then 5, to the lighter
+13 \mid 13 \ \to\ 17 \mid 13 @@ the 4 tips it
+\htmlClass{new}{\text{gap } 4} @@ floor is 15 and 15
+  </pre>
+  <p data-pid="506930">Then she tries replacing the two biggest loads by their difference, which means promising to put them in different lorries, again and again until one number is left. From here on, this is <i>differencing</i>. The last number is the gap, and working back through the promises gives the split.</p>
+  <pre class="lines" data-k="ember" data-label="this page: differencing">
+\{8,7,6,5,4\} \to \{6,5,4,1\} @@ 8 and 7 apart
+\to \{4,1,1\} \to \{3,1\} \to \{2\} @@ 6 and 5, then 4 and 1, then 3 and 1
+\htmlClass{new}{16 \mid 14:\ [7,5,4] \mid [8,6]} @@ gap 2
+  </pre>
+  <p data-pid="1fc4ca">Differencing technique: <b>to share loads between two lorries, replace the two biggest by their difference until one number is left; that number is the gap between the lorries, and it is usually smaller than biggest-first gives.</b> Neither rule is always best: here [8, 7] and [6, 5, 4] make 15 and 15. The floor, half the total, says how far each is from it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·logi.4.1</span><span class="ph understand">understand</span>What does replacing the two biggest loads by their difference promise, and how does the last number left relate to the split?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8logi5">
+  <h2 class="sthead"><span class="stno">8logi5</span>Longest Job First on Parallel Bays</h2>
+  <p data-pid="cc6084">Claire’s depot has 3 loading bays and jobs of 5, 5, 4, 4, 3, 3 and 3 hours. Each job goes to the bay that is free first. Taken shortest first, the last bay finishes at 12 hours; taken longest first, at 11.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two orders, three bays">
+\text{shortest first: } 3,3,3 \text{ then } 4,4,5,5 @@ last finish 12
+\text{longest first: } 5,5,4 \text{ then } 4,3,3,3 @@ last finish 11
+\htmlClass{new}{27 \div 3 = 9,\ \text{biggest } 5} @@ floor: 9
+  </pre>
+  <p data-pid="ba9a08">From here on, the <i>finish</i> is the moment the last bay finishes. No plan finishes before the total over the bays, 9, or before the biggest job, 5. Here 9 is reached: 5 and 4, 5 and 4, 3, 3 and 3.</p>
+  <p data-pid="ed708d">Free-first technique: <b>hand each job to the bay that is free first; the finish is never more than twice the best, and if the jobs are taken longest first, never more than a third above the best.</b> Take the job that finishes last. Every bay was busy until it started, so its start is at most the total over the bays, which is at most the best; and the job itself is at most the best.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why free-first is never far off">
+\text{start} \le \tfrac{\text{total}}{\text{bays}} \le \text{best} @@ every bay busy till then
+\text{job} \le \text{best} @@ no plan is shorter than one job
+\htmlClass{new}{\text{finish} \le 2 \cdot \text{best}} @@ add the two (8g2)
+  </pre>
+  <p data-pid="a11ab1">Longest first, if the last job is at most a third of the best, the same lines give the finish at most a third above the best. If it is longer than a third, every bay in a best plan holds at most two such jobs, and longest first then finds the best; checking that takes a careful count of pairs, which this page does not do.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·logi.5.1</span><span class="ph understand">understand</span>Why does handing each job to the bay that is free first never finish more than twice as late as the best plan, and what does taking the longest jobs first improve?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8logi6">
+  <h2 class="sthead"><span class="stno">8logi6</span>Stations Under a Beat</h2>
+  <p data-pid="9bf6a5">Mike’s line builds a cart in seven tasks with times in minutes: A 6, B 4, C 5, D 3, E 4, F 6, G 2. B and C need A done first, D needs B, E needs C, F needs D and E, and G needs F. 5·logi2’s beat is 10 minutes, so no station may hold more than 10.</p>
+  <p data-pid="aa82f7">From here on, a task is <i>ready</i> when every task it needs has been given to a station. Mike fills one station at a time with the longest ready task that still fits, and opens a new station when none fits.</p>
+  <pre class="lines" data-k="ember" data-label="this page: longest ready task that fits">
+\text{S1: A 6, B 4} = 10 @@ C does not fit
+\text{S2: C 5, E 4} = 9 @@ D does not fit
+\text{S3: D 3, F 6} = 9 @@ G does not fit
+\text{S4: G 2} @@ 
+\htmlClass{new}{30 \div 10 = 3 \text{ is the floor}} @@ 4 stations used
+  </pre>
+  <p data-pid="8c6168">The floor is 3, but 3 would need every station full to exactly 10. The first station must hold A, and to make exactly 10 it must hold B. The rest is 20, and F with G is 8, wanting a ready task of exactly 2 beside them, and there is none. So 4 is best here, and the rule found it. Station technique: <b>give tasks to stations one at a time, each time the longest ready task that fits under the beat, opening a new station when none fits; compare the stations used with the total work over the beat, rounded up.</b></p>
+  <p data-pid="6d997e">The idle time is stations times beat less total work, 40 less 30, a quarter of the line’s time. Drawing the tasks as dots joined by one-way links, and searching such charts in general, waits for rung 42.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·logi.6.1</span><span class="ph understand">understand</span>How are tasks with an order between them given to stations under a beat, and how do you tell how far the result is from the floor?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8logi7">
+  <h2 class="sthead"><span class="stno">8logi7</span>Stowing a Ship by Port and Weight</h2>
+  <p data-pid="00cd58">Sarah plans a ship calling at three ports in turn. Every box has an address: its bay along the ship, its row across, its tier up, an ordered triple as 2i ordered pairs. Boxes for the last port go lowest, and those for the first port on top, so no box sits on one that leaves sooner.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>tier</th><th>first stack</th><th>second stack</th></tr>
+    <tr><th>3</th><td>port 1, 12 t</td><td>port 1, 8 t</td></tr>
+    <tr><th>2</th><td>port 2, 18 t</td><td>port 1, 14 t</td></tr>
+    <tr><th>1</th><td>port 3, 24 t</td><td>port 3, 20 t</td></tr>
+  </table></div>
+  <p data-pid="4d7966">From here on, an <i>overstow</i> is a box that must be lifted off to reach one below it that leaves sooner. Among boxes for one port, heavier go lower. And each stack has limits: no more than a set number of tiers, and its weights may add to no more than the limit the ship’s floor can bear.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one stack against its limits">
+24 + 18 + 12 = 54 \le 60 @@ weight limit in tonnes
+3 \le 4 @@ tier limit
+\htmlClass{new}{\text{ports upward: } 3,\ 2,\ 1} @@ no sooner port below: 0 overstows
+  </pre>
+  <p data-pid="bed72d">Stowage technique: <b>give every box a bay, row and tier; in each stack put later ports lower and, within a port, heavier lower, and check that each stack’s weights add to no more than its limit and its tiers to no more than its height.</b> A rail wagon carrying two boxes stacked follows the same rule: the heavier box goes underneath.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·logi.7.1</span><span class="ph understand">understand</span>How are boxes ordered in a stack so that no box must be lifted to reach another, and what limits must each stack meet?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8logi8">
+  <h2 class="sthead"><span class="stno">8logi8</span>Moves to Watch Out For</h2>
+  <p data-pid="8fea6d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the rule used more than the floor, so it failed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the floor may be out of reach; with tasks in order it can be (8logi6)
+\text{biggest first is always best}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a small case packs into fewer lorries another way (8logi3)
+\text{one way round is the most a layer holds}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a mixed layer can hold more than either way (8logi1)
+\text{shortest job first finishes soonest}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; longest first is never more than a third above the best (8logi5)
+\text{early port at the bottom}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; boxes that leave sooner must sit on top, or they are overstowed (8logi7)
+\text{give a station any task that fits}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; only a ready task, all of whose earlier tasks are placed (8logi6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·logi.8.1</span><span class="ph understand">understand</span>Which move above judges a quick rule a failure because it missed the floor, and why can that judgement be wrong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·logi.9.1</span><span class="tagq">do</span>Choose a carton size and a pallet size, count the cartons both ways round, work out the most any layer can hold, and look for a mixed layer that does better than either way.</div>
+  <div class="chq"><span class="chid">8·logi.9.2</span><span class="tagq">make</span>Make a list of loads for which putting each in the first lorry with room uses more lorries than sorting them biggest first, and show both packings.</div>
+  <div class="chq"><span class="chid">8·logi.9.3</span><span class="tagq">converse</span>If a quick rule lands on the floor, it is best. Decide whether a best packing must always land on the floor, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">8·logi.9.4</span><span class="tagq">edge</span>Say what the free-first rule gives when there are no more jobs than bays, and what the floor is then.</div>
+  <div class="chq"><span class="chid">8·logi.9.5</span><span class="tagq">open</span>Nobody knows a quick rule that always finds the fewest lorries for any list of loads. Say what you would try, and how you would test whether your rule does better than biggest first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08eng2.html">← 8·eng2 · how do you find and cut the waste in a job?</a><a href="r08logi2.html">8·logi2 · what can you read off a chart of time? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e51a08">A pallet load moved as one is a <b>unit load</b>, and a layer pattern a <b>pallet pattern</b>; the most a layer can hold is the <b>pallet loading problem</b>. Filling lorries is <b>bin packing</b>; one open lorry is <b>next fit</b>, the first with room <b>first fit</b>, biggest first <b>first fit decreasing</b>, and the floor a <b>lower bound</b>. Sharing between two lorries is <b>number partitioning</b>, with the <b>greedy</b> rule and the <b>largest differencing method</b>. Handing jobs to the first free bay is <b>list scheduling</b> on <b>identical parallel machines</b>, the finish is the <b>makespan</b>, and longest first is <b>longest processing time first</b>. Footing 6 is the <b>assembly line balancing problem</b>, with the longest-ready-task rule a <b>largest candidate rule</b> and the idle time the <b>balance delay</b>. Footing 7 is a <b>stowage plan</b> for a <b>cellular vessel</b>, the triple the <b>bay-row-tier</b> address; the same boxes ride two high on a <b>well car</b>, on a <b>trailer on flatcar</b> or a <b>container on barge</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f15543">David Johnson’s 1973 thesis set out the bounds for next fit, first fit and first fit decreasing, and György Dósa showed in 2007 that eleven ninths of the best plus six ninths is the exact bound for first fit decreasing. Ronald Graham proved the twice-the-best bound for list scheduling in 1966 and the one-third bound for longest first in 1969. Narendra Karmarkar and Richard Karp published the differencing method in 1982. Melvin Salveson stated the line balancing problem in 1955. Malcom McLean’s container ships of 1956 began the cellular stowage of standard boxes.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

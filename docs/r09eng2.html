@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·eng2 · What Can One Rule-of-Thumb Formula Predict?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09eng.html">← 9·eng how are fibres spun, rated and finished?</a><a href="r09eng3.html">next: 9·eng3 how much protection does a mask or hood give? →</a></p>
+  <div class="tags"><span class="tag eng">9·eng2 · engineering</span></div>
+  <h1>What Can One Rule-of-Thumb Formula Predict?</h1>
+  <p data-pid="1e652b">What can one rule-of-thumb formula predict? Engineers keep a drawer of one-line formulas, each fitted to experience rather than built from first causes: how warm the night is from a cricket’s song, how many links a network is worth, how many people will travel from one town to another, how wide a tank must be to stop a gas carrying droplets, how long a column must be to pull two substances apart. None is exact. Each gives a number good enough to start a design from, and each has edges past which it fails. This page works five of them with 9e’s straight lines, 4k’s counting, 5j’s ratios and 8f’s square roots, and for each one says where it stops.</p>
+  <p class="gesture" data-pid="18beb5">Read the formula as a function: name its inputs, its output, and the range of inputs it was fitted on. Put the numbers in, read the output, then ask which input moves the output most, and whether this case lies inside the range the formula came from.</p>
+</header>
+
+<section class="class step" data-step="9eng21">
+  <h2 class="sthead"><span class="stno">9eng21</span>A Straight Line From Two Readings</h2>
+  <p data-pid="250963">Terry camps in late summer and hears a tree cricket. On a night of 10 °C it chirps about 40 times a minute; on a night of 30 °C, about 180. The chirping speeds up steadily in between, so Terry fits a straight line through the two readings (9e’s two-points-one-line).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s cricket line">
+\text{step} = \tfrac{30 - 10}{180 - 40} = \tfrac{1}{7} @@ degrees per chirp a minute
+T = 10 + \tfrac{N - 40}{7} @@ N: chirps a minute
+\htmlClass{new}{N = 110: \ T = 10 + 10 = 20 \ ^\circ\text{C}} @@ a night in between
+  </pre>
+  <p data-pid="281604">From here on, a <i>fitted rule</i> is a formula whose shape and constants were chosen to match readings, not worked out from causes. Fitted-line technique: <b>a rule fitted as a straight line through readings predicts well between them; outside the range of the readings it is a guess, and the line says nothing about why.</b></p>
+  <p data-pid="1b9ad2">The cricket line fails at both ends. Below about 10 °C the cricket stops singing at all, and the line would give a temperature for zero chirps that no cricket reports. Other kinds of cricket sing at other speeds, so the constants belong to one kind. The same check runs through every rule on this page: where did the readings come from?</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·eng2.1.1</span><span class="ph understand">understand</span>Why does a rule fitted as a straight line through readings predict well inside their range and not outside it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9eng22">
+  <h2 class="sthead"><span class="stno">9eng22</span>What a Network Is Worth</h2>
+  <p data-pid="42b1c2">Sarah runs a club that is thinking of buying radios, one per member, so that any two members can talk. Each radio costs the club the same. The use grows faster than the cost: with 2 members there is 1 pair who can talk, with 3 there are 3 pairs, with 10 there are 45.</p>
+  <p data-pid="edcd3b">The pairs are 4k12’s choices of 2 from n. Count also the groups of two or more who might talk together: every part of the members is a possible group (4k10), less the empty part and the parts of one member.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what n members can do">
+\text{pairs} = \tfrac{n(n - 1)}{2} @@ choose 2 (4k12)
+\text{groups} = 2^n - n - 1 @@ parts of two or more (4k10)
+\text{cost} = c\,n @@ in step with the members
+  </pre>
+  <p data-pid="2e9e0a">If each pair is worth v to the club and each radio costs c, the radios pay their way once the pairs’ worth passes the cost. Set them equal and divide both sides by n.</p>
+  <pre class="lines" data-k="ember" data-label="this page: radios at 100, each pair worth 2">
+2 \cdot \tfrac{n(n - 1)}{2} \ge 100\,n @@ 
+n - 1 \ge 100 @@ divide by n
+\htmlClass{new}{n \ge 101} @@ the break-even size
+  </pre>
+  <p data-pid="91cf6b">Network-worth technique: <b>guess a network’s worth by counting what it lets members do: pairs grow as about half the square of the members and groups double with each member, while cost grows in step with the members; the counted worth passes the cost at the size where the two are equal.</b> The rule’s edge is that most pairs never talk and most groups never meet, so it overstates the worth of a big network. Gentler counts, which grow only a little faster than the members, need rung 17’s logs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·eng2.2.1</span><span class="ph understand">understand</span>How is a network’s worth guessed by counting pairs or groups, and why does the count overstate the worth of a large network?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9eng23">
+  <h2 class="sthead"><span class="stno">9eng23</span>Who Travels From One Town to Another</h2>
+  <p data-pid="efb031">Mike plans a bus route. Town A has 10,000 people, of whom 1,000 work in other towns. Town B, along the road, has 20,000 people. He wants to know how many of A’s 1,000 will go to B.</p>
+  <p data-pid="6e3b33">An older rule says flow grows with both towns’ people and falls with distance, times a constant fitted to past counts. The constant changes from country to country, so a new route has no constant to use. A newer rule needs no constant. It counts the people who live nearer to A than B does: they offer jobs first, and catch some of A’s workers before B can.</p>
+  <p data-pid="5177a2">From here on, the <i>in-between count</i> is the number of people, outside A and B, who live closer to A than B is. For Mike’s route it is 30,000. The share of A’s workers who go to B is a ratio of four sums of the three counts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: A to B">
+\text{share} = \tfrac{a}{a + s} \times \tfrac{b}{a + b + s} @@ a, b: the towns; s: in between
+= \tfrac{10000}{40000} \times \tfrac{20000}{60000} @@ 
+= \tfrac14 \times \tfrac13 = \tfrac{1}{12} @@ 
+\htmlClass{new}{1000 \times \tfrac{1}{12} \approx 83} @@ workers from A to B
+  </pre>
+  <p data-pid="2052e2">In-between technique: <b>the share of a town’s travelling workers who go to another town can be found from three counts alone, the people at home, the people at the far town and the people living nearer home than it, with no constant fitted to past travel.</b> Its edge: it was fitted to commuting across whole countries, and it misjudges trips inside one city, where the in-between count is everyone.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·eng2.3.1</span><span class="ph understand">understand</span>What three counts does the in-between rule need to predict how many workers travel from one town to another, and why does it need no fitted constant?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9eng24">
+  <h2 class="sthead"><span class="stno">9eng24</span>How Wide a Tank to Stop Droplets</h2>
+  <p data-pid="c8ca50">A gas well brings up gas with oil droplets in it. Before the gas goes down the pipeline it rises slowly through a tall upright tank, and the droplets fall back. If the gas rises too fast it carries them up with it. Joy must choose how wide the tank is.</p>
+  <p data-pid="0916ef">From here on, the <i>carry-over speed</i> is the fastest the gas can rise without lifting the droplets. The fitted rule says it is a constant k times the square root of the gap between the liquid’s and the gas’s densities, over the gas’s density. For a tank with a wire-mesh pad near the top, k is about 0.1 m each second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s separator">
+v = k\sqrt{\tfrac{\rho_L - \rho_V}{\rho_V}} @@ L: liquid, V: gas
+\tfrac{500 - 50}{50} = 9 @@ densities in kg per m³
+v = 0.1 \times \sqrt{9} = 0.3 \text{ m per s} @@ 
+\htmlClass{new}{\text{area} = \tfrac{0.6 \text{ m}^3 \text{ per s}}{0.3 \text{ m per s}} = 2 \text{ m}^2} @@ gas flow over speed
+  </pre>
+  <p data-pid="0ab4e8">Carry-over technique: <b>a droplet separator is sized from the fastest gas speed that leaves droplets behind, a fitted constant times the square root of the density gap over the gas density; the area across is the gas flow over that speed.</b> Turning that area into a width is rung 21’s circle.</p>
+  <p data-pid="2b86b1">Because of the square root, quadrupling the density ratio only doubles the speed. The constant k carries all that the formula leaves out: droplet sizes, the pad, the tank’s height. It is read from tables for each kind of tank, and makers allow a margin below it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·eng2.4.1</span><span class="ph understand">understand</span>How does the carry-over rule size a droplet separator, and what does its fitted constant stand for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9eng25">
+  <h2 class="sthead"><span class="stno">9eng25</span>How Long a Column to Part Two Peaks</h2>
+  <p data-pid="d5cde2">Evita tests a fruit juice for two sugars that are almost alike. She pushes a drop through a long thin tube packed with grains. Each sugar clings to the grains a little and runs on a little, so the two come out at the end at slightly different times, as two bumps on a detector’s trace. The bumps spread as they travel, and they overlap.</p>
+  <p data-pid="16a485">From here on, a column’s <i>sharpness number</i> grows with how narrow it keeps a bump for the time it holds it; its <i>preference</i> is how much longer one sugar is held than the other, as a ratio; and the <i>hold number</i> is how long a sugar is held beyond the time liquid takes to flow through. The rule says how well two bumps are parted.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s column">
+R = \tfrac{\sqrt{N}}{4} \cdot \tfrac{p - 1}{p} \cdot \tfrac{k}{1 + k} @@ N, p, k: sharpness, preference, hold
+\tfrac{\sqrt{10000}}{4} = 25 @@ 
+\tfrac{1.05 - 1}{1.05} \approx 0.048, \ \ \tfrac{4}{5} = 0.8 @@ 
+\htmlClass{new}{R \approx 25 \times 0.048 \times 0.8 \approx 0.95} @@ about 1.5 is clean
+  </pre>
+  <p data-pid="5450fa">Parting technique: <b>how well two peaks are parted is a product of three factors: a quarter of the square root of the sharpness number, the preference less one over the preference, and the hold number over one more than it; the cheapest gain comes from the factor furthest from its best.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: reaching 1.5 by sharpness alone">
+\tfrac{1.5}{0.95} \approx 1.58 @@ the gain needed
+1.58^2 \approx 2.5 @@ sharpness enters by its root
+\htmlClass{new}{10000 \times 2.5 = 25000} @@ a column two and a half times as long
+  </pre>
+  <p data-pid="46195c">The hold factor is already 0.8 of its best of 1, so holding longer barely helps. A different grain that raised the preference from 1.05 to 1.10 would nearly double the middle factor, and that is the change chemists try first.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·eng2.5.1</span><span class="ph understand">understand</span>What three factors does the parting rule multiply, and why does a gain in the column’s sharpness help less than the same gain in preference?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9eng26">
+  <h2 class="sthead"><span class="stno">9eng26</span>Moves to Watch Out For</h2>
+  <p data-pid="d19ec3">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the cricket line works at any temperature}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a fitted rule holds only over the range of its readings (9eng21)
+\text{twice the members, twice the worth}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; pairs grow as about half the square of the members (9eng22)
+\text{every pair in the network is worth the same}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; most pairs never talk, so the count overstates a big network (9eng22)
+\text{the in-between rule needs a fitted constant}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it needs only the three counts of people (9eng23)
+\text{four times the density ratio, four times the speed}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the ratio enters under a square root, so the speed doubles (9eng24)
+\text{twice the column, twice the parting}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the sharpness number enters by its square root (9eng25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·eng2.6.1</span><span class="ph understand">understand</span>Which move above doubles the column to double the parting, and what does the rule say instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·eng2.7.1</span><span class="tagq">do</span>For a separator with a known fitted constant, liquid and gas densities and gas flow, work out the carry-over speed and the area across the tank, and say how the area changes if the gas density doubles.</div>
+  <div class="chq"><span class="chid">9·eng2.7.2</span><span class="tagq">make</span>Make a fitted straight-line rule of your own from readings you take, such as how fast a candle burns down against its width, and state the range over which you would trust it.</div>
+  <div class="chq"><span class="chid">9·eng2.7.3</span><span class="tagq">converse</span>A fitted rule that predicts well between its readings matches them closely. Decide whether a rule that matches its readings closely must predict well between them, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">9·eng2.7.4</span><span class="tagq">edge</span>Say what the in-between rule predicts when no one lives between the two towns, and when the far town is empty, and whether those answers make sense.</div>
+  <div class="chq"><span class="chid">9·eng2.7.5</span><span class="tagq">open</span>People still argue over how fast a network’s real worth grows with its members. Say what you would count, in a real network, to decide between the pairs rule and a gentler one.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09eng.html">← 9·eng · how are fibres spun, rated and finished?</a><a href="r09eng3.html">9·eng3 · how much protection does a mask or hood give? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="57e7e5">A fitted rule is an <b>empirical relationship</b> or <b>rule of thumb</b>. The cricket rule is <b>Dolbear’s law</b>, and the tree cricket is the <b>snowy tree cricket</b>. The pairs rule is <b>Metcalfe’s law</b>, the groups rule <b>Reed’s law</b>, and the gentler count is the <b>n log n</b> estimate. The older travel rule is the <b>gravity model</b>, and the in-between rule is the <b>radiation law for human mobility</b>, or radiation model. The carry-over rule is the <b>Souders-Brown equation</b>, its constant the <b>Souders-Brown constant</b>, and the tank a <b>vapor-liquid separator</b> with a <b>demister pad</b>. Footing 5’s column is <b>chromatography</b>; the sharpness number is the <b>number of theoretical plates</b>, the preference the <b>selectivity</b> or separation factor, the hold number the <b>retention factor</b>, R the <b>resolution</b>, and the rule the <b>Purnell equation</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="19e2ed">Amos Dolbear published “The Cricket as a Thermometer” in 1897; Margarette Brooks had noted the link in 1881. Mott Souders and George Granger Brown published their rule in 1934. John Howard Purnell gave the resolution rule about 1959 to 1960. Robert Metcalfe put the pairs rule forward about 1980, and George Gilder named it in 1993; David Reed gave the groups rule in 1999. Andrew Odlyzko and Benjamin Tilly argued for the gentler count in 2005. Travel rules shaped like gravity go back to Ernst Ravenstein in 1885 and George Zipf in 1946; Filippo Simini, Marta González, Amos Maritan and Albert-László Barabási gave the radiation law in 2012.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

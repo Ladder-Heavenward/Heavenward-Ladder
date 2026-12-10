@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·bio6 · How Does a Plant Run Its Budget?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09bio5.html">← 9·bio5 what can a meter tell you about a nerve?</a><a href="r09bio7.html">next: 9·bio7 how small a difference can you notice? →</a></p>
+  <div class="tags"><span class="tag bio">9·bio6 · biology</span></div>
+  <h1>How Does a Plant Run Its Budget?</h1>
+  <p data-pid="d1e543">How does a plant run its budget? A plant cannot walk to water or food. It spends water to buy carbon, pushes sugar from the leaves that make it to the roots that need it, grows only when its cells are pressed hard enough, and keeps running counts of cold hours and dark hours to know when to flower. This page reads those budgets as flows through resistances in a row (7phys4), lines with a start and a step (9e4), running tallies, and rates over stocks (5j), and it uses 9chem’s gas law for the push of dissolved sugar.</p>
+  <p class="gesture" data-pid="9f8bad">For each flow ask what drives it, a difference of vapour, pressure or sugar, and what resists it; resistances in a row add, and the flow is the drive over the total resistance. For each count ask what is added each day and what quota ends it. For each stock ask how fast it is made, and divide.</p>
+</header>
+
+<section class="class step" data-step="9bio61">
+  <h2 class="sthead"><span class="stno">9bio61</span>Pores and Still Air in a Row</h2>
+  <p data-pid="8f73af">Joy’s bean leaf loses water through tiny pores in its skin and then through a thin layer of still air that clings to the leaf. The water passes the pores, then the still air, one after the other: two resistances in a row, which add (7phys4). From here on, a <i>conductance</i> is the reciprocal of a resistance, how easily the water passes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s leaf, conductances per square metre">
+\tfrac{1}{0.2} + \tfrac{1}{1.0} = 5 + 1 = 6 @@ pore and still air in a row
+\htmlClass{new}{g = \tfrac{1}{6} \approx 0.167} @@ the leaf’s conductance
+  </pre>
+  <p data-pid="24fa4f">Air inside the leaf is saturated with water vapour; the outside air is drier by 0.02 of a mole of water per mole of air. Water lost is conductance times that difference, as current is voltage over resistance (7phys3). The leaf gains 10 micromoles of carbon dioxide a second over the same square metre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: water spent and carbon bought">
+0.167 \times 0.02 \approx 3.3 \text{ mmol water per s} @@ 
+\htmlClass{new}{\tfrac{0.010}{3.3} \approx \tfrac{1}{330}} @@ one carbon for about 330 waters
+  </pre>
+  <p data-pid="8d9b55">Pore technique: <b>add the resistances of pore and still air, take the reciprocal for the leaf’s conductance, and multiply by the vapour difference for the water lost; carbon gained over water lost is the water-use efficiency.</b> A plant short of water closes its pores and raises their resistance; a film sprayed on leaves does the same; wind thins the still air. A whole canopy of leaves side by side adds conductances.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·bio6.1.1</span><span class="ph understand">understand</span>How is a leaf’s water loss found from the resistances of its pores and the still air, and what does carbon gained over water lost measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9bio62">
+  <h2 class="sthead"><span class="stno">9bio62</span>Sugar Pushed Along the Tubes</h2>
+  <p data-pid="ae68d9">Sugar made in Randy’s apple tree’s leaves must reach its roots, 10 metres away, through living tubes. The leaf end loads sugar in, to 0.5 moles a litre; the root end takes it out, leaving 0.2. Water follows the sugar in at the leaf end, and the pressure there rises.</p>
+  <p data-pid="67e94a">Dissolved particles push like a gas: 9chem’s law P = (n/V)RT holds with n/V the sugar’s concentration. So the pressure difference is RT times the concentration difference, with a litre a thousandth of a cubic metre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the push">
+\Delta c = 0.3 \text{ mol per L} = 300 \text{ mol per m}^3 @@ 
+RT \approx 8.31 \times 298 \approx 2480 @@ joules per mole, at 25 degrees
+\htmlClass{new}{\Delta P \approx 2480 \times 300 \approx 7.4 \times 10^5 \text{ Pa}} @@ about seven times the air’s pressure
+  </pre>
+  <p data-pid="dcac50">For speed, use the known rule for flow in a narrow tube, whose proof waits for rung 24: mean speed is the tube’s radius squared times the push, over eight times the sap’s thickness times the length. Take a radius of 10 millionths of a metre and sap 1.5 times as thick as water.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the speed">
+\tfrac{(10^{-5})^2 \times 7.4 \times 10^5}{8 \times 0.0015 \times 10} @@ 
+\approx 6.2 \times 10^{-4} \text{ m per s} @@ 
+\htmlClass{new}{\approx 2.2 \text{ m an hour}} @@ measured: about 1 m an hour
+  </pre>
+  <p data-pid="eaaea9">Push-flow technique: <b>the push along a sugar tube is RT times the sugar difference between its ends, and the speed is the radius squared times the push over eight times thickness times length; a result of the measured size supports the claim that sugar is pushed, and cross walls in the tubes account for the rest of the slowing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·bio6.2.1</span><span class="ph understand">understand</span>How does a difference of sugar between two ends of a tube give a push, and how is the speed it drives checked against a measured one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9bio63">
+  <h2 class="sthead"><span class="stno">9bio63</span>Walls That Yield Above a Threshold</h2>
+  <p data-pid="f921e8">Evita measures the growth of young sunflower stem cells. A cell grows by stretching its wall, pressed from inside by water pressure. Below a threshold pressure the wall does not yield at all; above it, growth is in proportion to the pressure in excess of the threshold. From here on, the wall’s <i>stretchiness</i> is that proportion.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two of Evita’s readings">
+0.5 \text{ MPa}: 2\%,\quad 0.7 \text{ MPa}: 4\% \text{ an hour} @@ measured
+\tfrac{4 - 2}{0.7 - 0.5} = 10 @@ stretchiness, % an hour per MPa
+\htmlClass{new}{0.5 - \tfrac{2}{10} = 0.3 \text{ MPa}} @@ the threshold: growth 0
+  </pre>
+  <p data-pid="1c8292">The growth law is a definition by cases (7e8): zero up to the threshold, then a line (9e4) with the stretchiness as its step.</p>
+<div class="eqline c6" data-tex="\text{growth} = \begin{cases} 0 &amp; P \le Y \\ \phi\,(P - Y) &amp; P \gt Y \end{cases}"></div>
+  <p data-pid="734def">Growth technique: <b>growth rate is the stretchiness times the pressure above the threshold, and zero below it; two readings above the threshold give the step and the threshold.</b> A growth hormone makes cells pump acid into their walls, which loosens them: stretchiness doubles to 20, and at 0.6 MPa growth goes from 3% to 6% an hour with the pressure unchanged.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·bio6.3.1</span><span class="ph understand">understand</span>How do two growth readings give a wall’s stretchiness and its threshold, and how can growth speed up with no change in pressure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9bio64">
+  <h2 class="sthead"><span class="stno">9bio64</span>Respiration in Two Parts</h2>
+  <p data-pid="443e88">Claire grows young plants of one kind at two speeds, by giving them more or less light. Each day each plant burns some of its sugar to stay alive and some to build new tissue. She measures, per gram of plant, both the growth and the sugar burned.</p>
+  <pre class="lines" data-k="ember" data-label="this page: per gram of plant, each day">
+\text{growth } 0.1:\ \text{burned } 0.05 @@ slow plants
+\text{growth } 0.2:\ \text{burned } 0.075 @@ fast plants
+  </pre>
+  <p data-pid="e53299">If burning is a cost for each gram grown plus a cost for each gram kept alive, burned per gram is a line in growth per gram (9e4): its step is the building cost and its start the upkeep.</p>
+  <pre class="lines" data-k="ember" data-label="this page: step and start">
+\tfrac{0.075 - 0.05}{0.2 - 0.1} = 0.25 @@ building: a quarter gram per gram grown
+\htmlClass{new}{0.05 - 0.25 \times 0.1 = 0.025} @@ upkeep: per gram each day
+  </pre>
+  <p data-pid="d355e6">Two-part technique: <b>split a plant’s burning into a part in proportion to growth and a part in proportion to mass; divided by mass, it is a line in growth per gram whose step is the building cost and whose start is the upkeep.</b> A plant that stops growing still pays the upkeep.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·bio6.4.1</span><span class="ph understand">understand</span>How are a plant’s building cost and upkeep found from plants growing at two speeds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9bio65">
+  <h2 class="sthead"><span class="stno">9bio65</span>Roots Against Shoots, and Nitrogen Pulled Back</h2>
+  <p data-pid="842482">Jean’s oak seedling needs nitrogen in a fixed ratio to the carbon it builds. Roots take up nitrogen; shoots fix carbon. For the budget to balance, root mass times uptake per gram of root must match shoot mass times fixing per gram of shoot, times the nitrogen needed per carbon.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the balance, solved for roots over shoots">
+\tfrac{\text{root}}{\text{shoot}} = \tfrac{\text{fixing per g} \times \text{need}}{\text{uptake per g}} @@ 5j3
+\text{uptake halved} \Rightarrow \text{ratio doubled} @@ poor soil: more roots
+\htmlClass{new}{\text{fixing halved} \Rightarrow \text{ratio halved}} @@ shade: more shoot
+  </pre>
+  <p data-pid="887de7">Before its leaves fall, the oak pulls nitrogen back. A green leaf of 1 gram is 2% nitrogen; fallen, it weighs 0.8 grams and is 1% nitrogen. Compare amounts, not percents, since the leaf lost mass too.</p>
+  <pre class="lines" data-k="ember" data-label="this page: nitrogen in one leaf">
+1 \times 2\% = 20 \text{ mg},\ \ 0.8 \times 1\% = 8 \text{ mg} @@ 
+\htmlClass{new}{\tfrac{20 - 8}{20} = 60\%} @@ pulled back; not 50%
+  </pre>
+  <p data-pid="f93aba">Nitrogen technique: <b>balance the nitrogen roots take up against the nitrogen shoots’ growth needs, so roots over shoots rises as uptake per gram falls and falls as fixing per gram falls; the share pulled back from a leaf is computed on amounts, mass times percent, before and after.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·bio6.5.1</span><span class="ph understand">understand</span>How does balancing nitrogen taken up against nitrogen needed predict roots over shoots, and why is the nitrogen pulled back from a leaf computed on amounts and not percents?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9bio66">
+  <h2 class="sthead"><span class="stno">9bio66</span>Counting Cold Hours</h2>
+  <p data-pid="b923ab">Sarah’s apple tree will not open its buds in spring until it has had enough cold. Her variety needs about 800 hours between 0 and 7 degrees. She keeps a running tally: each week, add the hours spent in that band.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>week</th><th>hours in the band</th><th>running tally</th></tr>
+    <tr><th>1 to 4</th><td>30 a week</td><td>120</td></tr>
+    <tr><th>5 to 8</th><td>70 a week</td><td>400</td></tr>
+    <tr><th>9 to 12</th><td>80 a week</td><td>720</td></tr>
+    <tr><th>13</th><td>90</td><td>810: quota met</td></tr>
+  </table></div>
+  <p data-pid="ba88f3">Some growers weight the hours: an hour in the best band counts 1, cooler or slightly warmer hours count a half, and warm hours count below 0 and undo some of the tally. The tally is then a signed sum, Σ as in 4k, of weights over hours.</p>
+<div class="eqline c6" data-tex="\text{tally} = \textstyle\sum_{\text{hours}} w(\text{temperature})"></div>
+  <p data-pid="49aebb">Cold-count technique: <b>keep a running tally of hours, plain or weighted by temperature, and the plant acts when the tally first reaches its quota.</b> Winter wheat sown in autumn keeps the same kind of count, in weeks of cold, before it can flower.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·bio6.6.1</span><span class="ph understand">understand</span>How does a running tally of cold hours decide when a bud opens, and what changes when the hours are weighted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9bio67">
+  <h2 class="sthead"><span class="stno">9bio67</span>Timing the Night</h2>
+  <p data-pid="479116">Claire’s chrysanthemums flower only when nights are long. Is the plant timing the day or the night? She runs trials that change one thing at a time.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>trial</th><th>day</th><th>night</th><th>flowers?</th></tr>
+    <tr><th>long nights</th><td>short</td><td>long</td><td>yes</td></tr>
+    <tr><th>short nights</th><td>long</td><td>short</td><td>no</td></tr>
+    <tr><th>long night, lit briefly at its middle</th><td>short</td><td>two short halves</td><td>no</td></tr>
+    <tr><th>short night, day darkened briefly at its middle</th><td>two long halves</td><td>short</td><td>no</td></tr>
+  </table></div>
+  <p data-pid="8b0374">Breaking the night stops flowering; breaking the day changes nothing. So the plant times the unbroken dark. A brief red light at night breaks it; a brief far-red light just after cancels the red; whichever comes last wins.</p>
+  <p data-pid="afb7f8">Night technique: <b>to find which part of a cycle a plant times, interrupt each part briefly in turn, and the part whose interruption changes the answer is the one being timed.</b> The light is read by a pigment with two forms: red turns it into its active form, far-red turns it back. More red for each far-red leaves more pigment active. Under other leaves, where far-red outweighs red, little is active, and a plant stretches toward the light; in darkness it grows pale and spindly. How the active share follows the ratio is a two-way balance that waits for rung 17.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·bio6.7.1</span><span class="ph understand">understand</span>How do brief interruptions show which part of a cycle a plant times, and how does the ratio of red to far-red light tell a plant it is shaded?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9bio68">
+  <h2 class="sthead"><span class="stno">9bio68</span>Shares of Sand, Silt and Clay</h2>
+  <p data-pid="c41140">Terry shakes a jar of garden soil with water and lets it stand. Sand settles within a minute, silt within hours, clay over days. The layers stand 4, 3 and 1 centimetres deep.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s shares">
+\tfrac{4}{8} = 50\%,\ \ \tfrac{3}{8} = 37.5\%,\ \ \tfrac{1}{8} = 12.5\% @@ sand, silt, clay
+\htmlClass{new}{50 + 37.5 + 12.5 = 100} @@ two shares fix the third
+  </pre>
+  <p data-pid="527e2e">Because the three add to 100, any two fix a point in a plane (9e1). A triangle draws all three on equal terms, one along each side, and its regions are the classes. Each class is a set of inequalities (8g).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>class</th><th>clay</th><th>silt</th><th>sand</th></tr>
+    <tr><th>loam</th><td>7 to under 27</td><td>28 to under 50</td><td>at most 52</td></tr>
+    <tr><th>clay</th><td>40 or more</td><td>under 40</td><td>at most 45</td></tr>
+    <tr><th>silt loam</th><td>12 to under 27</td><td>50 or more</td><td></td></tr>
+  </table></div>
+  <p data-pid="3ca0f3">Texture technique: <b>turn settled layers into shares that add to 100, place the soil by two of them, and read the class as the region whose inequalities all three shares meet.</b> Terry’s soil, at 12.5, 37.5 and 50, meets every loam inequality. Clay holds plant food on its surfaces and holds water; sand drains and holds little.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·bio6.8.1</span><span class="ph understand">understand</span>How is a soil’s class read from its three shares, and why do two of the shares fix the third?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9bio69">
+  <h2 class="sthead"><span class="stno">9bio69</span>Stock Against Production</h2>
+  <p data-pid="6815ee">In the open sea, Mike samples the floating algae and the tiny animals that graze them. On one square metre, the algae weigh 5 grams and make 500 grams of new algae a year; the grazers weigh 20 grams and make 100. These are round numbers of the right size.</p>
+  <pre class="lines" data-k="ember" data-label="this page: production over stock">
+\tfrac{500}{5} = 100 \text{ a year} @@ algae: every 3.65 days
+\tfrac{100}{20} = 5 \text{ a year} @@ grazers: about every 73 days
+\htmlClass{new}{\tfrac{1500}{30\,000} = 0.05 \text{ a year}} @@ a forest: every 20 years
+  </pre>
+  <p data-pid="561b65">From here on, a <i>turnover</i> is production over stock: how many times a year the stock is made anew. Stock over production is the reciprocal, how long a gram stays.</p>
+  <p data-pid="785a8c">Turnover technique: <b>divide yearly production by the stock present for turnovers a year, and the stock by the production for how long a gram stays; a stock that turns over fast can feed a larger stock that turns over slowly.</b> So the sea’s pyramid of stock stands upside down, 5 grams of algae under 20 of grazers, while its pyramid of production, 500 under 100, stands upright, as 9h5’s food web says it must.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·bio6.9.1</span><span class="ph understand">understand</span>What do production over stock and its reciprocal measure, and how can a small stock feed a larger one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9bio610">
+  <h2 class="sthead"><span class="stno">9bio610</span>Moves to Watch Out For</h2>
+  <p data-pid="9cb540">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+g = 0.2 + 1.0\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; pore and still air are in a row: their resistances add, not their conductances (9bio61)
+\text{growth in proportion to pressure}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the pressure above the threshold counts (9bio63)
+\text{pulled back} = 1 - \tfrac{1\%}{2\%}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the leaf lost mass: compare amounts, mass times percent (9bio65)
+\text{more grazer stock, so more energy up top}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; stock is not production; the algae turn over far faster (9bio69)
+\text{a long-night plant times the day}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; breaking the night changes the answer and breaking the day does not (9bio67)
+\text{the class from the sand share alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a class is a set of inequalities on the shares together (9bio68)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·bio6.10.1</span><span class="ph understand">understand</span>Which move above adds two conductances that stand in a row, and what should be added instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·bio6.11.1</span><span class="tagq">do</span>Given a soil’s settled layers, find its three shares and read its class from the inequalities of the class it meets.</div>
+  <div class="chq"><span class="chid">9·bio6.11.2</span><span class="tagq">make</span>Make up two growth readings of a cell above its threshold, and find its stretchiness and its threshold from them.</div>
+  <div class="chq"><span class="chid">9·bio6.11.3</span><span class="tagq">converse</span>In a row, resistances add. Decide whether a leaf whose water loss halves in the same air must have had its pores’ resistance doubled, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">9·bio6.11.4</span><span class="tagq">edge</span>Say what the growth law gives when the pressure falls below the threshold, and why the law gives no shrinking.</div>
+  <div class="chq"><span class="chid">9·bio6.11.5</span><span class="tagq">open</span>Say what you would measure to decide whether a tree’s cold count is better kept in plain hours in a band or in hours weighted by temperature.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09bio5.html">← 9·bio5 · what can a meter tell you about a nerve?</a><a href="r09bio7.html">9·bio7 · how small a difference can you notice? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="058f27">The pore’s conductance is <b>stomatal conductance</b>, the still air the <b>boundary layer</b>, the whole stand’s <b>canopy conductance</b>; water lost is <b>transpiration</b>, carbon over water the <b>water-use efficiency</b>, and the sprayed film an <b>antitranspirant</b>, all part of <b>plant stress measurement</b> under <b>moisture stress</b>. The sugar push is the <b>pressure flow hypothesis</b>, with <b>phloem loading</b> into <b>sieve tube elements</b> joined by <b>sieve plates</b>; the push of dissolved particles is <b>osmotic pressure</b> by the <b>van ’t Hoff equation</b>, and the tube rule is the <b>Hagen-Poiseuille equation</b>. The growth law is the <b>Lockhart equation</b>, with <b>extensibility</b>, <b>turgor pressure</b> and <b>yield threshold</b>; the acid loosening is <b>acid growth</b>. The two-part burning is <b>growth respiration</b> and <b>maintenance respiration</b>; the root balance is <b>functional equilibrium</b> in <b>biomass allocation</b>, and nitrogen pulled back is <b>nutrient resorption</b>. The cold count is the <b>chilling requirement</b> in <b>chill hours</b>, weighted as <b>chill units</b>; the wheat’s count is <b>vernalization</b>. Flowering by night length is <b>photoperiodism</b> in a <b>short-day plant</b>, the interruption a <b>night break</b>, the pigment <b>phytochrome</b>, and stretching in shade <b>shade avoidance</b>; growing pale in the dark is <b>etiolation</b>, and leaves folding at night <b>nyctinasty</b>. The triangle is the <b>soil texture triangle</b> of <b>soil texture</b>. Stock is <b>standing crop</b> or biomass, production over stock the <b>production to biomass ratio</b>, its reciprocal the <b>residence time</b>, and the upside-down stock pyramid an inverted <b>ecological pyramid</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4ae862">James Lockhart wrote the growth law in 1965, and the acid-growth idea came from Achim Hager, David Rayle and Robert Cleland around 1970. Ernst Münch proposed pressure flow in 1930; Jacobus van ’t Hoff gave the osmotic law in 1887; Gotthilf Hagen and Jean Poiseuille found the tube rule around 1840. Keith McCree split respiration in two in 1970, and Rienk Brouwer described the root and shoot balance in 1963. Wightman Garner and Harry Allard discovered photoperiodism in 1920; Karl Hamner and James Bonner showed the night is timed in 1938; Harry Borthwick and Sterling Hendricks found the red and far-red switch in 1952. J. H. Weinberger counted chill hours in 1950, and E. A. Richardson and colleagues weighted them in 1974.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

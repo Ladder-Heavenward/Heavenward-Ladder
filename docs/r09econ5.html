@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·econ5 · What Do Traders Read Into a Price Chart?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09econ4.html">← 9·econ4 what does an option pay when it expires?</a><a href="r09econ6.html">next: 9·econ6 who should make what when two countries trade? →</a></p>
+  <div class="tags"><span class="tag econ">9·econ5 · economics</span></div>
+  <h1>What Do Traders Read Into a Price Chart?</h1>
+  <p data-pid="c1fa4b">What do traders read into a price chart? A share changes hands thousands of times a day, and a chart keeps only a few numbers from each day: the first price, the last, the highest and the lowest, and how many shares traded. From those few numbers traders build running sums, averages, scores between two walls and lines drawn a set fraction of the way back. This page draws the charts by their rules, builds the averages as 9h’s step-by-step functions and cancels their lag on a steady rise, turns a run of prices into a bounded score, keeps running totals signed by each day’s move, counts the whole market, trails a stop behind a price, and then turns to the rules economists use on jobs, surveys and output: a moving average against a threshold, a share up against a share down, and peaks and troughs dated by rule. Each signal is a function of the data, so each can be stated exactly and its past calls counted.</p>
+  <p class="gesture" data-pid="864541">Write every signal as a function: which numbers go in, what arithmetic is done, what comes out. A running total is 9h’s step that adds; an average that forgets slowly is a step that moves a fixed share of the way to the new value. Then ask of every signal: how often was it right when it fired, against how often the thing it calls happens anyway?</p>
+</header>
+
+<section class="class step" data-step="9econ51">
+  <h2 class="sthead"><span class="stno">9econ51</span>Four Prices a Day, Drawn as a Candle</h2>
+  <p data-pid="e23491">Terry follows the shares of a bakery chain. On Monday the first trade was at 50, the dearest at 54, the cheapest at 49, and the last at 53. A whole day of trading is kept as those four numbers.</p>
+  <p data-pid="9a362b">From here on, a day’s <i>four prices</i> are its open, high, low and close. A <i>candle</i> draws them on 9e’s plane, with the day along the bottom and price up the side: a thick body from open to close, left hollow when the close is above the open and filled when it is below, and a thin wick from the low to the high.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Monday’s candle">
+\text{body: } 50 \to 53 @@ hollow: the close is higher
+\text{wick: } 49 \text{ to } 54 @@ the day’s whole range
+\htmlClass{new}{\text{range} = 54 - 49 = 5} @@ high less low (4stat2)
+  </pre>
+  <p data-pid="163177">Candle technique: <b>keep each period as its four prices and draw the body from open to close, marked by which is higher, with the wick from low to high; a smoothed candle instead closes at the mean of the four prices, opens at the midpoint of the last smoothed candle’s body, and stretches its wick to cover both.</b> The plain bar draws the same four numbers as a line from low to high with a tick left for the open and right for the close.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a smoothed candle">
+\text{last body: } 50 \text{ to } 51 @@ the smoothed open and close
+\text{today: } 52,\ 55,\ 51,\ 54 @@ open, high, low, close
+\text{close: } \tfrac{52 + 55 + 51 + 54}{4} = 53 @@ the mean (5stat1)
+\htmlClass{new}{\text{open: } \tfrac{50 + 51}{2} = 50.5} @@ wick 50.5 to 55
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ5.1.1</span><span class="ph understand">understand</span>What four prices does a candle keep for each period, and how does a smoothed candle find its open and close?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ52">
+  <h2 class="sthead"><span class="stno">9econ52</span>Charts That Ignore the Clock</h2>
+  <p data-pid="e1660e">Terry’s closes over six days are 50, 51, 52.5, 53, 49.5 and 48. A candle chart gives every day the same width. Some traders throw the days away and draw a new mark only when the price has moved far enough.</p>
+  <p data-pid="e5dda7">From here on, a <i>brick chart</i> uses a fixed brick size, here 2. A new brick is laid upward when the close reaches the top of the last brick plus the size, and downward when it reaches the bottom of the last brick less the size. Days that move less add nothing.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>close</th><th>50</th><th>51</th><th>52.5</th><th>53</th><th>49.5</th><th>48</th></tr>
+    <tr><th>brick laid</th><td>start</td><td>none</td><td>up, 50 to 52</td><td>none</td><td>none</td><td>down, 50 to 48</td></tr>
+  </table></div>
+  <p data-pid="caf4ab">Time-free technique: <b>draw a new mark only when the price has moved by a set amount, or past a set level, from the last mark; the time axis drops out, and swings smaller than the set amount vanish.</b> A <i>turning line</i> runs up while the price rises and turns down only when it falls by the set amount, thickening whenever it climbs past its last peak and thinning whenever it drops below its last trough. A <i>break chart</i> adds a line each time a close passes the end of the last line, and reverses only when a close passes the far end of the last three.</p>
+  <p data-pid="079fc7">The choice of size is the whole chart. A small brick keeps the noise; a large one hides real turns. Two traders with different sizes see different charts of the same days.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ5.2.1</span><span class="ph understand">understand</span>When does a time-free chart add a new mark, and what does the choice of its set amount decide?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ53">
+  <h2 class="sthead"><span class="stno">9econ53</span>Levels Drawn From the Last Range</h2>
+  <p data-pid="7b6144">Yesterday Terry’s share had a high of 54, a low of 48 and a close of 51. Before trading opens, many traders draw the same few lines across today’s chart from those three numbers.</p>
+  <p data-pid="ab7730">From here on, the <i>pivot</i> is the mean of yesterday’s high, low and close. The first line above it is twice the pivot less the low, the first line below is twice the pivot less the high, and the second lines sit a whole range above and below the pivot.</p>
+  <pre class="lines" data-k="ember" data-label="this page: today’s levels">
+P = \tfrac{54 + 48 + 51}{3} = 51 @@ the pivot
+2P - L = 54,\quad 2P - H = 48 @@ first lines
+\htmlClass{new}{P \pm (H - L) = 57,\ 45} @@ second lines
+  </pre>
+  <p data-pid="79982a">After a rise from 40 to 60, traders also draw <i>pull-back lines</i> a fixed fraction of the rise below the top: a half, and the two fractions from 8f’s square root of 5. The larger is (√5 − 1)/2, about 0.618, and the smaller is its square, about 0.382.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pull-back lines, rise of 20">
+60 - 0.382 \times 20 \approx 52.4 @@ 
+60 - 0.5 \times 20 = 50 @@ 
+\htmlClass{new}{60 - 0.618 \times 20 \approx 47.6} @@ 
+  </pre>
+  <p data-pid="a3f786">Level technique: <b>a level is a fixed combination of the last period’s high, low and close, or a fixed fraction of the last swing, or the midpoint of the highest high and lowest low over a set number of past periods; it marks a price that many traders agree to watch, and nothing in the arithmetic makes the price stop there.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ5.3.1</span><span class="ph understand">understand</span>How are the pivot and its lines built from the last period, and what does a level promise about the price?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ54">
+  <h2 class="sthead"><span class="stno">9econ54</span>Averages That Lag, and Cancelling the Lag</h2>
+  <p data-pid="28aad3">Jean watches a share whose close rises by exactly 1 a day: 10, 11, 12, 13, 14. She smooths it with an average that forgets slowly: each day it moves half the way from where it was to the new close.</p>
+  <p data-pid="1d81a8">From here on, an <i>easing average</i> with share a is the function of 9h with E(n + 1) = E(n) + a(x(n + 1) − E(n)): each day it moves a share a of the gap to the new value. Its <i>lag</i> is how far it sits behind the series.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a = 1/2 on a steady rise">
+E: 10,\ 10.5,\ 11.25,\ 12.125,\ 13.06 @@ 
+\text{lag: } 0,\ 0.5,\ 0.75,\ 0.875,\ 0.94 @@ settling at 1
+d = a(d + L) @@ a steady lag L, rise d per day
+\htmlClass{new}{L = d\,\tfrac{1 - a}{a}} @@ here d = 1, a = 1/2: L = 1
+  </pre>
+  <p data-pid="ea5d2b">Ease the eased series again, E(E), and it lags E by the same L, so it lags the series by 2L. Twice E less E(E) then lags by 2L − 2L, nothing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cancelling the lag on a ramp">
+E = x - L,\quad E(E) = x - 2L @@ 
+2E - E(E) = 2x - 2L - x + 2L @@ 
+\htmlClass{new}{2E - E(E) = x} @@ no lag
+  </pre>
+  <p data-pid="06326d">Lag technique: <b>on a steady ramp an easing average with share a lags by (1 − a)/a of a day’s rise, and each further easing adds the same lag again; so 2E − E(E), and likewise 3E − 3E(E) + E(E(E)), has no lag on a ramp, at the cost of overshooting when the ramp turns.</b> Other fixes ease the series plus its own change over a set number of days, or draw a band a fixed percent above and below an average; the day-on-day percent change of E(E(E)) is a slow, smooth measure of momentum.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ5.4.1</span><span class="ph understand">understand</span>How far does an easing average lag on a steady ramp, and how does combining it with an easing of itself cancel that lag?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ55">
+  <h2 class="sthead"><span class="stno">9econ55</span>A Score Between Two Walls</h2>
+  <p data-pid="b6343a">Claire looks at six days of moves in a share: up 2, down 1, up 1, down 1, up 3, down 1. She wants one number that says whether the rises have outweighed the falls, on a scale that cannot run off.</p>
+  <p data-pid="441443">From here on, the <i>strength score</i> of a run of moves is 100 times the gains over the gains plus the losses, each summed (or averaged) over the run. It is 100 when every move was up and 0 when every move was down.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s six days">
+\text{gains: } 2 + 1 + 3 = 6 @@ 
+\text{losses: } 1 + 1 + 1 = 3 @@ each loss as a size
+100 \times \tfrac{6}{6 + 3} \approx 66.7 @@ 
+\htmlClass{new}{100 - \tfrac{100}{1 + 6/3} \approx 66.7} @@ the same, the usual form
+  </pre>
+  <p data-pid="23a3e3">Walled-score technique: <b>turn a run of prices into a score that cannot leave a fixed range, by dividing one part of the run by a whole that contains it; a reading near one wall is called high and near the other low.</b> The range score puts the close inside the run’s highest high and lowest low; the typical-price score divides the gap between a price and its average by the mean distance from that average (8stat).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>score</th><th>part</th><th>whole</th></tr>
+    <tr><th>strength</th><td>gains</td><td>gains plus losses</td></tr>
+    <tr><th>range</th><td>highest high less close</td><td>highest high less lowest low</td></tr>
+    <tr><th>eased strength</th><td>eased change</td><td>eased size of change</td></tr>
+  </table></div>
+  <p data-pid="8edb5c">A call of “too high” is a rule, so its record can be counted: of all the days it fired, what share were followed by a fall, against the share of all days followed by a fall? 6stat41’s exact chances say whether a gap could be luck; rung 30 carries the full test.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ5.5.1</span><span class="ph understand">understand</span>Why can a score built as a part over a whole that contains it never leave its range, and how is a high reading tested against chance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ56">
+  <h2 class="sthead"><span class="stno">9econ56</span>Running Totals Signed by the Day’s Move</h2>
+  <p data-pid="446250">Mike watches the volume of a share as well as its close. Over five days the close goes 20, 21, 20.5, 22, 22, and the volumes on the last four days are 1,500, 800, 2,000 and 900 shares.</p>
+  <p data-pid="803655">From here on, the <i>signed volume total</i> is a running total, 9h’s step that adds: each day it adds the day’s volume if the close rose, takes it away if the close fell, and leaves it if the close held.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s signed total, from 0">
++1500 \to 1500 @@ close up
+-800 \to 700 @@ close down
++2000 \to 2700 @@ close up
+\htmlClass{new}{+0 \to 2700} @@ close held
+  </pre>
+  <p data-pid="20ab3d">Signed-total technique: <b>keep a running total whose step is the day’s volume, signed by the direction of the day’s move or scaled by where the close sits in the day’s range or by the size of the move; compare its trend with the price’s trend, and read a disagreement as the signal.</b> A total that climbs while the price stalls says buyers are trading more shares on the up days.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>total</th><th>each day adds</th></tr>
+    <tr><th>signed volume</th><td>volume, signed by the move</td></tr>
+    <tr><th>close-in-range</th><td>volume times (close less low, less high less close) over the range</td></tr>
+    <tr><th>push</th><td>change in close times volume</td></tr>
+    <tr><th>quiet days</th><td>percent change, only on days volume fell</td></tr>
+  </table></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ5.6.1</span><span class="ph understand">understand</span>What does a signed volume total add each day, and what is read from comparing its trend with the price’s?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ57">
+  <h2 class="sthead"><span class="stno">9econ57</span>Counting the Whole Market</h2>
+  <p data-pid="cc8362">Evita counts an exchange of 2,000 shares at the end of a day: 1,200 rose, 700 fell and 100 held. The rising shares traded 600 million in all and the falling ones 400 million.</p>
+  <p data-pid="58d668">From here on, the <i>net rise</i> of a day is the count of rising shares less the count of falling shares. Its running total is the <i>rise line</i>; the gap between a fast and a slow easing average of the net rise is the <i>breadth swing</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s day">
+1200 - 700 = 500 @@ net rise
+\tfrac{1200}{700} \div \tfrac{600}{400} \approx 1.71 \div 1.5 @@ counts over volumes
+\htmlClass{new}{\approx 1.14} @@ above 1: falling shares traded heavier
+  </pre>
+  <p data-pid="0cd177">Breadth technique: <b>count rising against falling members of a market each period, keep the running total of the difference, and take the gap between two easing averages of it; or divide the ratio of the counts by the ratio of their volumes, where 1 means volume is shared like the counts.</b> A monthly cousin adds two rates of change of an index and averages the sum with weights that fall back in time.</p>
+  <p data-pid="1b82fd">A market index can rise on a few large shares while most shares fall. The rise line falling under a rising index is the disagreement breadth is built to show; whether it beats chance is counted as in footing 5.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ5.7.1</span><span class="ph understand">understand</span>How is a rise line built from counts of rising and falling members, and what is it meant to show beside a market index?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ58">
+  <h2 class="sthead"><span class="stno">9econ58</span>A Stop That Trails the Price</h2>
+  <p data-pid="ebc299">Randy holds a share and wants a selling line, a stop, that follows the price up but never falls. Today the stop is at 40 and the highest price since he bought is 50.</p>
+  <p data-pid="3487a7">From here on, the <i>trailing stop</i> moves each day a share f of the gap from the stop to the highest price so far. The share starts at 0.02 and grows by 0.02 each day a new high is set, up to 0.2. When the price falls through the stop, the stop jumps to the highest price and trails from above.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two days of Randy’s stop">
+40 + 0.02(50 - 40) = 40.2 @@ no new high
+\text{new high } 52:\ f = 0.04 @@ 
+\htmlClass{new}{40.2 + 0.04(52 - 40.2) \approx 40.67} @@ 
+  </pre>
+  <p data-pid="55aad3">Trailing-stop technique: <b>move the stop each period a growing share of the gap to the most extreme price of the move, so it closes in faster the longer the move runs; when the price crosses it, switch sides.</b> It is 9h’s step with a switch: the rule is the same each day, and the side it trails from changes when the price crosses.</p>
+  <p data-pid="5dcc04">To rate how strong a trend is, ease each day’s up-move (high above yesterday’s high) and down-move (low below yesterday’s low). The size of their difference over their sum, 8h’s bars over a whole, times 100, is near 100 when one side owns every day and near 0 when they balance; with eased up-move 3 and down-move 1 it is 100 × 2/4 = 50.</p>
+<div class="eqline c6" data-tex="100 \times \tfrac{|\,\text{up} - \text{down}\,|}{\text{up} + \text{down}}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ5.8.1</span><span class="ph understand">understand</span>How does a trailing stop move each period, and what does the strength of trend compare?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ59">
+  <h2 class="sthead"><span class="stno">9econ59</span>A Rule With a Threshold</h2>
+  <p data-pid="555585">Sarah reads the monthly jobless rate. Over the last year the lowest average of three months in a row was 3.6%. The last three months read 4.0, 4.2 and 4.1.</p>
+  <p data-pid="242c84">From here on, a <i>threshold rule</i> builds one number from published figures and flags when it crosses a line fixed in advance. The jobless rule: flag a downturn when the average of the last three months is half a point or more above its lowest value over the year before.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the jobless rule">
+\tfrac{4.0 + 4.2 + 4.1}{3} = 4.1 @@ last three months
+4.1 - 3.6 = 0.5 @@ above the year’s low
+\htmlClass{new}{0.5 \ge 0.5} @@ the rule flags
+  </pre>
+  <p data-pid="072da8">Threshold technique: <b>build one number from published series by an average, a sum, a gap or a ratio, and flag when it crosses a line fixed in advance; because the rule is exact, its past calls, hits and false alarms alike, can be counted.</b> The discomfort sum adds price rises to the jobless rate; the rate gap takes the short-term interest rate from the long-term one and flags when it goes below zero; the lending gap takes a safe short rate from the rate banks charge one another; the market-to-output ratio divides the value of all listed shares by a year’s output.</p>
+  <p data-pid="b0b6af">Each line was chosen by looking back at the record. A rule fitted to the past always looks good on the past, so the honest test is its calls after it was fixed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ5.9.1</span><span class="ph understand">understand</span>What makes a threshold rule exact, and why is its record before the line was fixed a weak test of it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ510">
+  <h2 class="sthead"><span class="stno">9econ510</span>Asking Many Firms One Question</h2>
+  <p data-pid="db5fe4">Each month Evita asks 50 factory buyers whether their new orders are higher, the same or lower than last month. This month 20 say higher, 20 the same and 10 lower.</p>
+  <p data-pid="6cc663">From here on, the <i>spread index</i> is the percent saying higher plus half the percent saying the same. It is 50 when as many say higher as lower. The <i>balance</i> is the percent higher less the percent lower, and is 0 at the same point.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s month">
+40\% + \tfrac{1}{2} \times 40\% = 60 @@ spread index
+\htmlClass{new}{40\% - 20\% = 20} @@ balance
+  </pre>
+  <p data-pid="e3b650">Survey-index technique: <b>turn answers of higher, same and lower into one number by the percent higher plus half the percent same, or the percent higher less the percent lower; it counts how widely a change is felt, not how big it is.</b> Several such series are joined into one leading index by turning each into a standard score (8stat6) and adding them.</p>
+  <p data-pid="9bfece">A firm’s own version divides orders taken in a month by goods shipped. Above 1, orders are outrunning what is shipped and work is piling up; below 1 the pile is shrinking.</p>
+<div class="eqline c6" data-tex="\tfrac{\text{orders taken}}{\text{goods shipped}} &gt; 1"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ5.10.1</span><span class="ph understand">understand</span>How does a spread index turn three kinds of answer into one number, and why does it measure how wide a change is rather than how big?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ511">
+  <h2 class="sthead"><span class="stno">9econ511</span>Dating the Peaks and Troughs</h2>
+  <p data-pid="21cf02">Joy has a smoothed monthly series of a country’s output and wants to mark where each boom ended and each slump bottomed out, by a rule anyone could repeat.</p>
+  <p data-pid="ba856d">From here on, a <i>candidate peak</i> is a month higher than every month within five on either side, and a <i>candidate trough</i> is one lower than all of them.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>rule</th><th>what it removes</th></tr>
+    <tr><th>peaks and troughs alternate</th><td>of two peaks in a row, keep the higher; of two troughs, the lower</td></tr>
+    <tr><th>each rise or fall lasts at least six months</th><td>short wiggles</td></tr>
+    <tr><th>each full cycle lasts at least fifteen months</th><td>cycles too quick to count</td></tr>
+  </table></div>
+  <p data-pid="6d9cf6">Turning-point technique: <b>smooth the series, mark each value that is the greatest or least within a window around it, then enforce the rules in turn: peaks and troughs alternate, every phase is at least a set length, and every cycle at least a longer set length.</b> Each rule is a test on the list, applied like 4l’s recipe until nothing changes.</p>
+  <p data-pid="eb70ca">The window and the least lengths are choices, and different choices date different turns. The rule makes the dating repeatable, not right.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ5.11.1</span><span class="ph understand">understand</span>What rules turn candidate peaks and troughs into a dating of turns, and what does making the dating repeatable not guarantee?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ512">
+  <h2 class="sthead"><span class="stno">9econ512</span>Moves to Watch Out For</h2>
+  <p data-pid="a6d9f4">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{strength score high} \Rightarrow \text{a fall is coming}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the score says only that gains outweighed losses; count its calls against all days (9econ55)
+2E - E(E) \text{ has no lag on any series}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it cancels lag on a steady ramp and overshoots when the ramp turns (9econ54)
+\text{signed total: add every day’s volume}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a falling day’s volume is taken away, and a flat day adds nothing (9econ56)
+\text{a brick for every day}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a brick is laid only when the close moves the brick size (9econ52)
+\text{spread index} = \text{percent higher}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; add half the percent who say the same (9econ510)
+\text{fitted to the past, so it works}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a line chosen by looking back always fits the past; test the calls made after (9econ59)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ5.12.1</span><span class="ph understand">understand</span>Which move above reads a walled score as a forecast, and what count would test it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·econ5.13.1</span><span class="tagq">do</span>Take a steady ramp and an easing average with a share of your choosing. Work out its lag, and check by stepping it day by day until the lag settles.</div>
+  <div class="chq"><span class="chid">9·econ5.13.2</span><span class="tagq">make</span>Make up a run of closes and volumes where the signed volume total rises while the price falls, and say what story the two together tell.</div>
+  <div class="chq"><span class="chid">9·econ5.13.3</span><span class="tagq">converse</span>A walled score near its top wall follows a run of mostly gains. Decide whether a run of mostly gains must give a score near the top wall, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">9·econ5.13.4</span><span class="tagq">edge</span>Say what the strength score does on a run where the price never moves, and what a careful rule should report then.</div>
+  <div class="chq"><span class="chid">9·econ5.13.5</span><span class="tagq">open</span>Traders keep reading levels and walled scores though their calls are hard to tell from chance. Say what record you would gather to decide whether a level gets its power only from so many traders watching it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09econ4.html">← 9·econ4 · what does an option pay when it expires?</a><a href="r09econ6.html">9·econ6 · who should make what when two countries trade? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c372bc">The four prices are <b>open, high, low, close (OHLC)</b>, drawn as an <b>OHLC bar chart</b> or a <b>candlestick chart</b>; the smoothed candle is the <b>Heikin-Ashi</b> chart. The brick chart is the <b>Renko chart</b>, the turning line the <b>Kagi chart</b>, and the break chart the <b>three-line break chart</b>. The pivot and its lines are <b>pivot points</b> with <b>resistance</b> and <b>support</b> levels, the pull-back lines <b>Fibonacci retracement</b> levels, and the midpoint of highest high and lowest low the lines of the <b>Ichimoku Kinkō Hyō</b>. The easing average is the <b>exponential moving average</b>, and its cancelled forms the <b>double</b> and <b>triple exponential moving average</b> (DEMA, TEMA); easing the series plus its own change is the <b>zero lag exponential moving average</b>, the band the <b>moving average envelope</b>, and the change of the triple easing <b>Trix</b>. The strength score is the <b>relative strength index</b>, the range score <b>Williams %R</b>, the typical-price score the <b>commodity channel index</b>, and the eased strength the <b>true strength index</b>; others of the family are the <b>KST oscillator</b>, the <b>detrended price oscillator</b>, the <b>range expansion index</b> and the <b>mass index</b>. Scores of this kind are <b>momentum oscillators</b>. The signed volume total is <b>on-balance volume</b>; the close-in-range total the <b>accumulation/distribution index</b>, the push the <b>force index</b>, the quiet-days total the <b>negative volume index</b>; the <b>volume-price trend</b> and <b>ease of movement</b> are near relatives. The rise line is the <b>advance-decline line</b>, the breadth swing the <b>McClellan oscillator</b>, counts over volumes <b>TRIN</b> or the <b>Arms index</b>, and the monthly cousin the <b>Coppock curve</b>. The trailing stop is the <b>parabolic SAR</b> and the strength of trend the <b>average directional movement index</b> (ADX). The jobless rule is the <b>Sahm rule</b>, the discomfort sum the <b>misery index</b>, the rate gap the <b>yield spread</b> and its fall below zero an <b>inverted yield curve</b>, the lending gap the <b>TED spread</b>, and the market-to-output ratio the <b>Buffett indicator</b>. The spread index is a <b>diffusion index</b>, as in the <b>purchasing managers’ index</b>; the balance is a <b>balance statistic</b>, as in surveys of consumer confidence; the joined series is a <b>composite leading indicator</b>, and orders over shipments the <b>book-to-bill ratio</b>. The dating rules are the <b>Bry-Boschan routine</b>. Reading charts this way is <b>technical analysis</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b6f172">Candle charts grew up in the Japanese rice markets of the eighteenth century, a story usually told of the merchant Munehisa Homma, and Steve Nison brought them to Western traders in 1991. Goichi Hosoda published the Ichimoku method in 1969. J. Welles Wilder Jr. set out the relative strength index, the parabolic SAR and the directional movement index in one book in 1978. Joseph Granville named on-balance volume in 1963, Larry Williams published %R in the 1970s, Donald Lambert the commodity channel index in 1980, and Patrick Mulloy the double and triple exponential averages in 1994. Sherman and Marian McClellan devised their oscillator in 1969, Richard Arms his index in 1967, and Edwin Coppock his curve in 1962. Claudia Sahm proposed her rule in 2019, and Arthur Okun the misery index in the 1960s. Gerhard Bry and Charlotte Boschan published their dating routine in 1971.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·stat4 · How Do You Boil Many Readings Down to One Score?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09stat3.html">← 9·stat3 how can you tell when numbers are lying?</a><a href="r09stat5.html">next: 9·stat5 which picture suits which data? →</a></p>
+  <div class="tags"><span class="tag stat">9·stat4 · statistics</span></div>
+  <h1>How Do You Boil Many Readings Down to One Score?</h1>
+  <p data-pid="865b32">How do you boil many readings down to one score? A blood test from one laboratory and the same test from another, the heat of a chilli, the air on a smoggy day, marks on two exam papers of different difficulty, answers on a back-pain form, a school’s teaching and its research: each has to become one number before it can be compared or cut. Every score on this page is made in two moves. First each reading is put on a common range, by a ratio (5j) or by straight pieces between table points (9e4). Then the pieces are combined, by a sum, a weighted sum (5stat6) or the worst of them (8b4). The page also finds that the choice of weights can decide who comes top, and keeps a running score of the soil from day to day.</p>
+  <p class="gesture" data-pid="65c2ef">Ask what each reading is measured against: its own middle, a fixed table, the largest possible total, its own record. Put it on that range. Then ask how the pieces should combine: should one bad piece be enough to raise the alarm, or should a good piece make up for a bad one? The first asks for the worst; the second for a sum.</p>
+</header>
+
+<section class="class step" data-step="9stat41">
+  <h2 class="sthead"><span class="stno">9stat41</span>Each Reading Over Its Own Middle</h2>
+  <p data-pid="ae9a38">Sarah’s laboratory measures a blood marker for women in their sixteenth week of pregnancy. This week’s readings, in the lab’s own units, were 22, 28, 30, 35 and 41, with a median of 30 (5stat2). Evita’s reading is 75. Another lab, with a different kit, has a median of 45 that week.</p>
+  <p data-pid="149e6d">7stat43 divided a scan by the middle for its week. The same works across labs: divide each reading by the median of its own lab and week, and the units and the kit drop out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two labs, one cut">
+75 \div 30 = 2.5 @@ Evita, first lab
+90 \div 45 = 2.0 @@ a reading of 90, second lab
+\htmlClass{new}{\text{cut at } 2.5:\ \text{first flagged}} @@ one line for both labs
+  </pre>
+  <p data-pid="3cdb98">Middle-multiple technique: <b>divide each reading by the median of the readings from the same place and time, so that results on different scales become multiples of one middle and can be cut at one fixed multiple.</b> The median is used and not the mean, because one wild reading in a week moves the mean but barely moves the median.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat4.1.1</span><span class="ph understand">understand</span>Why is each reading divided by the median of its own place and time before results from different sources are compared, and why the median rather than the mean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9stat42">
+  <h2 class="sthead"><span class="stno">9stat42</span>Heat Measured by Watering It Down</h2>
+  <p data-pid="1746d5">Mike wants to score a chilli’s heat. He soaks the dried chilli in alcohol, then mixes a drop of the extract into more and more sugar water. A panel of five tasters sip each mix; the score is the dilution at which most of them can no longer feel the heat.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s chilli">
+1 \text{ in } 2000:\ \text{hot} @@ most tasters feel it
+1 \text{ in } 5000:\ \text{not hot} @@ most do not
+\htmlClass{new}{\text{score} = 5000} @@ the dilution at which it fades
+  </pre>
+  <p data-pid="17689d">Later labs measured the burning chemical directly, in parts per million, and turned it to the old scale by one fixed multiplier: about 16 points for each part per million. A reading of 300 parts per million is about 4,800 points.</p>
+  <p data-pid="4f4fb4">Dilution technique: <b>score a strength by how many times it must be diluted before a panel can no longer detect it, so that twice the dilution is twice the score; once a direct measurement is known to be proportional, a fixed multiplier carries it onto the same scale.</b> A panel’s judgement varies from day to day, which is why the direct measure replaced it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat4.2.1</span><span class="ph understand">understand</span>How is a strength scored by diluting it until it can no longer be detected, and how is a direct measurement later put on the same scale?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9stat43">
+  <h2 class="sthead"><span class="stno">9stat43</span>Raw Marks Onto a Fixed Scale</h2>
+  <p data-pid="b52c7b">Randy sat a paper marked out of 72. That year the A line was a raw mark of 54 and the B line 47. The exam board turns raw marks into a fixed scale out of 90, on which the A line is always 72 and the B line always 63, whatever the year.</p>
+  <p data-pid="ebded3">Between two lines the board uses 9e4’s straight line through two points: raw 47 to 63, raw 54 to 72. Randy’s raw mark was 50.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s mark">
+\text{step} = \tfrac{72 - 63}{54 - 47} = \tfrac{9}{7} @@ between the B and A lines
+63 + \tfrac{9}{7} \times (50 - 47) = 66.9 @@ on the straight piece
+\htmlClass{new}{\text{fixed mark } 67} @@ rounded (5h9)
+  </pre>
+  <p data-pid="010198">Run it backwards (9f4): to reach 68 on the fixed scale, solve the same piece for the raw mark.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the raw mark needed for 68">
+47 + \tfrac{7}{9} \times (68 - 63) = 50.9 @@ the inverse piece
+\htmlClass{new}{\text{raw } 51 \text{ needed}} @@ marks are whole
+  </pre>
+  <p data-pid="b13e92">Fixed-scale technique: <b>map each raw mark onto a fixed scale by the straight piece between that year’s grade lines on either side of it, so that papers of different difficulty add fairly; each piece climbs, so it can be inverted to find the raw mark a fixed mark needs.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat4.3.1</span><span class="ph understand">understand</span>How are raw marks mapped onto a fixed scale between grade lines, why does that let papers of different difficulty be added, and how is the mapping run backwards?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9stat44">
+  <h2 class="sthead"><span class="stno">9stat44</span>The Air Scored by Its Worst Part</h2>
+  <p data-pid="4a9875">Jean’s city measures fine dust and ozone every hour. A national table turns each into a score from 0 to 500. For fine dust, 9.1 to 35.4 micrograms per cubic metre maps onto 51 to 100; for ozone, 0.055 to 0.070 parts per million maps onto the same 51 to 100.</p>
+  <pre class="lines" data-k="ember" data-label="this page: dust 20, ozone 0.060">
+\text{dust: } 51 + \tfrac{49}{26.3} \times 10.9 = 71 @@ straight piece (9e4)
+\text{ozone: } 51 + \tfrac{49}{0.015} \times 0.005 = 67 @@ its own piece
+\htmlClass{new}{\max(71, 67) = 71} @@ the day’s score (8b4)
+  </pre>
+  <p data-pid="543308">The day’s score is the larger of the two, not their sum or mean, and the reading that gave it is named. A person with weak lungs needs to know if any one part of the air is bad; a good reading of ozone does not undo bad dust.</p>
+  <p data-pid="e0fede">Worst-part technique: <b>turn each reading into a sub-score by the straight piece between the two table points around it, then report the largest sub-score, so that one bad part is never hidden by good ones.</b></p>
+<div class="eqline c6" data-tex="\text{score} = \max(\text{sub-scores})"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat4.4.1</span><span class="ph understand">understand</span>How is each reading turned into a sub-score by a table of points, and why is the largest sub-score reported rather than a sum or mean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9stat45">
+  <h2 class="sthead"><span class="stno">9stat45</span>A Form Scored as a Percentage</h2>
+  <p data-pid="b568a5">Claire fills in a back-pain form of ten sections, each scored 0 for no trouble up to 5 for the worst. One section asks about work, and she does not work, so she leaves it blank. Her other nine sections add to 18.</p>
+  <p data-pid="83619f">Dividing by 50 would treat the blank as no trouble. Divide instead by the most the answered sections could add to.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s form">
+\text{most possible: } 9 \times 5 = 45 @@ answered sections only
+\htmlClass{new}{\tfrac{18}{45} \times 100 = 40\%} @@ her score
+\tfrac{18}{50} \times 100 = 36\% @@ wrong: the blank counted as 0
+  </pre>
+  <p data-pid="e7055d">Form technique: <b>add the item scores and divide by the largest total possible for the items actually answered, as a percentage; and treat a change between two forms as real only when it is bigger than the change the form shows from day to day with nothing changed.</b> For this form that is about 10 points; working out such a margin from the spread of a sum waits for rung 30. A form cut down to one yes-or-no question is judged as a test, by its two error rates (7stat8).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat4.5.1</span><span class="ph understand">understand</span>How is a questionnaire turned into a percentage when some items are left blank, and when should a change between two scores be treated as real?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9stat46">
+  <h2 class="sthead"><span class="stno">9stat46</span>A Score From Age and Burned Skin</h2>
+  <p data-pid="37181c">Doctors treating a person with a burn need a quick sense of how serious it is. One score adds the person’s age in years to the share of the skin burned, as a percentage, and adds 17 more if smoke has hurt the lungs. A person of 40 with a quarter of the skin burned scores 65; with smoke in the lungs, 82.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the burn score">
+40 + 25 = 65 @@ age plus percentage
+\htmlClass{new}{65 + 17 = 82} @@ smoke in the lungs
+  </pre>
+  <p data-pid="4980d6">The score is not a chance by itself. Records of many patients give, for each score, the share who did not survive, and those shares rise along an S-shaped curve: low and flat for low scores, steep in the middle, high and flat at the top. The useful number is the score at which half do not survive, read off the records; with modern care it lies well above 100, and it has risen as care improved.</p>
+  <p data-pid="a4a5c9">Sum-score technique: <b>add the readings that each raise the risk, in units chosen so that equal steps count roughly the same, and read the chance for each total from records of past cases, quoting the total at which the chance is one half.</b> Fitting the S-shaped curve to the records waits for rung 26.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat4.6.1</span><span class="ph understand">understand</span>How is a risk score built by adding readings, and how is a chance read from such a score?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9stat47">
+  <h2 class="sthead"><span class="stno">9stat47</span>Weights Decide Who Comes Top</h2>
+  <p data-pid="034c15">Joy compares three schools, North, East and West, on teaching and research. The two are measured in different units, so each has already been turned into a standard score (8stat6): how many spreads above or below the mean.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>school</th><th>teaching</th><th>research</th></tr>
+    <tr><th>North</th><td>1.0</td><td>−0.6</td></tr>
+    <tr><th>East</th><td>−0.2</td><td>0.8</td></tr>
+    <tr><th>West</th><td>−0.8</td><td>−0.2</td></tr>
+  </table></div>
+  <p data-pid="bf71f2">A league table adds the two with weights that add to 1, a weighted sum as in 5stat6, and ranks the totals. Try equal weights, then weights of 0.6 and 0.4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two sets of weights">
+0.5,\ 0.5:\ \text{North } 0.2,\ \text{East } 0.3 @@ East first
+0.6,\ 0.4:\ \text{North } 0.36,\ \text{East } 0.2 @@ North first
+\htmlClass{new}{\text{same data, places swapped}} @@ the weights decided
+  </pre>
+  <p data-pid="82f19f">League-table technique: <b>put each measure on a common scale, add them with chosen weights, and rank the totals; before trusting the order, change the weights a little and change the scaling, and see whether places swap.</b> When a small change of weights swaps two places, the data cannot say which is better; only the choice of weights does.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat4.7.1</span><span class="ph understand">understand</span>How is a league table built from several measures, and how can you tell whether its order comes from the data or from the choice of weights?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9stat48">
+  <h2 class="sthead"><span class="stno">9stat48</span>A Running Ledger of the Soil</h2>
+  <p data-pid="d7cb33">Terry farms land whose soil can hold 100 mm of water. Each day rain adds to the store and the sun and plants take some away; the store cannot go below empty or above full. His drought score is how far the store is below full.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five days, from a full store">
+100 + 0 - 6 = 94 @@ dry day
+94 + 0 - 7 = 87 @@ dry day
+87 + 25 - 4 = 108 \to 100 @@ kept at full
+100 + 0 - 8 = 92 @@ dry day
+\htmlClass{new}{92 + 2 - 7 = 87:\ \text{score } 13} @@ below full by 13
+  </pre>
+  <p data-pid="f2b988">Each day is a function of the day before, in the manner of 9h1’s steps, but with 8b4’s least and greatest to keep the store between empty and full.</p>
+<div class="eqline c6" data-tex="\text{store}_{n+1} = \min(100,\ \max(0,\ \text{store}_n + \text{rain} - \text{use}))"></div>
+  <p data-pid="2bc372">Ledger technique: <b>keep a running store that each day adds what came in, takes away what went out, and is held between empty and full; report how far it is below full as the score.</b> The most used ledgers estimate the day’s use from temperature and rainfall; the fullest one tracks several layers of soil and waits for rung 30.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat4.8.1</span><span class="ph understand">understand</span>How does a running ledger turn days of rain and use into one drought score, and why must the store be held between empty and full?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9stat49">
+  <h2 class="sthead"><span class="stno">9stat49</span>Dry Against the Same Month’s Record</h2>
+  <p data-pid="44520a">Evita’s town had 30 mm of rain this March. Over many years, March has had a mean of 60 mm with a spread of 20 mm (8stat1). Is 30 mm dry for March? A score that compares it with July would mislead, since July is drier every year.</p>
+  <pre class="lines" data-k="ember" data-label="this page: this March">
+\tfrac{30 - 60}{20} = -1.5 @@ a standard score (8stat6)
+\htmlClass{new}{\text{one and a half spreads dry}} @@ severely dry, in the usual bands
+  </pre>
+  <p data-pid="b26add">Record technique: <b>score a period’s rain as a standard score against the record for the same period of the year, so that a dry month in a wet season and a dry month in a dry season land on the same scale.</b> Rainfall is lopsided, with many light months and a few heavy ones, so in practice the record is first fitted to a curve and then turned into the score; that fitting waits for rung 30.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat4.9.1</span><span class="ph understand">understand</span>Why is a period’s rain scored against the record for the same period of the year, and what does a standard score of rain say?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9stat410">
+  <h2 class="sthead"><span class="stno">9stat410</span>Moves to Watch Out For</h2>
+  <p data-pid="a3e6ab">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{add the pollutants’ sub-scores}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one bad part must not be hidden by good ones: report the largest (9stat44)
+\text{raw } 50 \text{ of } 72 \to \tfrac{50}{72} \times 90\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the scale is mapped by straight pieces between grade lines (9stat43)
+\tfrac{18}{50} \text{ with a section blank}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; divide by the most the answered sections can add to (9stat45)
+\text{the data fix the league table’s order}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; changing the weights a little can swap places (9stat47)
+\text{divide by the lab’s mean}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; one wild reading moves the mean; the median holds (9stat41)
+\text{a 4 point change on the form is real}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it must beat the form’s day-to-day wobble, about 10 points (9stat45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·stat4.10.1</span><span class="ph understand">understand</span>Which move above lets good readings hide a bad one, and how should the parts be combined instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·stat4.11.1</span><span class="tagq">do</span>Pick two exam grade lines and a fixed scale, map a raw mark between them onto the scale, and find the raw mark needed for a chosen fixed mark.</div>
+  <div class="chq"><span class="chid">9·stat4.11.2</span><span class="tagq">make</span>Make up three candidates and two measures, already as standard scores, such that every choice of weights puts the same candidate first.</div>
+  <div class="chq"><span class="chid">9·stat4.11.3</span><span class="tagq">converse</span>Reporting the worst sub-score means one bad part always shows. Decide whether a score that always shows any one bad part must be the worst sub-score, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">9·stat4.11.4</span><span class="tagq">edge</span>Say what a fixed-scale mapping does with a raw mark above the top grade line, and what a board must add to its rules for marks there.</div>
+  <div class="chq"><span class="chid">9·stat4.11.5</span><span class="tagq">open</span>People often disagree about how much each measure in a ranking should weigh. Say how you would choose the weights for a ranking of something you care about, and what would make you trust the result.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09stat3.html">← 9·stat3 · how can you tell when numbers are lying?</a><a href="r09stat5.html">9·stat5 · which picture suits which data? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="14a13a">A reading over its own median is a <b>multiple of the median</b> (MoM). The dilution score is the <b>Scoville scale</b>, in <b>Scoville heat units</b>; the direct measure is <b>high-performance liquid chromatography</b> of <b>capsaicinoids</b>, about 16 units per part per million. Raw marks on a fixed scale are the <b>Uniform Mark Scheme</b> (UMS), and the straight pieces are <b>piecewise linear interpolation</b>. The worst-part score is an <b>air quality index</b> (AQI, or air pollution index), whose straight pieces run between <b>breakpoints</b>. The form is the <b>Oswestry Disability Index</b>; others built the same way are the <b>WOMAC</b> index for knees and hips and the <b>Functional Capacity Index</b>; a one-question screen is judged by <b>sensitivity</b> and <b>specificity</b>, as with the <b>REM sleep behaviour disorder screening questionnaires</b>. The margin is the <b>minimal detectable change</b>, and the change patients notice the <b>minimal clinically important difference</b>. The burn score is the <b>Baux score</b>, with 17 for smoke in the <b>revised Baux score</b>; the share burned is often found by the <b>rule of nines</b>, the half-way score is the <b>LD50</b> of burn care, and the S-shaped curve is a <b>logistic curve</b>. League tables are <b>college and university rankings</b> and other <b>composite indicators</b>; places swapped by weights are <b>rank reversal</b>, and testing it is <b>sensitivity analysis</b>. The soil ledger is the <b>Keetch-Byram drought index</b> in spirit, the layered one the <b>Palmer drought severity index</b>, and the score against the record the <b>standardised precipitation index</b> (SPI), or with evaporation the <b>standardised precipitation-evapotranspiration index</b> (SPEI).</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b35133">Wilbur Scoville published his dilution test in 1912. Serge Baux proposed the burn score in 1961, and Hamish Osler and colleagues added the term for smoke in 2010. Jeremy Fairbank and colleagues published the Oswestry form in 1980, and Nicholas Bellamy the WOMAC in 1988. Wayne Palmer published his drought index in 1965, John Keetch and George Byram theirs in 1968, and Thomas McKee, Nolan Doesken and John Kleist the standardised precipitation index in 1993. The United States agency for the environment last revised its fine dust table in 2024.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

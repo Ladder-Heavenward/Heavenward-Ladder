@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·stat5 · Did You Really Taste the Difference?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08stat4.html">← 8·stat4 how far out is too far out?</a><a href="r08concl.html">next: 8·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag stat">8·stat5 · statistics</span></div>
+  <h1>Did You Really Taste the Difference?</h1>
+  <p data-pid="f803d1">Did you really taste the difference? A taster who says “this one is sweeter” and is right may have tasted it, or may have guessed. One right answer cannot tell the two apart; many can, if the task is built so that guessing has a known score. This page builds such tasks: pick which of two, say which of two a third one matches, find the odd one of three, name a hidden picture among four. It counts, with 4k’s choosing numbers, how many of all the equally likely ways of guessing would score as well as the taster did, and it lists the leaks that let a guess score better than it should. The same count then judges a mouse in a maze and whether an animal that won once wins again.</p>
+  <p class="gesture" data-pid="75eb8f">Fix the chance score before you start: one in two, one in three, one in four. Run many blind tries, each with the right answer’s place drawn at random. Count the hits, then count how many of all the ways a pure guesser could answer would get at least that many. If that share is below a line chosen in advance, believe the difference; if not, the count has not shown it.</p>
+</header>
+
+<section class="class step" data-step="8stat51">
+  <h2 class="sthead"><span class="stno">8stat51</span>Ask Which of Two</h2>
+  <p data-pid="5a1850">Evita is handed one cup of juice at a time and asked: is this the sweeter juice? Over twenty cups, ten sweet and ten plain, she says yes to eight of the sweet ones and to six of the plain ones. She likes saying yes. Her eight yeses mix what she tasted with how ready she is to say yes, and the count cannot pull the two apart.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cup at a time">
+\text{sweet cups: yes to } 8 \text{ of } 10 @@ a hit share of 80%
+\text{plain cups: yes to } 6 \text{ of } 10 @@ a false-yes share of 60%
+\htmlClass{new}{\text{a keener yes raises both}} @@ the gap is what was tasted
+  </pre>
+  <p data-pid="12af08">Now Joy hands her two cups at once, one sweet and one plain, and asks which is sweeter. A coin decides whether the sweet cup goes on the left or the right. If Evita leans to “left”, she is right exactly when the coin put the sweet cup on the left, about half the time. Leaning no longer buys her anything.</p>
+  <p data-pid="ee84c0">Forced-choice technique: <b>ask which of two holds the difference, with its place drawn at random on every try; a leaning toward one answer then cannot raise the score, and a pure guesser scores one half.</b> From here on, the <i>chance score</i> of a task is the share of tries a pure guesser gets right.</p>
+  <p data-pid="2a000b">How far apart the two tastes sit inside the taster can also be read from the share right, measured against the spread of the taster’s own noise. That reading needs the bell curve, and rung 30 carries it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat5.1.1</span><span class="ph understand">understand</span>Why does a yes or no answer to one sample mix what was sensed with how ready the taster is to say yes, and how does asking which of two remove that?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat52">
+  <h2 class="sthead"><span class="stno">8stat52</span>Count the Guess Sheets</h2>
+  <p data-pid="3aa90d">Mike says an expensive cable makes music sound different. Randy sets up a test. Recording A goes through the old cable, B through the new one, and X is one of the two, chosen by a coin. Mike hears A, B and X and says which X is. Neither man knows the answer until the end. Over ten tries Mike is right nine times.</p>
+  <p data-pid="ebe038">From here on, a <i>guess sheet</i> is one way of filling in all ten answers. A guess sheet is a function from the ten tries to the two answers, so there are 2<sup>10</sup> of them (4k9), and to a pure guesser each is as likely as any other. The sheets with exactly k right answers are the choices of which k tries are right (4k13).</p>
+  <pre class="lines" data-k="ember" data-label="this page: ten tries, chance one half">
+2^{10} = 1024 \text{ guess sheets} @@ functions, 4k9
+\tbinom{10}{10} + \tbinom{10}{9} = 1 + 10 = 11 @@ nine or more right
+\tfrac{11}{1024} \approx 1.1\% @@ the guesser’s share
+\htmlClass{new}{\tbinom{10}{8} = 45:\ \tfrac{56}{1024} \approx 5.5\%} @@ eight or more right
+  </pre>
+  <p data-pid="b4c0ff">From here on, the <i>guesser’s share</i> of a score is the share of guess sheets that do at least as well. A common line, fixed before the test, is one in twenty, 5%. Count technique: <b>with n blind tries at chance one half, a score of k is believed only when the guess sheets with k or more right, the sum of the choosing numbers from k to n, are a share of the 2<sup>n</sup> sheets below the line set in advance.</b> Nine right passes the line; eight would not.</p>
+  <p data-pid="932a6b">The count with any chance, and for many tries without adding long rows of the choosing table, comes at rung 30. With the line drawn first, the tester also knows before starting what score will count.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat5.2.1</span><span class="ph understand">understand</span>What is the guesser’s share of a score, how is it counted for blind tries at chance one half, and why must the line be fixed before the test?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat53">
+  <h2 class="sthead"><span class="stno">8stat53</span>A Mouse That Tries the Other Arm</h2>
+  <p data-pid="912e13">Sarah’s lab has a maze shaped like a T. A mouse runs up the stem and turns left or right. Put back at the start, a mouse that remembers where it has been tends to try the other arm. Sarah gives each of twelve mice one pair of runs, cleaning the maze between runs so no smell trail is left. Ten of the twelve mice switch arms on the second run.</p>
+  <p data-pid="75b852">If a mouse kept no memory, each second run would be a fair coin: switch or stay, one half each. So the twelve mice are twelve blind tries at chance one half, and footing 2’s count applies.</p>
+  <pre class="lines" data-k="ember" data-label="this page: twelve mice, one pair of runs each">
+2^{12} = 4096 \text{ guess sheets} @@ 
+\tbinom{12}{10} + \tbinom{12}{11} + \tbinom{12}{12} @@ ten or more switch
+= 66 + 12 + 1 = 79 @@ 
+\htmlClass{new}{\tfrac{79}{4096} \approx 1.9\%} @@ below one in twenty
+  </pre>
+  <p data-pid="27a97d">Coin technique: <b>an animal’s choices are scored against a fair coin only when each try is a toss of its own: one try per animal, or tries kept apart so that no habit, smell or side preference links one to the next.</b> Ten pairs of runs from one mouse are not ten coins; a mouse that always likes the left arm links them all.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat5.3.1</span><span class="ph understand">understand</span>When may an animal’s choices in a maze be counted as tosses of a fair coin, and what links tries so that they are not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat54">
+  <h2 class="sthead"><span class="stno">8stat54</span>Three Cups, Two Alike</h2>
+  <p data-pid="bca7b8">Claire’s bakery changes its flour and wants to know whether anyone can taste it. Each of six tasters gets three biscuits, two made one way and one the other, in an order drawn at random from the six orders, and is asked which biscuit is the odd one. Five of the six pick it.</p>
+  <p data-pid="740314">A guesser picks one of three, so the chance score is one in three. A guess sheet gives each taster one of three picks: 3<sup>6</sup> sheets (4k9). For exactly j right, choose which j tasters are right, then each of the others has two wrong picks (4k6, 4k13).</p>
+  <pre class="lines" data-k="ember" data-label="this page: six tasters, chance one in three">
+3^6 = 729 \text{ guess sheets} @@ 
+j = 6:\ 1 \qquad j = 5:\ \tbinom{6}{5} \cdot 2 = 12 @@ 
+j = 4:\ \tbinom{6}{4} \cdot 2^2 = 60 @@ 
+\tfrac{13}{729} \approx 1.8\%, \quad \tfrac{73}{729} \approx 10\% @@ five or more; four or more
+\htmlClass{new}{\tbinom{n}{j}\,(m - 1)^{\,n - j} \text{ of } m^n} @@ any chance one in m
+  </pre>
+  <p data-pid="af91fe">Odd-one technique: <b>with chance one in m on each of n tries, the guess sheets with exactly j right number the choosing number of n and j times m − 1 to the power n − j, out of m<sup>n</sup>; add them from the score up to n for the guesser’s share.</b> Five of six passes the line; four would not. A test of which biscuit people like better asks a different question, on a scale of marked words, and is not scored this way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat5.4.1</span><span class="ph understand">understand</span>How is the guesser’s share counted when each try has one right answer among several picks, and why does the chance score matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat55">
+  <h2 class="sthead"><span class="stno">8stat55</span>The Weakest Smell You Can Pick</h2>
+  <p data-pid="2b986f">Terry wants to know how weak a vanilla smell can get before Jean stops noticing it. She makes a row of bottles, each half as strong as the one before. At each strength Jean gets three cups, one with the smell and two plain, and picks the one that smells. Terry starts at the weakest and climbs, so that Jean’s nose is not tired out by strong smells first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: strength against the first bottle">
+\tfrac{1}{256},\ \tfrac{1}{128}:\ \text{wrong} @@ 
+\tfrac{1}{64},\ \tfrac{1}{32},\ \tfrac{1}{16}:\ \text{right} @@ right from here up
+\sqrt{\tfrac{1}{64} \cdot \tfrac{1}{128}} = \tfrac{1}{64\sqrt2} \approx \tfrac{1}{91} @@ the square root, 8f3
+  </pre>
+  <p data-pid="494525">One right pick can be a guess, one in three. So the threshold is placed at the weakest strength she picks right there and at every stronger step, not at a lone lucky hit lower down.</p>
+  <p data-pid="04b987">Threshold technique: <b>climb from the weakest strength in steps of one fixed ratio, and place the threshold at the square root of the product of the weakest strength picked right from there up and the strength just below it.</b> The steps are ratios, so their middle is the middle by ratio: the square root of the product is as many times the lower strength as the upper is times it.</p>
+<div class="eqline c6" data-tex="\tfrac{1}{64\sqrt2} \div \tfrac{1}{128} = \sqrt2 = \tfrac{1}{64} \div \tfrac{1}{64\sqrt2}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat5.5.1</span><span class="ph understand">understand</span>Why does a threshold test climb from weak to strong in steps of one ratio, and why is the threshold placed at the square root of a product rather than halfway?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat56">
+  <h2 class="sthead"><span class="stno">8stat56</span>One Picture in Four, and the Leaks</h2>
+  <p data-pid="50a713">Randy claims he can sense a picture he cannot see. Claire seals one of four pictures, drawn by lot, in an envelope in another room. Later Randy is shown all four and picks one. Over eight sessions he is right five times. The chance score is one in four.</p>
+  <pre class="lines" data-k="ember" data-label="this page: eight sessions, chance one in four">
+4^8 = 65536 \text{ guess sheets} @@ 
+\tbinom{8}{5}3^3 + \tbinom{8}{6}3^2 + \tbinom{8}{7}3 + 1 @@ footing 4’s count
+= 1512 + 252 + 24 + 1 = 1789 @@ 
+\htmlClass{new}{\tfrac{1789}{65536} \approx 2.7\%} @@ below one in twenty
+  </pre>
+  <p data-pid="0b4e9b">Leak technique: <b>before believing a score above the chance score, list every leak that would give the same excess: cues that carry the answer, stopping when ahead, and runs left unreported; a count is only as good as the plan it was fixed by.</b> A helper who knows the picture and stands beside Randy, or a picture handled until it is creased, is a cue.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a second look, stop if three of three">
+\text{one look, at } 8:\ 1789 \text{ sheets pass} @@ 
+\text{look at } 3:\ 4^5 = 1024 \text{ pass there} @@ three right, then anything
+\text{both: } 376 \text{ sheets} @@ passed at 3 and at 8
+\htmlClass{new}{1024 + 1789 - 376 = 2437} @@ about 3.7%: every look adds
+  </pre>
+  <p data-pid="38e709">Unreported runs work the same way. If twenty testers each run a test with the one-in-twenty line and only the passing ones write up, about one passes by guessing alone, and pooling only what was written up counts that one and none of the misses.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat5.6.1</span><span class="ph understand">understand</span>What leaks can make a score look better than the chance score allows, and why does looking at the count more than once raise the guesser’s share?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat57">
+  <h2 class="sthead"><span class="stno">8stat57</span>Scores From Time and Turns</h2>
+  <p data-pid="07193b">Jean’s lab tests how wary a mouse is on a plus-shaped walkway raised above the floor. Two arms have walls; two are open. Over five minutes a mouse spends 60 seconds on the open arms and 180 seconds in the walled arms, and the rest in the middle.</p>
+<div class="eqline c6" data-tex="\tfrac{60}{60 + 180} = \tfrac14 \text{ of arm time in the open}"></div>
+  <p data-pid="3219ac">Mike counts the turns of his hamster’s wheel overnight: 9,600 turns in eight hours, 1,200 turns per hour. A food test is scored the same way: offered food free in a dish and the same food behind a lever, many animals still take a share by working the lever, and the share earned is the score.</p>
+  <p data-pid="63c161">Share-of-time technique: <b>score behaviour that runs on in time as a share of the time or a count per hour, and compare groups of animals by those scores; the seconds are not separate tries, so judge a difference by counting animals, not seconds.</b> A mouse that sits a long time on one open arm gives many seconds and one decision.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat5.7.1</span><span class="ph understand">understand</span>How is behaviour that runs on in time turned into a score, and why are seconds not counted as separate tries?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat58">
+  <h2 class="sthead"><span class="stno">8stat58</span>Does a Win Change the Next?</h2>
+  <p data-pid="a22c8d">Joy’s lab stages contests between crickets over a burrow. Eight crickets won their first contest and eight lost. Each then meets a fresh opponent of its own size with no past. Seven of the eight earlier winners win again; three of the eight earlier losers win.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>win second</th><th>lose second</th><th>total</th></tr>
+    <tr><th>won first</th><td>7</td><td>1</td><td>8</td></tr>
+    <tr><th>lost first</th><td>3</td><td>5</td><td>8</td></tr>
+    <tr><th>total</th><td>10</td><td>6</td><td>16</td></tr>
+  </table></div>
+  <p data-pid="722988">If the first contest made no difference, the ten second wins could have fallen on any ten of the sixteen crickets, each choice as likely as any other. Count the choices that put seven or more of the ten among the earlier winners, sorting by how many come from each row, as 4k18 sorted a choir.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ten wins among sixteen crickets">
+\tbinom{16}{10} = 8008 \text{ choices} @@ 
+\tbinom{8}{7}\tbinom{8}{3} + \tbinom{8}{8}\tbinom{8}{2} = 448 + 28 @@ seven or eight from the winners
+\htmlClass{new}{\tfrac{476}{8008} \approx 5.9\%} @@ not below one in twenty
+  </pre>
+  <p data-pid="0fe355">Four-cell technique: <b>to test whether an earlier result changes the next, fill the four cells, keep the row and column totals, and count, among all ways of placing the column’s successes on the animals, the share that put at least as many in the first row as were seen.</b> Seven of eight against three of eight looks strong, yet sixteen crickets do not pass the line: the pull may be real, and the count has not shown it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat5.8.1</span><span class="ph understand">understand</span>How do you test whether an animal’s earlier result changes the odds of its next, and what is held fixed while counting?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat59">
+  <h2 class="sthead"><span class="stno">8stat59</span>Moves to Watch Out For</h2>
+  <p data-pid="441ebb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{ask yes or no of each cup, count yeses}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a taster keen to say yes raises the count without tasting anything; ask which of two (8stat51)
+8 \text{ of } 10 \text{ is } 80\%, \text{ so it is real}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a guess sheet scores eight or more one time in about eighteen; count the sheets (8stat52)
+\text{ten runs of one mouse, ten coins}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a side habit links one run to the next; one try per animal (8stat53)
+\text{odd one of three, judged against } \tfrac12\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a guesser picks one of three, so the chance score is one in three (8stat54)
+\text{look after every session, stop when ahead}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; every extra look adds guess sheets that pass; fix the number of tries first (8stat56)
+\text{count each second on the open arm}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; seconds are not separate tries; count animals (8stat57)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat5.9.1</span><span class="ph understand">understand</span>Which move above lets a taster’s readiness to say yes pass for tasting, and what task removes it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·stat5.10.1</span><span class="tagq">do</span>Choose a number of blind tries at chance one half and a line fixed in advance, and find the fewest right answers that pass it.</div>
+  <div class="chq"><span class="chid">8·stat5.10.2</span><span class="tagq">make</span>Make up a test with the odd one of three where a panel scores above the chance score yet does not pass the line, and say how many more tasters would make the same share pass.</div>
+  <div class="chq"><span class="chid">8·stat5.10.3</span><span class="tagq">converse</span>A score below the line means the guess sheets rarely do as well. Decide whether a score above the line shows the taster sensed nothing, and give a reason.</div>
+  <div class="chq"><span class="chid">8·stat5.10.4</span><span class="tagq">edge</span>A taster gets every try wrong in a test of which of two. Say what the guesser’s share of so low a score is, and what such a result suggests about the test.</div>
+  <div class="chq"><span class="chid">8·stat5.10.5</span><span class="tagq">open</span>Testers who report only passing results bend every pooled count. Say what a field could require of its testers, before any test is run, so that a reader can count the runs that were never written up.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08stat4.html">← 8·stat4 · how far out is too far out?</a><a href="r08concl.html">8·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e3517e">Asking which of two is a <b>two-alternative forced choice</b> (2AFC) task; a taster’s readiness to say yes is <b>response bias</b>, and the distance read from the share right is the <b>sensitivity index d′</b> of <b>signal detection theory</b>. The A, B and X test is the <b>ABX test</b>; the odd one of three is the <b>triangle test</b>, and both are <b>discrimination tests</b> of <b>sensory analysis</b>. Tests of liking use the <b>hedonic scale</b>, the <b>just-about-right scale</b> and the <b>labeled magnitude scale</b>; listening tests of sound quality use <b>MUSHRA</b>. Counting guess sheets is the exact <b>binomial test</b>; the guesser’s share is the one-sided <b>p-value</b>, and the line is the <b>significance level</b>. The smell test is an <b>odour detection threshold</b> by an ascending forced-choice method, and the square root of a product is the <b>geometric mean</b>. A mouse switching arms is <b>spontaneous alternation</b>; other maze scores are the <b>Barnes maze</b>, the <b>texture discrimination task</b> and <b>time-place learning</b>. The hidden-picture test is the <b>Ganzfeld experiment</b>; stopping when ahead is <b>optional stopping</b>, and unreported runs are <b>publication bias</b> or the <b>file-drawer problem</b>. The plus-shaped walkway is the <b>elevated plus maze</b>, working for food offered free is <b>contrafreeloading</b>, and refusing a reward that is worse than a partner’s is <b>inequity aversion</b>. A win or loss changing the next is the <b>winner and loser effect</b>, and the four-cell count is <b>Fisher’s exact test</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="821e9e">Gustav Fechner founded measured sensing in <i>Elemente der Psychophysik</i> (1860). Wilson Tanner and John Swets brought signal detection to sensing in 1954, and David Green and Swets wrote it up in 1966. W. A. Munson and Mark Gardner described the ABX test in 1950. Ronald Fisher set the one-in-twenty line in 1925 and the four-cell count, with a tea taster, in <i>The Design of Experiments</i> (1935). The 9-point hedonic scale is due to David Peryam and Nancy Girardot (1952). Edward Tolman noted alternation in rats in 1925. Charles Honorton and colleagues ran the first Ganzfeld tests in 1974. Sellakumar Pellow and colleagues checked the elevated plus maze in 1985, Glen Jensen named contrafreeloading in 1963, and Sarah Brosnan and Frans de Waal showed inequity aversion in capuchin monkeys in 2003. Robert Rosenthal named the file-drawer problem in 1979.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

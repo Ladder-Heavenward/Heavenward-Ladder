@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10·econ2 · How Fast Are Prices Really Rising?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r10bio2.html">← 10·bio2 how many receptors does a drug need to fill?</a><a href="r10econ3.html">next: 10·econ3 why does a small yearly rate matter so much? →</a></p>
+  <div class="tags"><span class="tag econ">10·econ2 · economics</span></div>
+  <h1>How Fast Are Prices Really Rising?</h1>
+  <p data-pid="af75cc">How fast are prices really rising? One news report says prices rose 2% this quarter at a yearly pace, another says 3.5% on a year ago, a third says 2.5% so far this year, and all three are right. A price index moves by a factor each period, so 9h’s steps that multiply and 8econ4’s steady rate turn any stretch of time into a yearly rate; the rates differ because they look at different stretches. This page puts the three quoted rates side by side, trims the basket to find the steady part of a month’s rise, builds an index from both years’ baskets, restates old amounts in today’s money, works what rising prices do to tax and to wages, converts a country’s income to dollars with a smoothed rate, and prices the wage a household needs.</p>
+  <p class="gesture" data-pid="f2f753">Turn every change into a factor. To make a short stretch yearly, raise its factor to the number of such stretches in a year; to bring an old amount to today, multiply by the index now over the index then. To see the trend under the noise, sort the price changes with their weights and set the ends aside.</p>
+</header>
+
+<section class="class step" data-step="10econ21">
+  <h2 class="sthead"><span class="stno">10econ21</span>Three Rates From One Index</h2>
+  <p data-pid="af1df7">Sarah reads a country’s quarterly price index: 100.0 a year ago, 101.0 at the end of last year, then 102.4, 103.0 and 103.5 in the three quarters since. She wants to know how fast prices are rising now.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one index, three rates">
+\tfrac{103.5}{103.0} \approx 1.00485 @@ the last quarter’s factor
+1.00485^4 \approx 1.0196 @@ four such quarters (9h1)
+\tfrac{103.5}{100.0} = 1.035 @@ on the same quarter a year ago
+\tfrac{103.5}{101.0} \approx 1.0248 @@ since the end of last year
+  </pre>
+  <p data-pid="155ed0">From here on, the <i>quarter rate at a yearly pace</i> is the last quarter’s factor to the fourth power, minus one; the <i>year-on rate</i> compares with the same quarter a year before; the <i>so-far rate</i> compares with the end of last year, and is not made yearly.</p>
+  <p data-pid="9c2cf2">The quarter rate says 2%, the year-on rate 3.5%, the so-far rate 2.5% over three quarters. The year-on rate still carries the two big rises at the turn of the year, so it answers late; the quarter rate answers at once but jumps with every noisy quarter.</p>
+<div class="eqline c6" data-tex="\big(\tfrac{103.5}{101.0}\big)^{4/3} \approx 1.033"></div>
+  <p data-pid="98cdf6">Three-rates technique: <b>a change over part of a year becomes a yearly pace by raising its factor to the number of such parts in a year, a fourth power for a quarter and a twelfth for a month (a fractional power, 8i, for an odd stretch); the year-on rate is the product of the last four quarters’ factors, so it trails the turns that the quarter rate shows first.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·econ2.1.1</span><span class="ph understand">understand</span>How is a change over part of a year turned into a yearly pace, and why do the quarter rate, the year-on rate and the so-far rate give different answers at the same moment?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10econ22">
+  <h2 class="sthead"><span class="stno">10econ22</span>Trimming the Basket</h2>
+  <p data-pid="c9ada6">Mike’s statistics office has a month’s price changes for seven groups of goods, each with its share of what households spend. Energy jumped and clothing fell; he wants the rise that is likely to last.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>group</th><th>weight</th><th>change</th></tr>
+    <tr><th>clothing</th><td>5</td><td>−1.0%</td></tr>
+    <tr><th>recreation</th><td>15</td><td>0.1%</td></tr>
+    <tr><th>housing</th><td>35</td><td>0.3%</td></tr>
+    <tr><th>transport</th><td>10</td><td>0.4%</td></tr>
+    <tr><th>health</th><td>10</td><td>0.5%</td></tr>
+    <tr><th>food</th><td>15</td><td>0.8%</td></tr>
+    <tr><th>energy</th><td>10</td><td>2.4%</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: four readings of one month">
+\tfrac{52}{100} = 0.52\% @@ every group, weighted (10stat3)
+\tfrac{16}{75} \approx 0.21\% @@ food and energy left out
+\tfrac{32.5}{80} \approx 0.41\% @@ cut 10 of weight from each end
+\htmlClass{new}{0.3\%} @@ where the running weight passes 50
+  </pre>
+  <p data-pid="35c2c1">The rows are already sorted by change. To cut 10 of weight from the bottom, Mike drops clothing and 5 of recreation’s 15; from the top, all of energy. The weighted middle is housing’s change, since the weights run 5, 20, 55 and pass half there.</p>
+  <p data-pid="f3f7df">Trimming technique: <b>to see the lasting part of a rise, sort the price changes with their weights, then either leave out chosen groups and reweight the rest, or cut the same share of weight from each end and average what is left (8stat43’s cut mean, with weights), or take the change at which the running weight passes half.</b> Leaving out food and energy is fixed in advance; cutting the ends drops whatever was wild that month.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·econ2.2.1</span><span class="ph understand">understand</span>What are the three ways of trimming a month’s price changes to see the lasting rise, and how does leaving out chosen groups differ from cutting the ends?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10econ23">
+  <h2 class="sthead"><span class="stno">10econ23</span>An Index Built From Both Years</h2>
+  <p data-pid="3208e2">Joy’s household spent 60 on food and 40 on fuel last year. This year food costs 1.05 times as much and fuel 1.6 times. They burn less fuel, and fuel’s share of their spending ends at 0.44, food’s at 0.56.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s price rise, three ways">
+0.6 \times 1.05 + 0.4 \times 1.6 = 1.27 @@ last year’s basket
+\tfrac{108.9}{88} \approx 1.238 @@ this year’s basket, at both prices
+1.05^{0.58} \times 1.6^{0.42} \approx 1.253 @@ the shares averaged
+  </pre>
+  <p data-pid="92d52e">Last year’s basket overstates the rise: it buys as much fuel as before, though the household moved away from fuel. This year’s basket understates it. From here on, the <i>both-years index</i> multiplies each good’s price factor raised to its average share over the two years.</p>
+<div class="eqline c6" data-tex="0.42 = \tfrac{21}{50}:\ \ 1.6^{0.42} = \big(\sqrt[50]{1.6}\big)^{21}"></div>
+  <p data-pid="b1144c">Both-years technique: <b>a price index that uses the average of the two years’ spending shares as powers on each good’s price factor, and multiplies, lands between the old-basket and new-basket indexes and allows for people turning away from what got dearer.</b> The powers are 8i’s fractional powers, worked by machine. The same index written as a weighted average of logarithms waits for rung 17.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·econ2.3.1</span><span class="ph understand">understand</span>Why does an index built on last year’s basket overstate a price rise, and how does the both-years index use the two years’ spending shares?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10econ24">
+  <h2 class="sthead"><span class="stno">10econ24</span>Old Amounts in Today’s Money</h2>
+  <p data-pid="c111d5">Evita’s shop bought a van for 30,000 when the price index stood at 200; it stands at 240 now. Through the last year, while the index rose from 220 to 240, the shop also kept 10,000 in its bank account.</p>
+  <pre class="lines" data-k="ember" data-label="this page: restating Evita’s books">
+30\,000 \times \tfrac{240}{200} = 36\,000 @@ the van, in today’s money
+10\,000 \times \tfrac{240}{220} \approx 10\,909 @@ what the cash would need to be
+\htmlClass{new}{10\,909 - 10\,000 = 909} @@ lost by holding cash
+  </pre>
+  <p data-pid="86a1a9">The van is a thing: its cost in old money is brought to today by the ratio of two index numbers. The cash is money: it stays 10,000, but 10,000 buys less than it did, and the shortfall is a loss. A sum the shop owes a supplier works the other way, and gains.</p>
+  <p data-pid="a529e3">Restating technique: <b>to put every amount in today’s money, multiply each amount for a thing by the index now over the index when it was bought; amounts of money stay as they are, and holding money across a rise loses the amount times the index factor less one, while owing money gains the same.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·econ2.4.1</span><span class="ph understand">understand</span>How are old amounts restated in today’s money, and why does holding money across a price rise count as a loss while owing it counts as a gain?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10econ25">
+  <h2 class="sthead"><span class="stno">10econ25</span>Tax in Rising Prices</h2>
+  <p data-pid="a87a41">Claire pays 9econ82’s tax: nothing on the first 10,000, 20% to 40,000, 40% above. She earns 40,000. Prices rise 10%, and her pay rises 10% with them, to 44,000. The brackets are not moved.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s tax before and after">
+T(40\,000) = 6000 @@ 15% of her pay
+T(44\,000) = 6000 + 0.4 \times 4000 = 7600 @@ about 17%
+\tfrac{44\,000 - 7600}{1.1} \approx 33\,091 @@ what is left, in old money
+\htmlClass{new}{40\,000 - 6000 = 34\,000} @@ what was left before
+  </pre>
+  <p data-pid="8b1c4b">Her pay kept up with prices, yet she keeps less, because the top 4,000 crossed into the 40% slice. A tax paid late loses for the state in the same way: if tax on this month’s income arrives six months later, and prices rise 4% a month, the state receives the amount divided by 1.04 six times over.</p>
+<div class="eqline c6" data-tex="\tfrac{1}{1.04^6} \approx 0.79"></div>
+  <p data-pid="8a6954">Fixed-brackets technique: <b>when prices and pay rise together and the bracket lines stay where they are, more of each income falls in the higher slices, so the share taken rises with no change in the law; and tax paid a number of periods late is worth one over the price factor to that power, so fast inflation shrinks what the state collects.</b> Moving every line up by the price factor each year undoes the first.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·econ2.5.1</span><span class="ph understand">understand</span>Why does a tax with fixed bracket lines take a larger share when prices and pay rise together, and what does paying tax late do to its worth when prices rise fast?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10econ26">
+  <h2 class="sthead"><span class="stno">10econ26</span>Wages Chasing Prices</h2>
+  <p data-pid="0cac83">In Terry’s town a jump in fuel costs adds 5 points to the price index. Workers win back 80% of each price rise in wages, and firms pass on 75% of each wage rise in prices. Each round’s price rise is 0.8 times 0.75, or 0.6, times the round before.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rounds, in index points">
+5,\ 3,\ 1.8,\ 1.08,\ \ldots @@ steps that multiply by 0.6 (9h1)
+5\,\tfrac{1 - 0.6^n}{1 - 0.6} @@ after n rounds (9h4)
+\htmlClass{new}{\to 12.5} @@ as n grows, since 0.6ⁿ heads to 0
+  </pre>
+  <p data-pid="b18405">For a factor b between 0 and 1, bⁿ heads to 0: 10econ2’s one-plus-a-power gives (1/b)ⁿ at least 1 + n(1/b − 1), and the squeeze (10d) with one-over-n (10f) finishes it. If the two shares multiply to 1 or more, the rounds never shrink and the rises never stop.</p>
+  <p data-pid="c37788">Spiral technique: <b>when wages answer prices and prices answer wages, each by a share of the last rise, the rounds are steps that multiply by the product of the shares; below one, the rounds add up to the first rise over one less that product, and at one or above they run on.</b></p>
+  <p data-pid="bb1ff4">Rising prices also move savings. Cash held for a year keeps 1/1.02 of its worth at 2% inflation and 1/1.1 at 10%, so savers move out of cash into machines and bonds that pay; more of those, the argument goes, means each pays a little less, and a full model of that waits for later econ rungs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·econ2.6.1</span><span class="ph understand">understand</span>When wages and prices each answer the other by a share of the last rise, what decides whether the rounds die out, and what do they add up to when they do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10econ27">
+  <h2 class="sthead"><span class="stno">10econ27</span>A Smoothed Rate for Income in Dollars</h2>
+  <p data-pid="4afd3e">Randy converts a country’s income per head, 189,000 crowns, into dollars. The crown has fallen fast: 40, 44 and 50 crowns to the dollar over three years. Its prices rose from 100 to 108 to 117, against 100, 102 and 104 abroad.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three years’ rates, brought to this year">
+40 \times \tfrac{117/100}{104/100} = 45 @@ two years ago
+44 \times \tfrac{117/108}{104/102} = 46.75 @@ last year
+\tfrac{45 + 46.75 + 50}{3} = 47.25 @@ with this year’s 50
+\htmlClass{new}{\tfrac{189\,000}{47.25} = 4000} @@ dollars a head, not 3780
+  </pre>
+  <p data-pid="6b043c">Each old rate is moved by how much faster prices rose at home than abroad, the ratio of the two index factors. Then the three are averaged, so one bad year does not swing the country’s place in a table of incomes.</p>
+  <p data-pid="25fbaa">Smoothed-rate technique: <b>to convert an income with a rate that one year cannot jerk about, bring each of the last three years’ exchange rates to this year by the home price factor over the foreign price factor, average the three, and divide by the average.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·econ2.7.1</span><span class="ph understand">understand</span>How is a smoothed exchange rate built from three years of rates, and why is each older rate adjusted before averaging?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10econ28">
+  <h2 class="sthead"><span class="stno">10econ28</span>The Wage a Household Needs</h2>
+  <p data-pid="cd2595">Jean and Randy, with one child, agree with a panel of households like theirs on a weekly basket: food 210, rent 330, transport 90, childcare 160, clothing and household 70, other 90. They receive 30 a week for the child. Each adult works 37.5 hours, and each pays 20% on pay above 250 a week.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the wage that pays for the basket">
+950 - 30 = 920 @@ the basket less the benefit
+2\,(G - 0.2(G - 250)) = 920 @@ two adults, each paid G a week
+1.6\,G + 100 = 920,\ \ G = 512.5 @@ solve (9f)
+\htmlClass{new}{\tfrac{512.5}{37.5} \approx 13.67} @@ an hour
+  </pre>
+  <p data-pid="7fba86">Basket-wage technique: <b>to find the wage a household needs, price an agreed basket for its type, take off the benefits it receives, find the pay before tax that leaves that much after tax, and divide by the hours worked.</b> Each part is a rate or a sum (5h); the agreement on the basket is the hard part, and it is redone as prices move.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·econ2.8.1</span><span class="ph understand">understand</span>What are the steps in finding the hourly wage a household needs from an agreed basket, and where do tax and benefits enter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10econ29">
+  <h2 class="sthead"><span class="stno">10econ29</span>Moves to Watch Out For</h2>
+  <p data-pid="6618ce">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a quarter up } 1\%,\ \text{so } 4\% \text{ a year}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; quarters multiply: the yearly pace is the factor to the fourth power (10econ21)
+\text{year-on rate fell, so prices fell}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a lower rate still means prices rose, only more slowly (10econ21)
+\text{old basket, so the true rise}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it ignores people turning from what got dearer and overstates (10econ23)
+\text{cash stayed } 10\,000,\ \text{so no loss}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; money held across a rise loses what the index took (10econ24)
+\text{pay kept up, so tax share is the same}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; fixed bracket lines take more of a risen income (10econ25)
+\text{each round smaller, so it stops soon}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the rounds add up to the first over one less the product of the shares (10econ26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·econ2.9.1</span><span class="ph understand">understand</span>Which move above adds quarterly changes instead of multiplying their factors, and what does the yearly pace come to instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">10·econ2.10.1</span><span class="tagq">do</span>Take a monthly price index for a year from a statistics office, and work the last month’s rate at a yearly pace, the year-on rate and the so-far rate. Say which turned first.</div>
+  <div class="chq"><span class="chid">10·econ2.10.2</span><span class="tagq">make</span>Make up a basket of five groups with weights and a month’s changes in which the cut-ends average sits above the plain weighted average, and say what the wild group was.</div>
+  <div class="chq"><span class="chid">10·econ2.10.3</span><span class="tagq">converse</span>An index that uses the average of the two years’ shares lands between the old-basket and new-basket indexes. Decide whether any index that lands between them must use the average shares, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">10·econ2.10.4</span><span class="tagq">edge</span>Say what the spiral’s rounds do when the product of the two shares is exactly one, and what the sum of the rounds does as the number of rounds grows.</div>
+  <div class="chq"><span class="chid">10·econ2.10.5</span><span class="tagq">open</span>Which trimming of the basket best foretells next year’s prices is still argued over. Say what you would record, over how many years, to compare the ways.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r10bio2.html">← 10·bio2 · how many receptors does a drug need to fill?</a><a href="r10econ3.html">10·econ3 · why does a small yearly rate matter so much? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="749352">The quarter rate at a yearly pace is the <b>annualised quarter-on-quarter</b> rate; the year-on rate is <b>year-on-year</b>; the so-far rate is <b>year-to-date</b>. The trimmed rise is <b>core inflation</b>; leaving out food and energy is the <b>exclusion</b> measure, cutting the ends the <b>trimmed mean</b>, and the weighted middle the <b>weighted median</b>. The old-basket index is the <b>Laspeyres index</b>, the new-basket index the <b>Paasche index</b>, and the both-years index the <b>Törnqvist index</b>, one of the <b>superlative indexes</b> along with the <b>Fisher index</b>. Turning from dearer goods is <b>substitution bias</b> in a fixed basket. Restating in today’s money is <b>constant purchasing power accounting</b> or <b>inflation accounting</b>, and amounts of money are <b>monetary items</b>. Fixed brackets taking more is <b>bracket creep</b> or <b>fiscal drag</b>, moving the lines is <b>indexation</b>, and the loss on late tax is the <b>Olivera-Tanzi effect</b>. Wages and prices chasing each other is the <b>wage-price spiral</b>; savers moving out of cash as inflation rises is the <b>Mundell-Tobin effect</b>. The smoothed rate is the World Bank’s <b>Atlas method</b>. The wage a household needs is a <b>living wage</b>, and finding it from an agreed basket is a <b>budget standard</b>, as in the <b>Minimum Income Standard</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9ee9c6">Étienne Laspeyres proposed his index in 1871 and Hermann Paasche his in 1874; Leo Törnqvist set out the index that bears his name in 1936, and W. Erwin Diewert named the superlative indexes in 1976. Julio Olivera described the loss on late tax in 1967 and Vito Tanzi in 1977. Robert Mundell wrote on inflation and the real interest rate in 1963 and James Tobin in 1965. The World Bank has used the Atlas method since the early 1970s. The Minimum Income Standard for the United Kingdom has been worked out by Loughborough University with the Joseph Rowntree Foundation since 2008.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

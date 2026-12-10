@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·phys2 · Can a Whole Circuit Be Swapped for One Battery and One Resistor?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09nav7.html">← 9·nav7 how do rocks and shores record a speed?</a><a href="r09phys3.html">next: 9·phys3 how does an instrument turn a reading into a number? →</a></p>
+  <div class="tags"><span class="tag phys">9·phys2 · physics</span></div>
+  <h1>Can a Whole Circuit Be Swapped for One Battery and One Resistor?</h1>
+  <p data-pid="d8aaf5">Can a whole circuit be swapped for one battery and one resistor? 8elec21 switched on one battery at a time and added, and 8elec23 turned a triangle into a star. This page goes further: whatever is inside a box of batteries and resistors, seen from its two ends it acts as one battery with one hidden resistance, as 7phys42’s cell did. Two readings fix it, because the voltage at the ends is a linear function of the current drawn (9e). The page reads the same box as a steady current with a resistor beside it, follows the current round a ring of sockets fed from both ends, sizes a house supply for what is on at once, finds where a spot of light falls on a strip from how its current splits, and explains a magnet sensor in a hard drive as two currents side by side.</p>
+  <p class="gesture" data-pid="742d82">Draw a little current from the two ends and read the voltage; draw more and read again. The two pairs fix one line: its start is the battery, and its step, turned positive, is the resistor. Wherever a current has two roads, it splits in inverse proportion to their resistances (7phys4).</p>
+</header>
+
+<section class="class step" data-step="9phys21">
+  <h2 class="sthead"><span class="stno">9phys21</span>Two Readings Fix the Box</h2>
+  <p data-pid="2b60a3">Randy’s sensor box has two ends sticking out. Inside, as in 8elec1, a 12 V supply feeds 6 kΩ and 3 kΩ in a row, and the ends are joined across the 3 kΩ. He does not open it. He joins a 6 kΩ load and reads 3 V; then a 2 kΩ load and reads 2 V. A volt over a kilohm is a milliampere, so the proportion law (7phys3) gives the currents.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two readings as two pairs">
+6 \text{ k}\Omega:\ I = \tfrac36 = 0.5 \text{ mA},\ V = 3 @@ pair (0.5, 3)
+2 \text{ k}\Omega:\ I = \tfrac22 = 1 \text{ mA},\ V = 2 @@ pair (1, 2)
+m = \dfrac{2 - 3}{1 - 0.5} = -2 @@ step (9e)
+\htmlClass{new}{V = 4 - 2I} @@ start 3 + 2 × 0.5 = 4
+  </pre>
+  <p data-pid="fb98eb">Read the line as a cell with a hidden resistance (7phys42): with no current the ends give 4 V, and each milliampere drawn costs 2 V inside, the drop across 2 kΩ. So the box acts as a 4 V battery in a row with 2 kΩ. Check against the inside: the open voltage is 12 × 3/9 = 4 V (8elec1), and with the supply replaced by a plain wire the 6 and 3 kΩ sit side by side, 18/9 = 2 kΩ (7phys4).</p>
+  <p data-pid="9cb160">Why a line: by 8elec21’s one-source technique, the voltage at the ends is what the inside batteries give with nothing drawn, plus what the drawn current alone gives with every battery a plain wire, and that part is in proportion to the current. One-battery technique: <b>any network of batteries and resistors, seen from two ends, acts as one battery in a row with one resistor: the battery is the voltage with nothing joined, and the resistor is the step of voltage against current drawn, turned positive, which is also the resistance between the ends with every battery replaced by a plain wire.</b></p>
+  <p data-pid="dfe0ec">Now any load is a one-line sum: 4 kΩ on the box draws 4/6 of a milliampere. And 8elec5’s loading sag is plain to see: a meter of resistance M reads 4 × M/(M + 2). Where the inside is a bridge, 8elec23’s triangle-to-star finds the resistor.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys2.1.1</span><span class="ph understand">understand</span>What two things fix the one battery and one resistor that a network acts as, and why does the voltage at its ends fall in a straight line as current is drawn?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys22">
+  <h2 class="sthead"><span class="stno">9phys22</span>The Same Box as a Steady Current</h2>
+  <p data-pid="acdede">Randy joins the two ends of his box with a plain wire, through a current meter, and reads 2 mA. That is the zero of the line V = 4 − 2I: the current at which the ends have no voltage left (9e5’s table: the zero is −b/m).</p>
+  <p data-pid="c204d7">From here on, a <i>steady-current source</i> is a part that sends the same current whatever is joined to it. Picture one sending 2 mA, with 2 kΩ side by side with it. With nothing joined, all 2 mA goes through the 2 kΩ: 4 V. With a load joined, the 2 mA splits between the two roads (7phys4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the steady-current picture">
+I_{\text{short}} = \tfrac{4}{2} = 2 \text{ mA} @@ zero of the line
+2 \text{ k}\Omega \text{ load: } \tfrac{2}{2 + 2} \times 2 = 1 \text{ mA} @@ split in inverse proportion
+\htmlClass{new}{\text{the same } 1 \text{ mA, } 2 \text{ V as before}} @@ one box, two pictures
+  </pre>
+  <p data-pid="abc83c">Steady-current technique: <b>the same network also acts as a steady-current source side by side with the same resistor: its current is what flows when the two ends are joined by a plain wire, and it equals the open voltage over the resistor.</b> The two pictures are the line read from its two ends: the battery picture from where it meets the voltage axis, the current picture from its zero.</p>
+<div class="eqline c6" data-tex="E = I_{\text{short}} \times R"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys2.2.1</span><span class="ph understand">understand</span>How is the steady-current picture of a network found, and how is it tied to the one-battery picture?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys23">
+  <h2 class="sthead"><span class="stno">9phys23</span>A Ring Shares Its Load</h2>
+  <p data-pid="291dee">In British houses the sockets of a floor are often wired as a ring: the cable leaves the fuse board, visits each socket in turn and comes back to the board. A heater at one socket draws its current along both legs of the ring at once. Say the ring is 60 m of cable round and the heater, drawing 20 A, is 15 m along it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the split at 15 m of 60">
+\text{legs: } 15 \text{ m and } 45 \text{ m, side by side} @@ resistance in proportion to length
+\text{short leg: } \tfrac{45}{60} \times 20 = 15 \text{ A} @@ split in inverse proportion (7phys4)
+\htmlClass{new}{\text{long leg: } \tfrac{15}{60} \times 20 = 5 \text{ A}} @@ adds to 20 (7phys5)
+  </pre>
+  <p data-pid="ba32f9">Measured in metres of cable, the two legs side by side are 15 × 45/60, about 11 m, against 15 m for a single run. A load at a along a ring of length L meets a(L − a)/L. Complete the sameness (8i): a(L − a) = L²/4 − (a − L/2)², so the worst place is the middle, where the ring is L/4, half the L/2 of a single run to the same socket.</p>
+<div class="eqline c6" data-tex="\tfrac{a(L - a)}{L} \le \tfrac{L}{4}"></div>
+  <p data-pid="afe008">Ring technique: <b>a load on a ring fed from both ends draws its current along both legs, each carrying a share in inverse proportion to its own length, so the ring acts as its two legs side by side; at worst, at the middle, it has half the resistance of a single run to the same place.</b> So a ring can use thinner cable than a single run to its far end. A ring broken at one place still works, as a single run, and nobody notices: electricians test for that.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys2.3.1</span><span class="ph understand">understand</span>How does a load on a ring split its current between the two legs, and where on the ring is the resistance largest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys24">
+  <h2 class="sthead"><span class="stno">9phys24</span>Not Everything Is On at Once</h2>
+  <p data-pid="e0a8b9">A ring of ten sockets, each made for up to 13 A, could in sum be asked for 130 A. The usual ring is protected at 32 A. That is safe only because the ten are almost never all on at their largest at once.</p>
+  <p data-pid="f0cdac">Evita sizes the supply for her workshop: lights 5 A, a ring 32 A, a heater 20 A, a saw 16 A, a kiln 27 A. The largest of each adds to 100 A. Her records show the most ever drawn at once was 50 A.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sizing by what is on at once">
+5 + 32 + 20 + 16 + 27 = 100 \text{ A} @@ every largest, added
+\text{most at once} = 50 \text{ A} @@ from her records
+\htmlClass{new}{\text{diversity} = \tfrac{100}{50} = 2} @@ size for 100 ÷ 2
+  </pre>
+  <p data-pid="144df3">From here on, the <i>diversity</i> of a group of loads is the sum of each one’s largest demand over the largest demand of the group at once. It is at least 1, since the group at once can never draw more than every load at its largest. Diversity technique: <b>size a shared supply by the largest demand expected at once: the sum of each load’s largest, divided by the group’s diversity, never by the plain sum alone and never below the largest single load.</b></p>
+<div class="eqline c6" data-tex="\text{supply} = \dfrac{\textstyle\sum \text{largest demands}}{\text{diversity}}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys2.4.1</span><span class="ph understand">understand</span>What does the diversity of a group of loads measure, and how is it used to size a shared supply?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys25">
+  <h2 class="sthead"><span class="stno">9phys25</span>Where a Spot of Light Falls</h2>
+  <p data-pid="f4562c">Some distance sensors throw a dot of light onto a target and watch where its reflection lands on a strip a few millimetres long. The strip is a uniform resistor that lets in current where light hits it. The current flows out to the two ends, splitting between the two roads.</p>
+  <p data-pid="e7661e">Say the strip is 10 mm long and the ends read 1 μA and 3 μA. The road to each end is in proportion to its length, so the current splits in inverse proportion to the distance to each end (7phys4): the nearer end gets more.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spot from the two currents">
+I_1 : I_2 = (10 - a) : a @@ a from end 1, in mm
+\tfrac{a}{10} = \tfrac{I_2}{I_1 + I_2} = \tfrac34 @@ share of the whole
+a = 7.5,\ \ x = a - 5 = 2.5 @@ x from the middle
+\htmlClass{new}{x = \tfrac{L}{2} \cdot \tfrac{I_2 - I_1}{I_1 + I_2}} @@ in general
+  </pre>
+  <p data-pid="406023">Dim the light and both currents shrink by the same factor, which cancels top and bottom. So the answer is the place, whatever the brightness. Split-strip technique: <b>current let in at one point of a uniform resistive strip splits between the two ends in inverse proportion to its distance from each, so the point’s place from the middle is half the length times the difference of the end currents over their sum; the size of the current cancels.</b></p>
+<div class="eqline c6" data-tex="x \text{ is a linear function of } \tfrac{I_2 - I_1}{I_1 + I_2}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys2.5.1</span><span class="ph understand">understand</span>How do the currents at the two ends of a resistive strip give where current entered it, and why does the brightness not matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys26">
+  <h2 class="sthead"><span class="stno">9phys26</span>Two Kinds of Electron, Two Roads</h2>
+  <p data-pid="42fdc1">The read head of a hard drive is a sandwich of two thin magnetic layers with a thin non-magnetic layer between. One layer is fixed; the other turns with the bit passing under it. Its resistance is low when the two layers point the same way and higher when they are opposed.</p>
+  <p data-pid="06b2ea">From here on, an electron’s <i>kind</i> is one of two, and in a magnetised layer one kind passes easily, with resistance r, and the other with difficulty, with resistance R. Which kind is easy depends on which way the layer points. Treat the two kinds as two currents side by side, each crossing both layers in a row. Take r = 1 and R = 4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two kinds side by side">
+\text{same way: } (1 + 1) \parallel (4 + 4) @@ one kind easy in both
+= \tfrac{2 \cdot 8}{2 + 8} = 1.6 @@ product over sum (7phys4)
+\text{opposed: } (1 + 4) \parallel (4 + 1) = 2.5 @@ each kind slowed once
+\htmlClass{new}{\tfrac{2.5 - 1.6}{1.6} \approx 56\%} @@ the rise when opposed
+  </pre>
+  <p data-pid="bce99d">In general: same way gives 2rR/(r + R), opposed gives (r + R)/2. Opposed is never less, since (r + R)² − 4rR = (R − r)², never negative (8f). Two-kinds technique: <b>treat electrons of the two kinds as two currents side by side, each crossing the layers in a row; with the layers pointing the same way one kind has an easy road all through and the resistance is low, and opposed, each kind is slowed in one layer and the resistance is higher, by more the more r and R differ.</b></p>
+  <p data-pid="5e4d86">The same sandwich, with its free layer set one way or the other and left there, stores a bit that stays without power. Why electrons come in two kinds at all waits for rung 38.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys2.6.1</span><span class="ph understand">understand</span>How does treating the two kinds of electron as two currents side by side explain why opposed layers resist more?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys27">
+  <h2 class="sthead"><span class="stno">9phys27</span>Moves to Watch Out For</h2>
+  <p data-pid="4f728b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the box’s resistor} = \tfrac{\text{open voltage}}{\text{any current}}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the resistor is the step of the line; the open voltage over a load current mixes in the load (9phys21)
+\text{one reading fixes the box}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a line needs two pairs: open voltage and one load, or two loads (9phys21)
+\text{short current} = \text{open voltage} \times R\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the short current is the open voltage over the resistor (9phys22)
+\text{a ring load splits half and half}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only at the middle; elsewhere the near leg carries more (9phys23)
+\text{supply} = \text{sum of every largest load}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; safe but oversized; divide by the diversity (9phys24)
+\text{brighter spot, place moves}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; both currents scale together and the ratio cancels it (9phys25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys2.7.1</span><span class="ph understand">understand</span>Which move above reads a network’s resistor from a single reading, and what does the line of voltage against current need instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·phys2.8.1</span><span class="tagq">do</span>Take a network of several batteries and resistors, find its one battery and one resistor from two load readings, and check them against the inside.</div>
+  <div class="chq"><span class="chid">9·phys2.8.2</span><span class="tagq">make</span>Make up two different networks, with different insides, that act exactly the same from their two ends.</div>
+  <div class="chq"><span class="chid">9·phys2.8.3</span><span class="tagq">converse</span>Every network of batteries and resistors gives a straight line of voltage against current. Decide whether a box whose readings lie on a straight line must hold only batteries and resistors, and give a reason or a part that breaks it.</div>
+  <div class="chq"><span class="chid">9·phys2.8.4</span><span class="tagq">edge</span>Say what the one-battery picture gives for a network with no battery inside, and what the steady-current picture gives for a network whose resistor is zero.</div>
+  <div class="chq"><span class="chid">9·phys2.8.5</span><span class="tagq">open</span>A ring broken at one place still works and hides the break. Say how you would find a break, and roughly where it is, from readings at the board alone.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09nav7.html">← 9·nav7 · how do rocks and shores record a speed?</a><a href="r09phys3.html">9·phys3 · how does an instrument turn a reading into a number? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ddaabd">The one battery and one resistor is the <b>Thévenin equivalent</b>, from <b>Thévenin’s</b> result; the steady current and resistor side by side is the <b>Norton equivalent</b>. The steady-current source is an <b>ideal current source</b>; the open voltage is the <b>open-circuit voltage</b> and the plain-wire current the <b>short-circuit current</b>. Switching on one battery at a time (8elec21) is <b>superposition</b>, and the triangle to star (8elec23) is the <b>star-delta</b> or <b>Y-Δ transform</b>. The ring is a <b>ring circuit</b> or <b>ring final circuit</b>, a single run a <b>radial circuit</b>, and diversity the <b>diversity factor</b>; its reciprocal is the <b>coincidence factor</b>. The strip is a <b>position sensitive device</b> (PSD), here a lateral-effect photodiode. The sandwich is a <b>spin valve</b>, the drop and rise of resistance <b>giant magnetoresistance</b> (GMR), the two kinds <b>spin-up</b> and <b>spin-down</b>, the two-road picture the <b>two-current model</b> of Mott; the bit store is <b>magnetoresistive RAM</b>, set in newer chips by <b>spin-transfer torque</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="35c766">Hermann von Helmholtz stated the one-battery result in 1853, and Léon Charles Thévenin again in 1883. Edward Lawry Norton wrote the steady-current form in a Bell Labs report in 1926, and Hans Ferdinand Mayer published it the same year. Ring circuits were proposed in a British wartime study of 1944 on post-war building, to save copper, and entered the wiring rules in 1947. Nevill Mott proposed the two-current picture in 1936. Albert Fert and Peter Grünberg found giant magnetoresistance separately in 1988, and IBM shipped spin-valve read heads in 1997.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

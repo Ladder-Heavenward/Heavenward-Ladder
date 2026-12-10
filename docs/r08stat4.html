@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·stat4 · How Far Out Is Too Far Out?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08stat3.html">← 8·stat3 how should a group weigh its guesses?</a><a href="r08stat5.html">next: 8·stat5 did you really taste the difference? →</a></p>
+  <div class="tags"><span class="tag stat">8·stat4 · statistics</span></div>
+  <h1>How Far Out Is Too Far Out?</h1>
+  <p data-pid="c4726e">How far out is too far out? A judge’s score sits far below the others, a lab reading sits apart from its repeats, a list of waiting times trails off to the right. One wild value can drag the mean and swell the standard deviation of 8stat1, and a lopsided list can look wild when it is not. This page caps the spread of any list by its range, computes the spread one reading at a time without losing digits, builds middles and spreads that a wild value cannot drag, tests whether the most extreme reading belongs, stretches 5stat2’s fences for a lopsided list, and reads the spread of a heartbeat.</p>
+  <p class="gesture" data-pid="df0e0a">Sort the list (5stat2) and look at its ends. Either cut or clip the ends before averaging, or measure from the median instead of the mean. To question one reading, measure how far it sits from the rest, in units of the spread or of the range, and compare with a fixed line set before looking.</p>
+</header>
+
+<section class="class step" data-step="8stat41">
+  <h2 class="sthead"><span class="stno">8stat41</span>The Spread Is at Most Half the Range</h2>
+  <p data-pid="f06563">Joy’s quiz is marked from 0 to 10. Whatever her class scores, the standard deviation of the marks can never pass 5, and it reaches 5 only if half the class scores 0 and half scores 10.</p>
+  <p data-pid="1066be">Take the point halfway between the least value m and the greatest M. Every value lies within half the range of it. 8stat1’s squared-misses technique says the mean makes the total of squared misses least, so the squared misses from the halfway point are at least as big.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the spread is capped">
+c = \tfrac{m + M}{2},\ \ |x_i - c| \le \tfrac{M - m}{2} @@ every value lies in [m, M] (8h)
+\sigma^2 \le \tfrac1n \textstyle\sum (x_i - c)^2 @@ the mean is the best centre (8stat1)
+\le \big(\tfrac{M - m}{2}\big)^2 @@ each square at most the half range squared
+\htmlClass{new}{\sigma \le \tfrac{M - m}{2}} @@ square roots keep order (8f)
+  </pre>
+  <p data-pid="de2a48">Half-range technique: <b>the standard deviation of any list is at most half its range, with equality exactly when half the values sit at each end.</b> Equality needs every value at an end, so that each miss is half the range, and the mean at the halfway point, so that the first step loses nothing; that puts half the values at each end. A computed spread bigger than half the range is an arithmetic slip.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat4.1.1</span><span class="ph understand">understand</span>Why can the standard deviation of a list never pass half its range, and what must the list look like for it to equal half the range?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat42">
+  <h2 class="sthead"><span class="stno">8stat42</span>The Spread One Reading at a Time</h2>
+  <p data-pid="610876">Mike’s logger records a reading every second and must keep the spread up to date without storing the readings. 8stat1’s shortcut, the mean of the squares less the square of the mean, needs only two running totals. But the logger keeps 8 significant figures (8comp1), and its readings are near ten million.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shortcut on 10 000 004, 10 000 007, 10 000 013, 10 000 016">
+(10^7 + 4)^2 = 10^{14} + 8 \cdot 10^7 + 16 @@ kept: 1.0000008 × 10¹⁴
+\text{mean of squares, kept: } 1.0000020 \times 10^{14} @@ the 16s and their like are lost
+\text{square of mean, kept: } 1.0000020 \times 10^{14} @@ mean 10 000 010
+\htmlClass{new}{\text{shortcut: } 0;\ \text{true } \sigma^2 = 22.5} @@ every figure that differed was cut
+  </pre>
+  <p data-pid="958472">The fix keeps the running mean and the running sum of squared misses from it, S, and updates both as each reading x arrives. Let d be the new reading less the old mean. The new mean is the old one plus d over the count; S grows by d times the new reading less the new mean. 8stat1’s technique, with c the old mean, proves it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the update is right, k readings">
+\textstyle\sum (x_i - \bar x_{\text{old}})^2 = S_{\text{new}} + k(\tfrac dk)^2 @@ squared misses (8stat1)
+\text{left side} = S_{\text{old}} + d^2 @@ the old readings give S, the new one d²
+S_{\text{new}} = S_{\text{old}} + d^2(1 - \tfrac1k) @@ 
+\htmlClass{new}{= S_{\text{old}} + d\,(x - \bar x_{\text{new}})} @@ x less the new mean is d less d/k
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: the update on 4, 7, 13, 16">
+4:\ \bar x = 4,\ S = 0 @@ 
+7:\ d = 3,\ \bar x = 5.5,\ S = 3 \times 1.5 = 4.5 @@ 
+13:\ d = 7.5,\ \bar x = 8,\ S = 4.5 + 37.5 = 42 @@ 
+\htmlClass{new}{16:\ d = 8,\ \bar x = 10,\ S = 42 + 48 = 90} @@ σ² = 90/4 = 22.5
+  </pre>
+  <p data-pid="f9a1da">One-pass technique: <b>keep the running mean and the running sum of squared misses from it; for each new reading, move the mean by the reading’s miss over the count, and add to the sum the old miss times the new miss.</b> Every number it handles is a miss, of the size of the spread, so no figures are wasted on the shared part of the readings, which is what the shortcut threw away.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat4.2.1</span><span class="ph understand">understand</span>How can the spread be kept up to date one reading at a time, and why does the shortcut of the mean of the squares less the square of the mean lose figures?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat43">
+  <h2 class="sthead"><span class="stno">8stat43</span>Cut the Ends, or Clip Them</h2>
+  <p data-pid="444515">Seven judges score Sarah’s dance: 6.0, 7.0, 7.5, 7.5, 8.0, 8.5, and one judge, who misread the card, 2.0. The mean is dragged to about 6.64. Sorted, the harsh score sits at one end, alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: seven scores, sorted">
+2.0,\ 6.0,\ 7.0,\ 7.5,\ 7.5,\ 8.0,\ 8.5 @@ mean 46.5/7 ≈ 6.64
+\text{cut one each end: } \tfrac{36}{5} = 7.2 @@ the five in the middle
+\text{clip: } 6.0, 6.0, 7.0, 7.5, 7.5, 8.0, 8.0 @@ each end set to its neighbour
+\htmlClass{new}{\tfrac{50}{7} \approx 7.14;\ \text{median } 7.5} @@ all three near the panel
+  </pre>
+  <p data-pid="3bbdc9">From here on, a <i>cut mean</i> drops the same number of values from each end of the sorted list and averages the rest; a <i>clipped mean</i> sets each of those end values equal to the nearest value kept, and averages all of them. The <i>drag-proof count</i> of a middle is how many values can be moved anywhere at all before the middle can be moved anywhere: none for the mean, one for a mean cut by one at each end, and nearly half for the median.</p>
+  <p data-pid="0cd901">Cut-and-clip technique: <b>sort the list, then drop, or set to their nearest kept neighbour, the same number of values at each end before averaging; the more values cut or clipped, the more wild values the middle can withstand.</b> Cut too many and only the median is left; cut none and only the mean. Choose the count before seeing the scores.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat4.3.1</span><span class="ph understand">understand</span>What do cutting and clipping the ends of a sorted list do to its mean, and how many wild values can each kind of middle withstand?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat44">
+  <h2 class="sthead"><span class="stno">8stat44</span>Spread Measured From the Median</h2>
+  <p data-pid="b00c12">The same harsh score swells the spread. The standard deviation of Sarah’s seven scores is about 2.03, most of it from the one score of 2.0. Measure instead each score’s distance from the median, 7.5, and take the median of those distances.</p>
+  <pre class="lines" data-k="ember" data-label="this page: distances from the median 7.5">
+5.5,\ 1.5,\ 0.5,\ 0,\ 0,\ 0.5,\ 1.0 @@ the sizes of the misses (8h)
+\text{sorted: } 0,\ 0,\ 0.5,\ \htmlClass{new}{0.5},\ 1.0,\ 1.5,\ 5.5 @@ median 0.5
+\tfrac{2.0 - 7.5}{0.5} = -11 @@ the harsh score, in these units
+  </pre>
+  <p data-pid="57ed08">From here on, the <i>median miss</i> of a list is the median of the distances of its values from its median. Median-miss technique: <b>measure spread by the median distance from the median, and measure how far out a value is by its distance from the median in units of the median miss.</b> Like the median, it can withstand nearly half the values being wild. For a list shaped like rung 30’s bell curve the median miss is about two thirds of the standard deviation; that is where the factor comes from.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat4.4.1</span><span class="ph understand">understand</span>How is spread measured from the median so that one wild value cannot swell it, and how is it used to say how far out a value is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat45">
+  <h2 class="sthead"><span class="stno">8stat45</span>The Middle of All the Pair Averages</h2>
+  <p data-pid="fc3d11">Randy times his bus ride on five days: 21, 22, 24, 25 and, on a day of road works, 38 minutes. The mean is 26 and the median 24. A third middle uses every pair: average each value with each other value, and with itself, and take the median of all those averages.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>21</th><th>22</th><th>24</th><th>25</th><th>38</th></tr>
+    <tr><th>21</th><td>21</td><td>21.5</td><td>22.5</td><td>23</td><td>29.5</td></tr>
+    <tr><th>22</th><td></td><td>22</td><td>23</td><td>23.5</td><td>30</td></tr>
+    <tr><th>24</th><td></td><td></td><td>24</td><td>24.5</td><td>31</td></tr>
+    <tr><th>25</th><td></td><td></td><td></td><td>25</td><td>31.5</td></tr>
+    <tr><th>38</th><td></td><td></td><td></td><td></td><td>38</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: the fifteen pair averages, sorted">
+21,\ 21.5,\ 22,\ 22.5,\ 23,\ 23,\ 23.5 @@ 
+\htmlClass{new}{24},\ 24.5,\ 25,\ 29.5,\ 30,\ 31,\ 31.5,\ 38 @@ the eighth of fifteen: 24
+  </pre>
+  <p data-pid="3d127d">Pair-average technique: <b>average every pair of values, each value also paired with itself, and take the median of those averages as the middle.</b> On a list without wild values it moves almost as little from sample to sample as the mean does; a wild value spoils only the pairs it is in, and the median of the averages ignores them unless they are many.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat4.5.1</span><span class="ph understand">understand</span>How is a middle built from the averages of all pairs of values, and why does a wild value move it little?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat46">
+  <h2 class="sthead"><span class="stno">8stat46</span>A Charge Between the Square and the Size</h2>
+  <p data-pid="78862e">8stat2 showed that charging each miss its square makes the mean best, and charging its size makes the median best. A charge in between treats small misses like squares and big ones like sizes. Take Randy’s bus times and a bend at 2 minutes: a miss up to 2 is charged its square; past 2, the charge grows only by 4 for each extra minute.</p>
+<div class="eqline c6" data-tex="\text{charge}(e) = e^2 \text{ if } |e| \le 2;\ \ 4|e| - 4 \text{ if } |e| \gt 2"></div>
+  <p data-pid="687837">The mean is where the misses add to 0 (8stat1). The best centre for the bent charge is where the misses, each first clipped to between −2 and 2, add to 0. Finding why needs rung 14’s slopes; checking a centre needs only 8g’s arithmetic.</p>
+  <pre class="lines" data-k="ember" data-label="this page: clipped misses that add to 0">
+c = \tfrac{71}{3} \approx 23.67 @@ try a centre
+\text{misses: } -2.67,\ -1.67,\ 0.33,\ 1.33,\ 14.33 @@ 
+\text{clipped: } -2,\ -1.67,\ 0.33,\ 1.33,\ 2 @@ the ends set to ∓2
+\htmlClass{new}{\text{sum} = 0} @@ below the median 24 and the mean 26
+  </pre>
+  <p data-pid="7ffd59">Bent-charge technique: <b>charge each miss its square up to a chosen bend and its size beyond, so the best centre is where the misses, clipped at the bend, add to zero: near the mean for well-behaved lists, near the median when a few values are wild.</b> The bend is chosen in units of the spread, often in units of footing 4’s median miss.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat4.6.1</span><span class="ph understand">understand</span>What charge sits between counting a miss by its square and by its size, and how is a centre checked for that charge without slopes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat47">
+  <h2 class="sthead"><span class="stno">8stat47</span>The Gap Over the Range</h2>
+  <p data-pid="904cd4">Jean titrates the same acid five times (8chem6) and reads 20.1, 20.2, 20.2, 20.3 and 21.0 millilitres. The last looks wrong. Compare the gap between it and its nearest neighbour with the range of all five.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s five readings">
+\text{gap: } 21.0 - 20.3 = 0.7 @@ to the nearest neighbour
+\text{range: } 21.0 - 20.1 = 0.9 @@ 
+\tfrac{0.7}{0.9} \approx 0.78 @@ the gap ratio
+\htmlClass{new}{0.78 \gt 0.710} @@ the printed line for five readings
+  </pre>
+  <p data-pid="166e58">From here on, the <i>gap ratio</i> of the most extreme reading is its gap to the nearest reading over the range. Gap-ratio technique: <b>for a small set of repeats, divide the gap between the most extreme reading and its neighbour by the range, and question the reading when the ratio passes the printed line for that number of readings.</b> The printed lines come from rung 30’s bell curve; with them, a reading that belongs passes its line only about once in twenty sets. The test is used once per set, on one end, and a questioned reading is checked, not simply thrown away (8stat6).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat4.7.1</span><span class="ph understand">understand</span>How does comparing the most extreme reading’s gap with the range decide whether to question it, and why is the test used only once per set?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat48">
+  <h2 class="sthead"><span class="stno">8stat48</span>Distance in Units of the Spread</h2>
+  <p data-pid="e3cbfc">Measure Jean’s 21.0 another way: its distance from the mean, in units of the sample spread s of 8stat1. The mean is 20.36.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s readings, from the mean 20.36">
+\text{misses: } -0.26, -0.16, -0.16, -0.06, 0.64 @@ 
+s^2 = \tfrac{0.532}{4} = 0.133,\ \ s \approx 0.365 @@ the sample version (8stat1)
+\htmlClass{new}{\tfrac{0.64}{0.365} \approx 1.75} @@ printed line for five: 1.715
+  </pre>
+  <p data-pid="4970e3">This distance can never be large in a small set. Let the far reading miss the mean by d. The other misses add to −d, so by 8stat4’s dot-bound their squares add to at least d² over the number of them. That caps the distance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cap on the distance, n readings">
+\text{others: squares} \ge \tfrac{d^2}{n - 1} @@ dot-bound with a list of 1s (8stat4)
+(n - 1)s^2 \ge d^2 + \tfrac{d^2}{n - 1} = \tfrac{n\,d^2}{n - 1} @@ 
+\htmlClass{new}{\tfrac{d}{s} \le \tfrac{n - 1}{\sqrt n}} @@ for five: about 1.79
+  </pre>
+  <p data-pid="bc3517">Spread-distance technique: <b>measure the most extreme reading’s distance from the mean in units of the sample spread, and question it when that passes the printed line for the number of readings; the distance can never pass the count less one over the root of the count, so a very small set can never flag anything.</b> An older rule questions a reading when the chance of one so far out, times the number of readings, is less than a half; the chance comes from rung 30’s bell curve.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat4.8.1</span><span class="ph understand">understand</span>How is the most extreme reading’s distance from the mean measured in units of the spread, and why can that distance never be large in a very small set?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat49">
+  <h2 class="sthead"><span class="stno">8stat49</span>Fences That Lean With the List</h2>
+  <p data-pid="d39bc9">Claire logs how long six customers wait at a counter: 2, 3, 4, 5, 7 and 15 minutes. Waiting times trail off to the right: most waits are short and a few are long. 5stat2’s fences flag the 15, though a long wait is ordinary here.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 5stat2’s fences">
+Q_1 = 3,\ Q_3 = 7,\ \text{gap } 4 @@ the median is 4.5
+\htmlClass{new}{7 + 1.5 \times 4 = 13 \lt 15} @@ flagged
+  </pre>
+  <p data-pid="c08d3e">Measure the lean. For each pair of a value at or below the median and a value at or above it, take the upper one’s distance from the median less the lower one’s, over their gap. That lies between −1 and 1, and is 0 when the pair sits evenly about the median. The median of these pair scores is the list’s lean.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>5</th><th>7</th><th>15</th></tr>
+    <tr><th>2</th><td>−0.667</td><td>0</td><td>0.615</td></tr>
+    <tr><th>3</th><td>−0.5</td><td>0.25</td><td>0.75</td></tr>
+    <tr><th>4</th><td>0</td><td>0.667</td><td>0.909</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: the lean of Claire’s waits">
+\tfrac{(x_j - 4.5) - (4.5 - x_i)}{x_j - x_i} @@ each pair’s score
+\text{sorted: } -0.667, -0.5, 0, 0, \htmlClass{new}{0.25}, \dots @@ the median of nine: 0.25
+\text{stretched upper fence} \approx 19.7 \gt 15 @@ not flagged
+  </pre>
+  <p data-pid="a2c16a">From here on, the <i>lean</i> of a list is the median of those pair scores. Leaning-fence technique: <b>measure a list’s lean by the median, over pairs straddling the median, of how much further the upper one sits from it than the lower, over their gap; when the list leans right, push the upper fence out and pull the lower one in, and the other way when it leans left.</b> The stretch is a factor that grows with the lean, set with rung 17’s powers; here it multiplies the upper reach by about 2.1.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat4.9.1</span><span class="ph understand">understand</span>How is the lean of a list measured from pairs on either side of its median, and why should the fences move with it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat410">
+  <h2 class="sthead"><span class="stno">8stat410</span>The Spread of a Heartbeat</h2>
+  <p data-pid="0397ad">Evita’s watch records the time between one heartbeat and the next, in thousandths of a second: 800, 820, 780, 840 and 810. A healthy heart does not beat like a clock; trainers and doctors read how much these gaps vary.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five gaps between beats">
+\bar x = 810;\ \text{misses } -10, 10, -30, 30, 0 @@ 
+\sigma^2 = \tfrac{2000}{5} = 400,\ \ \sigma = 20 @@ the overall spread (8stat1)
+\text{each less the one before: } 20, -40, 60, -30 @@ successive differences
+\htmlClass{new}{\sqrt{\tfrac{6500}{4}} \approx 40.3} @@ root of the mean square
+  </pre>
+  <p data-pid="a38001">From here on, the <i>beat-to-beat swing</i> is the square root of the mean of the squared differences between each gap and the one before. The overall spread counts slow drifts, such as a heart slowing as its owner sits down; the swing counts only quick changes from one beat to the next, so a slow steady drift raises the first and barely moves the second.</p>
+  <p data-pid="0b0173">Heartbeat technique: <b>from a list of gaps between beats, take the standard deviation for the overall spread and the root of the mean squared difference between neighbours for the quick swing, and list each gap beside the next to see the pattern.</b> Drawing each gap against the next as a point waits for rung 18’s plane, and splitting the swing into slow and fast rhythms waits for rung 32.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat4.10.1</span><span class="ph understand">understand</span>How are the overall spread and the beat-to-beat swing found from a list of gaps between beats, and why does a slow drift affect one more than the other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8stat411">
+  <h2 class="sthead"><span class="stno">8stat411</span>Moves to Watch Out For</h2>
+  <p data-pid="f277ba">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\sigma \text{ larger than half the range}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; no list can have it; check the arithmetic (8stat41)
+\text{mean of squares less square of mean, kept short}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it gives the right answer in exact arithmetic, but kept figures cancel; update the misses instead (8stat42)
+\text{drop whichever values look wrong}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; choose how many to cut from each end before looking (8stat43)
+\text{test, remove, test again until none flag}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each test is used once per set; repeated, it removes readings that belong (8stat47)
+\text{three readings, the far one is } 5s \text{ out}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; with three readings the distance is capped near 1.15 (8stat48)
+\text{long waits past the fence are wild}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a list that leans right needs fences that lean with it (8stat49)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·stat4.11.1</span><span class="ph understand">understand</span>Which move above repeats an outlier test after each removal, and what does that do to readings that belong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·stat4.12.1</span><span class="tagq">do</span>Take a list of your own measurements with one value far from the rest, and find its mean, a cut mean, the median, the standard deviation and the median miss. Say which of them the far value moved most.</div>
+  <div class="chq"><span class="chid">8·stat4.12.2</span><span class="tagq">make</span>Make up a list whose standard deviation equals half its range, and another whose spread is as small as possible for the same range.</div>
+  <div class="chq"><span class="chid">8·stat4.12.3</span><span class="tagq">converse</span>The spread-distance test can never flag anything in a very small set. Decide whether the gap-ratio test has the same blind spot, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">8·stat4.12.4</span><span class="tagq">edge</span>Two readings sit far out at the same end, close to each other. Say what the gap-ratio test and the spread-distance test each make of them, and why.</div>
+  <div class="chq"><span class="chid">8·stat4.12.5</span><span class="tagq">open</span>Different middles and spreads withstand wild values in different amounts and waste different amounts of a clean list. Say what you would measure to decide which to use for a given kind of data.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08stat3.html">← 8·stat3 · how should a group weigh its guesses?</a><a href="r08stat5.html">8·stat5 · did you really taste the difference? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="655192">Footing 1 is <b>Popoviciu’s inequality on variances</b>. Footing 2’s update is <b>Welford’s online algorithm</b>, among the <b>algorithms for calculating variance</b>; the shortcut’s failure is <b>catastrophic cancellation</b>. A cut mean is a <b>trimmed mean</b>, a clipped mean a <b>Winsorised mean</b>, and the drag-proof count, as a share, is the <b>breakdown point</b>. The median miss is the <b>median absolute deviation</b> (<b>MAD</b>), and the middle of pair averages is the <b>Hodges and Lehmann estimator</b>; the pair averages are <b>Walsh averages</b>. The bent charge is the <b>Huber loss</b>, and its best centre a <b>Huber M-estimator</b>. These together are <b>robust statistics</b>. The gap ratio is <b>Dixon’s Q test</b>, the spread distance is <b>Grubbs’s test</b>, its cap is <b>Samuelson’s inequality</b>, and the older rule is <b>Chauvenet’s criterion</b>. The lean is the <b>medcouple</b>, and the stretched fences are the <b>adjusted box plot</b>. The overall spread of beat gaps is <b>SDNN</b>, the beat-to-beat swing is <b>RMSSD</b>, each gap against the next is a <b>Poincaré plot</b>, and the whole field is <b>heart rate variability</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ef6d2d">Tiberiu Popoviciu proved his bound in 1935. B. P. Welford gave the one-pass update in 1962. Charles Winsor suggested clipping, and John Tukey and Wilfrid Dixon named it after him around 1960. Joseph Hodges and Erich Lehmann proposed their estimator in 1963, Peter Huber his loss in 1964, and Frank Hampel promoted the median absolute deviation in 1974. William Chauvenet published his criterion in 1863. Robert Dean and Wilfrid Dixon gave the Q test in 1951, and Frank Grubbs his test in 1950 and 1969. Paul Samuelson published his inequality in 1968. Guy Brys, Mia Hubert and Anja Struyf defined the medcouple in 2004, and Mia Hubert and Ellen Vandervieren the adjusted box plot in 2008. Edward Hon and Stanley Lee noted changes in the beat-to-beat pattern of unborn babies in 1963, and a European and American task force set standards for heart rate variability in 1996.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

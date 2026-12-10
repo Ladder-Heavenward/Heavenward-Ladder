@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10·logi3 · Do Gaps Grow or Die Out Along the Line?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r10logi2.html">← 10·logi2 how long does a part sit in the shop?</a><a href="r10nav.html">next: 10·nav how far apart must aircraft stay? →</a></p>
+  <div class="tags"><span class="tag logi">10·logi3 · logistics</span></div>
+  <h1>Do Gaps Grow or Die Out Along the Line?</h1>
+  <p data-pid="474074">Do gaps grow or die out along the line? Buses leave the depot ten minutes apart, and an hour later two of them crawl along nose to tail while riders down the road wait twenty minutes for either. Two packers share a bench, each carrying a box forward until the other takes it, and after a few boxes the place they hand over stops moving. Both are a gap passed on, one stop or one box at a time, and multiplied by a fixed factor each time: 9h’s steps that multiply. This page finds the factor for a bus route, proves with rung 10’s limits that a factor below one makes any error die out and a factor above one makes it pass every bound, cuts the bus factor below one by holding buses at a control point, and finds the factor at the packing bench, which the order of the packers sets.</p>
+  <p class="gesture" data-pid="08ac27">Write how far off plan a gap is now, and how far off it will be one step later. If the second is always the first times one fixed number, the error after n steps is the first error times that number to the nth power. Below one, it dies out; above one, it grows past every bound. To tame a line, change the rule until the factor is below one.</p>
+</header>
+
+<section class="class step" data-step="10logi31">
+  <h2 class="sthead"><span class="stno">10logi31</span>A Late Bus Falls Further Behind</h2>
+  <p data-pid="5aa719">A city bus route runs a bus every 10 minutes. At each stop, riders turn up steadily, about 1 a minute, and each takes about a tenth of a minute to board. A bus that leaves a stop on time finds the riders of 10 minutes, and spends 1 minute boarding them.</p>
+  <p data-pid="61fa57">From here on, a bus’s <i>gap error</i> is the time since the bus ahead passed, less the planned 10 minutes. A bus with a gap error of e finds e minutes’ more riders, so it spends an extra tenth of e boarding, and leaves the stop with its gap error grown by that much.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one stop">
+\text{extra riders: } 1 \times e @@ 1 a minute, for e more minutes
+\text{extra boarding: } 0.1\,e @@ a tenth of a minute each
+e \;\to\; \htmlClass{new}{1.1\,e} @@ the error, one stop on
+  </pre>
+  <p data-pid="598c09">The same happens at every stop, so the gap error is a run with steps that multiply, and 9h1 gives it after n stops. A bus only a minute and a half late at the first stop is 10 minutes late after 20: the bus behind, with a gap error just as short, has caught it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: twenty stops">
+e_n = e_0 \times 1.1^n @@ steps that multiply (9h1)
+1.1^{20} \approx 6.73 @@ 
+1.5 \times 6.73 \approx \htmlClass{new}{10.1 \text{ min}} @@ a whole gap: two buses together
+  </pre>
+  <p data-pid="13f631">The bus behind runs the other way: a short gap means fewer riders, a shorter stop, and a gap shorter still. Gap-factor technique: <b>when each stop adds to a gap error a fixed share of it, the error after n stops is the first error times one plus that share, to the power n; for a bus, the share is the riders a minute times the boarding time of one</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·logi3.1.1</span><span class="ph understand">understand</span>What makes a gap error on a bus route grow by a fixed factor at each stop, and what sets that factor?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10logi32">
+  <h2 class="sthead"><span class="stno">10logi32</span>A Factor Below One Shrinks to Nothing</h2>
+  <p data-pid="6f0d4b">Footing 1’s factor was above one, and the error grew. If some change made the factor a number b between 0 and 1, the error after n steps would be e₀bⁿ. It plainly gets smaller. Rung 10 asks for more: that it heads to 0, smaller than any gap anyone names.</p>
+  <p data-pid="876b64">From here on, the <i>shrink factor</i> of a passing-on rule is the fixed number each error is multiplied by at each step. The proof turns b into one plus something: if 0 &lt; b &lt; 1, then 1/b is above 1, so 1/b = 1 + h for some h &gt; 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a shrink factor below one">
+(1 + h)^n \ge 1 + nh @@ one plus a power (10econ2), induction (4c)
+0 \lt b^n = \frac{1}{(1+h)^n} \le \frac{1}{1 + nh} @@ b = 1/(1 + h)
+\frac{1}{1 + nh} \lt \frac{1}{h} \cdot \frac{1}{n} @@ a bigger bottom, a smaller fraction
+\frac1h \cdot \frac1n \to 0 @@ one-over-n, constant-factor (10f6, 10c5)
+\htmlClass{new}{b^n \to 0} @@ the squeeze, far out (10d1, 10f5)
+  </pre>
+  <p data-pid="2c0512">The same first line, read for a factor 1 + h above one, says (1 + h)ⁿ is at least 1 + nh, which passes every bound as n grows (8e). A factor of exactly one keeps the error as it was. The sign does not matter: a factor of minus a half flips the error from side to side, and its size still shrinks by a half each step.</p>
+  <p data-pid="48f7dd">Shrink technique: <b>an error passed on by a fixed factor heads to 0 when the factor’s size is below one, stays the same size when it is one, and passes every bound when it is above one</b>. So the whole question of a passing-on rule is the size of its factor.</p>
+<div class="eqline c6" data-tex="|b| \lt 1 \;\Rightarrow\; e_0\,b^n \to 0"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·logi3.2.1</span><span class="ph understand">understand</span>Why does an error passed on by a fixed factor head to nothing when the factor’s size is below one, and what happens when it is above one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10logi33">
+  <h2 class="sthead"><span class="stno">10logi33</span>Holding Buses at a Control Point</h2>
+  <p data-pid="114b5a">The route of footing 1 makes every fifth stop a control point, and its timetable gives each bus 2 minutes of planned waiting there. Between control points the gap error grows by 1.1 at each of 5 stops.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five stops between control points">
+1.1^5 \approx 1.61 @@ growth from one control point to the next
+  </pre>
+  <p data-pid="d04b21">From here on, a <i>holding rule</i> says how long a bus waits at a control point, given its gap error. The rule here: wait 2 minutes, less half the gap error. A late bus, with a long gap, waits less and catches up. An early bus, with a short gap, waits longer and drops back. Either way, half the error is taken off.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one control point to the next">
+\text{wait} = 2 - \tfrac12 e @@ the holding rule
+e \;\to\; \tfrac12 e @@ half the error taken off
+\tfrac12 \times 1.61 \approx \htmlClass{new}{0.81} @@ the factor, control point to control point
+  </pre>
+  <p data-pid="cc1d06">The factor is now below one, so by footing 2 every gap error dies out instead of bunching the buses. The rule works only while the planned wait covers the change: a bus more than 4 minutes late would need a wait below 0. That is why the 2 minutes of slack are built into the timetable; riders pay for them with a slower trip.</p>
+  <p data-pid="042b23">Holding technique: <b>at a control point, hold each bus for its planned wait less a fixed share of its gap error, so that the factor from one control point to the next, the growth between them times what the holding leaves, is below one; then every gap error dies out</b>. The more stops between control points, the bigger the share that has to be taken off.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·logi3.3.1</span><span class="ph understand">understand</span>How does a holding rule at a control point cut a route’s factor below one, and what must the timetable give up for it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10logi34">
+  <h2 class="sthead"><span class="stno">10logi34</span>Hand-offs That Settle by Themselves</h2>
+  <p data-pid="c6fd0d">Randy and Jean pack orders at one long bench. Jean is the quicker: she packs a whole box in 10 minutes, Randy in 20. Their rule: each carries a box forward until the next one takes it over. When Jean finishes a box, she walks back and takes Randy’s box from him wherever it is; Randy walks back and starts a new box. Walking back is quick, so the page leaves it out.</p>
+  <p data-pid="1bac0e">From here on, the <i>hand-off point</i> is the share of a box’s work already done when Jean takes it over. Say Jean takes a box with a share x done. She finishes the rest in 10 times (1 − x) minutes, and in that time Randy gets half as far on the next box, because he works at half her pace.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the hand-off rule">
+\text{Jean finishes: } 10(1 - x) \text{ min} @@ the share left, at her pace
+\text{Randy does: } \tfrac{1}{20} \times 10(1 - x) @@ at his pace
+x_{k+1} = \htmlClass{new}{\tfrac12 (1 - x_k)} @@ the next hand-off point
+  </pre>
+  <p data-pid="002334">Start from a poor first hand-off, at nine tenths of the box. The points jump about, then close in.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first hand-offs">
+0.9,\ 0.05,\ 0.475,\ 0.2625 @@ 
+0.369,\ 0.316,\ 0.342,\ 0.329 @@ closing on a third
+  </pre>
+  <p data-pid="20dc57">The point that stays put solves x = ½(1 − x), so x is a third. Take it off both sides of the rule: the error from a third is multiplied by minus a half at every box. By footing 2 it dies out. Hand-off technique: <b>when each worker carries work forward until the next takes it over, the error of the hand-off point from its settled place is passed on by a fixed factor, the slower worker’s pace over the faster’s, with a flipped sign; for two workers the settled point is the slower pace over the sum of the paces</b>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the error from a third">
+x_{k+1} - \tfrac13 = -\tfrac12 (x_k - \tfrac13) @@ the rule, less the settled point
+\tfrac{1/20}{1/20 + 1/10} = \htmlClass{new}{\tfrac13} @@ slow pace over the sum
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·logi3.4.1</span><span class="ph understand">understand</span>How does the rule of carrying work forward until it is taken over make the hand-off point settle, and where does it settle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10logi35">
+  <h2 class="sthead"><span class="stno">10logi35</span>Slowest First, and What the Bench Makes</h2>
+  <p data-pid="9b742d">Swap the packers: Jean starts the boxes and Randy finishes them. Now the starter is twice as fast as the finisher, and the same working gives a factor of minus two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the quick packer first">
+x_{k+1} = 2(1 - x_k) @@ the starter now gets twice as far
+x_{k+1} - \tfrac23 = -2\,(x_k - \tfrac23) @@ the factor is minus two
+  </pre>
+  <p data-pid="19bbff">By footing 2 the error grows instead. Soon the rule asks for a hand-off past the end of the box: Jean finishes whole boxes herself while Randy is still at work, and then stands waiting for him. The bench never settles into an even share.</p>
+  <p data-pid="e64074">In the right order, both packers are busy all the time once the hand-off settles. Randy does a third of each box in 20 times a third, and Jean two thirds in 10 times two thirds: each takes six and two thirds minutes. So a box leaves every six and two thirds minutes, 9 an hour, which is Randy’s 3 an hour and Jean’s 6 added.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the bench makes">
+20 \times \tfrac13 = 10 \times \tfrac23 = 6\tfrac23 \text{ min} @@ each share takes the same time
+3 + 6 = \htmlClass{new}{9 \text{ boxes an hour}} @@ the paces add
+  </pre>
+  <p data-pid="433147">Order technique: <b>line the workers up slowest to fastest, so that the factor passed between hand-offs has size below one; then the hand-offs settle by themselves, nobody waits, and the line makes the sum of the workers’ paces</b>. With more than two workers the same order settles the line; this page proves only the case of two.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·logi3.5.1</span><span class="ph understand">understand</span>Why must workers who carry work forward be lined up slowest to fastest, and what does the line make once the hand-offs settle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="10logi36">
+  <h2 class="sthead"><span class="stno">10logi36</span>Moves to Watch Out For</h2>
+  <p data-pid="5b185b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a late bus catches up by itself}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a late bus finds more riders and falls further behind, by a factor above one (10logi31)
+e_n = e_0 + 0.1\,n\,e_0\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each stop adds a share of the error as it now is: steps that multiply, not steps that add (10logi31)
+b^n \text{ gets smaller, so } b^n \to 0 \text{ needs no proof}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; getting smaller is not heading to 0; one-plus-a-power and the squeeze prove it (10logi32)
+\text{hold the late bus longer}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the late bus waits less and the early one longer, or the error grows (10logi33)
+\text{the hand-off settles halfway}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it settles at the slower pace over the sum of the paces (10logi34)
+\text{put the quickest worker first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; quickest first makes the factor bigger than one, and the hand-offs never settle (10logi35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">10·logi3.6.1</span><span class="ph understand">understand</span>Which move above puts the quickest worker first, and what does that do to the factor passed between hand-offs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">10·logi3.7.1</span><span class="tagq">do</span>Choose a bus route you know, estimate the riders a minute at a stop and the boarding time of one, and find how many stops it takes for a small gap error to double.</div>
+  <div class="chq"><span class="chid">10·logi3.7.2</span><span class="tagq">make</span>Make up a holding rule for a route with control points far apart, so that the factor from one control point to the next is below one, and say what slack the timetable needs.</div>
+  <div class="chq"><span class="chid">10·logi3.7.3</span><span class="tagq">converse</span>The shrink technique says a factor of size below one makes every error die out. Decide whether a passing-on rule whose errors all die out must have a fixed factor of size below one, and give an example or a reason.</div>
+  <div class="chq"><span class="chid">10·logi3.7.4</span><span class="tagq">edge</span>Two workers who carry work forward have exactly the same pace. Find the factor between hand-offs and say what the hand-off point does.</div>
+  <div class="chq"><span class="chid">10·logi3.7.5</span><span class="tagq">open</span>Real riders do not turn up steadily, and real packers do not keep one pace. Say what you would measure on a real route or bench to decide whether its factor is below one.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r10logi2.html">← 10·logi2 · how long does a part sit in the shop?</a><a href="r10nav.html">10·nav · how far apart must aircraft stay? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="101425">Buses running nose to tail is <b>bus bunching</b>, also called <b>platooning</b> or <b>clumping</b>; the gap is the <b>headway</b>, a control point is a <b>timing point</b>, and the planned wait is <b>slack</b>. Holding by a share of the gap error is <b>headway-based holding control</b>. One plus a power is <b>Bernoulli’s inequality</b>, and the shrink technique is the limit of a <b>geometric sequence</b>. Carrying work forward until it is taken over is a <b>bucket brigade</b>, and a line whose hand-offs settle by themselves is called <b>self-balancing</b>; the settled point is a <b>fixed point</b> of the hand-off rule.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="29ba51">Gordon Newell and Renfrey Potts set out why buses bunch in “Maintaining a bus schedule” in 1964. Carlos Daganzo proposed holding by a share of the headway error, with slack at control points, in 2009. John Bartholdi and Donald Eisenstein showed in 1996, in “A production line that balances itself”, that a bucket brigade ordered slowest to fastest settles to a steady hand-off and makes the sum of the workers’ paces.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

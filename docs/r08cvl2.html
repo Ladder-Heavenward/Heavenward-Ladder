@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·cvl2 · What Can Floating Carry?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08cvl.html">← 8·cvl how hard does a column of liquid push?</a><a href="r08cvl3.html">next: 8·cvl3 how do you balance a water budget? →</a></p>
+  <div class="tags"><span class="tag cvl">8·cvl2 · civil engineering</span></div>
+  <h1>What Can Floating Carry?</h1>
+  <p data-pid="99acc0">What can floating carry? A row of boxes on a lake holds up a footbridge, a concrete tunnel longer than a football pitch is towed out to sea like a barge and then sunk on purpose, a bag of air brings an anchor up from the sea floor, a person in a sealed suit hangs still in a deep pool, and a new hull slides down a slope into a river without tipping. All of them carry what they carry because water pushes up on them. This page finds that push, takes from it the load a float may carry, sizes a sunken tunnel to float and then to stay down, lifts a load with air, trims a body so it neither rises nor turns, and follows a hull down the ways with 5mech36’s lever products.</p>
+  <p class="gesture" data-pid="56c0c7">Find the space the body takes up below the waterline and weigh that much water: that is the push up. Compare it with the weight, and where it matters, compare their lever products about the point the body would turn on. Every question on the page is one of those two comparisons.</p>
+</header>
+
+<section class="class step" data-step="8cvl21">
+  <h2 class="sthead"><span class="stno">8cvl21</span>A Float Carries the Water It May Push Aside</h2>
+  <p data-pid="10553d">Jean’s park puts a footbridge across a lake on a row of floating boxes. Each box is 6 m long, 2 m wide and 1 m deep, and weighs 1.5 t with its share of the deck. The park wants at least 0.3 m of every box above the water, so a wave cannot wash over it.</p>
+  <p data-pid="aafc66">Before the box was there, the water in its place was held up by the water round it, with exactly that water’s weight. Put the box in that space and the water round it pushes on the box the same way. From here on, a float’s <i>lift</i> is the weight of the water it pushes aside, and its <i>freeboard</i> is the height of its side left above the water.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one box with 0.3 m of freeboard">
+6 \cdot 2 \cdot 0.7 = 8.4 \text{ m}^3 @@ it may sink 0.7 m
+8.4 \cdot 1000 = 8400 \text{ kg} @@ fresh water: the lift
+\htmlClass{new}{8400 - 1500 = 6900 \text{ kg}} @@ the load each box may carry
+  </pre>
+  <p data-pid="8f4e45">Float technique: <b>a floating body is pushed up by the weight of the liquid it pushes aside; a float may carry the water it can push aside before its freeboard falls to the limit, less its own weight.</b> In sea water, 1025 kg/m³, the same box carries a little more.</p>
+  <p data-pid="4451a8">Where the gap is short enough for a span on land, the same park can bridge it with steel panels pinned end to end: two side frames, one panel high. For a longer gap or a heavier load, a second and then a third panel goes beside each, and then a second storey on top, which adds more strength than another panel beside. Why depth pays more than width is carried by rung 18’s trusses.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·cvl2.1.1</span><span class="ph understand">understand</span>What pushes a floating body up, and how is the load a float may carry found from the freeboard it must keep?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8cvl22">
+  <h2 class="sthead"><span class="stno">8cvl22</span>Just Floating, Then Held Down</h2>
+  <p data-pid="e3b06c">Mike’s firm builds a tunnel under a sea channel in pieces. Each piece is a concrete box 120 m long, 30 m wide and 9 m tall, with its ends sealed by steel walls, cast in a dry dock. The dock is flooded and the piece must float, to be towed out over a trench dredged in the sea floor. There it must sink, and then stay down when the sea round it is at its densest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one tunnel piece in sea water">
+120 \cdot 30 \cdot 9 = 32\,400 \text{ m}^3 @@ the piece, fully under
+32\,400 \cdot 1.025 = 33\,210 \text{ t} @@ lift, fully under
+\htmlClass{new}{33\,210 - 32\,800 = 410 \text{ t}} @@ to spare: it floats, just
+  </pre>
+  <p data-pid="34967a">Weighing 32 800 t, the piece floats with about a tenth of a metre showing. To sink it, tanks inside are filled with water. The firm’s rule is that once down, the piece must weigh at least 1.05 times its lift.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ballast to hold it down">
+1.05 \cdot 33\,210 \approx 34\,870 \text{ t} @@ weight it must reach (8g4)
+\htmlClass{new}{34\,870 - 32\,800 = 2070 \text{ t}} @@ water let into the tanks
+  </pre>
+  <p data-pid="e502d1">Tunnel technique: <b>make a sealed piece weigh a little less than the water it pushes aside fully under, so it floats to be towed; then add ballast until its weight beats that lift by the set margin, checked in the densest water it may meet.</b> Later, concrete poured inside and earth heaped over it replace the tank water and raise the margin for good, before the end walls come out and the pieces become one tunnel.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·cvl2.2.1</span><span class="ph understand">understand</span>Why is a tunnel piece made to weigh a little less than the water it pushes aside, and how is the ballast that holds it down found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8cvl23">
+  <h2 class="sthead"><span class="stno">8cvl23</span>Lifting With a Bag of Air</h2>
+  <p data-pid="c85d8a">Randy’s diving club wants to raise an old anchor of 2000 kg of steel from 20 m down. Steel is 7850 kg/m³, so even underwater the anchor pushes some sea water aside. The bag must lift only what is left: the anchor’s weight in water.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the anchor’s weight in water">
+2000 \div 7850 \approx 0.255 \text{ m}^3 @@ the steel
+0.255 \cdot 1025 \approx 261 \text{ kg} @@ water it pushes aside
+2000 - 261 \approx 1740 \text{ kg} @@ weight in water
+\htmlClass{new}{1740 \div 1025 \approx 1.7 \text{ m}^3 \text{ of air}} @@ air weighs almost nothing
+  </pre>
+  <p data-pid="14e00f">Randy fills an open-bottomed bag with 1.7 m³ of air from a tank, and a little more to break the mud’s grip. The anchor stirs. But the deeper the air, the harder the water presses it: 10 m of sea water adds about as much pressure as the whole open air above it, about 100 kN/m². As the bag rises the pressure falls, the air swells, the bag pushes more water aside, lifts more, and rises faster.</p>
+  <p data-pid="f5084d">Bag technique: <b>a load comes up when the air in its bags pushes aside water weighing more than the load’s weight in water, its weight less the water it pushes aside; air in an open bag swells as it rises, so a bag that just lifts at the bottom lifts more on the way up and runs away unless it is vented or held back.</b> Divers use several small bags, open dump valves near the top, or closed bags that let out air through a valve. How much the air swells is rung 9’s gas law.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·cvl2.3.1</span><span class="ph understand">understand</span>How is the air needed to raise a sunken load found, and why does an open bag that just lifts at the bottom run away as it rises?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8cvl24">
+  <h2 class="sthead"><span class="stno">8cvl24</span>Neither Rising, Sinking Nor Turning</h2>
+  <p data-pid="73ae4d">Claire trains for work in a sealed suit in a deep pool. She and the suit have a mass of 140 kg and push aside 0.16 m³ of water. The air in the suit sits around her chest, so the space she pushes aside is centred 0.10 m toward her head from her balance point. Floating face down, she would rise, and tilt head up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: weight equal to lift">
+0.16 \cdot 1000 = 160 \text{ kg} @@ water pushed aside
+\htmlClass{new}{160 - 140 = 20 \text{ kg}} @@ lead to add
+  </pre>
+  <p data-pid="d75d52">From here on, the <i>float point</i> is the centre of the space a body pushes aside; the push up acts as if all of it were there. If the float point is not on the balance point, the two make a pair of lever products (5mech36) that turn the body. The 20 kg of lead must go where it brings the balance point onto the float point: its lever product about the old balance point must equal the whole 160 kg’s times 0.10 m.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the lead goes">
+20 \cdot d = 160 \cdot 0.10 @@ lever products about the old balance point
+\htmlClass{new}{d = 0.8 \text{ m toward the head}} @@ lead at the shoulders
+  </pre>
+  <p data-pid="74cd34">Trim technique: <b>a body hangs still in water, neither rising, sinking nor turning, when its weight equals the water it pushes aside and its balance point lies on its float point; trim the first by adding weights or floats, and the second by where they go, with lever products about the balance point.</b> A diver in a squashable suit pushes aside less water the deeper she goes, so the trim holds at one depth only.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·cvl2.4.1</span><span class="ph understand">understand</span>What two conditions make a body hang still in water without turning, and how are the place and size of a trim weight found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8cvl25">
+  <h2 class="sthead"><span class="stno">8cvl25</span>A Hull Down the Ways</h2>
+  <p data-pid="b85594">Sarah’s yard launches a 3000 t hull stern first down greased ways that slope into a river. The hull rides on a cradle; its front end, the fore poppet, holds up the bow. The hull’s balance point is 50 m aft of the fore poppet. As the hull slides, more of its stern goes under and the lift grows, acting at the centre of the part under water. Weights are in tonnes here, as a yard keeps them; times 10 gives kN.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>travel, m</th><th>lift, t</th><th>lift’s lever about fore poppet</th><th>stern lifts?</th></tr>
+    <tr><th>40</th><td>600</td><td>600 · 90 = 54 000</td><td>no</td></tr>
+    <tr><th>60</th><td>1400</td><td>1400 · 85 = 119 000</td><td>no</td></tr>
+    <tr><th>70</th><td>1900</td><td>1900 · 82 = 155 800</td><td>yes</td></tr>
+  </table></div>
+  <p data-pid="c182c9">The weight’s lever product about the fore poppet is 3000 · 50 = 150 000. Somewhere between 60 m and 70 m of travel the lift’s passes it, and the stern rises: the hull pivots on the fore poppet, which now carries all the weight the water does not.</p>
+  <pre class="lines" data-k="ember" data-label="this page: at 70 m of travel">
+155\,800 \ge 150\,000 @@ the stern lifts
+\htmlClass{new}{3000 - 1900 = 1100 \text{ t}} @@ on the fore poppet
+  </pre>
+  <p data-pid="252591">Before the stern lifts, the ways end at the water’s edge. If the balance point slides past that end first, the weight tries to tip the hull down over it. Here the balance point reaches the end at 60 m of travel; at 70 m it is 10 m past, and the lift acts 42 m past: 1900 · 42 = 79 800 holds up the stern against 3000 · 10 = 30 000 pulling it down, so it does not tip.</p>
+  <p data-pid="652522">Launch technique: <b>follow the lift and its lever as the hull slides: the stern lifts when the lift’s lever product about the fore poppet reaches the weight’s, and from then the fore poppet carries the weight less the lift; until then, once the balance point passes the end of the ways, the lift’s lever product about that end must stay above the weight’s, or the hull tips.</b> Many yards now lower a hull on a platform hung from winches instead, and the hull is finished afloat once it is in.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·cvl2.5.1</span><span class="ph understand">understand</span>How do lever products about the fore poppet tell when a sliding hull’s stern lifts, and what must hold about the end of the ways before then?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8cvl26">
+  <h2 class="sthead"><span class="stno">8cvl26</span>Moves to Watch Out For</h2>
+  <p data-pid="20224b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{load} = \text{water the float may push aside}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the float’s own weight comes off first (8cvl21)
+\text{ballast it until it just sinks}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it must beat its lift by the set margin, checked in the densest water (8cvl22)
+\text{size the bag for the load’s full weight}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; safe but oversized: the load pushes water aside too, so its weight in water is less (8cvl23)
+\text{a bag that just lifts will rise steadily}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the air swells as the pressure falls, so it lifts more on the way up (8cvl23)
+\text{weight} = \text{lift, so it hangs still}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it also turns unless its balance point lies on its float point (8cvl24)
+\text{the stern lifts when lift} = \text{weight}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the stern lifts when the lever products about the fore poppet match, long before the lift equals the weight (8cvl25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·cvl2.6.1</span><span class="ph understand">understand</span>Which move above compares two pushes where it should compare their lever products, and which footing shows the difference?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·cvl2.7.1</span><span class="tagq">do</span>Find the load a box-shaped float can carry with a set freeboard in fresh water and in sea water, and say which carries more and why.</div>
+  <div class="chq"><span class="chid">8·cvl2.7.2</span><span class="tagq">make</span>Make a set of weights and floats that would hang a long tool level and still in water, and give the lever products that show it will not turn.</div>
+  <div class="chq"><span class="chid">8·cvl2.7.3</span><span class="tagq">converse</span>A floating body weighs as much as the water it pushes aside. Decide whether a body that weighs as much as the water it would push aside fully under must float, and say what it does.</div>
+  <div class="chq"><span class="chid">8·cvl2.7.4</span><span class="tagq">edge</span>A tunnel piece has been held down by its margin when a flood brings fresh river water in place of the sea water round it. Say which way the margin moves, and whether the piece is in danger.</div>
+  <div class="chq"><span class="chid">8·cvl2.7.5</span><span class="tagq">open</span>Say what you would measure to decide whether several small lifting bags are safer than one large one for the same lift, and what could make the many-bag plan worse.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08cvl.html">← 8·cvl · how hard does a column of liquid push?</a><a href="r08cvl3.html">8·cvl3 · how do you balance a water budget? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bf9ae2">The lift is <b>buoyancy</b>, and the rule of footing 1 is <b>Archimedes’ principle</b>; <b>freeboard</b> is the accepted word. A bridge on floats is a <b>pontoon bridge</b>, and the steel panel bridge is the <b>Bailey bridge</b>, whose panels set side by side and in storeys give its single-single, double-single and double-double forms. The sunk tunnel is an <b>immersed tube tunnel</b>, its pieces <b>elements</b>, and the margin against lift a <b>factor of safety against uplift</b>. The bag is a <b>lifting bag</b>, the anchor’s weight in water its <b>apparent weight</b> or negative buoyancy, and the work <b>marine salvage</b>. Hanging still is <b>neutral buoyancy</b>, the float point the <b>centre of buoyancy</b> and the balance point the <b>centre of gravity</b>; deep training pools are <b>neutral buoyancy pools</b>. The launch is a <b>stern-first launch</b> down the <b>launching ways</b> on a <b>ship cradle</b> with its <b>fore poppet</b>; the stern rising is <b>stern lift</b>, and tipping over the way-end is <b>tipping</b>; the platform lowered by winches is a <b>shiplift</b>, and finishing afloat is <b>fitting out</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="259eea">Archimedes stated the principle of the lift in <i>On Floating Bodies</i>, in the third century BCE. Donald Bailey, a civil engineer, designed the panel bridge in 1940 and 1941. The first immersed tube tunnel for a railway, the Detroit River Tunnel, opened in 1910. NASA’s Neutral Buoyancy Laboratory in Houston, opened in 1997, is a pool about 12 m deep used to train for work in space suits.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

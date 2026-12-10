@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·econ7 · How Many Seats Should Each Side Get?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09econ6.html">← 9·econ6 who should make what when two countries trade?</a><a href="r09econ8.html">next: 9·econ8 how do brackets and tiers shape tax and pay? →</a></p>
+  <div class="tags"><span class="tag econ">9·econ7 · economics</span></div>
+  <h1>How Many Seats Should Each Side Get?</h1>
+  <p data-pid="e1ff8e">How many seats should each side get? 5econ2 shared a fixed number of seats among towns by their quotas. Before that comes a question 5econ2 took as given: how big should the assembly be? And after it come others. Should small members get a little more than their share? How uneven can a map of districts be? How do seats follow votes when each district has one winner, and how can list seats correct the districts? This page sizes an assembly by 8f’s roots, weights members by square roots, scores an uneven map by two ratios, predicts seats from votes by a power, counts top-up and overhang seats, works three mixed ways of counting and one ranked way, and ends with two scores of how far a result strays: how far seats sit from votes, and how many sides there really are.</p>
+  <p class="gesture" data-pid="b0ddd4">Every rule here is a function from a table of people or votes to a table of seats: a root, a power, a share, a subtraction. To judge a rule, set the seat shares beside the vote shares and measure the gaps: add their sizes, or add their squares and take a root.</p>
+</header>
+
+<section class="class step" data-step="9econ71">
+  <h2 class="sthead"><span class="stno">9econ71</span>How Big Should the Assembly Be?</h2>
+  <p data-pid="fc3f04">A federation of three provinces has 8 million people: 5 million, 2.4 million and 600,000. It is founding an assembly and must choose its size before sharing out a single seat.</p>
+  <p data-pid="ccd141">From here on, the <i>root size</i> of an assembly is the cube root of the population (8f), and the <i>smallest-unit size</i> is the population over the smallest province’s, so that the smallest province’s quota is exactly one seat.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two sizes for 8 million">
+\sqrt[3]{8\,000\,000} = 200 @@ root size
+\tfrac{8\,000\,000}{600\,000} \approx 13.3 @@ smallest-unit size, about 13
+\htmlClass{new}{\sqrt[3]{10} \approx 2.15} @@ ten times the people, about twice the seats
+  </pre>
+  <p data-pid="ce0af6">Assembly-size technique: <b>size an assembly as the cube root of its population, so the seats grow far more slowly than the people; or as the population over that of the smallest unit, so the smallest unit’s quota is one seat.</b> The cube root is a pattern found in many real assemblies, not a law; rung 17 fits such patterns in logs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ7.1.1</span><span class="ph understand">understand</span>How does each of the two size rules set the number of seats, and how fast does the root size grow with the people?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ72">
+  <h2 class="sthead"><span class="stno">9econ72</span>Small Members Get a Little Extra</h2>
+  <p data-pid="47f150">A union of four member states has populations of 64, 16, 4 and 1 million. Seats in proportion would give the smallest a sliver; one seat each would let the smallest outvote the largest.</p>
+  <p data-pid="8c5469">From here on, a seat rule is <i>leaning to the small</i> when a larger member never gets fewer seats than a smaller one, yet gets fewer seats per person. Giving seats, or votes, in proportion to the square root of the population is one such rule.</p>
+  <pre class="lines" data-k="ember" data-label="this page: square-root seats">
+\sqrt{64},\ \sqrt{16},\ \sqrt{4},\ \sqrt{1} = 8,\ 4,\ 2,\ 1 @@ seats
+\tfrac{8}{64},\ \tfrac{4}{16},\ \tfrac{2}{4},\ \tfrac{1}{1} @@ seats per million
+\htmlClass{new}{0.125 < 0.25 < 0.5 < 1} @@ more seats, fewer per person
+  </pre>
+  <p data-pid="c5f939">Leaning technique: <b>give a member seats or votes that rise with its population but fall per person, as square roots do; or require a double majority, passing a measure only when it has both a set share of the members and a set share of the people they hold.</b> Under the square-root weights the quota of votes needed is set a little above half, by trying quotas until each member’s share of pivotal places (6econ24) matches its weight.</p>
+  <p data-pid="54b4d8">Under a double majority of more than half of each, the largest state alone holds 64 of 85 million people but one member of four, and fails; the three smaller together hold three members of four but only 21 million, and fail too. A measure must win both counts, an and of two conditions.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ7.2.1</span><span class="ph understand">understand</span>What makes a seat rule lean to the small, and what must a measure win under a double majority?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ73">
+  <h2 class="sthead"><span class="stno">9econ73</span>Measuring an Uneven Map</h2>
+  <p data-pid="2e66e2">A city council has five districts, each electing one member. Their voters number 1,000, 2,000, 2,500, 3,000 and 5,500: 14,000 in all.</p>
+  <p data-pid="81ca37">From here on, the <i>stretch</i> of a map is the voters per seat of its largest district over that of its smallest, and its <i>least winning share</i> is the smallest share of all voters that could win a majority of seats: just over half the voters in each of the smallest districts that make a majority.</p>
+  <pre class="lines" data-k="ember" data-label="this page: scoring the map">
+\tfrac{5500}{1000} = 5.5 @@ stretch
+500 + 1000 + 1250 = 2750 @@ half of the three smallest
+\htmlClass{new}{\tfrac{2750}{14\,000} \approx 19.6\%} @@ least winning share, just over
+  </pre>
+  <p data-pid="62284c">Uneven-map technique: <b>score a map by the ratio of the largest to the smallest district’s voters per seat, which is 1 for a fair map; and by the least share of voters that could win a majority of seats, found by sorting districts from smallest and taking just over half the voters of each until the seats are a majority, which is just over a half times a half, a quarter, for a fair map.</b></p>
+  <p data-pid="2cf3e9">The stretch looks only at two districts; the least winning share looks at them all. 4econ2 scored where lines fall by wasted votes; these two score how many voters each line holds.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ7.3.1</span><span class="ph understand">understand</span>What do the stretch and the least winning share of a map measure, and what is each for a fair map?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ74">
+  <h2 class="sthead"><span class="stno">9econ74</span>Seats From Votes by a Power</h2>
+  <p data-pid="29c687">Two sides contest a hundred one-seat districts. Side A wins 55% of all the votes and side B 45%. Under one winner a district, the side ahead tends to win far more than its share of seats.</p>
+  <p data-pid="417368">From here on, the <i>cube pattern</i> says the ratio of the two sides’ seats is the cube of the ratio of their votes (4g’s powers).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cube pattern at 55 to 45">
+\left(\tfrac{55}{45}\right)^3 = \tfrac{1331}{729} \approx 1.83 @@ seat ratio
+\tfrac{1.83}{1 + 1.83} \approx 65\% @@ A’s share of seats
+\htmlClass{new}{55\% \to 65\%} @@ a lead of 10 becomes 30
+  </pre>
+  <p data-pid="28b89c">A second way projects district by district. In five districts A has 40%, 47%, 52%, 58% and 65%, and wins three. If A gains 4 points everywhere, the shares become 44, 51, 56, 62 and 69, and A wins four.</p>
+  <p data-pid="0e03ce">Seats-from-votes technique: <b>predict seats from votes by a power of the vote ratio, or project a result by adding the same swing to every district’s share and recounting the winners; both say a small shift in votes can move many seats when many districts are close.</b> The power is three only for some assemblies; rung 17 fits it from data in logs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ7.4.1</span><span class="ph understand">understand</span>How do the power pattern and the same-swing projection predict seats from votes, and why can a small shift in votes move many seats?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ75">
+  <h2 class="sthead"><span class="stno">9econ75</span>Topping Up the Districts</h2>
+  <p data-pid="e30401">An assembly of 100 has 60 district seats and 40 list seats. Votes for lists: A 40%, B 35%, C 20%, D 5%. Only sides with at least 6% of the vote share the seats, so D gets none and the other three share all 100 by their votes among themselves. A won 38 districts and B 22.</p>
+  <p data-pid="7bb7b8">From here on, a side’s <i>due</i> is its share of the whole assembly by list votes, and its <i>top-up</i> is its due less the districts it won.</p>
+  <pre class="lines" data-k="ember" data-label="this page: dues and top-ups">
+\tfrac{40}{95},\ \tfrac{35}{95},\ \tfrac{20}{95} \to 42.1,\ 36.8,\ 21.1 @@ shares of 100
+\text{due: } 42,\ 37,\ 21 @@ largest remainders (5econ2)
+\htmlClass{new}{\text{top-up: } 4,\ 15,\ 21} @@ due less districts; 40 in all
+  </pre>
+  <p data-pid="985183">Top-up technique: <b>share the whole assembly by list votes among the sides above the threshold, then give each side its due less the districts it won; when a side wins more districts than its due, it keeps the extra, and the assembly either grows or adds seats for the others to restore the shares.</b> Had A won 45 districts, it would keep 45 against a due of 42, and seating B and C at their dues makes an assembly of 103.</p>
+  <p data-pid="820d2a">The threshold has a cost: D’s 5% elect no one, its votes wasted in 4econ24’s sense, and the others’ shares of the seats grow beyond their shares of all the votes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ7.5.1</span><span class="ph understand">understand</span>How is a side’s top-up found, and what happens when it wins more districts than its due?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ76">
+  <h2 class="sthead"><span class="stno">9econ76</span>Mixing Lists in Other Ways</h2>
+  <p data-pid="5df0d2">Three other ways mix districts and lists. In the first, a voter in a town electing 5 has 5 votes and may spread them over candidates of different lists; each list’s total is the votes its candidates got, seats go to lists by 5econ2’s divisor, and within a list to the candidates with most votes.</p>
+  <p data-pid="e11df6">In the second, a district’s winner costs its list votes. A’s candidate wins a district with 30,000 votes against B’s 22,000; the votes A needed to win, B’s plus one, are taken from A’s list total before the list seats are shared.</p>
+<div class="eqline c6" data-tex="\text{A’s list total} - 22\,001"></div>
+  <p data-pid="771f11">In the third, each district elects two. The top candidate takes the first seat; the second seats, across all districts, go to sides so that each side’s total matches its share of the votes, placed where each side ran strongest.</p>
+  <p data-pid="acd616">Mixed-count technique: <b>a mixed way of counting fixes how votes are pooled into lists, what a district win takes from a list, and where a side’s correcting seats are placed; from one table of votes, run those steps in order and the seats follow.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ7.6.1</span><span class="ph understand">understand</span>What three steps does a mixed way of counting fix, and how does subtracting a winner’s needed votes change the list share?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ77">
+  <h2 class="sthead"><span class="stno">9econ77</span>Seats for Voters Who Rank Together</h2>
+  <p data-pid="58477e">Thirty members of a club rank four candidates, P, Q, R and S, for two seats. Twelve put P first. The rest split their first places, but every voter’s ranking gives points: 3 for first, 2 for second, 1 for third, 0 for last.</p>
+  <p data-pid="66e2a7">From here on, the <i>seat quota</i> is one more than the voters over one more than the seats, rounded down: here 30 over 3, plus 1, is 11. A candidate whom a quota of voters rank first is elected; then any pair a quota rank as their top two; the seats still empty go to the highest point totals.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>candidate</th><th>first places</th><th>points</th></tr>
+    <tr><th>P</th><td>12</td><td>62</td></tr>
+    <tr><th>Q</th><td>8</td><td>55</td></tr>
+    <tr><th>R</th><td>6</td><td>44</td></tr>
+    <tr><th>S</th><td>4</td><td>19</td></tr>
+  </table></div>
+  <p data-pid="d2b607">Ranked-quota technique: <b>elect first every candidate, then every group, that a quota of voters rank at the top; fill the seats left by points from the whole rankings.</b> P has a quota of first places and is elected; no pair has a quota of top-two places, so the second seat goes to Q, the highest of the rest on points.</p>
+  <p data-pid="23d362">The quota guarantees that any group of voters at least a quota strong, agreeing at the top, gets its candidates, as a list would; points let the rest of every ranking count.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ7.7.1</span><span class="ph understand">understand</span>How does the ranked-quota way choose who is elected first, and how are the remaining seats filled?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ78">
+  <h2 class="sthead"><span class="stno">9econ78</span>How Far Seats Stray From Votes</h2>
+  <p data-pid="73796a">An assembly’s four sides won 40%, 30%, 20% and 10% of the votes, and 44%, 32%, 22% and 2% of the seats. How far is the result from proportional?</p>
+  <p data-pid="722725">From here on, the <i>gap sum</i> is half the sum of the sizes of the gaps between seat and vote shares (8h), and the <i>gap root</i> is the square root of half the sum of their squares (8f).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two scores">
+\text{gaps: } 4,\ 2,\ 2,\ -8 @@ seats less votes
+\tfrac{1}{2}(4 + 2 + 2 + 8) = 8 @@ gap sum
+\htmlClass{new}{\sqrt{\tfrac{1}{2}(16 + 4 + 4 + 64)} \approx 6.6} @@ gap root
+  </pre>
+  <p data-pid="edbcb5">Stray technique: <b>score how far seats stray from votes by half the sum of the sizes of the gaps, the share of seats that would have to move to make the result proportional; or by the square root of half the sum of the squared gaps, which weighs one large gap more than several small gaps with the same sum.</b> Both are 0 for a proportional result.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ7.8.1</span><span class="ph understand">understand</span>What does each of the two stray scores add up, and why does squaring weigh one large gap more than several small ones?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ79">
+  <h2 class="sthead"><span class="stno">9econ79</span>How Many Sides, Really?</h2>
+  <p data-pid="6df642">Two assemblies each have three sides. In one, the seat shares are 0.5, 0.3 and 0.2; in the other, 0.9, 0.05 and 0.05. Counting three sides in both hides how different they are.</p>
+  <p data-pid="dfdd34">From here on, the <i>real count</i> of sides is one over the sum of the squared seat shares, and the <i>split chance</i> is one less that sum: the chance that two seats picked at random belong to different sides.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two assemblies">
+0.25 + 0.09 + 0.04 = 0.38 @@ squares, first
+1 \div 0.38 \approx 2.6 @@ real count
+0.81 + 0.0025 + 0.0025 = 0.815 @@ squares, second
+\htmlClass{new}{1 \div 0.815 \approx 1.2} @@ about one side
+  </pre>
+  <p data-pid="f46474">Real-count technique: <b>count the sides of an assembly as one over the sum of their squared shares, which equals the number of sides when all are equal and falls toward 1 as one side dominates; one less the sum of squares is the chance two random seats belong to different sides.</b> The same sum of squared shares scores how concentrated a market is.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ7.9.1</span><span class="ph understand">understand</span>How is the real count of sides found, and what does it come to when all sides are equal and when one dominates?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ710">
+  <h2 class="sthead"><span class="stno">9econ710</span>Moves to Watch Out For</h2>
+  <p data-pid="d028ef">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{ten times the people, ten times the seats}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the root size grows as the cube root: about twice the seats (9econ71)
+\text{stretch} = 1 \Rightarrow \text{nothing to measure}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; check all districts: the least winning share looks past the two ends (9econ73)
+55\% \text{ of votes} \Rightarrow 55\% \text{ of seats}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with one winner a district, the cube pattern gives about 65% (9econ74)
+\text{top-up} = \text{list share} \times \text{list seats}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the due is a share of the whole assembly, less the districts won (9econ75)
+\text{gap root} = \text{gap sum}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; squaring weighs one large gap more; the two agree only in special cases (9econ78)
+\text{real count} = \text{sides with a seat}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one over the sum of squared shares falls toward 1 when one side dominates (9econ79)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ7.10.1</span><span class="ph understand">understand</span>Which move above expects seats to follow votes share for share under one winner a district, and what pattern corrects it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·econ7.11.1</span><span class="tagq">do</span>Take four sides’ vote and seat shares of your own and work out the gap sum, the gap root and the real count of sides.</div>
+  <div class="chq"><span class="chid">9·econ7.11.2</span><span class="tagq">make</span>Make up a map of districts whose stretch is small but whose least winning share is far below a quarter, or show that none can exist.</div>
+  <div class="chq"><span class="chid">9·econ7.11.3</span><span class="tagq">converse</span>Square-root seats lean to the small. Decide whether every seat rule that leans to the small must give seats in proportion to some root of the population, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">9·econ7.11.4</span><span class="tagq">edge</span>Say what happens to the top-up count when one side wins every district, and what an assembly must decide in that case.</div>
+  <div class="chq"><span class="chid">9·econ7.11.5</span><span class="tagq">open</span>No single score of stray says how much stray is too much. Say what you would weigh to decide whether a result’s gap sum is acceptable.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09econ6.html">← 9·econ6 · who should make what when two countries trade?</a><a href="r09econ8.html">9·econ8 · how do brackets and tiers shape tax and pay? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2bf701">The root size is the <b>cube root rule</b> of assembly size, and the smallest-unit size the <b>Wyoming rule</b>. Leaning to the small is <b>degressive proportionality</b>; square-root weights are <b>Penrose’s square root law</b>, and with a quota chosen to match power the <b>Jagiellonian compromise</b>; a double majority keeps its name. Unequal voters per seat is <b>malapportionment</b>; the stretch is the <b>max-min ratio</b> and the least winning share the <b>minimal majority</b> share; a map long kept tilted this way is called a <b>Playmander</b>. The cube pattern is the <b>cube rule</b> or <b>cube law</b>, and the same-swing projection <b>uniform swing</b>. Districts topped up from lists make <b>mixed-member proportional representation</b>; the due and top-up are the <b>entitlement</b> and <b>list seats</b>, the extra districts <b>overhang seats</b>, the seats that restore shares <b>levelling seats</b>, and the 6% line an <b>electoral threshold</b>. Spreading votes over lists is <b>panachage</b>; taking the winner’s needed votes from its list is <b>scorporo</b>, a <b>negative vote transfer</b>; two-seat districts with correcting second seats are <b>dual-member proportional representation</b>. The ranked-quota way is the <b>quota Borda system</b>, its points the <b>Borda count</b> and its quota the <b>Droop quota</b>. The gap sum is the <b>Loosemore-Hanby index</b>, the gap root the <b>Gallagher index</b> or least squares index, the real count the <b>effective number of parties</b>, and the split chance <b>fractionalisation</b>; the sum of squared shares is the <b>Herfindahl-Hirschman index</b> of markets.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0273af">Rein Taagepera proposed the cube root pattern of assembly size in 1972, and with Markku Laakso the effective number of parties in 1979; Douglas Rae measured fractionalisation in 1967. Lionel Penrose argued for square-root weights in 1946, and Wojciech Słomczyński and Karol Życzkowski proposed the Jagiellonian compromise in 2004. The cube pattern was put to a British royal commission in 1909 and studied by Maurice Kendall and Alan Stuart in 1950. John Loosemore and Victor Hanby published their index in 1971, and Michael Gallagher his in 1991. Michael Dummett proposed the quota Borda system in 1984, and Sean Graham dual-member proportional representation in 2013.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·econ6 · How Is an Insurance Claim Paid?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08econ5.html">← 8·econ5 what can ratios read from a company’s accounts?</a><a href="r08econ7.html">next: 8·econ7 how does a business count its customers? →</a></p>
+  <div class="tags"><span class="tag econ">8·econ6 · economics</span></div>
+  <h1>How Is an Insurance Claim Paid?</h1>
+  <p data-pid="0460b2">How is an insurance claim paid? A shop that burns is not simply handed a cheque for the damage. The insurer asks whether the shop was insured for what it was worth, and pays a share of the loss if it was not. The insurer judges its own year by dividing what it paid out by what it took in, and it holds money back for claims that have not been made yet. This page works each of these as a ratio, as 5j taught, adds 5stat3’s expected value to price a yearly risk and the worth of a safeguard, fills in the missing corner of a table of claims, and ends with the arithmetic of a fee when a claim goes to court.</p>
+  <p class="gesture" data-pid="365f55">Every rule here is a proportion. Scale the loss by the sum insured over the true value. Divide claims and costs by premiums. Multiply a single loss by how often it comes in a year. Carry a year of claims forward by the ratio the earlier years grew by. Then check each answer against the plain case where nothing is short and nothing is late.</p>
+</header>
+
+<section class="class step" data-step="8econ61">
+  <h2 class="sthead"><span class="stno">8econ61</span>Cover Short of the Value</h2>
+  <p data-pid="dee7b1">Joy’s bakery, building and fittings, would cost 200,000 to replace. To save on the premium she insures it for 150,000. A kitchen fire does 40,000 of damage. Her policy is “subject to average”, and the insurer pays 30,000, not 40,000.</p>
+  <p data-pid="452a23">From here on, the <i>sum insured</i> is the figure written on the policy, and the <i>cover share</i> is the sum insured over the true value. Joy paid premium on three quarters of her bakery, so the insurer carries three quarters of every loss and she carries the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s claim">
+\text{cover share} = \tfrac{150\,000}{200\,000} = \tfrac34 @@ a ratio (5j)
+\text{paid} = 40\,000 \times \tfrac34 = 30\,000 @@ 
+\htmlClass{new}{\text{Joy carries } 10\,000} @@ the other quarter
+  </pre>
+  <p data-pid="8ca470">Shortfall technique: <b>when the sum insured is less than the true value, the insurer pays the loss times the cover share, and never more than the sum insured; the owner carries the rest of every loss in the same proportion.</b> If the whole bakery burned, three quarters of 200,000 is 150,000, the sum insured, so the cap and the share agree.</p>
+  <p data-pid="bfa773">Some policies ask only for cover of a stated share of the value, often 80%. Then the insurer pays the loss times the sum insured over that share of the value, and never more than the loss.</p>
+<div class="eqline c6" data-tex="40\,000 \times \tfrac{150\,000}{160\,000} = 37\,500"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·econ6.1.1</span><span class="ph understand">understand</span>When a property is insured for less than its true value, how is a partial loss paid, and why is it fair to the insurer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8econ62">
+  <h2 class="sthead"><span class="stno">8econ62</span>The Insurer’s Year in Three Ratios</h2>
+  <p data-pid="fcc0bd">A small insurer ends its year having earned 2,000,000 in premiums. It paid or set aside 1,300,000 for claims, and spent 600,000 on staff, offices and agents’ commission.</p>
+  <p data-pid="6680d4">From here on, the <i>loss ratio</i> is claims over premiums, the <i>expense ratio</i> is running costs over premiums, and the <i>combined ratio</i> is their sum. All three are over the same bottom, so they add (5h).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the insurer’s year">
+\tfrac{1\,300\,000}{2\,000\,000} = 65\% @@ loss ratio (5h)
+\tfrac{600\,000}{2\,000\,000} = 30\% @@ expense ratio
+\htmlClass{new}{65\% + 30\% = 95\%} @@ combined ratio
+  </pre>
+  <p data-pid="c35f3a">Combined-ratio technique: <b>the loss ratio is claims over premiums and the expense ratio is running costs over premiums; their sum, the combined ratio, under 100% means the premiums paid every claim and cost with something left, and over 100% means they did not.</b> Here 5% of the premiums, 100,000, is left from the insurance itself.</p>
+  <p data-pid="b60328">An insurer holds premiums for months or years before the claims are paid, and earns on that money meanwhile. So a combined ratio a little over 100% can still end in a profit; the ratio judges the insurance alone.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·econ6.2.1</span><span class="ph understand">understand</span>What do the loss ratio, the expense ratio and the combined ratio measure, and why can the three be added?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8econ63">
+  <h2 class="sthead"><span class="stno">8econ63</span>A Premium Paid on a Guess</h2>
+  <p data-pid="677161">Evita’s café insures its stock and its customers’ safety at a rate of 0.5 for every 100 of the year’s takings. Nobody knows the takings until the year is over. She estimates 240,000 and pays 1,200 at the start.</p>
+  <p data-pid="455592">From here on, a <i>deposit premium</i> is a premium paid at the start on an estimate, to be settled at the year’s end on the real figure. Her policy also sets a <i>minimum premium</i> of 1,000: the least the insurer keeps, whatever happens.</p>
+  <pre class="lines" data-k="ember" data-label="this page: settling Evita’s premium">
+\text{estimate: } 240\,000 \times \tfrac{0.5}{100} = 1200 @@ paid at the start
+\text{real } 280\,000:\ 1400 @@ she pays 200 more
+\text{real } 160\,000:\ 800 < 1000 @@ below the minimum
+\htmlClass{new}{\text{refund } 1200 - 1000 = 200} @@ not 400
+  </pre>
+  <p data-pid="e36621">Adjustment technique: <b>when the premium is a rate times a figure known only at the year’s end, pay a deposit on an estimate; at the end pay the rate times the real figure, less the deposit, so the difference is charged or refunded, but a refund stops where the premium would fall below the minimum.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·econ6.3.1</span><span class="ph understand">understand</span>How is a premium settled when the figure it is charged on is only known after the year, and what limits the refund?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8econ64">
+  <h2 class="sthead"><span class="stno">8econ64</span>One Loss, and a Year of Losses</h2>
+  <p data-pid="f3a8d5">Mike keeps a storeroom of stock worth 300,000. He judges that a fire would destroy 40% of it, and that fires of that size come about once in 20 years. Sprinklers would cost him 2,500 a year, paid off and kept up, and would cut the share destroyed to 10%.</p>
+  <p data-pid="169e74">From here on, the <i>single loss</i> is the value at risk times the share one incident destroys, and the <i>yearly loss</i> is the single loss times the number of incidents expected in a year. A rate of once in 20 years is a chance of 1/20 in each year, so the yearly loss is 5stat3’s expected value: the loss times its chance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s storeroom">
+300\,000 \times 40\% = 120\,000 @@ single loss
+120\,000 \times \tfrac{1}{20} = 6000 @@ yearly loss
+300\,000 \times 10\% \times \tfrac{1}{20} = 1500 @@ with sprinklers
+\htmlClass{new}{6000 - 1500 - 2500 = 2000} @@ gained each year
+  </pre>
+  <p data-pid="bdfca6">Yearly-loss technique: <b>the single loss is the value at risk times the share one incident destroys, and the yearly loss is the single loss times the incidents expected a year; a safeguard is worth having when the fall in the yearly loss is more than the safeguard costs each year.</b> Compare a yearly figure with a yearly figure: the 90,000 one fire would no longer destroy is not the saving.</p>
+  <p data-pid="36c9ef">An insurer of the storeroom asks a nearby question: how much could one fire destroy if the sprinklers failed? From here on, that is the <i>worst likely loss</i>. Say it is 60%, or 180,000. An insurer that will lose no more than 90,000 on one fire keeps half the policy and passes the other half to other insurers.</p>
+<div class="eqline c6" data-tex="\tfrac{90\,000}{180\,000} = \tfrac12 \text{ kept}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·econ6.4.1</span><span class="ph understand">understand</span>How is the yearly loss from a risk found, and how do you decide whether a safeguard is worth its cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8econ65">
+  <h2 class="sthead"><span class="stno">8econ65</span>Filling In the Claims Still to Come</h2>
+  <p data-pid="ce700a">Sarah’s firm insures cars. The claims from one year’s accidents are paid over several years: repairs come quickly, injury claims slowly. At the end of the third year the firm has the table below, in thousands, of what it has paid so far for each year’s accidents.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>accidents of</th><th>paid in the year</th><th>a year later</th><th>two years later</th></tr>
+    <tr><th>the first year</th><td>100</td><td>160</td><td>176</td></tr>
+    <tr><th>the second year</th><td>200</td><td>290</td><td></td></tr>
+    <tr><th>the third year</th><td>120</td><td></td><td></td></tr>
+  </table></div>
+  <p data-pid="379645">From here on, a <i>growth factor</i> is the sum of one column over the sum of the column before it, counted over the rows that have both. Each blank is filled by carrying its row forward by the factors.</p>
+  <pre class="lines" data-k="ember" data-label="this page: filling the corner">
+\tfrac{160 + 290}{100 + 200} = 1.5 @@ first growth factor
+\tfrac{176}{160} = 1.1 @@ second
+290 \times 1.1 = 319 @@ second year, in the end
+120 \times 1.5 \times 1.1 = 198 @@ third year, in the end
+\htmlClass{new}{(319 - 290) + (198 - 120) = 107} @@ still to pay
+  </pre>
+  <p data-pid="b6fe5b">Triangle technique: <b>divide each column’s sum by the sum of the column before it, over the rows that have both; carry each row forward by these factors in turn; the filled corner less what has been paid is the money to hold back for claims still to come.</b> It trusts that later years will grow as earlier ones did. The sums weigh a big year more than a small one, where a plain mean of each row’s own growth, 1.6 and 1.45, would weigh them alike.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·econ6.5.1</span><span class="ph understand">understand</span>How does a table of claims paid so far give the money an insurer must hold back, and what does the method take on trust?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8econ66">
+  <h2 class="sthead"><span class="stno">8econ66</span>A Reasonable Fee</h2>
+  <p data-pid="018137">An insurer refuses Terry’s claim, Terry goes to court and wins, and the court orders the insurer to pay his lawyer a reasonable fee. His lawyer’s bill shows 120 hours. An officer of the court checks the bill line by line and allows 100, finding 20 spent on work that was not needed.</p>
+  <p data-pid="3f15d4">From here on, the <i>base fee</i> is the hours reasonably spent times a reasonable hourly rate. The rate is read from a table of rates by years in practice, kept by the courts of a place. The court may then multiply the base fee by a factor above 1 for a case of unusual risk or result, and seldom does.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s lawyer’s fee">
+120 - 20 = 100 \text{ hours} @@ the bill, checked
+100 \times 300 = 30\,000 @@ base fee, from the table
+\htmlClass{new}{30\,000 \times 1.2 = 36\,000} @@ if a factor is allowed
+  </pre>
+  <p data-pid="f07d74">Base-fee technique: <b>a fee set by a court is the hours reasonably spent, after cutting any that were not needed, times the tabled hourly rate for the lawyer’s experience, times a factor that is 1 unless the case was unusual.</b> The cut comes before the multiplying: a factor applied to claimed hours pays for the hours that were struck out of the bill.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·econ6.6.1</span><span class="ph understand">understand</span>How does a court arrive at a reasonable fee, and why must the hours be checked before anything is multiplied?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8econ67">
+  <h2 class="sthead"><span class="stno">8econ67</span>Who Pays the Costs, and the Room to Settle</h2>
+  <p data-pid="7bc5d9">Before trial, Terry claims 50,000. Each side expects to spend 20,000 on its own lawyers, and both judge that Terry wins in 3 cases of 5. Some courts leave each side to pay its own costs; others make the loser pay both sides’. 5stat3’s expected value prices the trial each way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s trial, each way">
+\text{own costs: } \tfrac35 \cdot 50\,000 - 20\,000 @@ 
+= 10\,000 @@ Terry’s expected gain
+\text{loser pays: } \tfrac35 \cdot 50\,000 - \tfrac25 \cdot 40\,000 @@ 
+\htmlClass{new}{= 14\,000} @@ Terry’s expected gain
+  </pre>
+  <p data-pid="28341a">Under own costs the insurer expects to pay three fifths of 50,000 plus its own 20,000: 50,000. Any settlement between 10,000 and 50,000 leaves both sides better off than the trial on average. From here on, that stretch is the <i>room to settle</i>.</p>
+  <p data-pid="2ef5fe">Settling technique: <b>when both sides agree on the chances, the room to settle runs from the claimant’s expected gain from trial to the defendant’s expected cost of it, and its width is the costs the two sides save by not going to trial.</b> Loser pays moves both ends, here to 14,000 and 54,000, and leaves the width at 40,000.</p>
+  <p data-pid="8f788c">Two more rules move money before trial. A court may order a claimant to pay a sum into court first, so a winning defendant can be sure of its costs. And a funder may pay a claimant’s costs in return for a share of whatever is won, often the greater of a multiple of its outlay and a stated share.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·econ6.7.1</span><span class="ph understand">understand</span>How do you find the room to settle a claim, and what sets its width when both sides agree on the chances?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8econ68">
+  <h2 class="sthead"><span class="stno">8econ68</span>Moves to Watch Out For</h2>
+  <p data-pid="bd53f5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{under-insured: pay the loss, up to the sum insured}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a partial loss is scaled by the cover share first (8econ61)
+\text{combined ratio over } 100\% \Rightarrow \text{a loss for the year}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the ratio judges the insurance alone; money held before claims are paid earns meanwhile (8econ62)
+\text{refund the deposit less the true premium, always}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a refund stops at the minimum premium (8econ63)
+\text{safeguard worth it if it saves more than it costs, once}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; set the fall in the yearly loss against the yearly cost, not one fire’s saving (8econ64)
+\text{growth factor} = \text{mean of each row’s growth}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the factor is a ratio of column sums, so a big year counts more (8econ65)
+\text{fee} = \text{factor} \times \text{rate} \times \text{hours billed}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; cut the hours that were not needed before anything is multiplied (8econ66)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·econ6.8.1</span><span class="ph understand">understand</span>Which move above sets a one-off saving against a yearly cost, and what should it be compared with?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·econ6.9.1</span><span class="tagq">do</span>Take a property insured for two thirds of its value with an average clause, and a loss of half its value. Say what the insurer pays and what the owner carries, as shares of the value.</div>
+  <div class="chq"><span class="chid">8·econ6.9.2</span><span class="tagq">make</span>Make up a claims table of four years where the plain mean of each row’s growth and the ratio of column sums give clearly different amounts to hold back, and say which years cause the gap.</div>
+  <div class="chq"><span class="chid">8·econ6.9.3</span><span class="tagq">converse</span>A combined ratio below one whole means the premiums covered claims and costs. Decide whether an insurer whose combined ratio is below one whole every year must have held back enough for its claims, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">8·econ6.9.4</span><span class="tagq">edge</span>Say what the triangle technique does when a column before the last has a sum of nothing paid, and what an insurer could use in its place.</div>
+  <div class="chq"><span class="chid">8·econ6.9.5</span><span class="tagq">open</span>The room to settle assumed both sides judge the chances alike. Say what happens to the room when each side is more hopeful of winning than the other judges, and when it can vanish.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08econ5.html">← 8·econ5 · what can ratios read from a company’s accounts?</a><a href="r08econ7.html">8·econ7 · how does a business count its customers? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="933c4d">Paying a share of a loss when cover is short is the <b>condition of average</b>, or <b>average clause</b>; the version that asks for a stated share of value, often 80%, is the <b>coinsurance clause</b>, and being insured for less than the value is <b>underinsurance</b>. The three ratios are the <b>loss ratio</b>, the <b>expense ratio</b> and the <b>combined ratio</b>; what is left from the insurance alone is <b>underwriting profit</b>, and what the held premiums earn is <b>investment income</b> on the <b>float</b>. A deposit premium and minimum premium are those names, and the settling is an <b>adjustable premium</b> or <b>premium adjustment</b>. The single loss is the <b>single loss expectancy</b>, the share destroyed is the <b>exposure factor</b>, the yearly rate is the <b>annualized rate of occurrence</b>, and the yearly loss is the <b>annualized loss expectancy</b>. The worst likely loss is the <b>probable maximum loss</b>, and passing part of a risk to other insurers is <b>reinsurance</b> or co-insurance. Filling in the table is the <b>chain-ladder method</b>; the table is a <b>loss development triangle</b> or <b>run-off triangle</b>, the growth factors are <b>age-to-age</b> or <b>link ratios</b>, and the money held back is the <b>claims reserve</b>, part of it for claims <b>incurred but not reported</b>. The base fee is the <b>lodestar</b>, the court’s table of rates in Washington is the <b>Laffey Matrix</b>, and the factor is the <b>multiplier</b>; checking a bill of costs is <b>taxation of costs</b>. Each side paying its own is the <b>American rule</b>, loser pays is the <b>English rule</b>, money paid in before trial is <b>security for costs</b>, and a funder’s share is <b>litigation funding</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b8a7ea">The average clause grew out of marine insurance and was carried into fire policies in Britain in the nineteenth century. The yearly-loss method was set out by the United States National Bureau of Standards in its 1979 guideline for computer risk analysis, FIPS PUB 65. The chain-ladder method was in use among actuaries long before it was written down; Thomas Mack showed in 1993 how to put a margin of error on it. The lodestar was set out by the Third Circuit court in the Lindy Bros. Builders case in 1973, and the Laffey Matrix comes from the case of Laffey against Northwest Airlines, decided in 1983.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·econ2 · What Does One Item Really Cost to Make?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09econ10.html">← 9·econ10 can doing more leave everyone worse off?</a><a href="r09econ3.html">next: 9·econ3 what happens to a share when the company splits it? →</a></p>
+  <div class="tags"><span class="tag econ">9·econ2 · economics</span></div>
+  <h1>What Does One Item Really Cost to Make?</h1>
+  <p data-pid="70c862">What does one item really cost to make? A bakery’s power bill rises with the loaves baked but never falls to nothing; a print shop’s rent is shared by every job; a dairy’s profit seems to grow when it fills its store with cheeses nobody has bought. Each cost is a function of how much is made (9a), and most of them are 9e4’s climbing kind: a fixed start plus a step per item. This page splits a cost into its start and its step from two months, rebuilds a budget at the real count, splits an overspend into a price part and a quantity part, spreads shared costs by what drives them, counts half-finished units, shares out help departments and joint costs, prices trades inside one firm, empty miles, building work and a project half done.</p>
+  <p class="gesture" data-pid="15e3a1">Write each cost as a start plus a step times the count, and find the two from two readings (9e4’s two points, one line). When a cost is a price times a quantity, split any gap into what the price did and what the quantity did. When a cost is shared, choose a measure that drives it, divide, and charge each product its use; and remember that every sharing rule is a choice, which moves profit from one product to another and never changes the total.</p>
+</header>
+
+<section class="class step" data-step="9econ21">
+  <h2 class="sthead"><span class="stno">9econ21</span>A Fixed Part and a Part per Item, From Two Months</h2>
+  <p data-pid="241263">Sarah runs a bakery. Her power bill rises when she bakes more, but even in her quietest month it is far from nothing: the ovens must be heated and the lights kept on. Over a year her busiest month baked 1,200 loaves on a bill of 980, and her quietest 400 loaves on a bill of 500.</p>
+  <p data-pid="107ed9">Take the bill as a climbing function of the loaves, start plus step times loaves (9e4). Two months give two pairs, and two pairs fix one line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s power bill">
+\text{step} = \tfrac{980 - 500}{1200 - 400} = \tfrac{480}{800} @@ two points, one line (9e4)
+\text{step} = 0.6 \text{ a loaf} @@ the part per loaf
+\text{start} = 500 - 0.6 \times 400 = 260 @@ the fixed part
+\htmlClass{new}{\text{bill} = 260 + 0.6 \times \text{loaves}} @@ check at 1,200: 980
+  </pre>
+  <p data-pid="fd76c9">From here on, a <i>fixed cost</i> is the start, paid whatever is made, and a <i>cost per item</i> is the step. High-and-low technique: <b>to split a cost that is part fixed and part per item, take the period with the highest count and the period with the lowest, and run one climbing line through the two pairs: its step is the cost per item and its start the fixed cost.</b></p>
+  <p data-pid="9329a5">The line rests on two months only. If either was odd, a broken oven or a price change, the split is wrong, and the months in between are ignored. Rung 13·stat fits one line to every month at once; until then, check the line against a middle month before trusting it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ2.1.1</span><span class="ph understand">understand</span>How does the high-and-low technique split a cost into a fixed part and a part per item, and why can two periods mislead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ22">
+  <h2 class="sthead"><span class="stno">9econ22</span>The Budget at the Count Really Made</h2>
+  <p data-pid="5b0636">Sarah planned to bake 1,000 loaves last month, so her budget for power was the line at 1,000. She baked 1,100 and the bill came to 950. Against the plan she is 90 over. But more loaves were bound to cost more power.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s month, judged twice">
+\text{plan: } 260 + 0.6 \times 1000 = 860 @@ the line at the planned count
+\text{rebuilt: } 260 + 0.6 \times 1100 = 920 @@ the line at the real count
+950 - 860 = 90 @@ over the plan
+\htmlClass{new}{950 - 920 = 30} @@ over the rebuilt budget
+  </pre>
+  <p data-pid="a91de5">Of the 90, 60 is the extra loaves, which is good news, and only 30 is spending more than the line allows. From here on, the <i>rebuilt budget</i> is the cost line read at the count really made.</p>
+  <p data-pid="394463">Rebuilt-budget technique: <b>judge a cost against its line read at the count really made, not at the count planned; the gap from plan to rebuilt budget is the change in work done, and the gap from rebuilt budget to the real cost is the change in spending.</b> The two gaps add to the whole gap, since the rebuilt budget is subtracted once and added once.</p>
+<div class="eqline c6" data-tex="(\text{real} - \text{rebuilt}) + (\text{rebuilt} - \text{plan})"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ2.2.1</span><span class="ph understand">understand</span>Why is a cost judged against its line at the count really made, and what do the two gaps it leaves each measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ23">
+  <h2 class="sthead"><span class="stno">9econ23</span>A Price Part and a Quantity Part</h2>
+  <p data-pid="77e255">Terry makes oak chairs. His plan for each chair is 2 metres of oak at 15 a metre. Last month he made 50 chairs and used 110 metres, bought at 16 a metre. The oak was planned to cost 1,500 for 50 chairs, and it cost 1,760: 260 over.</p>
+  <p data-pid="33779c">Two things went wrong at once. Oak was dearer, and more of it was used. The cost is a price times a quantity, so the gap can be split.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s oak">
+\text{planned: } 15 \times 100 = 1500 @@ 2 metres a chair, 50 chairs
+\text{real: } 16 \times 110 = 1760 @@ 
+\text{price part: } (16 - 15) \times 110 = 110 @@ at the real quantity
+\text{quantity part: } (110 - 100) \times 15 = 150 @@ at the planned price
+\htmlClass{new}{110 + 150 = 260} @@ the whole gap
+  </pre>
+  <p data-pid="8b7e16">Price-and-quantity technique: <b>when a cost is a price times a quantity, the gap between the real cost and the planned cost is the price gap times the real quantity, plus the quantity gap times the planned price, and the two parts add to the whole gap.</b> It is 5d5’s spreading, with one term added and taken away.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the split in letters">
+pq - PQ = pq - Pq + Pq - PQ @@ add and take away Pq
+\htmlClass{new}{= (p - P)q + P(q - Q)} @@ spread backwards (5d5)
+  </pre>
+  <p data-pid="da73ef">The buyer answers for the price part and the workshop for the quantity part. Which quantity the price gap is multiplied by is a rule, not a fact: had it been the planned 100, the price part would be 100 and the quantity part 160. A firm fixes the rule once and keeps it, so that months compare.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ2.3.1</span><span class="ph understand">understand</span>How is the gap between a real and a planned cost split into a price part and a quantity part, and why must the rule for the split be fixed in advance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ24">
+  <h2 class="sthead"><span class="stno">9econ24</span>One Rate for Shared Costs, or One per Activity</h2>
+  <p data-pid="6a9323">Claire’s print shop pays 12,000 a month in costs no single job causes: rent, power, the press’s upkeep, the time spent setting the press up for each new job. The press runs 600 hours a month. One rate is 12,000 over 600, so 20 for each press hour, and every job is charged 20 times its hours.</p>
+  <p data-pid="92e901">Claire looks closer. Of the 12,000, 4,800 is setting up, and she does 40 setups a month; the other 7,200 follows the running hours. Two rates: 120 a setup and 12 a running hour.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>job</th><th>hours</th><th>setups</th><th>one rate</th><th>two rates</th></tr>
+    <tr><th>short run</th><td>5</td><td>2</td><td>100</td><td>240 + 60 = 300</td></tr>
+    <tr><th>long run</th><td>60</td><td>1</td><td>1,200</td><td>120 + 720 = 840</td></tr>
+  </table></div>
+  <p data-pid="5eff4c">With one rate the long jobs pay for the short jobs’ setups. From here on, a <i>driver</i> is a measure that a shared cost rises with. Driver-rate technique: <b>to spread a shared cost, divide it by the amount of its driver to get a rate, and charge each product the rate times its use; when parts of the cost follow different drivers, keep one pool and one rate per driver, so that each product pays for the activities it really causes.</b></p>
+<div class="eqline c6" data-tex="\text{rate} = \tfrac{\text{pool}}{\text{amount of driver}}"></div>
+  <p data-pid="6a9fda">The rates are ratios (5j), and they are only as good as the drivers: a pool split by a measure it does not follow just moves cost from one job to another at random.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ2.4.1</span><span class="ph understand">understand</span>How is a shared cost spread over products by a driver, and when does one rate for every shared cost charge some products for what others cause?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ25">
+  <h2 class="sthead"><span class="stno">9econ25</span>A Job Sheet, and Half-Finished Units</h2>
+  <p data-pid="13d485">Mike’s paint works mixes one paint in a steady flow. In March it started 1,000 tins. By the end 800 were finished and 200 were in the tanks: all their pigment in, but only half mixed. March’s pigment cost 3,000, and its mixing, labour and power, 1,800.</p>
+  <p data-pid="bf2345">A half-mixed tin is not a tin, and it is not nothing. From here on, a <i>whole-tin equal</i> is a part-finished tin counted as the fraction of a whole it holds, separately for each kind of cost.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s March">
+\text{pigment: } 800 + 200 = 1000 \text{ equals} @@ all pigment in
+\text{mixing: } 800 + \tfrac{1}{2} \times 200 = 900 @@ half the mixing done
+\tfrac{3000}{1000} = 3, \quad \tfrac{1800}{900} = 2 @@ cost per equal
+\text{finished: } 800 \times (3 + 2) = 4000 @@ 
+\htmlClass{new}{\text{in the tanks: } 200 \times 3 + 100 \times 2 = 800} @@ 4,000 + 800 = 4,800
+  </pre>
+  <p data-pid="d685c8">Whole-unit-equal technique: <b>in a flow of like units, count each part-finished unit as the fraction of a whole it holds, for each kind of cost; each cost over its count of equals is its cost per unit, and finished and part-finished units take their shares, which add back to the whole cost.</b></p>
+  <p data-pid="6ac94f">A workshop that makes one order at a time keeps a job sheet instead: the materials and hours booked to that order, plus shared cost at footing 4’s rates. A flow divides by the count; a job adds up its own sheet.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ2.5.1</span><span class="ph understand">understand</span>How are part-finished units counted in a flow of like units, and when does a firm keep a sheet for each job instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ26">
+  <h2 class="sthead"><span class="stno">9econ26</span>Where the Fixed Costs Wait</h2>
+  <p data-pid="ce9040">Jean’s dairy has fixed costs of 6,000 a month and spends 4 on each cheese it makes. It sells cheeses at 15. In May it made 1,000 cheeses and sold 800; 200 went into the store.</p>
+  <p data-pid="2ded6d">One way charges the whole 6,000 to May. The other counts the fixed cost into each cheese made, 6 a cheese, so a cheese costs 10, and a cheese in the store carries its 6 with it until it is sold.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s May, two ways">
+\text{all to May: } 800 \times 11 - 6000 = 2800 @@ sale less 4 each, less the month’s fixed
+\text{into each cheese: } 800 \times (15 - 10) = 4000 @@ sale less 10 each
+\htmlClass{new}{4000 - 2800 = 1200 = 200 \times 6} @@ fixed cost parked in the store
+  </pre>
+  <p data-pid="992ef6">Parked-cost technique: <b>counting fixed costs into each unit made parks part of them in unsold stock, so the profit differs from charging them all to the period by the units added to stock times the fixed cost per unit; making more than is sold raises the first profit without one more sale.</b></p>
+  <p data-pid="7e97b4">When the store is emptied later, the parked cost comes out and that month’s profit is lower by the same amount. Over a run of months in which the store ends where it started, both ways give the same total profit. A manager paid on the first profit has a reason to fill the store, and a reader of the accounts should check whether the store grew.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ2.6.1</span><span class="ph understand">understand</span>Why does counting fixed costs into each unit made change a period’s profit when stock is left unsold, and by how much?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ27">
+  <h2 class="sthead"><span class="stno">9econ27</span>Sharing Out the Help Departments</h2>
+  <p data-pid="f3cd2c">Evita’s clothing factory has two departments that make things, Cutting and Sewing, and two that only help: Upkeep, with its own costs of 9,200, and the Canteen, with 6,000. Upkeep spends a fifth of its time on the Canteen, half on Cutting and three tenths on Sewing. The Canteen feeds Upkeep’s staff a tenth of its meals, and Cutting and Sewing nine twentieths each.</p>
+  <p data-pid="3c52dd">Each help department’s full cost includes a share of the other’s full cost, and the other’s includes a share of the first. Write U and C for the full costs: one equation each, solved together (5g8).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the full costs, together">
+U = 9200 + 0.1C, \quad C = 6000 + 0.2U @@ own cost plus share of the other
+U = 9200 + 0.1(6000 + 0.2U) @@ substitute for C
+0.98U = 9800, \quad U = 10000 @@ 
+C = 6000 + 2000 = 8000 @@ 
+\text{Cutting: } 0.5U + 0.45C = 8600 @@ 
+\htmlClass{new}{\text{Sewing: } 0.3U + 0.45C = 6600} @@ 8,600 + 6,600 = 15,200
+  </pre>
+  <p data-pid="82b626">Two shortcuts are common. The direct way ignores help between help departments and shares each out between Cutting and Sewing alone. The step-down way shares out Upkeep first, Canteen included, then shares the Canteen’s grown cost, never sending anything back.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>way</th><th>Cutting</th><th>Sewing</th></tr>
+    <tr><th>direct</th><td>8,750</td><td>6,450</td></tr>
+    <tr><th>step-down</th><td>8,520</td><td>6,680</td></tr>
+    <tr><th>together</th><td>8,600</td><td>6,600</td></tr>
+  </table></div>
+  <p data-pid="619de2">Together technique: <b>a help department’s full cost is its own cost plus its shares of the other help departments’ full costs; write one equation per help department, solve them together, then share each full cost out by use. The direct way ignores help between help departments, and the step-down way counts it in one direction only.</b> All three hand out the same 15,200; only the split moves. With many help departments the equations are many, and rung 27 solves them as one grid.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ2.7.1</span><span class="ph understand">understand</span>How are the full costs of help departments that serve each other found, and what do the two shortcuts leave out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ28">
+  <h2 class="sthead"><span class="stno">9econ28</span>One Cost, Several Products</h2>
+  <p data-pid="eb710a">Randy presses olives. One pressing costs 4,500 and gives three grades of oil at once: 100 litres of first grade, which sells at 24 a litre, 200 litres of second at 12, and 200 litres of lamp oil at 6. He cannot press for first grade alone. What did each grade cost?</p>
+  <p data-pid="db0952">There is no true answer; there are rules. By litres, each litre carries 9. By sales value, the grades sell for 2,400, 2,400 and 1,200, and the cost is shared in that ratio. By fixed weights, a press keeps a weight for each grade, here 3, 2 and 1, and shares by litres times weight.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fixed weights">
+100 \times 3 + 200 \times 2 + 200 \times 1 = 900 @@ weighted litres
+\tfrac{4500}{900} = 5 \text{ a weighted litre} @@ 
+\htmlClass{new}{1500,\ 2000,\ 1000} @@ first, second, lamp
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>grade</th><th>by litres</th><th>by sales value</th><th>by weights</th></tr>
+    <tr><th>first</th><td>900</td><td>1,800</td><td>1,500</td></tr>
+    <tr><th>second</th><td>1,800</td><td>1,800</td><td>2,000</td></tr>
+    <tr><th>lamp</th><td>1,800</td><td>900</td><td>1,000</td></tr>
+  </table></div>
+  <p data-pid="e63b88">Joint-cost technique: <b>a cost that makes several products at once has no true split, only rules: share it by physical amount, by sales value, or by a fixed weight for each kind; the products’ costs and profits depend on the rule, while the total does not.</b> By litres the lamp oil sells at a loss, by sales value it does not. So no decision should rest on the split: whether to press at all depends on all the oil’s sales against the 4,500, and whether to refine one grade further depends only on that grade’s extra cost and extra sales.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ2.8.1</span><span class="ph understand">understand</span>Why has a cost that makes several products at once no true split, and which decisions must not depend on the rule chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ29">
+  <h2 class="sthead"><span class="stno">9econ29</span>A Price Between Two Parts of One Firm</h2>
+  <p data-pid="17f8e0">Joy’s firm has a mill and a bakery. The mill grinds flour at 18 a sack in extra cost; other mills sell the same flour at 30. The bakery turns a sack into bread that sells for 50, with 15 of its own costs. Each sack the mill grinds for the bakery gains the firm 50 − 15 − 18 = 17.</p>
+  <p data-pid="a292b5">From here on, an <i>inside price</i> is the price one part of a firm charges another. At an inside price of 25, the mill gains 7 a sack and the bakery 10; at 30, the mill gains 12 and the bakery 5. The firm gains 17 either way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: inside prices for Joy’s flour">
+\text{mill: } t - 18, \quad \text{bakery: } 50 - 15 - t @@ inside price t
+(t - 18) + (35 - t) = 17 @@ t cancels
+\htmlClass{new}{t = 40:\ \text{bakery buys outside at } 30} @@ the firm pays 30 for flour it makes at 18
+  </pre>
+  <p data-pid="694f7b">Inside-price technique: <b>a price charged between two parts of one firm moves profit from one part to the other and leaves the firm’s total alone, so long as both still trade; set between the seller’s extra cost and the buyer’s outside price, it keeps every trade that pays the firm.</b> Set above the outside price, the buyer goes elsewhere and the firm loses the gap between its own cost and the outside price; set below the seller’s cost, the seller would rather not grind.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ2.9.1</span><span class="ph understand">understand</span>Why does a price charged between two parts of one firm leave the firm’s total unchanged, and what goes wrong when it lies outside the right range?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ210">
+  <h2 class="sthead"><span class="stno">9econ210</span>Running Empty</h2>
+  <p data-pid="6ce7da">Randy also drives a delivery van. In a day it runs 240 kilometres, at 0.8 a kilometre for fuel, wear and his time. Only 150 of them carry a paying load; the other 90 are the drives back empty.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s van">
+\text{empty share} = \tfrac{90}{240} = 0.375 @@ over a third of the running
+\text{day’s cost} = 0.8 \times 240 = 192 @@ 
+\htmlClass{new}{\tfrac{192}{150} = 1.28 \text{ a paid kilometre}} @@ not 0.8
+  </pre>
+  <p data-pid="02e869">From here on, the <i>empty share</i> is the kilometres run empty over all the kilometres run. Empty-running technique: <b>the cost per paid kilometre is the cost per kilometre run times the kilometres run over the kilometres paid, which is the cost per kilometre run over one less the empty share.</b></p>
+<div class="eqline c6" data-tex="\tfrac{0.8}{1 - 0.375} = \tfrac{0.8}{0.625} = 1.28"></div>
+  <p data-pid="c64cdf">Read as a function of the empty share, the cost per paid kilometre is 9e5’s one over x, turned and scaled: it climbs slowly at first and faster as the share grows. That is why a load for the way back is worth more than its own fare: at an empty share of a half the cost per paid kilometre is double, and nearer to all empty it passes any bound.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ2.10.1</span><span class="ph understand">understand</span>How does the share of distance run empty raise the cost of each paid distance, and why does that cost climb faster as the share grows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ211">
+  <h2 class="sthead"><span class="stno">9econ211</span>An Hour’s Full Cost, and Cost by Element</h2>
+  <p data-pid="afe660">Jean also builds house extensions, and she must price an hour of a bricklayer’s work. She pays 20 an hour for 1,800 paid hours a year, 36,000. On top come holiday and sick pay, 4,000; her share of insurance and taxes on pay, 3,000; tools and work clothes, 1,000. Of the paid hours, only 1,600 are spent laying bricks.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s all-in hour">
+36000 + 4000 + 3000 + 1000 = 44000 @@ the year’s cost of one bricklayer
+\htmlClass{new}{\tfrac{44000}{1600} = 27.5 \text{ an hour on site}} @@ not 20
+  </pre>
+  <p data-pid="b550d5">All-in-rate technique: <b>an hour of work costs the year’s whole cost of the worker, every addition included, over the hours spent working, not the hours paid.</b></p>
+  <p data-pid="f071b3">For a whole building, Jean first prices by element. A 200 square metre extension is costed per square metre of floor for each part: frame 300, roof 120, finishes 150, pipes and wiring 180. That is 750 a square metre, 150,000 in all. If the owner wants dearer finishes, the plan shows at once which line grows and by how much.</p>
+  <p data-pid="e96dce">Element-plan technique: <b>cost a building early by pricing each element at a rate per unit of floor, taken from like buildings, and adding; a change to the design then changes one element’s line, and the total stays within a set figure by trading one element against another.</b> During a long job, the profit taken so far is the value of work signed off less its cost to date, often counted only in part until the job is far enough along to be sure.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ2.11.1</span><span class="ph understand">understand</span>How is an hour’s full cost of a worker found, and how does pricing a building element by element help control its total?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ212">
+  <h2 class="sthead"><span class="stno">9econ212</span>Who Pays When a Job Runs Over</h2>
+  <p data-pid="83807a">Claire asks Jean to build her extension, and they must agree who bears the cost if it runs over the estimate of 150,000. Three forms of contract are on the table.</p>
+  <p data-pid="57408f">At a fixed price of 165,000, Claire pays 165,000 whatever the cost. At cost plus a tenth, she pays the cost and a tenth on top. At cost plus a tenth with a ceiling of 175,000, she pays the lesser of the two (8b4’s min).</p>
+  <pre class="lines" data-k="ember" data-label="this page: what Claire pays, for a cost c">
+\text{fixed: } 165000 @@ Jean bears every overrun
+\text{cost plus: } 1.1c @@ Claire bears every overrun
+\htmlClass{new}{\text{ceiling: } \min(1.1c,\ 175000)} @@ shared: a line, then level
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>real cost</th><th>fixed</th><th>cost plus</th><th>ceiling</th></tr>
+    <tr><th>140,000</th><td>165,000</td><td>154,000</td><td>154,000</td></tr>
+    <tr><th>160,000</th><td>165,000</td><td>176,000</td><td>175,000</td></tr>
+    <tr><th>180,000</th><td>165,000</td><td>198,000</td><td>175,000</td></tr>
+  </table></div>
+  <p data-pid="669c2e">Contract-form technique: <b>each form of building contract is a function from the real cost to what the owner pays: a level line puts every overrun on the builder, a climbing line on the owner, and the lesser of a climbing line and a ceiling shares it, the owner paying up to the ceiling and the builder beyond.</b> The ceiling is reached where the climbing line meets the level one, here at a cost of 175,000 over 1.1, about 159,091; past it, each extra 1 of cost is Jean’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ2.12.1</span><span class="ph understand">understand</span>How does each form of building contract decide who bears an overrun, and where does a ceiling start to bite?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ213">
+  <h2 class="sthead"><span class="stno">9econ213</span>Planned, Earned and Spent</h2>
+  <p data-pid="efb5f2">Joy’s crew is paving a 400 metre path for 40,000, planned evenly over 10 weeks. After 4 weeks the plan was to have spent 16,000. In fact 120 metres are laid, and 15,000 has been spent.</p>
+  <p data-pid="82cb17">From here on, the <i>earned value</i> is the work done, priced at the budget’s rate: 120 metres at 100 a metre is 12,000.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s path at week four">
+\text{planned } 16000,\ \text{earned } 12000,\ \text{spent } 15000 @@ 
+\text{cost ratio} = \tfrac{12000}{15000} = 0.8 @@ each 1 spent does 0.8 of work
+\text{pace ratio} = \tfrac{12000}{16000} = 0.75 @@ a quarter behind plan
+\htmlClass{new}{\text{forecast} = \tfrac{40000}{0.8} = 50000} @@ if spending keeps this rate
+  </pre>
+  <p data-pid="8bd6c3">Earned-value technique: <b>price the work done at its budget rate; earned over spent says how much work each unit of money buys, earned over planned how far ahead or behind the work is; the whole budget over the cost ratio forecasts the final cost if the work keeps its rate of spending.</b></p>
+  <p data-pid="8562b5">Spent against planned alone would have looked fine: 15,000 is less than 16,000. Only the earned value shows that the crew is both behind and over. The forecast is a straight line from the past; a crew that has fixed its early trouble may do better.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ2.13.1</span><span class="ph understand">understand</span>What do comparing earned value with spending and with plan each show, and how is a final cost forecast from them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9econ214">
+  <h2 class="sthead"><span class="stno">9econ214</span>Moves to Watch Out For</h2>
+  <p data-pid="2d0d08">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{over the plan, so overspent}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; judge spending against the line at the count really made (9econ22)
+\text{high-low line from two odd months}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but two periods carry the whole split; check a middle period (9econ21)
+\text{price gap} \times \text{planned quantity, then switch rules}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; fix the split rule before the months are compared, and keep it (9econ23)
+\text{one rate spreads every shared cost}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; pools that follow different drivers need their own rates (9econ24)
+\text{profit up, so the month went better}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; units added to stock carry fixed cost out of the month (9econ26)
+\text{drop the product the joint split shows at a loss}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the split is a rule; only extra sales against extra cost decide (9econ28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·econ2.14.1</span><span class="ph understand">understand</span>Which move above reads a rise in profit as a better period, and what can raise profit without one more sale?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·econ2.15.1</span><span class="tagq">do</span>Take a cost you can read period by period, split it into a fixed part and a part per unit by the high-and-low technique, and test the line on a middle month.</div>
+  <div class="chq"><span class="chid">9·econ2.15.2</span><span class="tagq">make</span>Make up two help departments that serve each other and two that make things, with own costs and shares of use chosen so the full costs come out whole, and compare the direct, step-down and together ways.</div>
+  <div class="chq"><span class="chid">9·econ2.15.3</span><span class="tagq">converse</span>An inside price between the seller’s extra cost and the buyer’s outside price keeps every trade that pays the firm. Decide whether every inside price that keeps every such trade must lie in that range, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">9·econ2.15.4</span><span class="tagq">edge</span>A firm sells exactly what it makes every period. Say what difference remains between counting fixed costs into each unit and charging them all to the period, and why.</div>
+  <div class="chq"><span class="chid">9·econ2.15.5</span><span class="tagq">open</span>Every rule for sharing a joint cost or a help department’s cost is a choice. Say what you would test to decide whether one rule leads managers to better decisions than another.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09econ10.html">← 9·econ10 · can doing more leave everyone worse off?</a><a href="r09econ3.html">9·econ3 · what happens to a share when the company splits it? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a88c31">Splitting a cost from the highest and lowest periods is the <b>high-low method</b>; the fixed and per-item parts are <b>fixed costs</b> and <b>variable costs</b>, and a cost with both is a <b>mixed</b> or <b>semi-variable cost</b>. The rebuilt budget is the <b>flexible budget</b>, against the <b>static budget</b>. Planned prices and quantities are <b>standard costs</b>, and the split of a gap is <b>variance analysis</b>, into the <b>price variance</b> and the <b>usage</b> or <b>quantity variance</b>. A driver is a <b>cost driver</b>, a rate per driver is an <b>overhead absorption rate</b>, and one pool per activity is <b>activity-based costing</b>. A sheet per order is <b>job costing</b>, a flow divided by its count is <b>process costing</b>, and whole-unit equals are <b>equivalent units</b>. Counting fixed costs into each unit is <b>absorption costing</b>, charging them all to the period <b>variable</b> or <b>marginal costing</b>. Sharing out help departments is <b>service department cost allocation</b>, by the <b>direct</b>, <b>step-down</b> (or step) and <b>reciprocal methods</b>. A cost that makes several products is a <b>joint cost</b>, shared by the <b>physical units</b>, <b>relative sales value</b> or <b>equivalence-number method</b>, and the decision to refine further is <b>sell or process further</b>. An inside price is a <b>transfer price</b>. Empty running is <b>dead mileage</b> or <b>deadheading</b>, and a load for the way back a <b>backhaul</b>. The all-in hour is the <b>all-in labour rate</b>, cost by element is <b>elemental cost planning</b>, profit taken so far on a long job is <b>notional profit</b>, and the contract forms are <b>fixed-price</b> (lump sum), <b>cost-plus</b> and <b>guaranteed maximum price</b> contracts. Footing 13 is <b>earned value management</b>: planned value, earned value and actual cost, the <b>cost performance index</b>, the <b>schedule performance index</b> and the <b>estimate at completion</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f0b64f">G. Charter Harrison set out standard costs and the split of gaps into price and quantity parts around 1918 to 1921. Jonathan Harris argued for charging fixed costs to the period in 1936. Jack Hirshleifer worked out the economics of transfer prices in 1956. Robin Cooper and Robert Kaplan named and spread activity-based costing in the late 1980s. Earned value grew out of United States government project control in the 1960s. Elemental cost planning was developed for British school building in the years after 1945.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·phys4 · What Does a Camera Do in a Fraction of a Second?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09phys3.html">← 9·phys3 how does an instrument turn a reading into a number?</a><a href="r09stat3.html">next: 9·stat3 how can you tell when numbers are lying? →</a></p>
+  <div class="tags"><span class="tag phys">9·phys4 · physics</span></div>
+  <h1>What Does a Camera Do in a Fraction of a Second?</h1>
+  <p data-pid="5cecdb">What does a camera do in a fraction of a second? A spinning toy turns drawings into a running horse; a phone turns a passing train into a leaning one; a projector makes grey out of a mirror that can only be on or off. Each is a ratio of a time to a time, or a length to a length, and the ratio decides what the picture records. This page finds when the figures in a slotted drum stand still, spaces the frames of a time-lapse, reads speed from a plate of flashes, times a shutter that is a sweeping slit, works out how far a moving thing smears and why near things look big, reads a sensor’s size off its label, unsqueezes a wide picture, and builds grey out of 4i14’s twos. Every step is 5j’s ratios and units, with 9e4’s straight line where a rate is read from two points.</p>
+  <p class="gesture" data-pid="a3cf9d">Write down the two times or the two lengths the device compares, divide one by the other, and keep the units with the numbers (5j6). Then ask what the ratio stands for in the picture: a drift, a gap between frames, a smear, a lean, a share of lines, a share of time.</p>
+</header>
+
+<section class="class step" data-step="9phys41">
+  <h2 class="sthead"><span class="stno">9phys41</span>Slots and Pictures on a Spinning Drum</h2>
+  <p data-pid="0d39a7">Sarah’s toy is a drum with tall slots round its side and a strip of drawings inside: a horse in twelve poses, evenly spaced. She spins it and looks through the slots. Each slot gives her a glimpse; between glimpses the drum turns from one slot to the next.</p>
+  <p data-pid="169f1c">With twelve slots and twelve drawings, the drum turns one twelfth of a turn between glimpses, and the next drawing lands exactly where the last one stood. The horse stays in one place and runs. Cut a thirteenth slot and the drum turns a thirteenth between glimpses, a little short of a drawing, so each pose shows a little behind the last and the horse creeps backwards round the drum.</p>
+  <pre class="lines" data-k="ember" data-label="this page: drift per glimpse">
+\tfrac{1}{m} - \tfrac{1}{n} \text{ of a turn} @@ m slots, n drawings
+m = n = 12:\ 0 @@ stands in place
+\htmlClass{new}{m = 13,\ n = 12:\ -\tfrac{1}{156}} @@ creeps against the turn
+  </pre>
+  <p data-pid="add5ac">Drum technique: <b>with m slots and n pictures, each glimpse moves the figure by the difference between a slot’s share of a turn and a picture’s share, so it stands still when the two counts are equal and drifts at a rate set by their difference when they are not.</b> The slot also blurs: while it passes the eye the drum turns by the slot’s width, so a picture on the same circle smears by about that width. A narrow slot gives a sharp, dim horse.</p>
+  <p data-pid="c49c21">A later drum put a ring of mirrors halfway between the centre and the drawings, and the reflected horse stayed still with no slots at all. Why the halfway place works is a matter of flips of the plane, which rung 20 carries.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys4.1.1</span><span class="ph understand">understand</span>When do the figures in a slotted drum stand still, what sets how fast they drift otherwise, and what does the width of a slot do to the picture?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys42">
+  <h2 class="sthead"><span class="stno">9phys42</span>Spacing the Frames of a Time-Lapse</h2>
+  <p data-pid="f16d7a">Joy wants a ten-second clip of a flower opening. The opening takes six hours, and the clip will play at 24 frames a second. Her camera has a timer that takes one frame every so many seconds.</p>
+  <p data-pid="7daadc">The clip needs 10 times 24 frames, and those frames must be spread evenly over the six hours.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the flower">
+10 \text{ s} \times 24 \text{ frames per s} = 240 \text{ frames} @@ frames in the clip
+6 \text{ h} = 21\,600 \text{ s} @@ units first (5j5)
+\htmlClass{new}{21\,600 \div 240 = 90 \text{ s}} @@ one frame every 90 s
+  </pre>
+  <p data-pid="8dbc37">Interval technique: <b>the interval between frames is the time the event takes divided by the clip’s length times its frame rate, and the clip speeds the event up by the interval times the frame rate.</b> Here every second of the clip holds 24 frames, 90 seconds apart, so the flower plays 2,160 times faster than life.</p>
+<div class="eqline c6" data-tex="\text{interval} = \dfrac{\text{event time}}{\text{clip time} \times \text{rate}}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys4.2.1</span><span class="ph understand">understand</span>How is the interval between frames of a time-lapse found from the event, the clip length and the frame rate, and how much faster does the event play?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys43">
+  <h2 class="sthead"><span class="stno">9phys43</span>Speed From a Plate of Flashes</h2>
+  <p data-pid="4150fe">Mike drops a white ball in a dark room in front of a ruler. A lamp flashes every twentieth of a second and the camera stays open, so one picture holds the ball at every flash. He reads the positions off the ruler: 0, 1.225, 4.9, 11.025 and 19.6 cm below the first.</p>
+  <p data-pid="64cbb7">The gap between two images over the time between flashes is the ball’s mean speed over that twentieth (9phys2). The gaps themselves grow by the same amount each time, which is 9phys5’s pattern and 9h1’s steps that add.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the falling ball">
+\text{gaps: } 1.225,\ 3.675,\ 6.125,\ 8.575 \text{ cm} @@ differences of positions
+\text{gap grows by } 2.45 \text{ cm} @@ every flash
+2.45 \div 0.05 = 49 \text{ cm/s} @@ speed gained per flash
+\htmlClass{new}{49 \div 0.05 = 980 \text{ cm/s}^2} @@ speed gained per second
+  </pre>
+  <p data-pid="9c7e32">Flash-plate technique: <b>with flashes a fixed time apart, each gap between images divided by that time is a mean speed, and the change between neighbouring gaps divided by the time squared is the acceleration.</b> Steady gaps mean steady speed; gaps that grow by a fixed step mean steady acceleration.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys4.3.1</span><span class="ph understand">understand</span>How does a picture taken with evenly spaced flashes give a moving body’s speed, and how does it give its acceleration?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys44">
+  <h2 class="sthead"><span class="stno">9phys44</span>A Slit That Sweeps the Frame</h2>
+  <p data-pid="f1897c">Claire’s camera has two cloth curtains just in front of the sensor. Press the button and the first curtain runs down the 24 mm frame; a moment later the second follows it. Between them is a slit, and each row of the sensor sees light only while the slit passes over it. A curtain crosses the frame in 4 milliseconds.</p>
+  <p data-pid="0f2ff5">Each row is open for the time the slit takes to pass it: the slit’s width over the curtain’s speed. The curtain’s speed is the frame height over its travel time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a 2.4 mm slit">
+\text{speed} = 24 \text{ mm} \div 4 \text{ ms} = 6 \text{ mm/ms} @@ one curtain
+\htmlClass{new}{2.4 \text{ mm} \div 6 \text{ mm/ms} = 0.4 \text{ ms}} @@ each row’s exposure
+  </pre>
+  <p data-pid="7f9871">Slit technique: <b>a sweeping slit gives each row an exposure of the slit’s width over the curtain’s speed, and a flash, which lasts far less than the travel time, lights the whole frame only if the slit is at least the frame’s height, so the shortest exposure that works with a flash is the travel time.</b> Claire’s fastest flash setting is therefore about a 250th of a second; any faster and the flash lights only a band.</p>
+<div class="eqline c6" data-tex="\text{exposure} = \dfrac{\text{slit width}}{\text{curtain speed}}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys4.4.1</span><span class="ph understand">understand</span>How does a slit sweeping across the frame set each row’s exposure, and why does it limit the shortest exposure that can be used with a flash?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys45">
+  <h2 class="sthead"><span class="stno">9phys45</span>Rows Taken at Different Times</h2>
+  <p data-pid="c463b3">Terry films a train passing with his phone. The phone has no curtain: it reads its 3,000 rows one after another, top to bottom, and the whole read takes a fiftieth of a second. The train’s image moves across the sensor at 4,000 pixels a second.</p>
+  <p data-pid="912e04">The bottom row is read a fiftieth of a second after the top one, and in that time the train’s image has moved on. Each row down catches the train a little further along, so an upright edge comes out slanting.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the leaning train">
+4000 \text{ px/s} \times \tfrac{1}{50} \text{ s} = 80 \text{ px} @@ shift, top to bottom
+\htmlClass{new}{80 \text{ px across } 3000 \text{ rows}} @@ the lean of an upright edge
+  </pre>
+  <p data-pid="194059">Lean technique: <b>when rows are exposed in turn, an upright edge leans by the image’s sideways speed times the time from the first row to the last, spread over the frame’s height.</b> A curtain shutter does the same over its travel time; reading faster, or moving the subject slower across the frame, cuts the lean.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys4.5.1</span><span class="ph understand">understand</span>Why does an upright edge come out leaning when the rows of a picture are taken in turn, and how is the size of the lean found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys46">
+  <h2 class="sthead"><span class="stno">9phys46</span>A Spinning Disc in a Film Camera</h2>
+  <p data-pid="3ea7b2">Evita’s film camera takes 24 frames a second. A disc spins once per frame in front of the film; it is cut away over half its round, and the film is exposed while the cut-away part passes.</p>
+  <p data-pid="abc727">From here on, a disc’s <i>open angle</i> is how much of its round, in degrees, is cut away. The film sees light for that share of a turn, and a turn lasts one frame.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 180 degrees at 24 frames a second">
+\tfrac{180}{360} \times \tfrac{1}{24} \text{ s} @@ share of a turn, times a frame
+\htmlClass{new}{= \tfrac{1}{48} \text{ s}} @@ each frame’s exposure
+  </pre>
+  <p data-pid="3d5a09">Disc technique: <b>a spinning disc shutter exposes each frame for its open angle over 360 times the time of one frame.</b> Halve the open angle and each frame is sharper but gets half the light; the frame rate, not the disc, fixes how often a frame is taken.</p>
+<div class="eqline c6" data-tex="\text{exposure} = \dfrac{\text{open angle}}{360} \times \dfrac{1}{\text{rate}}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys4.6.1</span><span class="ph understand">understand</span>How does a spinning disc shutter’s open angle, with the frame rate, fix the exposure of each frame?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys47">
+  <h2 class="sthead"><span class="stno">9phys47</span>How Far a Moving Thing Smears</h2>
+  <p data-pid="7c9261">Randy takes a picture of his dog Finn running past at 8 metres a second, with an exposure of a 250th of a second. Finn is 0.8 m long and spans 400 pixels in the picture: the picture’s scale is 500 pixels to the metre, at Finn’s distance.</p>
+  <p data-pid="78ddc2">During the exposure Finn runs a short way, and his image runs that way times the scale.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Finn’s smear">
+8 \text{ m/s} \times \tfrac{1}{250} \text{ s} = 0.032 \text{ m} @@ how far Finn runs
+\htmlClass{new}{0.032 \text{ m} \times 500 \text{ px/m} = 16 \text{ px}} @@ how far his image smears
+  </pre>
+  <p data-pid="78754a">Smear technique: <b>the smear in the picture is the subject’s speed times the exposure times the picture’s scale at the subject’s distance.</b> Any one of the three can be cut: a shorter exposure, a slower subject, or a smaller scale by standing further back.</p>
+<div class="eqline c6" data-tex="\text{smear} = \text{speed} \times \text{exposure} \times \text{scale}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys4.7.1</span><span class="ph understand">understand</span>What three things multiply to give how far a moving subject smears in a picture, and which of them can the person taking it change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys48">
+  <h2 class="sthead"><span class="stno">9phys48</span>Near and Far: Size Depends on Distance Only</h2>
+  <p data-pid="73242c">Jean stands in a lane of fence posts, all the same height. One post is 5 m from her, another 20 m. In her picture the near post is four times as tall as the far one, whatever lens she uses; a longer lens makes both bigger together.</p>
+  <p data-pid="8bd6ca">A camera’s scale for a thing at distance d is a fixed number, set by the lens, over d: inverse proportion (5j3). Divide the scale at one distance by the scale at another and the lens’s number cancels.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two posts">
+\dfrac{k / 5}{k / 20} = \dfrac{20}{5} @@ k is the lens’s number
+\htmlClass{new}{= 4} @@ for every lens
+  </pre>
+  <p data-pid="6669eb">Distance technique: <b>the ratio of the image sizes of two equal things is the inverse ratio of their distances, so only moving the camera changes how big near things look against far ones; a longer lens, or cropping the picture, changes both together.</b> Why the scale is a fixed number over the distance is a matter of similar triangles, which 18f carries.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys4.8.1</span><span class="ph understand">understand</span>What decides how large near things look against far things in a picture, and why do changing the lens and cropping leave it alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys49">
+  <h2 class="sthead"><span class="stno">9phys49</span>What a Sensor’s Inch Means</h2>
+  <p data-pid="f11a41">Sarah’s small camera says its sensor is “1/2.3 inch”. That is 11 mm, but the sensor’s real diagonal is about 7.7 mm. The labels come from old television tubes, where the inch was the outside of the glass and the picture filled only about two thirds of it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the label against the sensor">
+25.4 \text{ mm} \div 2.3 = 11.0 \text{ mm} @@ what the label says
+\tfrac{2}{3} \times 11.0 \approx 7.4 \text{ mm} @@ the rule of thumb
+\htmlClass{new}{\text{measured: } 7.7 \text{ mm}} @@ close enough to plan with
+  </pre>
+  <p data-pid="0fae9f">The sensor is 6.17 mm wide with 4,608 pixels across, so each pixel is 6.17 over 4,608 mm, about 0.0013 mm. A full-size sensor has a diagonal of 43.3 mm, 5.6 times as long, so her 4.5 mm lens takes in the same view a 25 mm lens takes on a full-size sensor. From here on, the <i>shrink ratio</i> of a sensor is the full-size diagonal over its own. Working a diagonal out from the width and height waits for 18a.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shrink ratio">
+43.3 \div 7.7 \approx 5.6 @@ the shrink ratio
+\htmlClass{new}{4.5 \text{ mm} \times 5.6 \approx 25 \text{ mm}} @@ the same view, full size
+  </pre>
+  <p data-pid="03d941">Sensor technique: <b>a sensor’s inch label is about one and a half times its real diagonal; its pixel size is its width over its pixels across, and multiplying a focal length or a stop number by its shrink ratio gives the full-size lens that takes the same view with the same depth of sharpness.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys4.9.1</span><span class="ph understand">understand</span>How is a sensor’s real size found from its inch label, and how does the ratio of diagonals turn a lens on one sensor into the matching lens on another?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys410">
+  <h2 class="sthead"><span class="stno">9phys410</span>Squeezing a Wide Picture</h2>
+  <p data-pid="2542e9">A disc stores each frame of a film as 480 rows. The rows fill a frame shaped 4 wide to 3 high, but the film is 16 wide to 9 high, which is wider. Mike’s player has two ways to fit it.</p>
+  <p data-pid="4c9aa2">One way, the bands: keep the shape and leave black rows above and below. The other way, the squeeze: store the picture squeezed sideways into the whole frame, and have the screen stretch it back out by the same factor.</p>
+  <pre class="lines" data-k="ember" data-label="this page: bands against the squeeze">
+\tfrac{16}{9} \div \tfrac{4}{3} = \tfrac{4}{3} @@ the squeeze factor
+480 \times \tfrac{3}{4} = 360 \text{ rows} @@ used with bands
+\htmlClass{new}{120 \text{ rows black}} @@ a quarter wasted
+  </pre>
+  <p data-pid="cb5c55">Squeeze technique: <b>a picture of a wider shape fits a narrower frame either with bands, which leave unused the share of rows that is the frame’s shape over the picture’s, or squeezed sideways by the picture’s shape over the frame’s and stretched back when shown, which uses every row.</b> A cinema lens that squeezes onto film, and a lens on the projector that stretches it back, do the same with glass.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys4.10.1</span><span class="ph understand">understand</span>How do bands and a sideways squeeze fit a wide picture into a narrower frame, and how much of the frame does each use?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys411">
+  <h2 class="sthead"><span class="stno">9phys411</span>Grey From a Mirror That Only Flips</h2>
+  <p data-pid="daf3a3">Each dot of Joy’s projector is a tiny mirror that can only tip one of two ways: light into the lens, or light away. A dot that should be a mid grey is made by tipping the mirror on for part of each frame, faster than the eye can follow.</p>
+  <p data-pid="2affbe">The frame time is cut into 8 slices of lengths 1, 2, 4 up to 128 units, 255 units in all. A grey level from 0 to 255 is written in twos (4i14), and the mirror is on during the slices whose digit is 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: grey level 77">
+77 = 64 + 8 + 4 + 1 @@ in twos: 01001101
+\text{on in slices } 64,\ 8,\ 4,\ 1 @@ off in the rest
+\htmlClass{new}{\tfrac{77}{255} \text{ of the frame}} @@ the brightness seen
+  </pre>
+  <p data-pid="0daa99">Slice technique: <b>a valve that is only on or off makes any of the levels from 0 to one less than two to the power of the slices, by cutting the frame into slices whose lengths double and opening it in the slices that the level’s digits in twos pick out.</b> Other projectors dim each dot with a liquid crystal or bend light out of the lens with a fine grating; how a grating bends light waits for rung 32.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys4.11.1</span><span class="ph understand">understand</span>How can a valve that is only fully on or fully off show a grey level, and how do lengths that double let it show every level?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9phys412">
+  <h2 class="sthead"><span class="stno">9phys412</span>Moves to Watch Out For</h2>
+  <p data-pid="bb9782">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{interval} = \text{event time} \div \text{rate}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; divide by the number of frames, the clip time times the rate (9phys42)
+\text{exposure} = \text{curtain travel time}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each row sees only the slit: its width over the curtain’s speed (9phys44)
+\text{a longer lens makes near things look bigger}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it scales near and far together; only distance changes the ratio (9phys48)
+\text{a “1/2.3 inch” sensor is 11 mm across}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the label is about one and a half times the real diagonal (9phys49)
+\text{bands and squeeze use the same rows}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; bands leave a quarter of the rows black; the squeeze uses all (9phys410)
+\text{more slots, so the figure runs faster}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the figure’s drift is set by the difference of the counts, not by the slots alone (9phys41)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·phys4.12.1</span><span class="ph understand">understand</span>Which move above treats a sweeping slit as if it opened the whole frame at once, and what sets a row’s exposure instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·phys4.13.1</span><span class="tagq">do</span>Choose an event you could film as a time-lapse, its length, the clip you want and a frame rate, and work out the interval and how much faster the event will play.</div>
+  <div class="chq"><span class="chid">9·phys4.13.2</span><span class="tagq">make</span>Make up a slotted drum with a number of slots and pictures such that the figure creeps forward with the turn, and say how far it creeps per glimpse.</div>
+  <div class="chq"><span class="chid">9·phys4.13.3</span><span class="tagq">converse</span>A sweeping slit always gives every row the same exposure. Decide whether rows that all get the same exposure must have been exposed at the same moment, and say what a picture would show if they were not.</div>
+  <div class="chq"><span class="chid">9·phys4.13.4</span><span class="tagq">edge</span>Say what a camera that reads rows in turn records of a subject that crosses the whole frame in less time than one read, and what an upright edge then looks like.</div>
+  <div class="chq"><span class="chid">9·phys4.13.5</span><span class="tagq">open</span>A picture records a stretch of time, not an instant. Say what you would want to know about a camera before trusting a picture of a fast event to show the order in which things happened.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09phys3.html">← 9·phys3 · how does an instrument turn a reading into a number?</a><a href="r09stat3.html">9·stat3 · how can you tell when numbers are lying? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b2bf66">The slotted drum is the <b>zoetrope</b>; a slotted disc viewed in a mirror is the <b>phenakistiscope</b>, the drum with a ring of mirrors the <b>praxinoscope</b>, and their cousins are the <b>thaumatrope</b>, the <b>flip book</b>, the <b>anorthoscope</b>, the <b>zoopraxiscope</b>, the <b>mutoscope</b>, the <b>kinetoscope</b>, the <b>choreutoscope</b>, the <b>3D zoetrope</b> and the <b>stroboscopic cupola</b>; the standing or drifting figure is the <b>stroboscopic effect</b>. The frame timer is an <b>intervalometer</b>; the wait between press and exposure is <b>shutter lag</b>, and lifting a reflex camera’s mirror before the exposure is <b>mirror lock-up</b>. Pictures from evenly spaced flashes or exposures are <b>chronophotography</b> or <b>stroboscopic photography</b>. The sweeping slit is a <b>focal-plane shutter</b>, the fastest flash setting the <b>flash synchronisation speed</b> (X-sync), and the spinning disc a <b>rotary disc shutter</b> whose open angle is the <b>shutter angle</b>; a shutter of blades in the lens is a <b>leaf</b> or <b>compound shutter</b>. Rows read in turn are a <b>rolling shutter</b>, and the lean is <b>rolling shutter skew</b>. The smear is <b>motion blur</b>; the near-far effect is <b>perspective distortion</b>, and cropping is <b>sensor cropping</b>. The inch label is the <b>optical format</b>, a full-size sensor is <b>full frame</b> (36 by 24 mm), the shrink ratio is the <b>crop factor</b>, and the matching lens is the <b>35 mm equivalent focal length</b>. Squeezed storage is <b>anamorphic widescreen</b> (on discs, <b>anamorphic DVD</b>); bands are <b>letterboxing</b>; the <b>Iscorama</b> is a squeezing lens fitted in front of an ordinary one. The flipping-mirror projector is <b>digital light processing</b> (DLP), built on a <b>digital micromirror device</b>, and the doubling slices are <b>bit planes</b> or <b>binary pulse-width modulation</b>; the liquid crystal kinds are <b>liquid crystal on silicon</b> and <b>3LCD</b>, the grating kind the <b>grating light valve</b>, and older valves the <b>Eidophor</b> and the <b>Talaria</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="36aab4">John Ayrton Paris sold the thaumatrope in 1825. Joseph Plateau made the phenakistiscope in 1832, and Simon Stampfer a like disc in 1833. William George Horner described the slotted drum in 1834, and it was sold as the zoetrope in the 1860s. Émile Reynaud patented the praxinoscope in 1877. Eadweard Muybridge photographed a running horse with a row of cameras in 1878 and showed his pictures with the zoopraxiscope from 1879; Étienne-Jules Marey took many exposures on one plate in the 1880s. Harold Edgerton made the flashing lamp a laboratory tool at MIT in the 1930s. Henri Chrétien built the squeezing lens in the 1920s, and it reached cinemas as CinemaScope in 1953. Larry Hornbeck invented the flipping mirror chip at Texas Instruments in 1987. Fritz Fischer designed the Eidophor in 1939.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
