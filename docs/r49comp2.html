@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>49·comp2 · How Does a Machine Turn Speech Into Text?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r49phys.html">← 49·phys how does a mouth make a vowel?</a><a href="r49time.html">next: 49·time how fast does a language change? →</a></p>
+  <div class="tags"><span class="tag comp">49·comp2 · computing</span></div>
+  <h1>How Does a Machine Turn Speech Into Text?</h1>
+  <p data-pid="7e3600">How does a machine turn speech into text? Speech has no gaps between its words. The sounds run on, and a listener cuts them. This annex counts the ways to cut a run of sounds, shows why trying them all fails, and shows how a machine keeps only the best cut up to each place.</p>
+  <p class="gesture" data-pid="e4f8f0">A run of n sounds has n − 1 places between sounds, and each place is cut or not. So there are 2^(n−1) cuts. A machine scores each word by its chance and keeps, for each place, only the best way to reach it.</p>
+</header>
+
+<section class="class step" data-step="49comp21">
+  <h2 class="sthead"><span class="stno">49comp21</span>Every Place Is Cut or Not</h2>
+  <p data-pid="f6e8fe">Write the sounds of “nowhere” as a run. Between each two there is a place, and a cut at a place ends a word. With 5 sounds there are 4 places, and each is cut or left, so there are 2 × 2 × 2 × 2 = 16 ways to cut it.</p>
+  <pre class="lines" data-k="ember" data-label="this annex: counting cuts">
+n \text{ sounds} \;\Rightarrow\; n-1 \text{ places} @@ a place between each two
+\text{each place: cut or not} @@ two choices a place
+\htmlClass{new}{2^{\,n-1} \text{ cuts}} @@ 30b’s count of choices
+  </pre>
+  <p data-pid="d2eb9b">A sentence of 40 sounds has 2<sup>39</sup> cuts, about 550 billion. <b>A machine cannot try every cut of a sentence.</b></p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · every place is cut or not · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp2.1.1</span><span class="ph understand">understand</span>How many ways are there to cut a run of n sounds into words, and why?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp22">
+  <h2 class="sthead"><span class="stno">49comp22</span>Score a Cut by Its Chances</h2>
+  <p data-pid="80b982">Give each word a chance of being said. A cut is scored by the product of the chances of its words. Most cuts hold a piece that is no word at all, with chance 0, and fall away at once.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>cut of “nowhere”</th><th>chances (made up)</th><th>score</th></tr>
+    <tr><th>now · here</th><td>0.01 × 0.02</td><td>0.0002</td></tr>
+    <tr><th>no · where</th><td>0.02 × 0.005</td><td>0.0001</td></tr>
+    <tr><th>nowhere</th><td>0.0005</td><td>0.0005</td></tr>
+    <tr><th>nowh · ere</th><td>0 × …</td><td>0</td></tr>
+  </table></div>
+  <p data-pid="f344f6">Here the whole word wins. In a sentence the words beside it shift the chances, which is why the machine of 49·comp is joined to this one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp2.2.1</span><span class="ph understand">understand</span>How does a machine score one cut of a run of sounds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp23">
+  <h2 class="sthead"><span class="stno">49comp23</span>Keep Only the Best Way to Each Place</h2>
+  <p data-pid="176217">Any best cut of the whole run, stopped at a place, is a best cut of the run up to that place. If it were not, a better start could be swapped in. So the machine works left to right, and at each place keeps one number: the best score of any cut that ends there.</p>
+  <p data-pid="6f1b10">At each place it looks back at each earlier place, so the work for n sounds is about n × n steps and not 2<sup>n−1</sup>. <b>Keeping the best way to each place turns a count that doubles into one that squares.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp2.3.1</span><span class="ph understand">understand</span>Why may the machine keep only the best cut up to each place?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="49comp24">
+  <h2 class="sthead"><span class="stno">49comp24</span>Moves to Watch Out For</h2>
+  <p data-pid="511a40">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{5 sounds have 5 places to cut}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the places are between sounds: 4 (49·comp2.1)
+\text{score a cut by adding its chances}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; all the words must be said: multiply (49·comp2.2)
+\text{try every cut, then pick the best}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but 2^(n−1) cuts (49·comp2.3)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">49·comp2.4.1</span><span class="ph understand">understand</span>Which move above is legal but costs too much, and what does the machine do instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">49·comp2.5.1</span><span class="tagq">do</span>Count the cuts of a run of 7 sounds, and list the cuts of “icecream” into English words.</div>
+  <div class="chq"><span class="chid">49·comp2.5.2</span><span class="tagq">make</span>Make a run of letters that cuts two ways into English words, and give each cut made-up chances.</div>
+  <div class="chq"><span class="chid">49·comp2.5.3</span><span class="tagq">converse</span>A best cut of the whole run is best up to each place. Decide whether best cuts chosen at each place on their own always join into a best cut of the whole.</div>
+  <div class="chq"><span class="chid">49·comp2.5.4</span><span class="tagq">edge</span>Say what the machine should do when no cut gives every piece a chance above 0.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r49phys.html">← 49·phys · how does a mouth make a vowel?</a><a href="r49time.html">49·time · how fast does a language change? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="fcf915">Cutting a run into words is <b>segmentation</b>; keeping the best way to each place is <b>dynamic programming</b>, and for chains of chances the <b>Viterbi algorithm</b>.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'n sounds',t:R`n - 1 \text{ places}`,n:`Between each two.`},
+  {k:'plain',kl:'each place',t:R`2 \text{ choices}`,n:`Cut or not.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{2^{\,n-1} \text{ cuts}}`,n:`Choices multiply.`}
+],{title:'The slides · every place is cut or not · ← → keys work'});
+})();
+</script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

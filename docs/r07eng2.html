@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>7·eng2 · Why Does a Plug Have a Third Pin?</title>
+<title>7·eng2 · How Do You Draw What a System Does?</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="katex/katex.min.css">
 <script src="katex/katex.min.js"></script>
@@ -37,167 +37,289 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 <div class="wrap">
 
 <header class="top">
-  <p class="home"><a href="index.html">← the ladder</a><a href="r07eng.html">← 7·eng why do two pumps beat one?</a><a href="r07eng3.html">next: 7·eng3 how does a small current switch a large one? →</a></p>
-  <div class="tags"><span class="tag elec">7·eng2 · electrical engineering</span></div>
-  <h1>Why Does a Plug Have a Third Pin?</h1>
-  <p data-pid="149084">Why does a plug have a third pin? Jean’s kettle has three and her phone charger has two. Two wires are enough to carry current out and back (7·phys). The third carries nothing at all on an ordinary day. This page finds what it is waiting for.</p>
-  <p class="gesture" data-pid="9ba077">Only differences of push exist, so one point is chosen and called zero. The ground under our feet is made that zero, and the third pin ties every metal case to it, so that a fault makes a large current in a wire and not a small one in a person.</p>
+  <p class="home"><a href="index.html">← the ladder</a><a href="r07econ4.html">← 7·econ4 when does being predictable lose?</a><a href="r07eng3.html">next: 7·eng3 what could go wrong, and what stops it? →</a></p>
+  <div class="tags"><span class="tag eng">7·eng2 · engineering</span></div>
+  <h1>How Do You Draw What a System Does?</h1>
+  <p data-pid="66a281">How do you draw what a system does? A town’s bike-share has riders, docks, a bank, a repair crew and a program, and no one person holds all of it in mind. Engineers draw it instead: first as one box with arrows crossing its edge, then split by the events it must answer, then split again, level by level, until each box is small enough to build. This page draws that way, checks each split with 2e’s same members and 1c’s ands and ors, lays out a process whose branches must close, flows a need down into requirements, finds loops in a square grid, traces every requirement to a test, weighs a choice and a budget, and ends with what any controller can and cannot do, counted.</p>
+  <p class="gesture" data-pid="abce34">Draw the whole thing as one box and name everything that crosses its edge. Split it by the events it must answer, then split each answer into a few boxes, and check at every split that no arrow was lost or invented. Keep a grid of who feeds whom and a grid of which test checks which requirement, and read both for every row and every column.</p>
 </header>
 
 <section class="class step" data-step="7eng21">
-  <h2 class="sthead"><span class="stno">7eng21</span>Zero Is Chosen</h2>
-  <p data-pid="818f9e">7·phys measured push between two points. It is always between two. Nobody can say what the push is at one point alone, any more than how high a hilltop is without saying above what.</p>
-  <p data-pid="61a66b">So pick a point and call it 0, and give every other point its push above or below that. Engineers call the chosen point ground.</p>
-  <pre class="lines" data-k="ember" data-label="this page: zero is chosen">
-\text{the ends are 0 and 9} @@ a 9-volt battery with its lower end called 0
-\text{the ends are }-\text{9 and 0} @@ the same battery with its upper end called 0
-\htmlClass{new}{\text{9}} @@ difference either way
+  <h2 class="sthead"><span class="stno">7eng21</span>One Box and What Crosses Its Edge</h2>
+  <p data-pid="ff3d6b">Sarah is designing her town’s bike-share. Before anything inside, she draws the whole scheme as a single box. Around it she puts everyone it deals with: riders, the bank, the repair crew and the town office. Then she draws every arrow between the box and them, labelled with what it carries.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what crosses the edge">
+\text{rider} \to \text{unlock request, bike docked} @@ in
+\text{bike released, receipt} \to \text{rider} @@ out
+\text{bank: charge out, paid or refused in} @@ both ways
+\text{crew: repair job out, bike fixed in} @@ both ways
+\htmlClass{new}{\text{monthly report} \to \text{town office}} @@ out
   </pre>
-  <p data-pid="872e50">Moving the zero adds the same number to every point, and rung 5 showed that a difference does not change when the same number is added to both. Nothing in the circuit knows which point was picked.</p>
-  <p data-pid="3d6f55">The choice still matters for the working. A circuit with N joining points needs only N − 1 unknown pushes once one is called 0, and the sums are shortest when the zero is the point with the most wires on it.</p>
-  <p data-pid="b5bdde">Zero technique: <b>push is a difference. Choose one point, call it 0, and measure every other point from it. Any point will do, and the differences come out the same.</b></p>
-  <section class="slides" id="sl1"><div class="eyebrow">The slides · zero is chosen · ← → keys work</div></section>
+  <p data-pid="981a9a">From here on, a <i>context box</i> is a drawing of the whole system as one box, with every outside party and every flow that crosses its edge, and nothing inside it. Context technique: <b>draw the system as one box, name every outside party, and label every flow that crosses the edge with what it carries and which way it goes; whatever is on no arrow is outside the job.</b></p>
+  <p data-pid="650c6c">The edge is a decision. Is the bank part of the system or outside it? Is the repair crew? The drawing will not let Sarah leave it vague, and every later drawing must keep the same arrows at the same edge.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
-      <li><span class="qid">7·eng2.1.1</span><span class="ph understand">understand</span>Why does it make no difference to a circuit which of its points is called zero?</li>
+      <li><span class="qid">7·eng2.1.1</span><span class="ph understand">understand</span>What does a drawing of a system as one box show, and why does drawing it force a decision about where the system ends?</li>
     </ol>
   </section>
 </section>
 
 <section class="class step" data-step="7eng22">
-  <h2 class="sthead"><span class="stno">7eng22</span>The Ground Under Your Feet</h2>
-  <p data-pid="5d63b6">A house is fed by two wires, live and neutral, with 240 volts between them. At the supply, the neutral is joined to a metal rod driven into the soil. That is a choice of zero, made for the whole street: neutral and soil are 0, live is 240.</p>
-  <p data-pid="7d6abe">It was made because people stand on soil. A person is a resistor with feet on the zero. Whatever a hand touches, the push across the person is that thing’s push above ground.</p>
-  <pre class="lines" data-k="ember" data-label="this page: the ground under your feet">
-\text{0 }-\text{ 0 = 0} @@ hand on neutral. Nothing flows
-\htmlClass{new}{\text{240 }-\text{ 0 = 240}} @@ hand on live. Current flows through the person
-  </pre>
-  <section class="slides" id="sl2"><div class="eyebrow">The slides · the ground under your feet · ← → keys work</div></section>
+  <h2 class="sthead"><span class="stno">7eng22</span>One Answer for Each Event</h2>
+  <p data-pid="768c6e">Sarah next lists the things that happen outside the scheme that it must answer. A rider asks to unlock a bike. A rider docks one. The bank refuses a card. The crew reports a bike fixed. And one happening comes from the clock: the month ends.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>event</th><th>arrives as</th><th>response</th></tr>
+    <tr><th>rider asks</th><td>unlock request</td><td>check, charge, release a bike</td></tr>
+    <tr><th>rider docks</th><td>bike docked</td><td>end the trip, send a receipt</td></tr>
+    <tr><th>card refused</th><td>paid or refused</td><td>cancel the release</td></tr>
+    <tr><th>bike fixed</th><td>bike fixed</td><td>put it back in service</td></tr>
+    <tr><th>month ends</th><td>the clock</td><td>send the monthly report</td></tr>
+  </table></div>
+  <p data-pid="a635aa">From here on, an <i>event list</i> names every happening outside the system that it must answer, with the flow that announces it and the system’s response. Event technique: <b>split a system by the events it must answer, one response per event, each started by one incoming flow or by the clock; the responses together are the system’s whole work, and each can be designed on its own.</b></p>
+  <p data-pid="268397">The list checks the context box both ways (2e4). Every incoming flow must start some event, and every outgoing flow must belong to some response. A flow in neither is a missing event, or an arrow that should not be there.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
-      <li><span class="qid">7·eng2.2.1</span><span class="ph understand">understand</span>Why does joining one supply wire to the soil decide which of the two wires is dangerous to touch?</li>
+      <li><span class="qid">7·eng2.2.1</span><span class="ph understand">understand</span>How does a list of outside events split a system into separate responses, and how does it check the drawing of the system as one box?</li>
     </ol>
   </section>
 </section>
 
 <section class="class step" data-step="7eng23">
-  <h2 class="sthead"><span class="stno">7eng23</span>The Fault Nobody Sees</h2>
-  <p data-pid="9a131d">Inside Jean’s kettle the live wire works loose and rests against the metal body. With only two pins, nothing happens. The body is now at 240, but it is joined to nothing else, so no current flows, the kettle still boils, and no fuse notices. The fault waits for a hand.</p>
-  <p data-pid="5241e2">Jean touches it with wet fingers, standing on a stone floor. Take her as 2,000 ohms.</p>
-  <pre class="lines" data-k="ember" data-label="this page: the fault nobody sees">
-\htmlClass{new}{\text{240 / 2,000 = 0.12 amperes}} @@ through her
+  <h2 class="sthead"><span class="stno">7eng23</span>Split a Box, Keep Its Arrows</h2>
+  <p data-pid="78cc54">The response “release a bike” is still too big to build. Sarah splits it into four boxes: check the rider’s account, ask the bank, open the dock’s lock, and log the trip. Each box has arrows on four sides: what it works on comes in at the left, what it produces leaves at the right, the rules that govern it come in at the top, and the people or machines that do it come in at the bottom.</p>
+  <p data-pid="41b486">From here on, a split is <i>balanced</i> when the arrows crossing the parent box’s edge are exactly the arrows crossing the outer edge of its child boxes taken together: none lost, none new. Arrows that run only between children stay inside.</p>
+  <pre class="lines" data-k="ember" data-label="this page: checking the split of “release a bike”">
+\text{parent: unlock request, paid or refused} @@ in
+\text{parent: bike released, charge, trip record} @@ out; pricing rules on top
+\text{children’s outer edge: the same} @@ “account ok” runs inside
+\htmlClass{new}{\text{same members both ways: balanced}} @@ double inclusion (2e11)
   </pre>
-  <p data-pid="7dd92e">That is less than a small lamp draws and far too little to trouble a fuse. It is enough to stop a heart.</p>
-  <p data-pid="3c8a5d">Fault technique: <b>a fault that joins a live wire to a loose piece of metal makes no current and gives no sign until something joins that metal to ground.</b></p>
-  <section class="slides" id="sl3"><div class="eyebrow">The slides · the fault nobody sees · ← → keys work</div></section>
+  <p data-pid="615054">Split technique: <b>split each box into three to six child boxes, each with inputs, outputs, governing rules and doers, and check that the split is balanced, the arrows crossing the parent’s edge being the same set as those crossing the children’s outer edge; then split each child the same way, level by level.</b> Fewer than three is hardly a split; more than six will not read on one page.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
-      <li><span class="qid">7·eng2.3.1</span><span class="ph understand">understand</span>Why can a metal case be live for weeks without any current flowing and without any fuse blowing?</li>
+      <li><span class="qid">7·eng2.3.1</span><span class="ph understand">understand</span>What makes a split of a box into child boxes balanced, and how is the check done with sets of arrows?</li>
     </ol>
   </section>
 </section>
 
 <section class="class step" data-step="7eng24">
-  <h2 class="sthead"><span class="stno">7eng24</span>The Third Wire Makes the Fault Loud</h2>
-  <p data-pid="8e1f6a">The third pin is a wire from the metal body straight to ground, with a resistance of about 0.2 ohm. Now run the same fault.</p>
-  <pre class="lines" data-k="ember" data-label="this page: the third wire makes the fault loud">
-\htmlClass{new}{\text{240 / 0.2 = 1,200 amperes}} @@ the moment the live wire touches the body
-  </pre>
-  <p data-pid="773ad1">The fuse in the live wire is a thin strip made to melt at 8 amperes. It melts at once and the kettle is dead before anyone touches it.</p>
-  <p data-pid="1545df">Suppose Jean’s hand is on the kettle in that instant. She and the third wire are two roads from the body to ground, side by side. 7·phys: the flow divides in the inverse ratio of the resistances.</p>
-  <pre class="lines" data-k="ember" data-label="this page: the third wire makes the fault loud">
-\text{third wire 0.2 ohm, Jean 2,000 ohms} @@ the same story’s figures: 2,000 is 10,000 times 0.2
-\htmlClass{new}{\text{1 part in 10,001}} @@ her share
-  </pre>
-  <p data-pid="6660a6">The fuse does not protect Jean. It is far too slow and too coarse for 0.12 amperes. It protects the wire in the wall from burning. The third wire protects Jean, by turning a silent fault into one large enough for the fuse to end.</p>
-  <p data-pid="f12e7d">Earth technique: <b>join every metal case to ground by a wire of low resistance. A live fault then drives a large current through that wire, which blows the fuse, and a person touching the case carries only their small share.</b></p>
-  <section class="slides" id="sl4"><div class="eyebrow">The slides · the third wire · ← → keys work</div></section>
+  <h2 class="sthead"><span class="stno">7eng24</span>A Tree of Modules and What Passes Between Them</h2>
+  <p data-pid="e3578c">The dock runs a program. Its top piece, “handle unlock”, calls four smaller pieces in turn: read the card, check the account, open the lock, write the log. Each call passes something down and gets something back: the card number goes down to “check the account”, and “ok” or “refused” comes back.</p>
+  <p data-pid="60a18f">From here on, a <i>module chart</i> is a tree whose boxes are pieces of a program, each calling the boxes below it, with every call labelled by the data passed down and the data handed back. Beside each module goes a small table of what it takes in, what it does and what it gives out.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>module</th><th>takes in</th><th>does</th><th>gives out</th></tr>
+    <tr><th>read the card</th><td>the card</td><td>reads its number</td><td>card number</td></tr>
+    <tr><th>check the account</th><td>card number</td><td>looks up status and balance</td><td>ok or refused</td></tr>
+    <tr><th>open the lock</th><td>dock number</td><td>drives the latch</td><td>opened or jammed</td></tr>
+    <tr><th>write the log</th><td>card and dock</td><td>adds a trip line</td><td>trip number</td></tr>
+  </table></div>
+  <p data-pid="9f99ce">Module technique: <b>break each response into a tree of modules, label each call with what goes down and what comes back, and write each module’s input, process and output; a module should do one job and pass as little as it can, so it can be changed without touching the rest.</b> Hardware is drawn the same way: a tree of parts, a dock made of a latch, a reader and a controller, and beside it a wiring drawing of which parts connect and through which sockets.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
-      <li><span class="qid">7·eng2.4.1</span><span class="ph understand">understand</span>What does the wire to ground do that the fuse alone cannot do?</li>
+      <li><span class="qid">7·eng2.4.1</span><span class="ph understand">understand</span>How is a response broken into a tree of modules, and what should be written on each call and beside each module?</li>
     </ol>
   </section>
 </section>
 
 <section class="class step" data-step="7eng25">
-  <h2 class="sthead"><span class="stno">7eng25</span>Counting What Comes Back</h2>
-  <p data-pid="0909c9">A second guard needs no fault to a case at all. 7·phys’s junction rule: what flows in along the live wire must flow back along the neutral, unless some is leaving by another road.</p>
-  <p data-pid="e604fa">The guard passes both wires through one iron ring, wound in opposite directions, so that their effects cancel when the two flows are equal.</p>
-  <pre class="lines" data-k="ember" data-label="this page: counting what comes back">
-\text{out 10.00, back 10.00} @@ difference 0. The guard is quiet
-\htmlClass{new}{\text{out 10.00, back 9.97}} @@ difference 0.03. Three hundredths of an ampere is going to ground some other way, perhaps through someone. The guard opens the circuit
+  <h2 class="sthead"><span class="stno">7eng25</span>Events and Jobs, Joined by And, Or and Either</h2>
+  <p data-pid="7d3ab4">Joy’s bakery takes orders. The order arrives, an event; she checks stock, a job; then either “in stock” or “out of stock”, events again. If in stock, two jobs run at once, baking and printing the label, and both must finish before the order is handed over. If out of stock, she rings the customer. Either way, the order is closed.</p>
+  <p data-pid="ee20a7">From here on, a <i>fork</i> sends the flow down several branches marked and (all of them), or (one or more) or either (exactly one, 1c11), and a <i>rejoin</i> brings branches back together under a mark of its own.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s order process">
+\text{order arrives} \to \text{check stock} @@ event, then job
+\text{either: in stock, or out of stock} @@ an either fork
+\text{in stock: and fork: bake, print label} @@ an and fork, an and rejoin
+\htmlClass{new}{\text{either rejoin} \to \text{order closed}} @@ the same mark as its fork
   </pre>
-  <p data-pid="1a62a5">It works by subtraction and does not need to know where the leak is.</p>
-  <p data-pid="abd96b">Some things have two pins on purpose. Jean’s charger has a plastic body and a second layer of insulation inside. There is no metal to become live, so there is nothing to tie to ground.</p>
-  <section class="slides" id="sl5"><div class="eyebrow">The slides · counting what comes back · ← → keys work</div></section>
+  <p data-pid="74ec9f">Process technique: <b>draw a process as events and jobs taking turns, fork and rejoin branches under and, or and either marks, and check that every fork is closed by a rejoin with the same mark; an either fork closed by an and rejoin waits for ever for a branch that never ran, and an and fork closed by an either rejoin gets two arrivals where it expects one.</b></p>
+<div class="eqline c6" data-tex="\text{either fork} + \text{and rejoin} \Rightarrow \text{stuck}"></div>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
-      <li><span class="qid">7·eng2.5.1</span><span class="ph understand">understand</span>How can a device detect that current is leaking to ground without being connected to the place where it leaks?</li>
+      <li><span class="qid">7·eng2.5.1</span><span class="ph understand">understand</span>How are the branches of a process forked and rejoined, and what goes wrong when a rejoin does not carry the same mark as its fork?</li>
     </ol>
   </section>
 </section>
 
 <section class="class step" data-step="7eng26">
-  <h2 class="sthead"><span class="stno">7eng26</span>Moves to Watch Out For</h2>
-  <p data-pid="384066">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
-  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
-\text{Ground is where the push really is zero}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; It is zero because it was chosen (7eng21).
-\text{The fuse protects the person}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; It protects the wire; a person is hurt by far less than a fuse passes (7eng23, 7eng24).
-\text{The third wire carries the appliance's current}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; It carries none until there is a fault (7eng24).
-\text{If it still works, it is safe}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; A live case works perfectly (7eng23).
+  <h2 class="sthead"><span class="stno">7eng26</span>Goals Split Into Ands and Ors</h2>
+  <p data-pid="a53f31">Terry runs a food bank. Her goal is that no family in the area goes without food. That needs food coming in and food reaching families. Food comes in if shops donate, or farms donate, or the bank buys it; any one will do.</p>
+  <p data-pid="b1ca58">From here on, a <i>goal chart</i> is a tree whose top is a goal, each goal split into smaller goals joined by and (all needed) or or (any one enough), down to tasks someone can do.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the food bank’s goal chart">
+\text{fed} \Leftrightarrow \text{in} \land \text{reaches} @@ and: both needed
+\text{in} \Leftrightarrow \text{shops} \lor \text{farms} \lor \text{buy} @@ or: one is enough
+\htmlClass{new}{\text{farms only, and reaches: fed}} @@ one row of 1e’s table
   </pre>
+  <p data-pid="ac677d">Goal technique: <b>split each goal into smaller goals under and or or, down to tasks someone can do, and read whether the top goal is met as a statement built from the tasks done; an or branch shows where there is a fallback, an and branch shows where one failure sinks the goal.</b> Beside the chart Terry draws who hands what to whom: shops give food and get a receipt and thanks, volunteers give time and get training. A party that gives and gets nothing back is the first to drift away. Some teams put the whole venture on one sheet under a fixed list of headings, to see that none is empty.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
-      <li><span class="qid">7·eng2.6.1</span><span class="ph understand">understand</span>Why is “Ground is where the push really is zero” a move to watch out for?</li>
+      <li><span class="qid">7·eng2.6.1</span><span class="ph understand">understand</span>How is a goal split into smaller goals joined by and and or, and what does each kind of branch tell you about failures?</li>
     </ol>
   </section>
 </section>
+
 <section class="class step" data-step="7eng27">
-  <h2 class="sthead"><span class="stno">7eng27</span>One Unknown Push in Place of Two Currents</h2>
-  <p data-pid="b8aad8">Jean’s garden light runs from two battery packs: a 9 V pack and a 6 V pack, each with 3 Ω of its own wiring, both feeding a lamp of 1 Ω. It is 7phys5’s circuit, solved there with two loop equations. 7eng21 gives a shorter road. The bottom wire joins all three paths, so call it 0. Then one push is unknown: V, at the top joint. Each path’s current is the difference of the pushes at its ends over its resistance (7phys3).</p>
-  <pre class="lines" data-k="ember" data-label="this page: one joining point to find">
-\text{in from the left: } \tfrac{9 - V}{3} @@ the proportion law
-\text{in from the right: } \tfrac{6 - V}{3} @@ 
-\text{out through the lamp: } \tfrac{V}{1} @@ 
-\tfrac{9 - V}{3} + \tfrac{6 - V}{3} = V @@ the junction law: in equals out
-15 - 2V = 3V @@ multiplying-keeps-answers by 3
-\htmlClass{new}{V = 3:\ \ 2 \text{ A},\ 1 \text{ A},\ 3 \text{ A}} @@ 7phys5’s currents again
+  <h2 class="sthead"><span class="stno">7eng27</span>Requirements Flow Down</h2>
+  <p data-pid="8257be">Mike’s team is designing a delivery drone. The need is one line: deliver a 2 kg parcel to an address within 10 km and come back. Nobody can build a line. The team splits it into the functions the drone performs, in the order it performs them, and numbers them by level.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the need, flowed down">
+1\ \ \text{deliver 2 kg within 10 km, and return} @@ the need
+1.1\ \ \text{lift 2 kg plus itself} @@ take off
+1.2\ \ \text{fly 20 km on one charge} @@ out and back
+1.3\ \ \text{lower the parcel without landing} @@ deliver
+\htmlClass{new}{1.4\ \ \text{find the way home with no signal}} @@ return
   </pre>
-  <p data-pid="db8fc9">Node technique: <b>call one joining point 0, name the push at every other joining point, write each path’s current as the difference of the pushes at its ends over its resistance, and set the currents into each unknown point equal to those out; solve, and every current follows.</b> It needs as many equations as joining points less one, where 7phys5’s loop method needs one per loop: pick whichever count is smaller. A circuit with many joining points gives many equations to solve together, and rung 27 clears such sets one unknown at a time.</p>
+  <p data-pid="22e91a">From here on, to <i>flow down</i> a requirement is to split it into the requirements of the functions or parts that together meet it, each child carrying its parent’s number. The functions in order, drawn as numbered boxes with and and or forks between them, show what happens when.</p>
+  <p data-pid="e9c7f3">Flow-down technique: <b>write the top need, split it into functions in the order they run, numbered by level, and give each its own requirements traced to the parent; a parent is met when all its children are, so every child must serve some parent and no parent may be left without children.</b> Each child can then be flowed down again, to the parts that perform it.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
-      <li><span class="qid">7·eng2.7.1</span><span class="ph understand">understand</span>How does naming the push at each joining point and using the junction law find every current, and how do you choose between it and one equation per loop?</li>
+      <li><span class="qid">7·eng2.7.1</span><span class="ph understand">understand</span>How is a single need flowed down into numbered requirements, and what two checks keep parents and children matched?</li>
     </ol>
   </section>
 </section>
+
 <section class="class step" data-step="7eng28">
-  <h2 class="sthead"><span class="stno">7eng28</span>The Fault Loop and the Push on the Case</h2>
-  <p data-pid="9b7765">7eng24 took the earth wire alone. In fact a fault current runs round a loop: out of the supply, along the live wire to the kettle’s case, back along the earth wire to the supply. Every piece of that loop is in one path, so their resistances add (7phys4), and the case sits at the earth wire’s drop above ground. Take Jean’s kitchen circuit.</p>
-  <pre class="lines" data-k="ember" data-label="this page: supply 0.3 Ω, live wire 0.4 Ω, earth wire 0.5 Ω">
-0.3 + 0.4 + 0.5 = 1.2\ \Omega @@ one path round the loop
-240 \div 1.2 = 200 \text{ A} @@ the fault current
-200 \cdot 0.5 = 100 \text{ V} @@ the case above ground: the earth wire’s drop
-\htmlClass{new}{100 \div 2\,000 = 0.05 \text{ A}} @@ through a hand on the case, until the guard opens
-  </pre>
-  <p data-pid="2466f8">So the case is dangerous until the circuit opens, and it must open fast: wiring codes ask for under 0.4 s on a socket circuit. The circuit’s guard is a breaker rated 32 A that opens at once, inside a tenth of a second, when the current reaches five times its rating. Below that it opens only slowly, by heating.</p>
-  <pre class="lines" data-k="ember" data-label="this page: does the guard open at once?">
-5 \cdot 32 = 160 \text{ A} @@ opens at once from here
-200 \ge 160 @@ it does
-240 \div 160 = 1.5\ \Omega @@ the longest loop that still opens it at once
-\htmlClass{new}{\text{a longer loop: add 7eng25’s guard}} @@ it opens at 0.03 A, whatever the loop
-  </pre>
-  <p data-pid="7c5f35">Fault-loop technique: <b>add every resistance round the fault loop, supply, live wire and earth wire; the supply’s push over that sum is the fault current, the case sits at that current times the earth wire’s resistance, and the loop must be short enough that the fault current opens the guard at once.</b> A long run of thin wire makes the loop too long; then a thicker earth wire, a smaller breaker or a guard that counts what comes back keeps the case safe.</p>
+  <h2 class="sthead"><span class="stno">7eng28</span>A Square Grid of Who Feeds Whom</h2>
+  <p data-pid="15dab1">The drone has five parts: power, camera, flight computer, motors and radio. Power feeds all the others. The camera sends pictures to the flight computer, which sends commands to the motors and reports to the radio. The motors send speed readings back to the computer, and the radio passes commands from base back to it.</p>
+  <p data-pid="395cd5">From here on, an <i>interface grid</i> lists the parts in the same order down the side and across the top, with a mark where the row’s part sends something to the column’s part. Marks above the corner-to-corner line flow forward in the order; marks below flow back.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>sends to</th><th>power</th><th>camera</th><th>computer</th><th>motors</th><th>radio</th></tr>
+    <tr><th>power</th><td></td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
+    <tr><th>camera</th><td></td><td></td><td>●</td><td></td><td></td></tr>
+    <tr><th>computer</th><td></td><td></td><td></td><td>●</td><td>●</td></tr>
+    <tr><th>motors</th><td></td><td></td><td>●</td><td></td><td></td></tr>
+    <tr><th>radio</th><td></td><td></td><td>●</td><td></td><td></td></tr>
+  </table></div>
+  <p data-pid="39a1d2">Grid technique: <b>put the parts down the side and across the top in one order, mark each flow from row to column, and reorder rows and columns together to bring the marks above the line; the marks that cannot be moved show loops, where a part reaches itself by following marks (2i18), and the parts in a loop must be designed together.</b> Here the order already puts the camera before the computer. The two marks left below are loops, computer with motors and computer with radio, and no order removes them.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
-      <li><span class="qid">7·eng2.8.1</span><span class="ph understand">understand</span>How is the push on a faulty case found from the resistances round the fault loop, and how short must the loop be for the guard to open at once?</li>
+      <li><span class="qid">7·eng2.8.1</span><span class="ph understand">understand</span>What does a square grid of who feeds whom show, and how does reordering it reveal the loops that must be designed together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7eng29">
+  <h2 class="sthead"><span class="stno">7eng29</span>Every Requirement Meets a Test</h2>
+  <p data-pid="3ef052">Mike’s team writes a test for each requirement: weigh the drone with a 2 kg load at take-off, fly a 20 km circuit, lower a parcel from a hover, and fly home with the radio off. They lay requirements down the side and tests across the top, and mark which test checks which.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>load test</th><th>circuit</th><th>hover drop</th><th>radio off</th></tr>
+    <tr><th>1.1 lift</th><td>●</td><td></td><td></td><td></td></tr>
+    <tr><th>1.2 range</th><td></td><td>●</td><td></td><td></td></tr>
+    <tr><th>1.3 lower</th><td></td><td></td><td>●</td><td></td></tr>
+    <tr><th>1.4 home</th><td></td><td></td><td></td><td>●</td></tr>
+  </table></div>
+  <p data-pid="fd8da3">From here on, a <i>trace grid</i> lists requirements down the side and tests across the top, with a mark where a test checks a requirement. Each row needs a mark: every requirement has some test. Each column needs a mark: every test has some requirement, or it is effort with no reason.</p>
+  <p data-pid="d2f3e9">Trace technique: <b>mark which test checks which requirement and read the grid both ways, every requirement with some test and every test with some requirement; and test each level of the split against the requirements written at that level, parts against part requirements, the whole drone against the need.</b> Drawn out, the splitting runs down one arm of a V and the testing climbs back up the other, each level facing its partner.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the grid read both ways">
+\forall r\, \exists t\ \text{checks}(t, r) @@ every row has a mark (2c)
+\htmlClass{new}{\forall t\, \exists r\ \text{checks}(t, r)} @@ every column has a mark
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·eng2.9.1</span><span class="ph understand">understand</span>How does a grid of requirements against tests show that every requirement is checked and no test is wasted, and what is each level tested against?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7eng210">
+  <h2 class="sthead"><span class="stno">7eng210</span>A Choice That Survives a Change of Weights</h2>
+  <p data-pid="861830">The team must choose between two batteries. A is lighter; B is cheaper; they last the same. Each is scored out of 5 on mass, cost and life. Life gets weight 2, and mass and cost share the other 8: mass gets m and cost gets 8 − m.</p>
+  <pre class="lines" data-k="ember" data-label="this page: weighted totals">
+A:\ 5m + 2(8 - m) + 3 \cdot 2 = 3m + 22 @@ mass 5, cost 2, life 3
+B:\ 3m + 5(8 - m) + 3 \cdot 2 = 46 - 2m @@ mass 3, cost 5, life 3
+m = 5:\ A\ 37,\ B\ 36 @@ A wins, by one
+\htmlClass{new}{3m + 22 = 46 - 2m \iff m = 4.8} @@ below 4.8, B wins (5g)
+  </pre>
+  <p data-pid="5f4803">A wins at the weights the team wrote down, but a weight on mass of 4.8 instead of 5 would tie, and lower would hand it to B. Nobody on the team could swear mass deserves 5 and not 4.</p>
+  <p data-pid="4c81ce">Trade technique: <b>score each option on each criterion, weight and add, then find how far each weight must move before the winner changes; a winner that changes under a small shift the team cannot rule out is not yet chosen, and the study should name the criterion that decides it.</b> Here the decider is how much a gram of battery costs the drone, and that is what to measure next.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·eng2.10.1</span><span class="ph understand">understand</span>After weighted scores pick a winner, how do you find whether a small change of weights would change it, and what should you do if it would?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7eng211">
+  <h2 class="sthead"><span class="stno">7eng211</span>A Budget With a Reserve</h2>
+  <p data-pid="fc7dae">The drone may weigh at most 5 kg at take-off, and 2 kg of that is the parcel. Mike gives each part an allocation, and since early estimates grow as designs firm up, adds a growth allowance to each by how settled it is: more for parts not yet drawn, less for parts bought off the shelf.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the mass budget, in kg">
+\text{frame } 0.8 + 10\% = 0.88 @@ drawn, not built
+\text{motors } 0.6 + 5\% = 0.63 @@ bought
+\text{battery } 1.0 + 5\% = 1.05 @@ bought
+\text{electronics } 0.3 + 20\% = 0.36 @@ not yet drawn
+\htmlClass{new}{2 + 2.92 = 4.92 \le 5:\ \text{reserve } 0.08} @@ percent (5h10)
+  </pre>
+  <p data-pid="a0bc62">From here on, a <i>reserve</i> is the part of a budget held back by the person in charge and handed to no part, to cover growth nobody foresaw. Power is budgeted the same way: each part’s draw, with allowances, against what the battery can supply.</p>
+  <p data-pid="756abd">Budget technique: <b>give each part an allocation of the total, add to each estimate a growth allowance set by how settled it is, keep a reserve unallocated, and check at every review that estimates, allowances and reserve together stay within the total; a part that needs more takes it from the reserve by a decision, not by drift.</b> A reserve of 80 g on 5 kg is thin, and the budget says so before the drone is built.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·eng2.11.1</span><span class="ph understand">understand</span>How is a total such as mass split among the parts of a design, and why are growth allowances and a reserve kept?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7eng212">
+  <h2 class="sthead"><span class="stno">7eng212</span>Only Variety Can Absorb Variety</h2>
+  <p data-pid="0e9d74">Mike keeps a greenhouse warm. A night can be cold, mild or warm, and he can set the heater high, low or off. Count each night as −2, −1 or 0 and each setting as +2, +1 or 0; the greenhouse ends at their sum, and 0 is just right.</p>
+  <p data-pid="157250">From here on, a thing’s <i>variety</i> is the number of different states it can be in. With all three settings, Mike answers each night with its opposite and the greenhouse always ends at 0. With only high and off, the best he can do leaves two outcomes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two settings against three nights">
+\text{cold: high} \to 0;\ \ \text{warm: off} \to 0 @@ 
+\text{mild: high} \to +1 \text{ or off} \to -1 @@ no setting gives 0
+\htmlClass{new}{\text{at least } 3 \div 2 \text{, rounded up} = 2} @@ two outcomes
+  </pre>
+  <p data-pid="2a39e2">Variety technique: <b>when each response turns different disturbances into different outcomes, a regulator with R responses facing D disturbances can bring the outcomes down to no fewer than D divided by R, rounded up; only more responses can do better.</b> Fix an outcome. Each response sends at most one disturbance to it, so at most R disturbances end there, and D disturbances need at least D over R outcomes. Counted in bits, by logarithms, this becomes a subtraction, at rung 17.</p>
+  <p data-pid="7f5f18">Mike’s best rule, “answer each night with its opposite”, is a function from nights to settings (4d) that copies the greenhouse’s own table turned round. That is the general lesson: the best regulator of a system works from a picture of that system.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·eng2.12.1</span><span class="ph understand">understand</span>Why can a controller with few responses never bring many disturbances down to fewer outcomes than the count allows, and what must the best controller contain?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7eng213">
+  <h2 class="sthead"><span class="stno">7eng213</span>A Machine That Searches Until It Settles</h2>
+  <p data-pid="a2651c">An early machine built to study this had four units, each with a needle that should stay near the middle. Each unit pushed the others’ needles through a wiring setting chosen by a stepping switch. Whenever a unit’s needle went past its limit, its switch stepped to the next setting, changing how it pushed the others. When every needle stayed in range, the stepping stopped.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one switch stepping">
+\text{setting 1: a needle leaves range} @@ step
+\text{setting 2: a needle leaves range} @@ step
+\text{setting 3: all stay in range} @@ stop
+\text{a wire is reversed: setting 3 fails} @@ step again
+\htmlClass{new}{\text{setting 5: all stay in range}} @@ settled anew
+  </pre>
+  <p data-pid="ab4e03">From here on, a machine is <i>self-settling</i> when, whenever its readings go out of range, it changes its own wiring step by step until it finds a setting that keeps them in range. With 25 settings on each of four switches there are 25<sup>4</sup> wirings to search (4g), and the machine needs no one to say which will hold.</p>
+  <p data-pid="9c949f">Self-settling technique: <b>give a machine two loops, a fast one that holds its readings in range and a slow one that, whenever a reading leaves range, steps the fast loop to a new setting; it keeps stepping until a setting holds, so it needs only enough settings that some hold, and if none holds it steps for ever.</b> Which settings hold is a question of feedback that rung 24 settles.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·eng2.13.1</span><span class="ph understand">understand</span>How does a machine with a slow loop that changes its own wiring find a setting that holds, and when does it never settle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7eng214">
+  <h2 class="sthead"><span class="stno">7eng214</span>Moves to Watch Out For</h2>
+  <p data-pid="996129">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{split a box and add a new arrow at the edge}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a balanced split keeps exactly the parent’s arrows at the outer edge (7eng23)
+\text{an either fork closed by an and rejoin}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the and rejoin waits for a branch that never ran (7eng25)
+\text{a test that checks no requirement}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it is allowed, but its column is empty: effort with no reason (7eng29)
+\text{reorder the grid until no mark is below}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; marks that cannot move are true loops; design those parts together (7eng28)
+\text{hand the whole mass budget out to the parts}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; keep a reserve first, then allocate, or growth has nowhere to go (7eng211)
+\text{a cleverer rule beats the count}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with too few responses no rule brings outcomes below disturbances over responses (7eng212)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·eng2.14.1</span><span class="ph understand">understand</span>Which move above forgets that the arrows at the edge of a box must survive every split, and what check catches it?</li>
     </ol>
   </section>
 </section>
@@ -206,56 +328,24 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <div class="eyebrow">Standing questions · there if you want them</div>
   <h2>Standing questions</h2>
   <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
-  <div class="chq"><span class="chid">7·eng2.9.1</span><span class="tagq">build</span>A circuit’s four joining points sit at 0, 3, 5 and 12. Call the second point zero instead and give the four numbers again.</div>
-  <div class="chq"><span class="chid">7·eng2.9.2</span><span class="tagq">build</span>A case fault drives current through an earth wire of 0.5 ohm from 240 volts. How many amperes, and how many times an 8-ampere fuse’s rating?</div>
-  <div class="chq"><span class="chid">7·eng2.9.3</span><span class="tagq">edge</span>A bird stands with both feet on one live wire. What is the push across the bird?</div>
-  <div class="chq"><span class="chid">7·eng2.9.4</span><span class="tagq">converse</span>Every blown fuse means a large current flowed. Does every dangerous current blow a fuse?</div>
-  <div class="chq"><span class="chid">7·eng2.9.5</span><span class="tagq">seam</span>7eng25’s guard and 7·phys’s junction rule say the same thing about a point where wires meet. State it for the ring.</div>
+  <div class="chq"><span class="chid">7·eng2.15.1</span><span class="tagq">do</span>Choose a system you use, draw it as one box with every outside party and flow, list the events it must answer, and split one response into balanced child boxes.</div>
+  <div class="chq"><span class="chid">7·eng2.15.2</span><span class="tagq">make</span>Make up a process with an either fork and an and fork, and draw it twice: once with every fork properly closed and once with one fault that leaves it stuck. Say how a reader would spot the fault.</div>
+  <div class="chq"><span class="chid">7·eng2.15.3</span><span class="tagq">converse</span>Every balanced split keeps the parent’s arrows at the edge. Decide whether a split that keeps the parent’s arrows at the edge must be a good split, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">7·eng2.15.4</span><span class="tagq">edge</span>A controller has as many responses as there are disturbances, but two responses turn some disturbance into the same outcome. Say what the count then promises, and why.</div>
+  <div class="chq"><span class="chid">7·eng2.15.5</span><span class="tagq">open</span>No method is agreed for choosing growth allowances before a design exists. Say what records you would keep across several projects to set them better.</div>
 </section>
 <div class="themecert themeend"></div>
-<nav class="nextrung"><a href="r07eng.html">← 7·eng · why do two pumps beat one?</a><a href="r07eng3.html">7·eng3 · how does a small current switch a large one? →</a></nav>
+<nav class="nextrung"><a href="r07econ4.html">← 7·econ4 · when does being predictable lose?</a><a href="r07eng3.html">7·eng3 · what could go wrong, and what stops it? →</a></nav>
 
 <section class="extra basement">
   <div class="eyebrow">The cellar · there if you want it</div>
   <h3>Accepted names</h3>
-  <p data-pid="d3fe42">The chosen zero is <b>ground</b> or the <b>reference node</b>; push measured from it is <b>potential</b> or <b>node voltage</b>. The soil connection is <b>earth</b>. The wires are <b>live</b> (or hot), <b>neutral</b> and <b>protective earth</b>. A live wire touching the case is an <b>earth fault</b>; a direct path of almost no resistance is a <b>short circuit</b>. The guard of 7eng25 is a <b>residual current device</b> or <b>ground-fault interrupter</b>. A cased appliance with a third pin is <b>Class I</b>, one with doubled insulation <b>Class II</b>.</p>
-  <h3>Not yet revisited</h3>
-  <p data-pid="8cd8f7">One source: 240 V, the 8 A fuse, 0.2 ohm, the 1 ohm against 10,000 ohm divider (the safety lecture). Shock tables (OSHA’s, and the NIH StatPearls chapter on electrical injury) put the start of a stopped heart near 0.1 A, so 0.12 A is enough. No source read: 2,000 ohms for a wet person; the 0.03 A at which the guard opens; the bird.</p>
+  <p data-pid="4d189c">The context box is a <b>context diagram</b> or <b>context model</b>, and splitting by events is <b>event partitioning</b>. Box-and-arrow splitting with inputs, controls, outputs and mechanisms is the <b>structured analysis and design technique</b>, SADT, and its standard form <b>IDEF0</b>; a balanced split is <b>balancing</b>. These belong to <b>structured analysis</b>, of which <b>SSADM</b> and the <b>Shlaer-Mellor method</b> are later versions. The module chart is a <b>structure chart</b>, and the input, process and output table is the <b>HIPO model</b>; the tree of parts is a <b>block definition diagram</b> and the wiring drawing an <b>internal block diagram</b>, both from SysML, where an <b>activity diagram</b> also draws forks and rejoins. The order process is an <b>event-driven process chain</b>, its forks and rejoins are <b>connectors</b>, and layered business drawings are <b>ArchiMate</b>. The goal chart is <b>goal modeling</b>; who hands what to whom is <b>value network analysis</b>, and the one-sheet venture is the <b>business model canvas</b>. Flowing down is <b>requirements flow-down</b>, and the numbered functions are a <b>functional flow block diagram</b>. The interface grid is an <b>N² chart</b> or <b>design structure matrix</b>, and reordering it is <b>partitioning</b>. The trace grid is a <b>verification matrix</b> or <b>traceability matrix</b>, and the two arms are the <b>V-model</b>. The choice is a <b>trade study</b> with <b>sensitivity analysis</b>; the budget is a <b>technical budget</b> or <b>mass budget</b>, with <b>growth allowance</b> and <b>margin</b>. Variety and the count are <b>Ashby’s law of requisite variety</b>; the best regulator working from a picture is the <b>good regulator</b> result; the four-unit machine is the <b>homeostat</b>, self-settling is <b>ultrastability</b>, and a later list of what a regulator needs to act ethically is the <b>ethical regulator</b> result.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e5d9c5">Douglas Ross developed SADT around 1969 to 1973, and the U.S. Air Force adopted it as IDEF0. Larry Constantine introduced the structure chart, published with Edward Yourdon in 1979, and IBM promoted HIPO in the 1970s; Stephen McMenamin and John Palmer set out event partitioning in 1984. August-Wilhelm Scheer’s group introduced event-driven process chains around 1992. The N² chart is credited to Robert Lano in 1977, and Donald Steward introduced the design structure matrix in 1981. NASA and the U.S. Department of Defense set out functional flow block diagrams and flow-down in the 1950s and 1960s, and the V-model was drawn in the 1980s. W. Ross Ashby built the homeostat in 1948 and stated the law of requisite variety in <i>An Introduction to Cybernetics</i>, 1956; Roger Conant and Ashby published the good regulator result in 1970. Mick Ashby proposed the ethical regulator result in 2017.</p>
 </section>
 
 </div>
 <script src="rung.js"></script>
-<script>
-(function(){
-const {stepper}=Rung;
-const R=String.raw;
-stepper('#sl1',[
-  {k:'plain',kl:'lower end 0',t:R`0 \text{ and } 9`,n:`A 9-volt battery.`},
-  {k:'plain',kl:'upper end 0',t:R`-9 \text{ and } 0`,n:`The same battery.`},
-  {k:'ember',kl:'difference',t:R`\htmlClass{new}{9}`,n:`Either way.`}
-],{title:'The slides · zero is chosen · ← → keys work'});
-stepper('#sl2',[
-  {k:'plain',kl:'feet',t:R`0`,n:`On the ground.`},
-  {k:'ember',kl:'hand on neutral',t:R`0 - 0 = 0`,n:`Nothing flows.`},
-  {k:'ember',kl:'hand on live',t:R`\htmlClass{new}{240 - 0 = 240}`,n:`Current flows through the person.`}
-],{title:'The slides · the ground under your feet · ← → keys work'});
-stepper('#sl3',[
-  {k:'plain',kl:'across her',t:R`240 \text{ V}`,n:`Body of the machine to ground.`},
-  {k:'plain',kl:'her resistance',t:R`2{,}000\ \Omega`,n:`Hand to feet.`},
-  {k:'ember',kl:'through her',t:R`\htmlClass{new}{240 / 2{,}000 = 0.12 \text{ A}}`,n:`And no fuse opens.`}
-],{title:'The slides · the fault nobody sees · ← → keys work'});
-stepper('#sl4',[
-  {k:'plain',kl:'the third wire',t:R`0.2\ \Omega`,n:`Body to ground.`},
-  {k:'ember',kl:'at the fault',t:R`240 / 0.2 = 1{,}200 \text{ A}`,n:`The fuse opens.`},
-  {k:'ember',kl:'Jean beside it',t:R`2{,}000\ \Omega`,n:`10,000 times the wire.`},
-  {k:'ember',kl:'her share',t:R`\htmlClass{new}{1 \text{ part in } 10{,}001}`,n:`Nearly all goes by the wire.`}
-],{title:'The slides · the third wire · ← → keys work'});
-stepper('#sl5',[
-  {k:'plain',kl:'sound',t:R`10.00 - 10.00 = 0`,n:`The guard is quiet.`},
-  {k:'ember',kl:'a leak',t:R`10.00 - 9.97 = 0.03`,n:`Going to ground some other way.`},
-  {k:'ember',kl:'so',t:R`\htmlClass{new}{\text{the guard opens}}`,n:`Perhaps through someone.`}
-],{title:'The slides · counting what comes back · ← → keys work'});
-})();
-</script>
 <script src="tray.js"></script>
 <script src="app.js"></script></body></html>

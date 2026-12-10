@@ -59,7 +59,7 @@ window.LADDER_GRAPHS=[
   what:'Different rules on different stretches, joined or broken where they meet.',
   from:'A rule given by cases, such as a tax on income above a line, or a postage price by weight.',
   shape:'Where the pieces meet, the left limit, the right limit and the value decide the break: equal limits but another value is removable, unequal limits a jump.'},
- {name:'The hanging chain’s curve', at:'25·eng · Why Do Stone Arches Stand?', line:'a cosh(x/a)', view:{cx:0,cy:2,s:30},
+ {name:'The hanging chain’s curve', at:'25·strc · Why Do Stone Arches Stand?', line:'a cosh(x/a)', view:{cx:0,cy:2,s:30},
   what:'A chain hanging under its own weight; turned over, the line of an arch that stands in pure squeeze.',
   from:'y = a cosh(x/a) = a(e^(x/a) + e^(−x/a))/2; the balance of pulls along a hanging chain (29p).',
   shape:'a sets how flat the bottom is (a larger a is flatter and sits higher); near the bottom it looks like a parabola, and far out like a growth curve.'},

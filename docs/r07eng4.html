@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>7·eng4 · How Do You Draw What a System Does?</title>
+<title>7·eng4 · How Is a Dangerous Job Made Safe?</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="katex/katex.min.css">
 <script src="katex/katex.min.js"></script>
@@ -37,289 +37,117 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 <div class="wrap">
 
 <header class="top">
-  <p class="home"><a href="index.html">← the ladder</a><a href="r07econ4.html">← 7·econ4 when does being predictable lose?</a><a href="r07eng5.html">next: 7·eng5 what could go wrong, and what stops it? →</a></p>
+  <p class="home"><a href="index.html">← the ladder</a><a href="r07eng3.html">← 7·eng3 what could go wrong, and what stops it?</a><a href="r07logi2.html">next: 7·logi2 which choice is worth most when the future is unsure? →</a></p>
   <div class="tags"><span class="tag eng">7·eng4 · engineering</span></div>
-  <h1>How Do You Draw What a System Does?</h1>
-  <p data-pid="66a281">How do you draw what a system does? A town’s bike-share has riders, docks, a bank, a repair crew and a program, and no one person holds all of it in mind. Engineers draw it instead: first as one box with arrows crossing its edge, then split by the events it must answer, then split again, level by level, until each box is small enough to build. This page draws that way, checks each split with 2e’s same members and 1c’s ands and ors, lays out a process whose branches must close, flows a need down into requirements, finds loops in a square grid, traces every requirement to a test, weighs a choice and a budget, and ends with what any controller can and cannot do, counted.</p>
-  <p class="gesture" data-pid="abce34">Draw the whole thing as one box and name everything that crosses its edge. Split it by the events it must answer, then split each answer into a few boxes, and check at every split that no arrow was lost or invented. Keep a grid of who feeds whom and a grid of which test checks which requirement, and read both for every row and every column.</p>
+  <h1>How Is a Dangerous Job Made Safe?</h1>
+  <p data-pid="f3a4df">How is a dangerous job made safe? Some jobs cannot avoid a hazard: a store of solvent, a machine with moving blades, a pump that must be opened while the mains are near. Safety here is not care and good intentions; it is an order of moves. First make the hazard smaller or take it away. Then pick the strongest control that works. Then build the locks and the paperwork so that the safe order is the only order the job can follow. This page goes down the list that removes hazards, chooses controls step by step through a job, proves that a set of keys allows no unsafe state, and writes the isolations, tests and signatures that come before anyone touches the plant.</p>
+  <p class="gesture" data-pid="5b733b">Ask first whether the hazard can be less, milder, gentler or simpler. For what is left, take the highest control on the list that works. Where a safe order matters, make it forced: by a key that can be in only one place, or by a signed list where no step starts before the last is signed.</p>
 </header>
 
 <section class="class step" data-step="7eng41">
-  <h2 class="sthead"><span class="stno">7eng41</span>One Box and What Crosses Its Edge</h2>
-  <p data-pid="ff3d6b">Sarah is designing her town’s bike-share. Before anything inside, she draws the whole scheme as a single box. Around it she puts everyone it deals with: riders, the bank, the repair crew and the town office. Then she draws every arrow between the box and them, labelled with what it carries.</p>
-  <pre class="lines" data-k="ember" data-label="this page: what crosses the edge">
-\text{rider} \to \text{unlock request, bike docked} @@ in
-\text{bike released, receipt} \to \text{rider} @@ out
-\text{bank: charge out, paid or refused in} @@ both ways
-\text{crew: repair job out, bike fixed in} @@ both ways
-\htmlClass{new}{\text{monthly report} \to \text{town office}} @@ out
-  </pre>
-  <p data-pid="981a9a">From here on, a <i>context box</i> is a drawing of the whole system as one box, with every outside party and every flow that crosses its edge, and nothing inside it. Context technique: <b>draw the system as one box, name every outside party, and label every flow that crosses the edge with what it carries and which way it goes; whatever is on no arrow is outside the job.</b></p>
-  <p data-pid="650c6c">The edge is a decision. Is the bank part of the system or outside it? Is the repair crew? The drawing will not let Sarah leave it vague, and every later drawing must keep the same arrows at the same edge.</p>
+  <h2 class="sthead"><span class="stno">7eng41</span>Less, Milder, Gentler, Simpler</h2>
+  <p data-pid="7c6c10">Evita runs a furniture workshop that keeps 200 litres of a cleaning solvent rated 3 for catching fire, on a label scale from 0 for none to 4 for most. Before she thinks of fire cupboards and alarms, she goes down a fixed list. Less: keep a week’s use, 20 litres, and have the rest delivered. Milder: a solvent rated 1 does the job more slowly. Gentler: use it at room heat, not warmed. Simpler: pipe it to the bench instead of carrying open cans.</p>
+  <p data-pid="0c60ea">From here on, a store’s <i>hazard load</i> is the amount kept times its hazard rating. It turns “less” and “milder” into numbers that can be compared.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>option</th><th>litres</th><th>rating</th><th>hazard load</th></tr>
+    <tr><th>as now</th><td>200</td><td>3</td><td>600</td></tr>
+    <tr><th>less</th><td>20</td><td>3</td><td>60</td></tr>
+    <tr><th>milder</th><td>200</td><td>1</td><td>200</td></tr>
+    <tr><th>less and milder</th><td>20</td><td>1</td><td>20</td></tr>
+  </table></div>
+  <p data-pid="c47d58">Inherent technique: <b>before adding any guard, go down a fixed list, use less, use something milder, run it gentler, make it simpler, and compare the options by amount kept times hazard rating; what is removed needs no guard to keep working.</b> A guard can be left open or wear out; 20 litres cannot quietly become 200. The two steps together cut Evita’s load to a thirtieth, before any cupboard is bought.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
-      <li><span class="qid">7·eng4.1.1</span><span class="ph understand">understand</span>What does a drawing of a system as one box show, and why does drawing it force a decision about where the system ends?</li>
+      <li><span class="qid">7·eng4.1.1</span><span class="ph understand">understand</span>Why is the fixed list gone through before any guard is added, and what does multiplying the amount kept by its hazard rating let you compare?</li>
     </ol>
   </section>
 </section>
 
 <section class="class step" data-step="7eng42">
-  <h2 class="sthead"><span class="stno">7eng42</span>One Answer for Each Event</h2>
-  <p data-pid="768c6e">Sarah next lists the things that happen outside the scheme that it must answer. A rider asks to unlock a bike. A rider docks one. The bank refuses a card. The crew reports a bike fixed. And one happening comes from the clock: the month ends.</p>
+  <h2 class="sthead"><span class="stno">7eng42</span>The Strongest Control That Works</h2>
+  <p data-pid="9056ac">Jean cleans the rollers of a printing press with solvent at the end of each day. She writes the job as steps, names the hazard at each, and for each picks a control from a list ordered strongest first: remove the hazard, replace it with a milder one, guard it, set a rule, and last, protect the person.</p>
   <div class="tablewrap"><table class="tt">
-    <tr><th>event</th><th>arrives as</th><th>response</th></tr>
-    <tr><th>rider asks</th><td>unlock request</td><td>check, charge, release a bike</td></tr>
-    <tr><th>rider docks</th><td>bike docked</td><td>end the trip, send a receipt</td></tr>
-    <tr><th>card refused</th><td>paid or refused</td><td>cancel the release</td></tr>
-    <tr><th>bike fixed</th><td>bike fixed</td><td>put it back in service</td></tr>
-    <tr><th>month ends</th><td>the clock</td><td>send the monthly report</td></tr>
+    <tr><th>step</th><th>hazard</th><th>highest control that works</th></tr>
+    <tr><th>fetch solvent</th><td>spills</td><td>replace: a milder solvent (7eng41)</td></tr>
+    <tr><th>wipe the rollers</th><td>vapour breathed</td><td>guard: a hood drawing air away at the press</td></tr>
+    <tr><th>wipe the rollers</th><td>solvent on skin</td><td>protect: gloves; nothing higher works</td></tr>
+    <tr><th>bin the rags</th><td>rags catching fire</td><td>guard: a lidded metal bin, emptied daily</td></tr>
   </table></div>
-  <p data-pid="a635aa">From here on, an <i>event list</i> names every happening outside the system that it must answer, with the flow that announces it and the system’s response. Event technique: <b>split a system by the events it must answer, one response per event, each started by one incoming flow or by the clock; the responses together are the system’s whole work, and each can be designed on its own.</b></p>
-  <p data-pid="268397">The list checks the context box both ways (2e4). Every incoming flow must start some event, and every outgoing flow must belong to some response. A flow in neither is a missing event, or an arrow that should not be there.</p>
+  <p data-pid="1baa40">From here on, the <i>control order</i> is the list remove, replace, guard, rule, protect, strongest first. The upper controls work whatever anyone does; a rule needs someone to follow it, and protection works only while it is worn and only for the one person wearing it.</p>
+  <p data-pid="0ecd89">Control-order technique: <b>list the job’s steps, name the hazard at each, and for each hazard take the highest workable control from the order remove, replace, guard, rule, protect; a lower control may be added beside a higher one, never put in its place.</b></p>
+  <p data-pid="d3f7b2">Where many substances are handled, a short grid picks the guard. Each substance is put in a hazard group, and each use in an amount group; the cell gives the kind of control. The full scheme also asks how readily the substance gets into the air.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>hazard group</th><th>small amount</th><th>medium</th><th>large</th></tr>
+    <tr><th>low</th><td>room airflow</td><td>room airflow</td><td>hood at the source</td></tr>
+    <tr><th>middle</th><td>room airflow</td><td>hood at the source</td><td>closed in</td></tr>
+    <tr><th>high</th><td>hood at the source</td><td>closed in</td><td>specialist advice</td></tr>
+  </table></div>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
-      <li><span class="qid">7·eng4.2.1</span><span class="ph understand">understand</span>How does a list of outside events split a system into separate responses, and how does it check the drawing of the system as one box?</li>
+      <li><span class="qid">7·eng4.2.1</span><span class="ph understand">understand</span>How is a control chosen for each hazard of a job, and why may a lower control be added beside a higher one but never put in its place?</li>
     </ol>
   </section>
 </section>
 
 <section class="class step" data-step="7eng43">
-  <h2 class="sthead"><span class="stno">7eng43</span>Split a Box, Keep Its Arrows</h2>
-  <p data-pid="78cc54">The response “release a bike” is still too big to build. Sarah splits it into four boxes: check the rider’s account, ask the bank, open the dock’s lock, and log the trip. Each box has arrows on four sides: what it works on comes in at the left, what it produces leaves at the right, the rules that govern it come in at the top, and the people or machines that do it come in at the bottom.</p>
-  <p data-pid="41b486">From here on, a split is <i>balanced</i> when the arrows crossing the parent box’s edge are exactly the arrows crossing the outer edge of its child boxes taken together: none lost, none new. Arrows that run only between children stay inside.</p>
-  <pre class="lines" data-k="ember" data-label="this page: checking the split of “release a bike”">
-\text{parent: unlock request, paid or refused} @@ in
-\text{parent: bike released, charge, trip record} @@ out; pricing rules on top
-\text{children’s outer edge: the same} @@ “account ok” runs inside
-\htmlClass{new}{\text{same members both ways: balanced}} @@ double inclusion (2e11)
+  <h2 class="sthead"><span class="stno">7eng43</span>One Key, in One Place</h2>
+  <p data-pid="fb2fa6">Sarah’s workshop has a mixer inside a cage. The mixer’s power switch has a key in it; the switch turns on only with the key there, and the key comes out only when the switch is turned off. The cage door’s lock opens only with that key, and holds it fast while the door is open; the key comes out again only when the door is shut and locked.</p>
+  <p data-pid="07a839">From here on, a <i>held-fast key</i> is a key that a lock will not release while the thing it guards is in use. Sarah wants to show that the state “mixer on and door open” can never happen, whatever anyone does in whatever order.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the kept statement">
+\text{on} \Rightarrow \text{key in the switch} @@ it cannot be taken out while on
+\text{open} \Rightarrow \text{key in the door} @@ it cannot be taken out while open
+\text{true at the start: off, shut} @@ key in the switch
+\htmlClass{new}{\lnot(\text{on} \land \text{open})} @@ one key cannot be in both locks
   </pre>
-  <p data-pid="615054">Split technique: <b>split each box into three to six child boxes, each with inputs, outputs, governing rules and doers, and check that the split is balanced, the arrows crossing the parent’s edge being the same set as those crossing the children’s outer edge; then split each child the same way, level by level.</b> Fewer than three is hardly a split; more than six will not read on one page.</p>
+  <p data-pid="2ab4a1">Each move keeps both lines: turning on needs the key in the switch, opening needs it in the door, and each lock holds it while its thing is in use. A statement true at the start and kept by every move is true for ever (4l3). Since there is one key, the switch and the door are never in use together.</p>
+  <p data-pid="bebc12">Key technique: <b>give the hazard’s switch and every guard one key between them, held fast by each lock while its thing is in use; since the key is in one place, the hazard and an open guard can never come together, and listing the moves that keep this proves it.</b> With two doors, the switch key goes into a box that then releases two door keys, and holds the switch key until both are back. A spare key would undo the proof, so there is none.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
-      <li><span class="qid">7·eng4.3.1</span><span class="ph understand">understand</span>What makes a split of a box into child boxes balanced, and how is the check done with sets of arrows?</li>
+      <li><span class="qid">7·eng4.3.1</span><span class="ph understand">understand</span>How does a single held-fast key make an unsafe state impossible, and how is that proved from the states and the moves?</li>
     </ol>
   </section>
 </section>
 
 <section class="class step" data-step="7eng44">
-  <h2 class="sthead"><span class="stno">7eng44</span>A Tree of Modules and What Passes Between Them</h2>
-  <p data-pid="e3578c">The dock runs a program. Its top piece, “handle unlock”, calls four smaller pieces in turn: read the card, check the account, open the lock, write the log. Each call passes something down and gets something back: the card number goes down to “check the account”, and “ok” or “refused” comes back.</p>
-  <p data-pid="60a18f">From here on, a <i>module chart</i> is a tree whose boxes are pieces of a program, each calling the boxes below it, with every call labelled by the data passed down and the data handed back. Beside each module goes a small table of what it takes in, what it does and what it gives out.</p>
-  <div class="tablewrap"><table class="tt">
-    <tr><th>module</th><th>takes in</th><th>does</th><th>gives out</th></tr>
-    <tr><th>read the card</th><td>the card</td><td>reads its number</td><td>card number</td></tr>
-    <tr><th>check the account</th><td>card number</td><td>looks up status and balance</td><td>ok or refused</td></tr>
-    <tr><th>open the lock</th><td>dock number</td><td>drives the latch</td><td>opened or jammed</td></tr>
-    <tr><th>write the log</th><td>card and dock</td><td>adds a trip line</td><td>trip number</td></tr>
-  </table></div>
-  <p data-pid="9f99ce">Module technique: <b>break each response into a tree of modules, label each call with what goes down and what comes back, and write each module’s input, process and output; a module should do one job and pass as little as it can, so it can be changed without touching the rest.</b> Hardware is drawn the same way: a tree of parts, a dock made of a latch, a reader and a controller, and beside it a wiring drawing of which parts connect and through which sockets.</p>
+  <h2 class="sthead"><span class="stno">7eng44</span>Signed in Order, Proved Dead</h2>
+  <p data-pid="818e19">Terry and Mike are to repair a pump at Randy’s water works. Randy, who runs the plant, writes a permit: a list of steps in order, each signed before the next may start.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the permit, in order">
+1.\ \text{name the job and its hazards} @@ Randy signs
+2.\ \text{switch off; each fits their own lock} @@ Randy, Terry and Mike sign
+3.\ \text{close and lock valves both sides; drain} @@ Randy signs
+4.\ \text{test the tester, test the pump, test the tester} @@ Terry signs: proved dead
+5.\ \text{permit handed over} @@ Randy issues, Terry accepts
+\htmlClass{new}{6.\ \text{work; then hand back in reverse}} @@ each removes their own lock
+  </pre>
+  <p data-pid="bb90c9">Switched off is not the same as dead. A switch can be faulty or fed from a second side. So Terry tests: first on a source he knows is live, to show the tester works; then on the pump; then on the known source again, to show the tester did not fail in between. Only “live, dead, live” proves the pump dead.</p>
+  <p data-pid="645f41">Each worker fits their own padlock to the switch and keeps its only key. The power can come back only when every lock is off: an and of “Randy’s lock off”, “Terry’s lock off”, “Mike’s lock off” (1c). Nobody can restore power to a job someone else is still inside.</p>
+<div class="eqline c6" data-tex="\text{power back} \Rightarrow L_R \land L_T \land L_M"></div>
+  <p data-pid="00c40b">Permit technique: <b>write the job as an ordered list of isolations, tests and signatures in which no step may start until the one before is signed, prove the plant dead by testing with a tester checked before and after, and give every worker their own lock; hand-back runs the list in reverse.</b> Jobs with heat or flames add their own lines: burnable things cleared first, and someone watching the place for a set time after the work stops.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
-      <li><span class="qid">7·eng4.4.1</span><span class="ph understand">understand</span>How is a response broken into a tree of modules, and what should be written on each call and beside each module?</li>
+      <li><span class="qid">7·eng4.4.1</span><span class="ph understand">understand</span>Why must every step of a permit be signed before the next starts, how is equipment proved dead, and why does each worker fit their own lock?</li>
     </ol>
   </section>
 </section>
 
 <section class="class step" data-step="7eng45">
-  <h2 class="sthead"><span class="stno">7eng45</span>Events and Jobs, Joined by And, Or and Either</h2>
-  <p data-pid="7d3ab4">Joy’s bakery takes orders. The order arrives, an event; she checks stock, a job; then either “in stock” or “out of stock”, events again. If in stock, two jobs run at once, baking and printing the label, and both must finish before the order is handed over. If out of stock, she rings the customer. Either way, the order is closed.</p>
-  <p data-pid="ee20a7">From here on, a <i>fork</i> sends the flow down several branches marked and (all of them), or (one or more) or either (exactly one, 1c11), and a <i>rejoin</i> brings branches back together under a mark of its own.</p>
-  <pre class="lines" data-k="ember" data-label="this page: Joy’s order process">
-\text{order arrives} \to \text{check stock} @@ event, then job
-\text{either: in stock, or out of stock} @@ an either fork
-\text{in stock: and fork: bake, print label} @@ an and fork, an and rejoin
-\htmlClass{new}{\text{either rejoin} \to \text{order closed}} @@ the same mark as its fork
-  </pre>
-  <p data-pid="74ec9f">Process technique: <b>draw a process as events and jobs taking turns, fork and rejoin branches under and, or and either marks, and check that every fork is closed by a rejoin with the same mark; an either fork closed by an and rejoin waits for ever for a branch that never ran, and an and fork closed by an either rejoin gets two arrivals where it expects one.</b></p>
-<div class="eqline c6" data-tex="\text{either fork} + \text{and rejoin} \Rightarrow \text{stuck}"></div>
-  <section class="sayback">
-    <h3>Question</h3>
-    <ol class="stql">
-      <li><span class="qid">7·eng4.5.1</span><span class="ph understand">understand</span>How are the branches of a process forked and rejoined, and what goes wrong when a rejoin does not carry the same mark as its fork?</li>
-    </ol>
-  </section>
-</section>
-
-<section class="class step" data-step="7eng46">
-  <h2 class="sthead"><span class="stno">7eng46</span>Goals Split Into Ands and Ors</h2>
-  <p data-pid="a53f31">Terry runs a food bank. Her goal is that no family in the area goes without food. That needs food coming in and food reaching families. Food comes in if shops donate, or farms donate, or the bank buys it; any one will do.</p>
-  <p data-pid="b1ca58">From here on, a <i>goal chart</i> is a tree whose top is a goal, each goal split into smaller goals joined by and (all needed) or or (any one enough), down to tasks someone can do.</p>
-  <pre class="lines" data-k="ember" data-label="this page: the food bank’s goal chart">
-\text{fed} \Leftrightarrow \text{in} \land \text{reaches} @@ and: both needed
-\text{in} \Leftrightarrow \text{shops} \lor \text{farms} \lor \text{buy} @@ or: one is enough
-\htmlClass{new}{\text{farms only, and reaches: fed}} @@ one row of 1e’s table
-  </pre>
-  <p data-pid="ac677d">Goal technique: <b>split each goal into smaller goals under and or or, down to tasks someone can do, and read whether the top goal is met as a statement built from the tasks done; an or branch shows where there is a fallback, an and branch shows where one failure sinks the goal.</b> Beside the chart Terry draws who hands what to whom: shops give food and get a receipt and thanks, volunteers give time and get training. A party that gives and gets nothing back is the first to drift away. Some teams put the whole venture on one sheet under a fixed list of headings, to see that none is empty.</p>
-  <section class="sayback">
-    <h3>Question</h3>
-    <ol class="stql">
-      <li><span class="qid">7·eng4.6.1</span><span class="ph understand">understand</span>How is a goal split into smaller goals joined by and and or, and what does each kind of branch tell you about failures?</li>
-    </ol>
-  </section>
-</section>
-
-<section class="class step" data-step="7eng47">
-  <h2 class="sthead"><span class="stno">7eng47</span>Requirements Flow Down</h2>
-  <p data-pid="8257be">Mike’s team is designing a delivery drone. The need is one line: deliver a 2 kg parcel to an address within 10 km and come back. Nobody can build a line. The team splits it into the functions the drone performs, in the order it performs them, and numbers them by level.</p>
-  <pre class="lines" data-k="ember" data-label="this page: the need, flowed down">
-1\ \ \text{deliver 2 kg within 10 km, and return} @@ the need
-1.1\ \ \text{lift 2 kg plus itself} @@ take off
-1.2\ \ \text{fly 20 km on one charge} @@ out and back
-1.3\ \ \text{lower the parcel without landing} @@ deliver
-\htmlClass{new}{1.4\ \ \text{find the way home with no signal}} @@ return
-  </pre>
-  <p data-pid="22e91a">From here on, to <i>flow down</i> a requirement is to split it into the requirements of the functions or parts that together meet it, each child carrying its parent’s number. The functions in order, drawn as numbered boxes with and and or forks between them, show what happens when.</p>
-  <p data-pid="e9c7f3">Flow-down technique: <b>write the top need, split it into functions in the order they run, numbered by level, and give each its own requirements traced to the parent; a parent is met when all its children are, so every child must serve some parent and no parent may be left without children.</b> Each child can then be flowed down again, to the parts that perform it.</p>
-  <section class="sayback">
-    <h3>Question</h3>
-    <ol class="stql">
-      <li><span class="qid">7·eng4.7.1</span><span class="ph understand">understand</span>How is a single need flowed down into numbered requirements, and what two checks keep parents and children matched?</li>
-    </ol>
-  </section>
-</section>
-
-<section class="class step" data-step="7eng48">
-  <h2 class="sthead"><span class="stno">7eng48</span>A Square Grid of Who Feeds Whom</h2>
-  <p data-pid="15dab1">The drone has five parts: power, camera, flight computer, motors and radio. Power feeds all the others. The camera sends pictures to the flight computer, which sends commands to the motors and reports to the radio. The motors send speed readings back to the computer, and the radio passes commands from base back to it.</p>
-  <p data-pid="395cd5">From here on, an <i>interface grid</i> lists the parts in the same order down the side and across the top, with a mark where the row’s part sends something to the column’s part. Marks above the corner-to-corner line flow forward in the order; marks below flow back.</p>
-  <div class="tablewrap"><table class="tt">
-    <tr><th>sends to</th><th>power</th><th>camera</th><th>computer</th><th>motors</th><th>radio</th></tr>
-    <tr><th>power</th><td></td><td>●</td><td>●</td><td>●</td><td>●</td></tr>
-    <tr><th>camera</th><td></td><td></td><td>●</td><td></td><td></td></tr>
-    <tr><th>computer</th><td></td><td></td><td></td><td>●</td><td>●</td></tr>
-    <tr><th>motors</th><td></td><td></td><td>●</td><td></td><td></td></tr>
-    <tr><th>radio</th><td></td><td></td><td>●</td><td></td><td></td></tr>
-  </table></div>
-  <p data-pid="39a1d2">Grid technique: <b>put the parts down the side and across the top in one order, mark each flow from row to column, and reorder rows and columns together to bring the marks above the line; the marks that cannot be moved show loops, where a part reaches itself by following marks (2i18), and the parts in a loop must be designed together.</b> Here the order already puts the camera before the computer. The two marks left below are loops, computer with motors and computer with radio, and no order removes them.</p>
-  <section class="sayback">
-    <h3>Question</h3>
-    <ol class="stql">
-      <li><span class="qid">7·eng4.8.1</span><span class="ph understand">understand</span>What does a square grid of who feeds whom show, and how does reordering it reveal the loops that must be designed together?</li>
-    </ol>
-  </section>
-</section>
-
-<section class="class step" data-step="7eng49">
-  <h2 class="sthead"><span class="stno">7eng49</span>Every Requirement Meets a Test</h2>
-  <p data-pid="3ef052">Mike’s team writes a test for each requirement: weigh the drone with a 2 kg load at take-off, fly a 20 km circuit, lower a parcel from a hover, and fly home with the radio off. They lay requirements down the side and tests across the top, and mark which test checks which.</p>
-  <div class="tablewrap"><table class="tt">
-    <tr><th></th><th>load test</th><th>circuit</th><th>hover drop</th><th>radio off</th></tr>
-    <tr><th>1.1 lift</th><td>●</td><td></td><td></td><td></td></tr>
-    <tr><th>1.2 range</th><td></td><td>●</td><td></td><td></td></tr>
-    <tr><th>1.3 lower</th><td></td><td></td><td>●</td><td></td></tr>
-    <tr><th>1.4 home</th><td></td><td></td><td></td><td>●</td></tr>
-  </table></div>
-  <p data-pid="fd8da3">From here on, a <i>trace grid</i> lists requirements down the side and tests across the top, with a mark where a test checks a requirement. Each row needs a mark: every requirement has some test. Each column needs a mark: every test has some requirement, or it is effort with no reason.</p>
-  <p data-pid="d2f3e9">Trace technique: <b>mark which test checks which requirement and read the grid both ways, every requirement with some test and every test with some requirement; and test each level of the split against the requirements written at that level, parts against part requirements, the whole drone against the need.</b> Drawn out, the splitting runs down one arm of a V and the testing climbs back up the other, each level facing its partner.</p>
-  <pre class="lines" data-k="ember" data-label="this page: the grid read both ways">
-\forall r\, \exists t\ \text{checks}(t, r) @@ every row has a mark (2c)
-\htmlClass{new}{\forall t\, \exists r\ \text{checks}(t, r)} @@ every column has a mark
-  </pre>
-  <section class="sayback">
-    <h3>Question</h3>
-    <ol class="stql">
-      <li><span class="qid">7·eng4.9.1</span><span class="ph understand">understand</span>How does a grid of requirements against tests show that every requirement is checked and no test is wasted, and what is each level tested against?</li>
-    </ol>
-  </section>
-</section>
-
-<section class="class step" data-step="7eng410">
-  <h2 class="sthead"><span class="stno">7eng410</span>A Choice That Survives a Change of Weights</h2>
-  <p data-pid="861830">The team must choose between two batteries. A is lighter; B is cheaper; they last the same. Each is scored out of 5 on mass, cost and life. Life gets weight 2, and mass and cost share the other 8: mass gets m and cost gets 8 − m.</p>
-  <pre class="lines" data-k="ember" data-label="this page: weighted totals">
-A:\ 5m + 2(8 - m) + 3 \cdot 2 = 3m + 22 @@ mass 5, cost 2, life 3
-B:\ 3m + 5(8 - m) + 3 \cdot 2 = 46 - 2m @@ mass 3, cost 5, life 3
-m = 5:\ A\ 37,\ B\ 36 @@ A wins, by one
-\htmlClass{new}{3m + 22 = 46 - 2m \iff m = 4.8} @@ below 4.8, B wins (5g)
-  </pre>
-  <p data-pid="5f4803">A wins at the weights the team wrote down, but a weight on mass of 4.8 instead of 5 would tie, and lower would hand it to B. Nobody on the team could swear mass deserves 5 and not 4.</p>
-  <p data-pid="4c81ce">Trade technique: <b>score each option on each criterion, weight and add, then find how far each weight must move before the winner changes; a winner that changes under a small shift the team cannot rule out is not yet chosen, and the study should name the criterion that decides it.</b> Here the decider is how much a gram of battery costs the drone, and that is what to measure next.</p>
-  <section class="sayback">
-    <h3>Question</h3>
-    <ol class="stql">
-      <li><span class="qid">7·eng4.10.1</span><span class="ph understand">understand</span>After weighted scores pick a winner, how do you find whether a small change of weights would change it, and what should you do if it would?</li>
-    </ol>
-  </section>
-</section>
-
-<section class="class step" data-step="7eng411">
-  <h2 class="sthead"><span class="stno">7eng411</span>A Budget With a Reserve</h2>
-  <p data-pid="fc7dae">The drone may weigh at most 5 kg at take-off, and 2 kg of that is the parcel. Mike gives each part an allocation, and since early estimates grow as designs firm up, adds a growth allowance to each by how settled it is: more for parts not yet drawn, less for parts bought off the shelf.</p>
-  <pre class="lines" data-k="ember" data-label="this page: the mass budget, in kg">
-\text{frame } 0.8 + 10\% = 0.88 @@ drawn, not built
-\text{motors } 0.6 + 5\% = 0.63 @@ bought
-\text{battery } 1.0 + 5\% = 1.05 @@ bought
-\text{electronics } 0.3 + 20\% = 0.36 @@ not yet drawn
-\htmlClass{new}{2 + 2.92 = 4.92 \le 5:\ \text{reserve } 0.08} @@ percent (5h10)
-  </pre>
-  <p data-pid="a0bc62">From here on, a <i>reserve</i> is the part of a budget held back by the person in charge and handed to no part, to cover growth nobody foresaw. Power is budgeted the same way: each part’s draw, with allowances, against what the battery can supply.</p>
-  <p data-pid="756abd">Budget technique: <b>give each part an allocation of the total, add to each estimate a growth allowance set by how settled it is, keep a reserve unallocated, and check at every review that estimates, allowances and reserve together stay within the total; a part that needs more takes it from the reserve by a decision, not by drift.</b> A reserve of 80 g on 5 kg is thin, and the budget says so before the drone is built.</p>
-  <section class="sayback">
-    <h3>Question</h3>
-    <ol class="stql">
-      <li><span class="qid">7·eng4.11.1</span><span class="ph understand">understand</span>How is a total such as mass split among the parts of a design, and why are growth allowances and a reserve kept?</li>
-    </ol>
-  </section>
-</section>
-
-<section class="class step" data-step="7eng412">
-  <h2 class="sthead"><span class="stno">7eng412</span>Only Variety Can Absorb Variety</h2>
-  <p data-pid="0e9d74">Mike keeps a greenhouse warm. A night can be cold, mild or warm, and he can set the heater high, low or off. Count each night as −2, −1 or 0 and each setting as +2, +1 or 0; the greenhouse ends at their sum, and 0 is just right.</p>
-  <p data-pid="157250">From here on, a thing’s <i>variety</i> is the number of different states it can be in. With all three settings, Mike answers each night with its opposite and the greenhouse always ends at 0. With only high and off, the best he can do leaves two outcomes.</p>
-  <pre class="lines" data-k="ember" data-label="this page: two settings against three nights">
-\text{cold: high} \to 0;\ \ \text{warm: off} \to 0 @@ 
-\text{mild: high} \to +1 \text{ or off} \to -1 @@ no setting gives 0
-\htmlClass{new}{\text{at least } 3 \div 2 \text{, rounded up} = 2} @@ two outcomes
-  </pre>
-  <p data-pid="2a39e2">Variety technique: <b>when each response turns different disturbances into different outcomes, a regulator with R responses facing D disturbances can bring the outcomes down to no fewer than D divided by R, rounded up; only more responses can do better.</b> Fix an outcome. Each response sends at most one disturbance to it, so at most R disturbances end there, and D disturbances need at least D over R outcomes. Counted in bits, by logarithms, this becomes a subtraction, at rung 17.</p>
-  <p data-pid="7f5f18">Mike’s best rule, “answer each night with its opposite”, is a function from nights to settings (4d) that copies the greenhouse’s own table turned round. That is the general lesson: the best regulator of a system works from a picture of that system.</p>
-  <section class="sayback">
-    <h3>Question</h3>
-    <ol class="stql">
-      <li><span class="qid">7·eng4.12.1</span><span class="ph understand">understand</span>Why can a controller with few responses never bring many disturbances down to fewer outcomes than the count allows, and what must the best controller contain?</li>
-    </ol>
-  </section>
-</section>
-
-<section class="class step" data-step="7eng413">
-  <h2 class="sthead"><span class="stno">7eng413</span>A Machine That Searches Until It Settles</h2>
-  <p data-pid="a2651c">An early machine built to study this had four units, each with a needle that should stay near the middle. Each unit pushed the others’ needles through a wiring setting chosen by a stepping switch. Whenever a unit’s needle went past its limit, its switch stepped to the next setting, changing how it pushed the others. When every needle stayed in range, the stepping stopped.</p>
-  <pre class="lines" data-k="ember" data-label="this page: one switch stepping">
-\text{setting 1: a needle leaves range} @@ step
-\text{setting 2: a needle leaves range} @@ step
-\text{setting 3: all stay in range} @@ stop
-\text{a wire is reversed: setting 3 fails} @@ step again
-\htmlClass{new}{\text{setting 5: all stay in range}} @@ settled anew
-  </pre>
-  <p data-pid="ab4e03">From here on, a machine is <i>self-settling</i> when, whenever its readings go out of range, it changes its own wiring step by step until it finds a setting that keeps them in range. With 25 settings on each of four switches there are 25<sup>4</sup> wirings to search (4g), and the machine needs no one to say which will hold.</p>
-  <p data-pid="9c949f">Self-settling technique: <b>give a machine two loops, a fast one that holds its readings in range and a slow one that, whenever a reading leaves range, steps the fast loop to a new setting; it keeps stepping until a setting holds, so it needs only enough settings that some hold, and if none holds it steps for ever.</b> Which settings hold is a question of feedback that rung 24 settles.</p>
-  <section class="sayback">
-    <h3>Question</h3>
-    <ol class="stql">
-      <li><span class="qid">7·eng4.13.1</span><span class="ph understand">understand</span>How does a machine with a slow loop that changes its own wiring find a setting that holds, and when does it never settle?</li>
-    </ol>
-  </section>
-</section>
-
-<section class="class step" data-step="7eng414">
-  <h2 class="sthead"><span class="stno">7eng414</span>Moves to Watch Out For</h2>
-  <p data-pid="996129">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <h2 class="sthead"><span class="stno">7eng45</span>Moves to Watch Out For</h2>
+  <p data-pid="f8929c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
   <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
-\text{split a box and add a new arrow at the edge}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a balanced split keeps exactly the parent’s arrows at the outer edge (7eng43)
-\text{an either fork closed by an and rejoin}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the and rejoin waits for a branch that never ran (7eng45)
-\text{a test that checks no requirement}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it is allowed, but its column is empty: effort with no reason (7eng49)
-\text{reorder the grid until no mark is below}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; marks that cannot move are true loops; design those parts together (7eng48)
-\text{hand the whole mass budget out to the parts}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; keep a reserve first, then allocate, or growth has nowhere to go (7eng411)
-\text{a cleverer rule beats the count}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with too few responses no rule brings outcomes below disturbances over responses (7eng412)
+\text{fit the guard, then ask about less}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the fixed list comes first; what is removed needs no guard (7eng41)
+\text{gloves in place of the hood}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; protection is the lowest control; it goes beside a higher one, never in its place (7eng42)
+\text{a spare key for the cage}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a second key lets the door open with the power on; the proof needs one key (7eng43)
+\text{switched off, so it is dead}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; dead is proved by testing, with the tester checked before and after (7eng44)
+\text{one lock for the whole crew}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works only while nobody removes it early; a lock each makes the power wait for everyone (7eng44)
   </pre>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
-      <li><span class="qid">7·eng4.14.1</span><span class="ph understand">understand</span>Which move above forgets that the arrows at the edge of a box must survive every split, and what check catches it?</li>
+      <li><span class="qid">7·eng4.5.1</span><span class="ph understand">understand</span>Which move above trusts a switch without testing, and what sequence of tests proves that equipment is dead?</li>
     </ol>
   </section>
 </section>
@@ -328,21 +156,21 @@ m = 5:\ A\ 37,\ B\ 36 @@ A wins, by one
   <div class="eyebrow">Standing questions · there if you want them</div>
   <h2>Standing questions</h2>
   <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
-  <div class="chq"><span class="chid">7·eng4.15.1</span><span class="tagq">do</span>Choose a system you use, draw it as one box with every outside party and flow, list the events it must answer, and split one response into balanced child boxes.</div>
-  <div class="chq"><span class="chid">7·eng4.15.2</span><span class="tagq">make</span>Make up a process with an either fork and an and fork, and draw it twice: once with every fork properly closed and once with one fault that leaves it stuck. Say how a reader would spot the fault.</div>
-  <div class="chq"><span class="chid">7·eng4.15.3</span><span class="tagq">converse</span>Every balanced split keeps the parent’s arrows at the edge. Decide whether a split that keeps the parent’s arrows at the edge must be a good split, and give a reason or an example.</div>
-  <div class="chq"><span class="chid">7·eng4.15.4</span><span class="tagq">edge</span>A controller has as many responses as there are disturbances, but two responses turn some disturbance into the same outcome. Say what the count then promises, and why.</div>
-  <div class="chq"><span class="chid">7·eng4.15.5</span><span class="tagq">open</span>No method is agreed for choosing growth allowances before a design exists. Say what records you would keep across several projects to set them better.</div>
+  <div class="chq"><span class="chid">7·eng4.6.1</span><span class="tagq">do</span>Choose a job with several steps, write its hazards step by step, and pick the highest workable control for each from the control order.</div>
+  <div class="chq"><span class="chid">7·eng4.6.2</span><span class="tagq">make</span>Make a set of keys and locks for a machine with two guard doors and one power switch, and list the moves to show that no door can be open while the power is on.</div>
+  <div class="chq"><span class="chid">7·eng4.6.3</span><span class="tagq">converse</span>A held-fast key makes the unsafe state unreachable. Decide whether every set of locks that never reaches an unsafe state must use one key, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">7·eng4.6.4</span><span class="tagq">edge</span>A permit has a step that can be signed by the same person who signs the step before it. Say what the signatures still guard against, and what they no longer guard against.</div>
+  <div class="chq"><span class="chid">7·eng4.6.5</span><span class="tagq">open</span>Hazard ratings and amounts make a hazard load, yet two loads of the same size can differ in how bad they are. Say what else you would want the score to weigh, and how you would test whether a new score ranks stores better.</div>
 </section>
 <div class="themecert themeend"></div>
-<nav class="nextrung"><a href="r07econ4.html">← 7·econ4 · when does being predictable lose?</a><a href="r07eng5.html">7·eng5 · what could go wrong, and what stops it? →</a></nav>
+<nav class="nextrung"><a href="r07eng3.html">← 7·eng3 · what could go wrong, and what stops it?</a><a href="r07logi2.html">7·logi2 · which choice is worth most when the future is unsure? →</a></nav>
 
 <section class="extra basement">
   <div class="eyebrow">The cellar · there if you want it</div>
   <h3>Accepted names</h3>
-  <p data-pid="4d189c">The context box is a <b>context diagram</b> or <b>context model</b>, and splitting by events is <b>event partitioning</b>. Box-and-arrow splitting with inputs, controls, outputs and mechanisms is the <b>structured analysis and design technique</b>, SADT, and its standard form <b>IDEF0</b>; a balanced split is <b>balancing</b>. These belong to <b>structured analysis</b>, of which <b>SSADM</b> and the <b>Shlaer-Mellor method</b> are later versions. The module chart is a <b>structure chart</b>, and the input, process and output table is the <b>HIPO model</b>; the tree of parts is a <b>block definition diagram</b> and the wiring drawing an <b>internal block diagram</b>, both from SysML, where an <b>activity diagram</b> also draws forks and rejoins. The order process is an <b>event-driven process chain</b>, its forks and rejoins are <b>connectors</b>, and layered business drawings are <b>ArchiMate</b>. The goal chart is <b>goal modeling</b>; who hands what to whom is <b>value network analysis</b>, and the one-sheet venture is the <b>business model canvas</b>. Flowing down is <b>requirements flow-down</b>, and the numbered functions are a <b>functional flow block diagram</b>. The interface grid is an <b>N² chart</b> or <b>design structure matrix</b>, and reordering it is <b>partitioning</b>. The trace grid is a <b>verification matrix</b> or <b>traceability matrix</b>, and the two arms are the <b>V-model</b>. The choice is a <b>trade study</b> with <b>sensitivity analysis</b>; the budget is a <b>technical budget</b> or <b>mass budget</b>, with <b>growth allowance</b> and <b>margin</b>. Variety and the count are <b>Ashby’s law of requisite variety</b>; the best regulator working from a picture is the <b>good regulator</b> result; the four-unit machine is the <b>homeostat</b>, self-settling is <b>ultrastability</b>, and a later list of what a regulator needs to act ethically is the <b>ethical regulator</b> result.</p>
+  <p data-pid="066efc">The fixed list is <b>inherent safety</b>, with its steps <b>minimise</b> (or intensify), <b>substitute</b>, <b>moderate</b> and <b>simplify</b>; it belongs to <b>process safety management</b>. The label scale from 0 to 4 is like the <b>NFPA 704</b> hazard diamond. The control order is the <b>hierarchy of hazard controls</b>: <b>elimination</b>, <b>substitution</b>, <b>engineering controls</b>, <b>administrative controls</b> and <b>personal protective equipment</b>. Writing a job’s steps and hazards is a <b>job safety analysis</b> or <b>job hazard analysis</b>, and the grid is <b>control banding</b>, as in the British <b>COSHH Essentials</b>. The held-fast key is <b>trapped-key interlocking</b>, and the box that swaps one key for two is a <b>key exchange box</b>. The permit is a <b>permit-to-work</b>; switching off and locking is <b>isolation</b> or <b>lockout-tagout</b>, the lock each is a <b>personal lock</b> on a <b>group lockout</b>, testing before and after is <b>live-dead-live</b> testing or <b>proving dead</b>, and work with heat or flames is <b>hot work</b>, watched by a <b>fire watch</b>.</p>
   <h3>Who said it first</h3>
-  <p data-pid="e5d9c5">Douglas Ross developed SADT around 1969 to 1973, and the U.S. Air Force adopted it as IDEF0. Larry Constantine introduced the structure chart, published with Edward Yourdon in 1979, and IBM promoted HIPO in the 1970s; Stephen McMenamin and John Palmer set out event partitioning in 1984. August-Wilhelm Scheer’s group introduced event-driven process chains around 1992. The N² chart is credited to Robert Lano in 1977, and Donald Steward introduced the design structure matrix in 1981. NASA and the U.S. Department of Defense set out functional flow block diagrams and flow-down in the 1950s and 1960s, and the V-model was drawn in the 1980s. W. Ross Ashby built the homeostat in 1948 and stated the law of requisite variety in <i>An Introduction to Cybernetics</i>, 1956; Roger Conant and Ashby published the good regulator result in 1970. Mick Ashby proposed the ethical regulator result in 2017.</p>
+  <p data-pid="e3da64">Trevor Kletz argued for inherent safety, “what you don’t have can’t leak”, from a lecture in 1977 and in his book <i>Cheaper, Safer Plants</i> of 1984. The hierarchy of controls has been taught by the United States National Institute for Occupational Safety and Health and appears in many national standards. James Harry Castell patented a trapped-key system in Britain in the 1920s, and his company’s name, Castell, is still used for such locks. Lockout-tagout became a United States federal rule in 1989. COSHH Essentials, the British control-banding scheme, came out in 1999. No first source is settled for the written permit-to-work.</p>
 </section>
 
 </div>

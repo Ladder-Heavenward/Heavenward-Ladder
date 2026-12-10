@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24·strc · Why Does a Thin Post Snap Sideways?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24elec.html">← 24·elec how does a thermostat hold a room steady?</a><a href="r24elec2.html">next: 24·elec2 how does a circuit count time? →</a></p>
+  <div class="tags"><span class="tag strc">24·strc · structural engineering</span></div>
+  <h1>Why Does a Thin Post Snap Sideways?</h1>
+  <p data-pid="37dfe1">Why does a thin post snap sideways? Press down on a short block of wood and it holds until it crushes. Press down on a long thin ruler and, well before anything crushes, it suddenly bows out sideways and gives way. Nothing about the material changed; the shape decided. This page writes the bow of a post as a rate statement of rung 24, finds that a straight post can bow only at one load, and sees how that load falls with length and rises with the right shape. Last it finds the length past which a steel rod gives way by bowing before it can crush.</p>
+  <p class="gesture" data-pid="1673aa">A post bowed by y feels a bending pull P·y, and its stiffness EI answers with EI·y″: so y″ = −(P/EI)y, a steady swing in x. With both ends held on the line, a bow fits only if the swing’s half wave fits the length: P = π²EI/L². The load falls as 1/L², and I, the area’s spread from its middle line, decides which way it bows. Short posts crush, long posts bow.</p>
+</header>
+
+<section class="class step" data-step="24strc1">
+  <h2 class="sthead"><span class="stno">24strc1</span>A Post Pressed From Both Ends</h2>
+  <p data-pid="34c812">Mike builds a frame with long steel posts, each pressed from above by a load P and free to turn at both ends. If a post bows sideways by y(x) at height x, the load, now off the post’s middle line by y, bends it there with a turning effect P·y.</p>
+  <p data-pid="bf9422">From here on, on this page, the post’s <i>stiffness</i> is E·I: E says how stiff the steel is, and I how far the post’s cross section is spread from its middle line, with I = ∫ s² dA over the cross section, s the distance from the middle line. A bent post pushes back in proportion to its stiffness times its bend, y″, as 16·strc’s beams did.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bow’s statement">
+EI\,y\prime\prime = -P\,y @@ the post’s push back balances the load’s bending
+\htmlClass{new}{y\prime\prime = -\tfrac{P}{EI}\,y} @@ a steady swing, in height instead of time
+y(0) = 0,\ \ y(L) = 0 @@ both ends held on the line
+  </pre>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · a post pressed from both ends · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·strc.1.1</span><span class="ph understand">understand</span>What statement does the sideways bow of a pressed post obey, and what are its two end conditions?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24strc2">
+  <h2 class="sthead"><span class="stno">24strc2</span>Only One Load Lets It Bow</h2>
+  <p data-pid="7d193b">Solve as in 24h, with n = √(P/EI), and ask the far end to sit on the line too.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bowing load">
+y = A\cos(nx) + \tfrac{B}{n}\sin(nx) @@ the steady-swing technique (24h)
+y(0) = 0 \Rightarrow A = 0 @@ cos 0 = 1
+y(L) = 0:\ \tfrac{B}{n}\sin(nL) = 0 @@ a bow needs B ≠ 0
+\sin(nL) = 0,\ \text{least: } nL = \pi @@ around the circle (21)
+\htmlClass{new}{P = \dfrac{\pi^2 E I}{L^2}} @@ the bowing load
+  </pre>
+  <p data-pid="fb39cf">Bow technique: <b>a post free to turn at both ends stays straight under any load below π²EI/L²; at that load it can bow, in half a sine wave, and any push sideways sends it out.</b> Below the load every bow is pulled back straight. Above it, the slightest crookedness grows.</p>
+<div class="eqline c6" data-tex="P &lt; \pi^2 EI / L^2:\ \ y = 0 \text{ is the only solution}"></div>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · only one load lets it bow · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·strc.2.1</span><span class="ph understand">understand</span>Why can the post bow only at the load π²EI/L², and what shape does it bow in?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24strc3">
+  <h2 class="sthead"><span class="stno">24strc3</span>Length and Ends</h2>
+  <p data-pid="a7bfc1">The bowing load holds L squared below the line. Holding the ends firmly instead of letting them turn shortens the half wave.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how length matters">
+L \to 2L:\ P \to P/4 @@ twice as long, a quarter the load
+\text{both ends clamped: the half wave spans } L/2 @@ the bow turns back at each end
+P = \pi^2 EI/(L/2)^2 = 4\pi^2 EI/L^2 @@ four times the pinned load
+\htmlClass{new}{\text{one end clamped, one free: the wave spans } 2L,\ P/4} @@ a flagpole bows easiest
+  </pre>
+  <p data-pid="c6c948"><b>The bowing load falls as the square of the length that bows; clamping the ends shortens that length and multiplies the load.</b> Braces halfway up a post do the same, halving the length that can bow.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · length and ends · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·strc.3.1</span><span class="ph understand">understand</span>How does the bowing load change with the post’s length and with how its ends are held?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24strc4">
+  <h2 class="sthead"><span class="stno">24strc4</span>Shape Decides the Way It Bows</h2>
+  <p data-pid="5b9c20">A plank 10 cm wide and 2 cm thick bows the easy way, across its thin side. Find I both ways, with 16’s areas: for a rectangle b wide and h thick, about its middle line,</p>
+  <pre class="lines" data-k="ember" data-label="this page: a plank, two ways">
+I = \textstyle\int_{-h/2}^{h/2} s^2\, b\, ds = \dfrac{b h^3}{12} @@ area is a change (16c)
+\text{thin way: } \tfrac{10 \cdot 2^3}{12} \approx 6.7 \text{ cm}^4 @@ b = 10, h = 2
+\text{wide way: } \tfrac{2 \cdot 10^3}{12} \approx 167 \text{ cm}^4 @@ b = 2, h = 10
+\htmlClass{new}{25 \text{ times the load, the same wood}} @@ it always bows the thin way
+  </pre>
+  <p data-pid="76cfac">Tube-section technique: <b>a post bows about the line its cross section is least spread from, and spreading the same material further out, as a tube, raises I and the load without adding weight.</b> That is why bicycle frames, scaffold poles and bones are hollow.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · shape decides the way it bows · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·strc.4.1</span><span class="ph understand">understand</span>Why does a plank bow across its thin side, and why is a tube stiffer than a rod of the same weight?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24strc5">
+  <h2 class="sthead"><span class="stno">24strc5</span>Crush or Bow?</h2>
+  <p data-pid="a86a78">A short post does not bow: it crushes when the pressure P/A reaches the steel’s limit σ. Set the bowing load equal to the crushing load to find where one gives way to the other. For a solid round rod of radius r, I/A = r²/4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the crossover length">
+\dfrac{\pi^2 E I}{L^2} = \sigma A @@ bows and crushes at once
+L = \pi \sqrt{\dfrac{E I}{\sigma A}} = \pi \cdot \tfrac{r}{2} \sqrt{\dfrac{E}{\sigma}} @@ I/A = r²/4
+\text{steel: } E/\sigma \approx 200\,000/250 = 800,\ \sqrt{800} \approx 28.3 @@ in megapascals
+\htmlClass{new}{L \approx 44\,r} @@ longer than about 22 diameters, it bows first
+  </pre>
+  <p data-pid="c2530f"><b>Below the crossover length a post fails by crushing, and the material decides; above it, it fails by bowing, and the shape and length decide.</b> A stronger steel lifts the crushing limit and leaves the bowing load where it was, so for slender posts it buys nothing.</p>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · crush or bow · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·strc.5.1</span><span class="ph understand">understand</span>How is the length found past which a steel rod bows before it crushes, and why does a stronger steel not help a slender post?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24strc6">
+  <h2 class="sthead"><span class="stno">24strc6</span>Moves to Watch Out For</h2>
+  <p data-pid="86ed63">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{twice as long, half the load}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the load falls as 1/L²: a quarter (24strc3)
+\text{stronger steel, stronger slender post}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; bowing depends on E and I, not on the crushing limit (24strc5)
+\text{it bows across its wide side}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it bows about the line of least spread, the thin side (24strc4)
+\sin(nL) = 0 \Rightarrow nL = 0\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; nL = 0 means no load; the least bowing load is nL = π (24strc2)
+\text{solve, then fix the ends}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the end conditions choose which solutions are allowed (24strc1)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·strc.6.1</span><span class="ph understand">understand</span>Which move above halves the load for twice the length, and what does π²EI/L² say instead?</li>
+    </ol>
+  </section>
+</section>
+<section class="class step" data-step="24strc7">
+  <h2 class="sthead"><span class="stno">24strc7</span>A Crack and the Stress That Runs It</h2>
+  <p data-pid="58b9ce">A post may also break by a crack. A crack of half-length a in a plate pulled with stress σ frees stored stretch energy around it, and making the crack longer needs new surface, γ per area of each face. The crack runs when growing frees more than it costs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: energy freed against energy spent, per thickness">
+\text{freed: } \dfrac{\pi\sigma^2 a^2}{E},\ \ \text{spent: } 4a\gamma @@ two faces, each of length 2a
+\dfrac{d}{da}:\ \dfrac{2\pi\sigma^2 a}{E} = 4\gamma @@ the crack runs when the freed slope passes the spent slope
+\htmlClass{new}{\sigma_{\text{break}} = \sqrt{\dfrac{2E\gamma}{\pi a}}} @@ four times the crack, half the strength
+  </pre>
+  <p data-pid="9add51">Crack-length technique: <b>a crack runs when the stress reaches √(2Eγ/(πa)), so the breaking stress falls as one over the square root of the crack’s length, and a part is only as strong as its worst crack.</b> Shown on glass: rods scratched with cracks of measured length break at stresses that fall as 1/√a, and fresh, unscratched fibres are many times stronger than bulk glass. That is why inspectors measure cracks in bridges and wings, not only loads.</p>
+  <section class="slides" id="sl6"><div class="eyebrow">The slides · a crack and the stress that runs it · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·strc.7.1</span><span class="ph understand">understand</span>Why does a longer crack need less stress to run, and by how much?</li>
+    </ol>
+  </section>
+</section>
+<section class="class step" data-step="24strc8">
+  <h2 class="sthead"><span class="stno">24strc8</span>A Design Load, and Ends in Practice</h2>
+  <p data-pid="ed2aa5">A slender post fails by bowing, at the load 24strc2 found. Real ends are never perfectly pinned or perfectly held, and real posts are never perfectly straight, so designers use a length factor K from tests, and a margin on top.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a steel post, E = 200 GPa, I = 2 × 10⁻⁶ m⁴, 3 m long">
+P = \dfrac{\pi^2 E I}{(KL)^2} @@ K: 1 pinned, 0.65 held both ends in practice (0.5 ideal), 2.1 held at one end only
+K = 1:\ P \approx 439 \text{ kN};\ \ K = 0.65:\ \approx 1\,040 \text{ kN};\ \ K = 2.1:\ \approx 99 \text{ kN} @@ the buckling technique, put in
+\text{margin of about } 1.7:\ \text{allowed } 439 / 1.7 \approx 260 \text{ kN, pinned} @@ the pinned load over the margin
+\htmlClass{new}{\text{the ends change the load tenfold; the material not at all}} @@ 439 kN to 99 kN, across the three ends
+  </pre>
+  <p data-pid="ca2c25">Design-load technique: <b>the allowed load is the bowing load for the length KL, with K set from tests on real ends, over a margin of about 1.7.</b> Shown on a test frame: steel posts of growing length, pinned at both ends, are pressed until they bow; each bows close to π²EI/L², the long ones nearest, the short ones crushing first as 24strc5 said.</p>
+  <section class="slides" id="sl7"><div class="eyebrow">The slides · ends in practice · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·strc.8.1</span><span class="ph understand">understand</span>Why are real posts designed with a length factor K and a margin, and how much do the ends matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">24·strc.9.1</span><span class="tagq">build</span>A steel tube has I = 20 cm⁴ and E = 200 000 MPa. Find the bowing load for lengths of 2 m and 3 m, pinned at both ends.</div>
+  <div class="chq"><span class="chid">24·strc.9.2</span><span class="tagq">build</span>Choose a solid square rod and a square tube of the same cross-section area, and compare their I.</div>
+  <div class="chq"><span class="chid">24·strc.9.3</span><span class="tagq">converse</span>Below π²EI/L² the straight post is the only solution. Decide whether a post that stays straight must carry a load below π²EI/L².</div>
+  <div class="chq"><span class="chid">24·strc.9.4</span><span class="tagq">edge</span>Find the next load, after π²EI/L², at which a pinned post can bow, and its shape. Say why posts in use never reach it.</div>
+  <div class="chq"><span class="chid">24·strc.9.5</span><span class="tagq">seam</span>The buckling load π²EI/L² assumes a perfectly straight post. Say what the load does to a small starting bow, how the bow grows as P nears that load, and why engineers keep well below it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r24elec.html">← 24·elec · how does a thermostat hold a room steady?</a><a href="r24elec2.html">24·elec2 · how does a circuit count time? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f780c6">Bowing sideways under a push is <b>buckling</b>, and π²EI/L² is <b>Euler’s critical load</b>. E is <b>Young’s modulus</b>, I the <b>second moment of area</b>, and EI the <b>flexural rigidity</b>. The length that bows, set by the ends, is the <b>effective length</b>, and L over the spread √(I/A) is the <b>slenderness ratio</b>. The crushing limit is the <b>yield strength</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ca29b7">Leonhard Euler found the bowing load in an appendix on elastic curves to his <i>Methodus inveniendi</i>, 1744.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script>
+(function(){
+const {stepper}=Rung;
+const R=String.raw;
+stepper('#sl1',[
+  {k:'plain',kl:'bending',t:R`EI\,y'' = -P\,y`,n:`Push back against load.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{y'' = -\tfrac{P}{EI}\,y}`,n:`A steady swing, in height.`},
+  {k:'plain',kl:'ends',t:R`y(0) = 0,\ y(L) = 0`,n:`Held on the line.`}
+],{title:'The slides · a post pressed from both ends · ← → keys work'});
+stepper('#sl2',[
+  {k:'plain',kl:'the swing',t:R`y = A\cos(nx) + \tfrac Bn\sin(nx)`,n:`With n² = P/EI.`},
+  {k:'ember',kl:'at the foot',t:R`A = 0`,n:`Since y(0) = 0.`},
+  {k:'ember',kl:'at the top',t:R`\sin(nL) = 0,\ nL = \pi`,n:`The least.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{P = \tfrac{\pi^{2} EI}{L^{2}}}`,n:`The bowing load.`}
+],{title:'The slides · only one load lets it bow · ← → keys work'});
+stepper('#sl3',[
+  {k:'plain',kl:'twice as long',t:R`P \to P/4`,n:`The square of the length.`},
+  {k:'ember',kl:'both ends clamped',t:R`\tfrac{\pi^{2} EI}{(L/2)^{2}} = \tfrac{4\pi^{2} EI}{L^{2}}`,n:`Four times.`},
+  {k:'ember',kl:'one end free',t:R`\htmlClass{new}{\text{the wave spans } 2L:\ P/4}`,n:`A flagpole bows easiest.`}
+],{title:'The slides · length and ends · ← → keys work'});
+stepper('#sl4',[
+  {k:'plain',kl:'a plank',t:R`I = \tfrac{b h^{3}}{12}`,n:`Its second moment.`},
+  {k:'ember',kl:'thin way',t:R`\tfrac{10 \cdot 2^{3}}{12} \approx 6.7`,n:`cm⁴.`},
+  {k:'ember',kl:'wide way',t:R`\tfrac{2 \cdot 10^{3}}{12} \approx 167`,n:`cm⁴.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{25 \times}`,n:`It always bows the thin way.`}
+],{title:'The slides · shape decides the way it bows · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'both at once',t:R`\tfrac{\pi^{2} EI}{L^{2}} = \sigma A`,n:`The boundary.`},
+  {k:'ember',kl:'a round bar',t:R`L = \pi \cdot \tfrac r2\sqrt{\tfrac{E}{\sigma}}`,n:`I/A is r²/4.`},
+  {k:'ember',kl:'steel',t:R`\sqrt{800} \approx 28.3`,n:`E over σ.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{L \approx 44\,r}`,n:`Longer than 22 diameters bows first.`}
+],{title:'The slides · crush or bow · ← → keys work'});
+stepper('#sl6',[
+  {k:'plain',kl:'freed, spent',t:R`\tfrac{\pi\sigma^{2} a^{2}}{E},\ \ 4a\gamma`,n:`Energy.`},
+  {k:'ember',kl:'slopes meet',t:R`\tfrac{2\pi\sigma^{2} a}{E} = 4\gamma`,n:`The crack runs.`},
+  {k:'ember',kl:'so',t:R`\htmlClass{new}{\sigma_{\text{break}} = \sqrt{\tfrac{2E\gamma}{\pi a}}}`,n:`Four times the crack, half the strength.`}
+],{title:'The slides · a crack and the stress that runs it · ← → keys work'});
+stepper('#sl7',[
+  {k:'plain',kl:'with ends',t:R`P = \tfrac{\pi^{2} EI}{(KL)^{2}}`,n:`K from the ends.`},
+  {k:'ember',kl:'pinned, held, free',t:R`439,\ 1\,040,\ 99 \text{ kN}`,n:`K of 1, 0.65, 2.1.`},
+  {k:'ember',kl:'allowed',t:R`\htmlClass{new}{\tfrac{439}{1.7} \approx 260 \text{ kN}}`,n:`Pinned, with a margin.`}
+],{title:'The slides · ends in practice · ← → keys work'});
+})();
+</script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

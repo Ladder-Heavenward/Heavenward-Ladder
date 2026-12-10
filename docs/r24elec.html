@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Does a Thermostat Hold a Room Steady?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+.pic .panels{grid-template-columns:1fr 1fr}
+@media (max-width:760px){.pic .panels{grid-template-columns:1fr}}
+.panel{align-content:start;min-width:0}
+.pic .eqbox{font-size:.92rem;white-space:normal;overflow-x:auto}
+@media (max-width:520px){.pic .eqbox{font-size:.8rem}}
+.rows .row.wide{grid-template-columns:minmax(0,1fr)} .rows .row.wide .n{max-width:none;padding-left:10px;border-left:2px solid var(--grid)}
+@media (max-width:520px){.rows .row .m{font-size:.9rem}.eqline{font-size:.9rem}}
+.kn{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;font-size:.88rem}
+.kn input{width:100%} .kn output{font-family:var(--mono);font-size:.82rem;min-width:4.2em;text-align:right}
+.verdict{font-size:.95rem;padding:6px 10px;border-left:3px solid var(--grid);background:var(--sand);border-radius:0 4px 4px 0}
+.verdict.win{border-left-color:var(--teal)} .verdict.lose{border-left-color:var(--ember)}
+.lbl{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin:4px 0 -4px}
+table.tt td.l{text-align:left}
+
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r24bio.html">← 24·bio how does a cell keep time?</a><a href="r24strc.html">next: 24·strc why does a thin post snap sideways? →</a></p>
+  <div class="tags"><span class="tag elec">24·elec · electrical engineering</span></div>
+  <h1>How Does a Thermostat Hold a Room Steady?</h1>
+  <p data-pid="f4f426">How does a thermostat hold a room steady? On a January night in Truckee the air outside is well below freezing, and heat leaks out of a house through every wall and window. A furnace in the cellar can put heat back faster than it leaks. A small box on the wall decides when. It cannot see the weather, the open door or the oven. It can only read the room. What makes the question hard is that the box has to act on a room that answers slowly: by the time the room is warm enough, the furnace has already put in more. This page shows, with rung twenty-four’s statements on rates and their states that hold, how fast a house cools, why a simple thermostat makes the room swing back and forth, why a heater that pushes in proportion to the gap leaves a gap that never closes, and what a heater must remember to close it.</p>
+  <p class="gesture" data-pid="bfed2f">A house loses heat in proportion to how much warmer it is than the outside, so with a steady heater it settles at a temperature that holds, slowly, over a time set by how much heat it stores against how fast it leaks. A thermostat that switches the furnace on below a set point and off above it makes the room swing across a narrow band, with the furnace on for just the share of time that matches the heat the house needs. A heater that pushes harder the colder the room is settles where its push matches the leak, a little short of the set point, and that shortfall never closes. A heater that adds up the shortfall over time can only rest where there is none.</p>
+</header>
+
+<section class="class step" data-step="24elec1">
+  <h2 class="sthead"><span class="stno">24elec1</span>A House That Leaks</h2>
+  <p data-pid="035ff2">A house stores heat: it takes c joules to warm it by one degree. It leaks heat to the outside at λ watts for each degree it is warmer. A furnace puts in P watts. With the outside at T_o, the heat balance is a statement on rates.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the closing-gap technique">
+c\,T' = P - \lambda(T - T_o) @@ heat in, less heat leaked, per second
+T' = \tfrac{1}{\tau}\big(T^* - T\big),\ \ T^* = T_o + \tfrac{P}{\lambda},\ \ \tau = \tfrac{c}{\lambda} @@ divide by c, and gather
+\text{the slope of the right side in } T \text{ is } -\tfrac1\tau \lt 0 @@ the state T* holds (24m)
+\htmlClass{new}{T = T^* + (T_0 - T^*)\,e^{-t/\tau}} \quad \blacksquare @@ the target technique (24·then.2)
+  </pre>
+  <div class="eqline c6" data-tex="\begin{aligned}&amp;cT&#x27; = P - \lambda(T - T_o) \Rightarrow T \to T_o + \tfrac{P}{\lambda},\\ &amp;\qquad \tau = \tfrac{c}{\lambda}\end{aligned}"></div>
+  <p data-pid="d61b4d">Closing-gap technique: <b>a house with a steady heater settles at the outside temperature plus P/λ, closing 63% of what is left of the gap in each τ = c/λ.</b> Take a Truckee house with λ = 250 W per degree and c = 1.8 × 10⁷ J per degree, so τ = 72 000 s, 20 hours. On a −6 °C night, holding 20 °C needs 250 × 26 = 6500 W. A 10 kW furnace left on would carry the house toward 34 °C.</p>
+  <section class="slides" id="sl1"><div class="eyebrow">The slides · leak · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·elec.1.1</span><span class="ph understand">understand</span>What does the closing-gap technique say? <br>Why does the state T* hold?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24elec2">
+  <h2 class="sthead"><span class="stno">24elec2</span>Switching at a Set Point</h2>
+  <p data-pid="a4e025">The simplest thermostat switches the furnace fully on when the room falls to 19.5 °C and fully off when it climbs to 20.5 °C. With the furnace on, the room heads for T*_on = 34 °C; with it off, for T_o = −6 °C. Each half of the swing follows the closing-gap technique, and a log undoes it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the on-share technique">
+t = \tau\ln\tfrac{T_0 - T^*}{T_1 - T^*} @@ the closing-gap technique solved for the time from T₀ to T₁ (17c)
+t_{\text{on}} = 20\ln\tfrac{34 - 19.5}{34 - 20.5} \approx 1.43 \text{ h} @@ heading for 34 °C
+t_{\text{off}} = 20\ln\tfrac{20.5 + 6}{19.5 + 6} \approx 0.77 \text{ h} @@ heading for −6 °C
+\htmlClass{new}{\tfrac{t_{\text{on}}}{t_{\text{on}} + t_{\text{off}}} \approx 0.65 = \tfrac{6500}{10\,000}} \quad \blacksquare @@ on for the share of the heat the house needs
+  </pre>
+  <p data-pid="554cea">On-share technique: <b>a switching thermostat makes the room swing across its band, with the furnace on for the share of time that matches the heat the house needs.</b> Narrow the band and the swings come faster, while the share stays the same. A real furnace and real air take minutes to answer, so the room runs a little past each end of the band.</p>
+  <section class="slides" id="sl2"><div class="eyebrow">The slides · switching · ← → keys work</div></section>
+  <section class="pic" id="pic">
+    <div class="eyebrow">The picture · two thermostats on a cold night</div>
+    <div class="kn"><span class="m">band</span><input type="range" id="kb" min="0.2" max="3" step="0.1" value="1"><output id="ob"></output></div>
+    <div class="kn"><span class="m">G</span><input type="range" id="kg" min="250" max="10000" step="250" value="2000"><output id="og"></output></div>
+    <div id="pl"></div>
+    <div class="cap">The Truckee house, −6 °C outside, starting at 15 °C, set to 20 °C (ink dashes), over a day. Ember: a switching thermostat with the chosen band and a 10 kW furnace. Teal: a heater pushing G watts for each degree of gap, up to 10 kW.</div>
+    <div class="verdict" id="vd"></div>
+  </section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·elec.2.1</span><span class="ph understand">understand</span>What does the on-share technique say, and what does narrowing the band change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24elec3">
+  <h2 class="sthead"><span class="stno">24elec3</span>Heating in Proportion to the Gap</h2>
+  <p data-pid="b1fec1">A smoother heater pushes harder the colder the room: P = G(T_s − T), where T_s is the set point and G the watts per degree of gap. Put it into the leak statement.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the droop technique">
+c\,T' = G(T_s - T) - \lambda(T - T_o) @@ heater by the gap, less the leak
+c\,T' = -(\lambda + G)\,T + G\,T_s + \lambda\,T_o @@ gather the T terms
+T^* = \tfrac{G\,T_s + \lambda\,T_o}{\lambda + G},\ \ \text{holding, with time scale } \tfrac{c}{\lambda + G} @@ slope −(λ + G)/c &lt; 0 (24m)
+\htmlClass{new}{T_s - T^* = \tfrac{\lambda\,(T_s - T_o)}{\lambda + G}} \quad \blacksquare @@ the gap at the state that holds
+  </pre>
+  <p data-pid="3ac4b5">Droop technique: <b>a heater that pushes in proportion to the gap settles short of the set point, by a gap that shrinks as G grows and never closes.</b> It cannot close: with no gap there is no push, and the house still leaks. In the Truckee house with G = 2000 W per degree, the room settles 2.9 degrees short; with G = 5000, 1.2 short. A larger G also answers faster, with τ = c/(λ + G). It cannot grow without limit, since the furnace tops out at 10 kW.</p>
+  <section class="slides" id="sl3"><div class="eyebrow">The slides · droop · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·elec.3.1</span><span class="ph understand">understand</span>What does the droop technique say, and why can the gap never close?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24elec4">
+  <h2 class="sthead"><span class="stno">24elec4</span>A Heater That Remembers</h2>
+  <p data-pid="41b2b3">To push with no gap, a heater must know something besides the gap. One way is to add up the gap as time passes. Let e = T_s − T, and let the heater push P = Ge + I, where I grows by κe each second: I′ = κe. While the room is cold, I climbs; while it is warm, I falls. This e is not 17e's number e.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the summing technique">
+c\,T' = Ge + I - \lambda(T - T_o),\ \ I' = \kappa e @@ two statements on rates, for T and for I
+\text{a state left alone: } T' = 0 \text{ and } I' = 0 @@ both rates at once
+I' = 0 \Rightarrow e = 0 @@ κ ≠ 0
+\htmlClass{new}{T^* = T_s,\ \ I^* = \lambda(T_s - T_o)} \quad \blacksquare @@ then T′ = 0 gives I*
+  </pre>
+  <p data-pid="4ab896">Summing technique: <b>a heater that adds up the gap over time can be left alone only where the gap is 0, and there its sum is exactly the heat the house leaks.</b> Nobody tells it the weather: on a colder night I simply climbs further. Whether that state holds is a question about two statements at once, held in trust for higher up the ladder. Too large a κ makes the room overshoot and swing; a modest one settles.</p>
+  <section class="slides" id="sl4"><div class="eyebrow">The slides · remember · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·elec.4.1</span><span class="ph understand">understand</span>What does the summing technique say, and what is left open about the summing heater?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="24elec5">
+  <h2 class="sthead"><span class="stno">24elec5</span>Moves to Watch Out For</h2>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a switching thermostat holds the room at } 20^\circ\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it swings across its band
+\text{a heater by the gap closes the gap if you wait}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the gap λ(T_s − T_o)/(λ + G) stays for ever
+\text{a large enough } G \text{ makes the gap exactly } 0\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; for no G; and the furnace tops out
+\text{the summing heater has no gap at rest, so it settles}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; no gap at rest; that it settles is another question
+  </pre>
+  <section class="slides" id="sl5"><div class="eyebrow">The slides · a move to watch out for · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·elec.5.1</span><span class="ph understand">understand</span>Why is “the summing heater has no gap at rest, so it settles” a move to watch out for?</li>
+    </ol>
+  </section>
+</section>
+<section class="class step" data-step="24elec6">
+  <h2 class="sthead"><span class="stno">24elec6</span>The Thermostat in Steps</h2>
+  <p data-pid="d2c24d">A modern thermostat does not watch the room all the time. It reads the temperature once every T seconds and sets the heater until the next reading. Between readings the house leaks as in 24elec1, so the gap from the set point shrinks by a factor a = e^(−T/τ), and the heater, set in proportion to the gap (24elec3), takes off a share g of it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gap, reading by reading">
+e_{n+1} = a\,e_n - g\,e_n = (a - g)\,e_n @@ a step that multiplies
+e_n = (a - g)^n e_0 @@ a geometric sequence (22e)
+\text{settles if } -1 < a - g < 1:\ \ g < 1 + a @@ a geometric sequence settles when its ratio is between −1 and 1
+\htmlClass{new}{a < g < 1 + a:\ \text{the gap changes sign at each reading, and dies away}} @@ past 1 + a it swings ever wider
+  </pre>
+  <p data-pid="dcaa39">Stepped-control technique: <b>a controller that reads every T seconds multiplies the gap by a − g at each reading; it settles only while |a − g| < 1, so too strong a gain or too slow a reading makes it swing.</b> Shown on a test room: read each minute with a modest gain, the temperature closes on the set point; with the gain doubled past the limit, the heater slams on and off at alternate readings and the swing grows.</p>
+  <section class="slides" id="sl6"><div class="eyebrow">The slides · the thermostat in steps · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·elec.6.1</span><span class="ph understand">understand</span>Why does reading only every T seconds limit how strong a thermostat’s gain can be?</li>
+    </ol>
+  </section>
+</section>
+<section class="class step" data-step="24elec7">
+  <h2 class="sthead"><span class="stno">24elec7</span>Reading a Step Response</h2>
+  <p data-pid="1b5df9">Feedback measures the gap and acts on it. To judge a controller, engineers change the set point in one step and watch the room follow. Three numbers describe the trace: how fast it rises, how far it overshoots, how long it takes to stay near.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two heaters, the set point raised 2 degrees">
+\text{proportional (24elec3)}: e^{-t/\tau}:\ \text{rise } 10\% \to 90\% = \tau \ln 9 \approx 2.2\tau @@ no overshoot, but a gap left
+\text{settled within } 2\%: e^{-t/\tau} = 0.02,\ t \approx 3.9\tau @@ solve for t: ln 50 ≈ 3.9
+\text{remembering (24elec4): a damped swing},\ \text{overshoot } e^{-\pi\zeta/\sqrt{1 - \zeta^2}} @@ ζ how strongly the swing is damped (24h)
+\htmlClass{new}{\zeta = 0.5:\ \text{overshoot about } 16\%,\ 0.3 \text{ degrees past}} @@ no gap left, at the price of a swing
+  </pre>
+  <p data-pid="7325a4">Step-reading technique: <b>raise the set point in a step; the rise time, the overshoot and the settling time read off the trace say how fast, how calm and how final the control is, and each heater trades one against another.</b> Shown in a test house: the temperature log after the set point jumps from 18 to 20 °C rises, crosses 20, peaks near 20.3 and settles, as the damped swing says for the gains used.</p>
+  <section class="slides" id="sl7"><div class="eyebrow">The slides · reading a step response · ← → keys work</div></section>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">24·elec.7.1</span><span class="ph understand">understand</span>What do rise time, overshoot and settling time tell you about a controller?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung's angel wings need them.</p>
+  <div class="chq"><span class="chid">24·elec.8.1</span><span class="tagq">build</span><span class="givens"><span class="gtx">the Truckee house through a night when the outside air falls steadily by b degrees an hour</span></span>Build its statement with a heater by the gap. <br>Find the gap it settles into.</div>
+  <div class="chq"><span class="chid">24·elec.8.2</span><span class="tagq">edge</span>Let the switching band shrink toward 0. Find what the time of each cycle does. <br>What would a furnace switched that way do?</div>
+  <div class="chq"><span class="chid">24·elec.8.3</span><span class="tagq">converse</span>A heater whose push depends only on the room’s present temperature holds the room exactly at the set point on every night. Can it?</div>
+  <div class="chq"><span class="chid">24·elec.8.4</span><span class="tagq">reroute</span>Find the on-share technique’s share a second way: over one whole cycle the room ends where it began.</div>
+  <div class="chq"><span class="chid">24·elec.8.5</span><span class="tagq">seam</span>A thermostat set to 20 °C holds a living room at a steady 19.4 °C on every winter night. The owner calls it broken. The installer calls it working as designed. <br>Who is right?</div>
+</section>
+<div class="themecert themeend"></div>
+
+<nav class="nextrung"><a href="r24bio.html">← 24·bio · how does a cell keep time?</a><a href="r24strc.html">24·strc · why does a thin post snap sideways? →</a></nav>
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>The accepted names</h3>
+  <p>λ is the house’s heat loss coefficient, c its heat capacity, and τ its time constant. The switching thermostat is bang-bang or on-off control, and its band the hysteresis or deadband; the room’s swing is cycling. Heating by the gap is proportional control, G the gain, and the gap that never closes the steady-state error, or droop. Adding up the gap is integral action; together the two make a PI controller, and with a push from the gap’s rate as well, a PID controller. Pushing in advance with the weather is feedforward.</p>
+  <h3>Who said it first</h3>
+  <p>Cornelis Drebbel built a furnace held steady by a mercury switch for his egg incubator, around 1620. Warren Johnson patented an electric room thermostat in 1883. James Watt’s steam governor (1788) worked by the gap and drooped. James Clerk Maxwell, On Governors (1868), first treated such devices by their statements on rates, and set those that only drooped apart from those that added up the gap. Nicolas Minorsky (1922) gave the three-part statement for steering ships. In 24·elec.8.5, Maxwell called the drooping kind moderators and kept the name governor for the kind that closes the gap.</p>
+  <h3>Wrong moves, worked</h3>
+  <pre class="lines" data-k="check" data-label="24·elec: a worked “proof”, not allowed">
+c\,T' = G(20 - T) - 250(T + 6),\ \ G = 2000 @@ fine
+T' = 0 \Rightarrow T = 20 @@ not allowed: T′ = 0 needs 2000(20 − T) = 250(T + 6)
+\text{the room holds } 20^\circ @@ false: it holds 20 − 2.89 ≈ 17.1°
+  </pre>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script>
+(function(){
+const {tex,col,stepper,plane}=Rung;
+const R=String.raw;
+const $=id=>document.getElementById(id);
+const fm=(v,d)=>{ if(v===null||!isFinite(v)) return '—'; let s=v.toFixed(d==null?4:d); if(s.indexOf('.')>=0) s=s.replace(/0+$/,'').replace(/\.$/,''); return s==='-0'?'0':s; };
+const mm=(v,d)=>fm(v,d).replace('-','−');
+const Nw='\\htmlClass{new}';
+
+const V=c=>'var('+c+')';
+// plot(series, xr, yr, opts): series = [{pts:[[x,y],...], c:'--ember', w:1.6, dash:''}]; returns svg string
+function plot(series, xr, yr, o){ o=o||{}; const W=360,H=o.H||210,L=34,B=22,T=8,Rr=8;
+  const sx=x=>L+(x-xr[0])/(xr[1]-xr[0])*(W-L-Rr), sy=y=>H-B-(y-yr[0])/(yr[1]-yr[0])*(H-B-T);
+  let s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:440px;display:block;margin:auto;background:'+V('--card')+';border:1px solid '+V('--grid')+';border-radius:4px">';
+  (o.yt||[]).forEach(y=>{ s+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+sy(y)+'" y2="'+sy(y)+'" style="stroke:'+V('--grid')+';stroke-width:0.6"/><text x="'+(L-3)+'" y="'+(sy(y)+3)+'" text-anchor="end" style="font:9px var(--mono);fill:'+V('--muted')+'">'+y+'</text>'; });
+  (o.xt||[]).forEach(x=>{ s+='<text x="'+sx(x)+'" y="'+(H-8)+'" text-anchor="middle" style="font:9px var(--mono);fill:'+V('--muted')+'">'+x+'</text>'; });
+  s+='<line x1="'+L+'" x2="'+L+'" y1="'+T+'" y2="'+(H-B)+'" style="stroke:'+V('--ink')+';stroke-width:0.8"/><line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+(H-B)+'" y2="'+(H-B)+'" style="stroke:'+V('--ink')+';stroke-width:0.8"/>';
+  series.forEach(se=>{ const cl=v=>Math.max(yr[0]-0.05*(yr[1]-yr[0]),Math.min(yr[1]+0.05*(yr[1]-yr[0]),v));
+    const d=se.pts.filter(p=>isFinite(p[1])).map((p,i)=>(i?'L':'M')+sx(p[0]).toFixed(1)+','+sy(cl(p[1])).toFixed(1)).join('');
+    s+='<path d="'+d+'" style="fill:none;stroke:'+V(se.c||'--ember')+';stroke-width:'+(se.w||1.6)+(se.dash?';stroke-dasharray:'+se.dash:'')+'"/>'; });
+  (o.dots||[]).forEach(p=>{ s+='<circle cx="'+sx(p[0])+'" cy="'+sy(p[1])+'" r="2.6" style="fill:'+V(p[2]||'--ember')+'"/>'; });
+  if(o.xl) s+='<text x="'+(W-Rr)+'" y="'+(H-B-4)+'" text-anchor="end" style="font:9px var(--mono);fill:'+V('--muted')+'">'+o.xl+'</text>';
+  if(o.yl) s+='<text x="'+(L+4)+'" y="'+(T+9)+'" style="font:9px var(--mono);fill:'+V('--muted')+'">'+o.yl+'</text>';
+  return s+'</svg>'; }
+
+function draw(){ const band=+$('kb').value, G=+$('kg').value; $('ob').textContent=fm(band,1)+'°'; $('og').textContent=G+' W/°';
+  const lam=250,c=1.8e7,To=-6,Ts=20,Pm=10000,h=60,tm=24*3600; let T1=15,T2=15,on=true,ns=0; const A=[],B=[],S=[[0,Ts],[24,Ts]]; let hi=-99,lo=99;
+  for(let t=0;t<=tm;t+=h){ if(t%600===0){ A.push([t/3600,T1]); B.push([t/3600,T2]); }
+    if(on&&T1>=Ts+band/2){ on=false; ns++; } else if(!on&&T1<=Ts-band/2){ on=true; ns++; }
+    const P2=Math.max(0,Math.min(Pm,G*(Ts-T2)));
+    T1+=h*((on?Pm:0)-lam*(T1-To))/c; T2+=h*(P2-lam*(T2-To))/c; if(t>12*3600){ hi=Math.max(hi,T1); lo=Math.min(lo,T1); } }
+  $('pl').innerHTML=plot([{pts:S,c:'--ink',w:1,dash:'4 4'},{pts:B,c:'--teal'},{pts:A,c:'--ember'}],[0,24],[14,22],{xt:[0,6,12,18,24],yt:[14,16,18,20,22],xl:'hours',yl:'°C'});
+  const gap=lam*(Ts-To)/(lam+G); const v=$('vd'); v.className='verdict';
+  v.textContent='Switching: the room swings between '+fm(lo,1)+'° and '+fm(hi,1)+'°, '+ns+' switchings in a day. By the gap: it settles at '+fm(Ts-gap,2)+'°, '+fm(gap,2)+' degrees short.'; }
+$('kb').oninput=draw; $('kg').oninput=draw; draw();
+window.__pic={set:(b,g)=>{ $('kb').value=b; $('kg').value=g; draw(); return $('vd').textContent; }};
+
+stepper('#sl1',[
+  {k:'ember',kl:'balance',t:R`c\,T' = P - \lambda(T - T_o)`,n:`In, less leaked.`},
+  {k:'ember',kl:'settles',t:R`\htmlClass{new}{T^* = T_o + \tfrac{P}{\lambda}}`,n:`A state that holds.`},
+  {k:'ember',kl:'scale',t:R`\tau = \tfrac{c}{\lambda}`,n:`Hours, for a house.`}
+],{title:'The slides · leak · ← → keys work'});
+stepper('#sl2',[
+  {k:'ember',kl:'time',t:R`\tau\ln\tfrac{T_0 - T^*}{T_1 - T^*}`,n:`Each half of the swing.`},
+  {k:'ember',kl:'share',t:R`\htmlClass{new}{\tfrac{t_{\text{on}}}{t_{\text{on}} + t_{\text{off}}} = \tfrac{\lambda(T_s - T_o)}{P}}`,n:`The heat needed.`}
+],{title:'The slides · switching · ← → keys work'});
+stepper('#sl3',[
+  {k:'ember',kl:'balance',t:R`G(T_s - T^*) = \lambda(T^* - T_o)`,n:`Push meets leak.`},
+  {k:'ember',kl:'gap',t:R`\htmlClass{new}{\tfrac{\lambda(T_s - T_o)}{\lambda + G}}`,n:`Never 0.`}
+],{title:'The slides · droop · ← → keys work'});
+stepper('#sl4',[
+  {k:'ember',kl:'sum',t:R`I' = \kappa e`,n:`The gap, added up.`},
+  {k:'ember',kl:'rest',t:R`\htmlClass{new}{I' = 0 \Rightarrow e = 0}`,n:`No gap, at rest.`}
+],{title:'The slides · remember · ← → keys work'});
+stepper('#sl5',[
+  {k:'plain',kl:'outside the plan',t:R`\text{the gap closes if you wait}\,?`,n:`Not by the gap alone.`}
+],{title:'The slides · a move to watch out for · ← → keys work'});
+stepper('#sl6',[
+  {k:'plain',kl:'each reading',t:R`e_{n+1} = (a - g)\,e_n`,n:`A step that multiplies.`},
+  {k:'ember',kl:'so',t:R`e_n = (a - g)^{n} e_0`,n:`Geometric.`},
+  {k:'ember',kl:'settles if',t:R`-1 \lt a - g \lt 1`,n:`So g < 1 + a.`},
+  {k:'ember',kl:'with g above a',t:R`\htmlClass{new}{\text{sign flips, dies away}}`,n:`Past 1 + a it swings wider.`}
+],{title:'The slides · the thermostat in steps · ← → keys work'});
+stepper('#sl7',[
+  {k:'plain',kl:'rise, 10% to 90%',t:R`\tau\ln 9 \approx 2.2\tau`,n:`No overshoot.`},
+  {k:'ember',kl:'within 2%',t:R`t = \tau\ln 50 \approx 3.9\tau`,n:`Settled.`},
+  {k:'ember',kl:'a damped swing',t:R`e^{-\pi\zeta/\sqrt{1 - \zeta^{2}}}`,n:`Its overshoot.`},
+  {k:'ember',kl:'at 0.5',t:R`\htmlClass{new}{\approx 16\%}`,n:`No gap left, at the price of a swing.`}
+],{title:'The slides · reading a step response · ← → keys work'});
+})();
+</script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
