@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·math10 · Where Does a Number Game End Up?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04math.html">← 4·math can you always leave your opponent a losing pile?</a><a href="r04math11.html">next: 4·math11 which doors are left open? →</a></p>
+  <div class="tags"><span class="tag math">4·math10 · mathematics</span></div>
+  <h1>Where Does a Number Game End Up?</h1>
+  <p data-pid="effdc4">Where does a number game end up? Take a number, do something to its digits, and do it again to the answer, and again. Some runs settle on one number that stays put; some go round a loop forever; a few seem to grow without end. This page runs a rule over and over, the way 4d defines a function by repeating a step, and asks where the run goes. The key fact is a count: if only finitely many states can occur, the run must come back to one it has seen, and from then on it repeats. The rule may act on digits, on remainders, on four numbers on a ring, on piles of cards, or on the letters of a sentence; the last footing finds the loop with two runners and no table at all.</p>
+  <p class="gesture" data-pid="07ef83">Ask what states the run can be in. If you can bound them, so that from some point on only finitely many are possible, the run must repeat. Then find the repeat: check every state if there are few, look for a measure that keeps falling if the run should stop, and look for something the rule keeps, such as evenness, that forces it somewhere.</p>
+</header>
+
+<section class="class step" data-step="4math101">
+  <h2 class="sthead"><span class="stno">4math101</span>A Number That Stays Put</h2>
+  <p data-pid="fa1d45">Joy takes a number with four digits, not all the same, say 3524. She writes its digits from biggest to smallest, 5432, and from smallest to biggest, 2345, and takes the smaller from the bigger. She does the same to the answer, keeping four digits by writing 0s in front if needed. After three rounds she reaches 6174, and 6174 gives 6174 again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: arrange and take away, from 3524">
+5432 \text{ less } 2345 = 3087 @@ 
+8730 \text{ less } 0378 = 8352 @@ 0 kept in front
+8532 \text{ less } 2358 = 6174 @@ 
+\htmlClass{new}{7641 \text{ less } 1467 = 6174} @@ it stays
+  </pre>
+  <p data-pid="b97161">From here on, a <i>fixed point</i> of a rule is a state the rule sends to itself, and a <i>loop</i> is a run of states that the rule takes round and back to the first. A run that reaches either repeats forever.</p>
+  <p data-pid="82ae9e">Finite-check technique: <b>when a rule can produce only finitely many states after its first step, list those states and run the rule on each; every start then joins one of the fixed points or loops found.</b> Here the answer after one round depends only on which digits there are, not their order, so only 54 different answers can occur. Running each of them shows every start reaches 6174 within seven rounds.</p>
+  <p data-pid="62e572">With three digits the same rule settles on 495 within six rounds. With other lengths it can fall into loops instead of a fixed point. The finite check works for every length, but it has to be done again for each.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math10.1.1</span><span class="ph understand">understand</span>How does a rule that can produce only finitely many states let a finite check say where every run ends, and what is the difference between a fixed point and a loop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math102">
+  <h2 class="sthead"><span class="stno">4math102</span>A Bound Forces a Loop</h2>
+  <p data-pid="ab6b6a">Evita squares each digit of a number and adds the squares, then does the same to the answer. From 7 she reaches 1, which stays. From 2 she never does: the run enters a loop of eight numbers and goes round it forever.</p>
+  <pre class="lines" data-k="ember" data-label="this page: squares of digits, added">
+7 \to 49 \to 97 \to 130 \to 10 \to 1 @@ reaches 1
+2 \to 4 \to 16 \to 37 \to 58 @@ 
+\to 89 \to 145 \to 42 \to 20 @@ 
+\htmlClass{new}{\to 4} @@ back to 4: a loop
+  </pre>
+  <p data-pid="32a793">Unlike the first footing, a start here can be any size. But a big number’s answer is much smaller than it. A number with d digits is at least 10 to the power d less one, while each digit gives at most 81, so its answer is at most 81 times d. For d of 4 or more that is less than the number, by induction on d.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 81 · d is less than the number, d ≥ 4">
+81 \cdot 4 = 324 \lt 1000 = 10^3 @@ the base
+81 \cdot (d + 1) = 81 \cdot d + 81 @@ times spreads over plus (4g8)
+\lt 10^{d - 1} + 81 \le 10^{d} @@ the hypothesis; adding keeps order (4h9)
+\htmlClass{new}{\text{so every run falls below } 1000} @@ 
+  </pre>
+  <p data-pid="907e44">Bound technique: <b>if a digit rule makes every number above some bound smaller, every run falls below the bound and stays among finitely many numbers, so it must reach a fixed point or a loop; checking the numbers below the bound finds them all.</b> Below 1000 every answer is at most 243, so a check of the numbers to 243 shows each run reaches 1 or the loop through 4.</p>
+  <p data-pid="93becd">The same bound finds the numbers equal to the sum of the cubes of their digits: 153, 370, 371 and 407, besides 1, since 729 times d is less than a number of d digits once d is 5 or more. Using the digits’ factorials instead, 4k11, the numbers that equal their own answer are 1, 2, 145 and 40585, found by a search that the bound keeps below ten million.</p>
+<div class="eqline c6" data-tex="145 = 1! + 4! + 5! = 1 + 24 + 120"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math10.2.1</span><span class="ph understand">understand</span>How does a bound on how big a digit rule’s answer can be force every run into a fixed point or a loop, and how does it turn the search for such numbers into a finite one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math103">
+  <h2 class="sthead"><span class="stno">4math103</span>Runs That Must Stop, and a Run Nobody Can Settle</h2>
+  <p data-pid="bf93f0">Sarah multiplies the digits of 679 together, and does the same to the answer, until one digit is left: five rounds. The number of rounds is the number’s staying power. Every run of this rule stops, because the answer is always smaller than the number while it has two or more digits.</p>
+  <pre class="lines" data-k="ember" data-label="this page: multiplying the digits, from 679">
+679 \to 378 \to 168 @@ 6 · 7 · 9 = 378
+\to 48 \to 32 \to 6 @@ 
+\htmlClass{new}{\text{five rounds}} @@ one digit left
+  </pre>
+  <p data-pid="aa92f2">Why smaller: a number whose first digit is a, with d digits, is at least a times 10 to the power d less one, and its digits multiply to at most a times 9 to that power. So the rule falls every round, and 4l2’s falling measure says every run stops. From here on, the <i>staying power</i> of a number is how many rounds the run takes to reach one digit.</p>
+  <p data-pid="c61451">Shrink-or-grow technique: <b>a rule whose answer is always smaller than the state, while a run goes on, must stop; a rule whose answers can grow without bound has no such guarantee, and its run may need a separate argument or may never be settled.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: reverse the digits and add">
+59 + 95 = 154 @@ 
+154 + 451 = 605 @@ 
+\htmlClass{new}{605 + 506 = 1111} @@ reads the same both ways
+  </pre>
+  <p data-pid="a8bd7c">The reverse-and-add rule always grows, so no bound applies. From 59 it reaches a number that reads the same both ways in three rounds, and from 89 in twenty-four. From 196, computers have run it until the numbers had more than a million digits and never met one, and no one has shown either that it never will or that it will. Look-and-say, where each term describes the digits of the one before, grows the same way; 4·math9 follows it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math10.3.1</span><span class="ph understand">understand</span>Why must a rule whose answer is always smaller than the state stop, and why can a rule whose answers grow leave the question of where its run ends unsettled?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math104">
+  <h2 class="sthead"><span class="stno">4math104</span>Remainders Come Round Again</h2>
+  <p data-pid="804c06">Randy does long division of 1 by 7, carrying on past where most people stop. Each step multiplies the remainder by ten and divides by 7 (4j7), giving a digit and a new remainder. The remainders can only be 1 to 6, so they must repeat, and the digits repeat with them: 1, 4, 2, 8, 5, 7, and round again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ten times the remainder, divided by 7">
+10 = 7 \cdot 1 + 3, \quad 30 = 7 \cdot 4 + 2 @@ 
+20 = 7 \cdot 2 + 6, \quad 60 = 7 \cdot 8 + 4 @@ 
+40 = 7 \cdot 5 + 5, \quad 50 = 7 \cdot 7 + 1 @@ 
+\htmlClass{new}{\text{digits } 142857, \text{ remainder } 1 \text{ again}} @@ round again
+  </pre>
+  <p data-pid="5f03e0">Six steps from remainder 1 give back remainder 1: so ten to the sixth power is 7 times 142857, plus 1, and 142857 times 7 is 999999. Starting from remainder r instead runs the same loop from another point, and gives the same six digits turned round. The same count shows those six digits are r times 142857: 142857 times 2 is 285714, times 3 is 428571, and on to times 6.</p>
+  <pre class="lines" data-k="ember" data-label="this page: six steps from remainder r">
+r \cdot 10^6 = 7 \cdot B + r @@ B: the six digits
+7 \cdot B = r \cdot 999999 @@ take r from both (4f10)
+= 7 \cdot (r \cdot 142857) @@ 
+\htmlClass{new}{B = r \cdot 142857} @@ cancel the 7 (4h11)
+  </pre>
+  <p data-pid="6274f8">Remainder-loop technique: <b>repeating a rule on remainders by n must repeat within n steps, since there are only n remainders; if the rule can be run backwards, each remainder having only one remainder before it, the run comes back to where it started, with no lead-in.</b> The rule “ten times, plus one” on remainders by 7 runs back, because 7 shares no prime with 10 (4j14). Its run from 0 makes the remainders of 1, 11, 111 and on, so it comes back to 0: 111111 is a multiple of 7. The same holds for every number that shares no prime with 10.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math10.4.1</span><span class="ph understand">understand</span>Why must the remainders of long division repeat, and why does a rule on remainders that can be run backwards come back to its start with no lead-in?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math105">
+  <h2 class="sthead"><span class="stno">4math105</span>Four Numbers on a Ring</h2>
+  <p data-pid="0046ce">Claire writes four numbers round a ring: 1, 5, 7, 13. Each round she replaces every number by the difference between it and the next one round the ring, the bigger less the smaller. After seven rounds all four are 0, and they stay 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: differences round a ring">
+(1, 5, 7, 13) \to (4, 2, 6, 12) @@ 
+\to (2, 4, 6, 8) \to (2, 2, 2, 6) @@ 
+\to (0, 0, 4, 4) \to (0, 4, 0, 4) @@ all even
+\htmlClass{new}{\to (4, 4, 4, 4) \to (0, 0, 0, 0)} @@ 
+  </pre>
+  <p data-pid="6857e0">Watch only even and odd (4j8). A difference is even when the two numbers are both even or both odd, and odd otherwise: it is the ⊕ of their evenness, writing 1 for odd. After two rounds each place holds the ⊕ of itself and the place two along, since the place between appears twice and cancels. After two more rounds each place holds the ⊕ of two places two along from each other, taken twice: 0. So after four rounds every number is even.</p>
+  <pre class="lines" data-k="ember" data-label="this page: evenness, a ring of four">
+\text{round 1: } p_1 \oplus p_2 @@ 
+\text{round 2: } p_1 \oplus p_3 @@ p₂ twice cancels
+\text{round 4: } (p_1 \oplus p_3) \oplus (p_3 \oplus p_1) @@ 
+\htmlClass{new}{= 0} @@ all even
+  </pre>
+  <p data-pid="cfa209">Ring technique: <b>on a ring whose size is a power of two, repeated differences make every number even within that many rounds; halving all of them halves the whole run, and the biggest number never grows, so every run reaches all zeros.</b> After four rounds all are even, after eight all are multiples of 4, and after four times k rounds all are multiples of 2 to the power k. None is bigger than the biggest at the start, so once 2 to the power k passes that, all are 0. The same doubling handles rings of 8, 16 and on. On a ring of three, the run from 0, 0, 1 loops forever instead.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math10.5.1</span><span class="ph understand">understand</span>Why does the game of differences on a ring whose size is a power of two make every number even, and how does that, with a measure that never grows, force the run to all zeros?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math106">
+  <h2 class="sthead"><span class="stno">4math106</span>Piles That Settle Into a Staircase</h2>
+  <p data-pid="59a5dd">Mike deals 6 cards into one pile. Each round he takes one card from every pile and puts the cards taken into a new pile. One pile of 6 becomes 5 and 1, then 4 and 2, then 3, 2 and 1, and 3, 2, 1 gives 3, 2, 1 again. With 4 cards instead, the run never settles: 3 and 1, then 2 and 2, then 2, 1 and 1, then back to 3 and 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one card from every pile, a new pile">
+6 \to 5, 1 \to 4, 2 \to 3, 2, 1 @@ then 3, 2, 1 stays
+4 \to 3, 1 \to 2, 2 \to 2, 1, 1 @@ 
+\htmlClass{new}{2, 1, 1 \to 3, 1} @@ a loop of three
+  </pre>
+  <p data-pid="90e8c6">From here on, a <i>staircase</i> of k piles is the piles k, k less one, and on down to 1. It holds 0 + 1 + ⋯ + k cards (4k8). A staircase is a fixed point: each pile loses one card, the smallest vanishes, and the k cards taken make a new biggest pile of k.</p>
+  <p data-pid="22455b">Staircase technique: <b>the piles of a fixed number of cards can be split in only finitely many ways, so repeating the rule must reach a fixed point or a loop; when the number of cards is a staircase count, the run always reaches the staircase and stays.</b> The first half is 4d’s repeating step on a finite set. The second half needs a longer count of how cards drift between rounds, which this page uses but does not give; the cellar names where it is proved.</p>
+  <p data-pid="40e823">Sowing games run the same kind of rule: in the many games where seeds are lifted from one pit and dropped one by one into the pits that follow, a player who always lifts from a pit chosen by a fixed rule runs through finitely many arrangements of the seeds, so the arrangements must repeat. Where the rule can be run backwards, the run returns to its start.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math10.6.1</span><span class="ph understand">understand</span>Why must repeating the rule on piles reach a fixed point or a loop, and what makes a staircase of piles a fixed point?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math107">
+  <h2 class="sthead"><span class="stno">4math107</span>A Sentence That Counts Itself</h2>
+  <p data-pid="33a2b0">Jean wants a true sentence of the form “this sentence has ___ letters”, with the blank a number written in words. The words other than the blank have 22 letters. She guesses twenty: then the sentence has 22 + 6 = 28 letters. She writes twenty-eight: 22 + 11 = 33. She writes thirty-three: 22 + 11 = 33 again. The count has stopped changing, so the sentence is true.</p>
+  <pre class="lines" data-k="ember" data-label="this page: guess, count, write the count">
+\text{twenty} \to 22 + 6 = 28 @@ 
+\text{twenty-eight} \to 22 + 11 = 33 @@ 
+\htmlClass{new}{\text{thirty-three} \to 22 + 11 = 33} @@ a fixed point
+  </pre>
+  <p data-pid="c51325">Self-count technique: <b>to make a sentence state its own counts truly, start from any guess, count the sentence, write the counts in, and repeat; a fixed point is a true sentence, and if the run falls into a loop instead, change a word and run again.</b> From other guesses the run reaches thirty-one, also true, so a self-counting sentence need not be unique. Sentences that count every letter of the alphabet have many counts that move together, and runs of that rule loop more often than they settle.</p>
+  <p data-pid="cbb4e0">From here on, a <i>full-alphabet sentence</i> uses every letter at least once. Checking one is a tally (4stat1): every letter’s count must be at least 1. The usual one has 35 letters; “sphinx of black quartz, judge my vow” has 29, only 3 more than the 26 the alphabet needs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math10.7.1</span><span class="ph understand">understand</span>How does repeating “count the sentence and write the count in” find a sentence that states its own counts truly, and what can be done when the run loops instead of settling?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math108">
+  <h2 class="sthead"><span class="stno">4math108</span>Two Runners Find the Loop</h2>
+  <p data-pid="4f5201">Terry runs the squares-of-digits rule from 2 and wants to know where the loop starts and how long it is, without writing down every number. He keeps two runners. The slow one takes one step of the rule each turn; the fast one takes two. After 8 turns both stand on 20.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from 2, slow and fast">
+\text{slow: } 2, 4, 16, 37, 58, 89, 145, 42, 20 @@ 8 steps
+\text{fast: 16 steps, also at } 20 @@ 
+\text{restart slow at } 2; \text{ both one step} @@ 
+\htmlClass{new}{\text{they meet at } 4 \text{ after } 1 \text{ step}} @@ the loop starts at 4
+  </pre>
+  <p data-pid="ccef7c">From here on, a run’s <i>lead-in</i> is the part before the loop. Once both runners are in the loop, the fast one gains one step on the slow one each turn, so the gap round the loop closes within one trip round: they meet. When they meet, the slow runner has taken some number of steps i and the fast one 2 · i, so the extra i steps are whole trips round the loop.</p>
+  <p data-pid="d8d81e">Two-runner technique: <b>run one pointer one step at a time and another two steps at a time; they meet inside the loop; then restart one pointer at the beginning and move both one step at a time, and they meet where the loop begins.</b> After a lead-in of length m, the restarted pointer is at the loop’s start, and the other has gone i + m steps, which is m past whole trips round the loop, so it stands at the same place (4j7). One more trip of a single pointer counts the loop’s length.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math10.8.1</span><span class="ph understand">understand</span>Why do a slow and a fast pointer always meet inside the loop of a repeated rule, and how does restarting one of them find where the loop begins?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math109">
+  <h2 class="sthead"><span class="stno">4math109</span>Moves to Watch Out For</h2>
+  <p data-pid="cd7ec5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the run is long, so it never repeats}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only finitely many states below the bound, so it must repeat (4math102)
+8730 \text{ written as } 873\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the rule keeps four digits, with 0s in front; dropping them changes the run (4math101)
+\text{answers grow, so the run must stop}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only a measure that falls each round forces a stop; growth gives no guarantee (4math103)
+\text{remainders by } n \text{ repeat after } 2n\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; there are only n remainders, so a repeat comes within n steps (4math104)
+\text{fast runner: three steps a turn}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; gaining two a turn, the fast runner can jump over the slow one on a loop of even length forever; gaining one a turn closes every gap (4math108)
+\text{one fixed point found, so it is the only one}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; other starts may reach other fixed points or loops; run the rule on every state that can occur (4math107)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math10.9.1</span><span class="ph understand">understand</span>Which move above claims a repeat must come later than the number of possible states allows, and why does the count of states rule it out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·math10.10.1</span><span class="tagq">do</span>Pick a digit rule of your own, find a bound above which it makes every number smaller, and use the bound to list every fixed point and loop it has.</div>
+  <div class="chq"><span class="chid">4·math10.10.2</span><span class="tagq">make</span>Make a sentence that states its own count of words, or of some letter, truly, by running the guess-and-count rule from a few starts, and say whether any start loops.</div>
+  <div class="chq"><span class="chid">4·math10.10.3</span><span class="tagq">converse</span>Every run on a finite set of states reaches a fixed point or a loop. Decide whether, conversely, every run that reaches a fixed point or a loop must stay inside a finite set, and give a rule that shows it.</div>
+  <div class="chq"><span class="chid">4·math10.10.4</span><span class="tagq">edge</span>Say what the rule of differences round a ring does when all the numbers start equal, and when the ring has three places, and check both against the ring technique.</div>
+  <div class="chq"><span class="chid">4·math10.10.5</span><span class="tagq">open</span>No one knows whether the reverse-and-add rule ever reaches a number that reads the same both ways from some starts. Say why the bound and falling-measure arguments of this page cannot settle it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04math.html">← 4·math · can you always leave your opponent a losing pile?</a><a href="r04math11.html">4·math11 · which doors are left open? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="36dda8">Arrange and take away is <b>Kaprekar’s routine</b>, and 6174 is <b>Kaprekar’s constant</b>. Numbers whose squares-of-digits run reaches 1 are <b>happy numbers</b>, the rest <b>unhappy</b>; a number equal to the sum of a fixed power of its digits is a <b>perfect digital invariant</b>, and one equal to the sum of its digits each raised to the number of digits is a <b>narcissistic number</b> or <b>Armstrong number</b>; one equal to the sum of its digits’ factorials is a <b>factorion</b>. Staying power is <b>multiplicative persistence</b>; reverse and add is the <b>196-algorithm</b>, a number that reads the same both ways is a <b>palindrome</b>, and a number that never reaches one is called a <b>Lychrel number</b>. The rule on remainders gives <b>repeating decimals</b>; 111111 is a <b>repunit</b>, and 142857 is a <b>cyclic number</b>. Differences round a ring make a <b>Ducci sequence</b>, the <b>four-numbers game</b>. One card from every pile is <b>Bulgarian solitaire</b>, the staircase counts are <b>triangular numbers</b>, and the splits of a number into piles are its <b>integer partitions</b>; sowing games are <b>mancala</b> games such as <b>Kalah</b>. A sentence that counts itself is a <b>self-enumerating</b> or <b>autogram</b> sentence; a full-alphabet sentence is a <b>pangram</b>. The two runners are <b>Floyd’s cycle-finding algorithm</b>, or the <b>tortoise and hare</b> algorithm, part of <b>cycle detection</b>; a run with a lead-in and a loop is called <b>rho-shaped</b>. Look-and-say is the <b>look-and-say sequence</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b6c9f3">D. R. Kaprekar found 6174 in 1949 and published it in the 1950s. Happy numbers were brought to wide notice by Reg Allenby, through his daughter, in the 1990s and by Richard Guy’s <i>Unsolved Problems in Number Theory</i>; G. H. Hardy called the narcissistic numbers mere curiosities in <i>A Mathematician’s Apology</i> (1940), and Dik Winter showed in 1985 that there are 88 in base ten. Neil Sloane defined multiplicative persistence in 1973. The 196 run was pushed past a million digits by John Walker from 1987, and the name Lychrel was coined by Wade VanLandingham. Enrico Ducci described the four-numbers game in the 1930s. Bulgarian solitaire was set out by Martin Gardner in <i>Scientific American</i> in 1983, and Jørgen Brandt proved the staircase result in 1982. Lee Sallows built self-enumerating pangrams with a machine in the 1980s, and Douglas Hofstadter wrote about them in <i>Scientific American</i>. Donald Knuth credits the two-runner method to Robert W. Floyd, in <i>The Art of Computer Programming</i> (1969); Richard Brent gave a faster variant in 1980.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

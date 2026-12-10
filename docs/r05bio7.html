@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·bio7 · How Do You Turn a Patient Into a Score?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05bio6.html">← 5·bio6 how do you count what you cannot see one by one?</a><a href="r05bio8.html">next: 5·bio8 how do you keep the books on a cell’s chemistry? →</a></p>
+  <div class="tags"><span class="tag bio">5·bio7 · biology</span></div>
+  <h1>How Do You Turn a Patient Into a Score?</h1>
+  <p data-pid="96c52c">How do you turn a patient into a score? A nurse at a bedside, a doctor reading a heart trace, a pathologist at a microscope and a teacher beside a reader all face the same job: many signs, a decision to make, and no time to argue. Clinics answer with scales. Each sign gets points by a fixed rule, the points are added, sometimes with weights, sometimes squared, and cut-offs on the total decide the class. This page adds points for a head injury and weights them for survival, scores an unborn baby by five checks, scores a stain by share and strength, adds two tumour patterns and bands a depth, squares the worst injuries and counts deficits, weights skin by area, wins weights in pairs, puts numbers on pain, scores a night of sleep, and scores a child reading aloud.</p>
+  <p class="gesture" data-pid="c9ef0f">Name each sign, its points and the rule that gives them. Add the points, multiplying each by its weight if it has one, and read the total against the cut-offs. Then ask why the scale adds where it adds, weights where it weights, and squares where it squares.</p>
+</header>
+
+<section class="class step" data-step="5bio71">
+  <h2 class="sthead"><span class="stno">5bio71</span>Points by Rule, Plain and Weighted</h2>
+  <p data-pid="30a367">Jean, a nurse, scores a patient brought in after a fall from a roof. She gives points for three signs: how the eyes open, 1 to 4; the best words, 1 to 5; the best movement, 1 to 6. His eyes open only to pain, 2; his words make no sense, 3; he reaches toward a pinch, 5.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the coma points">
+2 + 3 + 5 = 10 @@ eyes, words, movement
+\htmlClass{new}{9 \le 10 \le 12: \text{ moderate}} @@ 8 or less is severe, 13 or more mild
+  </pre>
+  <p data-pid="a5d8df">For his chance of survival, the trauma team codes three signs from 0 to 4 each: the coma total, the top blood pressure and the breaths a minute. A total of 10 codes as 3; a pressure of 80 codes as 3; 32 breaths a minute code as 3. The three are not equal, so each code is multiplied by a fixed weight before adding.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the weighted trauma score">
+0.9368 \cdot 3 = 2.8104 @@ coma total
+0.7326 \cdot 3 = 2.1978 @@ blood pressure
+0.2908 \cdot 3 = 0.8724 @@ breathing
+\htmlClass{new}{5.8806 \text{ of a possible } 7.8408} @@ the sum
+  </pre>
+  <p data-pid="478095">Point technique: <b>give each sign points from a short ordered scale by a written rule, add them, and read the total against fixed cut-offs; when the signs matter unequally, multiply each sign’s points by its weight before adding.</b> Children too young to speak get a version that scores crying and cooing instead of words, and quick stroke screens score three signs as present or absent. The weights were fitted to records of who survived, and turning the weighted sum into a chance of survival needs the curve of rung 30.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·bio7.1.1</span><span class="ph understand">understand</span>How does a point scale turn several signs into one total, and why do some scales multiply each sign by a weight before adding?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5bio72">
+  <h2 class="sthead"><span class="stno">5bio72</span>Five Checks, Nought or Two</h2>
+  <p data-pid="825411">Evita is near the end of her pregnancy, and her midwife checks the baby. A paper trace of the baby’s heartbeat runs for 20 minutes. From here on, a trace is <i>lively</i> if the rate rises at least 15 beats above its usual level, for at least 15 seconds, at least twice in 20 minutes. Evita’s shows three such rises.</p>
+  <p data-pid="3886e3">An ultrasound then looks for four more things in half an hour: breathing movements, body movements, a limb that bends and straightens, and enough fluid round the baby. Each of the five checks scores 2 if met and 0 if not.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five checks">
+2 + 0 + 2 + 2 + 2 = 8 @@ trace, breathing, movement, tone, fluid
+\htmlClass{new}{8 \text{ of } 10} @@ 8 or 10 is reassuring
+  </pre>
+  <p data-pid="0419ad">For the fluid, the midwife measures the deepest clear pocket in each quarter of the womb and adds the four: 4 + 5 + 3 + 6 = 18 cm, inside the usual range of 5 to 24. On a trace taken during labour she also reads where each dip in the heart rate falls against the contraction: a dip that comes after the contraction’s peak is the one to watch.</p>
+  <p data-pid="919378">Check technique: <b>turn each sign into met or not met by a rule with a threshold, a count and a time window, give the same points to every check, and add; the total, not any single check, is read against the cut-offs.</b> Scoring 0 or 2 rather than 0 or 1 lets the total sit on the same 10-point scale as an older score for newborns.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·bio7.2.1</span><span class="ph understand">understand</span>How does a rule with a threshold, a count and a time window turn a trace into met or not met, and why are all the checks given equal points?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5bio73">
+  <h2 class="sthead"><span class="stno">5bio73</span>How Many and How Strong</h2>
+  <p data-pid="a80ef7">Claire, a pathologist, stains a slice of a breast tumour to see whether its cells carry a hormone receiver. One antibody sticks to the receiver; a second, carrying an enzyme that makes a brown colour, sticks to the first. Brown cells carry the receiver, and darker brown carries more.</p>
+  <p data-pid="ccf35c">She scores two things. The share of cells stained gets 0 to 5: none, under 1%, 1 to 10%, 10 to a third, a third to two thirds, over two thirds. The strength of the typical stain gets 0 to 3: none, weak, moderate, strong. She sees 60% stained, moderately.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two scores added">
+4 + 2 = 6 @@ share score, strength score
+\htmlClass{new}{6 \ge 3: \text{ positive}} @@ the total runs 0 to 8
+  </pre>
+  <p data-pid="cc3874">A finer score multiplies each strength by the percent of cells stained at that strength and adds. Claire’s slice has 20% strong, 30% moderate and 10% weak.</p>
+<div class="eqline c6" data-tex="3 \cdot 20 + 2 \cdot 30 + 1 \cdot 10 = 130 \text{ of } 300"></div>
+  <p data-pid="b45849">Stain technique: <b>score a stain by how many cells take it and how strongly, either by adding a share score to a strength score, or by multiplying each strength by the percent of cells at that strength and adding.</b> Under the electron microscope the second antibody can carry tiny gold beads instead of colour, and the beads counted over a measured patch of the picture give a count for each unit of area.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·bio7.3.1</span><span class="ph understand">understand</span>What two things does a stain score measure, and how do the added score and the multiplied score differ?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5bio74">
+  <h2 class="sthead"><span class="stno">5bio74</span>Two Patterns Added, One Depth Banded</h2>
+  <p data-pid="7e6685">Randy’s prostate biopsy is graded by the patterns its glands make under the microscope, from 1 for nearly normal to 5 for no glands left. The commonest pattern in his sample is 3 and the next commonest 4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two patterns">
+3 + 4 = 7 @@ commonest first
+4 + 3 = 7 @@ the same total, a worse outlook
+\htmlClass{new}{\text{report } 3 + 4, \text{ not just } 7} @@ the order carries meaning
+  </pre>
+  <p data-pid="9e6bca">A skin tumour is judged by depth instead. The pathologist measures, with a scale in the eyepiece, from the top of the skin’s living layer to the deepest tumour cell, and sorts the depth into bands: up to 1 mm, over 1 to 2, over 2 to 4, over 4. A depth of 1.6 mm falls in the second band.</p>
+  <p data-pid="ac909b">Grade technique: <b>where one look cannot sum up a sample, add the grades of its two commonest patterns, keeping the order they came in; where one measure can, sort it into bands with fixed cut points and report the band.</b> The cut points were placed where survival in past records changed most. How to choose them well is a question for rung 30.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·bio7.4.1</span><span class="ph understand">understand</span>Why is a pattern score reported as two grades in order and not only as their sum, and what does sorting a depth into bands gain and lose?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5bio75">
+  <h2 class="sthead"><span class="stno">5bio75</span>Squares for the Worst, a Share for the Many</h2>
+  <p data-pid="a4ce34">Terry, an older man, comes in after a fall at home. Each injury gets a grade from 1, minor, to 6, beyond saving, and the body is split into six regions. His worst injuries are a 4 to the head, a 3 to the chest and a 3 to a leg; a 2 to an arm is left out, because only the worst injury in each of the three worst regions counts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: squaring the worst three">
+4^2 + 3^2 + 3^2 = 16 + 9 + 9 @@ each grade squared (5f5)
+\htmlClass{new}{= 34} @@ above 15 counts as major
+5^2 = 25 \;>\; 3^2 + 3^2 + 2^2 = 22 @@ one bad injury outranks three middling ones
+  </pre>
+  <p data-pid="690018">Squaring makes the score climb faster than the grades, as the risk of dying does: a 5 is far worse than a 3 and a 2 together. A 6 anywhere sets the score to its top, 75, which is three 5s squared.</p>
+  <p data-pid="affa10">The team also checks Terry for wear across his whole body: a list of 40 health problems, from poor sight to slow walking. He has 12. The score is the share present.</p>
+<div class="eqline c6" data-tex="12 \div 40 = 0.3 \quad \text{over } 0.25 \text{ counts as frail}"></div>
+  <p data-pid="69895c">Square-and-share technique: <b>a score that must climb steeply with the worst harm squares the worst grades before adding them; a score that must reflect wear spread across many systems takes the share of the checked problems that are present.</b> The share can be compared across lists of different lengths, since it divides by the number checked.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·bio7.5.1</span><span class="ph understand">understand</span>Why does an injury score square the worst grades before adding them, and why does a wear score divide by the number of problems checked?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5bio76">
+  <h2 class="sthead"><span class="stno">5bio76</span>Weighting by Skin Area</h2>
+  <p data-pid="841861">Mike has a skin disease that makes red, thick, scaly patches. His doctor splits the body into four regions: head, arms, trunk and legs, covering about a tenth, a fifth, three tenths and two fifths of the skin. In each region she grades redness, thickness and scaling 0 to 4 and adds them, and gives an area score 0 to 6 for how much of the region is affected.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>region</th><th>weight</th><th>signs</th><th>area score</th><th>product</th></tr>
+    <tr><th>head</th><td>0.1</td><td>4</td><td>2</td><td>0.8</td></tr>
+    <tr><th>arms</th><td>0.2</td><td>6</td><td>3</td><td>3.6</td></tr>
+    <tr><th>trunk</th><td>0.3</td><td>3</td><td>1</td><td>0.9</td></tr>
+    <tr><th>legs</th><td>0.4</td><td>7</td><td>4</td><td>11.2</td></tr>
+  </table></div>
+<div class="eqline c6" data-tex="0.8 + 3.6 + 0.9 + 11.2 = 16.5 \text{ of } 72"></div>
+  <p data-pid="6641ce">Area technique: <b>score each region by its signs times how much of it is affected, multiply by the region’s share of the whole body, and add; the shares add to one, so the total is 5stat6’s weighted mean of the regions.</b> A patch on the legs counts four times one of the same size and grade on the head, because the legs carry four times the skin.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·bio7.6.1</span><span class="ph understand">understand</span>Why is each region’s score multiplied by its share of the body before adding, and what do those shares add to?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5bio77">
+  <h2 class="sthead"><span class="stno">5bio77</span>Weights Won in Pairs</h2>
+  <p data-pid="9b9f0a">Sarah has finished a long night landing a plane in a simulator. She rates six kinds of load from 0 to 100: how hard she had to think, the physical work, the time pressure, how well she did (high is worse), the effort and the frustration. Her ratings: 70, 20, 60, 40, 65, 30.</p>
+  <p data-pid="65fe80">Then she is shown every pair of the six and picks the one that weighed on her more. By 4k12’s choosing table there are 15 pairs. A load’s weight is the number of pairs it won, so the weights add to 15.</p>
+  <pre class="lines" data-k="ember" data-label="this page: wins times ratings">
+\binom{6}{2} = 15 \text{ pairs} @@ choosing 2 of 6 (4k12)
+\text{wins: } 5, 0, 4, 2, 3, 1 @@ thinking first, physical last
+350 + 0 + 240 + 80 + 195 + 30 = 895 @@ each rating times its wins
+\htmlClass{new}{895 \div 15 \approx 59.7} @@ the weighted load (5h9)
+  </pre>
+  <p data-pid="1fdf40">Pair technique: <b>to weight several ratings by how much each mattered to the person, ask them to choose within every pair, give each rating the number of pairs it won, and divide the sum of ratings times wins by the number of pairs.</b> Each win count over the pairs is a weight, and the weights add to one. A shorter version skips the pairs and takes the plain mean.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·bio7.7.1</span><span class="ph understand">understand</span>How do choices within every pair become weights, and why does the weighted total divide by the number of pairs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5bio78">
+  <h2 class="sthead"><span class="stno">5bio78</span>Putting a Number on Pain</h2>
+  <p data-pid="1dd07c">Joy volunteers in a pain lab. First she marks her knee pain on a line 100 mm long, with no pain at one end and the worst she can imagine at the other. The tester measures from the no-pain end: 62 mm, a score of 62.</p>
+  <p data-pid="d2c010">Next she holds her hand in ice water until she must take it out, while the tester times her; anyone still in at 3 minutes is stopped. A time cut off that way says only “at least 3 minutes”, not how long she would have lasted. She does it twice, once saying a neutral word over and over and once swearing, so her two times are compared with each other rather than with someone else’s.</p>
+  <p data-pid="4bc82a">Last, she tastes a pepper extract diluted in sugar water, more and more, until she can no longer taste the heat. The dilution at which tasters lose it is the extract’s heat score: twice the dilution, twice the score.</p>
+  <p data-pid="e67425">Pain technique: <b>since only the person feels pain, measure it by what the person reports or does under fixed conditions: a mark on a line measured in millimetres, a time to withdraw with a cut-off, a comparison of the same person under two conditions, or the dilution at which a sensation disappears.</b> Children use rows of faces scored by twos, and nurses score babies by five behaviours, 0 to 2 each. Treatment climbs a three-step ladder from mild to strong painkillers as the scores stay high. Handling cut-off times and paired comparisons properly waits for rung 30.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·bio7.8.1</span><span class="ph understand">understand</span>Why are pain scores built from reports or actions under fixed conditions, and what does a time stopped at a cut-off fail to tell you?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5bio79">
+  <h2 class="sthead"><span class="stno">5bio79</span>Thirty Seconds at a Time</h2>
+  <p data-pid="250d05">Mike spends a night in a sleep lab, wired to record his brain waves, eyes, muscles and breathing. The 8 hours in bed are cut into pieces of 30 seconds, and each piece is given one stage by rules about its waves: awake, light sleep, deeper sleep with its own brief wave bursts, deep slow-wave sleep, or dreaming sleep with quick eye movements.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one night">
+8 \cdot 60 \cdot 2 = 960 \text{ pieces} @@ two to a minute
+816 \text{ asleep} \to 408\text{ min} = 6.8\text{ h} @@ 
+816 \div 960 = 85\% @@ asleep over in bed
+102 \div 6.8 = 15 \text{ an hour} @@ breathing stops of 10 s or more
+\htmlClass{new}{15 \text{ an hour: moderate}} @@ under 5 normal, 30 or more severe
+  </pre>
+  <p data-pid="72fa72">Sleep technique: <b>cut the record into equal pieces, give each piece one stage by fixed rules, and count: the share of time in bed spent asleep, and events divided by hours asleep, not hours in bed, for a rate that can be read against cut-offs.</b> In the morning a reaction test counts responses slower than half a second. Drawing the stages as a staircase over the night waits for graphs at rung 18.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·bio7.9.1</span><span class="ph understand">understand</span>Why is a night cut into equal pieces before it is staged, and why is a rate of events divided by hours asleep rather than hours in bed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5bio710">
+  <h2 class="sthead"><span class="stno">5bio710</span>Scoring a Child Reading Aloud</h2>
+  <p data-pid="4bc6bf">Jean, a teacher, listens to a child read a passage of 120 words aloud and ticks each word as it is read. She marks 8 errors that stayed, and 4 more that the child fixed without help.</p>
+  <pre class="lines" data-k="ember" data-label="this page: accuracy and self-correction">
+(120 - 8) \div 120 \approx 93\% @@ words read right
+90\% \text{ to } 94\%: \text{ learning level} @@ 95% up is easy; under 90 too hard
+(8 + 4) \div 4 = 3 @@ errors and fixes over fixes
+\htmlClass{new}{\text{one fix in every } 3} @@ a good sign
+  </pre>
+  <p data-pid="6e67f3">Then she sorts each error by what drove it: did the wrong word still make sense, did it still fit the grammar, did it look like the printed word? An error can fit more than one, so she tallies the three questions separately.</p>
+  <p data-pid="6d79fc">Reading technique: <b>tick every word, report the share read right against fixed bands for easy, learning and too hard, report errors and fixes over fixes as the self-correction ratio, and tally each error by whether meaning, grammar or the letters led it.</b> The tally tells the teacher which kind of clue the child leans on and which it ignores.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·bio7.10.1</span><span class="ph understand">understand</span>What do the accuracy share and the self-correction ratio of a reading record measure, and what does sorting errors by their cause add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5bio711">
+  <h2 class="sthead"><span class="stno">5bio711</span>Moves to Watch Out For</h2>
+  <p data-pid="7611dd">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{trauma score: add the three codes}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the codes are weighted before adding, the coma total most and breathing least (5bio71)
+3 + 4 \text{ and } 4 + 3 \text{ are one grade}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the totals match but the commonest pattern differs, and so does the outlook (5bio74)
+\text{square the worst injury in every region}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the worst three regions count (5bio75)
+\text{add the regions without weights}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each region counts by its share of the skin (5bio76)
+\text{take the plain mean of the six loads}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a known shortcut, but it drops what the pairs say about which load mattered (5bio77)
+\text{events} \div \text{hours in bed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; events happen only in sleep: divide by hours asleep (5bio79)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·bio7.11.1</span><span class="ph understand">understand</span>Which move above adds every region of the body as if each counted the same, and what should each region be multiplied by first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·bio7.12.1</span><span class="tagq">do</span>Choose a point scale for some everyday judgement, with a few signs, points for each and cut-offs on the total, and score two cases with it.</div>
+  <div class="chq"><span class="chid">5·bio7.12.2</span><span class="tagq">make</span>Make up a score that squares its grades and one that adds them plainly for the same signs, and find two cases that the two scores put in opposite order.</div>
+  <div class="chq"><span class="chid">5·bio7.12.3</span><span class="tagq">converse</span>A high total on a point scale goes with a worse outlook. Decide whether a worse outlook must give a high total, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">5·bio7.12.4</span><span class="tagq">edge</span>A sign on a weighted scale cannot be measured for one patient. Say what each way of filling the gap would do to the total, and which you would choose.</div>
+  <div class="chq"><span class="chid">5·bio7.12.5</span><span class="tagq">open</span>Pain is felt only by the person, and no one agrees that any single number captures it. Say what you would ask of a pain score before trusting it to guide treatment.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05bio6.html">← 5·bio6 · how do you count what you cannot see one by one?</a><a href="r05bio8.html">5·bio8 · how do you keep the books on a cell’s chemistry? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0d4a26">The coma points are the <b>Glasgow Coma Scale</b>, with a <b>Paediatric Glasgow Coma Scale</b> and, for young children with malaria, the <b>Blantyre coma scale</b>; the weighted trauma score is the <b>Revised Trauma Score</b>; quick stroke screens include the <b>Cincinnati Prehospital Stroke Scale</b> and the <b>Los Angeles Prehospital Stroke Screen</b>. Other ordered scales are the <b>Ballard maturational assessment</b> of newborns, <b>Sarnat staging</b> and the <b>Modified Ashworth scale</b> of muscle stiffness. The heart trace is <b>cardiotocography</b>; a lively trace makes a <b>reactive nonstress test</b>, beside the <b>contraction stress test</b>, <b>vibroacoustic stimulation</b>, the <b>fetal scalp stimulation test</b> and the <b>fetal movement count</b>; the five checks are the <b>biophysical profile</b>, the four pockets the <b>amniotic fluid index</b>, and a dip after the peak a <b>late deceleration</b>. Staining with antibodies is <b>immunohistochemistry</b>, with a <b>primary</b> and <b>secondary antibody</b>; the added score is the <b>Allred score</b>, the multiplied one the <b>H-score</b>, the hormone test the <b>estrogen receptor test</b>, the gold beads <b>immunogold labelling</b>, and common markers include <b>cytokeratin 5/6</b> and <b>AE1/AE3</b>. The pattern sum is the <b>Gleason score</b>, now also reported in <b>grade groups</b>; the depth is <b>Breslow’s depth</b> and the layer reached <b>Clark’s level</b>; cells are also judged by the <b>nuclear-cytoplasmic ratio</b>, and slicing a sample in parallel slabs is <b>bread loafing</b>. Squaring the worst three is the <b>Injury Severity Score</b>, built on the <b>Abbreviated Injury Scale</b>; the share of problems is a <b>frailty index</b>; the skin score is the <b>Psoriasis Area and Severity Index</b>, with cousins <b>EASI</b> and <b>SCORAD</b> for eczema. Other weighted sums are the <b>Holmes and Rahe Stress Scale</b> and the <b>potential renal acid load</b> of a diet. The paired weights are the <b>NASA Task Load Index</b> (NASA-TLX), and the plain mean the Raw TLX; the <b>Cognitive Failures Questionnaire</b> is a cousin. The line is a <b>visual analogue scale</b>, the faces the <b>Wong-Baker FACES scale</b>, the five behaviours the <b>FLACC scale</b>, the ice water the <b>cold pressor test</b> (with the <b>tail flick test</b> in animals), the first pain felt the <b>pain threshold</b> and the most borne the <b>pain tolerance</b>; the swearing result is the <b>hypoalgesic effect of swearing</b>, one pain dulling another <b>diffuse noxious inhibitory control</b>, the ladder the <b>WHO analgesic ladder</b>, and the heat score the <b>Scoville scale</b>. The sleep study is <b>polysomnography</b>, the pieces <b>epochs</b>, the stages N1, N2 (with <b>sleep spindles</b> and <b>K-complexes</b>), N3 or <b>slow-wave sleep</b>, and <b>REM sleep</b>; the staircase is a <b>hypnogram</b>, the share asleep <b>sleep efficiency</b>, the rate of breathing stops the <b>apnea-hypopnea index</b> for <b>sleep apnea</b>, with <b>upper airway resistance</b>, <b>microarousals</b> and the <b>cyclic alternating pattern</b> scored too, and the reaction test the <b>psychomotor vigilance task</b>. The reading record is a <b>running record</b>, the sorting of errors <b>miscue analysis</b> by meaning, structure and visual cues, and boxes for the sounds of a word are <b>Elkonin boxes</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9b37cf">Graham Teasdale and Bryan Jennett published the coma scale in 1974, and Howard Champion and colleagues the Revised Trauma Score in 1989. Susan Baker and colleagues set out the Injury Severity Score in 1974. Donald Gleason described his grading in 1966, Alexander Breslow his depth in 1970, and Wallace Clark his levels in 1969. Frank Manning and colleagues described the biophysical profile in 1980. Thomas Fredriksson and Ulf Pettersson published the skin score in 1978. Sandra Hart and Lowell Staveland published the task load index in 1988. Kenneth Rockwood and Arnold Mitnitski built the frailty index around 2001. Wilbur Scoville devised his heat test in 1912. Donna Wong and Connie Baker made the faces scale in 1983, and the World Health Organization published its ladder in 1986. Richard Stephens and colleagues reported the swearing result in 2009. Allan Rechtschaffen and Anthony Kales wrote the sleep staging manual in 1968. Marie Clay developed the running record in New Zealand, Kenneth Goodman miscue analysis in the 1960s, and Daniil Elkonin his boxes.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

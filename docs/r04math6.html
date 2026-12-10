@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·math6 · How Many Ways Can Sweets Be Shared Out?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04math4.html">← 4·math4 how do you solve a puzzle you have never seen?</a><a href="r04math7.html">next: 4·math7 what can counting squares tell a chess player? →</a></p>
+  <div class="tags"><span class="tag math">4·math6 · mathematics</span></div>
+  <h1>How Many Ways Can Sweets Be Shared Out?</h1>
+  <p data-pid="d37995">How many ways can sweets be shared out? Seven toffees, all alike, go to three children, and some child may get none. Listing the shares by hand is slow and easy to get wrong. This page turns that question, and others like it, into a picture whose parts can be chosen: bars laid between sweets, corners of a street grid, a seat held fixed at a round table, marks on a ruler. Then 4k’s two rules count the picture: separate piles add (4k5), and choices in stages multiply (4k6). The same habit counts coins that make an amount, players who must all meet once, tunes built by dice, and the phone numbers a country can hand out.</p>
+  <p class="gesture" data-pid="791675">Draw the thing being counted so that each one is a list of choices, and check that every thing gives one list and every list gives one thing. Then ask of each choice: is it one pile or else another (add), or a choice made and then another (multiply)? Where turning or reordering changes nothing, fix one part first and count the rest.</p>
+</header>
+
+<section class="class step" data-step="4math61">
+  <h2 class="sthead"><span class="stno">4math61</span>Bars Between the Sweets</h2>
+  <p data-pid="cfac7d">Joy has seven toffees, all alike, to share among Evita, Sarah and Claire, and a child may get none. She lays the toffees in a row and puts two bars among them. The toffees before the first bar go to Evita, those between the bars to Sarah, and those after the second bar to Claire. Every sharing gives one such row, and every row gives one sharing. A row has nine places, and choosing which two hold the bars fixes it, so 4k13’s choosing-counts-parts counts the rows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: seven toffees, three children">
+\star\star \mid \star\star\star\star \mid \star @@ Evita 2, Sarah 4, Claire 1
+\mid \star\star\star\star\star\star\star \mid @@ Evita 0, Sarah 7, Claire 0
+\htmlClass{new}{\tbinom{9}{2} = 36} @@ two bar places out of nine (4k13)
+  </pre>
+  <p data-pid="00a430">From here on, a <i>bar row</i> is a row of stars, one for each thing, with bars between the boxes, one bar fewer than there are boxes. Bar-row technique: <b>n things that are all alike, shared among boxes that need b bars, with any box allowed to be empty, can be shared in as many ways as there are bar rows: choose the b places of the bars among the n + b places.</b></p>
+<div class="eqline c6" data-tex="\text{shares} = \tbinom{n + b}{b}"></div>
+  <p data-pid="4d6c16">If every child must get at least one, Joy hands one toffee to each first and shares the four left: four stars and two bars, so six choose two, 15 ways. The same row counts choosing with repeats. Three scoops from four flavours of ice cream, the order of the scoops not mattering, is three stars with three bars between the flavours: six choose three, 20 ways.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math6.1.1</span><span class="ph understand">understand</span>Why does every way of sharing alike things among boxes match exactly one bar row, and how does the count change when every box must get at least one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math62">
+  <h2 class="sthead"><span class="stno">4math62</span>One Table for Every Sharing</h2>
+  <p data-pid="0cd624">Randy sorts three parcels into four lockers at work. Before he can count, he must answer three questions. Are the parcels told apart, by labels, or all alike? Are the lockers told apart, by numbers, or all alike? And may a locker hold any number of parcels, at most one, or at least one?</p>
+  <p data-pid="00c99f">With labels on both, a sorting is a function from parcels to lockers, so 4k9 gives four to the three, 64 sortings. With at most one parcel a locker, the first parcel has four lockers, the next three, the last two: 4 · 3 · 2 = 24 by stages (4k6). With alike parcels, the bar row gives six choose three, 20, and at most one a locker leaves only the choice of which three lockers are used: four choose three, 4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three parcels, four lockers">
+4^3 = 64 @@ labelled parcels, any locker (4k9)
+4 \cdot 3 \cdot 2 = 24 @@ labelled, at most one a locker (4k6)
+\tbinom{6}{3} = 20,\ \ \tbinom{4}{3} = 4 @@ alike parcels: any; at most one
+  </pre>
+  <p data-pid="a8b1cf">Twelve-cell technique: <b>a count of things placed in boxes is fixed by three answers: whether the things are told apart, whether the boxes are told apart, and whether a box may hold any number, at most one, or at least one; the answers pick one cell of a table of twelve, and each cell has its own rule.</b></p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>things, boxes</th><th>any number</th><th>at most one</th><th>at least one</th></tr>
+    <tr><th>apart, apart</th><td>k to the n (4k9)</td><td>n factors down from k (4k6)</td><td>add-back, rung 42</td></tr>
+    <tr><th>alike, apart</th><td>bar row</td><td>choose n of the k boxes</td><td>one each, then bar row</td></tr>
+    <tr><th>apart, alike</th><td>split into groups</td><td>1 or 0</td><td>split into k groups</td></tr>
+    <tr><th>alike, alike</th><td>split the count</td><td>1 or 0</td><td>split into k parts</td></tr>
+  </table></div>
+  <p data-pid="27927d">Here n is the count of things and k the count of boxes. When the boxes are alike, only the groups matter, and small cases are counted by listing; three alike parcels in alike lockers split as 3, as 2 and 1, or as 1, 1 and 1. The tables for those cells, and the count with every labelled box used, come at rung 42 with add-back counting (42i2).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math6.2.1</span><span class="ph understand">understand</span>Which three questions must be answered before a count of things in boxes can start, and why does each answer change the rule?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math63">
+  <h2 class="sthead"><span class="stno">4math63</span>Corners of a Street Grid</h2>
+  <p data-pid="c4c5ff">Randy walks from home to the library, four blocks east and three blocks north, each block either east or north. At each corner he writes how many routes reach it. Along the bottom edge and the left edge there is one route to each corner. Any other corner is reached last from the corner west of it or the corner south of it, never both, so its count is the sum of theirs (4k5).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>east 0</th><th>east 1</th><th>east 2</th><th>east 3</th><th>east 4</th></tr>
+    <tr><th>north 3</th><td>1</td><td>4</td><td>10</td><td>20</td><td>35</td></tr>
+    <tr><th>north 2</th><td>1</td><td>3</td><td>6</td><td>10</td><td>15</td></tr>
+    <tr><th>north 1</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+    <tr><th>north 0</th><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+  </table></div>
+  <p data-pid="71562e">Read along the slanting lines and the numbers are 4k12’s choosing table, with its row step. Grid technique: <b>the routes to a corner of a street grid, moving only east and north, are the routes to the corner west of it plus the routes to the corner south of it; a corner a blocks east and b blocks north has a + b choose b routes, one for each choice of which b of the a + b blocks go north.</b></p>
+<div class="eqline c6" data-tex="\text{routes} = \tbinom{4 + 3}{3} = 35"></div>
+  <p data-pid="86c964">Sort the routes to a corner by where they take their last block north: after it, they run east only. So the count at a corner is the sum of the counts along the row just below it, from the left edge up to the corner’s own column. With one row below, that is 4k8’s sum 1 + 2 + ⋯, and in general a sum down a slanting line of the choosing table is the entry just past its end.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the last block north">
+1 + 2 + 3 + 4 = 10 @@ row north 1, east 0 to 3
+\htmlClass{new}{\textstyle\sum_{i \le a} \tbinom{i + b}{b} = \tbinom{a + b + 1}{b + 1}} @@ routes to (a east, b + 1 north)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math6.3.1</span><span class="ph understand">understand</span>Why is the number of routes to a corner the sum of the routes to two neighbouring corners, and how does sorting routes by their last step north give a sum along a line of the choosing table?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math64">
+  <h2 class="sthead"><span class="stno">4math64</span>Coins Added One Kind at a Time</h2>
+  <p data-pid="a2e122">Jean wants to know how many ways she can make 10 pence from 1p, 2p and 5p coins, as many of each as she likes. Order does not count: 5 then 5 is one way. She builds a table of amounts from 0 to 10. With 1p coins only, each amount has one way. Then she lets in the 2p coin, then the 5p coin.</p>
+  <p data-pid="7b07df">A way to make an amount either uses none of the newest coin, or uses at least one. The first kind are the ways from the row above. For the second, set one coin of the newest kind aside: what is left is a way to make the amount less that coin, with every kind still allowed, and this matches the two piles one to one. The piles add (4k5).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>amount</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+    <tr><th>1p only</th><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+    <tr><th>and 2p</th><td>1</td><td>1</td><td>2</td><td>2</td><td>3</td><td>3</td><td>4</td><td>4</td><td>5</td><td>5</td><td>6</td></tr>
+    <tr><th>and 5p</th><td>1</td><td>1</td><td>2</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>10</td></tr>
+  </table></div>
+  <p data-pid="f8aa07">Coin-table technique: <b>the ways to make an amount from a list of coin kinds are the ways without the newest kind plus the ways to make the amount less one newest coin, still using every kind; fill a table one coin kind at a time, each amount from smaller amounts.</b> Each entry needs only entries for smaller amounts or the row above, so 4h12’s strong induction fills the whole table.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the last entry">
+6 + 4 = 10 @@ 10 without 5p, plus 5 with every kind
+\text{a pound, seven coin kinds: } 4563 @@ the same table, a bigger sheet
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math6.4.1</span><span class="ph understand">understand</span>How does a table filled one coin kind at a time count the ways to make an amount, and why does setting one coin aside match the ways that use that coin?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math65">
+  <h2 class="sthead"><span class="stno">4math65</span>Seats Round a Table</h2>
+  <p data-pid="650b34">Mike seats five friends at a round table. Two seatings count as the same when everyone has moved one seat round together, since each person keeps the same neighbour on each side. So Mike fixes Joy’s seat first. Then the other four fill the remaining seats in a row going round from her: 4! = 24 seatings (4k11).</p>
+  <pre class="lines" data-k="ember" data-label="this page: five round a table">
+5! = 120 @@ seatings in a row
+120 = 5 \cdot 24 @@ each round seating, five turns
+\htmlClass{new}{4! = 24} @@ Joy fixed, four arranged
+  </pre>
+  <p data-pid="375682">Round-table technique: <b>to count seatings round a table where turning everyone together changes nothing, fix one person’s seat and arrange the rest in a row; n people give the arrangements of one fewer.</b> Each round seating is n rows of a straight seating, one for each turn, so 4h11’s cancelling a product gives the same count.</p>
+  <p data-pid="d4744e">Now three couples, Joy with Randy, Evita with Mike and Sarah with Terry, sit so that women and men take turns round the table and nobody sits beside their own partner. Fix Joy, and put Evita and Sarah in the other women’s seats, in one of two orders. The men’s seats are then forced, one by one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three couples, Evita then Sarah">
+\text{Randy: not beside Joy} @@ only the seat between Evita and Sarah
+\text{Mike: not beside Evita} @@ only the seat between Sarah and Joy
+\text{Terry: the last seat} @@ between Joy and Evita: allowed
+\htmlClass{new}{2 \cdot 1 = 2 \text{ seatings}} @@ two orders of women, one each
+  </pre>
+  <p data-pid="ecb3ad">Four couples give 12 seatings this way. For more couples the forcing stops and the count needs adding back what was crossed out twice; rung 42 carries it (42i2).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math6.5.1</span><span class="ph understand">understand</span>Why does fixing one person’s seat count round-table seatings correctly, and how far can forced choices carry a count of seatings with couples kept apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math66">
+  <h2 class="sthead"><span class="stno">4math66</span>Fix One, Turn the Rest</h2>
+  <p data-pid="cff304">Terry runs a table-tennis club of six: Joy, Evita, Sarah, Claire, Randy and Jean. She wants five evenings of three games, with every pair playing exactly once. She keeps Joy fixed and stands the other five round a circle at places 0 to 4. Each evening Joy plays the one at the top of the circle and the rest play straight across. Next evening the circle turns one place.</p>
+  <pre class="lines" data-k="ember" data-label="this page: places 0 to 4, Joy fixed">
+\text{evening 0: Joy, 0;\ \ 1, 4;\ \ 2, 3} @@ sums 5 and 5: remainder 0
+\text{evening 1: Joy, 1;\ \ 0, 2;\ \ 3, 4} @@ sums 2 and 7: remainder 2
+\text{evening 2: Joy, 2;\ \ 1, 3;\ \ 0, 4} @@ sums 4 and 4: remainder 4
+  </pre>
+  <p data-pid="8f48ac">Circle technique: <b>for an even number of players, fix one and stand the rest round a circle; each round the fixed player meets the one at the top and the others meet straight across; turn the circle one place a round, and one round fewer than there are players meets every pair exactly once.</b> For an odd number, add an empty place: whoever meets it rests.</p>
+  <p data-pid="8b4c8f">Why every pair meets once: on evening r, two players across from each other have places whose sum leaves the same remainder by 5 as twice r (4j7), and Joy meets the player whose place, doubled, does. Twice 0, 1, 2, 3 and 4 leave remainders 0, 2, 4, 1 and 3, each once, so each pair has exactly one evening.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting the games">
+\tbinom{6}{2} = 15 = 5 \cdot 3 @@ pairs; evenings times games
+\tbinom{15}{2} = 105 = 7 \cdot 5 \cdot 3 @@ fifteen in threes: seven days
+  </pre>
+  <p data-pid="b12cd8">The second line is a harder plan: fifteen pupils walk out in five rows of three each day, and no two may share a row twice. Each pupil meets two others a day and has fourteen to meet, so seven days is the least. Such a plan exists; finding it takes more than a turning circle.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math6.6.1</span><span class="ph understand">understand</span>How does fixing one player and turning a circle make every pair meet exactly once, and what does counting pairs say about the fewest rounds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math67">
+  <h2 class="sthead"><span class="stno">4math67</span>A Ruler With Few Marks</h2>
+  <p data-pid="07cf55">Claire marks a strip of wood six units long at 0, 1, 4 and 6 only. Every distance between two marks is different, and together they are every length from 1 to 6, so this short strip measures six lengths with four marks.</p>
+  <pre class="lines" data-k="ember" data-label="this page: marks 0, 1, 4, 6">
+\text{from } 0 \text{ to } 1,\ 4,\ 6:\ \ 1,\ 4,\ 6 @@ pairs with 0
+1 \text{ to } 4,\ 6:\ \ 3,\ 5;\ \ 4 \text{ to } 6:\ \ 2 @@ the other pairs
+\htmlClass{new}{\tbinom{4}{2} = 6 \text{ distances, all different}} @@ one for each pair (4k13)
+  </pre>
+  <p data-pid="24f6f6">Ruler technique: <b>a ruler with k marks has k choose 2 pairs of marks, so it shows at most that many different distances; to make every distance different, list the distance of each pair and check that none repeats; to measure every length up to its own length, the pairs must number at least that length.</b></p>
+  <p data-pid="740511">Five marks give ten pairs, but no ruler of length 10 has all ten distances different; a search of the cases shows the shortest is 0, 1, 4, 9, 11, with no 6 among its distances. If repeats are allowed and every length must be measured, five marks reach length 9: 0, 1, 4, 7, 9 measures each length from 1 to 9.</p>
+  <pre class="lines" data-k="ember" data-label="this page: marks 0, 1, 4, 9, 11">
+1,\ 4,\ 9,\ 11,\ 3, @@ 
+8,\ 10,\ 5,\ 7,\ 2 @@ ten distances, none twice
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math6.7.1</span><span class="ph understand">understand</span>What does counting pairs of marks say about how many different distances a ruler can show, and how is a ruler checked for repeated distances?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math68">
+  <h2 class="sthead"><span class="stno">4math68</span>Counting a Book of Tunes</h2>
+  <p data-pid="a3e268">Sarah plays an old dice game for writing a dance tune of 16 bars. For each bar she throws two dice; the sum, from 2 to 12, picks one of 11 bars written out in a table for that place. A tune is a choice of sum for each of the 16 places: a function from the places to the 11 sums.</p>
+  <pre class="lines" data-k="ember" data-label="this page: tunes from the dice table">
+11 \text{ choices at each of } 16 \text{ places} @@ 
+\htmlClass{new}{11^{16} \text{ tunes}} @@ counted functions (4k9)
+  </pre>
+  <p data-pid="5e8f49">Menu technique: <b>when a thing is built by a choice at each of n places, with m options at every place, the things that can be built number m to the n; the count says how many can be built, not how often each one turns up.</b> Two dice fall in 6 · 6 = 36 ways (4k6), and a sum of 7 comes from six of them while a sum of 2 comes from one, so some bars are played far more often than others.</p>
+  <p data-pid="bbf0d6">The table also repeats some bars in the same place, so fewer tunes sound different than the count says; the count is a ceiling. An old Chinese book arranges figures of six lines, each line whole or broken: two choices at six places, 2⁶ = 64 figures, one for each numeral in twos from 000000 to 111111 (4i14).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math6.8.1</span><span class="ph understand">understand</span>When a thing is built by one choice at each of several places, what does the count of things say, and what does it not say?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math69">
+  <h2 class="sthead"><span class="stno">4math69</span>Numbers That Know When They End</h2>
+  <p data-pid="85642a">In North America a phone number is a three-digit area code, a three-digit exchange and a four-digit line. The area code and the exchange may not start with 0 or 1, so each starts with one of the eight digits 2 to 9.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting the format">
+8 \cdot 10 \cdot 10 = 800 @@ area codes
+8 \cdot 10 \cdot 10 \cdot 10^4 @@ numbers in one area
+\htmlClass{new}{= 8\,000\,000} @@ the most one area can hold
+  </pre>
+  <p data-pid="13e44a">From here on, a set of dialled strings is <i>prefix-free</i> when no string in it is the start of another. Then the exchange knows a number has ended the moment its last digit arrives, with no key to press. A 1 dialled first is kept for long distance, and short service numbers such as 911 are kept apart, so no exchange begins with 1 or with 911.</p>
+  <p data-pid="cd6cba">Numbering-plan technique: <b>count the strings a numbering plan allows by multiplying the choices at each place, keep the allowed strings prefix-free so that each one is known to have ended, and compare the count in an area with the numbers the area needs.</b></p>
+  <p data-pid="22a295">When an area needs more than it holds, the area is split and half of it takes a new code, or a second code is laid over the same ground. Handing numbers to phone companies in blocks of a thousand, not ten thousand, keeps fewer numbers lying idle and puts the day off.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math6.9.1</span><span class="ph understand">understand</span>How is the count of numbers a numbering plan allows worked out, and why must the allowed strings be prefix-free?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math610">
+  <h2 class="sthead"><span class="stno">4math610</span>Moves to Watch Out For</h2>
+  <p data-pid="c6bea2">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{7 toffees, 3 children: } \tbinom{7}{3}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the row holds the toffees and the bars, two bars for three children: nine choose two (4math61)
+\text{corner} = \text{west} \cdot \text{south}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a route comes last from one corner or else the other, so the counts add (4math63)
+\text{1p then 2p and 2p then 1p: two ways}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the coin table counts which coins, not their order (4math64)
+\text{five round a table: } 5!\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each round seating was counted once for every turn; fix one seat (4math65)
+\text{five marks, length 10, all distances differ}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; ten pairs fit the count, but listing the cases finds no such ruler; the count only rules out (4math67)
+\text{an area code that starts with 1}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a leading 1 already means long distance, so the strings would not be prefix-free (4math69)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math6.10.1</span><span class="ph understand">understand</span>Which move above multiplies two counts that should be added, and how do you tell a choice made and then another from one pile or else another?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·math6.11.1</span><span class="tagq">do</span>Count the ways to share alike things among several children when every child must get at least two, by bar rows, and check your count by listing a small case.</div>
+  <div class="chq"><span class="chid">4·math6.11.2</span><span class="tagq">make</span>Make a round-robin plan for an odd number of players by adding an empty place, and check from the remainders that every pair meets exactly once.</div>
+  <div class="chq"><span class="chid">4·math6.11.3</span><span class="tagq">converse</span>Every bar-row count is an entry of the choosing table. Decide whether every entry of the choosing table counts some sharing of alike things into boxes, and say which sharing, or show an entry that counts none.</div>
+  <div class="chq"><span class="chid">4·math6.11.4</span><span class="tagq">edge</span>Say what the bar-row count gives when there are no things to share, and when there is only one box, and check each answer by thinking about the shares themselves.</div>
+  <div class="chq"><span class="chid">4·math6.11.5</span><span class="tagq">open</span>For rulers with many marks, the shortest ruler with all distances different is known only from long searches by computer, and no rule is known that gives it. Say what such a search must check for each ruler, and why the work grows so fast with the number of marks.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04math4.html">← 4·math4 · how do you solve a puzzle you have never seen?</a><a href="r04math7.html">4·math7 · what can counting squares tell a chess player? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="661827">A bar row is the method of <b>stars and bars</b>, and choosing with repeats counts <b>multisets</b> (“multichoose”). The table of twelve is the <b>twelvefold way</b>; its cells with alike boxes count <b>set partitions</b> (the <b>Stirling numbers of the second kind</b>) and <b>integer partitions</b>, and the labelled count with every box used counts <b>surjections</b>. Routes on a grid are <b>lattice paths</b>, the slanting table is <b>Pascal’s triangle</b>, and the sum down a slanting line is the <b>hockey-stick identity</b>. Counting ways to make an amount is the counting form of the <b>change-making problem</b>. Seatings up to turning are <b>circular permutations</b>; couples kept apart is the <b>ménage problem</b>, with the <b>ménage numbers</b>. The turning circle is the <b>circle method</b> for a <b>round-robin tournament</b> (also <b>Berger tables</b>); the fifteen walkers are <b>Kirkman’s schoolgirl problem</b>, a <b>resolvable Steiner triple system</b>. A ruler with all distances different is a <b>Golomb ruler</b>, perfect when it measures every length, optimal when shortest; a ruler that measures every length with few marks is a <b>sparse ruler</b>. The dice tune is a <b>musical dice game</b> (<i>Musikalisches Würfelspiel</i>), and the six-line figures are the <b>hexagrams</b> of the <b>I Ching</b>. The phone format is the <b>North American Numbering Plan</b>; a prefix-free set is a <b>prefix code</b>, the leading 1 is a <b>trunk prefix</b>, a new code for half an area is an <b>area code split</b>, a code laid over the same ground is an <b>overlay</b>, and blocks of a thousand are <b>number pooling</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="dbf52d">William Feller made stars and bars widely known in <i>An Introduction to Probability Theory and Its Applications</i> (1950). Gian-Carlo Rota set out the twelvefold way in lectures, and Richard Stanley put it in print in <i>Enumerative Combinatorics</i> (1986). Édouard Lucas posed the ménage problem in 1891, and Jacques Touchard gave a formula in 1934. Thomas Kirkman posed the schoolgirl problem in <i>The Lady’s and Gentleman’s Diary</i> in 1850. Richard Schurig published round-robin tables in 1886 and Johann Berger in 1893. Simon Sidon studied sets with all differences distinct in 1932, W. C. Babcock used such rulers for radio channels in 1953, and Solomon Golomb studied them in the 1960s. Johann Kirnberger published a dice minuet in 1757, and a dice game sold under Mozart’s name appeared in 1792, after his death. AT&T and the Bell System laid out the North American Numbering Plan in 1947. Number pooling in blocks of a thousand began in the United States around 2000.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

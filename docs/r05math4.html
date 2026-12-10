@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·math4 · How Did People Reckon Without Machines?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05math3.html">← 5·math3 how can you count without counting one by one?</a><a href="r05math5.html">next: 5·math5 how do board players count who is ahead? →</a></p>
+  <div class="tags"><span class="tag math">5·math4 · mathematics</span></div>
+  <h1>How Did People Reckon Without Machines?</h1>
+  <p data-pid="f0825d">How did people reckon without machines? With beads on rods, fingers, counters on a board, a slate for long division, a reference number written beside the fractions, and letters standing for numbers. Each of these old tools trades one hard operation for many easy steps: a carry on a rod, a count of raised fingers, a slide along a slanting line, a division by one digit, a sum of whole counts. This page works each tool, shows from 4i’s place value, 4g’s powers and 5i’s grid of cells why it gives the right answer, and ends with the way an old letter named and bounded a number too big to write.</p>
+  <p class="gesture" data-pid="29e614">For each tool, ask what it stores and what one easy step does to the stored number. Then write the step in place value or in powers, and check that the easy steps add up to the hard operation. Where a step will not fit, look for the partner that makes it fit: ten less the digit, a counter on the next square, a smaller quotient digit.</p>
+</header>
+
+<section class="class step" data-step="5math41">
+  <h2 class="sthead"><span class="stno">5math41</span>Beads on Rods</h2>
+  <p data-pid="481326">Claire keeps her shop’s sums on a bead frame. Each rod is one place of a numeral (4i8). On each rod, one bead above the bar counts 5 and four beads below count 1 each; a bead counts when pushed to the bar. She has 38 on the frame and adds 7. The units rod shows 8, and 15 will not fit on one rod. So she pushes up one bead on the tens rod, which adds ten, and takes 3 away on the units rod, since 7 is ten less 3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 38 + 7, then 45 − 8">
+38 + 7 = 38 + 10 - 3 @@ 7 is ten less 3
+\htmlClass{new}{= 45} @@ one bead up on tens; 3 off units
+45 - 8 = 45 - 10 + 2 @@ 8 is ten less 2
+\htmlClass{new}{= 37} @@ one bead off tens; 2 on units
+  </pre>
+  <p data-pid="5d0f5a">From here on, the <i>ten-partner</i> of a digit is what it lacks of ten, and its <i>five-partner</i> what it lacks of five. Partner technique: <b>on a bead frame, to add a digit that will not fit on its rod, add ten on the next rod and take the digit’s ten-partner away; to take away a digit that is not there, take ten off the next rod and add its ten-partner.</b> Inside one rod the five-partner does the same job with the bead worth 5: adding 4 to 3 is adding 5 and taking 1 away.</p>
+  <p data-pid="2e2335">Every move only changes beads, never writes a digit, so the hand learns a few partner moves and never adds two digits in the head. Multiplying and dividing on the frame are runs of these moves, column by column, as in 4i13.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math4.1.1</span><span class="ph understand">understand</span>On a bead frame, what do you do when a digit will not fit on its rod or is not there to take away, and why does it give the right sum?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math42">
+  <h2 class="sthead"><span class="stno">5math42</span>Hands as Beads</h2>
+  <p data-pid="5bc02a">Mike counts on his hands like a frame of two rods. On the right hand each finger counts 1 and the thumb 5; on the left each finger counts 10 and the thumb 50. Two hands then show every number up to 99.</p>
+  <p data-pid="7d9ed3">He also multiplies numbers from 6 to 10 on his hands. On each hand he raises as many fingers as the number is above 5, and folds the rest. For 7 times 8: 2 raised and 3 folded on one hand, 3 raised and 2 folded on the other. The raised fingers give the tens and the folded fingers, multiplied, give the units.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 7 times 8 on two hands">
+\text{raised: } 2 + 3 = 5 \text{ tens} @@ 
+\text{folded: } 3 \cdot 2 = 6 @@ 
+\htmlClass{new}{50 + 6 = 56} @@ 
+  </pre>
+  <p data-pid="79db60">Folded-fingers technique: <b>for numbers 5 + u and 5 + v, ten times the raised fingers u + v, plus the product of the folded fingers 5 − u and 5 − v, is their product.</b> The grid of cells (5i2) checks it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the hands are right">
+10(u + v) + (5 - u)(5 - v) @@ 
+= 10u + 10v + 25 - 5u - 5v + uv @@ grid of cells (5i2)
+\htmlClass{new}{= 25 + 5u + 5v + uv = (5 + u)(5 + v)} @@ grid of cells again
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math4.2.1</span><span class="ph understand">understand</span>How do raised and folded fingers give the product of two numbers in the method’s range, and how does multiplying out show why?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math43">
+  <h2 class="sthead"><span class="stno">5math43</span>Ten Fingers in Twos</h2>
+  <p data-pid="065b1f">Randy counts on his fingers in twos. Each finger is up or down, and the fingers are worth 1, 2, 4, 8 and on, doubling, from his right thumb to his left. For 19 he raises the fingers worth 16, 2 and 1. With every finger up he shows 1023.</p>
+  <pre class="lines" data-k="ember" data-label="this page: fingers in twos">
+19 = 16 + 2 + 1 = 10011_2 @@ three fingers up
+1 + 2 + \cdots + 512 = 1111111111_2 @@ all ten up
+\htmlClass{new}{= 2^{10} - 1 = 1023} @@ one less than the next place
+  </pre>
+  <p data-pid="70f4e6">Finger-twos technique: <b>each finger is one place of a numeral in twos, so n fingers show every number from 0 to 2ⁿ less one, each in exactly one way</b> (4i14, 4i10). To add one, lower the raised fingers from the right up to the first lowered finger, and raise it: the carry of 4i12 in twos.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math4.3.1</span><span class="ph understand">understand</span>Why can each number up to one less than two to the count of fingers be shown in exactly one way on fingers worth doubling amounts, and how do you add one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math44">
+  <h2 class="sthead"><span class="stno">5math44</span>Counters on a Chessboard</h2>
+  <p data-pid="18477e">Jean reckons with counters on a chessboard. Along the bottom edge the squares are worth 1, 2, 4, 8 and on, doubling, and she names them a, b, c, d, and on. She writes 13 as counters on a, c and d. Two counters on one square are worth one counter on the next, so she tidies any pair into one counter one square on.</p>
+  <p data-pid="8647c9">From here on, to <i>tidy</i> is to replace two counters on a square with one counter on the next square, until no square holds two. To add, put both numbers’ counters on the edge and tidy: the carries of 4i12 in twos.</p>
+  <p data-pid="679bfa">To multiply, the rows up the side are worth 1, 2, 4 and on too, and the square in a column and a row is worth the column’s worth times the row’s. One step right and one step down doubles one and halves the other, so every square on one slanting line has the same worth as the square where that line meets the bottom edge. Jean multiplies 13 by 6: 13 along the bottom on a, c, d, and 6 up the side on b, c. She puts a counter where each chosen column meets each chosen row, slides each down its slanting line to the bottom, and tidies.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 13 times 6 on the board">
+(1 + 4 + 8)(2 + 4) @@ six crossings (5i2)
+2 + 4 + 8 + 16 + 16 + 32 @@ slid to the bottom edge
+2 + 4 + 8 + 32 + 32 = 2 + 4 + 8 + 64 @@ tidy, tidy
+\htmlClass{new}{78 \text{, written } b\,c\,d\,g} @@ 13 · 6 = 78
+  </pre>
+  <p data-pid="a8c5ff">Board technique: <b>with counters in twos on a board whose squares are worth a column’s worth times a row’s, multiplying is placing a counter at each crossing, sliding down the slanting lines, and tidying; no table of products is needed.</b> Taking away and dividing run the same moves backwards, and square roots can be found on the board too; the cellar names the book.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math4.4.1</span><span class="ph understand">understand</span>How does a board whose squares double along rows and columns turn multiplying into placing, sliding and tidying counters?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math45">
+  <h2 class="sthead"><span class="stno">5math45</span>Dividing by the First Digit Only</h2>
+  <p data-pid="08c981">Sarah divides 8745 by 23 without trying 23 against each part. She divides by 2, the first digit only, and makes up for the 3 one place later: from each next number she takes away 3 times the quotient digit just found. She picks each quotient digit so that the next number does not fall below 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 8745 by 23, the cross way">
+8:\ 3 \cdot 2 = 6,\ \text{left } 2 @@ 4 would leave 7 − 12 below 0
+27 - 3 \cdot 3 = 18:\ 8 \cdot 2 = 16,\ \text{left } 2 @@ 9 would leave 4 − 27 below 0
+24 - 3 \cdot 8 = 0:\ 0,\ \text{left } 0 @@ 
+5 - 3 \cdot 0 = 5 @@ the remainder
+\htmlClass{new}{8745 = 23 \cdot 380 + 5} @@ division with remainder (4j7)
+  </pre>
+  <p data-pid="8b6311">Cross technique: <b>to divide by a number of two digits, divide each step by its first digit, and from the next step’s number take away the last quotient digit times the second digit, choosing each quotient digit so that no number falls below 0.</b> Times spreads over plus (4g8): 23 times a quotient digit is 2 tens times it, taken away at once, plus 3 times it, which belongs one place to the right and is taken away there.</p>
+  <p data-pid="ad3ace">With a longer divisor, each step takes away the sum of the crosses of the earlier quotient digits with the later divisor digits, so every step divides by one digit and the products stay small.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math4.5.1</span><span class="ph understand">understand</span>How can long division use only the first digit of a two-digit divisor, and what makes up for the second digit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math46">
+  <h2 class="sthead"><span class="stno">5math46</span>Helper Counts for Unit Fractions</h2>
+  <p data-pid="b57e31">Evita copies an old scribe’s problem: what must be added to two thirds and one fifteenth to make one? The scribe picks 15 as a reference and writes, in red beside each fraction, how many fifteenths it is: 10 for two thirds, 1 for one fifteenth. Those make 11, so 4 fifteenths are lacking, and 4 is 3 + 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: completing to one">
+\tfrac23 + \tfrac1{15}:\ 10 + 1 = 11 @@ fifteenths
+15 - 11 = 4 = 3 + 1 @@ what is lacking
+\htmlClass{new}{\tfrac4{15} = \tfrac15 + \tfrac1{15}} @@ back to unit fractions
+  </pre>
+  <p data-pid="b8784e">From here on, a <i>helper count</i> is how many parts of a chosen reference number a fraction is. Helper technique: <b>to add unit fractions or find what a sum lacks, pick a reference number, write each fraction’s helper count, add or take away the counts as numbers, and split what is left back into unit fractions.</b> It is 5h3’s one denominator for all, kept beside the work instead of in it, and the last step is 5h7’s splitting. A helper count need not be whole: a scribe could count a fraction as a half part of the reference.</p>
+  <p data-pid="579d04">Mike measures grain in scoops of a half, a quarter and on, halving down to a sixty-fourth of the full measure. With 64 as the reference the helper counts are 32, 16, 8, 4, 2 and 1, so one of each scoop makes 63 sixty-fourths: one sixty-fourth short of the full measure.</p>
+<div class="eqline c6" data-tex="32 + 16 + 8 + 4 + 2 + 1 = 63 = 64 - 1"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math4.6.1</span><span class="ph understand">understand</span>How do helper counts against a reference number turn adding unit fractions into adding whole counts, and how is what a sum lacks split back into unit fractions?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math47">
+  <h2 class="sthead"><span class="stno">5math47</span>Letters for Units, Tens and Hundreds</h2>
+  <p data-pid="68e321">Terry finds the chapters of an old Greek book numbered with letters. The first nine letters stand for 1 to 9, the next nine for 10, 20, up to 90, and the last nine for 100 to 900. Chapter ρκγ is 100 + 20 + 3 = 123, and chapter σε is 200 + 5 = 205: no letter is needed for the empty tens.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>place</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+    <tr><th>units</th><td>α</td><td>β</td><td>γ</td><td>δ</td><td>ε</td></tr>
+    <tr><th>tens</th><td>ι</td><td>κ</td><td>λ</td><td>μ</td><td>ν</td></tr>
+    <tr><th>hundreds</th><td>ρ</td><td>σ</td><td>τ</td><td>υ</td><td>φ</td></tr>
+  </table></div>
+  <p data-pid="e06305">Letter technique: <b>a letter numeral gives each place its own nine letters, so a number is written as the letters of its places that are not empty; each letter keeps its worth wherever it stands, so no sign for an empty place is needed.</b> Hebrew and Arabic letters were used the same way, and in Greek a mark beside a units letter made it thousands.</p>
+  <p data-pid="be9177">The cost is in the reckoning. 4i8’s numerals reuse ten digits in every place and add in columns by one small table (4i12). A letter numeral needs twenty-seven signs and a table for each pair of places, so letters were used to write numbers down, and beads or counters to reckon with them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math4.7.1</span><span class="ph understand">understand</span>How does a numeral of letters write a number without a sign for an empty place, and what does it cost against place value when reckoning?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math48">
+  <h2 class="sthead"><span class="stno">5math48</span>Digits Hidden in Syllables</h2>
+  <p data-pid="e9f304">Jean learns the names of the seventy-two scales of South Indian music. Each name carries its own number in its first two syllables. Every consonant stands for a digit and the vowels count for nothing. The first syllable gives the units, the second the tens. In Dhīraśaṅkarābharaṇam, dhī is 9 and ra is 2, so it is scale 29. In Mechakalyāṇi, me is 5 and cha is 6, so it is scale 65.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two scale names">
+\text{dh} \to 9,\ \text{r} \to 2 @@ read units first
+\htmlClass{new}{29} @@ 
+\text{m} \to 5,\ \text{ch} \to 6 @@ 
+\htmlClass{new}{65} @@ 
+  </pre>
+  <p data-pid="151bcb">Syllable technique: <b>a syllable numeral gives each consonant a digit and ignores the vowels, and reads the digits from the lowest place up; because several consonants share each digit, a writer can choose words that make sense, and a verse can carry a long number.</b> A second old scheme let each syllable stand for a digit and a power of a hundred together, so a short word named a large number.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math4.8.1</span><span class="ph understand">understand</span>How can a word carry a number when its consonants stand for digits, and why does a writer have a choice of words for the same number?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math49">
+  <h2 class="sthead"><span class="stno">5math49</span>Tiers of a Myriad Myriads</h2>
+  <p data-pid="d1db26">Claire meets the old Greek way of naming big numbers. The largest number word was a myriad, ten thousand, and a myriad myriads is 10⁸. The numbers up to 10⁸ are the first order. 10⁸ is the unit of the second order, which runs up to 10⁸ times 10⁸, and so on.</p>
+  <p data-pid="40de6d">From here on, the <i>tier</i> of a number at least 1 is the order it falls in: tier k runs from 10 to the 8 times (k − 1) up to 10 to the 8 times k. Tier technique: <b>name a huge number by its tier and its place in the tier; since powers add their counts (4g12), the count of tens of a product is the sum of the counts, and the tier of a product is read off that sum.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: tiers by counts of tens">
+10^{6} \cdot 10^{9} = 10^{15} @@ powers add their counts (4g12)
+8 \lt 15 \le 16 @@ 
+\htmlClass{new}{10^{15} \text{ is in tier } 2} @@ 
+  </pre>
+  <p data-pid="266e32">An old letter used the tiers to bound the grains of sand that would fill the whole sky as it was then pictured, and found fewer than 10⁶³: inside the eighth tier, since 56 ≤ 63 ≤ 64.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math4.9.1</span><span class="ph understand">understand</span>How do tiers of a myriad myriads name numbers too large for number words, and why does a product’s tier come from adding counts of tens?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math410">
+  <h2 class="sthead"><span class="stno">5math410</span>A Chain of Ratios to a Bound</h2>
+  <p data-pid="5cdf2d">Randy wants to know whether the grains of sand that would fill his room could be written in the first tier. He cannot count them, so he chains ratios he can judge, each rounded up to be safe. A grain is at least a fiftieth of a centimetre across, so at most 50 grains fit along a centimetre, and, giving each grain a little box of its own width, at most 50 · 50 · 50 in a cube a centimetre on each side.</p>
+  <pre class="lines" data-k="ember" data-label="this page: grains to fill a room">
+50 \cdot 50 \cdot 50 = 125000 \lt 10^6 @@ grains in a centimetre cube
+1000 \cdot 1000 \cdot 1000 = 10^9 @@ centimetre cubes in a room 10 m each way
+\htmlClass{new}{\lt 10^6 \cdot 10^9 = 10^{15}} @@ so tier 2, not tier 1
+  </pre>
+  <p data-pid="f52449">Ratio-chain technique: <b>to bound a count too big to tally, break it into a chain of ratios you can judge (5j1), round each link up to a power of ten, and multiply the chain by adding the counts of tens.</b> Rounding every link the same way, up, keeps the answer a true bound; each link need only be safe, not exact.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math4.10.1</span><span class="ph understand">understand</span>How does a chain of ratios, each rounded up, give a safe bound on a count too big to tally?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math411">
+  <h2 class="sthead"><span class="stno">5math411</span>Moves to Watch Out For</h2>
+  <p data-pid="d5d1c6">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+38 + 7:\ 15 \text{ on the units rod}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a rod holds at most 9; add ten on the next rod and take the ten-partner away (5math41)
+7 \times 8:\ 2 \cdot 3 \text{ tens}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the raised fingers are added for the tens; the folded fingers are multiplied for the units (5math42)
+\text{leave two counters on one square}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the worth is right, but the numeral is not read until every pair is tidied (5math44)
+8745 \div 23:\ \text{first digit } 4\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the next number, 7 less 3 times 4, falls below 0; look ahead and take 3 (5math45)
+\text{dh, r read as } 92\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the syllables give the lowest place first (5math48)
+\text{round one link down}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a link rounded down can make the chain fall short of the true count, and the bound fails (5math410)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math4.11.1</span><span class="ph understand">understand</span>Which move above takes a quotient digit without looking at the next step, and what must be checked before a digit is chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·math4.12.1</span><span class="tagq">do</span>Multiply two numbers of your choice on a counter board in twos, writing each step, and check the product by column multiplication.</div>
+  <div class="chq"><span class="chid">5·math4.12.2</span><span class="tagq">make</span>Make up a finger method for multiplying two numbers in a higher range than the folded-fingers method covers, and prove it by multiplying out, as that method was proved.</div>
+  <div class="chq"><span class="chid">5·math4.12.3</span><span class="tagq">converse</span>The partner technique works whenever a digit will not fit. Decide whether every sum on a bead frame can be done by partner moves alone, rod by rod from the right, and say what happens when a carry meets a full rod.</div>
+  <div class="chq"><span class="chid">5·math4.12.4</span><span class="tagq">edge</span>Say what the cross way of dividing does when the first digit of the divisor is one, and when its second digit is zero.</div>
+  <div class="chq"><span class="chid">5·math4.12.5</span><span class="tagq">open</span>Old scribes chose among many ways to split a fraction into unit fractions. Some questions about which fractions can be split into a fixed number of unit fractions are still unsettled. Pick one such question and say what you would try first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05math3.html">← 5·math3 · how can you count without counting one by one?</a><a href="r05math5.html">5·math5 · how do board players count who is ahead? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="fd9dd7">The bead frame is the <b>abacus</b>; the frame with one bead above and four below is the Japanese <b>soroban</b>, and the partner moves use <b>complements</b> to ten and to five. Counting on two hands with the thumbs worth 5 and 50 is <b>chisanbop</b>, and the folded-fingers method is <b>finger multiplication</b>. Counting in twos on fingers is <b>finger binary</b>. The counters on a chessboard are <b>location arithmetic</b>, also called <b>Napier’s chessboard</b> or the <b>rabdology</b> board, and tidying is his <b>abbreviation</b>. The cross way of dividing is <b>Fourier division</b> or <b>cross division</b>. A helper count is a <b>red auxiliary number</b>, and the halved grain measures are the <b>Horus-eye fractions</b> of the <b>hekat</b>. Letter numerals are <b>Greek numerals</b> (Ionian or alphabetic numerals), <b>Hebrew numerals</b> and <b>Abjad numerals</b>, with Armenian, Cyrillic and Georgian kin. The syllable numeral is <b>Katapayadi</b>, and the scheme of digits with powers of a hundred is <b>Āryabhaṭa numeration</b>. The tiers are the <b>orders</b> and <b>periods</b> of <b>The Sand Reckoner</b>, and the ratio chain is a <b>Fermi estimate</b> in today’s words.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b7d565">Bead frames were used in China by the second century, and the soroban took its four-bead form in Japan in the twentieth century. Chisanbop was devised by Sung Jin Pai and brought to the United States by his son Hang Young Pai in the 1970s. John Napier described location arithmetic in <i>Rabdologiae</i> in 1617. Joseph Fourier worked out his division, which was published after his death in 1831. The completion problems with red auxiliary numbers are in the Rhind papyrus, copied about 1550 BCE by the scribe Ahmes; the reading of the grain fractions as parts of the eye of Horus is now doubted by many historians. Greek letter numerals were in use by the fourth century BCE. Katapayadi was in use in Kerala by the seventh century, and Govindacharya named the seventy-two scales by it in the seventeenth century. Āryabhaṭa gave his syllable scheme in the <i>Āryabhaṭīya</i> of 499. Archimedes wrote <i>The Sand Reckoner</i> to King Gelon in the third century BCE and bounded the grains of sand in his universe below 10⁶³.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

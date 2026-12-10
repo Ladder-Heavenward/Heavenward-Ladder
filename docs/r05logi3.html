@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·logi3 · How Many Parts for Next Week’s Bikes?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05logi2.html">← 5·logi2 how fast must the line run?</a><a href="r05logi4.html">next: 5·logi4 what does it cost to move it there? →</a></p>
+  <div class="tags"><span class="tag logi">5·logi3 · logistics</span></div>
+  <h1>How Many Parts for Next Week’s Bikes?</h1>
+  <p data-pid="9f2a7f">How many parts for next week’s bikes? A bike shop plans to build so many city bikes and cargo trikes each week. Each bike needs a frame, wheels and a chain, and each wheel needs a rim, a hub and spokes. Some parts are on the shelf already, and some take weeks to arrive. Order too few and the bench stops; order too early and money sits on the shelf. This page multiplies the plan down the parts list, takes off stock and shifts each order earlier by its wait, checks the plan against the hours on hand, costs three plans for a busy season, works out what can still be promised to a new customer, and reads stock and waiting time off running totals set side by side.</p>
+  <p class="gesture" data-pid="c714e2">Start from the finished goods wanted in each week. Multiply down the parts list, add over every parent, take off what is on the shelf, and move each order back by the weeks it takes to come. Keep every count as a running sum week by week, so what is left, what is short and what is free can be read straight off.</p>
+</header>
+
+<section class="class step" data-step="5logi31">
+  <h2 class="sthead"><span class="stno">5logi31</span>Multiplying Down the Parts List</h2>
+  <p data-pid="c11e18">Joy builds two kinds of bike. A city bike takes a frame, 2 wheels and a chain; a cargo trike takes a cargo frame, 3 wheels and a chain. Every wheel, on either, is built from a rim, a hub and 32 spokes. Next week she plans 40 city bikes and 10 trikes.</p>
+  <p data-pid="6b34c1">From here on, a product’s <i>parts tree</i> lists what goes into it, and what goes into each of those, down to the parts that are bought. A part’s <i>gross need</i> is how many of it the plan calls for, before anything on the shelf is counted.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gross needs for one week">
+\text{wheels: } 40 \cdot 2 + 10 \cdot 3 = 110 @@ add over both parents
+\text{chains: } 40 \cdot 1 + 10 \cdot 1 = 50 @@ 
+\text{rims, hubs: } 110 \cdot 1 = 110 \text{ each} @@ one level down
+\htmlClass{new}{\text{spokes: } 110 \cdot 32 = 3520} @@ from the wheels, not the bikes
+  </pre>
+  <p data-pid="442dd5">Spokes hang two levels below the bike, so the counts multiply on the way down: a city bike holds 2 · 32 = 64 spokes, a trike 3 · 32 = 96 (4k6’s stages multiply).</p>
+  <p data-pid="7c4093">Parts-tree technique: <b>work down the parts tree one level at a time: a part’s gross need is, for each parent that uses it, the parent’s need times how many of the part one parent takes, added over all its parents</b>. Done level by level, a part that sits under several products is counted once, with every use included.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi3.1.1</span><span class="ph understand">understand</span>How is a part’s gross need found from the plan of finished goods, and why must the counts be multiplied level by level and added over every parent?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi32">
+  <h2 class="sthead"><span class="stno">5logi32</span>Less Stock, Then Earlier by the Wait</h2>
+  <p data-pid="77fc80">Joy plans 20 city bikes in week 3, 20 city bikes and 10 trikes in week 4, and 30 city bikes in week 5. She has 50 wheels built and 1000 spokes on the shelf. Building a batch of wheels takes 1 week, and spokes come from the supplier 2 weeks after she orders them.</p>
+  <p data-pid="74811b">From here on, a part’s <i>net need</i> in a week is what that week’s gross need leaves uncovered after the stock left over from earlier weeks, and its <i>wait</i> is the weeks from starting or ordering it to having it. The stock is a running sum (4d): last week’s stock, plus what arrives, less what is used.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>week</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+    <tr><th>wheels: gross need</th><td></td><td></td><td>40</td><td>70</td><td>60</td></tr>
+    <tr><th>wheels: stock after</th><td>50</td><td>50</td><td>10</td><td>0</td><td>0</td></tr>
+    <tr><th>wheels: net need</th><td></td><td></td><td>0</td><td>60</td><td>60</td></tr>
+    <tr><th>wheels: start</th><td></td><td></td><td>60</td><td>60</td><td></td></tr>
+    <tr><th>spokes: gross need</th><td></td><td></td><td>1920</td><td>1920</td><td></td></tr>
+    <tr><th>spokes: stock after</th><td>1000</td><td>1000</td><td>0</td><td>0</td><td></td></tr>
+    <tr><th>spokes: net need</th><td></td><td></td><td>920</td><td>1920</td><td></td></tr>
+    <tr><th>spokes: order</th><td>920</td><td>1920</td><td></td><td></td><td></td></tr>
+  </table></div>
+  <p data-pid="a10c97">Read it down the weeks. Week 3 uses 40 of the 50 wheels and leaves 10. Week 4 needs 70, the 10 cover part of it, and 60 must be ready: started a week before, in week 3. Each wheel started takes 32 spokes in the week it is started, so the spokes’ gross need comes from the wheel starts, not the bikes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one wheel batch, traced down">
+70 - 10 = 60 \text{ wheels, week } 4 @@ net need
+\text{start in week } 4 - 1 = 3 @@ the wheel wait
+60 \cdot 32 - 1000 = 920 \text{ spokes} @@ week 3’s net need
+\htmlClass{new}{\text{order in week } 3 - 2 = 1} @@ the spoke wait
+  </pre>
+  <p data-pid="7c4d8a">Netting technique: <b>for each part, week by week, take the stock left from earlier weeks off the gross need to get the net need, and start or order the net need earlier by the part’s wait; the starts of a parent become the gross needs of its parts, and the work goes down the tree</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi3.2.1</span><span class="ph understand">understand</span>How do stock on hand and the wait for each part turn gross needs into orders, and why do a parent’s starts, not its finished count, set the needs of its parts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi33">
+  <h2 class="sthead"><span class="stno">5logi33</span>Can the Bench Build the Plan?</h2>
+  <p data-pid="cd8215">Joy’s plan by week, city bikes and trikes, is the list footing 2 started from. Two places in the shop are tight: the assembly bench, open 60 hours a week, and the paint booth, open 20. A city bike takes 2 bench hours and half a booth hour; a trike takes 3 bench hours and 1 booth hour.</p>
+  <p data-pid="67e309">From here on, a station’s <i>hours called for</i> in a week are each product’s builds that week times its hours at that station, added over the products.</p>
+  <pre class="lines" data-k="ember" data-label="this page: hours called for at the bench">
+\text{week 3: } 20 \cdot 2 = 40 @@ within 60
+\text{week 4: } 20 \cdot 2 + 10 \cdot 3 = 70 @@ over by 10
+\text{week 5: } 30 \cdot 2 = 60 @@ exactly full
+\text{booth, week 4: } 20 \cdot 0.5 + 10 \cdot 1 = 20 @@ exactly full
+  </pre>
+  <p data-pid="08f044">Week 4 is over at the bench, and week 5 has no room to take the extra. Week 3 has 20 hours spare. Building 5 of week 4’s city bikes in week 3 moves 10 bench hours and 2.5 booth hours back a week.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the plan after the move">
+\text{week 3: } 25 \cdot 2 = 50,\ \ 25 \cdot 0.5 = 12.5 @@ bench, booth
+\htmlClass{new}{\text{week 4: } 15 \cdot 2 + 10 \cdot 3 = 60} @@ within the bench’s hours
+  </pre>
+  <p data-pid="61dbf0">Capacity technique: <b>turn the plan into builds per product per week, multiply by the hours each product takes at each tight station, add, and compare with the hours on hand week by week; where a week is over, move builds to a week with room, add hours, or change the plan, and run the parts plan again</b>. It is rough on purpose: it checks only the few tight stations, so it can be redone in minutes whenever the plan moves.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi3.3.1</span><span class="ph understand">understand</span>How is a plan of builds checked against the hours a tight station has, and why must the check be made week by week rather than over the whole plan?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi34">
+  <h2 class="sthead"><span class="stno">5logi34</span>Three Plans for a Busy Season</h2>
+  <p data-pid="38e7b2">Before the weekly plan comes a rougher one, by month, for all bikes together. Joy expects to sell 250, 250, 450 and 450 bikes in the four months of spring. Her crew makes 300 a month at no extra cost. Overtime makes up to 50 more a month at 10 extra a bike; hired hands make any number more at 25 extra a bike; and every bike still in stock at a month’s end costs 8 to keep.</p>
+  <p data-pid="a4dc5e">From here on, a <i>follow plan</i> makes each month what that month sells; a <i>flat plan</i> makes the same number every month and lets stock carry the difference; and a <i>blend plan</i> does some of each. Stock at a month’s end is a running sum: last month’s, plus what is made, less what is sold, and it must never fall below 0.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>plan</th><th>made each month</th><th>stock at month ends</th><th>cost</th></tr>
+    <tr><th>follow</th><td>250, 250, 450, 450</td><td>0, 0, 0, 0</td><td>6000</td></tr>
+    <tr><th>flat</th><td>350, 350, 350, 350</td><td>100, 200, 100, 0</td><td>5200</td></tr>
+    <tr><th>blend</th><td>300, 300, 350, 450</td><td>50, 100, 0, 0</td><td>4700</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: costing the three plans">
+\text{follow: } 100 \cdot 10 + 200 \cdot 25 = 6000 @@ overtime, hired hands
+\text{flat: } 200 \cdot 10 + 400 \cdot 8 = 5200 @@ overtime, stock kept
+\htmlClass{new}{\text{blend: } 100 \cdot 10 + 100 \cdot 25 + 150 \cdot 8 = 4700} @@ the cheapest of the three
+  </pre>
+  <p data-pid="c30008">The flat plan builds ahead with overtime and keeps each such bike through two month ends: 10 + 2 · 8 = 26 a bike, dearer than a hired hand’s 25. The follow plan hires 200 bikes’ worth. The blend builds ahead only a little, and only with the crew’s own spare hours.</p>
+  <p data-pid="568856">Season technique: <b>lay the demand out by month, and cost a follow plan, a flat plan and a blend, each by its extra making costs plus its stock kept at each month’s end, with stock as a running sum that never falls below 0; take the cheapest that the crew and the shop can carry</b>. Whether some other plan beats all three is a search over the corners of a region, which rung 18’s best corner (18logi) carries.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi3.4.1</span><span class="ph understand">understand</span>What are the follow, flat and blend plans for a season, how is each one costed, and why can building ahead cost more than paying extra in the busy month?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi35">
+  <h2 class="sthead"><span class="stno">5logi35</span>What Can Still Be Promised</h2>
+  <p data-pid="739c58">Joy has 15 city bikes built at the start of week 1, and the plan finishes 20 more in week 3 and 20 more in week 5. Customers have already been promised 8 in week 1, 5 in week 2, 10 in week 3, 6 in week 4 and 4 in week 5. A new customer asks for 5 bikes.</p>
+  <p data-pid="3e6ea4">The stock on the shelf is not the answer: some of it is already promised to later weeks. From here on, the bikes <i>free to promise</i> from a batch are the batch, less every promise due before the next batch arrives. For the first week the batch is the stock on the shelf.</p>
+  <pre class="lines" data-k="ember" data-label="this page: free to promise, batch by batch">
+\text{weeks 1, 2: } 15 - (8 + 5) = 2 @@ the shelf
+\text{weeks 3, 4: } 20 - (10 + 6) = 4 @@ the week 3 batch
+\text{week 5: } 20 - 4 = 16 @@ the week 5 batch
+\htmlClass{new}{\text{running: } 2,\ 6,\ 22} @@ 5 bikes: from week 3
+  </pre>
+  <p data-pid="da4d50">The running sum says when: by week 3, 6 bikes are free, so the 5 can be promised for week 3, 2 from the shelf and 3 from the new batch. Promising them in week 1, from the 7 on the shelf after week 1’s promise, would leave week 2’s customers short.</p>
+  <p data-pid="16fe33">Promise technique: <b>for each batch due, take off the promises due before the next batch arrives, add the results as a running sum, and promise a new order in the first week whose running sum covers it</b>. Every new promise is taken off the batch it uses, so the table stays true for the next customer.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi3.5.1</span><span class="ph understand">understand</span>Why is the stock on the shelf not what can be promised to a new customer, and how does a running sum of each batch less its promises give the earliest date?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi36">
+  <h2 class="sthead"><span class="stno">5logi36</span>Running Totals Side by Side</h2>
+  <p data-pid="6e7f52">Joy orders frames from Terry’s welding shop. Each week Joy writes how many she has ordered so far, Terry how many he has made so far, and both how many have been delivered so far.</p>
+  <p data-pid="b4dc6f">From here on, a <i>count to date</i> is a running sum: everything up to and including that week (4k7). Set three counts to date side by side, week by week.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>week</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+    <tr><th>ordered to date</th><td>10</td><td>20</td><td>35</td><td>50</td><td>60</td><td>70</td></tr>
+    <tr><th>made to date</th><td>0</td><td>12</td><td>24</td><td>36</td><td>48</td><td>60</td></tr>
+    <tr><th>delivered to date</th><td>0</td><td>0</td><td>10</td><td>20</td><td>35</td><td>50</td></tr>
+  </table></div>
+  <p data-pid="814307">Read down a week to compare: made less delivered is frames waiting in Terry’s yard, and ordered less delivered is orders still open. Read along a row to find a wait: ordered to date reached 10 in week 1, and delivered to date reached 10 in week 3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two ways to read the table">
+\text{week 4: } 36 - 20 = 16 \text{ frames waiting} @@ down: made less delivered
+\text{week 4: } 50 - 20 = 30 \text{ orders open} @@ down: ordered less delivered
+\htmlClass{new}{10:\ \text{week } 1 \to \text{week } 3} @@ along: 2 weeks from order to door
+  </pre>
+  <p data-pid="328eaa">Count-to-date technique: <b>keep running totals of what is ordered, made and delivered side by side; the gap between two totals in the same week is a stock or a backlog, and the weeks between one total reaching a count and another reaching it are the lead time</b>. Here every count is delivered 2 weeks after it was ordered. Drawn as lines on a chart the same gaps can be seen at a glance; that picture waits for rung 18.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi3.6.1</span><span class="ph understand">understand</span>What does the gap between two running totals in the same week tell you, and what does the gap between the weeks two totals reach the same count tell you?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi37">
+  <h2 class="sthead"><span class="stno">5logi37</span>Moves to Watch Out For</h2>
+  <p data-pid="9685eb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{spokes per bike} = 32\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the counts multiply down the tree: 2 wheels each of 32 spokes (5logi31)
+\text{order the gross need}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; take off the stock left from earlier weeks first, and order only the net need (5logi32)
+\text{order spokes in the week the wheels are due}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; shift earlier by each wait in turn: the wheels’ wait, then the spokes’ (5logi32)
+\text{hours over the whole month fit, so the plan fits}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a week over cannot borrow a quiet week’s hours unless builds move; check week by week (5logi33)
+\text{promise from the stock on the shelf}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; some of the shelf is already promised to later weeks; promise from the running free count (5logi35)
+\text{the wait is the gap down a week}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the gap down a week is stock or open orders; the wait is the gap along, in weeks (5logi36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi3.7.1</span><span class="ph understand">understand</span>Which move above orders a part without taking off what is already on the shelf, and what should be ordered instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·logi3.8.1</span><span class="tagq">do</span>Choose a product with a parts tree of three levels, a plan over several weeks, some stock and a wait for each part. Work out what to start or order in every week.</div>
+  <div class="chq"><span class="chid">5·logi3.8.2</span><span class="tagq">make</span>Make up a season’s demand and costs for overtime, hired hands and stock kept, such that the flat plan is cheaper than the follow plan, and then change one cost so the order of the two turns round.</div>
+  <div class="chq"><span class="chid">5·logi3.8.3</span><span class="tagq">converse</span>If every week’s hours called for fit within the hours on hand, the hours over the whole plan fit. Decide whether the hours fitting over the whole plan means every week fits, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">5·logi3.8.4</span><span class="tagq">edge</span>A batch is so small that the promises due before the next batch are more than the batch. Say what the free-to-promise count for that batch becomes, and what must happen to the count of the batch before it.</div>
+  <div class="chq"><span class="chid">5·logi3.8.5</span><span class="tagq">open</span>A wait that is longer than planned sends every order below it late. Say how you would decide how much extra stock to hold of each part against waits that vary, and what you would need to know.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05logi2.html">← 5·logi2 · how fast must the line run?</a><a href="r05logi4.html">5·logi4 · what does it cost to move it there? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9d7a5f">The parts tree is a <b>bill of materials</b> (BOM), multiplying down it is <b>BOM explosion</b>, taking off stock is <b>netting</b>, and moving orders earlier by the wait, the <b>lead time</b>, is <b>lead-time offsetting</b>; the whole method is <b>material requirements planning</b> (MRP). The week-by-week plan of builds is the <b>master production schedule</b>, and checking it against the hours of tight stations is <b>rough-cut capacity planning</b>. The monthly plan is <b>aggregate planning</b> or <b>sales and operations planning</b>, and the follow, flat and blend plans are the <b>chase</b>, <b>level</b> and <b>mixed</b> strategies. Free to promise is <b>available-to-promise</b> (ATP), worked here in its <b>cumulative</b> form. Counts to date side by side are a <b>cumulative quantities</b> chart, used in <b>logistics</b> and in the <b>line of balance</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d4a663">Joseph Orlicky worked out material requirements planning on computers at J. I. Case, a maker of tractors, from about 1964, and wrote the book <i>Material Requirements Planning</i> in 1975; Oliver Wight and George Plossl spread it through the American Production and Inventory Control Society in the early 1970s. Charles Holt, Franco Modigliani, John Muth and Herbert Simon set out a costed plan for production, stock and crew size in <i>Planning Production, Inventories, and Work Force</i> in 1960. No first source is settled here for available-to-promise or the cumulative quantities chart.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

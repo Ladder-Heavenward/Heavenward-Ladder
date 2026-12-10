@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7·math2 · What Stays the Same No Matter How You Move?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r07math.html">← 7·math can a knight visit every square just once?</a><a href="r07math3.html">next: 7·math3 who really wins at the dice and card table? →</a></p>
+  <div class="tags"><span class="tag math">7·math2 · mathematics</span></div>
+  <h1>What Stays the Same No Matter How You Move?</h1>
+  <p data-pid="33cbce">What stays the same no matter how you move? A word game that never reaches its target word, a board with two corners sawn off that tiles of two squares will not cover, a row of paired blocks that will not fit, a box that bricks will not fill: each looks as if one more try might do it. None will, and the reason is the same each time: some count, colour or even-or-odd is left alone by every allowed move, and the target has a different one. This page finds such a count for a rewriting game, colours boards in two colours, in stripes on a slant and in whole blocks, splits the places of a row into odd and even, adds up the colour gaps of a box of puzzle pieces, and then, where no count blocks the way, builds a tiling by 4c’s induction.</p>
+  <p class="gesture" data-pid="44992e">List the moves. For each one, ask what it does to a count you can read off the position: the number of some letter, its remainder by a small number, the number of cells of each colour. Look for one the moves never change, and compare its value at the start with its value at the target. If they differ, the target is out of reach, and saying so is a refutation. If no such count shows up, try to build.</p>
+</header>
+
+<section class="class step" data-step="7math21">
+  <h2 class="sthead"><span class="stno">7math21</span>A Count That Never Lands on a Multiple of Three</h2>
+  <p data-pid="d26c59">Sarah plays a word game with letter cards. Every word starts with M and goes on with I’s and U’s. She starts from MI and may use four rules, anywhere they fit. One: a word ending in I may have U put on the end. Two: everything after the M may be written out twice, so MIU becomes MIUIU. Three: three I’s in a row may be replaced by one U. Four: two U’s in a row may be taken out. She wants MU, and after an afternoon she still has not got it.</p>
+  <p data-pid="868bc6">Count the I’s in the word. Rules one and four leave the count alone. Rule three takes away three, which leaves the remainder by three as it was (4j7). Rule two doubles the count, and since 3 is a prime that does not divide 2, three divides twice a count only when it divides the count (4j14). The start has one I.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the count of I’s, k, under each rule">
+\text{rules one, four: } k \to k @@ no I added or lost
+\text{rule three: } k \to k - 3 @@ same remainder by 3 (4j7)
+\text{rule two: } k \to 2 \cdot k @@ 3 ∣ 2k only if 3 ∣ k (4j14)
+\text{MI: } 1, \quad \text{MU: } 0 = 3 \cdot 0 @@ start and target
+\htmlClass{new}{\text{never a multiple of } 3} @@ kept from MI on (4c)
+  </pre>
+  <p data-pid="5dc7a0">From here on, a <i>barrier</i> between a start and a target is a count that every allowed move keeps, as 4l3 kept a statement, and whose value at the start differs from its value at the target. Here the barrier is “the count of I’s is not a multiple of three”. Barrier technique: <b>to show a target can never be reached, find a barrier: a count, a remainder or an even-or-odd that no allowed move changes and that differs between the start and the target.</b></p>
+  <p data-pid="fdc779">Laid out as 7f2 asks: suppose some list of moves reaches MU; along it the count is never a multiple of three, by induction on the moves; MU has none, which is a multiple; clash. The statement proved is a denial, “no list reaches MU”, so this is 7f1’s refutation and uses no either-way. A barrier only rules words out. That MI does reach every word whose count of I’s is not a multiple of three is also so, and it is proved by building lists of moves, not by counting.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math2.1.1</span><span class="ph understand">understand</span>What must a count do to act as a barrier between a start and a target, and why does showing a barrier prove that the target cannot be reached?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math22">
+  <h2 class="sthead"><span class="stno">7math22</span>Two Corners Sawn Off the Board</h2>
+  <p data-pid="71111d">Randy has a chessboard of 8 by 8 squares and 31 tiles, each the size of two squares side by side. He saws off two squares at opposite corners, leaving 62. The area matches the tiles exactly, but however he lays them, two squares are always left uncovered, and never next to each other.</p>
+  <p data-pid="bbcb3b">Look at the colours. Two squares side by side are always one dark and one light, so every tile, however it lies, covers one of each. Opposite corners are the same colour: say both are light. Then the cut board has 32 dark squares and 30 light ones.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cut board, counted by colour">
+64 - 2 = 62 = 2 \cdot 31 @@ the area allows it
+\text{dark } 32, \quad \text{light } 30 @@ both corners light
+31 \text{ tiles cover } 31 \text{ and } 31 @@ one of each per tile
+\htmlClass{new}{32 \ne 31} @@ no covering
+  </pre>
+  <p data-pid="7013d7">Colour-count technique: <b>to show a shape cannot be covered by tiles, colour its cells so that every tile, wherever it lies, covers the same number of each colour; if the shape’s colour counts are not in that mix, no covering exists.</b> The area is the coarsest count and here it allowed the covering; the colours are a finer count, and they forbid it. Each count is a barrier for the move “lay one more tile”.</p>
+  <p data-pid="f935ce">Saw off one dark and one light square instead, anywhere on the board, and a covering always exists; that is shown by building one, and the standing questions ask for it. How many coverings a whole board has is a different question, of counting, which rung 42 takes up.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math2.2.1</span><span class="ph understand">understand</span>What must be true of a colouring for it to rule out a covering by tiles, and why can the colour counts forbid a covering that the area allows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math23">
+  <h2 class="sthead"><span class="stno">7math23</span>Pairs of Blocks With Gaps Between</h2>
+  <p data-pid="af6e95">Mike stacks coloured blocks in a column: two red, two blue and two yellow, with one block between the two reds, two between the two blues and three between the two yellows. Writing 1, 2 and 3 for red, blue and yellow, a stack that works reads 2 3 1 2 1 3. With a fourth pair, green, four apart, 4 1 3 1 2 4 3 2 works. With five pairs he tries every way he can think of and none works.</p>
+  <p data-pid="062bf6">Number the places 1 to 2n from the bottom and split them into odd and even. A pair with k blocks between sits at places p and p + k + 1. When k is even, one of the two places is odd and the other even. When k is odd, both are odd or both are even (4j8).</p>
+  <pre class="lines" data-k="ember" data-label="this page: five pairs, ten places">
+\text{odd places: } 1, 3, 5, 7, 9 @@ five of them
+\text{gaps } 2, 4: \text{ one odd place each} @@ two used
+5 - 2 = 3 \text{ odd places left} @@ for the gaps 1, 3, 5
+\text{odd gaps fill odd places in twos} @@ both of a kind
+\htmlClass{new}{3 \text{ is odd: no stack}} @@ clash
+  </pre>
+  <p data-pid="921b55">Place-parity technique: <b>to set pairs with fixed gaps in a row, split the places into odd and even; a pair with an even gap takes one of each, a pair with an odd gap takes two of a kind, so the odd places left after the even gaps must come to an even number, or no row exists.</b> With n pairs there are n odd places, and the left-over count is even exactly when n leaves remainder 0 or 3 by 4. For every such n a row has been built, by recipes too long for this page; for every other n the parity count rules it out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math2.3.1</span><span class="ph understand">understand</span>How does splitting the places of a row into odd and even decide that pairs with fixed gaps between them cannot be fitted in?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math24">
+  <h2 class="sthead"><span class="stno">7math24</span>Stripes on a Slant for Longer Tiles</h2>
+  <p data-pid="8bfebb">Claire wants to pave a square yard 6 slabs by 6 with long stones, each covering four slabs in a straight line. The area, 36, is nine stones. A chessboard colouring does not help: each stone covers two dark and two light, and the yard has 18 of each.</p>
+  <p data-pid="a2a6f0">Use four colours. Number the rows and columns 0 to 5, and colour the slab in row r and column c by the remainder of r + c by 4 (4j7). Along a row or down a column the sum goes up by one at each slab, so any four slabs in a line have four different remainders: one slab of each colour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the yard in four colours">
+\text{colour} = (r + c) \text{ by } 4 @@ a remainder
+\text{a stone: one of each colour} @@ four sums in a row
+\text{counts: } 9,\ 10,\ 9,\ 8 @@ colours 0, 1, 2, 3
+\htmlClass{new}{9 \text{ stones need } 9,\,9,\,9,\,9} @@ no paving
+  </pre>
+  <p data-pid="68494c">Slant-colour technique: <b>for straight tiles of length k, colour each cell by the remainder of its row number plus its column number by k; every tile covers one cell of each colour, so a shape whose colours are not equal in number cannot be covered.</b> The rule that comes out for rectangles is short: straight tiles of length k cover a rectangle exactly when k divides one of its sides. Laying them along that side gives one half; the slant counts give the other.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math2.4.1</span><span class="ph understand">understand</span>How does colouring by the remainder of row plus column make every straight tile cover one cell of each colour, and what does that let you rule out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math25">
+  <h2 class="sthead"><span class="stno">7math25</span>Blocks of Eight in a Box</h2>
+  <p data-pid="53929f">Jean has bricks 1 by 1 by 4 and a box 6 by 6 by 6. The box holds 216 cells, which is 54 bricks, so the volume allows it. Cut the box in thought into cubes 2 by 2 by 2: three along each edge, 27 in all, and colour them like a chessboard in three directions, every two touching cubes different. The eight corner cubes are alike, so 14 cubes are dark and 13 light.</p>
+  <p data-pid="b4d4f4">Follow a brick along its line of six cells. If it starts at an odd place it covers two cells of one cube and two of the next, which differ in colour. If it starts at an even place it covers one, two and one cells of three cubes in a row, and the first and third match. Either way it covers two dark cells and two light.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the box, counted by cube colour">
+14 \cdot 8 = 112 \text{ dark cells} @@ 
+13 \cdot 8 = 104 \text{ light cells} @@ 
+54 \text{ bricks: } 108 \text{ and } 108 @@ two and two each
+\htmlClass{new}{112 \ne 108} @@ the box cannot be filled
+  </pre>
+  <p data-pid="b30eab">Block-colour technique: <b>when a tile is longer than a cell, colour whole blocks of cells instead, sized so that every tile, however it lies, covers equal parts of each colour; then compare the colour counts of the shape.</b> The same trick settles Claire’s yard a second way: cut it into squares 2 by 2 and colour those like a chessboard, five dark and four light. Each stone covers two cells of each, but the yard has 20 dark cells and 16 light.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math2.5.1</span><span class="ph understand">understand</span>When a tile is longer than one cell, how does colouring whole blocks instead of cells make every tile cover equal parts of each colour?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math26">
+  <h2 class="sthead"><span class="stno">7math26</span>Pieces of Five and Pieces of Six</h2>
+  <p data-pid="de5897">Evita has a box of puzzle pieces, each made of squares joined edge to edge, no two the same shape, where a piece turned over or round counts as the same. From here on, a <i>piece of n</i> is such a shape of n squares. To list the pieces of n + 1, add one square to each piece of n in every way, and cross out every shape already listed, turned or flipped. Each step is a finite search (7c3), so the counts are settled.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>squares</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+    <tr><th>pieces</th><td>1</td><td>1</td><td>2</td><td>5</td><td>12</td><td>35</td></tr>
+  </table></div>
+  <p data-pid="f061d2">The twelve pieces of five, 60 squares in all, fill a rectangle 6 by 10. The 35 pieces of six, 210 squares, fill no rectangle at all. Colour the squares like a chessboard. A rectangle of 210 squares has an even side, so it holds as many dark as light. Of the pieces of six, 24 cover three of each, and 11 cover four of one colour and two of the other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: dark less light, piece by piece">
+24 \text{ pieces: } 3 - 3 = 0 @@ balanced
+11 \text{ pieces: } 2 \text{ or } -2 @@ four and two
+2 \cdot (\pm 1 \pm 1 \cdots \pm 1) @@ eleven signs
+\htmlClass{new}{\text{eleven odd terms: odd, not } 0} @@ so the gap is not 0 (4j8)
+  </pre>
+  <p data-pid="8e6f3f">Imbalance technique: <b>add up, with signs, the gap between dark and light cells that each piece covers; the total is the gap of whatever the pieces fill, so if the total can never equal the shape’s own gap, no packing exists, and even-or-odd is often enough to see it.</b> The same holds for pieces of cubes joined face to face, filling boxes; the cellar names the best-known set of them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math2.6.1</span><span class="ph understand">understand</span>How does adding up the signed colour gap of each piece show that a set of pieces can fill no rectangle, even when the areas match?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math27">
+  <h2 class="sthead"><span class="stno">7math27</span>Four Quarters and One Piece in the Middle</h2>
+  <p data-pid="f0e11c">Terry tiles a floor of 8 by 8 squares where one square, anywhere, is taken by a drain. Her tiles are L-shapes of three squares. The 63 squares left are 21 tiles, and no colouring she tries blocks it, so she builds. She splits the floor into four quarters of 4 by 4. The drain lies in one. She lays one L across the centre so that it takes one square from each of the other three quarters.</p>
+  <p data-pid="c8e610">Now each quarter is a 4 by 4 floor with one square gone, the same puzzle smaller. She splits each again into quarters of 2 by 2 and does the same, and a 2 by 2 floor with one square gone is exactly one L.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the step, by induction on n (4c)">
+2^{n+1} \text{ by } 2^{n+1}, \text{ one gone} @@ the case to build
+\text{four quarters of } 2^n \text{ by } 2^n @@ the gone square in one
+\text{one L across the centre} @@ one square from each other quarter
+\htmlClass{new}{\text{four smaller floors, one gone each}} @@ the hypothesis covers them
+  </pre>
+  <p data-pid="cf21fd">Quarter technique: <b>L-shapes of three squares tile every floor of 2ⁿ by 2ⁿ with any one square gone: split it into quarters, lay one L across the centre to take a square from each quarter that has none gone, and tile each quarter by induction.</b> The area always allows it, since 4ⁿ − 1 is a multiple of 3: true at n = 0, and 4ⁿ⁺¹ − 1 is four times 4ⁿ − 1, plus 3.</p>
+  <p data-pid="e586dd">Barriers prove a target out of reach; they never prove one within reach. Failing to find a barrier proves nothing either way. Where the counts all allow it, as here, the proof that it can be done is a building, step by step.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math2.7.1</span><span class="ph understand">understand</span>Why does splitting a floor with one square gone into quarters, with one piece laid across the centre, give a tiling for every size by induction, and why can no colouring argument prove that a tiling exists?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math28">
+  <h2 class="sthead"><span class="stno">7math28</span>Moves to Watch Out For</h2>
+  <p data-pid="963b54">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the area divides, so it fits}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the area is the coarsest count; a colour count can still forbid it (7math22)
+\text{MU: try longer lists}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but no list ever reaches it; the count of I’s is never a multiple of 3 (7math21)
+\text{odd gap: one odd place, one even}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; an odd gap puts both blocks of the pair on places of one kind (7math23)
+\text{chessboard colours for } 1 \times 4 \text{ stones}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each stone covers two of each and so does the yard; colour by remainders by 4 (7math24)
+\text{no barrier found, so it can be done}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only a building proves a tiling exists (7math27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math2.8.1</span><span class="ph understand">understand</span>Which move above treats matching areas as proof that a covering exists, and what finer count can still rule the covering out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">7·math2.9.1</span><span class="tagq">do</span>Take a board coloured like a chessboard with an even number of squares on each side, remove one dark and one light square anywhere, and cover the rest with tiles of two squares. Then give a way of doing it that works wherever the two removed squares are.</div>
+  <div class="chq"><span class="chid">7·math2.9.2</span><span class="tagq">make</span>Make up a rewriting game with a start word, a target word and rules, in which the target cannot be reached, and give the barrier that shows it. Then change one rule so that the barrier breaks, and reach the target.</div>
+  <div class="chq"><span class="chid">7·math2.9.3</span><span class="tagq">converse</span>The slant colouring rules out a covering by straight tiles when its colour counts differ. Decide whether a rectangle whose slant colour counts are all equal can always be covered by such tiles, and prove it or find one that cannot.</div>
+  <div class="chq"><span class="chid">7·math2.9.4</span><span class="tagq">edge</span>Say what the place-parity argument gives when the two members of each pair must be as many places apart as their number, rather than having that many blocks between them, and check its answer against rows you can build.</div>
+  <div class="chq"><span class="chid">7·math2.9.5</span><span class="tagq">open</span>No formula is known for the number of shapes made of a given number of squares joined edge to edge. Say what makes counting them up to turning and flipping hard, and what a formula would have to get right.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r07math.html">← 7·math · can a knight visit every square just once?</a><a href="r07math3.html">7·math3 · who really wins at the dice and card table? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="7672dc">A barrier is an <b>invariant</b>, and proofs of this kind are <b>invariance arguments</b>; a count that a move always lessens, as in 4l2, is a <b>monovariant</b>. The word game is the <b>MU puzzle</b> in the <b>MIU system</b>, a small <b>formal system</b> or <b>string rewriting system</b>. The colour count is a <b>colouring argument</b>, and the board with two corners off is the <b>mutilated chessboard problem</b>; that a board with one square of each colour removed can always be covered is <b>Gomory’s result</b>. The stacks of blocks are <b>Langford pairings</b> or <b>Langford sequences</b>, and with each pair as far apart as its number they are <b>Skolem sequences</b>. Shapes of squares joined edge to edge are <b>polyominoes</b>, counted here as <b>free polyominoes</b>: <b>dominoes</b>, <b>trominoes</b>, <b>tetrominoes</b>, <b>pentominoes</b> and <b>hexominoes</b>; shapes of cubes are <b>polycubes</b>, and the best-known set of them is the <b>Soma cube</b>. Filling boxes with bricks is <b>brick packing</b>, studied in <b>de Bruijn’s result on harmonic bricks</b>, and the best-known box puzzles are the <b>Slothouber-Graatsma puzzle</b> and the <b>Conway puzzle</b>. The quarter step is <b>Golomb’s tromino tiling</b>, a <b>proof by induction</b> that is also a <b>divide and conquer</b> recipe.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1209f5">Douglas Hofstadter set the MU puzzle in <i>Gödel, Escher, Bach</i> in 1979. Max Black posed the mutilated chessboard in <i>Critical Thinking</i> in 1946, and Martin Gardner and others spread the colouring answer; Ralph Gomory’s answer to the one-of-each case was published by Ross Honsberger in 1973. C. Dudley Langford described the stacks in the <i>Mathematical Gazette</i> in 1958, after watching his son play with coloured blocks, and Roy O. Davies settled which counts work in 1959; Thoralf Skolem studied his sequences in 1957. Solomon Golomb named polyominoes in a talk of 1953, published in 1954 with the tromino tiling, and brought them to a wide audience in his book <i>Polyominoes</i> of 1965. Piet Hein invented the Soma cube in 1933. Nicolaas Govert de Bruijn wrote on filling boxes with bricks in 1969, and Jan Slothouber and William Graatsma made their puzzle in the 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

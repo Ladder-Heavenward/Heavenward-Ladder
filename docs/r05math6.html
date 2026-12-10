@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·math6 · How Do Lightning Calculators Do It?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05math5.html">← 5·math5 how do board players count who is ahead?</a><a href="r05math7.html">next: 5·math7 how fast if two work together? →</a></p>
+  <div class="tags"><span class="tag math">5·math6 · mathematics</span></div>
+  <h1>How Do Lightning Calculators Do It?</h1>
+  <p data-pid="1872bb">How do lightning calculators do it? Some people square a two-digit number, multiply by eleven, take a cube root or subtract a long number faster than anyone can find a pencil. They are not doing the long sum quickly. They are doing a different, shorter sum that always gives the same answer. This page writes each shortcut as a sum of letters with place values, the way 4i8 reads a row of digits, and proves it with 5i’s grid of cells and 5h’s fractions: squares ending in five, products near a hundred, times eleven by neighbours, subtracting by adding nines, division in one row, cube roots by the last digit, the trick that always gives 1089, a mean found from a guess, and a play arithmetic whose adding keeps the larger digit and whose multiplying keeps the smaller.</p>
+  <p class="gesture" data-pid="0e1814">Write the number as ten times a, plus b, or as its digits times their places. Multiply out with the grid of cells, collect what has a factor of ten or a hundred, and read off which digits land in which place. What looks like a trick is an identity: a sameness of two sums that holds for every value of the letters.</p>
+</header>
+
+<section class="class step" data-step="5math61">
+  <h2 class="sthead"><span class="stno">5math61</span>Squares Ending in Five, Products Near a Hundred</h2>
+  <p data-pid="f0ac00">Joy keeps a market stall. Asked for 35 trays at 35 coins a tray, she says 1225 at once. Her rule: the tens digit, 3, times one more, 4, gives 12; write 25 after it. Write the number as ten times a, plus five, and multiply out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why 35 · 35 is 1225">
+(10a + 5)^2 = 100a^2 + 100a + 25 @@ square of a sum (5i3)
+= 100 \cdot a(a + 1) + 25 @@ factor out 100 (5d5)
+\htmlClass{new}{a = 3:\ 100 \cdot 12 + 25 = 1225} @@ 
+  </pre>
+  <p data-pid="9e878c">Square-ending-in-five technique: <b>the square of ten times a, plus five, is a times a plus one, in hundreds, followed by twenty-five.</b></p>
+  <p data-pid="8c640d">Asked for 97 trays at 96 coins, Joy says: 97 is 3 short of a hundred and 96 is 4 short; a hundred less both shortfalls is 93; 3 times 4 is 12; so 9312. Write each number as a hundred less its shortfall, and the grid of cells does the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two numbers just under a hundred">
+(100 - x)(100 - y) @@ grid of cells (5i2)
+= 10000 - 100x - 100y + xy @@ 
+= 100 \cdot (100 - x - y) + xy @@ factor out 100
+\htmlClass{new}{100 \cdot 93 + 12 = 9312} @@ x = 3, y = 4
+  </pre>
+  <p data-pid="965427">Near-a-hundred technique: <b>two numbers just under a hundred multiply to a hundred times (the first less the second’s shortfall), plus the product of the two shortfalls.</b> The same works near ten or a thousand, with that number in place of the hundred.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math6.1.1</span><span class="ph understand">understand</span>Why does the square of a number ending in five always end the same way, and what identity lets two numbers just under a round base be multiplied from their shortfalls?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math62">
+  <h2 class="sthead"><span class="stno">5math62</span>Times Eleven by Neighbours</h2>
+  <p data-pid="e315f0">Evita prices eleven of each thing on a list. For 11 · 352 she writes the last digit, 2; then 5 + 2 = 7; then 3 + 5 = 8; then the first digit, 3: the answer is 3872. Eleven times a number is ten times it plus it, so the number is added to itself moved one place left.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 11 · 352 as a shifted copy">
+11 \cdot 352 = 3520 + 352 @@ 10n + n (5d5)
+\text{places: } 3,\ 5{+}3,\ 2{+}5,\ 2 @@ column adding (4i12)
+\htmlClass{new}{= 3872} @@ 
+  </pre>
+  <p data-pid="2cd7da">Neighbour technique: <b>to multiply by eleven, each digit of the answer is a digit of the number plus its right-hand neighbour, carried as in column adding.</b> For 11 · 78 the middle place gets 7 + 8 = 15: write 5 and carry 1 into the 7, giving 858.</p>
+  <p data-pid="0dc539">Twelve times a number is ten times it plus twice it, so for twelve each digit is doubled and its right-hand neighbour added. Evita works 12 · 352 from the right.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 12 · 352, from the right">
+2 \cdot 2 = 4 @@ no neighbour
+2 \cdot 5 + 2 = 12 @@ write 2, carry 1
+2 \cdot 3 + 5 + 1 = 12 @@ write 2, carry 1
+\htmlClass{new}{0 + 3 + 1 = 4:\ 4224} @@ the first digit’s neighbour step
+  </pre>
+  <p data-pid="858888">A whole set of such rules, one for each multiplier up to twelve, lets a person multiply long numbers place by place with nothing harder than doubling, halving and adding; the cellar names it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math6.2.1</span><span class="ph understand">understand</span>Why does multiplying by ten plus a small number come down to working each digit with its right-hand neighbour, and what part does the small number play?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math63">
+  <h2 class="sthead"><span class="stno">5math63</span>Subtract by Adding the Nines</h2>
+  <p data-pid="231ed3">Randy has an old till that can only add. To take 274 from 532 he adds 725 instead, then adds 1, and drops the thousand. Each digit of 725 is nine less the digit of 274 in that place, so finding it never needs a borrow.</p>
+  <p data-pid="4dfb39">From here on, on this page, the <i>nines partner</i> of a number with n digits (zeros in front if needed) is the number whose digits are nine less each of its digits. A number plus its nines partner is n nines: one less than ten to the n.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 532 − 274 on an adding till">
+999 - 274 = 725 @@ the nines partner
+532 + 725 + 1 = 1258 @@ 
+1258 - 1000 = 258 @@ drop the thousand
+\htmlClass{new}{532 + (999 - 274) + 1 - 1000} @@ = 532 − 274
+  </pre>
+  <p data-pid="91a037">Nines technique: <b>to take b from a, add a, the nines partner of b and one, then drop the one in the place worth ten to the n.</b> The last line shows why: the partner, the one and the dropped thousand together are just minus b.</p>
+  <p data-pid="c29ffd">If a is less than b, no one appears in that place, and the answer is negative (5b13): it is minus (ten to the n, less the result). For 274 − 532 the till shows 742, and 1000 − 742 = 258, so the answer is −258.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math6.3.1</span><span class="ph understand">understand</span>Why does adding the nines partner and one, then dropping the leading one, take one number from another, and what shows that the answer is negative?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math64">
+  <h2 class="sthead"><span class="stno">5math64</span>Division in One Row</h2>
+  <p data-pid="cdc24b">Sarah splits 4375 tickets into 7 equal books. She writes only the answer, carrying each remainder in her head: 43 by 7 is 6, remainder 1; the 1 in front of 7 makes 17, which by 7 is 2, remainder 3; the 3 in front of 5 makes 35, which by 7 is 5. Each book gets 625.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 4375 by 7, in one row">
+43 = 7 \cdot 6 + 1 @@ division with remainder (4j7)
+17 = 7 \cdot 2 + 3 @@ the 1 carried in front
+35 = 7 \cdot 5 + 0 @@ the 3 carried in front
+\htmlClass{new}{4375 = 7 \cdot 625} @@ 
+  </pre>
+  <p data-pid="f19cc3">Short-division technique: <b>to divide by one digit, work from the left; divide each digit with the carried remainder in front of it, write the quotient digit, and carry only the new remainder to the next place.</b></p>
+  <p data-pid="6b4872">It works because of place value (4i8). The 1 left over from 43 hundreds is 1 hundred, which is 10 tens, and 10 tens with the 7 tens already there make 17 tens. Carrying a remainder in front of the next digit is exactly that trade.</p>
+<div class="eqline c6" data-tex="4375 = 43 \cdot 100 + 7 \cdot 10 + 5"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math6.4.1</span><span class="ph understand">understand</span>In dividing by one digit in a single row, why does a remainder go in front of the next digit, and what does it stand for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math65">
+  <h2 class="sthead"><span class="stno">5math65</span>Dividing by x Less a Number</h2>
+  <p data-pid="7c1c77">Claire lays a rectangle of tiles whose count, for a room size x, is 2x² + 3x − 5. One side is x − 1 tiles long. To find the other side she writes the numbers 2, 3 and −5 in a row and runs a short division with the number 1: bring the 2 down; 2 · 1 + 3 = 5; 5 · 1 − 5 = 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 2x² + 3x − 5 by x − 1">
+2,\quad 3,\quad -5 \qquad a = 1 @@ the row, highest power first
+2,\quad 2 \cdot 1 + 3 = 5 @@ 
+5 \cdot 1 - 5 = 0 @@ nothing left over
+\htmlClass{new}{(x - 1)(2x + 5) = 2x^2 + 3x - 5} @@ check: grid of cells (5i2)
+  </pre>
+  <p data-pid="d73b0f">One-row technique: <b>to divide a sum of powers of x by x − a, write its numbers in a row from the highest power; bring the first down, then at each place multiply the last result by a and add the number there; the results are the quotient’s numbers, and the last is what is left over.</b></p>
+  <p data-pid="c3ca28">For a square term the grid of cells shows why. Multiply x − a by px + q and add a leftover r: the numbers in the row are p, then q less ap, then r less aq. Undo each, as 5g5 undoes in reverse, and you have the row’s steps.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the row works">
+(x - a)(px + q) + r @@ 
+= px^2 + (q - ap)x + (r - aq) @@ grid of cells (5i2)
+\htmlClass{new}{q = \text{2nd} + ap,\ \ r = \text{3rd} + aq} @@ add to both sides (5g)
+  </pre>
+  <p data-pid="8c7c48">Rung 9 divides one polynomial by another in general, as 4j divided numbers, and shows the leftover is always what the row leaves.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math6.5.1</span><span class="ph understand">understand</span>How does a single row of numbers divide a sum of powers by the letter less a number, and why does each step multiply and add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math66">
+  <h2 class="sthead"><span class="stno">5math66</span>Cube Roots by the Last Digit</h2>
+  <p data-pid="9b160f">At a fair Terry asks someone to cube a two-digit number in secret and call out the answer: 157464. Terry says 54 at once. She uses two facts. The last digit 4 can only come from a number ending in 4. And 157, the thousands, lies between 5 · 5 · 5 = 125 and 6 · 6 · 6 = 216, so the tens digit is 5.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>last digit</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
+    <tr><th>its cube ends in</th><td>0</td><td>1</td><td>8</td><td>7</td><td>4</td><td>5</td><td>6</td><td>3</td><td>2</td><td>9</td></tr>
+  </table></div>
+  <p data-pid="3ef531">Write the number as 10a + b. Multiplying it out three times by the grid of cells, every term but b · b · b has a factor of 10, so the cube’s last digit is the last digit of b’s cube. The table shows ten different last digits, so the last digit of the cube names b.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tens digit from the thousands">
+(10a)^3 \le N \lt (10a + 10)^3 @@ b is less than 10 (4h10)
+1000a^3 \le N \lt 1000(a + 1)^3 @@ power of a product (5h)
+\htmlClass{new}{125 \le 157 \lt 216:\ a = 5} @@ the thousands of 157464
+  </pre>
+  <p data-pid="5a328e">Last-digit technique: <b>for an exact cube of a two-digit number, the cube’s last digit names the number’s last digit, and the whole thousands, lying between two cubes of digits, name its tens digit.</b> Fifth powers are easier still: a number and its fifth power always end in the same digit.</p>
+  <p data-pid="951336">The trick needs an exact cube of a whole number. Rung 8 gives every positive number a cube root (8f4), and most of those roots are not whole.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math6.6.1</span><span class="ph understand">understand</span>Why does the last digit of an exact cube name the last digit of the number cubed, and how do the thousands fix the tens digit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math67">
+  <h2 class="sthead"><span class="stno">5math67</span>Reverse, Take Away, Reverse, Add</h2>
+  <p data-pid="c0dfd8">Mike asks for a three-digit number whose first digit is at least two more than its last: 732. Reverse it, 237, and take it away: 495. Reverse that, 594, and add: 1089. Every such number gives 1089.</p>
+  <p data-pid="1e9933">Write the number as 100a + 10b + c. Taking away its reverse cancels the middle and leaves 99 times the gap d = a − c, which is from 2 to 9.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first difference">
+(100a + 10b + c) - (100c + 10b + a) @@ 
+= 99 \cdot (a - c) = 99d @@ collect (5d)
+99d = 100(d - 1) + 90 + (10 - d) @@ digits d − 1, 9, 10 − d
+  </pre>
+  <p data-pid="32a6bf">Now the digits of 99d are known in letters, so reversing and adding is a sum of letters, and the letters cancel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reverse and add">
+100(d - 1) + 90 + (10 - d) @@ 
++\ 100(10 - d) + 90 + (d - 1) @@ the reverse
+\htmlClass{new}{= 900 + 180 + 9 = 1089} @@ every d cancels
+  </pre>
+  <p data-pid="7b4bda">Place-value technique: <b>to prove a digit trick, write each number as its digits times their places, do the arithmetic on the letters, and check that the digits stay digits; whatever is left once the letters cancel is the trick’s answer.</b> If the gap is 1 the difference is 99, and the trick works only if it is written 099 before reversing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math6.7.1</span><span class="ph understand">understand</span>How does writing a number as its digits times their places prove a digit trick, and why must the digits of each step stay digits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math68">
+  <h2 class="sthead"><span class="stno">5math68</span>Guess the Middle, Then Correct</h2>
+  <p data-pid="e186f6">Jean weighs five bags of flour: 497, 502, 499, 505 and 501 grams. The mean of a list is its total over its count, as 5j6’s average speed is total length over total time. Rather than add the big numbers, she guesses 500 and adds only the differences from it.</p>
+  <p data-pid="3895d8">From here on, on this page, a <i>guessed centre</i> is any number chosen near the middle of a list, to be taken away from every member.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five bags, guessed centre 500">
+-3,\ \ 2,\ \ -1,\ \ 5,\ \ 1 @@ each bag less 500
+\text{total } 4,\ \ \tfrac{4}{5} = 0.8 @@ the mean difference
+\htmlClass{new}{500 + 0.8 = 500.8 \text{ grams}} @@ the mean
+  </pre>
+  <p data-pid="0becf7">Guessed-centre technique: <b>the mean of a list is any guessed centre plus the mean of the differences from it; and if every difference is a whole number of one step, the mean is the centre plus the step times the mean count of steps.</b> Each member is the centre plus its difference, and sums add term by term (4k), so the total is the count times the centre plus the total difference.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 480, 520, 500, 560 grams">
+\text{centre } 500,\ \text{step } 20 @@ 
+-1,\ \ 1,\ \ 0,\ \ 3 \text{ steps} @@ mean count 3/4
+\htmlClass{new}{500 + 20 \cdot \tfrac34 = 515} @@ check: 2060 over 4
+  </pre>
+  <p data-pid="a58c80">The same shift finds a list’s spread, how far its members sit from the mean, without big squares; rung 8’s statistics annex measures spread and carries that part.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math6.8.1</span><span class="ph understand">understand</span>Why does the mean of a list equal a guessed centre plus the mean of the differences from it, and how does a common step make the differences smaller still?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math69">
+  <h2 class="sthead"><span class="stno">5math69</span>Larger-Of Adding, Smaller-Of Times</h2>
+  <p data-pid="ce623f">Evita and Randy invent a game on the back of a menu. To add two numbers, line up the columns and keep the larger digit in each. To multiply, run column multiplying (4i13), but times of two digits keeps the smaller, and the rows are added by keeping the larger. No column ever carries.</p>
+  <p data-pid="1479a3">From here on, on this page, <i>larger-of adding</i> and <i>smaller-of times</i> are these two ways of combining numbers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 169 by 248, smaller-of times">
+8 \text{ on } 169:\ \ 168 @@ smaller of 8 and each digit
+4 \text{ on } 169:\ \ 1440 @@ one place left
+2 \text{ on } 169:\ \ 12200 @@ two places left
+\htmlClass{new}{\text{larger in each column: } 12468} @@ larger-of adding
+  </pre>
+  <p data-pid="41658a">Digit-rule technique: <b>column adding and column multiplying work for any pair of digit rules that keep 5d’s techniques of order, brackets and spreading; larger-of and smaller-of keep them, so the columns need no carrying.</b> Spreading is the one to check: the smaller of d and (the larger of e and f) is the larger of (the smaller of d and e) and (the smaller of d and f). In this game 9 does the job of one and 0 the job of nought.</p>
+  <p data-pid="a24329">From here on, on this page, a <i>smaller-of prime</i> is a number other than 9 whose only smaller-of products are 9 times it and it times 9. A number with no digit 9 is never one: if its largest digit is d, then d times it gives it back. Every two-digit number with a 9 in it is one, since only 9 can keep that 9 in a product of one digit and two.</p>
+  <p data-pid="ac0ba8">Rung 44 builds whole number systems with operations of its own, and asks which of the old techniques survive.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math6.9.1</span><span class="ph understand">understand</span>Why do column adding and column multiplying still work when adding keeps the larger digit and multiplying keeps the smaller, and why must a prime in that game contain the top digit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math610">
+  <h2 class="sthead"><span class="stno">5math610</span>Moves to Watch Out For</h2>
+  <p data-pid="d2c390">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+45^2 = 4 \cdot 4 \text{ hundreds} + 25\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the tens digit times one more: 4 · 5 = 20, so 2025 (5math61)
+11 \cdot 78 = 7158\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the 15 in the middle place is a sum to carry, not two digits to write: 858 (5math62)
+532 - 274 = 532 + 725\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the one must be added and the thousand dropped: 1258 less 1000 (5math63)
+\text{last digit 4, so its cube root ends in 4}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the trick holds only for exact cubes of whole numbers (5math66)
+\text{reverse } 99 \text{ to get } 99\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the difference must be kept to three digits, 099, before it is reversed (5math67)
+\text{mean} = 500 + 4\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the total of the differences must be divided by the count: 500 + 4/5 (5math68)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math6.10.1</span><span class="ph understand">understand</span>Which move above forgets that a sum in one place may carry into the next, and what does the neighbour rule do with it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·math6.11.1</span><span class="tagq">do</span>Choose two numbers just over a hundred, not under it, and work out the identity that multiplies them from how far each is over. Check it on a pair of your own.</div>
+  <div class="chq"><span class="chid">5·math6.11.2</span><span class="tagq">make</span>Make a rule like the neighbour rule for multiplying by nine, using ten times the number less the number, and test it on a number with a zero in it.</div>
+  <div class="chq"><span class="chid">5·math6.11.3</span><span class="tagq">converse</span>The nines partner turns taking away into adding. Decide whether taking away can likewise turn adding into taking away, and say what the partner and the dropped place would have to be.</div>
+  <div class="chq"><span class="chid">5·math6.11.4</span><span class="tagq">edge</span>Say what the reverse-and-add trick gives when the first and last digits are equal, and when they differ by one, and point to the line of the proof that changes.</div>
+  <div class="chq"><span class="chid">5·math6.11.5</span><span class="tagq">open</span>In the larger-of and smaller-of game, find the smaller-of primes with three digits for yourself. Say what pattern you would test to count them for every length, and why the two-digit argument does not settle it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05math5.html">← 5·math5 · how do board players count who is ahead?</a><a href="r05math7.html">5·math7 · how fast if two work together? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="72939c">Doing arithmetic in the head is <b>mental calculation</b>, and its fastest performers are called <b>lightning calculators</b> or <b>mental calculators</b>. The neighbour rules belong to the <b>Trachtenberg system</b> of speed multiplication. Subtracting by adding the nines partner is the <b>method of complements</b>, and the nines partner is the <b>nines’ complement</b>; adding one more gives the <b>tens’ complement</b>. Division in one row is <b>short division</b>; an older layout that crossed out digits as it went is <b>galley division</b>, or the scratch method. The one-row division by x − a is <b>synthetic division</b>, also called <b>Ruffini’s rule</b>; the same row, used to work out a polynomial’s value, is <b>Horner’s method</b>. Cube roots by the last digit are <b>cube root extraction</b> tricks. The reverse-and-add trick is the <b>1089 trick</b>. The mean found from a guess is the <b>assumed mean</b> method, and dividing the differences by a common step is <b>coding</b>. The menu game is <b>lunar arithmetic</b>, first named <b>dismal arithmetic</b>, and its primes are <b>lunar primes</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="010870">Blaise Pascal’s adding machine of 1642 subtracted with nines’ complements. Paolo Ruffini described the one-row division in 1804, and William George Horner published the related method in 1819. Jakow Trachtenberg worked out his system in the 1940s; it reached English readers in 1960, in a book by Ann Cutler and Rudolph McShane. Galley division was the usual way to divide in Europe until about the seventeenth century. Zerah Colburn toured as a child lightning calculator in the early nineteenth century, and Shakuntala Devi and Wim Klein performed root extraction in the twentieth. David Applegate, Marc LeBrun and N. J. A. Sloane set out dismal arithmetic, later renamed lunar arithmetic, in 2011. No first source is settled for the 1089 trick or for the assumed mean.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·math11 · Which Doors Are Left Open?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04math10.html">← 4·math10 where does a number game end up?</a><a href="r04math2.html">next: 4·math2 how can one call save all the prisoners but one? →</a></p>
+  <div class="tags"><span class="tag math">4·math11 · mathematics</span></div>
+  <h1>Which Doors Are Left Open?</h1>
+  <p data-pid="1b600e">Which doors are left open? A corridor has 100 closed doors, numbered 1 to 100, and 100 people walk down it one after another. The first opens every door; the second changes every second door, closing the open and opening the closed; the third changes every third door; and so on, the last changing only door 100. At the end, which doors stand open? This page answers puzzles like this with the tools of 4j: divisors, remainders, primes and a number’s prime list. It counts divisors, crosses out multiples, counts multiples, builds lists by crossing out by place, makes new primes from old ones, counts the zeros at the end of a factorial, finds the numbers with record numbers of divisors, and plays a game against a collector who takes divisors.</p>
+  <p class="gesture" data-pid="0e86cd">Turn the puzzle into a question about divisors or multiples of each number. Count the divisors by pairing them, or by reading the prime list; count the multiples below a bound by one division with remainder. Where a list is made by crossing things out, ask what a number must be for it to survive, and check the first few by hand.</p>
+</header>
+
+<section class="class step" data-step="4math111">
+  <h2 class="sthead"><span class="stno">4math111</span>Doors Changed Once for Each Divisor</h2>
+  <p data-pid="ed9528">Follow one door, say door 12. Person d changes it exactly when d divides 12 (4j1): persons 1, 2, 3, 4, 6 and 12. That is six changes, an even count, so door 12 ends closed. Door 9 is changed by persons 1, 3 and 9: three changes, so it ends open.</p>
+  <p data-pid="3c4430">Divisors come in pairs: d divides n when d times some q is n, and then q divides n too. The pairs for 12 are 1 and 12, 2 and 6, 3 and 4. A divisor is paired with itself only when d times d is n. So the count of divisors is odd exactly when n is a square.</p>
+  <pre class="lines" data-k="ember" data-label="this page: divisors in pairs">
+12:\ 1 \cdot 12,\ 2 \cdot 6,\ 3 \cdot 4 @@ six divisors: closed
+9:\ 1 \cdot 9,\ 3 \cdot 3 @@ 3 pairs with itself: open
+\htmlClass{new}{\text{open: } 1, 4, 9, \ldots, 100} @@ the ten squares
+  </pre>
+  <p data-pid="7ec917">Divisor-pair technique: <b>the divisors of a number other than 0 pair off, each d with the q for which d times q is the number; the count of divisors is odd exactly when some d is paired with itself, that is, when the number is a square.</b> A door changed once for each divisor of its number is open at the end exactly when that number is a square.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math11.1.1</span><span class="ph understand">understand</span>Why do the divisors of a number come in pairs, and why does that make the count of divisors odd exactly for squares?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math112">
+  <h2 class="sthead"><span class="stno">4math112</span>Counting Multiples: Fizz and Buzz</h2>
+  <p data-pid="9c94f7">Joy and Evita count aloud in turn from 1, but say “fizz” for a multiple of 3, “buzz” for a multiple of 5, and “fizz buzz” for a multiple of both. Up to 100, how many of each do they say? The multiples of 3 up to 100 number 33, since 100 = 3 · 33 + 1 (4j7). The multiples of 5 number 20.</p>
+  <p data-pid="df0519">A number divisible by both 3 and 5 is divisible by 15, because 3 is a prime that does not divide 5 and so divides the other factor (4j14). So the multiples of both are the multiples of 15, and there are 6 of them. The other answers are separate piles (4k5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: what is said, 1 to 100">
+\text{fizz buzz: } 6 @@ 100 = 15 · 6 + 10
+\text{fizz: } 33 \text{ less } 6 = 27 @@ 
+\text{buzz: } 20 \text{ less } 6 = 14 @@ 
+\htmlClass{new}{\text{the number: } 100 \text{ less } 47 = 53} @@ 
+  </pre>
+  <p data-pid="40d371">Multiple-count technique: <b>the multiples of d from 1 to n number the quotient of n by d; a number divisible by two numbers that share no prime is divisible by their product, so counts of “both”, “one only” and “neither” come from three quotients.</b> The same reason makes the pattern of answers repeat every 15 numbers.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math11.2.1</span><span class="ph understand">understand</span>How is the count of multiples of a number up to a bound found, and why are the numbers divisible by two numbers with no common prime exactly the multiples of their product?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math113">
+  <h2 class="sthead"><span class="stno">4math113</span>Crossing Out Multiples</h2>
+  <p data-pid="bf494b">Sarah writes the numbers 2 to 100. She circles 2 and crosses out every multiple of 2 after it. The first number left uncrossed, 3, she circles, and crosses out its multiples. Then 5, then 7. The next uncrossed number is 11, and 11 times 11 is 121, past 100, so she stops: every number still uncrossed is prime. There are 25.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the primes to 100">
+\text{cross out multiples of } 2, 3, 5, 7 @@ 
+11 \cdot 11 = 121 \gt 100 @@ stop here
+\htmlClass{new}{2, 3, 5, 7, 11, \ldots, 89, 97} @@ 25 primes
+  </pre>
+  <p data-pid="88ef95">Why she may stop: a number n above 1 that is not prime has a least divisor p above 1, which is prime (4j10), and n is p times some q with q at least p. So p times p is at most n. Every number up to 100 that is not prime has a prime divisor whose square is at most 100, and was crossed out.</p>
+  <p data-pid="5ac4f1">Crossing-out technique: <b>to list the primes up to n, take the least number not yet crossed out, keep it as prime, and cross out its multiples; stop once that number times itself passes n, and every number left is prime.</b></p>
+  <p data-pid="8e9f09">A wheel saves work. Write the numbers in six columns, by their remainder by 6. The columns for remainders 0, 2, 3 and 4 hold only multiples of 2 or 3. So after 2 and 3, every prime is in the column for remainder 1 or 5, and a sieve can skip the other four columns from the start.</p>
+<div class="eqline c6" data-tex="\text{primes past 3: } 6 \cdot q + 1 \text{ or } 6 \cdot q + 5"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math11.3.1</span><span class="ph understand">understand</span>Why may the crossing out of multiples stop once the next prime times itself passes the bound, and how does a wheel let the sieve skip numbers from the start?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math114">
+  <h2 class="sthead"><span class="stno">4math114</span>Primes That Line Up</h2>
+  <p data-pid="7b4d4a">Randy writes the numbers in a square spiral on squared paper, starting from 1 in the middle and turning left at each corner, and colours the primes. They are not scattered evenly: many fall along slanting lines. A spiral started from 41 puts one slanting line through the numbers n · n + n + 41.</p>
+  <pre class="lines" data-k="ember" data-label="this page: n · n + n + 41">
+n = 0, 1, 2, 3:\ 41, 43, 47, 53 @@ all prime
+\text{prime for every } n \text{ from } 0 \text{ to } 39 @@ 
+40 \cdot 40 + 40 + 41 = 1681 = 41 \cdot 41 @@ not prime
+\htmlClass{new}{41 \cdot 41 + 41 + 41 = 41 \cdot 43} @@ not prime
+  </pre>
+  <p data-pid="dcd1b1">Prime-rich technique: <b>a rule built from products and sums of n with whole numbers can give many primes in a row but never only primes; when its last added number is more than 1, putting that number in place of n makes every term a multiple of it, and the value, bigger than it, is not prime.</b> With 41 in place of n, each of the three terms is a multiple of 41, so their sum is (4j2). The same holds for every such rule, whatever its last added number, but the proof in general needs the arithmetic of remainders that rung 43 builds.</p>
+  <p data-pid="49f896">Why the lines in the spiral are rich in primes is not fully explained; showing which rules of this kind give infinitely many primes is still out of reach, beyond what rung 43 builds.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math11.4.1</span><span class="ph understand">understand</span>Why can no rule made of products and sums of a number with whole numbers give only primes, and what makes some such rules give primes for a long run?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math115">
+  <h2 class="sthead"><span class="stno">4math115</span>Crossing Out by Place</h2>
+  <p data-pid="450051">Claire lists the odd numbers: 1, 3, 5, 7, 9 and on. The second number left is 3, so she crosses out every third number of the list as it now stands: 5, 11, 17 and on. The next number left after 3 is 7, so she crosses out every seventh number of what is left. Then every ninth, and so on, always counting places in the list as it stands, not dividing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: crossing out by place">
+1, 3, \not 5, 7, 9, \not{11}, 13, 15, \not{17} @@ every third
+\text{then every seventh place} @@ 19, 39 and on go
+\htmlClass{new}{1, 3, 7, 9, 13, 15, 21, 25, \ldots} @@ the survivors
+  </pre>
+  <p data-pid="606342">Place-sieve technique: <b>a list made by crossing out every k-th member of the list as it stands, with k read off the list itself, is built by place, not by divisibility; compare it with the primes by counting its members below each bound.</b> Below 100 it keeps 23 numbers, against 25 primes, and its counts stay close to the primes’ counts far beyond. Rules by place mimic much of what primes do, which shows how much of that comes from crossing out alone.</p>
+  <p data-pid="9b2868">A list can also build itself by sums: start with 1 and 2, and add as the next member the least number that is the sum of two different earlier members in exactly one way. It begins 1, 2, 3, 4, 6, 8, 11, 13, 16, 18. Here too each member depends only on the list before it, looking back at every member so far, the way 4h12’s strong induction looks back at every case.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math11.5.1</span><span class="ph understand">understand</span>How does crossing out by place in a list differ from crossing out multiples, and how can such a list be compared with the primes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math116">
+  <h2 class="sthead"><span class="stno">4math116</span>A New Prime From the Old Ones</h2>
+  <p data-pid="8f76a8">Jean starts with the prime 2. She multiplies every prime she has, adds 1, and takes the least prime divisor of the answer as her next prime. 2 + 1 = 3; 2 · 3 + 1 = 7; 2 · 3 · 7 + 1 = 43; 2 · 3 · 7 · 43 + 1 = 1807 = 13 · 139, so the next is 13.</p>
+  <pre class="lines" data-k="ember" data-label="this page: multiply all, add one, least prime divisor">
+2 \to 3 \to 7 \to 43 @@ 
+1807 = 13 \cdot 139 \to 13 @@ 
+\to 53 \to 5 \to 6221671 \to \ldots @@ 
+\htmlClass{new}{\text{never one already listed}} @@ 4j16
+  </pre>
+  <p data-pid="b78584">Prime-maker technique: <b>multiply every prime found so far and add 1; the answer is divided by none of them, so its least divisor above 1 is a new prime.</b> This is 4j16’s endless-primes argument run as a machine: each listed prime divides the product, so if it divided the product plus 1 it would divide 1 (4j3).</p>
+  <p data-pid="22ef31">Multiplying the first primes and adding 1 need not give a prime: 2 · 3 · 5 · 7 · 11 · 13 + 1 = 30031 = 59 · 509. The argument never claimed it would; it needs only that every prime divisor is new. Whether Jean’s machine reaches every prime sooner or later is not known.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math11.6.1</span><span class="ph understand">understand</span>Why is the least prime divisor of the product of some primes plus one always a prime not among them, and why need that number itself not be prime?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math117">
+  <h2 class="sthead"><span class="stno">4math117</span>Zeros at the End of a Factorial</h2>
+  <p data-pid="234d77">Mike wants the number of zeros at the end of 100!, the product of 1 to 100 (4k11). Each zero is a factor 10, which is 2 times 5, so count the factors 5 in the prime list (4j17); there are far more 2s. Every multiple of 5 up to 100 gives one 5, and every multiple of 25 gives a second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the 5s in 100!">
+100 = 5 \cdot 20 @@ 20 multiples of 5
+100 = 25 \cdot 4 @@ 4 of them give a second 5
+125 \gt 100 @@ none give a third
+\htmlClass{new}{20 + 4 = 24 \text{ zeros}} @@ the 2s number 97
+  </pre>
+  <p data-pid="f72a9f">Factorial-power technique: <b>the power of a prime p in the prime list of n! is the quotient of n by p, plus the quotient by p times p, plus the quotient by p to the third, and on until the power passes n.</b> Each multiple of p up to n is counted once for each power of p that divides it.</p>
+  <p data-pid="b3cfbe">A related count asks for the power of a prime in a difference of powers. The power of 3 in 4 to the n, less 1, is one more than the power of 3 in n: for n = 1, 3, 9 the answers are 3, 63 = 9 · 7 and 262143 = 27 · 9709. Checking is easy; the proof for all n needs remainders worked as a new arithmetic, which rung 43 builds.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math11.7.1</span><span class="ph understand">understand</span>How is the power of a prime in a factorial counted by quotients, and why is each multiple counted once for every power of the prime that divides it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math118">
+  <h2 class="sthead"><span class="stno">4math118</span>More Divisors Than Any Smaller Number</h2>
+  <p data-pid="152d76">Terry looks for numbers with more divisors than every smaller number: 1, 2, 4, 6, 12, 24, 36, 48, 60, 120 and on. Counting divisors one by one is slow. The prime list (4j17) does it at once: a divisor of 360 = 2³ · 3² · 5 picks a power of 2 from 0 to 3, a power of 3 from 0 to 2, and a power of 5 from 0 to 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the divisors of 360, by stages">
+360 = 2^3 \cdot 3^2 \cdot 5^1 @@ 
+(3 + 1) \cdot (2 + 1) \cdot (1 + 1) @@ choices in stages multiply (4k6)
+\htmlClass{new}{= 24 \text{ divisors}} @@ 
+  </pre>
+  <p data-pid="5e89c6">Divisor-count technique: <b>a number whose prime list has the powers a, b, c and on has (a + 1) times (b + 1) times (c + 1) and on divisors; a record holder uses the smallest primes, with powers that never go up from one prime to the next.</b> If a bigger prime had a higher power than a smaller one, swapping the two powers would keep the count and give a smaller number.</p>
+  <p data-pid="d40820">Multiplying the first few primes gives numbers rich in divisors, though not always records: 2 · 3 · 5 · 7 = 210 has 16 divisors, but so does 120. Some numbers are divided by their own count of divisors: 12 has 6 divisors and 18 has 6. Records for the sum of the divisors compared with the number need fractions; rung 5 brings them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math11.8.1</span><span class="ph understand">understand</span>How does the prime list of a number give its count of divisors, and why must a number with more divisors than every smaller one use powers that never rise from one prime to the next?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math119">
+  <h2 class="sthead"><span class="stno">4math119</span>Sums of Divisors and Runs of Numbers</h2>
+  <p data-pid="126b87">Evita packs sweets into bags of 1, 2, 3, 4, 6 and 12, the divisors of 12, one bag of each size. She wants to hand over any number of sweets from 1 to 12 in whole bags, and she can: 5 = 1 + 4, 7 = 1 + 6, 11 = 1 + 4 + 6. With bags of the divisors of 10, which are 1, 2, 5 and 10, she cannot make 4.</p>
+  <p data-pid="57a958">From here on, a number is <i>fully payable</i> when every number from 1 up to it is a sum of different divisors of it. Fully payable numbers start 1, 2, 4, 6, 8, 12, 16, 18, 20, 24. A rule reads them off the prime list: with the primes in increasing order, each prime must be at most one more than the sum of the divisors of the part of the number made by the smaller primes.</p>
+  <p data-pid="9aba30">The same sweets can be laid out in runs: 15 is 7 + 8, 4 + 5 + 6, and 1 + 2 + 3 + 4 + 5, three ways as a sum of two or more numbers in a row. Twice a run of k numbers from a is k times the sum of the first and last, by 4k8’s doubled sum, and of k and that sum one is odd. That odd factor is an odd divisor of the number above 1, and each odd divisor above 1 gives one run.</p>
+  <pre class="lines" data-k="ember" data-label="this page: runs that add to 15">
+\text{odd divisors: } 1, 3, 5, 15 @@ 
+7 + 8,\ 4 + 5 + 6,\ 1 + 2 + 3 + 4 + 5 @@ 
+\htmlClass{new}{\text{runs} = 4 \text{ less } 1 = 3} @@ 
+  </pre>
+  <p data-pid="0aec6a">Run technique: <b>a number is a sum of two or more numbers in a row in as many ways as it has odd divisors above 1; so the numbers with no such sum are exactly the powers of 2.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math11.9.1</span><span class="ph understand">understand</span>How does the count of odd divisors of a number tell in how many ways it is a sum of a run of numbers in a row, and which numbers have no such sum?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math1110">
+  <h2 class="sthead"><span class="stno">4math1110</span>Playing Against the Divisor Collector</h2>
+  <p data-pid="e41f80">Joy plays a game against a collector with the numbers 1 to 6. Each turn she takes a number, and the collector takes every divisor of it still on the table. She may only take a number that still has a divisor other than itself on the table. When none is left that she may take, the collector takes the rest. She wants the bigger total.</p>
+  <p data-pid="80e928">Taking the biggest first goes badly: 6 gives the collector 1, 2 and 3, and then no number has a divisor left, so the collector takes 4 and 5 too. Joy gets 6, the collector 15. Taking 5 first costs only 1; then 4 costs only 2; then 6 costs only 3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 1 to 6, two orders">
+\text{biggest first: Joy } 6, \text{ collector } 15 @@ 
+5 \to \text{collector } 1 @@ 
+4 \to \text{collector } 2;\ 6 \to \text{collector } 3 @@ 
+\htmlClass{new}{\text{Joy } 15, \text{ collector } 6} @@ 
+  </pre>
+  <p data-pid="cd2e2d">Collector technique: <b>judge each take by what it hands over and by what it shuts off: take first a number whose remaining divisors are few and small, such as the biggest prime, whose only other divisor is 1, and avoid taking the last divisor of numbers you still want.</b> No simple rule gives the best order for every size; for small sizes, labelling every position back from the end, as 4math1 does, finds it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math11.10.1</span><span class="ph understand">understand</span>Why can taking the biggest number first lose badly against a collector who takes all remaining divisors, and what should guide the order of the takes instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math1111">
+  <h2 class="sthead"><span class="stno">4math1111</span>Moves to Watch Out For</h2>
+  <p data-pid="5dfa89">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{door open when its number is prime}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a prime has two divisors, an even count; open doors have an odd count, the squares (4math111)
+\text{fizz: } 33\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the multiples of 3 include the multiples of 15, which are said as fizz buzz; take those 6 away (4math112)
+\text{cross out multiples of every number to } 100\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but once a prime times itself passes the bound every number left is prime (4math113)
+2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 + 1 \text{ is prime}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the argument promises only a new prime divisor, and 30031 is 59 times 509 (4math116)
+\text{zeros in } 100!: \ 100 \text{ by } 5 = 20\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each multiple of 25 gives a second 5; add the quotient by 25 (4math117)
+\text{take the biggest number first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it hands the collector many divisors and leaves nothing you may take; take the cheap ones first (4math1110)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math11.11.1</span><span class="ph understand">understand</span>Which move above counts each multiple of a prime only once when it should be counted once for every power of the prime that divides it, and what count corrects it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·math11.12.1</span><span class="tagq">do</span>Choose a bound, list the primes up to it by crossing out multiples, and say which prime’s multiples were the last you needed to cross out and why.</div>
+  <div class="chq"><span class="chid">4·math11.12.2</span><span class="tagq">make</span>Make up a corridor puzzle in which each person changes only some of the doors their number divides, and find which doors end open by counting divisors.</div>
+  <div class="chq"><span class="chid">4·math11.12.3</span><span class="tagq">converse</span>A square has an odd count of divisors. Decide whether every number with an odd count of divisors is a square, and prove your answer from the pairing of divisors.</div>
+  <div class="chq"><span class="chid">4·math11.12.4</span><span class="tagq">edge</span>Say what the prime-maker gives if it starts from a prime other than the least, and what the factorial-power count gives when the prime is bigger than the number whose factorial is taken.</div>
+  <div class="chq"><span class="chid">4·math11.12.5</span><span class="tagq">open</span>No one knows whether the multiply-all-and-add-one machine started from the least prime reaches every prime. Say what a check by computer can show about this, and what it can never show.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04math10.html">← 4·math10 · where does a number game end up?</a><a href="r04math2.html">4·math2 · how can one call save all the prisoners but one? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="5a3e60">The corridor of doors is the <b>locker problem</b> or <b>100 doors problem</b>, and the count of divisors is the <b>divisor function</b>. The counting game is <b>fizz buzz</b>. Crossing out multiples is the <b>sieve of Eratosthenes</b>, and the six columns are <b>wheel factorization</b>. The spiral is the <b>Ulam spiral</b>, and n · n + n + 41 is <b>Euler’s prime-generating polynomial</b>; a rule of products and sums is a <b>polynomial</b>. Crossing out by place gives the <b>lucky numbers</b>, and the list built by sums the <b>Ulam numbers</b>. Multiplying primes and adding 1 gives <b>Euclid numbers</b> from the first primes, and Jean’s machine the <b>Euclid-Mullin sequence</b>; a product of the first primes is a <b>primorial</b>. The quotient count for a factorial is <b>Legendre’s formula</b>, and the power of a prime in a difference of powers is given by <b>lifting the exponent</b>. Record holders for divisors are <b>highly composite numbers</b>; numbers divided by their count of divisors are <b>refactorable numbers</b>; the records for divisor sums are <b>superabundant</b> and <b>colossally abundant numbers</b>. Fully payable numbers are <b>practical numbers</b>, and numbers that are sums of runs are <b>polite numbers</b>, the powers of 2 being the <b>impolite</b> ones. The collector game is <b>Taxman</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d73c17">The sieve is credited to Eratosthenes of Cyrene in the third century BC, through Nicomachus. Leonhard Euler noted the primes of n · n + n + 41 in 1772, and Stanisław Ulam drew his spiral in 1963. Lucky numbers were proposed by Verna Gardiner, Robert Lazarus, Nicholas Metropolis and Ulam in 1955, and Ulam numbers by Ulam in 1964. Euclid’s <i>Elements</i> (about 300 BC) gives the endless-primes argument; Albert Mullin posed his sequence in 1963. Adrien-Marie Legendre gave the factorial count in 1808. Srinivasa Ramanujan studied highly composite numbers in 1915; Leonidas Alaoglu and Paul Erdős named superabundant and colossally abundant numbers in 1944. Srinivasan coined practical numbers in 1948, and B. M. Stewart and Wacław Sierpiński gave the prime-list rule in 1954 and 1955. The locker problem and fizz buzz are folk puzzles of the classroom; Taxman was described by Diane Resek in the 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·bio4 · How Often Does a Short Word Turn Up in DNA?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04bio3.html">← 4·bio3 how do you read dna letters off a machine?</a><a href="r04comp2.html">next: 4·comp2 when does a counter run out of bits? →</a></p>
+  <div class="tags"><span class="tag bio">4·bio4 · biology</span></div>
+  <h1>How Often Does a Short Word Turn Up in DNA?</h1>
+  <p data-pid="4613e7">How often does a short word turn up in DNA? A cutting enzyme looks for one short run of letters, a gene runs a long way without a stop, a small molecule reads a few letters in the groove of the helix. Each asks how often a given word of n letters appears by chance in a long string. 4·bio counted the 4 to the power n words of length n. This page uses that count: a word of n letters turns up about once in every 4 to the power n places, which sizes the pieces a cutter leaves, makes long runs without a stop rare, tells how many places a reading molecule finds, and sets the size of bigger codes and of the classes into which changes are sorted. It also reads a two-mark screen of colonies for what it shows and what it does not.</p>
+  <p class="gesture" data-pid="47abb7">Count the words of the length asked, by stages-multiply. If every word is taken as equally likely, a given word starts at a given place in 1 of that many cases, so divide the length of the string by the count. Then ask where the real string is not like a random one, since that gap is where the biology is.</p>
+</header>
+
+<section class="class step" data-step="4bio41">
+  <h2 class="sthead"><span class="stno">4bio41</span>Once in Every 4ⁿ Letters</h2>
+  <p data-pid="f8f9c8">Joy reads that a cutting enzyme cuts DNA wherever it finds the six letters GAATTC, and that the small virus she studies is 48502 letters long. There are 4 to the power 6 words of six letters, and the site is one of them. Taken as equally likely, a place starts the site in 1 of 4096 cases (4stat4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a six-letter site in 48502 letters">
+4^6 = 4096 @@ counted functions (4k9)
+48502 = 11 \cdot 4096 + 3446 @@ division with remainder (4j7)
+\htmlClass{new}{\text{about } 11 \text{ or } 12 \text{ sites}} @@ by chance alone
+  </pre>
+  <p data-pid="fc5d44">Site-count technique: <b>a site of n letters turns up about once in every 4 to the power n places, so a string of length L holds about L divided by 4 to the power n sites; s cuts leave s + 1 pieces of a line and s pieces of a ring, each about 4 to the power n long.</b> The virus in fact holds five of these sites: real DNA is not random, and the estimate is a yardstick, not a count.</p>
+  <p data-pid="888936">Many sites read the same as their own reverse complement: reverse the letters and pair each, A with T and C with G. GAATTC does. Such a site has even length, since a middle letter would have to pair with itself, and its first half fixes the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: self-paired sites">
+\text{GAA} \to \text{TTC} @@ first half fixes the second
+\htmlClass{new}{4^m \text{ self-paired sites of length } 2m} @@ counted functions (4k9)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·bio4.1.1</span><span class="ph understand">understand</span>How often does a site of a given length turn up by chance, how many pieces do its cuts leave, and why is a site that is its own reverse complement fixed by its first half?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4bio42">
+  <h2 class="sthead"><span class="stno">4bio42</span>Six Frames, and Runs Without a Stop</h2>
+  <p data-pid="a21a1e">Evita has a stretch of DNA and wants to know where a gene might be. 4bio5 found three ways to read one strand in threes. The other strand, the reverse complement, gives three more: six frames in all. In each frame she looks for a long run of codons with no stop.</p>
+  <p data-pid="a0d856">Of the 64 codons, 61 are not stops. A run of n codons with no stop is a function from n places to 61 codons, so there are 61 to the power n such runs among 64 to the power n (4k9). Taken as equally likely, a run of fifteen is stop-free in fewer than half the cases, and each fifteen more halves it again, by 4g12.</p>
+  <pre class="lines" data-k="ember" data-label="this page: stop-free runs">
+2 \cdot 61^{15} \lt 64^{15} @@ checked by multiplying out
+4 \cdot 61^{30} \lt 64^{30} @@ square both sides (4h10, 4g13)
+\htmlClass{new}{64 \cdot 61^{90} \lt 64^{90}} @@ six fifteens: fewer than 1 in 64
+  </pre>
+  <p data-pid="a83bdd">Open-frame technique: <b>read all six frames, three on each strand; a run of n codons with no stop happens by chance in 61 to the power n of 64 to the power n cases, so a long stop-free run is rare by chance and marks a likely gene.</b> What it does not show: a long open run can still make no protein, and a short gene can hide among chance runs. Rung 7 makes chance itself exact.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·bio4.2.1</span><span class="ph understand">understand</span>Why are there six frames to read, and why is a long run of codons with no stop rare by chance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4bio43">
+  <h2 class="sthead"><span class="stno">4bio43</span>Two Marks on a Colony</h2>
+  <p data-pid="1bfb2d">Sarah is handed a plate of colonies from someone else’s work. Each cell may have taken up a small ring of DNA. The ring carries a gene that lets cells grow when a drug is in the plate, and a gene that turns colonies blue; a piece of DNA put into the ring breaks the blue gene. Her job is only to read the plate.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>grows with drug</th><th>colour</th><th>reading</th></tr>
+    <tr><th>no</th><td>none</td><td>no ring taken up</td></tr>
+    <tr><th>yes</th><td>blue</td><td>a ring, blue gene whole: no piece in it</td></tr>
+    <tr><th>yes</th><td>white</td><td>a ring with the blue gene broken: likely the piece</td></tr>
+  </table></div>
+  <p data-pid="a879d6">Two-mark technique: <b>when one mark shows a ring is present and a second shows a gene in the ring is broken, a colony with the first mark and not the second likely carries a piece in the ring; the two marks together name three cases, since without a ring the second is never read.</b> The rows are 1e6’s rows, with one row that cannot occur.</p>
+  <p data-pid="5f4cb2">What a white colony does not show: that the piece is the right one, whole, or facing the right way, or that the blue gene was not broken some other way. Those need a reading of the letters, as in 4·bio3. How such a ring is planned and made is left out of this page.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·bio4.3.1</span><span class="ph understand">understand</span>How do two marks on a colony sort it into cases, and what does a colony with the first mark and not the second leave unknown?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4bio44">
+  <h2 class="sthead"><span class="stno">4bio44</span>Rings That Read the Groove</h2>
+  <p data-pid="efa90d">Terry reads about small molecules that lie along the groove of DNA and read it without opening it. Each is made of two rows of small rings side by side, of two types, called here P and I. A side-by-side pair of rings reads one base pair by a fixed code.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>rings, side by side</th><th>reads</th></tr>
+    <tr><th>I beside P</th><td>G paired with C</td></tr>
+    <tr><th>P beside I</th><td>C paired with G</td></tr>
+    <tr><th>P beside P</th><td>A paired with T, or T with A</td></tr>
+  </table></div>
+  <p data-pid="6a2f0c">A molecule of k ring pairs reads k base pairs. Each P beside P allows two choices, so by stages-multiply it reads 2 to the power j strings, where j counts the P beside P pairs. Each reads about once in 4 to the power k places.</p>
+  <pre class="lines" data-k="ember" data-label="this page: six ring pairs, two of them P beside P">
+2^2 = 4 \text{ strings read} @@ stages multiply (4k6)
+4^6 = 4096 @@ each string: once in 4096 places
+\htmlClass{new}{4 \cdot L \text{ of } 4096} @@ about L divided by 1024 places
+  </pre>
+  <p data-pid="10ccc7">Ring-code technique: <b>read a ring molecule pair by pair through the code; it reads 2 to the power j strings, where j counts its pairs that cannot tell A from T, and a genome of length L holds about 2 to the power j times L, divided by 4 to the power k, places it reads.</b> A third ring type was later found that tells A from T.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·bio4.4.1</span><span class="ph understand">understand</span>How many strings does a molecule read by a pairing code, and how many places in a long genome does it find by chance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4bio45">
+  <h2 class="sthead"><span class="stno">4bio45</span>Six Letters, or Four at a Time</h2>
+  <p data-pid="ef24ae">Mike reads that a laboratory has added two new letters to DNA that pair with each other, making six. With six letters, a codon of three has 6 to the power 3 spellings; with the old four letters and codons of four, 4 to the power 4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: bigger codes">
+6^3 = 216 @@ six letters, codons of three
+4^4 = 256 @@ four letters, codons of four
+\htmlClass{new}{4^3 = 64} @@ the code in use, for comparison
+  </pre>
+  <p data-pid="ffcfd8">A new amino acid can also be given an old codon, if one can be freed. The cell’s table is a function from codons onto meanings (4bio4). A codon can be freed only if its meaning keeps at least one other codon, and only after every place it is used in the genome is rewritten with another codon of the same meaning. One group did this for two codons of one amino acid and one stop codon, over eighteen thousand rewrites.</p>
+  <p data-pid="bcba4f">Free-a-codon technique: <b>a codon may be taken from the table only if its meaning still has another codon, so that every meaning is still reached, and only once every use of it has been rewritten; a meaning with one codon cannot give it up.</b> 4bio4’s table shows which meanings can spare one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·bio4.5.1</span><span class="ph understand">understand</span>How do more letters or longer codons enlarge a code, and when can a codon be freed from the table for a new meaning?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4bio46">
+  <h2 class="sthead"><span class="stno">4bio46</span>Ninety-Six Kinds of Change</h2>
+  <p data-pid="3f7191">Claire reads a report on the single-letter changes in a tumour’s DNA. Each change is sorted into a class by what changed and by the letter on each side. A change of one letter to another: 4 letters, 3 others each, 12 kinds. But the two strands pair, so a change of C to T on one strand is G to A on the other. The pairs halve the kinds to six, each named from the side where the old letter is C or T.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting the classes">
+4 \cdot 3 = 12 \to 6 @@ paired strands halve it
+6 \cdot 4 \cdot 4 @@ the letter before and after
+\htmlClass{new}{= 96 \text{ classes}} @@ stages multiply (4k6)
+  </pre>
+  <p data-pid="b02b18">Tallying a tumour’s changes into the 96 classes gives a profile (4stat1). Different causes leave different profiles. Sunlight leaves mostly C to T where the C sits beside another C or a T; tobacco smoke leaves many C to A.</p>
+  <p data-pid="361532">Change-class technique: <b>sort each single-letter change by the change, named from the C or T side, and by its two neighbours; that gives 6 times 4 times 4 classes, and the tally over the classes is the tumour’s profile.</b> Splitting a profile into a mix of known causes needs fractions and much more; rung 44 carries it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·bio4.6.1</span><span class="ph understand">understand</span>Why do single-letter changes with their two neighbours fall into the number of classes they do, and why does pairing the strands halve the kinds of change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4bio47">
+  <h2 class="sthead"><span class="stno">4bio47</span>Moves to Watch Out For</h2>
+  <p data-pid="734459">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a 6-letter site: once in } 4 \cdot 6\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each place is a stage, so the count is 4 to the power 6 (4bio41)
+\text{3 cuts in a ring: 4 pieces}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a ring has as many pieces as cuts; a line has one more (4bio41)
+\text{three frames are all}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the other strand gives three more: six (4bio42)
+\text{white colony: the right piece, done}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; white shows only a broken blue gene; the piece must still be read (4bio43)
+\text{free the only codon of a meaning}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; that meaning would be left with none; only a spare codon can be freed (4bio45)
+12 \cdot 4 \cdot 4 = 192 \text{ classes}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a change and its paired change are one class: 6, so 96 (4bio46)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·bio4.7.1</span><span class="ph understand">understand</span>Which move above multiplies where a power is needed, and what does counting functions give instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·bio4.8.1</span><span class="tagq">do</span>Pick a site length, work out about how far apart its sites fall in a random string, then count a real or made-up string’s sites and say whether it has more or fewer than chance suggests.</div>
+  <div class="chq"><span class="chid">4·bio4.8.2</span><span class="tagq">make</span>Make a ring molecule by the pairing code that reads a string you choose, and count how many strings it reads and how many places a long genome would hold by chance.</div>
+  <div class="chq"><span class="chid">4·bio4.8.3</span><span class="tagq">converse</span>A site that is its own reverse complement has even length. Decide whether every even-length string whose first half fixes its second half in this way is its own reverse complement.</div>
+  <div class="chq"><span class="chid">4·bio4.8.4</span><span class="tagq">edge</span>Say what the site-count estimate gives when the site is as long as the genome, and when it is a single letter, and whether each answer makes sense.</div>
+  <div class="chq"><span class="chid">4·bio4.8.5</span><span class="tagq">open</span>Real DNA is not random, so counts of a site differ from the estimate. Say what would have to be known about a genome to predict a site’s count better, and why no rule of whole numbers alone settles it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04bio3.html">← 4·bio3 · how do you read dna letters off a machine?</a><a href="r04comp2.html">4·comp2 · when does a counter run out of bits? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d2f657">A cutting enzyme is a <b>restriction enzyme</b>, its site a <b>recognition site</b>, its pieces <b>restriction fragments</b>; one with a long site is a <b>rare cutter</b>. GAATTC is the site of <b>EcoRI</b>, and the virus is <b>bacteriophage lambda</b>. A site equal to its reverse complement is a <b>palindromic sequence</b>. A long run without a stop is an <b>open reading frame</b>, found by <b>ORF finding</b> in all <b>six frames</b>. The ring of DNA is a <b>plasmid</b>, the drug mark a <b>selectable marker</b>, the blue gene <b>lacZ</b>, and the two marks the <b>blue-white screen</b>, a step of <b>molecular cloning</b>. The ring molecules are <b>pyrrole-imidazole polyamides</b>: P is <b>pyrrole</b>, I <b>imidazole</b>, the third ring <b>hydroxypyrrole</b>, and they read the <b>minor groove</b>. The added letters are an <b>unnatural base pair</b>, such as <b>d5SICS and dNaM</b>, and freeing codons is building an <b>expanded genetic code</b>; the recoded germ is <b>Syn61</b>. The 96 classes are <b>single-base substitution classes</b> in a <b>trinucleotide context</b>, and a cause’s profile is a <b>mutational signature</b>; the sunlight pattern is the <b>ultraviolet signature</b>, the tobacco one the <b>tobacco-smoking signature</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="dff137">Werner Arber, Hamilton Smith and Daniel Nathans shared a Nobel Prize in 1978 for restriction enzymes; Smith found the first one that cuts at a fixed site in 1970. Peter Dervan’s group worked out the ring-pair code in the 1990s, with the hydroxypyrrole ring in 1998. Floyd Romesberg’s group made a germ that kept the d5SICS and dNaM pair in 2014. Jason Chin’s group made Syn61, with three codons freed, in 2019. Ludmil Alexandrov, Michael Stratton and colleagues set out the 96-class signatures in 2013.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

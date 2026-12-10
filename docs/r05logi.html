@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·logi · Which Items Deserve the Best Spot?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05eng2.html">← 5·eng2 which knot keeps the most of a rope’s strength?</a><a href="r05logi2.html">next: 5·logi2 how fast must the line run? →</a></p>
+  <div class="tags"><span class="tag logi">5·logi · logistics</span></div>
+  <h1>Which Items Deserve the Best Spot?</h1>
+  <p data-pid="d3bb59">Which items deserve the best spot? A store room holds hundreds of items, but a few of them carry most of the money. A buyer has a short list of things that are hard to get and a long list of things that are not. A warehouse has a few shelves by the door and many at the back. A workshop has to decide which room goes next to which. Each time the answer is a ranking: by a ratio, by a weighted score or by a sum over pairs, and the best places go to the top of it. This page ranks stock by yearly value and a running share, sorts bought items by two questions, slots items by space over picks, scores sites with weights, places departments by trips times distance and by closeness ratings, and finds groups of machines by sorting a grid of 0s and 1s.</p>
+  <p class="gesture" data-pid="3b4f35">Give every item one number that says what it matters: value in a year, space over picks, a weighted score, a sum of trips times distance. Sort by it, add up the running share, and give the top the attention and the nearest places. Then move one weight, or swap two places, and see whether the answer holds.</p>
+</header>
+
+<section class="class step" data-step="5logi1">
+  <h2 class="sthead"><span class="stno">5logi1</span>Ranking Stock by Yearly Value</h2>
+  <p data-pid="36c943">Randy runs a bicycle shop and keeps ten kinds of item in his store room. He cannot count everything every week, so he asks which items deserve the closest watch. For each he multiplies the number used in a year by the price.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>item</th><th>used a year</th><th>price</th><th>value</th></tr>
+    <tr><th>frames</th><td>20</td><td>2000</td><td>40,000</td></tr>
+    <tr><th>gear sets</th><td>125</td><td>200</td><td>25,000</td></tr>
+    <tr><th>wheels</th><td>80</td><td>150</td><td>12,000</td></tr>
+    <tr><th>tyres</th><td>400</td><td>20</td><td>8,000</td></tr>
+    <tr><th>chains</th><td>250</td><td>20</td><td>5,000</td></tr>
+    <tr><th>brake pads</th><td>800</td><td>5</td><td>4,000</td></tr>
+    <tr><th>inner tubes</th><td>600</td><td>5</td><td>3,000</td></tr>
+    <tr><th>cables</th><td>300</td><td>5</td><td>1,500</td></tr>
+    <tr><th>bolts</th><td>5000</td><td>0.2</td><td>1,000</td></tr>
+    <tr><th>grease</th><td>50</td><td>10</td><td>500</td></tr>
+  </table></div>
+  <p data-pid="06a2eb">The values add to 100,000. From here on, the <i>running share</i> of an item in a sorted list is the sum of the values down to it, as a share of the whole (5h10).</p>
+  <pre class="lines" data-k="ember" data-label="this page: running shares, most valuable first">
+40\%,\ 65\%,\ 77\% @@ frames, gear sets, wheels
+85\%,\ 90\%,\ 94\% @@ tyres, chains, brake pads
+\htmlClass{new}{97\%,\ 98.5\%,\ 99.5\%,\ 100\%} @@ the last four
+  </pre>
+  <p data-pid="f61c86">From here on, the <i>few</i> are the items at the top whose running share reaches most of the value, the <i>many</i> are the long tail at the bottom, and the <i>middle</i> lies between. Here three items in ten carry 77% of the value, and the last four carry 6%. Ranking technique: <b>value each item by the count used in a year times its price, sort from most to least, add up the running share, and cut where it flattens; the few at the top carry most of the value and get the closest watch</b>. Inner tubes are used more than almost anything, yet they sit among the many: the ranking is by value, not by count.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi.1.1</span><span class="ph understand">understand</span>How is stock ranked so that the few items carrying most of the value stand out, and why is a count of use alone not enough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi2">
+  <h2 class="sthead"><span class="stno">5logi2</span>Two Questions for Everything Bought</h2>
+  <p data-pid="a86c97">Sarah buys for a bakery. Flour is her biggest bill, but many mills sell it. Vanilla is a small bill, but it comes from a few growers far away and is sometimes short. Paper bags are a small bill from many sellers. Fresh cream is a big bill, and only one dairy is near enough to deliver it every morning.</p>
+  <p data-pid="b66871">She asks two questions of each item: is it a large share of the spend, and is it hard to get? Two answers to each give four boxes, the product of two sets of two (2i8), drawn as a grid (2j12).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>easy to get</th><th>hard to get</th></tr>
+    <tr><th>large spend</th><td>shop around: flour</td><td>partner: cream</td></tr>
+    <tr><th>small spend</th><td>cut the paperwork: bags</td><td>keep it flowing: vanilla</td></tr>
+  </table></div>
+  <p data-pid="78f9d9">From here on, the four boxes are named for their policy. In the <i>shop-around</i> box, ask several sellers for prices often. In the <i>partner</i> box, agree long terms with the one seller and plan together. In the <i>keep-it-flowing</i> box, hold extra stock and look for a second source, since running out costs far more than the item. In the <i>cut-the-paperwork</i> box, order in bulk with as little effort as possible.</p>
+  <p data-pid="6fcf93">Two-question technique: <b>place each bought item by whether it is a large share of the spend and whether it is hard to get, and let the box choose the buying policy</b>. Ranking by spend alone, as footing 1 does for stock, would put vanilla among the many and miss that a shortage of it stops the whole bakery.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi.2.1</span><span class="ph understand">understand</span>What two questions place a bought item in one of four boxes, and why does a small spend not settle how an item should be bought?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi3">
+  <h2 class="sthead"><span class="stno">5logi3</span>Space Over Picks</h2>
+  <p data-pid="3239f0">Claire runs a packing warehouse. Ten shelf slots stand right by the packing bench; the rest are far down the aisles. She wants the most picks a day made from the near slots.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>item</th><th>slots</th><th>picks a day</th><th>slots over picks</th></tr>
+    <tr><th>tape</th><td>1</td><td>50</td><td>0.02</td></tr>
+    <tr><th>labels</th><td>2</td><td>20</td><td>0.1</td></tr>
+    <tr><th>wrap</th><td>3</td><td>30</td><td>0.1</td></tr>
+    <tr><th>boxes</th><td>10</td><td>60</td><td>0.17</td></tr>
+    <tr><th>ladders</th><td>8</td><td>4</td><td>2</td></tr>
+  </table></div>
+  <p data-pid="121e5c">Boxes are picked most, but they would fill all ten near slots for 60 picks. From here on, an item’s <i>space over picks</i> is the slots it needs divided by its picks a day: small means many picks for each slot it takes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two ways to fill ten near slots">
+\text{busiest first: boxes, } 10 \text{ slots} @@ 60 picks a day
+\text{tape, labels, wrap: } 1 + 2 + 3 = 6 \text{ slots} @@ smallest space over picks
+\htmlClass{new}{50 + 20 + 30 = 100 \text{ picks a day}} @@ four slots spare for some boxes
+  </pre>
+  <p data-pid="fc4b5c">Slotting technique: <b>rank items by the space they need over how often they are picked, smallest first, and fill the places nearest the door in that order</b>. Many warehouses do it by zones: rank the items into a near class, a middle class and a far class, and let an item of the near class take any free slot in the near zone.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi.3.1</span><span class="ph understand">understand</span>Why are items ranked by the space they need over how often they are picked, rather than by picks alone, when the near places are few?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi4">
+  <h2 class="sthead"><span class="stno">5logi4</span>Scoring Sites With Weights</h2>
+  <p data-pid="1f4773">Evita must choose a site for a new depot: one in town or one on the ring road. She cares about four things: nearness to customers, rent, road access and room to grow. She gives each a weight, the weights adding to one, and scores each site from 0 to 10 on each.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>factor</th><th>weight</th><th>town</th><th>ring road</th></tr>
+    <tr><th>nearness</th><td>0.4</td><td>10</td><td>5</td></tr>
+    <tr><th>rent</th><td>0.3</td><td>4</td><td>9</td></tr>
+    <tr><th>roads</th><td>0.2</td><td>6</td><td>7</td></tr>
+    <tr><th>room</th><td>0.1</td><td>5</td><td>9</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: weight times score, added">
+\text{town: } 4.0 + 1.2 + 1.2 + 0.5 = 6.9 @@ 
+\text{ring road: } 2.0 + 2.7 + 1.4 + 0.9 = 7.0 @@ the ring road wins
+  </pre>
+  <p data-pid="2a7dc1">A win by a tenth calls for a test. Move a share t of weight from rent to nearness. Each unit moved adds 10 − 4 to the town’s score and 5 − 9 to the ring road’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how far before the winner changes">
+6.9 + 6t = 7.0 - 4t @@ the scores tie
+10t = 0.1 @@ add 4t, take 6.9 (5g5)
+\htmlClass{new}{t = 0.01} @@ nearness 0.41, rent 0.29
+  </pre>
+  <p data-pid="40990b">Weighted-score technique: <b>give each factor a weight, the weights adding to one, score every site on every factor, multiply each score by its weight and add; then move weight from one factor to another and find how far it must move before the winner changes</b>. Here a hundredth is enough, so the scores alone cannot choose: Evita should argue about the weights, not trust the sum.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi.4.1</span><span class="ph understand">understand</span>How do weights turn scores on several factors into one ranking, and how do you test whether the winner can be trusted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi5">
+  <h2 class="sthead"><span class="stno">5logi5</span>Trips Times Distance</h2>
+  <p data-pid="fa7746">Mike’s workshop has four bays in a row, 10 m apart: a store (S), cutting (C), welding (W) and painting (P). Each day he counts the trips a trolley makes between each pair of rooms, both ways together. He starts with the rooms in the order C, W, P, S.</p>
+  <p data-pid="bffb84">From here on, a layout’s <i>trip score</i> is the sum, over every pair of rooms, of the trips between them times the distance between them, added up as a list is (4k7).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>pair</th><th>trips</th><th>C W P S</th><th>P W C S</th></tr>
+    <tr><th>S and C</th><td>20</td><td>20 × 30 = 600</td><td>20 × 10 = 200</td></tr>
+    <tr><th>C and W</th><td>30</td><td>30 × 10 = 300</td><td>30 × 10 = 300</td></tr>
+    <tr><th>W and P</th><td>25</td><td>25 × 10 = 250</td><td>25 × 10 = 250</td></tr>
+    <tr><th>P and S</th><td>10</td><td>10 × 10 = 100</td><td>10 × 30 = 300</td></tr>
+    <tr><th>C and P</th><td>5</td><td>5 × 20 = 100</td><td>5 × 20 = 100</td></tr>
+    <tr><th>trip score</th><td></td><td>1350</td><td>1150</td></tr>
+  </table></div>
+  <p data-pid="f04fd1">Swapping C and P lowers the score from 1350 to 1150. From P, W, C, S no swap of two rooms lowers it further. Four rooms have 4! = 24 orders (4k11), each the same as its mirror, so twelve to check, and none beats 1150.</p>
+  <p data-pid="a70fb8">Trip-score technique: <b>place the departments so that trips times distance, added over every pair, is least; improve a layout by swapping two departments whenever that lowers the sum, and stop when no swap does</b>. A layout no swap improves need not be the best of all; only checking every order makes sure, and the orders pile up as a factorial.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi.5.1</span><span class="ph understand">understand</span>What does a layout’s trip score add up, how do swaps improve it, and why need a layout that no swap improves not be the best?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi6">
+  <h2 class="sthead"><span class="stno">5logi6</span>Rating Every Pair for Closeness</h2>
+  <p data-pid="4e22e2">Joy plans the kitchen of a new café: a store, a preparing room, the cooking line, the serving counter and the washing-up. The café is not open, so there are no trips to count, and some reasons for closeness are not trips at all: steam must stay away from the dry store.</p>
+  <p data-pid="e904f5">From here on, a <i>closeness rating</i> is one of six words for how near two rooms should be: must touch, should touch, better close, ordinary, no matter, and keep apart. Joy rates all ten pairs.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>pair</th><th>rating</th><th>why</th></tr>
+    <tr><th>store, preparing</th><td>must touch</td><td>sacks carried</td></tr>
+    <tr><th>preparing, cooking</th><td>must touch</td><td>trays all day</td></tr>
+    <tr><th>cooking, counter</th><td>must touch</td><td>hot food</td></tr>
+    <tr><th>counter, washing-up</th><td>should touch</td><td>plates come back</td></tr>
+    <tr><th>preparing, washing-up</th><td>should touch</td><td>bowls to wash</td></tr>
+    <tr><th>cooking, washing-up</th><td>better close</td><td>pots</td></tr>
+    <tr><th>store, cooking</th><td>ordinary</td><td></td></tr>
+    <tr><th>preparing, counter</th><td>ordinary</td><td></td></tr>
+    <tr><th>store, counter</th><td>no matter</td><td></td></tr>
+    <tr><th>store, washing-up</th><td>keep apart</td><td>steam and splashes</td></tr>
+  </table></div>
+  <p data-pid="aebf11">Draw the rooms as dots and each rated pair as a line, more lines for a stronger rating, as 2j13 drew a relation. Place the must-touch pairs side by side first, then the should-touch pairs, and keep the keep-apart pair at opposite ends. Store, preparing, cooking, counter, washing-up in a row gives every must-touch pair a shared wall and keeps the store and the washing-up far apart; it leaves one should-touch pair apart, which a corner could mend.</p>
+  <p data-pid="550666">Closeness technique: <b>when trips cannot be counted, or are not the only reason, rate every pair of departments from must touch to keep apart, give the strongest pairs shared walls first and the next after them, keep the keep-apart pairs separated, and only then fit each department’s floor area into the building</b>. Giving each rating a number turns the ratings into a score like footing 5’s, to compare two plans.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi.6.1</span><span class="ph understand">understand</span>How are departments placed when trips between them cannot be counted, and in what order are the ratings used?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi7">
+  <h2 class="sthead"><span class="stno">5logi7</span>Sorting a Grid Into Machine Groups</h2>
+  <p data-pid="972090">Terry’s machine shop makes six parts on five machines. She writes a grid: a 1 where a part visits a machine, a 0 where it does not. She wants groups of machines that make whole families of parts, so each family stays in one corner of the shop.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>part</th><th>saw</th><th>lathe</th><th>drill</th><th>mill</th><th>grinder</th></tr>
+    <tr><th>1</th><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+    <tr><th>2</th><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+    <tr><th>3</th><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+    <tr><th>4</th><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+    <tr><th>5</th><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>6</th><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+  </table></div>
+  <p data-pid="4aaa5f">Read each row as a numeral in twos (4i14), the left place biggest, and sort the rows from biggest to smallest. Then read each column, top to bottom in the new order, as a numeral and sort the columns. Repeat until nothing moves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sorting by numerals in twos">
+\text{rows: } 10100 = 20,\ 10000 = 16,\ 01011 = 11 @@ parts 1 and 3, then 5, 2, 4, 6
+\text{columns: } 111000 = 56,\ 110000 = 48 @@ saw, drill
+000111 = 7,\ 000110 = 6,\ 000101 = 5 @@ grinder, lathe, mill
+\htmlClass{new}{\text{rows again: } 24, 24, 16, 7, 6, 5} @@ no row moves: stop
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>part</th><th>saw</th><th>drill</th><th>grinder</th><th>lathe</th><th>mill</th></tr>
+    <tr><th>1</th><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>3</th><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>5</th><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>2</th><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+    <tr><th>4</th><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+    <tr><th>6</th><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+  </table></div>
+  <p data-pid="c14fdf">Grid-sorting technique: <b>mark which part visits which machine in a grid of 0s and 1s, read the rows as numerals in twos and sort them, then the columns, and repeat until nothing moves; blocks of 1s along the diagonal are the machine groups and their part families</b>. A 1 outside every block is a part that needs two groups: it must travel between them, or a second machine is bought.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi.7.1</span><span class="ph understand">understand</span>How does reading the rows and columns of a grid of yes-or-no marks as numerals in twos and sorting them bring out groups of machines and families of parts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi8">
+  <h2 class="sthead"><span class="stno">5logi8</span>Moves to Watch Out For</h2>
+  <p data-pid="4f8ef8">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{rank by the count used}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; value is the count used times the price; the most-used item can sit among the many (5logi1)
+\text{small spend, so cut the paperwork}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an item that is hard to get belongs in the keep-it-flowing box, whatever its spend (5logi2)
+\text{busiest item nearest the door}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a busy item that takes much space crowds out more picks; rank by space over picks (5logi3)
+\text{the higher score wins, no more to check}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a win by a tenth can flip when one weight moves by a hundredth (5logi4)
+\text{no swap helps, so it is the best}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a layout no swap improves need not be the best of all orders (5logi5)
+\text{sort columns by their count of 1s}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; read each column as a numeral in the rows’ new order, so the top places count most (5logi7)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi.8.1</span><span class="ph understand">understand</span>Which move above ranks items by how often they are used and nothing else, and what does such a ranking leave out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·logi.9.1</span><span class="tagq">do</span>Take a list of stock items with their yearly use and price, rank them by value, find the running shares, and say where you would cut between the few, the middle and the many.</div>
+  <div class="chq"><span class="chid">5·logi.9.2</span><span class="tagq">make</span>Make up two sites, several factors and weights, so that one site wins but would lose if a single weight moved a little, and find how far it must move.</div>
+  <div class="chq"><span class="chid">5·logi.9.3</span><span class="tagq">converse</span>The best layout of all is one that no swap of two departments can improve. Decide whether every layout that no swap can improve is the best of all, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">5·logi.9.4</span><span class="tagq">edge</span>Two items have the same space over picks, and only room for one is left near the door. Say what the ranking decides, and what else you would weigh.</div>
+  <div class="chq"><span class="chid">5·logi.9.5</span><span class="tagq">open</span>Sorting a grid by numerals finds clean blocks when they exist. Say what you would try when no order of rows and columns gives clean blocks, and how you would judge one grouping against another.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05eng2.html">← 5·eng2 · which knot keeps the most of a rope’s strength?</a><a href="r05logi2.html">5·logi2 · how fast must the line run? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="fede8d">Ranking stock by yearly value is <b>ABC analysis</b>, its classes A, B and C being the few, the middle and the many; the yearly value is the <b>annual consumption value</b>, the running share is the <b>cumulative percentage</b>, and the pattern of a few carrying most is the <b>Pareto principle</b> or <b>80/20 rule</b>. The four boxes are the <b>Kraljic matrix</b> of <b>purchasing portfolio</b> analysis, its questions are <b>profit impact</b> and <b>supply risk</b>, and its boxes are <b>leverage</b> (shop around), <b>strategic</b> (partner), <b>bottleneck</b> (keep it flowing) and <b>non-critical</b> or <b>routine</b> (cut the paperwork). Placing items in a warehouse is <b>slotting</b>, space over picks is the <b>cube-per-order index</b> (COI), and storing by zones is <b>class-based storage</b>. Scoring sites with weights is the <b>factor rating</b> or <b>weighted scoring</b> method, and moving a weight to see what changes is <b>sensitivity analysis</b>. A table of trips between rooms is a <b>from-to chart</b>, the trip score is the <b>load-distance</b> score, and improving by swapping pairs is <b>pairwise exchange</b>, as in the program CRAFT. Closeness ratings are the codes A, E, I, O, U and X of an <b>activity relationship chart</b>, in <b>systematic layout planning</b>, which draws a <b>relationship diagram</b> and then a <b>block layout</b>. Grouping machines by the parts they make is <b>group technology</b> or <b>cellular manufacturing</b>, the grid is a <b>machine-part incidence matrix</b>, and sorting it by numerals in twos is <b>rank order clustering</b> (ROC).</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c94d62">Vilfredo Pareto, an Italian economist, noted in 1896 that a small share of the people held most of the land, and Joseph Juran named the Pareto principle in the 1940s, speaking of “the vital few and the trivial many”. H. Ford Dickie described ABC inventory control at General Electric in 1951. Peter Kraljic published his matrix in the <i>Harvard Business Review</i> in 1983. J. L. Heskett proposed the cube-per-order index in 1963. Richard Muther set out systematic layout planning in 1961, and Gordon Armour and Elwood Buffa described CRAFT in 1963. Sergei Mitrofanov developed group technology in the Soviet Union in the 1950s, and John King published rank order clustering in 1980. No first source is settled for scoring sites with weights.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

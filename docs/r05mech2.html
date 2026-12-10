@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·mech2 · How Much Can a Farm Machine Cover and Pull?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05mech.html">← 5·mech how can gears add, subtract and divide?</a><a href="r05nav2.html">next: 5·nav2 how do you pack a message into fixed places? →</a></p>
+  <div class="tags"><span class="tag mech">5·mech2 · mechanical engineering</span></div>
+  <h1>How Much Can a Farm Machine Cover and Pull?</h1>
+  <p data-pid="837118">How much can a farm machine cover and pull? A mower cuts a strip so wide at such a speed, but it also turns at the ends of the field. A combine leaves some grain on the ground. A seed drill must drop the right weight of seed on each hectare, and a tractor can pull only as hard as its wheels grip. Each question is answered with products, 5j’s units and a count or a weighing to check. This page finds the hectares a machine covers in an hour, counts the grain it leaves behind, sets a seed drill by turning its wheel and weighing, spaces seeds along a row, finds a tractor’s pull and power, sees when its front wheels lift, and measures whether two crops grown together beat each grown alone.</p>
+  <p class="gesture" data-pid="a768a7">Multiply width by speed, change the units to hectares (5j5), and take the share of time the machine really works. Count on a square metre and scale up to a hectare. Turn a wheel a counted number of times, weigh what falls, and divide by the ground those turns would cover. Pull is the weight on the driving wheels times their grip; check the hitch height against the tractor’s weight.</p>
+</header>
+
+<section class="class step" data-step="5mech21">
+  <h2 class="sthead"><span class="stno">5mech21</span>Hectares in an Hour</h2>
+  <p data-pid="aa292e">Mike mows hay with a mower that cuts 3 m wide, driven at 8 km/h. In one hour it would cut a strip 8000 m long and 3 m wide, if it never stopped. A hectare is 10,000 m², so the units turn metres times kilometres per hour into hectares by dividing by ten.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the mower, one hour">
+3\text{ m} \times 8000\ \tfrac{\text{m}}{\text{h}} = 24\,000\ \tfrac{\text{m}^2}{\text{h}} @@ km to m (5j5)
+24\,000 \div 10\,000 = 2.4\ \tfrac{\text{ha}}{\text{h}} @@ never stopping
+\htmlClass{new}{2.4 \times 0.8 = 1.92\ \tfrac{\text{ha}}{\text{h}}} @@ working four fifths of the time
+  </pre>
+  <p data-pid="82a28b">Mike does not cut for the whole hour. He turns at each end of the field, overlaps the last strip a little, and stops to clear the blades. From here on, a machine’s <i>working share</i> is the share of its time in the field that it spends cutting at full width. Mike’s is 0.8.</p>
+  <p data-pid="c6a413">Coverage technique: <b>hectares an hour are width in metres times speed in kilometres an hour, divided by ten, times the working share</b>. Mike’s 24 ha field takes 24 ÷ 1.92 = 12.5 hours. A wider mower raises the first product; short fields with many turns lower the working share.</p>
+<div class="eqline c6" data-tex="\tfrac{\text{ha}}{\text{h}} = \tfrac{\text{width} \times \text{speed}}{10} \times \text{working share}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·mech2.1.1</span><span class="ph understand">understand</span>How are the hectares a machine covers in an hour found from its width and speed, and why is the working share needed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5mech22">
+  <h2 class="sthead"><span class="stno">5mech22</span>Grain Left on the Ground</h2>
+  <p data-pid="136d74">Randy harvests wheat with a combine. He wants to know how much grain it throws out the back with the straw. He drops a frame of one square metre on the ground behind the machine five times and counts the grains inside: 60, 45, 55, 40 and 50.</p>
+  <p data-pid="a0c017">Some grains were on the ground before the combine came: ripe heads drop grain on their own. So he drops the frame in the standing crop ahead of the machine too, and counts 10. Only the difference is the machine’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: grain lost, one hectare">
+(60 + 45 + 55 + 40 + 50) \div 5 = 50 @@ grains behind, each m²
+50 - 10 = 40 @@ the combine’s share
+40 \times 0.04\text{ g} = 1.6\ \tfrac{\text{g}}{\text{m}^2} @@ a grain weighs 0.04 g
+\htmlClass{new}{1.6 \times 10\,000 = 16\,000\text{ g} = 16\text{ kg}} @@ each hectare
+  </pre>
+  <p data-pid="d3111d">Loss technique: <b>count the grains on a square metre behind the machine at several places, take away the count ahead of it, multiply by the weight of one grain, and scale by ten thousand to the loss on a hectare</b>. Randy harvests 8000 kg on each hectare, so he loses 16 ÷ 8000 = 0.2% (5h10). If the loss climbs he slows down or sets the fan softer, and counts again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·mech2.2.1</span><span class="ph understand">understand</span>How is a machine’s grain loss on a hectare found by counting, and why must the count ahead of the machine be taken away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5mech23">
+  <h2 class="sthead"><span class="stno">5mech23</span>Setting a Seed Drill by Turning Its Wheel</h2>
+  <p data-pid="d01edb">Jean has a seed drill 3 m wide. A wheel running on the ground turns the parts that meter out the seed, and one turn of that wheel is 2.5 m of travel. She jacks the drill up, puts a sheet under it, turns the wheel 40 times by hand, and weighs the seed that falls: 4.5 kg.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what 40 turns sow">
+40 \times 2.5\text{ m} = 100\text{ m} @@ the travel
+100\text{ m} \times 3\text{ m} = 300\text{ m}^2 @@ the ground sown
+\htmlClass{new}{4.5\text{ kg} \times \tfrac{10\,000}{300} = 150\ \tfrac{\text{kg}}{\text{ha}}} @@ scaled to a hectare (5j)
+  </pre>
+  <p data-pid="3d15e4">What should the rate be? Jean wants 270 wheat plants on each square metre. Nine seeds in ten come up, and 1000 seeds weigh 50 g, so one seed weighs 0.05 g.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rate she wants">
+270 \div 0.9 = 300 \text{ seeds a m}^2 @@ some never come up
+300 \times 0.05\text{ g} = 15\ \tfrac{\text{g}}{\text{m}^2} @@ 
+\htmlClass{new}{15\text{ g} \times 10\,000 = 150\ \tfrac{\text{kg}}{\text{ha}}} @@ the drill is right
+  </pre>
+  <p data-pid="810609">Calibrating technique: <b>turn the drive wheel a counted number of times, weigh what falls, and divide by the ground those turns would cover, the turns times the travel for a turn times the width; compare with the plants wanted, divided by the share that come up, times the weight of a seed</b>. If the rates differ, Jean moves the drill’s setting by the ratio of the two (5j3) and turns the wheel again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·mech2.3.1</span><span class="ph understand">understand</span>How does turning a drill’s wheel a counted number of times tell you its rate for each hectare, and how is the rate wanted found from the plants wanted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5mech24">
+  <h2 class="sthead"><span class="stno">5mech24</span>Spacing Seeds Along a Row</h2>
+  <p data-pid="f047b7">Sarah plants maize in rows 0.75 m apart and wants 80,000 seeds on each hectare. Her planter drops one seed at a time, so the question is how far apart along the row.</p>
+  <p data-pid="1daa0b">Think of a hectare cut into strips, one strip to each row, each 0.75 m wide. The rows of a hectare, laid end to end, are 10,000 ÷ 0.75 metres long, and the seeds share that length.</p>
+  <pre class="lines" data-k="ember" data-label="this page: seeds along the row">
+10\,000 \div 0.75 = 13\,333.3\text{ m} @@ row length in a hectare
+13\,333.3 \div 80\,000 \approx 0.167\text{ m} @@ length for each seed
+\htmlClass{new}{\tfrac{10\,000}{0.75 \times 80\,000} = \tfrac16\text{ m}} @@ about 16.7 cm (5h9)
+  </pre>
+  <p data-pid="a522ba">Spacing technique: <b>the gap between seeds along a row is ten thousand square metres divided by the row gap times the seeds wanted on a hectare</b>. To check, Sarah drives 10 m and digs up the row: at a sixth of a metre apart she should find 60 seeds. Closer rows mean a longer row length and wider gaps for the same seeds.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·mech2.4.1</span><span class="ph understand">understand</span>How is the gap between seeds along a row found from the row gap and the seeds wanted on a hectare?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5mech25">
+  <h2 class="sthead"><span class="stno">5mech25</span>Pull From Weight and Grip</h2>
+  <p data-pid="27d227">Terry’s tractor has a mass of 5000 kg, and only its back wheels drive. A push or pull is measured in newtons, and a kilogram presses down with about 10 newtons, so the tractor presses down with about 50 kilonewtons (kN). Its back wheels carry 70% of that: 35 kN.</p>
+  <p data-pid="d215f2">A wheel pulls by gripping the ground. From here on, a wheel’s <i>grip share</i> is the most it can pull, as a share of the weight on it, before it spins. On firm dry soil Terry’s tyres have a grip share of about 0.5; on wet loose soil about 0.3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the most the tractor can pull">
+35\text{ kN} \times 0.5 = 17.5\text{ kN} @@ dry, back wheels driving
+35\text{ kN} \times 0.3 = 10.5\text{ kN} @@ wet
+\htmlClass{new}{50\text{ kN} \times 0.5 = 25\text{ kN}} @@ all four wheels driving
+  </pre>
+  <p data-pid="fb2832">Pull technique: <b>the most a tractor can pull is the weight on its driving wheels times their grip share</b>. More engine does not help once the wheels spin; weights bolted to the driving wheels, or driving all four, do.</p>
+  <p data-pid="1b56e2">The engine’s power goes several ways. Power is measured in kilowatts, and one kilonewton pulled a metre each second is one kilowatt. Terry pulls a harrow at 15 kN and 2 m/s, and the harrow’s spinning tines also take 25 kW through a shaft driven straight from the engine.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where 70 kW goes">
+15\text{ kN} \times 2\ \tfrac{\text{m}}{\text{s}} = 30\text{ kW} @@ pulling
+30 + 25 = 55\text{ kW} @@ pulling and the shaft
+\htmlClass{new}{70 - 55 = 15\text{ kW}} @@ lost to slip, rolling and gears
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·mech2.5.1</span><span class="ph understand">understand</span>What limits the pull a tractor can give, and why does more engine power not raise it once the wheels spin?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5mech26">
+  <h2 class="sthead"><span class="stno">5mech26</span>When the Front Wheels Lift</h2>
+  <p data-pid="66a97b">Terry ties a chain from her tractor to a stump, to pull it out. A tractor tips the way a plank tips on a log: it balances when the weight times its distance from the turning point is the same on both sides. Here that seesaw rule is taken as measured; turning effects in general are worked in rung 16’s annexes.</p>
+  <p data-pid="4ea6f4">Terry’s tractor balances the same way about its back axle. Its weight, 50 kN, sits as if at one point 0.75 m in front of that axle, and its wheels are 2.5 m apart. A pull at the hitch, at some height above the ground, tries to tip the front up. From here on, a <i>lever product</i> is a force times its distance from the turning point.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the front lifts when">
+50\text{ kN} \times 0.75\text{ m} = 37.5 @@ the weight holds the front down
+\text{hitch at } 0.5\text{ m: } 37.5 \div 0.5 = 75\text{ kN} @@ more than any grip gives
+\htmlClass{new}{\text{chain at } 2\text{ m: } 37.5 \div 2 = 18.75\text{ kN}} @@ less than 25 kN of grip
+  </pre>
+  <p data-pid="fbe67d">Before the front lifts, the pull moves weight from the front axle to the back: pull times hitch height, divided by the gap between the axles. At 15 kN on a hitch 0.5 m high that is 3 kN, which adds grip to the back wheels. That is why a hitch carries its load low and just behind the back axle.</p>
+<div class="eqline c6" data-tex="15 \times 0.5 \div 2.5 = 3\text{ kN moved back}"></div>
+  <p data-pid="3f8a73">Hitch technique: <b>the front of a tractor lifts when the pull times the hitch height reaches the tractor’s weight times the distance of its balance point in front of the back axle; hitched low, the wheels spin first, and hitched high, the front can rise before they spin</b>. A chain tied high on the axle, with the load stuck fast, turns the tractor over backwards.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·mech2.6.1</span><span class="ph understand">understand</span>When does a pull at the hitch lift a tractor’s front wheels, and why does a low hitch make the wheels spin before that can happen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5mech27">
+  <h2 class="sthead"><span class="stno">5mech27</span>Two Crops on One Field</h2>
+  <p data-pid="557ac2">Sarah grows maize and beans. Grown alone, maize gives 10 tonnes a hectare and beans 2 tonnes. Grown mixed on one hectare, the field gives 8 tonnes of maize and 0.8 tonnes of beans. Is the mix better?</p>
+  <p data-pid="ce5de4">Adding the tonnes says nothing: a tonne of beans is not a tonne of maize. Instead ask how much land each crop alone would need to give what the mixed hectare gave. From here on, a mix’s <i>land ratio</i> is the sum, over its crops, of each crop’s mixed yield over its yield grown alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the mixed hectare">
+8 \div 10 = 0.8 @@ maize alone needs 0.8 ha
+0.8 \div 2 = 0.4 @@ beans alone need 0.4 ha
+\htmlClass{new}{0.8 + 0.4 = 1.2} @@ land ratio
+  </pre>
+  <p data-pid="23b647">Mixed-crop technique: <b>add each crop’s mixed yield over its yield alone; above one, the mix gives more from the same land than separate fields, and below one it gives less</b>. Sarah would need 1.2 hectares of separate fields to match her one mixed hectare. The beans feed nitrogen to the soil and the two crops reach for light at different heights, which is why the sum can pass one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·mech2.7.1</span><span class="ph understand">understand</span>How is a mix of crops compared with each crop grown alone, and what does a land ratio above one mean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5mech28">
+  <h2 class="sthead"><span class="stno">5mech28</span>Moves to Watch Out For</h2>
+  <p data-pid="708a2f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+3 \times 8 \times 0.8 = 19.2\ \tfrac{\text{ha}}{\text{h}}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; metres times kilometres an hour is thousands of square metres; divide by ten for hectares (5mech21)
+\text{count the frame behind the machine only}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; grain already on the ground ahead of the machine is not its loss (5mech22)
+\text{seeds a m}^2 = \text{plants wanted}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; not every seed comes up; divide by the share that do (5mech23)
+\text{pull} = 50\text{ kN} \times 0.5\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with only the back wheels driving, only the weight on them grips: 35 kN (5mech25)
+\text{tie the chain high for more grip}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it moves weight back, but the front lifts once pull times height reaches the weight’s lever product (5mech26)
+8 + 0.8 \lt 10\text{, so the mix loses}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; tonnes of different crops do not add; add each crop’s yield over its yield alone (5mech27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·mech2.8.1</span><span class="ph understand">understand</span>Which move above adds amounts of different crops as if they were one thing, and what should be added instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·mech2.9.1</span><span class="tagq">do</span>Choose a machine’s width, speed and working share, find the hectares it covers in an hour, and say how long it needs for a field of your choice.</div>
+  <div class="chq"><span class="chid">5·mech2.9.2</span><span class="tagq">make</span>Make up a seed drill and a crop, with a drive wheel, a width, a seed weight and a share that come up, so that a stated number of turns should drop a stated weight of seed.</div>
+  <div class="chq"><span class="chid">5·mech2.9.3</span><span class="tagq">converse</span>A land ratio above one says the mix uses land better. Decide whether a mix with a land ratio above one must also give more of each crop than half a field of each alone, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">5·mech2.9.4</span><span class="tagq">edge</span>A pull is hitched exactly at the height where the front would lift at the same pull that makes the wheels spin. Say what happens as the pull rises, and what a driver should do.</div>
+  <div class="chq"><span class="chid">5·mech2.9.5</span><span class="tagq">open</span>Grip share depends on the soil, the tyre and how much the wheel slips. Say what you would measure on a field to decide how much grip a tyre has there, and how many trials you would need to trust it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05mech.html">← 5·mech · how can gears add, subtract and divide?</a><a href="r05nav2.html">5·nav2 · how do you pack a message into fixed places? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="73a4e4">Hectares an hour at full width are the <b>theoretical field capacity</b>, the working share is the <b>field efficiency</b>, and their product is the <b>effective field capacity</b>. Grain thrown out of a combine is <b>harvest loss</b> or <b>combine loss</b>, and grain dropped before harvest is <b>pre-harvest loss</b> or <b>shatter</b>. Turning a drill’s wheel and weighing is <b>calibration</b>, the weight of a thousand seeds is the <b>thousand-kernel weight</b>, and the share that come up is the <b>establishment rate</b>; the machines are the <b>seed drill</b>, <b>air seeder</b>, <b>planter</b>, <b>broadcast spreader</b> and <b>manure spreader</b>. The pull a tractor gives at its hitch is <b>drawbar pull</b>, the grip share is the <b>coefficient of traction</b>, weights added to the wheels are <b>ballast</b>, and the shaft driven from the engine is the <b>power take-off</b> (PTO). The lever product is a <b>moment</b> or <b>torque</b>, moving weight to the back axle is <b>weight transfer</b>, and tipping over backwards is a <b>rearward overturn</b>. The hitch that lifts and carries an implement on three arms is the <b>three-point hitch</b>. Growing two crops together is <b>intercropping</b>, and the land ratio is the <b>land equivalent ratio</b> (LER).</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d121da">Jethro Tull built a horse-drawn seed drill in England around 1701. Cyrus McCormick patented a mechanical reaper in 1834, and Hiram Moore built an early combine harvester in Michigan in the 1830s. Harry Ferguson patented the three-point hitch, with its draft control, in the 1920s, and the Ferguson-Brown and Ford tractors carried it from 1936 and 1939. The International Harvester company sold a tractor with a power take-off in 1918. R. Mead and R. W. Willey set out the land equivalent ratio in 1980.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

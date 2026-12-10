@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1·logic4 · Does This Sentence Say Anything at All?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r01logic3.html">← 1·logic3 which rules of inference can you trust?</a><a href="r01concl.html">next: 1·∎ techniques change and combine statements →</a></p>
+  <div class="tags"><span class="tag logic">1·logic4 · logic</span></div>
+  <h1>Does This Sentence Say Anything at All?</h1>
+  <p data-pid="a6b02d">Does this sentence say anything at all? A notebook says a cat is a family name. A visitor is told a dog is an animal with four legs and a tail, and points at a cat. A forecast promises rain or no rain. Someone announces that nothing anyone says is true. Each sentence looks like a claim, and each goes wrong in a way you can test without leaving your chair. This page puts back quote marks that went missing, splits a definition into a kind and a difference, hunts what a definition lets in and shuts out, questions a definition until 1b’s clash appears, looks for a 0 in a sentence’s column, and turns a claim on itself.</p>
+  <p class="gesture" data-pid="5d6072">Ask four things of a sentence or a definition. Is it about the thing, or about the word? What does it let in, and what does it shut out? Is there any way things could be that would make it false? And if it speaks of all claims, or all rules, does it survive being one of them?</p>
+</header>
+
+<section class="class step" data-step="1logic41">
+  <h2 class="sthead"><span class="stno">1logic41</span>Quote Marks That Went Missing</h2>
+  <p data-pid="bd26e8">Mike writes in his notebook: “Murphy is a cat and a family name.” Half of it is true and half is nonsense, since no cat is a name. The sentence uses the name in its first claim and mentions it in its second, and one pair of quote marks would sort it out (0a9).</p>
+  <p data-pid="af91e1">Split the sentence into its claims, as 0a6 split “spotted Gomez is running”. Read each claim as being about the thing. Where a claim can only be true of a word, of its spelling, its sound, its meaning or its place in a dictionary, the marks went missing: put them round the word that claim is about.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one sentence, two claims">
+\text{Murphy is a cat} @@ used: about the cat
+\text{Murphy is a family name} @@ no cat is a name
+\htmlClass{new}{\text{“Murphy” is a family name}} @@ mentioned: about the word
+  </pre>
+  <p data-pid="3b70ab">When you are unsure, swap in another name for the same thing. Murphy is the cat asleep on the sofa, but “the cat asleep on the sofa is a family name” is false. A claim about the thing survives every swap of names for it (0c1); a claim whose truth changes was about the name all along (0c6).</p>
+  <p data-pid="7da42a">Missing-marks technique: <b>where a claim in a sentence is true only of a word and not of the thing the word names, the sentence mentions the word without marks; split the sentence into its claims, put quote marks round the word each such claim is about, and check by swapping in another name for the thing, since a claim whose truth changes was about the name.</b> The repair runs the other way too: marks round a word that was being used, as on a sign reading fresh “bread”, turn a claim about bread into a claim about a word. Rung 38 writes statements about formulas as numbers and leans on this distinction there.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·logic4.1.1</span><span class="ph understand">understand</span>How do you find the place where a sentence mentions a word without quote marks, and how does swapping in another name for the thing check the repair?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1logic42">
+  <h2 class="sthead"><span class="stno">1logic42</span>A Definition Gives a Kind and a Difference</h2>
+  <p data-pid="ee613e">Claire is writing a weather notebook for her class. She writes: “a drizzle is a light rain.” In 1a7 that was an unpack. With the marks of 1logic41 put in, it says what it really says: “drizzle” means “light rain”. It mentions the word and uses the meaning.</p>
+  <p data-pid="5d1ece">The meaning has two parts. “Rain” names a wider kind the drizzle belongs to. “Light” marks the drizzle off from the rest of that kind, the showers and the downpours. From here on, on this page, the <i>kind</i> of a definition is the wider word it starts from, and the <i>difference</i> is the part that marks the defined thing off from the others of its kind.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a definition, in two parts">
+\text{“drizzle”}\text{﹀}(\text{light rain}) @@ an unpack (1a7)
+\text{kind: rain} @@ what it belongs to
+\htmlClass{new}{\text{difference: light}} @@ what marks it off
+  </pre>
+  <p data-pid="f7f985">Kind-and-difference technique: <b>define a word by naming a wider kind that the thing belongs to and a difference that marks it off from the rest of that kind; the definition is then an unpack of the word, and it must be true of exactly the things the word names.</b></p>
+  <p data-pid="4ee30a">Not every word is fixed by an unpack. Claire can fix “a wet day” by decision: in her notebook, a day with any rain at all, whatever other people mean by it. She can fix “cirrus” by pointing at thin wisps in the sky and saying “clouds like those”. She can fix “frost” by a test: a morning on which the bird bath has ice on it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three more ways to fix a word">
+\text{decision: laid down} @@ holds where it is laid down
+\text{pointing: “clouds like those”} @@ leans on seeing what is alike
+\text{test: ice in the bird bath} @@ a check anyone can carry out
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·logic4.2.1</span><span class="ph understand">understand</span>What are the kind and the difference of a definition, and what other ways are there to fix a word besides unpacking it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1logic43">
+  <h2 class="sthead"><span class="stno">1logic43</span>Hunting What It Lets In and What It Shuts Out</h2>
+  <p data-pid="4aa950">Jean tells a visitor: “a dog is an animal with four legs and a tail.” The visitor points at Serena on the wall. Serena has four legs and a tail, and she is a cat. Jean tries again: “a dog is an animal that barks.” But Finn has lost his voice and has not barked in weeks, and he is still a dog.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>is a dog</th><th>four legs and a tail</th><th>barks</th></tr>
+    <tr><th>Gomez</th><td>1</td><td>1</td><td>1</td></tr>
+    <tr><th>Finn</th><td>1</td><td>1</td><td>0</td></tr>
+    <tr><th>Serena</th><td>0</td><td>1</td><td>0</td></tr>
+  </table></div>
+  <p data-pid="6568ce">Read the table as 1e14 reads two columns: a good definition gives the word’s column over every thing you try. From here on, a definition is <i>too wide</i> when it gives 1 where the word gives 0, letting a thing in wrongly, and <i>too narrow</i> when it gives 0 where the word gives 1, shutting a thing out wrongly. Jean’s first try is too wide at Serena; her second is too narrow at Finn. A definition can be both at once.</p>
+  <p data-pid="c44236">A third fault hides from the table. “A dog is a canine”, and “a canine is a dog”: unpack either, and you come back to the word you started from, one of 0a9’s loops. From here on, such a definition is <i>going round</i>. Its column always matches, because it is the word’s own column, and it tells a newcomer nothing.</p>
+<div class="eqline c6" data-tex="\text{dog}\text{﹀}(\text{canine})\text{﹀}(\text{dog})\quad\text{back again}"></div>
+  <p data-pid="76ea9d">Hunt technique: <b>test a definition by hunting a thing it lets in that the word leaves out, and a thing it shuts out that the word takes in; tighten the difference against the first, loosen it against the second, and refuse a definition whose unpack comes back to its own word.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·logic4.3.1</span><span class="ph understand">understand</span>How does comparing a word’s column with its definition’s column over many things show that the definition is too wide or too narrow, and why does a definition that comes back to its own word pass that comparison and still fail?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1logic44">
+  <h2 class="sthead"><span class="stno">1logic44</span>Questioning Until It Clashes</h2>
+  <p data-pid="b0d390">Terry says: “being brave means never feeling afraid.” Evita asks him two questions. “When Jean went back into the smoke for Finn, shaking with fear, was she brave?” “Yes,” says Terry. “And a child who walks onto thin ice because he cannot see the danger, is he brave?” “No, only careless.”</p>
+  <p data-pid="55637d">Each answer is a statement Terry accepts. Evita writes them in one line with his definition and works the line, as 1b5 worked the dry and soaked ground.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s line">
+\text{brave}\text{﹀}(\text{never afraid}) @@ his definition
+\text{Jean brave},\ \text{Jean afraid} @@ he accepts both
+\text{Jean never afraid},\ \text{Jean afraid} @@ unpack brave (1a7)
+\htmlClass{new}{= \bot} @@ clash (1b4)
+  </pre>
+  <p data-pid="f7b984">The second answer catches the definition from the other side. The child was never afraid, so the definition calls him brave, and Terry says he is not. One answer shows the definition too narrow, the other too wide (1logic43).</p>
+  <p data-pid="e2616a">The line is refuted, and 1b5 said a refuted line never says which statement is to blame. Terry could take back his answer about Jean. He is likelier to mend the definition, to “facing a danger you see, though afraid”, and then Evita starts asking again. Clash-hunting technique: <b>ask for a definition, draw out further statements the speaker accepts, write them in one line with the definition and work it to ⊥; the speaker must then give something up, and the questions aim at answers held more firmly than the definition, so that the definition is what gives way.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·logic4.4.1</span><span class="ph understand">understand</span>When a speaker’s definition and the answers they accept are worked to the totally false, what has been shown, and what has not been shown?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1logic45">
+  <h2 class="sthead"><span class="stno">1logic45</span>Could This Sentence Be False?</h2>
+  <p data-pid="46cb1c">Randy reads the forecast: “tomorrow it will rain, or it will not rain.” Whatever tomorrow does, the forecast is right. That is exactly what is wrong with it. No tomorrow could make it false, so it tells Randy nothing about whether to take an umbrella.</p>
+  <p data-pid="378e41">Write it with a letter and run 1e’s table. P ∨ ¬P gives 1 in every row: it is a tautology (1e9), and tomorrow’s rain can be looked at, so 1e11’s caution does not bite. A statement says something by ruling rows out: each row where its column has 0 is a way things could be that it denies. A column of all 1 denies nothing.</p>
+<div class="eqline c6" data-tex="P \lor \neg P\text{: } 1\,1 \quad\text{no row ruled out}"></div>
+  <p data-pid="856abf">Some sentences are empty by meaning, not by form. “A little before he died, he was still alive” has no ¬ in it, but unpack “died” (1a7) as “stopped being alive”, and its column turns all 1. Empty-statement technique: <b>to test whether a sentence says anything, look for a way things could be that would make it false: write it in letters, unpacking where you must, and look for a 0 in its column; with none, it rules nothing out and says nothing, and a part like that, joined to a sentence by and, can be cut without changing what the sentence says.</b></p>
+  <p data-pid="70b7b3">The cut shortens a reply. Sarah asks Mike whether he is coming tomorrow. He says: “I’ll come or I won’t, and if the car starts, I’ll come.” The first part has an all-1 column, and joined by and it changes no row (1e14). Cut it, and the reply is the part that carries the content. Joined by or, the same part would swallow the rest: anything or’d with it gives all 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cutting a reply">
+(P \lor \neg P) \land X = X @@ same column (1e14)
+(P \lor \neg P) \lor X\text{: all } 1 @@ says nothing at all
+\htmlClass{new}{\text{reply: “if the car starts”}} @@ the part that carries it
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·logic4.5.1</span><span class="ph understand">understand</span>How do you test whether a sentence says anything at all, and what happens to a sentence when a part that cannot be false is joined to it by and, or by or?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1logic46">
+  <h2 class="sthead"><span class="stno">1logic46</span>A Claim Turned on Itself</h2>
+  <p data-pid="1127fb">Randy loses an argument and grumbles: “nothing anyone says is true.” Joy points out that he has just said something. If his claim is true, then something someone says is true, namely his claim, and so it is false.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s claim, applied to itself">
+S\text{: nothing anyone says is true} @@ Randy said S
+S \Rightarrow \neg S @@ S is itself said
+S,\ S \Rightarrow \neg S,\ \neg S @@ carry through (1d3)
+\htmlClass{new}{S,\ \neg S = \bot} @@ clash (1b4)
+  </pre>
+  <p data-pid="95bd3c">The table agrees. S ⇒ ¬S gives 0 in the one row where S is T (1e2), so no row holds S and its own consequence together. What the line shows is that S cannot stand; writing ¬S on its own is a proof’s output and waits for proofs (1b5).</p>
+  <p data-pid="07a40e">Self-application technique: <b>to test a claim about all statements, all rules or all speakers, ask whether the claim is itself one of them; if it is, apply it to itself, and if its being so would make it false, every line that holds it is refuted.</b></p>
+  <p data-pid="e0acfd">A second kind fails by being said, not by what it says. Joy shouts across the garden: “I am not speaking.” Written about someone else it could be true; said aloud by her, the saying makes it false. The test is the same, with the claim applied to the act of saying it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·logic4.6.1</span><span class="ph understand">understand</span>How do you test whether a claim survives being applied to itself, and how does a claim that fails by being said differ from one that fails by what it says?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1logic47">
+  <h2 class="sthead"><span class="stno">1logic47</span>Moves to Watch Out For</h2>
+  <p data-pid="dbdb50">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{“Gomez begins with G”: about the dog}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; no dog begins with a letter; the claim mentions the word and needs its marks (1logic41)
+\text{one case let in wrongly: no matter}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one thing let in that the word leaves out makes a definition too wide (1logic43)
+\text{it matches every time: a fine definition}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a definition that comes back to its own word always matches and teaches nothing (1logic43)
+\text{refuted: so the definition is wrong}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a refuted line does not say which statement is to blame; the speaker may give up an answer instead (1logic44)
+\text{a sure part, or’d on, adds to it}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a part with an all-1 column joined by or makes the whole all 1; only joined by and can it be cut (1logic45)
+\text{it refutes itself: so its denial is proved}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the line holding it is refuted; writing the denial on its own waits for proofs (1logic46)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·logic4.7.1</span><span class="ph understand">understand</span>Which move above takes a refuted line as blaming one statement in particular, and what can such a line tell you?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">1·logic4.8.1</span><span class="tagq">do</span>Take a dictionary’s definition of a word you use every day. Hunt one thing it lets in wrongly and one thing it shuts out wrongly, and mend it by changing its difference, not its kind.</div>
+  <div class="chq"><span class="chid">1·logic4.8.2</span><span class="tagq">make</span>Make a sentence with no not and no or in it that still cannot be false, by meaning alone, and show which unpack makes its column true in every row.</div>
+  <div class="chq"><span class="chid">1·logic4.8.3</span><span class="tagq">converse</span>A sentence that cannot be false says nothing. Decide whether a sentence that cannot be true says nothing too, or says too much, and give a reason from the rows each one rules out.</div>
+  <div class="chq"><span class="chid">1·logic4.8.4</span><span class="tagq">edge</span>A rule says that every rule has an exception, and that it is the exception. Apply it to itself, and say whether naming itself as the exception saves it, or only moves the trouble somewhere else.</div>
+  <div class="chq"><span class="chid">1·logic4.8.5</span><span class="tagq">open</span>Some everyday words, such as “heap” or “game”, seem to have no definition by kind and difference that is neither too wide nor too narrow. Say what you would try, and whether pointing or a test could do a job that no definition can.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r01logic3.html">← 1·logic3 · which rules of inference can you trust?</a><a href="r01concl.html">1·∎ · techniques change and combine statements →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="904222">Telling a word used from a word named is the <b>use-mention distinction</b>, and marks put round a word being used, to hold it at arm’s length, are <b>scare quotes</b>. A definition by a kind and a difference is a definition by <b>genus and differentia</b>, also called an <b>intensional definition</b>. Fixing a word by decision is a <b>stipulative definition</b>, by pointing an <b>ostensive definition</b>, and by a test an <b>operational definition</b>. Too wide and too narrow are the faults of a definition that is <b>too broad</b> or <b>too narrow</b>, and a definition going round is a <b>circular definition</b>; together with others they are the <b>fallacies of definition</b>. Questioning until it clashes is the <b>Socratic method</b>, or <b>elenchus</b>, and the puzzled state it leaves behind is <b>aporia</b>. A sentence that cannot be false and says nothing is a <b>truism</b> or <b>platitude</b>, and a comic one is a <b>lapalissade</b>; a reply cut to the word that carries it is a <b>laconic phrase</b>. A claim refuted by being applied to itself is a <b>self-refuting idea</b>, and the turning is called <b>peritrope</b>; a claim refuted by being said is a <b>performative contradiction</b>, or a <b>pragmatically self-refuting</b> statement.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="fb8e30">Aristotle set out definition by genus and differentia in his <i>Topics</i> and <i>Posterior Analytics</i> in the fourth century BC, and Porphyry’s <i>Isagoge</i>, of the third century AD, arranged genera and differences in the tree named after him. Plato’s dialogues show Socrates questioning definitions to a clash: in the <i>Laches</i> the question is what courage is, and in the <i>Euthyphro</i> what piety is. In the <i>Theaetetus</i> Socrates turns Protagoras’ saying that man is the measure of all things on itself; Sextus Empiricus later called such a turn peritrope. The lapalissade is named after Jacques de La Palice, who died at Pavia in 1525; a line in his praise, that a quarter of an hour before his death he was still envied, was read as “still alive”. Plutarch tells that when Philip II of Macedon sent the Spartans of Laconia a message beginning “If”, they replied with that one word. W. E. Johnson named ostensive definition in his <i>Logic</i> (1921), and Percy Bridgman set out operational definition in <i>The Logic of Modern Physics</i> (1927). Willard Van Orman Quine’s <i>Mathematical Logic</i> (1940) made “use” and “mention” the standard words. Jaakko Hintikka studied sentences that fail by being said in 1962.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

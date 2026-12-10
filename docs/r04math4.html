@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·math4 · How Do You Solve a Puzzle You Have Never Seen?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04math3.html">← 4·math3 how do you get the wolf, the goat and the cabbage across?</a><a href="r04math6.html">next: 4·math6 how many ways can sweets be shared out? →</a></p>
+  <div class="tags"><span class="tag math">4·math4 · mathematics</span></div>
+  <h1>How Do You Solve a Puzzle You Have Never Seen?</h1>
+  <p data-pid="7d3316">How do you solve a puzzle you have never seen? Test makers set puzzles meant to be new to everyone: coloured balls to move on pegs, jugs of odd sizes, nine dots to join, a grid of figures with one cell blank. They yield to a few moves that carry over: work back from the goal, count the moves no plan can beat, notice a recipe or a rule you brought with you, find the rule that repeats, and count the fewest steps when what is made can be used again. This page uses 4l’s states and kept statements, 4j’s gcd, 4comp’s ⊕ and 4i14’s numerals in twos. 4·math5 already counts the tower of discs; the puzzles here are its neighbours.</p>
+  <p class="gesture" data-pid="5e17c9">Before moving, say what the goal needs first and what must happen before that. Count what any plan must do, so you know when a plan is best. When a recipe comes to mind at once, check it against a shorter one; when you are stuck, list the rules you are obeying and ask which the puzzle actually gave. Look for one rule along rows and one down columns, and when parts can be reused, build by doubling.</p>
+</header>
+
+<section class="class step" data-step="4math41">
+  <h2 class="sthead"><span class="stno">4math41</span>Plan From the Goal Back</h2>
+  <p data-pid="f9ec83">Sarah sits a planning test. A board has three pegs: a tall one that holds three balls, a middle one that holds two, a short one that holds one. A red ball sits on the tall peg with a green ball on top; a blue ball is on the middle peg. She must make the tall peg hold green at the bottom and red on top, with blue left where it is, in the fewest moves. A move takes the top ball of a peg to a peg with room.</p>
+  <p data-pid="b3d51f">Work back from the goal. Green must go to the bottom of the tall peg, so the tall peg must first be empty. Red is under green, so green must move away first, and red must leave after it. So: green onto blue, red to the short peg, green to the tall peg, red on top.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four moves, and why no fewer">
+\text{green} \to \text{middle},\ \text{red} \to \text{short} @@ clear the tall peg
+\text{green} \to \text{tall},\ \text{red} \to \text{tall} @@ fill it from the bottom
+\text{red: leaves and returns} \ge 2 @@ it must come off the bottom
+\htmlClass{new}{\text{green: leaves and returns} \ge 2} @@ it must go under red: at least four
+  </pre>
+  <p data-pid="c6f770">Goal-first technique: <b>to plan, start from the goal and ask what must be true just before its first part can be put in place, and before that, until you reach the start; then count, for each piece, the moves it cannot avoid, and a plan that uses only those is shortest.</b> There are six ways to share three balls among pegs of those sizes, and 3! orders of the balls for each, 36 states in all (4k6, 4k11), so 4·math3’s wave search can always check a plan. 4·math5’s tower is the same habit: the biggest disc cannot move until everything above it is gone.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math4.1.1</span><span class="ph understand">understand</span>How does working back from the goal give a plan, and how does counting the moves each piece cannot avoid show that no plan is shorter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math42">
+  <h2 class="sthead"><span class="stno">4math42</span>The Recipe That Worked Last Time</h2>
+  <p data-pid="0d459e">Randy is given water puzzles one after another. Each gives three jugs, A, B and C, and an amount to measure. In the first five, the same recipe works: fill B, pour off A once and C twice. Then comes a puzzle where that recipe still works but something much shorter does too, and then one where only the shorter way works.</p>
+  <pre class="lines" data-k="ember" data-label="this page: jugs A, B, C and the amount wanted">
+21,\ 127,\ 3 \to 100 = 127 - 21 - 3 - 3 @@ the recipe B less A less two C
+23,\ 49,\ 3 \to 20 = 49 - 23 - 3 - 3 @@ the recipe works
+\qquad 20 = 23 - 3 @@ so does A less C
+\htmlClass{new}{28,\ 76,\ 3 \to 25 = 28 - 3} @@ the recipe gives 42: only A less C
+  </pre>
+  <p data-pid="1fbdfc">Most people tested this way keep using the long recipe on the second kind, and many miss the third. Fresh-look technique: <b>when a recipe that worked before comes to mind, treat it as one candidate, not the answer; check whether a shorter one does the job, and whether the old one does it at all.</b></p>
+  <p data-pid="a8f49c">Some amounts no recipe reaches. Every fill, empty and pour leaves each jug holding a multiple of the gcd of the jug sizes (4j12), since a pour moves a jug’s contents or another jug’s room, and the gcd divides both (4j2). That is a kept statement (4l3), so other amounts never appear. That every multiple up to the biggest jug can be reached comes at rung 8, in 8·math2.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math4.2.1</span><span class="ph understand">understand</span>Why can a recipe that worked on earlier puzzles hide a shorter one, and what kept statement shows that some amounts cannot be measured with given jugs at all?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math43">
+  <h2 class="sthead"><span class="stno">4math43</span>A Rule Nobody Gave</h2>
+  <p data-pid="2fd6cf">Joy is shown nine dots in three rows of three and asked to pass through all of them with four straight lines, without lifting the pen. Kept inside the square of dots, no way works. The puzzle never said to stay inside.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four lines through nine dots">
+\text{up the left column, one step past} @@ three dots
+\text{down a slant, one step past the corner} @@ two more
+\text{back along the bottom row} @@ two more
+\htmlClass{new}{\text{up the long slant}} @@ the last two
+  </pre>
+  <p data-pid="2fb23e">Evita is given a candle, a box of tacks and some matches, and asked to fix the lit candle to a board on the wall so that no wax drips on the table. The box looks like packing, not a part. Empty it, tack it to the board as a shelf, and stand the candle in it.</p>
+  <p data-pid="686e6e">Unstated-rule technique: <b>when every attempt fails, write down the rules you are obeying and check each against what the puzzle actually says; strike any you added yourself, such as staying inside a shape or using an object only for its usual job, and search again.</b> A search can only find what its list of moves allows, so a missing move hides every answer that needs it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math4.3.1</span><span class="ph understand">understand</span>When every attempt at a puzzle fails, how can listing the rules you are obeying open up an answer, and why does a search never find a move left off its list?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math44">
+  <h2 class="sthead"><span class="stno">4math44</span>One Rule Along the Rows, One Down the Columns</h2>
+  <p data-pid="0c7b0b">Claire is given a grid of figures, three rows of three, with the last cell blank, and must pick the figure that belongs there.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>first</th><th>second</th><th>third</th></tr>
+    <tr><th>row one</th><td>one circle</td><td>two squares</td><td>three triangles</td></tr>
+    <tr><th>row two</th><td>one square</td><td>two triangles</td><td>three circles</td></tr>
+    <tr><th>row three</th><td>one triangle</td><td>two circles</td><td>?</td></tr>
+  </table></div>
+  <p data-pid="123be2">Down each column the count stays the same and grows by one from column to column. Along each row each shape appears once. So the blank holds three of the one shape missing from row three: three squares.</p>
+  <p data-pid="a8ecb3">Grid-rule technique: <b>find a rule along the rows and a rule down the columns, try each on the cells you have, and fill the blank with the one figure both rules allow.</b> The rules met most often are few: the same in every cell; a steady step, one more each time; one of each of three kinds in every row; the third figure as the first and second put together; and the third as the parts that appear in exactly one of the first two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: parts in exactly one of two">
+\text{top, left} \;\oplus\; \text{left, right} @@ two figures of strokes
+\text{top: } 1 \oplus 0 = 1 @@ kept
+\text{left: } 1 \oplus 1 = 0 @@ dropped
+\htmlClass{new}{\text{third figure: top, right}} @@ each stroke by 4comp’s ⊕
+  </pre>
+  <p data-pid="9ecd70">Each stroke is a bit, there or not, and the last rule is 4comp4’s ⊕, stroke by stroke. The rule is found from the cells given, so two rules can fit them; the one that also leaves exactly one answer among the choices is the one meant.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math4.4.1</span><span class="ph understand">understand</span>How do a rule along the rows and a rule down the columns pick the missing cell of a grid of figures, and what are the kinds of rule met most often?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math45">
+  <h2 class="sthead"><span class="stno">4math45</span>Fewest Joins When Pieces Are Reused</h2>
+  <p data-pid="d28e6d">Claire strings a chain of sixteen alike beads. One join fixes two finished pieces end to end, and any piece already made can be made again from its pattern for free. Joining beads one at a time takes fifteen joins. Reusing pieces, she joins two beads, then two pairs, then two fours, then two eights: four joins.</p>
+  <p data-pid="e2e70c">Fifteen beads, one fewer, take more. Each join at most doubles the longest piece, so after k joins no piece is longer than 2ᵏ (4g4), by induction on k (4c). So fifteen needs at least four joins, since 2³ = 8 is short of it. A search of every way with four joins finds none that reach fifteen; five do.</p>
+  <pre class="lines" data-k="ember" data-label="this page: chains of lengths, each a join of two before">
+1,\ 2,\ 3,\ 6,\ 12,\ 15 @@ five joins: 12 + 3
+15 = 1111_2:\ 1,\ 2,\ 3,\ 6,\ 7,\ 14,\ 15 @@ double, add one: six
+\htmlClass{new}{2^3 \lt 15 \le 2^4} @@ no fewer than four
+  </pre>
+  <p data-pid="b747cf">From here on, the <i>build count</i> of a thing is the fewest joins that make it, when every piece made may be used again. Build-count technique: <b>the build count of a chain of n alike parts is at least the count of doublings that reach n, and at most the count the numeral of n in twos gives, one join to double for each digit after the first and one to add for each later 1; finding the exact count takes a search.</b></p>
+  <p data-pid="67e69d">The same count is asked of molecules, where a join is a bond made between two pieces. A thing with a high build count, found in many copies, was hard to make by chance, so some chemists read it as a sign of life, or of something life made.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math4.5.1</span><span class="ph understand">understand</span>What lower and upper bounds does doubling give for the fewest joins that build a thing when made pieces can be reused, and why can the upper bound miss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math46">
+  <h2 class="sthead"><span class="stno">4math46</span>Moves to Watch Out For</h2>
+  <p data-pid="695d55">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{put each ball straight where it goes}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a ball under another cannot move first; plan from the goal back (4math41)
+\text{the recipe worked before, so use it}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it may work, but a shorter one may too, and the old one may fail (4math42)
+\text{jugs of } 4 \text{ and } 6 \text{ make } 5\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every pour keeps both jugs at a multiple of the gcd, 2 (4math42)
+\text{the lines must stay inside the square}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the puzzle never said so; strike the rule you added (4math43)
+\text{one rule along the rows is enough}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; check the columns too; the blank must fit both (4math44)
+\text{doubling and adding in twos is fewest}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is an upper bound; fifteen takes five, not six (4math45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math4.6.1</span><span class="ph understand">understand</span>Which move above treats a recipe from numerals in twos as the fewest joins, and what do the two bounds on the fewest joins say instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·math4.7.1</span><span class="tagq">do</span>Set a goal of your own on a board of pegs and balls, plan it from the goal back, and count the moves each ball cannot avoid to show your plan is shortest.</div>
+  <div class="chq"><span class="chid">4·math4.7.2</span><span class="tagq">make</span>Make a square grid of figures whose rows follow one rule and whose columns follow another, with one blank cell, and give choices with exactly one answer.</div>
+  <div class="chq"><span class="chid">4·math4.7.3</span><span class="tagq">converse</span>Every pour keeps the jugs at multiples of the gcd. Decide whether every multiple of the gcd up to the biggest jug can be measured with two jugs, and test it on a pair of your own.</div>
+  <div class="chq"><span class="chid">4·math4.7.4</span><span class="tagq">edge</span>Say what the build count is for a chain whose length is a power of two, and for one whose length is one less than a power of two, and how far apart the two bounds then are.</div>
+  <div class="chq"><span class="chid">4·math4.7.5</span><span class="tagq">open</span>Nobody knows a quick way to find the build count of every length. Say why searching every chain gets slow, and what makes the doubling floor easy and the exact count hard.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04math3.html">← 4·math3 · how do you get the wolf, the goat and the cabbage across?</a><a href="r04math6.html">4·math6 · how many ways can sweets be shared out? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="634e2e">The ball board is the <b>Tower of London</b> test, a neighbour of the <b>Tower of Hanoi</b>, and planning from the goal back is <b>means-ends analysis</b> or <b>backward chaining</b>. The jug sequence is the <b>Luchins water jar test</b>, and the pull of the old recipe is the <b>Einstellung effect</b> or <b>set effect</b>; the reachable amounts are the multiples of the <b>greatest common divisor</b>. The dots are the <b>nine dots puzzle</b>, the source of “thinking outside the box”; the candle is <b>Duncker’s candle problem</b>, and seeing an object only in its usual job is <b>functional fixedness</b>; both are <b>insight problems</b>. The grid of figures is a <b>matrix reasoning</b> item, as in <b>Raven’s Progressive Matrices</b>, the <b>Cattell Culture Fair test</b> and the <b>Naglieri Nonverbal Ability Test</b>; the parts-in-exactly-one rule is <b>exclusive or</b> (<b>XOR</b>). The build count is the <b>assembly index</b> of <b>assembly theory</b>, and for lengths it is the length of a shortest <b>addition chain</b>; the recipe from twos is the <b>binary method</b>, or <b>exponentiation by squaring</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="09cca0">Tim Shallice set the Tower of London in 1982. Abraham Luchins published the water jar test in 1942. The nine dots appear in Sam Loyd’s <i>Cyclopedia of Puzzles</i> of 1914, and Karl Duncker gave the candle problem in 1945. John C. Raven published the Progressive Matrices in 1938, Raymond Cattell the Culture Fair test in 1949, and Jack Naglieri his test in 1997. Arnold Scholz wrote on addition chains in 1937 and Alfred Brauer in 1939. Lee Cronin and Sara Walker developed assembly theory from 2017, with a paper in <i>Nature</i> in 2023.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

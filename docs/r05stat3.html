@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·stat3 · What Are the Odds of a Full House?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05stat4.html">← 5·stat4 why does a rule of thumb work?</a><a href="r05stat2.html">next: 5·stat2 how do you count births, deaths and moves? →</a></p>
+  <div class="tags"><span class="tag stat">5·stat3 · statistics</span></div>
+  <h1>What Are the Odds of a Full House?</h1>
+  <p data-pid="1f9e91">What are the odds of a full house? Five cards from a shuffled pack can fall in millions of ways, and a full house, three of one rank and two of another, is a few thousand of them. Every game of chance can be read the same way: count the cases that give what you want, divide by all the cases, as 5stat3 wrote chance, and weigh each move by what it pays. This page counts card hands and dice throws with 4k’s choosing, finds the chance of drawing a card you need, counts where a hidden ship can lie, works out what a slot machine hands back per coin, finds which seat a spinning top favours, prices a bet that may make the other player give up, decides when to take a doubled stake, and backs up a game tree that has dice in it.</p>
+  <p class="gesture" data-pid="25fca9">Name the cases and check they are equally likely. Count the ones you want by stages and choices (4k6, 4k12), and divide. For a move that pays, write each outcome’s payout beside its chance and add payout times chance, 5stat3’s expected value. Choose the move whose expected value is greatest, and remember that one play can still lose.</p>
+</header>
+
+<section class="class step" data-step="5stat31">
+  <h2 class="sthead"><span class="stno">5stat31</span>Counting Hands by Stages and Choices</h2>
+  <p data-pid="8c5614">Mike deals five cards from a pack of 52: four suits of 13 ranks. Each set of five cards is taken as equally likely. How many hands are there, and how many are a full house?</p>
+  <pre class="lines" data-k="ember" data-label="this page: all hands, and full houses">
+\tbinom{52}{5} = \tfrac{52 \cdot 51 \cdot 50 \cdot 49 \cdot 48}{5 \cdot 4 \cdot 3 \cdot 2 \cdot 1} @@ choosing (4k12)
+= 2\,598\,960 @@ all hands
+13 \cdot \tbinom43 \cdot 12 \cdot \tbinom42 = 13 \cdot 4 \cdot 12 \cdot 6 @@ rank, suits, rank, suits
+\htmlClass{new}{= 3744,\ \ \text{about 1 in } 694} @@ full houses
+  </pre>
+  <p data-pid="cc5f50">Hand-count technique: <b>count a hand in stages: choose the ranks for each role, then the suits within each rank, and multiply (4k6); divide by all hands for its chance.</b> The ranks for three and for two play different roles, so 13 then 12 are not halved. A flush, five of one suit, comes in 4 · C(13, 5) = 5148 ways, more than the full house, which is why the full house beats it.</p>
+  <p data-pid="52c619">Other games count the same way. A lottery drawing 6 balls of 49 has C(49, 6) = 13,983,816 tickets, one of them the winner. Two dice, red and blue, fall in 36 ways (4stat4); a dice game that wins at once on a total of 7 or 11 wins in 6 + 2 = 8 of them, 2 in 9.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat3.1.1</span><span class="ph understand">understand</span>How is a kind of card hand counted in stages, and why are the two rank choices of a full house not halved?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5stat32">
+  <h2 class="sthead"><span class="stno">5stat32</span>Drawing the Card You Need</h2>
+  <p data-pid="0cc611">Joy builds a deck of 60 cards for a card game, with 4 copies of the one card her plan needs. She draws 7 to start. What is the chance that at least one copy is among them?</p>
+  <p data-pid="78227c">Count the hands with no copy at all: all 7 come from the other 56 cards. Every hand of 7 is equally likely, so the chance of none is C(56, 7) over C(60, 7). Most of the factors cancel (5h2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: no copy in seven, from sixty">
+\tbinom{56}{7} \div \tbinom{60}{7} = \tfrac{53 \cdot 52 \cdot 51 \cdot 50}{60 \cdot 59 \cdot 58 \cdot 57} @@ cancel first
+= \tfrac{7\,027\,800}{11\,703\,240} \approx 0.60 @@ none
+\htmlClass{new}{1 - 0.60 = 0.40} @@ at least one
+\text{deck of } 40:\ \tfrac{33 \cdot 32 \cdot 31 \cdot 30}{40 \cdot 39 \cdot 38 \cdot 37} \approx 0.45 @@ at least one: 0.55
+  </pre>
+  <p data-pid="6129df">Draw-count technique: <b>the chance of exactly k of K copies in a hand of n from a deck of N is C(K, k) · C(N − K, n − k) over C(N, n); for at least one, take one less the chance of none.</b> A deck builder works it the other way: to reach a target chance, add copies or cut the deck, since every card that is not a copy dilutes the copies.</p>
+  <p data-pid="f5a281">Packs sold sealed are counted the same way. A pack with one slot for a rare card, filled from 50 rares equally often, holds a given rare 1 time in 50.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat3.2.1</span><span class="ph understand">understand</span>How is the chance of drawing at least one of several copies found by counting, and how does a deck builder use it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5stat33">
+  <h2 class="sthead"><span class="stno">5stat33</span>Where a Hidden Ship Can Lie</h2>
+  <p data-pid="57ef2e">Claire and Randy each hide ships on a square grid and take turns calling a cell; the other says hit or miss. Randy’s smallest ship covers 3 cells in a row or a column. Take a grid of 5 by 5. Where should Claire call first?</p>
+  <p data-pid="2bb332">From here on, a cell’s <i>cover count</i> is the number of places the ship can lie that cover it. In a row of 5, a ship of 3 starts at cell 1, 2 or 3, so the cells are covered 1, 2, 3, 2, 1 times. A cell’s cover count is its row’s count plus its column’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cover counts for a ship of three">
+2 \cdot 5 \cdot 3 = 30 \text{ places} @@ across or down, 5 lines, 3 starts
+\text{centre: } 3 + 3 = 6 @@ chance 6 in 30
+\htmlClass{new}{\text{corner: } 1 + 1 = 2} @@ chance 2 in 30
+  </pre>
+  <p data-pid="b3ca6e">Cover-count technique: <b>with every placement taken as equally likely, the chance a cell holds the ship is its cover count over all the placements that fit what is known; call the cell with the highest count, cross out every placement a miss rules out, and count again.</b> After a hit, only placements through the hit remain, and the count picks the next call along its row or column.</p>
+  <p data-pid="c13c98">Before any hit, colour the grid like a chessboard. A ship of 2 always covers one dark and one light cell, so calling only dark cells is sure to find it, with half the calls. For a smallest ship of 3, calling the cells on every third diagonal does. The pencil puzzle with the same ships gives each row’s and column’s count of ship cells and asks for the only placement that fits.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat3.3.1</span><span class="ph understand">understand</span>How do you find which cell most likely holds a hidden ship, and why is calling only one colour of a chessboard pattern enough to find every ship?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5stat34">
+  <h2 class="sthead"><span class="stno">5stat34</span>What a Slot Machine Hands Back</h2>
+  <p data-pid="7e4ecd">A slot machine has three reels of 20 stops each, so 20 · 20 · 20 = 8000 equally likely lines. Each reel has 1 seven and 3 bars; the first reel also has 4 cherries. Three sevens pay 1000 coins, three bars pay 60, and a cherry on the first reel pays 3 whatever the others show.</p>
+  <pre class="lines" data-k="ember" data-label="this page: prize times count, of 8000">
+\text{three sevens: } 1000 \cdot 1 = 1000 @@ 1 · 1 · 1 line
+\text{three bars: } 60 \cdot 27 = 1620 @@ 3 · 3 · 3 lines
+\text{a first cherry: } 3 \cdot 1600 = 4800 @@ 4 · 20 · 20 lines
+\htmlClass{new}{\tfrac{1000 + 1620 + 4800}{8000} \approx 0.93} @@ coins back per coin
+  </pre>
+  <p data-pid="a70dac">From here on, a machine’s <i>return</i> is what it pays back per coin on average, and its <i>keep</i> is one less the return. Return technique: <b>count the lines for each prize, multiply each prize by its chance, and add: the sum is the return per coin, 5stat3’s expected value, and the keep is what the owner gains per coin played.</b> This machine’s keep is about 7 coins in 100.</p>
+  <p data-pid="94b863">Modern machines draw each reel from a hidden list of many more stops than the eye can see, with the top prize on few of them. Counting the stops that show gives the wrong chances; only the hidden list gives the right ones.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat3.4.1</span><span class="ph understand">understand</span>How is a slot machine’s return per coin worked out from its reels and prizes, and why can counting the visible stops mislead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5stat35">
+  <h2 class="sthead"><span class="stno">5stat35</span>Which Seat a Spinning Top Favours</h2>
+  <p data-pid="6c1daf">Four friends play with a top of four faces: nothing, take all, take half, put one in. Each puts 1 coin in the pot to start. The first spinner faces a pot of 4. When someone takes all, everyone puts 1 in again. Half of an odd pot is rounded down.</p>
+  <p data-pid="8f635e">Each face is taken as equally likely. A spin at a pot of p gains 0, p, half of p, or loses 1. Its expected gain is their mean.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what each of the first two spins is worth">
+\text{pot } 4:\ \tfrac{0 + 4 + 2 - 1}{4} = \tfrac54 @@ the first spinner
+\text{after nothing: pot } 4,\ \tfrac54 @@ second spinner, four cases
+\text{after all: put 1, pot } 4,\ -1 + \tfrac54 = \tfrac14 @@ 
+\text{after half: pot } 2,\ \tfrac{0 + 2 + 1 - 1}{4} = \tfrac12 @@ 
+\text{after put one: pot } 5,\ \tfrac{0 + 5 + 2 - 1}{4} = \tfrac32 @@ 
+\htmlClass{new}{\tfrac14\big(\tfrac54 + \tfrac14 + \tfrac12 + \tfrac32\big) = \tfrac78} @@ less than the first
+  </pre>
+  <p data-pid="dd75e3">Seat technique: <b>a seat’s edge is the expected gain of its spin, averaged over everything that can happen before its turn; a seat that faces a fuller pot on average has the edge.</b> The first spinner always faces the full pot, and two of the four faces leave the next spinner less, so the first seat is favoured. How long a game lasts, and how that grows with the stake, needs a rule that runs from each turn to the next and waits for rung 30.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat3.5.1</span><span class="ph understand">understand</span>How is each seat’s edge in a spinning-top game found, and why is the first seat favoured?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5stat36">
+  <h2 class="sthead"><span class="stno">5stat36</span>A Bet That May End the Hand</h2>
+  <p data-pid="07cc13">Jean has a weak hand in a card game with a pot of 10 coins. If she bets 10, her opponent folds half the time and she takes the pot. If he calls, she wins 1 time in 4: then she gains the pot and his 10; otherwise she loses her 10.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bet, case by case">
+\text{called: } \tfrac14 \cdot 20 - \tfrac34 \cdot 10 = -2.5 @@ win the pot and his coins, or lose hers
+\text{bet: } \tfrac12 \cdot 10 + \tfrac12 \cdot (-2.5) = 3.75 @@ folds, or calls
+\htmlClass{new}{\text{no bet: } \tfrac14 \cdot 10 = 2.5} @@ the bet is worth more
+  </pre>
+  <p data-pid="4b6d63">Fold technique: <b>a bet’s value is the chance the opponent folds times the pot, plus the chance he calls times the value when called; a bet that loses when called can still be the better move.</b> Checking first and raising after the other player bets, or playing a strong hand weakly, are ways to change the other player’s chance of folding or calling.</p>
+  <p data-pid="6ec2ff">With three players, one player’s gain is another’s loss. Pot 10; Terry bets 10, Mike has called, and Randy must choose. If Randy is in, the last card wins for Terry 1 time in 2, for Mike 1 in 4, for Randy 1 in 4. If Randy folds, his winning cards go to Terry.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what Randy’s call moves">
+\text{Randy folds: pot } 30,\ \text{Terry } \tfrac34 \cdot 30 = 22.5 @@ Mike 7.5
+\text{Randy calls: pot } 40,\ \text{Terry } 20 @@ Mike 10, Randy 10
+\htmlClass{new}{\text{Randy pays } 10,\ \text{expects } 10} @@ Terry loses 2.5, Mike gains 2.5
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat3.6.1</span><span class="ph understand">understand</span>How is a bet valued when the opponent may fold, and how can one player’s call cost the leader without earning the caller anything?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5stat37">
+  <h2 class="sthead"><span class="stno">5stat37</span>Racing Home and Taking a Doubled Stake</h2>
+  <p data-pid="ead8c6">Sarah and Evita play a race game with two dice: each player moves fifteen pieces home, and a double throw moves its number four times. From here on, a player’s <i>distance count</i> is the sum of how far every one of her pieces has still to go. At the start each player’s is 167.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the average throw">
+\text{totals of all 36 throws: } 252 @@ two dice told apart (4stat4)
+252 - 42 + 84 = 294 @@ doubles count four times, not twice
+\htmlClass{new}{\tfrac{294}{36} = \tfrac{49}{6} \approx 8.2} @@ steps per throw
+  </pre>
+  <p data-pid="60b534">Near the end, a lead in the distance count, over about 8 per throw, says how many throws ahead a player is. Then either player may offer to double the stake. The other must refuse and lose the game at the old stake, 1, or take and play on for 2. Let p be the taker’s chance of winning.</p>
+  <pre class="lines" data-k="ember" data-label="this page: take or refuse">
+\text{refuse: } -1 @@ 
+\text{take: } 2p - 2(1 - p) = 4p - 2 @@ win 2 or lose 2
+\htmlClass{new}{4p - 2 \gt -1 \iff p \gt \tfrac14} @@ solve (5g)
+  </pre>
+  <p data-pid="757c95">Take technique: <b>take a doubled stake when your chance of winning is above one in four, since refusing loses one stake for sure and taking loses less on average.</b> When the chance is hard to count, play the position out many times from the same start, with good moves for both sides, and use the share of wins. Strong programs do this, and their answers have changed how people play.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat3.7.1</span><span class="ph understand">understand</span>How do players judge a race from their distance counts, and why should a doubled stake be taken whenever the chance of winning is above a certain share?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5stat38">
+  <h2 class="sthead"><span class="stno">5stat38</span>A Game Tree With Dice in It</h2>
+  <p data-pid="ac231a">Terry chooses one of two moves. Then a fair coin decides what happens, and then his opponent replies with whichever reply is worse for Terry. Each end of the tree is a score for Terry.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>Terry’s move</th><th>heads: replies</th><th>tails: replies</th></tr>
+    <tr><th>left</th><td>8 or 9</td><td>0 or 1</td></tr>
+    <tr><th>right</th><td>3 or 4</td><td>3 or 5</td></tr>
+  </table></div>
+  <p data-pid="06db9c">From here on, a <i>chance level</i> is a level of the tree where a coin or dice decide. Work up from the ends. At the opponent’s level take the worst for Terry; at a chance level take the mean, each branch weighted by its chance (5stat6); at Terry’s level take the best.</p>
+  <pre class="lines" data-k="ember" data-label="this page: backing up the tree">
+\text{left: heads } 8,\ \text{tails } 0 @@ the opponent’s worst
+\text{left: } \tfrac12 \cdot 8 + \tfrac12 \cdot 0 = 4 @@ chance level
+\text{right: } \tfrac12 \cdot 3 + \tfrac12 \cdot 3 = 3 @@ 
+\htmlClass{new}{\text{left, worth } 4} @@ Terry’s best
+  </pre>
+  <p data-pid="21d498">Chance-tree technique: <b>back up a game tree from its ends: the best at your levels, the worst at the opponent’s, and the chance-weighted mean at each chance level.</b> Treating the coin as an opponent would pick right, which never scores below 3, though it is worth less on average. With chance levels the sizes of the scores matter, not just their order: change the 8 to a 4 and right becomes the better move.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat3.8.1</span><span class="ph understand">understand</span>How is a game tree with chance levels backed up, and why do the sizes of the end scores matter once chance is in the tree?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5stat39">
+  <h2 class="sthead"><span class="stno">5stat39</span>Moves to Watch Out For</h2>
+  <p data-pid="3cbab2">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{full house: } 13 \cdot 4 \cdot 12 \cdot 6 \div 2\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; three of a rank and two of a rank are different roles: do not halve (5stat31)
+\text{at least one copy: } 7 \cdot \tfrac{4}{60}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the draws overlap; count the hands with none and take one less (5stat32)
+\text{call the corners first}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; corners are covered by the fewest placements; call where the cover count is highest (5stat33)
+\text{return} = \text{chance of winning anything}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; add each prize times its chance (5stat34)
+\text{refuse a double unless you are the favourite}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; refusing loses a stake for sure; take whenever the chance is above one in four (5stat37)
+\text{treat the dice as an opponent}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; at a chance level take the weighted mean, not the worst (5stat38)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat3.9.1</span><span class="ph understand">understand</span>Which move above adds chances that overlap, and which footing counts the case that avoids the overlap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·stat3.10.1</span><span class="tagq">do</span>Choose two kinds of hand in a card game, count each in stages, and say which is likelier and by how much.</div>
+  <div class="chq"><span class="chid">5·stat3.10.2</span><span class="tagq">make</span>Make up a slot machine whose return per coin is a figure you choose in advance, and give its reels, stops and prizes.</div>
+  <div class="chq"><span class="chid">5·stat3.10.3</span><span class="tagq">converse</span>Taking a doubled stake is right whenever the chance of winning is above the share where taking and refusing cost the same. Decide whether a player who always takes at that chance must also want to offer a double whenever the opponent’s chance falls below it, and give a reason.</div>
+  <div class="chq"><span class="chid">5·stat3.10.4</span><span class="tagq">edge</span>Say what the cover count of every cell is when the hidden ship is as long as the grid is wide, and what the best first call is then.</div>
+  <div class="chq"><span class="chid">5·stat3.10.5</span><span class="tagq">open</span>In a game of chance with several players, a move that is right for one player can move gains between the others. Say what you would count to decide whether a player should ever make a move that costs a little in order to cost the leader more.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05stat4.html">← 5·stat4 · why does a rule of thumb work?</a><a href="r05stat2.html">5·stat2 · how do you count births, deaths and moves? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b786a2">Hand counts are <b>poker probability</b>, with the <b>full house</b> and <b>flush</b> among the <b>poker hands</b>; the draw count is the <b>hypergeometric distribution</b>, used in <b>deck optimization</b> and in tuning the <b>mana curve</b>, and sealed packs have <b>booster pack</b> rarity tiers. Lottery counts are <b>lottery mathematics</b>; the dice game is <b>craps</b>, and bridge hands are counted as <b>contract bridge probabilities</b>. The ship game is <b>Battleship</b>, and the pencil version is the <b>Battleship puzzle</b> (also Bimaru); the cover count is the usual <b>probability density</b> strategy, and the chessboard rule is the <b>parity</b> strategy. The return is the <b>payback percentage</b> or <b>return to player</b>, the keep is the <b>house edge</b>, and the hidden list is a <b>virtual reel</b>. The spinning top is a <b>put-and-take top</b> or <b>teetotum</b>, of which the <b>dreidel</b> is one, and <b>Bauernroulette</b> is a spinning-top board game. The value of a bet that may end the hand is <b>fold equity</b>; checking then raising is the <b>check-raise</b>, playing strong hands weakly is <b>slow play</b>, and the three-player effect is <b>Morton’s</b> result; the rule that every mistake by an opponent is a gain is what David Sklansky called the <b>fundamental</b> principle of poker. The race game is <b>backgammon</b>: the distance count is the <b>pip count</b>, the doubled stake uses the <b>doubling cube</b>, the one-in-four line is the <b>take point</b>, refined in <b>backgammon match strategy</b> and <b>backgammon opening theory</b>, a formula for judging races is the <b>Thorp count</b>, and playing out many times is a <b>rollout</b>. Backing up a tree with chance levels is <b>expectiminimax</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="6ec8da">Gerolamo Cardano counted dice throws in the 1560s, and Blaise Pascal and Pierre de Fermat worked out a fair split of an unfinished game in letters of 1654. Edward Thorp gave his race count in the 1970s. The doubling cube came into backgammon in New York in the 1920s. Gerald Tesauro’s program TD-Gammon, which taught itself by playing itself, changed expert opening play in the early 1990s. Donald Michie described game trees with chance levels in 1966. Andy Morton described the three-player effect on an internet poker forum in 1999, and David Sklansky set out fold equity and his fundamental principle in <i>The Theory of Poker</i>, 1987.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

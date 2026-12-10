@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7·math3 · Who Really Wins at the Dice and Card Table?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r07math2.html">← 7·math2 what stays the same no matter how you move?</a><a href="r07math4.html">next: 7·math4 who wins when everyone thinks ahead? →</a></p>
+  <div class="tags"><span class="tag math">7·math3 · mathematics</span></div>
+  <h1>Who Really Wins at the Dice and Card Table?</h1>
+  <p data-pid="7705a9">Who really wins at the dice and card table? A game of three dice at a fair looks even, a price on a match looks generous, a bid on hidden dice looks bold, a hand of cards looks strong. Each look can be checked by counting. List every equally likely roll or deal that fits what you have seen, as 6stat2 counted each member’s chance and 5stat3 counted hands, weight each payout by its share, and the true average, or the best play, comes out. This page counts every roll of three dice, compares bets by the one number 5stat3 called the keep, chooses which dice to roll again, turns quoted prices into chances and finds the bookmaker’s margin, shares out a pool, judges a bid on hidden dice, meets coin patterns that beat each other in a circle, ranks a hand of cards against every hand that could face it, and reads a card that was forced from one that was chosen. Every bet on these pages leaves the house ahead on average; the counting says by how much.</p>
+  <p class="gesture" data-pid="9f9f40">Write down what you can see. List every case that fits it, all equally likely: rolls, deals, hidden dice. Pay or score each case from the rules, add, and divide by the number of cases. To choose between plays, do the count for each play and keep the better one. When the cases are not equally likely, count a large group of deals through the story, as 7stat1 counted people.</p>
+</header>
+
+<section class="class step" data-step="7math31">
+  <h2 class="sthead"><span class="stno">7math31</span>Every Roll of Three Dice, Counted</h2>
+  <p data-pid="007a43">At a fair, Randy runs a game with three dice in a cage. Joy puts one coin on a number, say six. If one die shows six she wins one coin and keeps her stake; two sixes win two; three win three; no six loses her coin. Three dice, a one in six chance each: it sounds like an even game.</p>
+  <p data-pid="4fe12a">There are 6 · 6 · 6 = 216 rolls, all equally likely (4k6). No six: 5 · 5 · 5 = 125 rolls. Exactly one six: choose which die, then the other two avoid six, 3 · 25 = 75. Exactly two: 3 · 5 = 15. Three: 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s gain on one coin, over all 216 rolls">
+125 \cdot (-1) = -125 @@ no six
+75 \cdot 1 + 15 \cdot 2 + 1 \cdot 3 = 108 @@ one, two, three sixes
+-125 + 108 = -17 @@ gain over all rolls
+\htmlClass{new}{-\tfrac{17}{216} \approx -0.079} @@ per coin, on average
+  </pre>
+  <p data-pid="06b750">Every-case technique: <b>to find what a bet gives on average, list the equally likely cases, pay each from the rules, add the payments, and divide by the number of cases.</b> It is 6stat3’s average with the cases as the members. The even-game guess is right that the 216 rolls hold 108 sixes in all, half a six per roll; but the doubles and the triple bunch them onto 91 rolls, and the other 125 rolls all lose. The game with six pictures in place of numbers is the same game, with the same count.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math3.1.1</span><span class="ph understand">understand</span>How do you find the average gain of a bet from its rules, and why can a game that looks even still lose on average?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math32">
+  <h2 class="sthead"><span class="stno">7math32</span>One Number to Compare Bets</h2>
+  <p data-pid="f14de9">Randy’s fair has other tables. At one, two dice are shaken and players call the total even or odd; 18 of the 36 rolls are even, so it is a fair call, but the house keeps one coin in twenty of every win. At another, three dice are rolled and “big” wins one coin when the total is 11 to 17, except when all three dice match. At a third, a player names one triple, such as three fours, and wins 150 coins if it comes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: gain per coin staked">
+\text{even or odd: } \tfrac12 \cdot \tfrac{19}{20} - \tfrac12 = -\tfrac{1}{40} @@ about −0.025
+\text{big: } \tfrac{105 - 111}{216} = -\tfrac{6}{216} @@ about −0.028
+\text{fair game: } -\tfrac{17}{216} @@ about −0.079 (7math31)
+\htmlClass{new}{\text{a triple: } \tfrac{150 - 215}{216} \approx -0.30} @@ one roll in 216 wins
+  </pre>
+  <p data-pid="4bfeb6">The 105 winning rolls for big are counted as the triples were: list the totals 11 to 17, count the rolls for each, and take out the two triples among them, three fours and three fives. A machine’s keep, in 5stat3’s sense, is one less its return; for a table bet it is the average loss on one coin staked.</p>
+  <p data-pid="0df079">Keep technique: <b>to compare bets, find each one’s keep, the average loss per coin staked, from the counted cases; a bet’s keep times the coins staked on it is what the player loses on average, however the coins are spread over rounds.</b> The triple pays the most and keeps the most: about thirty coins in every hundred staked, twelve times the keep of the even-or-odd call. A large prize on a rare case is often where the keep is largest.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math3.2.1</span><span class="ph understand">understand</span>What single number lets you compare bets of different kinds, and what does it tell you about the total lost over many rounds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math33">
+  <h2 class="sthead"><span class="stno">7math33</span>Which Dice to Roll Again</h2>
+  <p data-pid="0d339e">Evita plays poker dice: five dice, and after the first roll she may roll any of them again once. She has 6, 6, 6, 2, 5 and wants four sixes or better. She can keep the three sixes and roll two dice, or keep 6, 6, 6, 5 and roll one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two ways to roll again">
+\text{roll one: } 1 \text{ of } 6 = \tfrac{6}{36} @@ a six
+\text{roll two: } 36 - 25 = 11 \text{ of } 36 @@ at least one six
+\text{roll two: five sixes in } 1 \text{ of } 36 @@ both sixes
+\htmlClass{new}{\tfrac{11}{36} \gt \tfrac{6}{36}} @@ roll both
+  </pre>
+  <p data-pid="1fd058">Count the rolls with no six, 5 · 5 = 25, and take them from all 36: what is left has at least one six. Keeping the five gains nothing toward the goal, and it takes away a die that could have hit.</p>
+  <p data-pid="61582c">Roll-again technique: <b>to choose which dice to roll again, take each choice in turn, count the equally likely outcomes of the dice rolled that reach the goal, or score each outcome, and pick the choice with the larger share or average.</b> In games scored by a table of patterns, the same count is done with each pattern’s score in place of “reaches the goal”.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math3.3.1</span><span class="ph understand">understand</span>How do you decide which dice to keep and which to roll again, and why does keeping a die that does not help the goal lower the chance of reaching it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math34">
+  <h2 class="sthead"><span class="stno">7math34</span>What the Quoted Prices Add Up To</h2>
+  <p data-pid="0ad9c3">Before a match between Evita’s team and Terry’s, a bookmaker quotes three prices: Evita’s team at 1 to 1, a draw at 2 to 1, Terry’s team at 3 to 1. From here on, a <i>price</i> of a to b means that a stake of b wins a more, and the stake comes back. The price’s <i>quoted chance</i> is the chance at which that bet would give no gain and no loss on average: b out of a + b.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the three quoted chances">
+1 \text{ to } 1: \tfrac12, \quad 2 \text{ to } 1: \tfrac13, \quad 3 \text{ to } 1: \tfrac14 @@ b over a + b
+\tfrac12 + \tfrac13 + \tfrac14 = \tfrac{13}{12} @@ one denominator (5h3)
+\htmlClass{new}{\tfrac{13}{12} - 1 = \tfrac{1}{12} \approx 8\%} @@ the overcount
+  </pre>
+  <p data-pid="23d37f">The true chances of the three results add to 1, since one of them happens. The quoted chances add to more. From here on, the <i>overcount</i> of a set of prices is how far their quoted chances add up past 1. Take bets in proportion to the quoted chances, 6, 4 and 3 coins: whichever result comes, the bookmaker pays back 12 of the 13 coins taken. One coin in thirteen is kept whatever happens.</p>
+  <p data-pid="9f0770">Overcount technique: <b>turn each price into its quoted chance, add them; the overcount is the bookmaker’s margin, and dividing each quoted chance by their sum gives an estimate of the true chances with the margin taken out.</b> Here that gives 6, 4 and 3 thirteenths. The estimate assumes the margin is spread in proportion; bookmakers often load more of it onto the unlikely results.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math3.4.1</span><span class="ph understand">understand</span>How do you turn a set of quoted prices into chances, and what does it mean when those chances add up to more than one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math35">
+  <h2 class="sthead"><span class="stno">7math35</span>Sharing Out a Pool</h2>
+  <p data-pid="1caec2">At a race of three runners, Claire’s track uses a pool instead of fixed prices. Everyone stakes on a runner; the track takes one sixth of all the stakes, and the rest is shared among the stakes on the winner. This time 600 coins are on the first runner, 400 on the second and 200 on the third.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pool and what each coin gets back">
+1200 - \tfrac16 \cdot 1200 = 1000 @@ left to share
+\text{first wins: } \tfrac{1000}{600} \approx 1.67 @@ per coin, stake included
+\text{second: } \tfrac{1000}{400} = 2.5, \quad \text{third: } \tfrac{1000}{200} = 5 @@ 
+\htmlClass{new}{\tfrac{200}{1200} \cdot 5 = \tfrac{5}{6}} @@ share staked times payout
+  </pre>
+  <p data-pid="b9b5aa">Pool technique: <b>in a pool, each coin on the winner gets back the pool less the take, divided by all the coins on the winner; the share of the pool staked on a runner acts as its quoted chance, and every runner’s quoted chance times its payout is one less the take’s share.</b> So the track’s keep is exactly its take, fixed before the race, whoever wins and however the crowd stakes. Nobody knows the payout until the staking closes, which is the price of that certainty.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math3.5.1</span><span class="ph understand">understand</span>How is the payout on a winning stake worked out in a pool, and why is the keep of the house the same whichever runner wins?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math36">
+  <h2 class="sthead"><span class="stno">7math36</span>Judging a Bid on Hidden Dice</h2>
+  <p data-pid="3cc5d7">Joy and Evita each roll five dice under a cup and look only at their own. They take turns bidding on all ten dice, “at least so many of one face”, each bid higher than the last, until one calls the other’s bid; then the cups come up. Joy’s dice show two sixes. Evita bids “at least four sixes”. For the bid to be true, Evita’s five hidden dice must hold at least two sixes.</p>
+  <p data-pid="a6c8e9">Evita’s dice can fall 6⁵ = 7776 ways, all equally likely as far as Joy can tell. Exactly j sixes among five dice: choose which j dice (4k12), and each other die has five faces left (4k6).</p>
+  <pre class="lines" data-k="ember" data-label="this page: sixes among five hidden dice">
+j \text{ sixes: } \tbinom{5}{j} \cdot 5^{5 - j} \text{ of } 7776 @@ 
+j = 0, 1: \ 3125 + 3125 = 6250 @@ bid false
+j \ge 2: \ 7776 - 6250 = 1526 @@ bid true
+\htmlClass{new}{\tfrac{1526}{7776} \approx 0.20} @@ call it
+  </pre>
+  <p data-pid="2dfb5f">Hidden-count technique: <b>to judge a bid of at least k of a face among the dice, take the number still needed after your own dice, and count the cases of the hidden dice that hold at least that many: exactly j of a face among n dice in C(n, j) · 5ⁿ⁻ʲ of the 6ⁿ cases.</b> Call when the share is small; raise when your own dice make a higher bid likely. The count treats Evita’s dice as unseen chance, but her bid was made knowing them, so it is itself a hint; how much to read into it is a question of 7stat3’s kind.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math3.6.1</span><span class="ph understand">understand</span>How do you count the chance that a bid on hidden dice is true, given your own dice, and what does that count leave out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math37">
+  <h2 class="sthead"><span class="stno">7math37</span>A Coin Pattern That Waits for Yours</h2>
+  <p data-pid="a50e64">7stat2 found three dice that beat each other in a ring, each beating the next five times in nine. Coin patterns do the same. Mike tosses a coin again and again. Sarah picks a pattern of three tosses, heads heads heads, and Mike picks tails heads heads. Whoever’s pattern turns up first, in three tosses in a row, wins. Both patterns are equally likely in any three given tosses, yet Mike wins seven games in eight.</p>
+  <p data-pid="745b60">Look at the first time heads heads heads turns up. If it is not the very first three tosses, the toss just before it was a tail, and that tail with the first two heads is tails heads heads, already turned up. So Sarah wins only when the first three tosses are all heads.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first three tosses">
+\text{HHH first: } 1 \text{ of } 8 @@ Sarah wins at once
+\text{any T in the first three} @@ some T comes before the first HHH
+\text{T just before the first HHH} @@ gives THH earlier
+\htmlClass{new}{\text{Mike wins } 7 \text{ of } 8} @@ 
+  </pre>
+  <p data-pid="616745">Waiting-pattern technique: <b>to see which of two patterns of tosses comes first, look at what must come just before the first appearance of one; if that almost always makes the other appear sooner, the other wins in all but the few cases where the first appears at the very start.</b> Round a circle: THH beats HHT three games in four, HHT beats HTT two in three, HTT beats TTH three in four, and TTH beats THH two in three. For every pattern of three that the first player picks, the second can pick one that wins at least two games in three, and the best answers chase each other round a circle, as 7stat2’s dice did: “comes first more often than not” does not run in one line.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math3.7.1</span><span class="ph understand">understand</span>How does looking at what must come just before a pattern’s first appearance show which of two patterns of tosses tends to come first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math38">
+  <h2 class="sthead"><span class="stno">7math38</span>Counting the Hands That Beat Yours</h2>
+  <p data-pid="1bd902">Mike plays a card game where each player holds two cards and five shared cards lie face up. All five are out: K♠, 9♥, 5♦, 2♣, 2♥. Mike holds A♠, K♥: two pairs, kings and twos, with an ace beside them. One opponent is left. What share of the hands she might hold does he beat?</p>
+  <p data-pid="ba5bad">Mike can see seven cards, so 45 are unseen, and his opponent holds two of them: C(45, 2) = 990 hands, all equally likely as far as he knows. He goes through the hands that beat him by kind.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the opponent’s hands that beat Mike’s">
+2\spadesuit 2\diamondsuit: \ 1 @@ four twos
+\text{a 2 with K, 9 or 5; KK, 99, 55: } 23 @@ a full house
+\text{a 2 with any other card: } 2 \cdot 35 = 70 @@ three twos
+\text{AA, K9, K5: } 3 + 6 + 6 = 15 @@ higher two pairs
+\htmlClass{new}{1 + 23 + 70 + 15 = 109} @@ and AK ties, in 6 ways
+  </pre>
+  <p data-pid="b3c039">From here on, a hand’s <i>beat share</i> is the share of the opponent’s possible hands it beats, with ties counted as half. Beat-share technique: <b>to rank a hand, count every hand the opponent could hold from the unseen cards, sort them into those you beat, tie and lose to, and divide the wins plus half the ties by all of them.</b></p>
+<div class="eqline c6" data-tex="\tfrac{875 + 3}{990} \approx 0.89"></div>
+  <p data-pid="ecf869">Before all the shared cards are out, the same count runs over every way the cards still to come can fall as well, and counts the hands that are behind now but come out ahead, and the reverse. Her betting is a hint too, which the count leaves out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math3.8.1</span><span class="ph understand">understand</span>How do you rank a hand against every hand an opponent could hold, and how do cards still to come change the count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math39">
+  <h2 class="sthead"><span class="stno">7math39</span>A Card Played by Force or by Choice</h2>
+  <p data-pid="660a7a">Claire plays a card game for four, in two pairs of partners. Of one suit, her side holds nine cards, among them the A, K and 10; the opponents hold the other four: Q, J, 3 and 2. She plays the ace. The player on her left plays the 2, and the player on her right plays the Q. Next time she can play for the J to be on her left, or play the K and hope the J drops from her right.</p>
+  <p data-pid="ca2e20">Count how the four missing cards can have split. Each opponent holds 13 cards. The right-hand player holding the Q alone, or holding exactly Q and J, are the two cases left, since a player holding a low card with the Q would have played the low card. From here on, a hand’s <i>open places</i> are its places not taken by the cards already placed. With the Q alone she has 12 open places for the 22 cards of the other suits; with Q and J, 11. Choosing places by 4k12, the two cases come in C(22, 12) and C(22, 11) deals, which stand as 11 to 12.</p>
+  <p data-pid="a67a80">Now the card she played. With the Q alone she had to play it. With Q and J she could have played either, and plays the Q only half the time: 7stat24’s forced answer against a free one, with cards. Count a large group of deals, as 7stat1 counted people.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 23 deals where the Q came from the right, roughly">
+\text{Q alone: } 11 \text{ deals, Q played in } 11 @@ forced
+\text{Q and J: } 12 \text{ deals, Q played in } 6 @@ free
+\htmlClass{new}{\text{J on the left: } \tfrac{11}{17} \approx 0.65} @@ play for the J on the left
+  </pre>
+  <p data-pid="b21f35">Forced-card technique: <b>a card an opponent had to play tells more than a card she chose from several that would do equally: count the deals where she holds each holding, weight each by the share of the time she would play the card you saw, and play for the holding with the larger count.</b> The open places do the first weighting: each card already known in a hand leaves less room there for any other card.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math3.9.1</span><span class="ph understand">understand</span>Why does a card an opponent was forced to play tell you more than one she chose from equal cards, and how do the open places in each hand weight the deals?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math310">
+  <h2 class="sthead"><span class="stno">7math310</span>Moves to Watch Out For</h2>
+  <p data-pid="6c79ce">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{three dice, each } \tfrac16 \text{: an even game}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the 125 rolls with no six outweigh the wins; count every roll (7math31)
+\text{biggest prize, best bet}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the triple has the largest keep; compare bets by keep per coin (7math32)
+\text{keep the five and roll one}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but two dice reach the goal 11 times in 36, one die 6 (7math33)
+\text{quoted chances are true chances}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; they add past 1; the overcount is the margin (7math34)
+\text{each beats the next, so the first beats the last}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; THH, HHT, HTT, TTH each beat the next, and TTH beats THH: wins can go round a circle (7math37)
+\text{the Q was played, so Q and J are as likely}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; with Q and J she plays the Q only half the time; the forced card counts double (7math39)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math3.10.1</span><span class="ph understand">understand</span>Which move above treats the chances a bookmaker quotes as the true chances, and what does adding them up show instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">7·math3.11.1</span><span class="tagq">do</span>Choose a dice game played at a fair or in a book of games, write out its rules for one bet, count every equally likely roll, and find the bet’s keep. Then find a second bet in the same game with a different keep.</div>
+  <div class="chq"><span class="chid">7·math3.11.2</span><span class="tagq">make</span>Make up a pattern of tosses longer than this page’s, and find a second pattern that turns up before it more often than not, with the reason drawn from what must come just before the first one.</div>
+  <div class="chq"><span class="chid">7·math3.11.3</span><span class="tagq">converse</span>A set of prices whose quoted chances add to less than one lets a careful bettor gain whatever happens. Show how to spread stakes to do it, and say why a bookmaker’s prices are set the other way.</div>
+  <div class="chq"><span class="chid">7·math3.11.4</span><span class="tagq">edge</span>Say what the forced-card count gives when an opponent always plays the higher of two equal cards and you know it, and when you know she always plays the lower.</div>
+  <div class="chq"><span class="chid">7·math3.11.5</span><span class="tagq">open</span>Say what is still left out when a hand is ranked by counting the opponent’s possible hands as equally likely, and how you would bring the opponent’s bets into the count.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r07math2.html">← 7·math2 · what stays the same no matter how you move?</a><a href="r07math4.html">7·math4 · who wins when everyone thinks ahead? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="cf62e5">The three-dice game at the fair is <b>chuck-a-luck</b>; with pictures it is <b>crown and anchor</b> or <b>Hoo Hey How</b>, and the three-dice table with big and small is <b>sic bo</b>. The even-or-odd call is <b>Chō-han</b>; other old dice games counted the same way are <b>passe-dix</b> and <b>cee-lo</b>. Poker dice and the games scored by patterns are <b>poker dice</b>, <b>Yacht</b>, <b>Kismet</b> and <b>Balut</b>. The average gain is the <b>expected value</b>, the keep is the <b>house edge</b> and one less it the <b>return to player</b>, and a bet with a large house edge is called a <b>sucker bet</b>; lotteries and <b>keno</b> are counted the same way. A quoted chance is an <b>implied probability</b>, the overcount is the <b>overround</b> or <b>vigorish</b>, and the pool is <b>parimutuel betting</b>; the bookmaker’s sums are the <b>mathematics of bookmaking</b>, and prices adding to less than one allow a <b>Dutch book</b>. The bid game is <b>liar’s dice</b>, also <b>Dudo</b> or <b>Perudo</b>, with <b>Mia</b> a two-dice cousin, and the count is a tail of the <b>binomial distribution</b>. Dice that beat each other in a circle are <b>nontransitive dice</b>, and the coin game is <b>Penney’s game</b>. The beat share is <b>hand strength</b>, and with the cards to come it is <b>effective hand strength</b>. In bridge, the forced-card count is the <b>principle of restricted choice</b>, the open places are <b>vacant places</b>, and plays chosen by such counts are <b>percentage plays</b>, <b>safety plays</b> and the study of <b>suit combinations</b>; playing the 10 is a <b>finesse</b> and playing the K for the J to fall is playing for the <b>drop</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="703eb5">Gerolamo Cardano counted dice throws in <i>Liber de ludo aleae</i>, written around 1564 and printed in 1663, and Galileo Galilei counted the totals of three dice around 1620. Walter Penney published his coin game in the <i>Journal of Recreational Mathematics</i> in 1969, and Martin Gardner described nontransitive dice, including a set by Bradley Efron, in <i>Scientific American</i> in 1970. Émile Borel and André Chéron worked out bridge suit odds by counting in <i>Théorie mathématique du bridge</i> in 1940; restricted choice was set out by bridge writers in the 1950s and spread by Terence Reese. Darse Billings, Denis Papp, Jonathan Schaeffer and Duane Szafron described hand strength and effective hand strength for poker programs at the University of Alberta in 1998. Liar’s dice is played in South America as Dudo, and was described by Spanish writers of the sixteenth century.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

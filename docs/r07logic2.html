@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7·logic2 · How Does a Machine Reason From Rules?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r07logic.html">← 7·logic do you have enough to decide?</a><a href="r07logic3.html">next: 7·logic3 when does assuming the opposite pay? →</a></p>
+  <div class="tags"><span class="tag logic">7·logic2 · logic</span></div>
+  <h1>How Does a Machine Reason From Rules?</h1>
+  <p data-pid="6eddef">How does a machine reason from rules? A plant-care program decides what to do from what it is told. A player in a dark cave game steps only where no pit can be. A club’s records leave some answers blank, a catalogue answers questions by following links, and a helper withdraws a conclusion when a new fact arrives. Each runs on if-then rules of the kind 1d wrote, and each needs something more than 1e’s table: a way to chain rules, to cope with blanks and exceptions, and to weigh rules against each other. This page chains rules forwards and backwards, acts only on what every row allows, adds a third value for unknown, follows labelled links and spreads a fading share along them, withdraws conclusions, keeps belief apart from not knowing, says what an action leaves alone, reads rules with “unless”, and settles arguments that attack each other.</p>
+  <p class="gesture" data-pid="fba76e">Write each rule as “if these, then that”. Start from what is known, and keep firing rules until nothing new appears; or start from what you want, and ask which rules could give it. Where facts are missing or rules clash, say plainly what is unknown and which conclusions rest on what, so that a new fact can undo exactly the right ones.</p>
+</header>
+
+<section class="class step" data-step="7logic21">
+  <h2 class="sthead"><span class="stno">7logic21</span>Forward From Facts, Backward From a Goal</h2>
+  <p data-pid="92afdf">Claire’s plant-care program holds four rules. R1: if the leaves are yellow and the soil is wet, the plant is overwatered. R2: if it is overwatered, stop watering. R3: if the leaves are yellow and the soil is dry, the plant is thirsty. R4: if it is thirsty, water now. She tells it two facts: the leaves are yellow, and the soil is wet.</p>
+  <p data-pid="268a4c">From here on, a rule <i>fires</i> when every one of its ifs is known, and adds its then to the known facts. Run forwards, the program fires R1, which lets R2 fire, and then no rule can add anything new.</p>
+  <pre class="lines" data-k="ember" data-label="this page: forwards from the facts">
+\text{known: yellow, wet} @@ Claire’s facts
+\text{R1 fires: overwatered} @@ yellow and wet
+\text{R2 fires: stop watering} @@ overwatered
+\htmlClass{new}{\text{nothing new: stop}} @@ R3 needs dry
+  </pre>
+  <p data-pid="c914b5">Asked instead “should I water now?”, the program runs backwards: only R4 ends in “water now”, so it needs “thirsty”; only R3 gives that, so it needs “yellow” and “dry”. “Dry” is not known, and it can ask Claire just that one question. Chaining technique: <b>forwards, fire every rule whose ifs are all known and repeat until nothing new is added; backwards, take the goal, find the rules that end in it, and make each of their ifs a new goal, down to known facts or questions to ask.</b></p>
+  <p data-pid="223a14">With finitely many statements, forwards chaining must stop, since every round adds a new one or ends (4d). A large program keeps, for each rule, a note of which ifs are already met, so a new fact is checked only against the rules that mention it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·logic2.1.1</span><span class="ph understand">understand</span>How does chaining rules forwards differ from chaining them backwards, and why must forwards chaining over finitely many statements stop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7logic22">
+  <h2 class="sthead"><span class="stno">7logic22</span>Step Only Where Every Row Is Safe</h2>
+  <p data-pid="1b3136">Joy plays a cave game on a grid of squares named like a map: A1, B1, A2 and so on. Some squares hide pits. On a square beside a pit she feels a breeze, and nowhere else. She starts at A1, which is safe, and feels nothing.</p>
+  <p data-pid="901b69">Each reading is an exactly-when (1d5): “breeze at this square exactly when a pit is beside it”. No breeze at A1, so no pit at A2 or B1. She steps to B1 and feels a breeze: a pit at C1 or at B2. She steps back and up to A2 and feels nothing: no pit at B2 or A3.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>row</th><th>pit at C1</th><th>pit at B2</th><th>readings</th></tr>
+    <tr><th>1</th><td>yes</td><td>yes</td><td>A2 would feel a breeze: out</td></tr>
+    <tr><th>2</th><td>yes</td><td>no</td><td>stands</td></tr>
+    <tr><th>3</th><td>no</td><td>yes</td><td>A2 would feel a breeze: out</td></tr>
+    <tr><th>4</th><td>no</td><td>no</td><td>B1 would feel nothing: out</td></tr>
+  </table></div>
+  <p data-pid="ae3fe9">From here on, a square is <i>known safe</i> when it has no pit in every row the readings leave. Safe-step technique: <b>write each reading as a rule, list the rows of the unknowns (1e6), cross out every row a reading rules out, and act only on what holds in every row left.</b> One row stands: the pit is at C1, and B2 is known safe.</p>
+  <p data-pid="7a4052">Had two rows stood, B2 might hold a pit in one of them, and the rule says do not step there, however likely it seems safe. The cave also hides a beast, smelt from the squares beside it, and the same rule finds it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·logic2.2.1</span><span class="ph understand">understand</span>When may a player who reasons from readings act on a conclusion, and how does crossing out rows find the squares that are known safe?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7logic23">
+  <h2 class="sthead"><span class="stno">7logic23</span>True, False and Unknown</h2>
+  <p data-pid="ef30fb">Randy keeps his club’s records. Jean left the question “has paid?” blank on her form. Randy asks the records for every member who has paid or has not paid, expecting everyone. Jean is not on the list.</p>
+  <p data-pid="4f0d67">The records give each blank a third value, U, for unknown. Not U is U. An and is F if any part is F, T if every part is T, and U otherwise. An or is T if any part is T, F if every part is F, and U otherwise. A list keeps only the rows that come out T.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>P</th><th>¬P</th><th>P ∧ ¬P</th><th>P ∨ ¬P</th></tr>
+    <tr><th>T</th><td>F</td><td>F</td><td>T</td></tr>
+    <tr><th>U</th><td>U</td><td>U</td><td>U</td></tr>
+    <tr><th>F</th><td>T</td><td>F</td><td>T</td></tr>
+  </table></div>
+  <p data-pid="e0807a">Unknown-value technique: <b>with a third value for unknown, not keeps U, an and is F when any part is F and an or is T when any part is T, and otherwise each is U when a part is U; then P ∨ ¬P is no longer always T.</b> Jean’s row gives U, not T, so she is left out.</p>
+  <p data-pid="f25dfe">That is rung 7’s either-way principle failing (7b1), now because a fact is missing, not because a proof is. Two nots still cancel, and moving a not across an and or an or still works; but anything that leans on P ∨ ¬P, such as proof by cases (7e7), must first ask whether U can occur.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·logic2.3.1</span><span class="ph understand">understand</span>How are not, and and or worked when a value may be unknown, and which familiar law fails as a result?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7logic24">
+  <h2 class="sthead"><span class="stno">7logic24</span>Facts Held as Labelled Links</h2>
+  <p data-pid="c69686">Terry’s pet shop catalogue holds its facts as threes: Serena, is a, cat; cat, is a, mammal; mammal, has, fur; mammal, is a, animal; animal, needs, food. A customer asks: does Serena have fur?</p>
+  <p data-pid="7503e1">From here on, a <i>link</i> is a three in order: a thing, a label and a thing, like 2i’s pairs in order with a label between. The catalogue finds no link “Serena, has, fur”, so it follows Serena’s “is a” links upward until one of the things reached has the property.</p>
+  <pre class="lines" data-k="ember" data-label="this page: following “is a” upward">
+\text{Serena} \to \text{cat} @@ is a: no “has fur” here
+\text{cat} \to \text{mammal} @@ is a
+\htmlClass{new}{\text{mammal: has fur}} @@ so Serena has fur
+  </pre>
+  <p data-pid="31c842">Link technique: <b>hold facts as links of thing, label, thing; to ask whether a thing has a property, follow its “is a” links upward and take the property from the first thing reached that has it.</b> “Is a” chains as 0c’s sameness chains do, so one link from cat to mammal saves writing “has fur” on every cat.</p>
+  <p data-pid="983b8b">Taking the first thing reached lets a lower link overrule a higher one: the catalogue can say birds fly and penguins do not, and a penguin is found before the bird. That shortcut is a rule with exceptions, which footing 6 takes up.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·logic2.4.1</span><span class="ph understand">understand</span>How does a store of labelled links answer whether a thing has a property, and why does taking the first property reached let exceptions overrule general facts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7logic25">
+  <h2 class="sthead"><span class="stno">7logic25</span>A Fading Share Along the Links</h2>
+  <p data-pid="c92c35">Sarah’s word app links words that go together: strawberry with red and with sweet, post box with red and with letter, and red with rose. She asks it what links “strawberry” and “post box”.</p>
+  <p data-pid="b1fb11">From here on, a word’s <i>glow</i> is a number the app keeps for it. The two asked words start with glow 1. Each round, every word passes to each word it is linked to half of the glow it received in the round before, and every word adds up what it receives.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two rounds of glow">
+\text{round 1: red } \tfrac12 + \tfrac12 = 1 @@ from both asked words
+\text{sweet } \tfrac12,\ \text{letter } \tfrac12 @@ one sender each
+\text{round 2: rose } \tfrac12 @@ half of red’s 1
+\htmlClass{new}{\text{red glows most: the link}} @@ not one of the asked words
+  </pre>
+  <p data-pid="c4d8db">Spreading technique: <b>start a glow at the things asked about, pass a fixed share below 1 along every link each round, add up what each thing receives, and read the things that glow most as the answer.</b> Red gathers from both sides, so it outshines words linked to only one; words far away receive halves of halves and fade.</p>
+  <p data-pid="92cf8d">How the totals behave if the rounds never stop is an endless sum of halves, which rung 22 adds up.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·logic2.5.1</span><span class="ph understand">understand</span>How does passing a fading share of activation along links pick out what connects the starting things, and why do far things fade?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7logic26">
+  <h2 class="sthead"><span class="stno">7logic26</span>Conclusions a New Fact Withdraws</h2>
+  <p data-pid="22c174">Evita’s bird-shop helper holds the rule “a bird flies, unless something known says it does not”. A new bird, Pip, arrives, and the helper concludes Pip flies, and from that, that Pip needs a tall cage.</p>
+  <p data-pid="de7ccc">Next day Evita adds the fact that Pip is a penguin, and penguins do not fly. The helper must take back “Pip flies” and also the tall cage, which rested on it. In every proof on this ladder so far, adding a given never took a result away; here it does.</p>
+  <p data-pid="22aab6">From here on, a <i>fallback rule</i> is a rule of the form “if A, then B, unless something known says not B”. The helper keeps, for each conclusion, a note of what it rests on, the fallbacks included.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what rests on what">
+\text{bird} + \text{fallback} \Rightarrow \text{flies} @@ nothing said otherwise
+\text{flies} \Rightarrow \text{tall cage} @@ an ordinary rule
+\htmlClass{new}{\text{penguin: both withdrawn}} @@ the fallback is defeated
+  </pre>
+  <p data-pid="cb85bb">Withdrawing technique: <b>draw a fallback conclusion only while nothing known says otherwise, record what every conclusion rests on, and when a new fact defeats a fallback, withdraw its conclusion and every conclusion resting on it.</b> The record is what lets the helper withdraw exactly the right conclusions and keep the rest.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·logic2.6.1</span><span class="ph understand">understand</span>What makes a fallback conclusion different from an ordinary one, and why must a reasoner record what each conclusion rests on?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7logic27">
+  <h2 class="sthead"><span class="stno">7logic27</span>Belief Kept Apart From Not Knowing</h2>
+  <p data-pid="b6b74c">Mike’s car will not start. The cause is the battery, the fuel or the starter. A test points at the battery, with weight one half; a noise points at “battery or starter”, with weight one fifth; the remaining three tenths he cannot place at all, so he puts it on the whole set of three causes.</p>
+  <p data-pid="08a2c8">From here on, the <i>belief</i> in a claim adds the weights on sets that lie inside it, and its <i>room</i> adds the weights on sets that share a member with it. Belief counts what speaks for the claim; room counts what does not speak against it.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>claim</th><th>belief</th><th>room</th></tr>
+    <tr><th>battery</th><td>1/2</td><td>1/2 + 1/5 + 3/10 = 1</td></tr>
+    <tr><th>battery or starter</th><td>1/2 + 1/5 = 7/10</td><td>1</td></tr>
+    <tr><th>fuel</th><td>0</td><td>3/10</td></tr>
+  </table></div>
+  <p data-pid="613bd2">Weight technique: <b>share weights adding to 1 among sets of possibilities, putting what cannot be placed on the whole set; the belief in a claim adds the weights on sets inside it, its room adds the weights on sets that meet it, and the gap between them is what is not known.</b> Chances would have to split the three tenths among the causes; weights let it stay unplaced.</p>
+<div class="eqline c6" data-tex="\text{belief} \le \text{room}\text{; gap} = \text{not known}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·logic2.7.1</span><span class="ph understand">understand</span>How do weights on sets of possibilities keep belief apart from ignorance, and what does the gap between a claim’s belief and its room measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7logic28">
+  <h2 class="sthead"><span class="stno">7logic28</span>Saying What an Action Leaves Alone</h2>
+  <p data-pid="0c3ace">At step 0, Jean’s jug is full of water and her candle is lit. Step 1: she waits. Step 2: she tips the jug over the candle. One rule: tipping a full jug over a lit candle empties the jug and puts the candle out. Is the candle out after step 2?</p>
+  <p data-pid="853a7e">The rule says nothing about waiting, so nothing says the jug is still full at step 2. To be sure, a reasoner must write, for each action, every fact it leaves alone, and there are far more of those than of facts it changes. The shortcut “assume as few changes as possible” goes wrong.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>story</th><th>after waiting</th><th>after tipping</th><th>changes</th></tr>
+    <tr><th>wanted</th><td>full, lit</td><td>empty, out</td><td>jug and candle, both at the tip</td></tr>
+    <tr><th>unwanted</th><td>empty, lit</td><td>empty, lit</td><td>jug, during the wait</td></tr>
+  </table></div>
+  <p data-pid="1642eb">Counting only unexplained changes, the wanted story has none and the unwanted one has one. Counting every change, the unwanted story wins with fewer. Leave-alone technique: <b>for each action, say what it changes and treat every other fact as unchanged; when comparing stories, count only changes no rule explains, since counting every change can prefer a story that nobody meant.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·logic2.8.1</span><span class="ph understand">understand</span>Why must a reasoner say what an action leaves alone, and how can preferring the fewest changes pick an unwanted story?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7logic29">
+  <h2 class="sthead"><span class="stno">7logic29</span>Rules That Say “Unless”</h2>
+  <p data-pid="3eaa03">Jean writes three rules for the morning walk. Gomez goes out unless Finn goes out. Finn goes out unless Gomez goes out. If Gomez goes out, Jean takes the long lead.</p>
+  <p data-pid="79c8dd">From here on, a <i>guess check</i> runs like this: guess a set of facts; delete every rule whose “unless” part is in the guess; drop the “unless” parts of the rules left; chain forwards from nothing with what remains (7logic21); and keep the guess only if the chaining gives back exactly the guess.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>guess</th><th>rules left</th><th>chaining gives</th><th>kept?</th></tr>
+    <tr><th>Gomez, lead</th><td>Gomez goes out; Gomez gives lead</td><td>Gomez, lead</td><td>yes</td></tr>
+    <tr><th>Finn</th><td>Finn goes out; Gomez gives lead</td><td>Finn</td><td>yes</td></tr>
+    <tr><th>Gomez, Finn</th><td>Gomez gives lead</td><td>nothing</td><td>no</td></tr>
+    <tr><th>nothing</th><td>all three, as plain facts</td><td>Gomez, Finn, lead</td><td>no</td></tr>
+  </table></div>
+  <p data-pid="b471a5">Unless technique: <b>read rules with “unless” by guessing a set of facts, deleting the rules the guess defeats, chaining forwards with the rest, and keeping the guess only when it comes back unchanged; each kept guess is one answer.</b> Jean’s rules have two answers, one dog or the other. A rule “this, unless this” has none: guess it and its rule is deleted; leave it out and the rule gives it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·logic2.9.1</span><span class="ph understand">understand</span>How does the guess check decide which sets of facts rules with “unless” allow, and why can there be several answers or none?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7logic210">
+  <h2 class="sthead"><span class="stno">7logic210</span>Arguments That Attack Each Other</h2>
+  <p data-pid="6b3e1e">Sarah and Claire plan a picnic. Argument a: go to the park on Saturday, the forecast is dry. b: the forecast has changed to rain, which attacks a. c: that new forecast was for the next town, which attacks b. d: the park is shut on Saturday, which also attacks a.</p>
+  <p data-pid="f3e7a1">From here on, an argument is <i>defeated</i> when an accepted argument attacks it. Nothing attacks c or d, so both are accepted; c defeats b, and d defeats a. Nothing is left to decide.</p>
+  <pre class="lines" data-k="ember" data-label="this page: accept, defeat, repeat">
+b \to a,\ c \to b,\ d \to a @@ the attacks
+\text{accepted: } c, d @@ nothing attacks them
+\htmlClass{new}{\text{defeated: } a, b} @@ each attacked by one accepted
+  </pre>
+  <p data-pid="4d51da">They add e: Saturday is better, Claire is free; and f: Sunday is better, the market is on. Each attacks the other, and nothing else touches them. The cautious answer leaves both undecided. A bolder answer picks one side: either set, e alone or f alone, has no attack inside it and answers every attack on it.</p>
+  <p data-pid="14d686">Attack technique: <b>accept every argument nothing undefeated attacks, defeat every argument an accepted one attacks, and repeat until nothing changes; that is the cautious answer, and where arguments attack each other with nothing outside to decide, a bolder answer is any set with no attack inside that answers every attack on its members.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·logic2.10.1</span><span class="ph understand">understand</span>How are arguments that attack each other settled by accepting and defeating in rounds, and what does a bolder answer add where two arguments attack each other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7logic211">
+  <h2 class="sthead"><span class="stno">7logic211</span>Moves to Watch Out For</h2>
+  <p data-pid="8be904">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{backwards: fire every rule you can}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; backwards starts at the goal and asks only for the ifs it needs (7logic21)
+\text{one row safe, so step there}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; act only on what holds in every row the readings leave (7logic22)
+U \lor \neg U = T\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; with an unknown value the either-way law gives U (7logic23)
+\text{penguin added: keep the tall cage}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it rested on “flies”, which the new fact withdrew (7logic26)
+\text{belief } 0, \text{ so it is ruled out}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its room can still be large; belief 0 means only nothing speaks for it (7logic27)
+\text{fewest changes wins}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; count only changes no rule explains, or the unwanted story wins (7logic28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·logic2.11.1</span><span class="ph understand">understand</span>Which move above acts on a conclusion that holds in only some of the rows left, and what should the reasoner do instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">7·logic2.12.1</span><span class="tagq">do</span>Write a handful of if-then rules for a task you know, give a few facts, chain forwards to the end, and then chain backwards from one goal, listing the questions you would have to ask.</div>
+  <div class="chq"><span class="chid">7·logic2.12.2</span><span class="tagq">make</span>Make rules with “unless” that have a single answer under the guess check, and others that have several.</div>
+  <div class="chq"><span class="chid">7·logic2.12.3</span><span class="tagq">converse</span>Every conclusion of the cautious answer to a set of attacking arguments also belongs to every bolder answer. Decide whether a conclusion in every bolder answer must be in the cautious one, and give a set of arguments that shows it or a reason.</div>
+  <div class="chq"><span class="chid">7·logic2.12.4</span><span class="tagq">edge</span>Say what spreading a glow does when the share passed along each link is the whole glow rather than a part, and why a share smaller than the whole is needed.</div>
+  <div class="chq"><span class="chid">7·logic2.12.5</span><span class="tagq">open</span>No agreed answer says how a reasoner with fallback rules should choose when two fallbacks clash, as when one gives a thing a property and another denies it. Say what you would prefer, and what it would cost.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r07logic.html">← 7·logic · do you have enough to decide?</a><a href="r07logic3.html">7·logic3 · when does assuming the opposite pay? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="17232e">A program of if-then rules is a <b>rule-based system</b> or <b>expert system</b>, run by an <b>inference engine</b>, by <b>forward chaining</b> or <b>backward chaining</b>; the note of which ifs are met is kept by the <b>Rete algorithm</b>. The cave game is the <b>Wumpus world</b>, a standard case of a <b>knowledge-based agent</b>, and acting on what holds in every row is acting on <b>entailment</b>. The third value gives a <b>three-valued logic</b>, here <b>Kleene’s strong logic of indeterminacy</b>; the blank is a <b>null</b> in the database language SQL, and P ∨ ¬P is the <b>law of excluded middle</b>. A store of links is a <b>semantic network</b>; a link is a <b>subject-predicate-object triple</b>, as in the <b>Resource Description Framework</b>; a thing with slots filled by inheritance is a <b>frame</b>, and the logics that make such stores exact are <b>description logics</b>. The glow is <b>spreading activation</b>. Withdrawable reasoning is <b>non-monotonic logic</b>, a fallback rule is a <b>default</b> of <b>default logic</b>, and the record of what rests on what is kept by a <b>truth maintenance system</b>. Belief and room are <b>belief</b> and <b>plausibility</b> in <b>Dempster-Shafer theory</b>, the weights are <b>mass functions</b>, and joining two bodies of weights is <b>Dempster’s rule of combination</b>. Saying what an action leaves alone is the <b>frame problem</b>, the rules that say it are <b>frame axioms</b>, and the jug and candle retell the <b>Yale shooting problem</b>, set against <b>circumscription</b>. Rules with “unless” are <b>answer set programming</b>, “unless” is <b>negation as failure</b>, the guess check gives the <b>stable model semantics</b>, and the deleting step is the <b>reduct</b>. Arguments as dots with attacks as arrows make an <b>abstract argumentation framework</b>; the cautious answer is the <b>grounded extension</b>, a set with no attack inside that answers every attack on its members is <b>admissible</b>, the largest such sets are <b>preferred extensions</b>, and one that attacks everything outside it is a <b>stable extension</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2887ea">Edward Shortliffe’s MYCIN, built at Stanford in the 1970s, chained rules backwards to advise on infections; Charles Forgy described the Rete algorithm in his 1979 thesis and a 1982 paper. Gregory Yob wrote Hunt the Wumpus in 1973, and Stuart Russell and Peter Norvig made it a logical agent’s worked case in 1995. Jan Łukasiewicz built a three-valued logic in 1920 and Stephen Kleene the strong one in 1938; Edgar Codd brought nulls into database theory in 1979. Ross Quillian proposed semantic networks in 1968, and Allan Collins and Elizabeth Loftus set out spreading activation in 1975; Marvin Minsky proposed frames in 1974. Jon Doyle described truth maintenance in 1979; Raymond Reiter’s default logic and John McCarthy’s circumscription appeared in 1980. Arthur Dempster wrote on upper and lower chances in 1967 and Glenn Shafer turned it into a theory of evidence in 1976. McCarthy and Patrick Hayes named the frame problem in 1969, and Steve Hanks and Drew McDermott posed the Yale shooting problem in 1986. Michael Gelfond and Vladimir Lifschitz gave stable models in 1988, and Phan Minh Dung defined abstract argumentation frameworks in 1995.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

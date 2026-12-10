@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·comp3 · Can Marbles, Dominoes and Water Compute?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04comp2.html">← 4·comp2 when does a counter run out of bits?</a><a href="r04comp4.html">next: 4·comp4 what can a grid of simple rules grow? →</a></p>
+  <div class="tags"><span class="tag comp">4·comp3 · computing</span></div>
+  <h1>Can Marbles, Dominoes and Water Compute?</h1>
+  <p data-pid="e1bcd4">Can marbles, dominoes and water compute? 4comp built gates from switches and wired them into an adder. Nothing in that work used electricity except the words: a gate is any part whose output is fixed by its inputs according to a table. This page builds gates from three other things. A falling row of dominoes carries a bit and can block another row; rocking levers hold bits and a rolling marble flips them; a jet of air or water clings to a wall until another jet pushes it across. Each medium gives OR, a “but not”, and from them AND and XOR, and each is wired into something 4comp built: a two-bit adder, a counter, a player of a game.</p>
+  <p class="gesture" data-pid="720f1e">For any medium, ask four questions. What carries a bit from place to place? Can one signal be split into two? Can two signals join? Can one signal stop another? With those answered, check each gate row by row, as 4comp3 did, and then ask what the medium cannot do: whether it can be used twice, and whether it can hold a bit.</p>
+</header>
+
+<section class="class step" data-step="4comp31">
+  <h2 class="sthead"><span class="stno">4comp31</span>A Falling Row Is a Wire</h2>
+  <p data-pid="67dd9a">Randy stands a long row of dominoes on the floor and tips the first. Each knocks the next, and the fall runs to the end. If he does not tip it, the row stands. From here on, on this page, a row that falls carries 1 and a row that stands carries 0.</p>
+  <p data-pid="9a7967">A row can fork: one domino set where it knocks two, each starting a row of its own, so one bit becomes two copies. Two rows can also join into one: the shared row falls if either row reaches it. The join is built so a fall cannot run back up the other row.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>A</th><th>B</th><th>joined row</th></tr>
+    <tr><th>0</th><td>0</td><td>0</td></tr>
+    <tr><th>1</th><td>0</td><td>1</td></tr>
+    <tr><th>0</th><td>1</td><td>1</td></tr>
+    <tr><th>1</th><td>1</td><td>1</td></tr>
+  </table></div>
+  <p data-pid="e083e3">Falling-row technique: <b>a row of dominoes carries one bit, fallen or standing, in one direction only; a fork makes two copies of a bit, and two rows joined into one make OR.</b> The joined row is 4comp3’s OR column exactly. With forks and joins alone, every row that falls is an or of some inputs, so AND needs something more.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp3.1.1</span><span class="ph understand">understand</span>What carries a bit in a row of dominoes, and why do forks and joins alone give OR but never AND?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp32">
+  <h2 class="sthead"><span class="stno">4comp32</span>One Row Knocks a Gap in Another</h2>
+  <p data-pid="6963f7">Randy lays a short side branch off row A that ends beside row B and knocks one of B’s dominoes out of line, sideways. If A falls, the gap is made, and when B’s fall reaches the gap it stops. B’s far end then falls only when B falls and A does not.</p>
+  <p data-pid="44ccdb">From here on, on this page, that layout is a <i>block</i>, and its output is “B but not A”, the mark B · ¬A. The block works only if A’s branch makes the gap before B’s fall arrives there, so both inputs are tipped at the same moment and the branch is the shorter path.</p>
+  <p data-pid="c35301">Block technique: <b>a branch of one row that knocks a gap into a second row, before the second row’s fall reaches it, makes “the second but not the first”; XOR is (A but not B) joined with (B but not A), and AND is A but not (A but not B).</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: AND from two blocks, row by row">
+A = 1,\ B = 1:\ A \cdot \neg B = 0 @@ nothing blocks the copy of A: 1
+A = 1,\ B = 0:\ A \cdot \neg B = 1 @@ it blocks the copy of A: 0
+A = 0:\ \text{the copy of A stands} @@ 0 whatever B is
+\htmlClass{new}{A \cdot \neg(A \cdot \neg B) = A \cdot B} @@ every row agrees
+  </pre>
+  <p data-pid="e73b6d">For XOR, each row sends a branch to knock a gap in the other, then the two rows join. One falling alone reaches the join; both falling cut each other off, and nothing arrives. That is 1c11’s “or, but not both”.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp3.2.1</span><span class="ph understand">understand</span>How does one falling row stop another, and how are XOR and AND built from that one move?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp33">
+  <h2 class="sthead"><span class="stno">4comp33</span>A Two-Bit Adder That Works Once</h2>
+  <p data-pid="532832">Randy wants dominoes to add two bits. 4comp4 says what to build: the carry is AND and the sum bit is XOR. He forks row A into the copies the two gates need, does the same for row B, and lays the XOR and the AND side by side. He tips the chosen input rows at one moment and reads which of the two output rows fell.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>A</th><th>B</th><th>carry row</th><th>sum row</th><th>read in twos</th></tr>
+    <tr><th>0</th><td>0</td><td>stands</td><td>stands</td><td>00</td></tr>
+    <tr><th>1</th><td>0</td><td>stands</td><td>falls</td><td>01</td></tr>
+    <tr><th>0</th><td>1</td><td>stands</td><td>falls</td><td>01</td></tr>
+    <tr><th>1</th><td>1</td><td>falls</td><td>stands</td><td>10</td></tr>
+  </table></div>
+  <p data-pid="6ad1e9">Each block inside must make its gap in time. The AND above has a block feeding a block, so the inner one’s output must reach the outer gap before the copy of A gets there; Randy makes that copy of A longer. A NOT also needs care: a row that falls when A does not fall needs a row tipped at the start, so NOT A is “the start row but not A”.</p>
+  <p data-pid="898e43">Timing technique: <b>a gate built from blocks gives its table only when every blocking branch arrives before the fall it blocks, so paths are lengthened to put the arrivals in order, and a NOT needs a row that falls at the start; fallen dominoes stay down, so the machine computes once and is stood up again by hand.</b> An electric gate draws on a steady supply in the same way that a domino NOT draws on its start row.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp3.3.1</span><span class="ph understand">understand</span>Why must the paths in a domino gate be timed, why does a domino NOT need an extra row, and why can a domino machine add only once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp34">
+  <h2 class="sthead"><span class="stno">4comp34</span>A Rocking Lever Holds a Bit</h2>
+  <p data-pid="5f4710">Joy has a toy board tilted so marbles roll down it. On the board sit plastic levers that rock between two positions. A marble that meets a lever goes out on the side the lever points to, and tips the lever to point the other way. So each lever holds a bit, 0 pointing left and 1 pointing right, and every marble that passes flips it.</p>
+  <p data-pid="b468ea">She wires three levers in a column. Out of each lever, the side a marble takes when the lever was 0 drops into the tray at the bottom; the side it takes when the lever was 1 leads down to the next lever. The first lever is the ones place.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>marbles dropped</th><th>levers, fours twos ones</th><th>where the last marble left</th></tr>
+    <tr><th>0</th><td>000</td><td></td></tr>
+    <tr><th>1</th><td>001</td><td>the ones lever</td></tr>
+    <tr><th>2</th><td>010</td><td>the twos lever</td></tr>
+    <tr><th>3</th><td>011</td><td>the ones lever</td></tr>
+    <tr><th>4</th><td>100</td><td>the fours lever</td></tr>
+    <tr><th>7</th><td>111</td><td>the ones lever</td></tr>
+    <tr><th>8</th><td>000</td><td>off the end of the column</td></tr>
+  </table></div>
+  <p data-pid="3070b9">Lever-counter technique: <b>in a column of levers, each flipping as a marble passes, where a marble leaving a lever that was 1 rolls on to the next lever and a marble leaving a lever that was 0 drops out, each marble dropped in adds one to the numeral the levers hold in twos.</b> Adding 1 in twos by 4i12’s columns turns each 1 at the right end into 0 and carries, and turns the first 0 into 1 and stops; the marble’s path is that carry. The eighth marble leaves the column with every lever back at 0, the rollover of a counter with three places.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp3.4.1</span><span class="ph understand">understand</span>How does a column of rocking levers count marbles in twos, and why is a marble rolling on to the next lever the same as a carry?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp35">
+  <h2 class="sthead"><span class="stno">4comp35</span>Levers That Play a Taking Game</h2>
+  <p data-pid="4e368d">Jean and a machine play with a pile of 12 marbles. Each turn takes one, two or three marbles, and whoever takes the last marble wins. Jean moves first. 4math1 labelled such piles back from the end: the lost piles are the multiples of four, and the winning answer to a take is the take that brings the round to four. The machine needs no labels to do that; two levers will do.</p>
+  <p data-pid="661ef8">Every marble Jean takes drops through a column of two levers, wired as in 4comp34, which starts at 00. Then the machine lets its own marbles drop through the same column, one at a time, and stops as soon as the column shows 00 again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the column answers each take">
+\text{Jean takes } 1:\ 00 \to 01 @@ the machine drops 3: 10, 11, 00
+\text{Jean takes } 2:\ 00 \to 10 @@ the machine drops 2: 11, 00
+\text{Jean takes } 3:\ 00 \to 11 @@ the machine drops 1: 00
+\htmlClass{new}{\text{every round: } 4 \text{ marbles}} @@ the column rolls over at 2² = 4
+  </pre>
+  <p data-pid="06ebd3">Rollover-answer technique: <b>a counter that rolls over after k marbles, fed every marble the other player takes and then fed the machine’s own marbles until it rolls over, makes every round take exactly k; so a counter of two levers plays the winning side of the take-one-to-three game whenever the machine is handed a multiple of four.</b> From 12, three rounds of four leave Jean nothing to take, and the machine took the last marble.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp3.5.1</span><span class="ph understand">understand</span>How can a counter that rolls over play the winning side of a taking game, and why does it make every round the same size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp36">
+  <h2 class="sthead"><span class="stno">4comp36</span>A Jet That Clings to a Wall</h2>
+  <p data-pid="0bc582">Mike holds the back of a spoon against the side of a thin stream from a tap. The stream bends round the curve and clings to it instead of falling straight. A fast jet of air or water drags the still fluid beside it along; near a wall there is no room for fluid to flow back in behind, so the jet is pulled onto the wall and stays there.</p>
+  <p data-pid="157bb3">Now a jet enters a small chamber between two walls, each leading to an outlet. It clings to one wall and leaves by that outlet. A short puff from a control hole beside that wall pushes the jet across to the other wall, where it clings and stays after the puff stops. A puff on the other side sends it back.</p>
+  <p data-pid="8f1fef">Clinging-jet technique: <b>a jet that clings to one of two walls leaves by that wall’s outlet and stays until a control jet pushes it across, so it holds one bit with no moving part; when the chamber is shaped so the jet favours one wall, it springs back once the controls stop, and two control holes on that side give OR at the far outlet and NOR at the near one.</b></p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>A</th><th>B</th><th>far outlet</th><th>near outlet</th></tr>
+    <tr><th>0</th><td>0</td><td>0</td><td>1</td></tr>
+    <tr><th>1</th><td>0</td><td>1</td><td>0</td></tr>
+    <tr><th>0</th><td>1</td><td>1</td><td>0</td></tr>
+    <tr><th>1</th><td>1</td><td>1</td><td>0</td></tr>
+  </table></div>
+  <p data-pid="6123dd">NOR is OR turned about, and by 1f’s not-through, swapping 0 and 1 everywhere turns NAND into NOR. So 4comp7’s one-gate argument, run with NOR in place of NAND, builds every table from this chamber alone.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp3.6.1</span><span class="ph understand">understand</span>How does a jet that clings to a wall hold a bit, and how does a chamber that favours one wall give OR and NOR?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp37">
+  <h2 class="sthead"><span class="stno">4comp37</span>Jets That Meet Make AND</h2>
+  <p data-pid="eedbc4">Sarah’s fluid kit has a chamber with two jets aimed across each other and three outlets. A jet that runs alone crosses the chamber and leaves by the outlet opposite its start. When both run, they meet in the middle, and the joined flow leaves by the middle outlet.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>A</th><th>B</th><th>A’s far outlet</th><th>middle outlet</th><th>B’s far outlet</th></tr>
+    <tr><th>0</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>1</th><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+    <tr><th>0</th><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+    <tr><th>1</th><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+  </table></div>
+  <p data-pid="d92681">Meeting-jets technique: <b>two jets aimed across each other leave by their own far outlets when each runs alone and by a middle outlet when both run, so the middle outlet is AND and each far outlet is that jet but not the other.</b> The far outlets are 4comp32’s block again, made by collision where the dominoes made it by a gap.</p>
+  <p data-pid="a10cd6">Machines of jets have no moving parts, so they run where heat, shaking or strong magnets would ruin switches. They are slow beside electronics and use a steady supply of air or water. Across the page, each medium gave a carrier, a split, a join and a way for one signal to stop another, and that is all 4comp’s adders and counters need; the dominoes lacked only a way to be used twice and a way to hold a bit.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp3.7.1</span><span class="ph understand">understand</span>How do two jets that meet give AND, and what does every medium on this page supply that lets it be wired into adders and counters?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp38">
+  <h2 class="sthead"><span class="stno">4comp38</span>Moves to Watch Out For</h2>
+  <p data-pid="519a22">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{join two rows to get AND}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a joined row falls if either row reaches it: that is OR (4comp31)
+\text{the blocking branch may be the longer path}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a gap made after the fall has passed blocks nothing; the branch must arrive first (4comp33)
+\text{a domino NOT from the input row alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a row that falls when A stands needs a row tipped at the start to block (4comp33)
+\text{a marble leaving a 0 lever rolls on}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; then one marble would flip more than the carry needs; only a lever that was 1 passes it on (4comp34)
+\text{take three every turn to win}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the winning answer makes each round total four, whatever the other player took (4comp35)
+\text{the jet returns when the puff stops}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; in a chamber with even walls it stays where it was pushed; only a chamber that favours one wall springs back (4comp36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp3.8.1</span><span class="ph understand">understand</span>Which move above treats a join as if it were AND, and what does a joined row of dominoes compute instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·comp3.9.1</span><span class="tagq">do</span>Trace by hand a column of lever bits, of a length you choose, as marbles are dropped in one at a time until the column rolls over, and write the levers and the exit of each marble after every drop.</div>
+  <div class="chq"><span class="chid">4·comp3.9.2</span><span class="tagq">make</span>Lay out on paper a domino NOR from joins, blocks and a start row, and mark which falls must arrive before which for its table to come out right.</div>
+  <div class="chq"><span class="chid">4·comp3.9.3</span><span class="tagq">converse</span>Every domino AND on this page uses a block. Decide which tables of two-valued statements can be made from forks and joins alone, with no block, and prove that AND is not among them or show a layout that makes it.</div>
+  <div class="chq"><span class="chid">4·comp3.9.4</span><span class="tagq">edge</span>Say what the lever machine of the taking game does when it is handed a pile that is not a multiple of four, and what counter it would need if each turn could take more marbles.</div>
+  <div class="chq"><span class="chid">4·comp3.9.5</span><span class="tagq">open</span>A medium with a carrier, a split and a gate that alone builds every table can, given enough parts, compute what a computer can. Say what dominoes lack that keeps them from running a long program, and whether some layout of dominoes could make up for it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04comp2.html">← 4·comp2 · when does a counter run out of bits?</a><a href="r04comp4.html">4·comp4 · what can a grid of simple rules grow? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c32f1e">Gates of dominoes make a <b>domino computer</b>, and the block is an <b>inhibit gate</b> (A AND NOT B). The rocking lever is a <b>flip-flop</b>, here a mechanical one, and the column of levers is a <b>binary counter</b>; marble toys of this kind include the <b>Digi-Comp I</b>, <b>Digi-Comp II</b> and <b>Turing Tumble</b>, and the <b>Geniac</b>, <b>Brainiac</b> and <b>Minivac 601</b> were kits of switches and relays. The taking game is a <b>subtraction game</b>, a one-pile form of <b>Nim</b>, and <b>Dr. Nim</b> was a marble-and-lever toy that played one. Jets of fluid used as gates are <b>fluidics</b> or <b>fluid logic</b>; the clinging of a jet to a wall is the <b>Coandă effect</b>, the clinging chamber is a <b>bistable wall-attachment element</b>, and the meeting jets are an <b>impact</b> or <b>interaction</b> AND gate. The two-bit adder is 4comp4’s <b>half adder</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="16771a">Matt Parker and volunteers built a domino computer of about ten thousand dominoes that added numbers in twos, in Manchester in 2014. The Digi-Comp I was sold in 1963 and the Digi-Comp II, a marble counter, in 1965; Dr. Nim was sold from 1965. Turing Tumble, a marble computer kit, came out in 2017. Edmund Berkeley designed the Geniac of 1955, and Claude Shannon worked on the Minivac 601 of 1961. Henri Coandă described the clinging jet and patented uses of it in the 1930s. Billy Horton, Romald Bowles and Raymond Warren at the Harry Diamond Laboratories of the United States Army announced fluid amplifiers in 1959, and fluidic controls were built through the 1960s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

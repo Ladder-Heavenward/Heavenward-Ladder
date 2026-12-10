@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6·stat2 · How Long Until Every Card Turns Up?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r06phys2.html">← 6·phys2 how do you build a scale from ratios?</a><a href="r06stat3.html">next: 6·stat3 how do you pick at random when nobody trusts anybody? →</a></p>
+  <div class="tags"><span class="tag stat">6·stat2 · statistics</span></div>
+  <h1>How Long Until Every Card Turns Up?</h1>
+  <p data-pid="bc89b7">How long until every card turns up? A cereal box holds one card of a set, and a collector keeps buying until the set is whole. The last card is the slow one, and how slow can be worked out exactly. The tool is one equation per state: look at what the very next step can do, and write the average from here as one step plus the averages from wherever that step leads. This page finds the wait for a full set of cards and for a pattern of coin tosses, finds that every pattern has one that beats it, counts the half pills left in a bottle, follows a bag of beads that rewards its draws and a count where one side must stay ahead, and works out a three-player game where the weakest player should throw wide, and when to take tokens off a board where colours change at random.</p>
+  <p class="gesture" data-pid="3d8c78">Name the states: everything about the game so far that matters for what comes next. For each state, write its average, or its chance of winning, as the chances of the next step times the values of the states they lead to. Solve the equations together, by 5g, starting from the state nearest the end.</p>
+</header>
+
+<section class="class step" data-step="6stat21">
+  <h2 class="sthead"><span class="stno">6stat21</span>Waiting for Each New Card</h2>
+  <p data-pid="1bf2ac">Sarah’s cereal comes with one of four animal cards in each box, each animal as likely as any other. She buys a box at a time until she has all four. How many boxes does she buy, on average?</p>
+  <p data-pid="0d40aa">Start with one wait. Some event happens at each try with chance p, whatever happened before. From here on, a <i>first-step equation</i> is an equation for an average that splits on what the first try does: the event happens and the wait is over, or it does not and the same wait starts again, one try later.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the wait for an event of chance p">
+E = 1 + (1 - p)\,E @@ one try, then maybe start again
+pE = 1 @@ take (1 − p)E from both sides (5g)
+\htmlClass{new}{E = \tfrac{1}{p}} @@ the average wait
+  </pre>
+  <p data-pid="600223">The equation takes for granted that the average wait is a number. A wait has no last case, so its average is a sum without end, and rung 22 shows that sum settles (22d).</p>
+  <p data-pid="b25942">Now split Sarah’s wait into stretches. Once she holds k different animals, a box is new with chance (4 − k) over 4, so that stretch averages 4 over (4 − k). The whole wait is the four stretches added, and averages add (5stat3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: four animals, stretch by stretch">
+\tfrac44 + \tfrac43 + \tfrac42 + \tfrac41 @@ holding 0, 1, 2, 3
+= 4\,(1 + \tfrac12 + \tfrac13 + \tfrac14) @@ take out the 4
+\htmlClass{new}{= \tfrac{25}{3} \approx 8.3 \text{ boxes}} @@ the last animal alone: 4
+  </pre>
+  <p data-pid="2bcd3f">Collector technique: <b>with n kinds, each equally likely at every draw, the average number of draws to see every kind is n times (1 + 1/2 + 1/3 + ... + 1/n), the waits for each new kind added one after another.</b> The last kind alone costs n draws on average. How fast the bracket grows when the kinds are many waits for rung 22 (22f).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat2.1.1</span><span class="ph understand">understand</span>Why does the wait for a full set split into a wait for each new kind, and why is the wait for the last kind the longest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6stat22">
+  <h2 class="sthead"><span class="stno">6stat22</span>Waiting for a Pattern of Tosses</h2>
+  <p data-pid="026a15">Mike tosses a coin until he sees head, head, tail in a row: HHT. Claire tosses until she sees HTH. Each pattern has chance one eighth at any three tosses in a row, yet the two waits are not the same.</p>
+  <p data-pid="6b9273">From here on, a <i>state</i> is what the tosses so far have already built toward the pattern: nothing, H, or HH for Mike. Each state gets its own average wait, and each average gets a first-step equation: one toss, plus the average from the state that toss leads to.</p>
+  <pre class="lines" data-k="ember" data-label="this page: waiting for HHT">
+E_{HH} = 1 + \tfrac12 E_{HH} @@ T ends it; H keeps HH
+E_{H} = 1 + \tfrac12 E_{HH} + \tfrac12 E_{0} @@ T throws back to nothing
+E_{0} = 1 + \tfrac12 E_{H} + \tfrac12 E_{0} @@ 
+\htmlClass{new}{E_{HH} = 2,\ E_H = 6,\ E_0 = 8} @@ solve from the top down (5g)
+  </pre>
+  <p data-pid="74d6d8">For HTH the states are nothing, H and HT. After HT a head ends it, but a tail leaves nothing built, since T is no start of HTH.</p>
+  <pre class="lines" data-k="ember" data-label="this page: waiting for HTH">
+E_{HT} = 1 + \tfrac12 E_{0} @@ H ends it; T throws back
+E_{H} = 1 + \tfrac12 E_{H} + \tfrac12 E_{HT} @@ H keeps H built
+E_{0} = 1 + \tfrac12 E_{H} + \tfrac12 E_{0} @@ 
+\htmlClass{new}{E_0 = 10} @@ substitute up (5g)
+  </pre>
+  <p data-pid="4e6735">Pattern-wait technique: <b>to find the average wait for a pattern, name one state for each start of the pattern already built, write a first-step equation for each state, and solve them together.</b> HTH waits longer because a miss at its last toss can throw it right back, while HHT, once it has HH, never loses it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat2.2.1</span><span class="ph understand">understand</span>How are the states of a wait for a pattern chosen, and why can two patterns of the same length have different average waits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6stat23">
+  <h2 class="sthead"><span class="stno">6stat23</span>Every Pattern Has One That Beats It</h2>
+  <p data-pid="451368">Joy picks HHT and Randy picks THH. They toss one coin until one of the two patterns appears, and its owner wins. Randy wins three times in four. HHT can come first only if the first two tosses are HH: otherwise a T turns up before the first HH, and that T with the HH after it is THH, already there.</p>
+<div class="eqline c6" data-tex="P(\text{HHT first}) = P(\text{first two HH}) = \tfrac14"></div>
+  <p data-pid="fd0ac0">From here on, the <i>overlap number</i> of pattern A on pattern B, written AB, is found this way: for each end piece of A, longest first, write 1 if B starts with that piece and 0 if not, and read the digits as a number in twos (4i14).</p>
+  <pre class="lines" data-k="ember" data-label="this page: A = HHT, B = THH">
+AA = 100_2 = 4,\quad AB = 001_2 = 1 @@ end pieces of A
+BB = 100_2 = 4,\quad BA = 011_2 = 3 @@ end pieces of B
+\text{B to A} = (AA - AB) : (BB - BA) @@ the odds
+\htmlClass{new}{= 3 : 1} @@ Randy, three times in four
+  </pre>
+  <p data-pid="da9cb1">Reply technique: <b>against any pattern of three tosses, the pattern made of the opposite of its middle toss followed by its first two tosses wins more often than not, so no pattern of three beats every other.</b> HHT loses to THH, which loses to TTH, which loses to HTT, which loses to HHT: a ring. For one coin the average wait for a pattern is twice its overlap number on itself: 8 for HHT and 10 for HTH, as footing 2 found. Why the odds come out as the overlap numbers say waits for 30k’s fair games.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat2.3.1</span><span class="ph understand">understand</span>How do you reply to any pattern of three tosses so as to win more often than not, and why does this mean there is no best pattern?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6stat24">
+  <h2 class="sthead"><span class="stno">6stat24</span>Half Pills Left in a Bottle</h2>
+  <p data-pid="b6394c">Jean gives Serena half a pill a day from a bottle that starts with whole pills. Each day she shakes out one piece at random. A whole pill she breaks: half goes to Serena and half back in the bottle. A half goes to Serena. How many halves are in the bottle when the last whole pill is broken, on average?</p>
+  <p data-pid="0f4abf">The state is the bottle: w whole pills and h halves. A whole pill comes out with chance w over w + h, giving one whole fewer and one half more; a half comes out with chance h over w + h. With two whole pills, the first day must break one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two whole pills, (wholes, halves)">
+(2, 0) \to (1, 1) @@ the first day breaks one
+(1, 1) \to (0, 2) \text{ with } \tfrac12 @@ two halves left
+(1, 1) \to (1, 0) \to (0, 1) \text{ with } \tfrac12 @@ one half left
+\htmlClass{new}{\tfrac12 \cdot 2 + \tfrac12 \cdot 1 = 1 + \tfrac12} @@ the average
+  </pre>
+  <p data-pid="6b9a87">Three whole pills give 1 + 1/2 + 1/3, the collector’s bracket again. Pill technique: <b>write the average for each state as the chance of each next piece times the average of the state it leads to; with n whole pills at the start, the halves left when the last whole one is broken average 1 + 1/2 + ... + 1/n.</b></p>
+  <p data-pid="e60326">For the proof, guess an average for every state, h over (w + 1) plus 1 + 1/2 + ... + 1/w, and check by 5h’s fraction work that it meets every state’s first-step equation. Each equation looks only at states with fewer pieces, so induction on the number of pieces (4c) shows the guess is the average.</p>
+<div class="eqline c6" data-tex="E(w, h) = \tfrac{h}{w + 1} + 1 + \tfrac12 + \cdots + \tfrac1w"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat2.4.1</span><span class="ph understand">understand</span>How is an average found state by state when each step takes out or splits a piece, and how does a guessed formula become a proof?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6stat25">
+  <h2 class="sthead"><span class="stno">6stat25</span>A Bag That Rewards Its Draws</h2>
+  <p data-pid="a0a35f">Evita has a bag with one red bead and one blue. She draws a bead, looks, and puts it back with one more bead of the same colour. Early luck is kept: a red first draw makes red likelier next time. Before she starts, what is the chance her second draw is red?</p>
+  <p data-pid="32f416">Split on the first draw (5stat4). A red first leaves 2 red of 3; a blue first leaves 1 red of 3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the second draw, seen from the start">
+\tfrac12 \cdot \tfrac23 + \tfrac12 \cdot \tfrac13 = \tfrac12 @@ one red, one blue
+\tfrac{r}{r+b}\cdot\tfrac{r+1}{r+b+1} + \tfrac{b}{r+b}\cdot\tfrac{r}{r+b+1} @@ r red, b blue
+\htmlClass{new}{= \tfrac{r\,(r + 1 + b)}{(r+b)(r+b+1)} = \tfrac{r}{r+b}} @@ the starting share
+  </pre>
+  <p data-pid="267972">Reward technique: <b>in a bag where each drawn bead goes back with one more of its colour, the chance that a later draw is red, seen from the start, is the starting share of red, at every draw.</b> The same first-step split, applied draw after draw, carries it on by induction (4c).</p>
+  <p data-pid="2d8359">Yet one run drifts. Starting from one of each, the number of reds in the first two draws is 0, 1 or 2, each with chance one third: two reds is a half times two thirds. Where the share of red settles in one long run, and why the settling point is itself left to chance, waits for 30k.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat2.5.1</span><span class="ph understand">understand</span>Why does the chance of a colour at a later draw, seen from the start, stay at its starting share, though each run drifts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6stat26">
+  <h2 class="sthead"><span class="stno">6stat26</span>Staying Ahead All Through the Count</h2>
+  <p data-pid="2b823a">Joy and Randy play five rounds of a card game, and Joy wins three of them. The rounds are written down and then read out in a shuffled order, each order as likely as any other. What is the chance that Joy is ahead after every round read out?</p>
+  <p data-pid="4134f0">There are 5 choose 2, which is 10, orders (4k13). Joy stays ahead in JJJRR and JJRJR only, so the chance is one fifth. To find it without listing, look at the last round read out instead of the first: it is Randy’s with chance 2 in 5, and then the first four must keep Joy ahead on their own.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a rounds won against b, last round first">
+P(a, b) = \tfrac{a}{a+b}P(a{-}1, b) + \tfrac{b}{a+b}P(a, b{-}1) @@ 
+P(a, 0) = 1,\quad P(a, a) = 0 @@ the ends
+\htmlClass{new}{P(a, b) = \tfrac{a - b}{a + b}} @@ meets every equation
+  </pre>
+  <p data-pid="72a324">Stay-ahead technique: <b>if one side ends with a points and the other with b, fewer, and every order of the points is equally likely, the chance that the first side leads after every point is a − b over a + b.</b> Checking that the formula meets the equation is 5h’s fraction work, and induction on a + b (4c) does the rest. 6·math2 counts a sister question by orders of draws: what is left in one bag when the other is found empty (6math23).</p>
+<div class="eqline c6" data-tex="P(3, 2) = \tfrac{3 - 2}{3 + 2} = \tfrac15"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat2.6.1</span><span class="ph understand">understand</span>How does splitting on the last point instead of the first give the chance that one side leads all through the count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6stat27">
+  <h2 class="sthead"><span class="stno">6stat27</span>Three Players, and the Weakest Throws Wide</h2>
+  <p data-pid="9d7682">Terry, Joy and Mike play a sponge-ball game. They take turns, Terry first, then Joy, then Mike, round and round. On a turn a player throws at one other player or throws wide on purpose; a player hit is out, and the last one in wins. Terry hits with chance 1 in 3, Joy 2 in 3, and Mike always.</p>
+  <p data-pid="f43663">Two players left, taking turns, make a first-step equation: the thrower wins now, or both miss and the same game starts again. If the first thrower hits with chance p and the second with q, the first wins with chance P below.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two left, first thrower’s chance">
+P = p + (1 - p)(1 - q)\,P @@ hit now, or both miss
+\htmlClass{new}{P = \tfrac{p}{p + q - pq}} @@ solve for P (5g)
+  </pre>
+  <p data-pid="bba041">Joy and Mike each throw at the bigger danger to themselves, which is each other. If Terry throws wide, Joy throws at Mike: a hit leaves Terry throwing first against Joy; a miss lets Mike put Joy out, and Terry gets one throw at Mike.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s chance of winning">
+\text{wide: } \tfrac23 \cdot \tfrac37 + \tfrac13 \cdot \tfrac13 = \tfrac{25}{63} @@ about 40 in 100
+\text{hit Mike: Joy throws first, Terry } \tfrac17 @@ worse than missing
+\htmlClass{new}{\text{at Mike: } \tfrac13 \cdot \tfrac17 + \tfrac23 \cdot \tfrac{25}{63} = \tfrac{59}{189}} @@ about 31 in 100
+  </pre>
+  <p data-pid="9240b1">Throw-wide technique: <b>in a game where each player in turn may put out one other, work each player’s chance of winning by first-step equations for every set of players left; a weak player may do best by putting nobody out, so that the strong ones aim at each other.</b> Hitting Mike would hand Joy the first throw at Terry, and hitting Joy would leave Mike, who never misses.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat2.7.1</span><span class="ph understand">understand</span>Why can the weakest player in a three-way game do best by throwing wide, and how are the chances of a game with two left worked out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6stat28">
+  <h2 class="sthead"><span class="stno">6stat28</span>When to Take Tokens Off the Board</h2>
+  <p data-pid="7db30f">Claire plays a board game with black and white sheep tokens. Each turn a token is picked at random, and one token of the other colour, if there is one, flips to the picked token’s colour. Between turns she may take any number of white tokens off. When only one colour is left the game ends, and she scores the black tokens left.</p>
+  <p data-pid="f54928">Leaving the board alone, the side with more tokens is likelier to grow, since its tokens are picked more often. Take two black and two white. Leaving them alone averages 2 at the end. Taking one white off gives the state (2, 1), and the first-step equation for it:</p>
+  <pre class="lines" data-k="ember" data-label="this page: (black, white), one white taken off">
+(2, 1) \to (3, 0) \text{ with } \tfrac23 @@ black picked: 3 at the end
+(2, 1) \to (1, 2) \to (1, 0) \text{ with } \tfrac13 @@ white picked; take both off
+\htmlClass{new}{\tfrac23 \cdot 3 + \tfrac13 \cdot 1 = \tfrac73} @@ better than 2
+  </pre>
+  <p data-pid="5e0b3b">From here on, a state’s <i>best value</i> is the most it can average, played as well as possible. Choose-then-step technique: <b>when you may act between random steps, a state’s best value is the largest, over everything you may do now, of the first-step average that follows; in this game the best play is to take whites off whenever they are at least as many as the blacks, until they are one fewer.</b></p>
+  <p data-pid="84da70">For small boards the best values can be worked out by hand, state by state, and they agree with the rule. That the rule is best for a board of every size, however long the game runs, waits for rung 30’s chance that steps (30p).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat2.8.1</span><span class="ph understand">understand</span>How is the best value of a state found when you may act between random steps, and why can taking away some pieces of one kind leave more of the other at the end?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6stat29">
+  <h2 class="sthead"><span class="stno">6stat29</span>Moves to Watch Out For</h2>
+  <p data-pid="5b01cd">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{four kinds, so four draws on average}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each new kind is harder to find than the last; the waits add to n(1 + 1/2 + ... + 1/n) (6stat21)
+\text{HHT and HTH: same chance, same wait}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a miss near the end throws HTH further back; the states give 8 and 10 (6stat22)
+\text{the pattern with the shorter wait wins}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; THH has the same wait as HHT and still wins three times in four (6stat23)
+\text{a red draw makes red likelier at the start}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; seen from the start, every later draw is red with the starting share (6stat25)
+\text{the weakest should aim at the strongest}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a hit hands the next strongest the first throw; throwing wide does better (6stat27)
+\text{never take a white token off}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; leaving whites at least as many as blacks lowers the average score (6stat28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat2.9.1</span><span class="ph understand">understand</span>Which move above judges a pattern by its average wait alone, and what does comparing two patterns head to head show instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">6·stat2.10.1</span><span class="tagq">do</span>Work out by states the average number of tosses until two heads in a row, and until a head followed by a tail, and say why the two answers differ.</div>
+  <div class="chq"><span class="chid">6·stat2.10.2</span><span class="tagq">make</span>Make up a set of kinds in which one kind is rarer than the others, and find the average number of draws to see every kind by splitting the wait into stretches.</div>
+  <div class="chq"><span class="chid">6·stat2.10.3</span><span class="tagq">converse</span>The collector’s wait was found from the chance of each kind. Decide whether the average wait for a full set, known for every size of set, is enough to tell whether the kinds are equally likely, and give a reason.</div>
+  <div class="chq"><span class="chid">6·stat2.10.4</span><span class="tagq">edge</span>Say what the bag that rewards its draws does when it starts with beads of one colour only, and what the stay-ahead chance is when the two sides end level; then say what the first-step equation for a wait gives when the event has chance one.</div>
+  <div class="chq"><span class="chid">6·stat2.10.5</span><span class="tagq">open</span>For patterns of one coin the overlap numbers give the odds of every head-to-head race. Say what changes when three or more players each pick a pattern, and whether there is always a pattern that beats two others at once. People still study races of many patterns.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r06phys2.html">← 6·phys2 · how do you build a scale from ratios?</a><a href="r06stat3.html">6·stat3 · how do you pick at random when nobody trusts anybody? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f37258">The wait for a full set is the <b>coupon collector’s problem</b>, and the bracket 1 + 1/2 + ... + 1/n is the <b>harmonic number</b>. A first-step equation is <b>first-step analysis</b>, the states are those of a <b>Markov chain</b>, and the average wait is an <b>expected hitting time</b>. The head-to-head pattern race is <b>Penney’s game</b>; the overlap numbers are <b>Conway’s leading numbers</b> (also called correlations), and the ring of patterns that each beat the one before is a <b>nontransitive</b> game. The half pills are the <b>pill puzzle</b>. The bag that rewards its draws is <b>Pólya’s urn</b>, and the stay-ahead count is the <b>ballot problem</b>; the bag found empty, counted in 6·math2, is <b>Banach’s matchbox problem</b>. The three-player game is a <b>truel</b>. The board game with flipping tokens is the <b>Mabinogion sheep problem</b>, an example of <b>optimal stopping</b> and <b>stochastic control</b>, and a state’s best value is its <b>value function</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="096107">Abraham de Moivre treated a form of the collector’s problem in 1712, and Pierre-Simon Laplace and Leonhard Euler returned to it. Walter Penney published his game in 1969, and Martin Gardner set out John Conway’s leading numbers in Scientific American in 1974; Leo Guibas and Andrew Odlyzko proved the general rule in 1981. Donald Knuth and John McCarthy posed the pill puzzle in the American Mathematical Monthly in 1991. Florian Eggenberger and George Pólya studied the urn in 1923. William Allen Whitworth stated the ballot count in 1878 and Joseph Bertrand in 1887, the year Désiré André gave a proof by counting. Clinton Kinnaird printed a three-way duel puzzle in 1946, and Martin Shubik named the truel in the 1960s. David Williams set the sheep problem in 1991, naming it after a flock in the Welsh tales of the Mabinogion whose sheep change colour.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

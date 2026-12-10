@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7·math · Can a Knight Visit Every Square Just Once?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r07logic4.html">← 7·logic4 can evidence ever prove a rule?</a><a href="r07math2.html">next: 7·math2 what stays the same no matter how you move? →</a></p>
+  <div class="tags"><span class="tag math">7·math · mathematics</span></div>
+  <h1>Can a Knight Visit Every Square Just Once?</h1>
+  <p data-pid="47f6a6">Can a knight visit every square just once? On an ordinary board it can, and a simple rule finds the way; on a board with an odd number of squares it can never come back to where it began, and the reason is the colour of the squares. This page asks such questions of pieces old and new. It works out which squares a made-up leaping piece can ever reach, by 4j8’s even and odd and 4j’s gcd, names pieces by letters and weighs them by counting, and changes the rules of capture to see what survives. It tours the board with a knight, proves the most pieces that fit with none covering another and the fewest that cover every square, counts colour tiles up to turning, and solves a tiling puzzle by a search that steps back.</p>
+  <p class="gesture" data-pid="3fc786">Give every square a pair of counts, across and up, and every move a pair of changes. Ask what a move keeps: the colour, the remainder of a count, a share of the board. What a move keeps shows what can never happen; a count of parts gives a bound, and a placement or a search that meets the bound settles it.</p>
+</header>
+
+<section class="class step" data-step="7math1">
+  <h2 class="sthead"><span class="stno">7math1</span>Where a Leaper Can Ever Land</h2>
+  <p data-pid="acbd2e">Jean makes up a chess piece, the camel. It leaps 1 square one way and 3 the other, in any of the eight ways that pattern can point, jumping over whatever is between. She sets it on a dark square and finds that it never lands on a light one. Then she tries a zebra, which leaps 2 and 3, and it seems to reach everything.</p>
+  <p data-pid="17649f">Number the columns and rows from 0, so each square is a pair (across, up), a pair as in 2i. A square is dark exactly when across + up is even. From here on, an <i>(a, b) leaper</i> is a piece that moves a squares along one line and b along the other, either way round, in any direction.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what one leap does to across + up">
+\text{change: } a + b,\ a - b,\ \ldots @@ or their negatives
+\text{camel: } 1 + 3 = 4,\ 3 - 1 = 2 @@ even: colour kept
+\text{zebra: } 2 + 3 = 5 @@ odd: colour changes
+\htmlClass{new}{a + b \text{ even} \Rightarrow \text{one colour}} @@ a − b is even too
+  </pre>
+  <p data-pid="22de5a">Leaper technique: <b>on a board large enough, an (a, b) leaper can reach every square exactly when a and b share no divisor but 1 and a + b is odd; if a + b is even it keeps to one colour, and if a and b share a divisor g, every leap changes both counts by multiples of g.</b> The “only” parts are kept statements (4l3). For “every”, two leaps that cancel one way leave a straight move.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reaching every square">
+(a, b) + (a, -b) = (2a, 0) @@ two leaps
+(b, a) + (b, -a) = (2b, 0) @@ two more
+x \cdot 2a = y \cdot 2b + 2 @@ plus-only combination (4j13)
+\htmlClass{new}{(2, 0) \text{ and } (0, 2)} @@ x forward, y back
+a \text{ odd, } b \text{ even: } (a, b) \to (1, 0) @@ take off steps of 2
+  </pre>
+  <p data-pid="69ee2d">With (1, 0) and (0, 1) in hand, every square is a sum of them. The board must be large enough for the detours: on a board of 3 by 3 the knight, a (1, 2) leaper, never reaches the centre, and that is the edge of the rule.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math.1.1</span><span class="ph understand">understand</span>Which squares can a leaper that moves a fixed number of squares one way and another number the other way ever reach, and how do parity and common divisors decide it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math2">
+  <h2 class="sthead"><span class="stno">7math2</span>A Piece Named by Its Letters</h2>
+  <p data-pid="4735ca">Mike writes down pieces in letters. W is one step straight, F one step slanting, N the knight’s leap. A doubled letter repeats its leap along a line for as long as the way is clear: WW is the rook, FF the bishop, NN a piece that runs knight’s leaps in a line. Letters side by side join their moves.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>letters</th><th>piece</th></tr>
+    <tr><th>WF</th><td>the king</td></tr>
+    <tr><th>WWFF</th><td>the queen</td></tr>
+    <tr><th>WWN</th><td>rook and knight joined</td></tr>
+    <tr><th>FFN</th><td>bishop and knight joined</td></tr>
+    <tr><th>WWFFN</th><td>queen and knight joined</td></tr>
+  </table></div>
+  <p data-pid="9bfdac">Some pieces need more than letters. A hopper moves along a queen’s line but must jump exactly one piece and land just beyond it. A pawn that moves one step forward on the slant and captures one step straight ahead is the ordinary pawn turned about.</p>
+  <p data-pid="6d641c">Mike asks what bishop and knight joined is worth against a rook. A first guide is the count of squares a piece covers on an empty board, averaged over all 64 squares. The rook covers 14 from every square. For the bishop, count by rings of the board; for the knight, by the boxes of 2 by 3 squares whose far corners it joins (4k5, 4k6).</p>
+  <pre class="lines" data-k="ember" data-label="this page: squares covered, all 64 squares added">
+\text{bishop: } 28 \cdot 7 + 20 \cdot 9 + 12 \cdot 11 + 4 \cdot 13 @@ ring by ring
+= 560;\ \ 560 \div 64 = \tfrac{35}{4} @@ 
+\text{knight: } 2 \cdot 2 \cdot 42 \cdot 2 = 336 @@ boxes, two ways, two corners, two senses
+336 \div 64 = \tfrac{21}{4} @@ 
+\htmlClass{new}{\tfrac{35}{4} + \tfrac{21}{4} = 14} @@ the same as the rook
+  </pre>
+  <p data-pid="b790e1">Letter technique: <b>write a piece’s move as letters for its leaps, a doubled letter for a leap repeated along a clear line, and letters side by side for moves joined; take as a first guide to its strength the squares it covers on an empty board, averaged over every square.</b> Bishop and knight joined covers as many as the rook, on average. Its worth in play also hangs on reach near the edges and on how fast it crosses the board, which only play can weigh.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math.2.1</span><span class="ph understand">understand</span>How are a piece’s moves written as letters, how is a new piece read from its letters, and how does counting covered squares give a first guide to its strength?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math3">
+  <h2 class="sthead"><span class="stno">7math3</span>Change the Rule, Not the Piece</h2>
+  <p data-pid="218e1c">Claire and Randy play with one rule changed: every move must end on a square of the colour it started from. Nothing else changes. Before the first move, Claire works out what each piece may still do.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>piece</th><th>ordinary moves</th><th>same colour only</th></tr>
+    <tr><th>king</th><td>one step, straight or slanting</td><td>one step slanting</td></tr>
+    <tr><th>rook</th><td>any distance straight</td><td>only even distances</td></tr>
+    <tr><th>bishop</th><td>any distance slanting</td><td>unchanged</td></tr>
+    <tr><th>knight</th><td>a (1, 2) leap</td><td>none at all</td></tr>
+  </table></div>
+  <p data-pid="0312d8">The knight is frozen, because 1 + 2 is odd and 7math1 says every knight’s leap changes colour. A straight move of length d changes across + up by d, so a rook keeps its colour only when d is even.</p>
+  <p data-pid="0ac71a">From here on, a <i>rule change</i> is a change to which moves are allowed or to what a capture does, with the pieces left as they are. Rule-change technique: <b>treat a rule change as a filter on the list of moves, or a new step after a capture; work out, piece by piece, which moves pass, and check again every fact of the ordinary game, such as which squares a piece covers and when a king is in check.</b></p>
+  <p data-pid="c08c5a">Other changes are tested the same way. A captured piece may be reborn on its starting square; a piece that captures may change sides; a piece covered by an enemy piece of its own kind may be frozen, so that two queens facing each other cover nothing; a piece may capture only while a friend guards it. Each one makes a puzzle that is new, and each must be read from its filter.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math.3.1</span><span class="ph understand">understand</span>How do you work out what each piece may still do when a rule of moving or capturing is changed, and which facts of the ordinary game must be checked again?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math4">
+  <h2 class="sthead"><span class="stno">7math4</span>Fewest Onward Moves First</h2>
+  <p data-pid="778149">Sarah sets a knight in a corner and tries to land on every square once. Her first tries run into a corner late and get stuck. Then she uses one rule: of the squares the knight can move to next, go to the one with the fewest unvisited squares onward from it.</p>
+  <p data-pid="3bb689">Before any square is visited, the onward counts are the knight’s moves from each square. They add to 336, as 7math2 counted.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>a</th><th>b</th><th>c</th><th>d</th><th>e</th><th>f</th><th>g</th><th>h</th></tr>
+    <tr><th>8</th><td>2</td><td>3</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td></tr>
+    <tr><th>7</th><td>3</td><td>4</td><td>6</td><td>6</td><td>6</td><td>6</td><td>4</td><td>3</td></tr>
+    <tr><th>6</th><td>4</td><td>6</td><td>8</td><td>8</td><td>8</td><td>8</td><td>6</td><td>4</td></tr>
+    <tr><th>5</th><td>4</td><td>6</td><td>8</td><td>8</td><td>8</td><td>8</td><td>6</td><td>4</td></tr>
+    <tr><th>4</th><td>4</td><td>6</td><td>8</td><td>8</td><td>8</td><td>8</td><td>6</td><td>4</td></tr>
+    <tr><th>3</th><td>4</td><td>6</td><td>8</td><td>8</td><td>8</td><td>8</td><td>6</td><td>4</td></tr>
+    <tr><th>2</th><td>3</td><td>4</td><td>6</td><td>6</td><td>6</td><td>6</td><td>4</td><td>3</td></tr>
+    <tr><th>1</th><td>2</td><td>3</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>2</td></tr>
+  </table></div>
+  <p data-pid="edcf0b">Fewest-onward technique: <b>to visit every square once, move each time to the square with the fewest unvisited squares onward from it, and update the counts as squares are used.</b> The squares hardest to reach are visited while they can still be reached, so the edges and corners go early and the open middle is kept for last.</p>
+  <p data-pid="f86af3">It is a rule of thumb, not a proof. On an ordinary board it almost always finishes; when two squares tie, the wrong choice can still end in a dead end, and on large boards it fails more often. Then a search must step back, undoing the last move and trying the next, as 7math9 does for tiles.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math.4.1</span><span class="ph understand">understand</span>What rule picks a knight’s next square in a tour, why does it work so often, and why is it not a proof that a tour exists?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math5">
+  <h2 class="sthead"><span class="stno">7math5</span>No Closed Tour on an Odd Board</h2>
+  <p data-pid="315e9c">Sarah wants a tour that ends one knight’s move from its start, so the knight can go round again. On a board of 5 by 5 she never finds one. The reason is the colours.</p>
+  <p data-pid="ec1c9b">From here on, a <i>closed tour</i> is a tour whose last square is one knight’s move from its first. By 7math1, a knight changes colour at every move, so its squares go dark, light, dark, light along the tour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: colours along a tour">
+\text{a closed tour of } n \text{ squares: } n \text{ moves} @@ the last move returns
+\text{every move changes colour} @@ 7math1
+\text{back on the start colour: } n \text{ even} @@ even-or-odd (4j8)
+\htmlClass{new}{5 \cdot 5 = 25 \text{ odd: no closed tour}} @@ 
+  </pre>
+  <p data-pid="4d2692">Colour technique: <b>a piece that changes colour at every move visits the colours by turns, so a closed tour needs an even number of squares, and an open tour on a board with one more square of one colour must start and end on that colour.</b> On 5 by 5 there are 13 dark squares and 12 light, with the corners dark, so an open tour must start on a dark square.</p>
+  <p data-pid="44157e">An even count is needed but not enough. Boards of 4 squares across have no closed tour, however long they are, for a subtler reason about the edge rows; which boards have closed tours is fully known, and the proof is a matter of rung 42’s paths.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math.5.1</span><span class="ph understand">understand</span>Why can a knight never make a closed tour of a board with an odd number of squares, and where must an open tour start when one colour has more squares?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math6">
+  <h2 class="sthead"><span class="stno">7math6</span>Most Pieces That Leave Each Other Alone</h2>
+  <p data-pid="41eb1c">Terry puts kings on an empty board so that no king is next to another. She fits 16, one on the lower left square of every block of 2 by 2. Can there be more?</p>
+  <p data-pid="24c082">Cut the board into the 16 blocks of 2 by 2. Any two squares of one block are next to each other, so a block holds at most one king, and 16 blocks hold at most 16.</p>
+  <pre class="lines" data-k="ember" data-label="this page: kings that leave each other alone">
+64 \div 4 = 16 \text{ blocks} @@ each block: at most one
+\text{at most } 16 @@ 
+\htmlClass{new}{\text{one per block: } 16 \text{ placed}} @@ so 16 is the most
+  </pre>
+  <p data-pid="b90550">From here on, a <i>clash part</i> is a set of squares any two of which a piece on one would cover from the other. Most-pieces technique: <b>to prove at most k pieces fit with none covering another, cut the board into k clash parts; to prove k fit, place one in every part.</b></p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>piece</th><th>most</th><th>clash parts</th></tr>
+    <tr><th>rook</th><td>8</td><td>the 8 rows</td></tr>
+    <tr><th>king</th><td>16</td><td>blocks of 2 by 2</td></tr>
+    <tr><th>knight</th><td>32</td><td>pairs a knight’s move apart</td></tr>
+    <tr><th>bishop</th><td>14</td><td>slanting lines, two corners shared</td></tr>
+  </table></div>
+  <p data-pid="f3a2da">For knights, take a closed tour (7math4 finds one) and pair its squares in order, first with second, third with fourth: 32 pairs, each a knight’s move apart; and all 32 squares of one colour hold knights that cover nothing, since a knight changes colour. For rooks, one per row and one per column can be placed in 8 · 7 · ⋯ · 1 ways (4k11); with some squares forbidden, counting the placements is a question of its own.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math.6.1</span><span class="ph understand">understand</span>How does cutting the board into parts prove the most pieces that fit with none covering another, and how is that bound shown to be reached?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math7">
+  <h2 class="sthead"><span class="stno">7math7</span>Fewest Pieces That Guard Every Square</h2>
+  <p data-pid="3032c1">Randy wants the fewest kings that guard every square of the board, each square either holding a king or next to one. Kings on the second, fifth and seventh files of the second, fifth and seventh ranks do it with 9. Could 8 do?</p>
+  <p data-pid="72ec8a">Pick 9 squares: the first, fourth and seventh files of the first, fourth and seventh ranks. Any two are at least 3 apart across or up, and a king guards only the block of 3 by 3 around it, so no king guards two of them. Each needs its own king.</p>
+  <pre class="lines" data-k="ember" data-label="this page: kings that guard everything">
+\text{nine squares, pairwise far apart} @@ no king guards two
+\text{at least } 9 @@ 
+\htmlClass{new}{9 \text{ placed: } 9 \text{ is the least}} @@ 
+64 \div 9 \text{: at least } 8 @@ the share count is weaker
+  </pre>
+  <p data-pid="805528">Fewest-pieces technique: <b>to prove at least k pieces are needed to guard every square, find k squares no one piece can guard two of, or divide the squares by the most one piece can guard; a placement with k that guards every square shows k is the least.</b></p>
+  <p data-pid="330d3e">For queens, the share count is all that comes cheaply. A queen guards at most 27 squares and stands on one more, so 28 at most; 2 · 28 = 56 is short of 64, so at least 3 queens are needed. The true least is 5, and that 4 never suffice was shown by search, case by case.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math.7.1</span><span class="ph understand">understand</span>How do squares that no single piece can guard together prove that a number of pieces is needed, and why is dividing the board by what one piece guards often a weaker bound?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math8">
+  <h2 class="sthead"><span class="stno">7math8</span>Tiles Counted Up to Turning</h2>
+  <p data-pid="4a95da">Evita makes square tiles with each edge painted one of three colours. Two tiles are the same if one can be turned to look like the other. She wants one of every tile. The edges can be painted in 3 · 3 · 3 · 3 = 81 ways (4k6), but turning makes many of those the same tile.</p>
+  <p data-pid="5a5f48">Sort the tiles by pattern, as separate piles (4k5), and count each pile. Then check: a tile that looks different in all four turns comes from 4 paintings, and one that looks the same after half a turn comes from 2.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>pattern</th><th>tiles</th><th>paintings each</th><th>paintings</th></tr>
+    <tr><th>one colour</th><td>3</td><td>1</td><td>3</td></tr>
+    <tr><th>three and one</th><td>6</td><td>4</td><td>24</td></tr>
+    <tr><th>two and two, side by side</th><td>3</td><td>4</td><td>12</td></tr>
+    <tr><th>two and two, across</th><td>3</td><td>2</td><td>6</td></tr>
+    <tr><th>two, one and one</th><td>9</td><td>4</td><td>36</td></tr>
+    <tr><th>all</th><td>24</td><td></td><td>81</td></tr>
+  </table></div>
+  <p data-pid="3e96e8">Turning technique: <b>to count tiles up to turning, sort the paintings by pattern and count the tiles of each pattern; then check by multiplying each count by the paintings that turn into one tile, which must add up to all the paintings.</b> Dividing 81 by 4 cannot be right: 81 is not a multiple of 4, because some paintings turn into themselves.</p>
+  <p data-pid="a0eeaa">The 24 tiles make a set. A known puzzle lays all of them in a rectangle of 4 by 6 so that touching edges match and the whole border is one colour. Finding such a layout is the next footing’s job.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math.8.1</span><span class="ph understand">understand</span>How do you count the different tiles when tiles that turn into each other count as one, and how does a check against all the paintings catch a wrong count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math9">
+  <h2 class="sthead"><span class="stno">7math9</span>Place, Check, Step Back</h2>
+  <p data-pid="bac0c2">Jean has nine square tiles with coloured edges and must lay them in 3 rows of 3 so that every pair of touching edges matches. She fills the cells in reading order. At each cell she tries each unused tile in each of its four turns, and keeps the first that matches the tiles to its left and above.</p>
+  <p data-pid="e4886a">If no tile fits a cell, she takes back the tile before it and tries that cell’s next choice. If that cell has no choices left, she steps back again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why stepping back pays">
+9 \cdot 8 \cdots 1 = 362880 \text{ orders} @@ arrangements (4k11)
+4^9 = 262144 \text{ ways to turn} @@ stages multiply (4k6)
+\htmlClass{new}{\text{every layout: over } 95 \text{ thousand million}} @@ blind trying
+\text{one bad edge drops every layout after it} @@ checked at once
+  </pre>
+  <p data-pid="72f574">From here on, a <i>step-back search</i> fills places in a fixed order, tries the choices at each place in turn, keeps a choice only if it fits what is already placed, and, when a place has no fitting choice left, undoes the place before it and tries its next choice. Step-back technique: <b>a step-back search tries every layout, but drops at once every layout that begins with a mismatch, so it finds a solution if there is one, or proves there is none, usually after trying only a small share of the layouts.</b></p>
+  <p data-pid="7b185b">It ends because each place has finitely many choices, and the layouts are tried in a fixed order without repeats; it is right because it drops a layout only after seeing a mismatch in it (4l3). Placing the hardest cells first, the border before the middle, drops more layouts sooner, the same idea as 7math4’s fewest onward moves.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math.9.1</span><span class="ph understand">understand</span>How does a search that steps back find a layout of tiles, why does it try only a small share of all layouts, and why can it also prove that none exists?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math10">
+  <h2 class="sthead"><span class="stno">7math10</span>Moves to Watch Out For</h2>
+  <p data-pid="44cc6e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+(1, 3) \text{ leaper reaches every square}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; 1 + 3 is even, so every leap keeps the colour (7math1)
+\text{bishop and knight joined beats a rook}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; on average it covers 14 squares, as many as the rook (7math2)
+\text{a closed knight’s tour of } 5 \text{ by } 5\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; 25 squares is odd, and a closed tour needs an even count (7math5)
+64 \div 9,\ \text{so } 8 \text{ kings guard all}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the share count is only a bound; nine squares far apart need 9 (7math7)
+81 \div 4 \text{ tiles}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; some paintings turn into themselves; count by pattern (7math8)
+\text{fewest onward moves never fails}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a rule of thumb: a tie can lead to a dead end, and the search must step back (7math4)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math.10.1</span><span class="ph understand">understand</span>Which move above divides the count of paintings by the number of turns, and why does that count come out wrong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">7·math.11.1</span><span class="tagq">do</span>Find the fewest kings that guard every square of a board of another size, and prove that no fewer can, by squares no single king can guard two of.</div>
+  <div class="chq"><span class="chid">7·math.11.2</span><span class="tagq">make</span>Make up a leaper that keeps to one colour, and another that keeps to fewer squares still because its two numbers share a divisor, and prove which squares each can reach.</div>
+  <div class="chq"><span class="chid">7·math.11.3</span><span class="tagq">converse</span>The colour count rules out a closed tour on a board with an odd number of squares. Decide whether every board with an even number of squares has a closed tour, and give a board with none, or a reason there is none.</div>
+  <div class="chq"><span class="chid">7·math.11.4</span><span class="tagq">edge</span>A leaper whose two numbers share no divisor and add to an odd number can still miss squares on a small board. Find a small board where a knight misses a square, and say which step of the reaching argument needed room.</div>
+  <div class="chq"><span class="chid">7·math.11.5</span><span class="tagq">open</span>For large boards no formula is known for the fewest queens that guard every square. Say what the share count gives for a board of any size, and why a search case by case becomes hopeless as the board grows.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r07logic4.html">← 7·logic4 · can evidence ever prove a rule?</a><a href="r07math2.html">7·math2 · what stays the same no matter how you move? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="17aad0">Chess with new pieces or rules is <b>fairy chess</b>. An (a, b) leaper is a <b>leaper</b>; the (1, 3) leaper is the <b>camel</b>, the (2, 3) the <b>zebra</b>, and a leaper that keeps to one colour is <b>colourbound</b>. The letters are <b>Betza’s funny notation</b>: W the <b>wazir</b>, F the <b>ferz</b>, N the knight; NN is the <b>nightrider</b>; rook and knight joined is the <b>empress</b> or <b>chancellor</b>, bishop and knight the <b>princess</b> or <b>archbishop</b>, queen and knight the <b>amazon</b>; the hopper is the <b>grasshopper</b> and the turned-about pawn the <b>Berolina pawn</b>. The rule changes are <b>Monochromatic chess</b>, <b>Circe chess</b> (reborn), <b>Andernach chess</b> (changing sides), <b>Madrasi chess</b> (frozen) and <b>Patrol chess</b> (guarded). A tour is a <b>knight’s tour</b>, a closed one is <b>re-entrant</b>, and fewest onward moves is <b>Warnsdorff’s rule</b>. The most pieces with none covering another is the <b>independence number</b>, the fewest that guard all the <b>domination number</b>, and five queens is the <b>five queens problem</b>; counting rook placements on allowed squares uses <b>rook polynomials</b>. Counting up to turning is counting <b>orbits</b>, done in general by the <b>orbit-counting rule</b> of Cauchy, Frobenius and Burnside. The tiles are <b>MacMahon squares</b>, the puzzles <b>edge-matching puzzles</b>, among them <b>Eternity II</b> and <b>Tantrix</b>, and a step-back search is <b>backtracking</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="025b8f">Knight’s tours appear in Indian verse puzzles of the ninth century, and Leonhard Euler studied them in 1759. H. C. von Warnsdorff gave his rule in 1823. Allen Schwenk settled in 1991 which rectangular boards have closed tours. Max Bezzel posed the eight queens in 1848, and the five queens that guard the board were studied by C. F. de Jaenisch in 1862. Irving Kaplansky and John Riordan wrote on rook polynomials in 1946. T. R. Dawson brought in the grasshopper in 1913 and the nightrider in 1925, and Ralph Betza devised his notation in the 1970s; Circe chess is from 1967 and Madrasi from 1979. Percy MacMahon described his squares in <i>New Mathematical Pastimes</i> (1921). Eternity II, a puzzle of 256 tiles, went on sale in 2007 with a large prize that nobody claimed. D. H. Lehmer named backtracking in the 1950s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

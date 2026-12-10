@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·econ7 · How Far Back Can You Reason From the End?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05econ6.html">← 5·econ6 how do you share what cannot be cut, or is not enough?</a><a href="r05eng2.html">next: 5·eng2 which knot keeps the most of a rope’s strength? →</a></p>
+  <div class="tags"><span class="tag econ">5·econ7 · economics</span></div>
+  <h1>How Far Back Can You Reason From the End?</h1>
+  <p data-pid="f0098c">How far back can you reason from the end? Five pirates share a chest of coins by vote, and the most senior must make an offer the others will pass. A chain of shops faces a rival in each of twenty towns and threatens to fight every one. A teacher promises a test that will come as a surprise. Two travellers claim for lost vases, and each gains by claiming a little less than the other. In each, 4econ2’s last-move-first technique can be run back from the end, one step at a time. This page runs it back through the pirates’ votes, through the twenty towns, through the days of a school week and down the ladder of claims, and in the last three finds where the reasoning stops matching what people believe or do.</p>
+  <p class="gesture" data-pid="ac3078">Find the last step, where nothing comes after, and settle it. Then settle the step before, taking the last as known, and keep going. At each step, check what the reasoning needs: that every player sees the whole game, reasons the same way, and is sure the others do. Where one of those fails, the backward chain breaks there.</p>
+</header>
+
+<section class="class step" data-step="5econ71">
+  <h2 class="sthead"><span class="stno">5econ71</span>Solve the Smallest Crew First</h2>
+  <p data-pid="6921ac">Five pirates, Joy, Evita, Sarah, Claire and Randy, most senior first, share 100 coins. The most senior proposes a split and all vote. If at least half vote yes, her own vote counted, it passes. If not, she leaves the crew with nothing and the next most senior proposes. Each pirate wants first to stay in the crew, then as many coins as she can get, and, with those equal, would rather vote no.</p>
+  <p data-pid="a02b39">Start where only Claire and Randy are left. Claire’s own vote is half, so she keeps everything. With Sarah added, she needs one vote beside her own; Randy would get nothing if her offer failed, so one coin buys him. Each larger crew needs only the answer for the crew one smaller.</p>
+  <pre class="lines" data-k="ember" data-label="this page: crews from two up">
+\text{C, R: } 100,\ 0 @@ Claire’s vote is half
+\text{S, C, R: } 99,\ 0,\ 1 @@ Randy gets 0 if it fails
+\text{E, S, C, R: } 99,\ 0,\ 1,\ 0 @@ Claire gets 0 if it fails
+\htmlClass{new}{\text{J, E, S, C, R: } 98,\ 0,\ 1,\ 0,\ 1} @@ Sarah and Randy are cheapest
+  </pre>
+  <p data-pid="a559b7">Smallest-crew technique: <b>settle the smallest case, whose answer is plain; each larger case needs only the answer one size smaller, because a voter compares the offer with what she would get if it failed; the proposer buys the votes she needs from those who would get least in the smaller case, each for one coin more than that.</b> The answer is the opposite of what a newcomer guesses: the most senior pirate, who seems in the most danger, keeps 98 coins.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·econ7.1.1</span><span class="ph understand">understand</span>When a group shares coins by voting on the most senior member’s offer, why does each case need only the case one size smaller, and whose votes does the proposer buy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5econ72">
+  <h2 class="sthead"><span class="stno">5econ72</span>Twenty Towns, One Threat</h2>
+  <p data-pid="696655">Mike’s chain has shops in twenty towns. In each town in turn a local rival decides whether to open. If she stays out, she gets 0 and Mike 5. If she opens, Mike shares the trade, 2 each, or fights, leaving her −1 and him 0. Mike says he will fight in every town, so that nobody opens.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from the last town back">
+\text{town 20: share } 2,\ \text{fight } 0 @@ Mike shares (4econ4)
+\text{rival 20: open } 2,\ \text{stay out } 0 @@ she opens
+\text{town 19: town 20 goes the same} @@ fighting buys nothing later
+\htmlClass{new}{\text{every rival opens, Mike shares}} @@ 20 · 2 = 40, not 20 · 5 = 100
+  </pre>
+  <p data-pid="90e5e8">Repeated-game technique: <b>when one game is played again and again with a known last round, reasoning from the end settles the last round alone, so every earlier round is played as if it were last, and a threat that would be empty in one round is empty in every round.</b></p>
+  <p data-pid="561366">Few believe it. The chain rests on every rival being sure that Mike reasons this way. Suppose a rival thinks there is a chance p that Mike is the stubborn kind who always fights. Opening is then worth 2 with chance 1 − p and −1 with chance p (5stat3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a rival who is not sure">
+2(1 - p) + (-1)p = 2 - 3p @@ what opening is worth
+2 - 3p \gt 0 \iff p \lt \tfrac23 @@ she opens only then (5g)
+\htmlClass{new}{\text{a fight raises } p} @@ chance given what she saw (5stat4)
+  </pre>
+  <p data-pid="2e50d3">So fighting in the first towns can pay: each fight makes the next rivals surer that Mike is the stubborn kind, and while they think it more than two thirds likely, they stay out. Reasoning from the end is right about players who are sure of each other, and silent about players who are not.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·econ7.2.1</span><span class="ph understand">understand</span>When a game is repeated with a known last round, why does reasoning from the end make a threat empty in every round, and what doubt can make carrying out the threat pay?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5econ73">
+  <h2 class="sthead"><span class="stno">5econ73</span>The Test That Cannot Be a Surprise</h2>
+  <p data-pid="5bc13e">Jean tells her class there will be a test on one day next week, Monday to Friday, and that on the evening before, nobody will be able to tell that it is coming. Terry reasons back from Friday. If no test has come by Thursday evening, he will know it is Friday, so it cannot be Friday. With Friday gone, Thursday is the last day, and the same reasoning rules it out. So with Wednesday, Tuesday and Monday. He decides there can be no test. On Wednesday there is a test, and Terry is surprised.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s chain">
+\text{Thursday evening, no test} \Rightarrow \text{Friday known} @@ so not Friday
+\text{Wednesday evening, no test} \Rightarrow \text{Thursday known} @@ uses: not Friday
+\cdots \Rightarrow \text{no day at all} @@ each step uses the one before
+\htmlClass{new}{\text{Wednesday: a test, unforeseen}} @@ the promise came true
+  </pre>
+  <p data-pid="e8b8ff">Look at the first link. On Thursday evening, with no test yet, the promise says two things: a test on Friday, and that Terry cannot tell. Both cannot hold once he knows the first. So on Thursday evening Terry cannot know the promise is still true; he knows only “a test on Friday, or the promise is broken”. Ruling Friday out used his trust in the promise on Thursday evening, and ruling Thursday out used that trust again, after the first step had shown it could not last.</p>
+  <p data-pid="a55fad">Self-knowledge technique: <b>reasoning back from the last day rules out a day only if every premise of that step still holds on that day; when a premise is a claim about what the reasoner will know, using it to rule out the last day can make it unknowable there, and every step further back stands on nothing.</b> Statements about knowing, and statements that speak about themselves, are handled with full care at rung 38.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·econ7.3.1</span><span class="ph understand">understand</span>Where does the backward elimination of days go wrong when a promise says what the listener will be able to know, and why does each later step inherit the fault?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5econ74">
+  <h2 class="sthead"><span class="stno">5econ74</span>Undercutting Down to the Floor</h2>
+  <p data-pid="229838">An airline breaks two identical vases, one of Mike’s and one of Jean’s. Each writes, alone, a claim from 2 to 100 dollars. If the claims are equal, both are paid that. If not, both are paid the lower claim, the lower claimer gets 2 more and the higher 2 less.</p>
+  <p data-pid="29946f">From here on, a claim is <i>beaten</i> when another claim does at least as well against every claim the other traveller could make, and better against one. Claiming 99 beats claiming 100, case by case.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 99 against 100">
+\text{other } 100:\ 99 + 2 = 101 \text{ against } 100 @@ 99 does better
+\text{other } 99:\ 99 \text{ against } 99 - 2 = 97 @@ 99 does better
+\text{other below } 99:\ \text{the same either way} @@ both paid the lower, less 2
+\htmlClass{new}{\text{strike out } 100;\ \text{then } 98 \text{ beats } 99} @@ and so on, to 2
+  </pre>
+  <p data-pid="1dbdda">Strike-out technique: <b>strike out every beaten claim, then look again among the claims left, and repeat; here the top claim falls first, then the next, until only the floor is left, and the floor is the one claim that is each traveller’s best answer to the other’s.</b> Against a claim of 2, any higher claim is paid 0, so neither can gain by moving.</p>
+  <p data-pid="eeaaf3">Real people do not go to the floor. When such games are run with money, most claims sit near the top while the bonus is small, and fall toward the floor only when the bonus is made large. The reasoning is sound for players sure that the other will strike out every beaten claim too; once either doubts it, a high claim is a sensible bet, and both do far better than at the floor.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>bonus</th><th>what the reasoning says</th><th>what people mostly do</th></tr>
+    <tr><th>small</th><td>the floor</td><td>near the top</td></tr>
+    <tr><th>large</th><td>the floor</td><td>near the floor</td></tr>
+  </table></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·econ7.4.1</span><span class="ph understand">understand</span>Why does striking out beaten claims carry two claimants all the way down to the lowest claim, and why do real claimants mostly stay high when the bonus is small?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5econ75">
+  <h2 class="sthead"><span class="stno">5econ75</span>Moves to Watch Out For</h2>
+  <p data-pid="f18bac">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the most senior keeps least}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; she needs only the cheapest votes, bought for one coin each from the next smaller case (5econ71)
+\text{solve the five-crew first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; each crew needs the answer for the crew one smaller; start from two (5econ71)
+\text{fight early, so the last rival stays out}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; in the known last town a fight buys nothing, so the last rival opens whatever came before (5econ72)
+\text{Friday is out, so Thursday is out}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; ruling out Friday spent the trust in the promise that ruling out Thursday needs (5econ73)
+\text{claim } 100,\ \text{the most there is}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it is beaten by 99 against every claim, though real claimants often gain by it (5econ74)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·econ7.5.1</span><span class="ph understand">understand</span>Which move above starts the backward chain at the wrong end, and where should it start?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·econ7.6.1</span><span class="tagq">do</span>Take the voting game with one more member than this page uses, and work out the offer that passes, starting from the smallest group. Say which members get a coin and why.</div>
+  <div class="chq"><span class="chid">5·econ7.6.2</span><span class="tagq">make</span>Make up payoffs for a single town in which reasoning from the end makes the chain fight in every town. Say what changed from this page’s payoffs.</div>
+  <div class="chq"><span class="chid">5·econ7.6.3</span><span class="tagq">converse</span>Reasoning from the end gives an answer in every finite game in turns. Decide whether a game with no last round can still be settled by reasoning from the end, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">5·econ7.6.4</span><span class="tagq">edge</span>In the voting game, the members grow so many that the coins cannot buy all the votes needed. Say what the proposer’s position must then be, and what the members who would leave with nothing do.</div>
+  <div class="chq"><span class="chid">5·econ7.6.5</span><span class="tagq">open</span>No single account of where the surprise-test reasoning fails is agreed. Write the account you find most convincing in a few lines, and say what a critic would object to.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05econ6.html">← 5·econ6 · how do you share what cannot be cut, or is not enough?</a><a href="r05eng2.html">5·eng2 · which knot keeps the most of a rope’s strength? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e81aeb">Reasoning from the end is <b>backward induction</b>, and the outcome it gives is a <b>subgame perfect equilibrium</b>. The voting game is the <b>pirate game</b>. The twenty towns are the <b>chainstore paradox</b>, and a game played again with a known last round is a <b>finitely repeated game</b>; doubt about a player’s kind is studied in <b>reputation</b> models, and a stubborn kind is a <b>commitment type</b>. The test that cannot be a surprise is the <b>unexpected hanging paradox</b> or <b>surprise examination paradox</b>. The vases are the <b>traveler’s dilemma</b>; a beaten claim is a <b>weakly dominated strategy</b>, striking out repeatedly is <b>iterated elimination of dominated strategies</b>, and a pair of claims each best against the other is a <b>Nash equilibrium</b>. 4econ5’s growing pot is the <b>centipede game</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="bc76c6">The pirate game was made widely known by Ian Stewart in <i>Scientific American</i> in 1999, who also worked out what happens with more than two hundred pirates; the puzzle is older. Reinhard Selten set out the chainstore paradox in 1978, and David Kreps, Robert Wilson, Paul Milgrom and John Roberts gave reputation models for it in 1982. The surprise test was discussed in print from the 1940s; D. J. O’Connor wrote on it in <i>Mind</i> in 1948, and W. V. O. Quine gave an account in 1953. Kaushik Basu introduced the traveler’s dilemma in 1994, and Monica Capra, Jacob Goeree, Rosario Gomez and Charles Holt ran it with money in 1999.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

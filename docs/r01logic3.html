@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1·logic3 · Which Rules of Inference Can You Trust?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r01logic2.html">← 1·logic2 how many ways can reasoning be laid out on paper?</a><a href="r01logic4.html">next: 1·logic4 does this sentence say anything at all? →</a></p>
+  <div class="tags"><span class="tag logic">1·logic3 · logic</span></div>
+  <h1>Which Rules of Inference Can You Trust?</h1>
+  <p data-pid="63f5ac">Which rules of inference can you trust? People reason all day with rules nobody wrote down: two ifs and an or, “not both, and this one, so not that one”, “if not this, then not that”. Some of these are safe and some are counterfeits, and a few famous puzzles turn on telling them apart. The test is 1e12’s: a rule is safe when no row makes its givens give 1 and its end give 0. This page runs that test on two-horned arguments, on “not both” and on an if that keeps its condition, catches two counterfeits by their bad rows, refutes a rule by building an argument of the same shape, untangles two ifs that seem to clash, finds the promise no row can keep, meets a sentence that proves anything, and shows why a rule set that proves everything is broken.</p>
+  <p class="gesture" data-pid="fb124b">Write the rule as givens above and an end below, in letters. Hunt for a bad row: make the end give 0 and try to make every given give 1. No bad row, and the rule is safe. A bad row, and it is a counterfeit, and the row is the case that convicts it.</p>
+</header>
+
+<section class="class step" data-step="1logic31">
+  <h2 class="sthead"><span class="stno">1logic31</span>Two Ifs and an Or</h2>
+  <p data-pid="7ea947">Mike goes to work by bus or by bike. If he takes the bus, he reads on the way. If he takes the bike, he gets his exercise. So he reads on the way or he gets his exercise. Nobody needs to know which he chose.</p>
+  <p data-pid="a3414a">From here on, on this page, a <i>two-horned argument</i> has an or and two ifs, one for each option. Its end is an or too. The line earns it by cases (1c8): inside each option carry its if through (1d3), and add the other promise as an option (1c6).</p>
+  <pre class="lines" data-k="ember" data-label="this page: two horns, worked inside the line">
+B \lor K,\ B \Rightarrow R,\ K \Rightarrow E @@ given
+\text{inside } B\text{: } R;\ R \lor E @@ carry through, add an option
+\text{inside } K\text{: } E;\ R \lor E @@ carry through, add an option
+\htmlClass{new}{R \lor E} @@ cases (1c8)
+  </pre>
+  <p data-pid="2001c4">The mirror form starts from the two promises instead: he did not read, or he did not exercise; so he did not take the bus, or he did not take the bike. Hunt for its bad row: the end gives 0 only when B and K are both T. Then both ifs need R and E T, and “not R or not E” gives 0. No bad row: the mirror form is valid too.</p>
+<div class="eqline c6" data-tex="B \Rightarrow R,\ K \Rightarrow E,\ \neg R \lor \neg E;\ \text{so } \neg B \lor \neg K"></div>
+  <p data-pid="ae64a5">Horn technique: <b>from an or and an if for each option, the or of the two promises follows; and from the two ifs and an or of the denied promises, the or of the denied conditions follows.</b> The first is earned on this rung. The mirror is valid by the table, but writing a denial is an output that waits for rung 3’s boxes, and so does earning it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·logic3.1.1</span><span class="ph understand">understand</span>What does a two-horned argument start from and end with, and why is its mirror form valid though this rung cannot yet earn it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1logic32">
+  <h2 class="sthead"><span class="stno">1logic32</span>Not Both, and an If That Keeps Its Condition</h2>
+  <p data-pid="b08557">Serena and Murphy cannot both fit on the narrow windowsill. Serena is on it. So Murphy is not. Hunt for the bad row of the rule: the end ¬M gives 0 only where M is T; with S T as well, “not both” gives 0. No bad row.</p>
+  <pre class="lines" data-k="ember" data-label="this page: not both, and one of them">
+\neg(S \land M),\ S;\ \text{so } \neg M @@ the rule
+\text{bad row needs } S, M \text{ both T} @@ 
+\text{there } \neg(S \land M) \text{ gives } 0 @@ no bad row
+  </pre>
+  <p data-pid="2f46b4">Not-both technique: <b>from “not both P and Q” and P, “not Q” follows.</b> It is the twin of 1c9’s remaining option, with “not both” where that had an or. On this rung a line holding the three, “not both”, S and M, joins S and M and clashes (1b4), which is the rule’s content; writing ¬M on its own waits for rung 3.</p>
+  <p data-pid="c5c232">A second safe rule lets an if carry its condition along. “If it rains, the street is wet” gives “if it rains, then it rains and the street is wet”. Hunt: the end gives 0 only where P is T and P ∧ Q gives 0, so where Q is F; there P ⇒ Q gives 0 too.</p>
+<div class="eqline c6" data-tex="P \Rightarrow Q;\ \text{so } P \Rightarrow (P \land Q)"></div>
+  <p data-pid="707fee">Keep-the-condition technique: <b>from “if P then Q”, “if P then P and Q” follows.</b> It is valid; earning it means making a new if, which waits for rung 3. Its use is to keep the condition at hand beside the promise, ready for a later step that needs both.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·logic3.2.1</span><span class="ph understand">understand</span>What follows from “not both” and one of its parts, and what does an if gain by keeping its condition in its promise?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1logic33">
+  <h2 class="sthead"><span class="stno">1logic33</span>Two Counterfeits and Their Bad Rows</h2>
+  <p data-pid="3e93d9">Jean says: if it rains, the match is off; it is not raining; so the match is on. Sarah says: the parcel came by post or by hand; it came by post; so it did not come by hand. Both sound right, and both are counterfeits.</p>
+  <p data-pid="abd50c">Hunt Jean’s rule. The end, “the match is on”, gives 0 where the match is off. The givens need no rain, and the if is safe in any row with no rain. Row FT: no rain, match off anyway, because the pitch was frozen. That is 1e10’s street-cleaning truck again, on the other side of the if.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>rule</th><th>givens</th><th>end</th><th>bad row</th></tr>
+    <tr><th>P ⇒ Q, ¬P; so ¬Q</th><td>1, 1</td><td>0</td><td>FT</td></tr>
+    <tr><th>P ∨ Q, P; so ¬Q</th><td>1, 1</td><td>0</td><td>TT</td></tr>
+  </table></div>
+  <p data-pid="b141b1">Hunt Sarah’s rule. Its end, “not by hand”, gives 0 where it did come by hand. The or gives 1 in the row TT, since the or of this ladder is generous (1c5): a parcel sent in two parts could come both ways. Row TT convicts it. With 1c11’s “or, but not both” as the given, row TT is gone and the rule is safe.</p>
+  <p data-pid="22a67c">Counterfeit technique: <b>“if P then Q; not P; so not Q” is convicted by the row where P is F and Q is T, and “P or Q; P; so not Q” by the row where both are T; each is a counterfeit of a safe rule, turn-and-deny and the remaining option.</b></p>
+<div class="eqline c6" data-tex="\text{deny the front: row FT; pick and deny: row TT}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·logic3.3.1</span><span class="ph understand">understand</span>Which row convicts denying the front of an if, which row convicts using one side of an or to deny the other, and what change of given makes the second safe?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1logic34">
+  <h2 class="sthead"><span class="stno">1logic34</span>An Argument of the Same Shape</h2>
+  <p data-pid="e58004">Evita argues: if Gomez is a cat, Gomez has fur; Gomez has fur; so Gomez is a cat. Claire does not argue about Gomez. She answers with the same shape: if Finn is a cat, Finn has fur; Finn has fur; so Finn is a cat. Both givens are true and the end is false, so the shape is no good.</p>
+  <p data-pid="f65e7c">From here on, on this page, a <i>same-shape answer</i> keeps an argument’s letters and marks and puts in new statements for the letters, chosen so that every given is true and the end false. The shape is what is on trial, as rung 1’s survey said: a good argument is good because of its shape and not its subject.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shape, and the answer">
+P \Rightarrow Q,\ Q;\ \text{so } P @@ the shape
+\text{Finn: cat} \Rightarrow \text{fur},\ \text{fur} @@ both true
+\htmlClass{new}{\text{so Finn is a cat: false}} @@ the shape fails
+  </pre>
+  <p data-pid="8b5f9a">Same-shape technique: <b>to refute an argument’s shape, put new statements in its letters so that every given is true and the end false; one such answer convicts the shape for every subject.</b> The answer is the bad row of 1e12, filled with statements the listener can check by looking.</p>
+  <p data-pid="2a5c73">Two warnings. The answer must keep the shape exactly: change one mark and it convicts a different argument. And it convicts the shape, not the end: Gomez may still be a cat for some other reason, and the answer says nothing about that. An argument that would prove too much, ends that are plainly false, has a shape no one should trust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·logic3.4.1</span><span class="ph understand">understand</span>How does an argument of the same shape with true givens and a false end refute a rule, and what does it leave unsettled?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1logic35">
+  <h2 class="sthead"><span class="stno">1logic35</span>Two Ifs That Seem to Clash</h2>
+  <p data-pid="23c686">Joy, Mike and Terry run a bakery. Two house rules: the shop is never left empty, so not all three are out at once; and Mike, who is new, never goes out without Joy. Randy reasons: suppose Terry is out. Then if Mike is out, Joy must be in, or the shop is empty. But if Mike is out, Joy is out too, by the second rule. Two ifs from the same condition to opposite promises: a clash, so Terry is never out.</p>
+  <p data-pid="2677a5">Look at the two ifs alone, with P for “Mike is out” and Q for “Joy is out”. Work their columns in 1e’s table.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>row of P, Q</th><th>P ⇒ Q</th><th>P ⇒ ¬Q</th><th>both</th><th>¬P</th></tr>
+    <tr><th>TT</th><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>TF</th><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+    <tr><th>FT</th><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+    <tr><th>FF</th><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+  </table></div>
+  <p data-pid="9c5a85">The two ifs stand together in the rows where P is F. They are not a clash: 1e2’s ⊥ gives 0 in every row, and they give 1 in two. Their joined column is the column of ¬P, so by 1e14 they say just “Mike is not out”. Clashing-ifs technique: <b>“if P then Q” and “if P then not Q” together say “not P”, and nothing more; they clash only with P.</b></p>
+  <p data-pid="7e5f00">So Randy has learned only this: when Terry is out, Mike is in. Terry may go out whenever Mike stays, and the house rules are kept.</p>
+<div class="eqline c6" data-tex="(P \Rightarrow Q) \land (P \Rightarrow \neg Q) \;=\; \neg P"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·logic3.5.1</span><span class="ph understand">understand</span>What do two ifs with the same condition and opposite promises say together, and why are they not a clash?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1logic36">
+  <h2 class="sthead"><span class="stno">1logic36</span>A Promise No Row Keeps</h2>
+  <p data-pid="4312ee">Claire teaches Randy law, and he promises to pay her fee when he wins his first case. He takes no cases, so Claire sues him for the fee. This suit is his first case. Claire argues with two horns (1logic31): if I win, the court makes him pay; if I lose, he has won his first case and his promise makes him pay. Randy argues the mirror: if I win, the court says I need not pay; if I lose, I have not won a first case, and I owe nothing.</p>
+  <p data-pid="09fd35">Let W be “Randy wins this suit” and P be “Randy pays”. His promise, with this suit as his first case, says P exactly when W. A court’s ruling, obeyed, says P exactly when not W. Work the two lines over W and P.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>row of W, P</th><th>P ⇔ W</th><th>P ⇔ ¬W</th><th>both</th></tr>
+    <tr><th>TT</th><td>1</td><td>0</td><td>0</td></tr>
+    <tr><th>TF</th><td>0</td><td>1</td><td>0</td></tr>
+    <tr><th>FT</th><td>0</td><td>1</td><td>0</td></tr>
+    <tr><th>FF</th><td>1</td><td>0</td><td>0</td></tr>
+  </table></div>
+  <p data-pid="413d03">No row stands. Each two-horned argument is valid, but its givens cannot all be true together, and from givens that equal ⊥ everything is permitted (1b10): that is why each side “proves” the opposite. Broken-promise technique: <b>write each party’s promise and each rule as a line over the same letters; if no row keeps them all, the arrangement cannot stand, and valid arguments from it prove anything at all.</b></p>
+  <p data-pid="2d7a77">A magpie takes Evita’s ring and promises to give it back exactly when she says truly what the magpie will do. She says: “You will not give it back.” Her words are true exactly when not R, so the promise reads R exactly when not R. Its column is 0 in both rows: no row keeps it.</p>
+<div class="eqline c6" data-tex="R \Leftrightarrow \neg R\text{: } 0\ 0"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·logic3.6.1</span><span class="ph understand">understand</span>How does a table show that a promise and a ruling cannot both be kept, and why can two valid arguments from them reach opposite ends?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1logic37">
+  <h2 class="sthead"><span class="stno">1logic37</span>A Sentence About Its Own If</h2>
+  <p data-pid="11e65d">Terry leaves a note on the fridge: “If this note is true, then Murphy can fly.” Let N stand for “this note is true” and F for “Murphy can fly”. What the note says is N ⇒ F, and the note is true exactly when what it says is true.</p>
+<div class="eqline c6" data-tex="N \Leftrightarrow (N \Rightarrow F)"></div>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>row of N, F</th><th>N ⇒ F</th><th>N ⇔ (N ⇒ F)</th></tr>
+    <tr><th>TT</th><td>1</td><td>1</td></tr>
+    <tr><th>TF</th><td>0</td><td>0</td></tr>
+    <tr><th>FT</th><td>1</td><td>0</td></tr>
+    <tr><th>FF</th><td>1</td><td>0</td></tr>
+  </table></div>
+  <p data-pid="b2b13c">Only the row TT stands, and in it F is T. Put any statement at all in place of “Murphy can fly” and the table comes out the same. Self-if technique: <b>a sentence that says “if this sentence is true, then Q”, if it is allowed to say that about itself, leaves only rows where Q is T, for every Q.</b></p>
+  <p data-pid="f60c2f">No rule used here is a counterfeit; the trouble is the sentence that speaks of its own truth. The step-by-step proof, which makes an if from a supposition and uses one line twice, waits for rung 3, and how a sentence can speak of itself at all is the work of rung 38.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·logic3.7.1</span><span class="ph understand">understand</span>What does a sentence of the form “if this sentence is true, then Q” leave in its table, and where does the trouble lie?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1logic38">
+  <h2 class="sthead"><span class="stno">1logic38</span>A Rule That Proves Everything</h2>
+  <p data-pid="84b281">Terry invents a new joining word for his puzzle club, the <i>greedy join</i>, with two rules. Put it in like an or: from P, write P greedy Q, for any Q. Take it out like an and: from P greedy Q, write Q. Then “it is raining” gives “it is raining greedy the moon is cheese”, which gives “the moon is cheese”.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one given, any end">
+P @@ given
+P \ \text{greedy}\ Q @@ put in, like add an option
+\htmlClass{new}{Q} @@ take out, like keep second
+  </pre>
+  <p data-pid="06c691">Each rule looks like a safe one. Together they reach any Q from any P, and a rule set that reaches everything tells you nothing. Try to give the greedy join a machine (1e2). The put-in rule needs it to give 1 wherever P is T, so in the row TF. The take-out rule needs Q T wherever it gives 1, so not in the row TF. No column does both, and 1e4’s check fails.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>joining word</th><th>put in needs</th><th>take out gives back</th></tr>
+    <tr><th>and</th><td>both parts</td><td>either part</td></tr>
+    <tr><th>or</th><td>one part</td><td>cases on the parts</td></tr>
+    <tr><th>greedy</th><td>one part</td><td>the other part</td></tr>
+  </table></div>
+  <p data-pid="2c1be8">Balance technique: <b>a joining word’s take-out rule may give back no more than its put-in rule asked for; a word whose take-out gives back more lets every statement be reached, and no table fits it.</b> And and or balance: and asks for both and gives back either; or asks for one and gives back only cases.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·logic3.8.1</span><span class="ph understand">understand</span>What must a joining word’s take-out rule give back compared with what its put-in rule asked for, and what goes wrong when it gives back more?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="1logic39">
+  <h2 class="sthead"><span class="stno">1logic39</span>Moves to Watch Out For</h2>
+  <p data-pid="689e28">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+P \Rightarrow Q,\ \neg P;\ \text{so } \neg Q\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the row FT gives the givens 1 and the end 0 (1logic33)
+P \lor Q,\ P;\ \text{so } \neg Q\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the generous or allows row TT, where both are true (1logic33)
+\text{inside } \neg R\text{: write } \neg B\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a denial is an output that waits for rung 3; the table already shows the mirror valid (1logic31)
+\text{a false given in the answer}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a same-shape answer needs every given true and the end false (1logic34)
+P \Rightarrow Q,\ P \Rightarrow \neg Q\text{: clash}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; together they say only not P, and give 1 where P is F (1logic35)
+\text{each rule looks safe, so the pair is}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a take-out rule must give back no more than its put-in asked for (1logic38)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">1·logic3.9.1</span><span class="ph understand">understand</span>Which move above calls two ifs with one condition and opposite promises a clash, and what do such ifs say together instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">1·logic3.10.1</span><span class="tagq">do</span>Write a two-horned argument from your own week, with an or and an if for each option, earn its end inside one line, and then write its mirror form and hunt it for a bad row.</div>
+  <div class="chq"><span class="chid">1·logic3.10.2</span><span class="tagq">make</span>Make a counterfeit rule of your own with three letters, find its bad row, and build an argument of the same shape whose givens are true and whose end is false.</div>
+  <div class="chq"><span class="chid">1·logic3.10.3</span><span class="tagq">converse</span>A rule with no bad row never leads from true givens to a false end. Decide whether a rule that has a bad row can still lead from true givens to a true end in some argument, and say what that shows about checking a rule by examples.</div>
+  <div class="chq"><span class="chid">1·logic3.10.4</span><span class="tagq">edge</span>A promise has no row that keeps it. Say what a line holding that promise may become by the rules of this rung, and why that makes the promise useless rather than powerful.</div>
+  <div class="chq"><span class="chid">1·logic3.10.5</span><span class="tagq">open</span>The balance test says when a joining word’s rules give back no more than they ask for. Say what further test would make sure the take-out rule gives back everything the put-in rule asked for, and whether the two tests together are enough for every joining word anyone could invent.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r01logic2.html">← 1·logic2 · how many ways can reasoning be laid out on paper?</a><a href="r01logic4.html">1·logic4 · does this sentence say anything at all? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="5a9f59">A two-horned argument is a <b>dilemma</b>: the first form is the <b>constructive dilemma</b> and the mirror the <b>destructive dilemma</b>. The not-both rule is <b>modus ponendo tollens</b>, and keep-the-condition is the rule of <b>absorption</b>, not to be confused with 1f3’s absorb rewrite, which shares the name. The counterfeits are <b>denying the antecedent</b> and <b>affirming a disjunct</b>; the safe rules they imitate are <b>modus tollens</b> and the <b>disjunctive syllogism</b>. A same-shape answer is a <b>refutation by logical analogy</b>, and an argument that would prove absurd things <b>proves too much</b>. The bakery is the <b>barbershop paradox</b>, the suit over the fee is the <b>paradox of the court</b>, and the magpie is the <b>crocodile dilemma</b>. The note is <b>Curry’s paradox</b>. The greedy join is <b>tonk</b>, and the balance between put-in and take-out rules is <b>harmony</b>; the rules themselves are <b>introduction</b> and <b>elimination rules</b>, and the further test of the open question is called <b>stability</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="dd4197">Lewis Carroll published the barbershop puzzle as “A Logical Paradox” in <i>Mind</i> in 1894, with three barbers named Allen, Brown and Carr. The paradox of the court is told of Protagoras and his pupil Euathlus by Aulus Gellius in the second century, and the crocodile dilemma, with a child in place of the ring, is told in ancient Greek sources. Haskell Curry set out his paradox in 1942. Arthur Prior brought in tonk in “The Runabout Inference-Ticket” (1960), Nuel Belnap answered in 1962, and Michael Dummett named harmony and stability in <i>The Logical Basis of Metaphysics</i> (1991). Gerhard Gentzen remarked in 1934 that a word’s introduction rules act as its definition.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

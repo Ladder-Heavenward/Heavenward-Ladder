@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·logic3 · How Do You Make Sure Nothing Is Left Out?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04logic2.html">← 4·logic2 when does one more step prove everything?</a><a href="r04math.html">next: 4·math can you always leave your opponent a losing pile? →</a></p>
+  <div class="tags"><span class="tag logic">4·logic3 · logic</span></div>
+  <h1>How Do You Make Sure Nothing Is Left Out?</h1>
+  <p data-pid="4231c5">How do you make sure nothing is left out? A mechanic finding why a car will not start, a shopkeeper weighing up a new shop, a manager trying to move a stubborn habit, a designer hunting for a better product, a programmer hunting a fault: each fears the one thing never looked at. Each answers the fear the same way. Split the question, or the design, into classes that do not overlap and leave nothing out, as 2i17’s partition does, then score or walk through each class in turn. This page splits a question on a statement and its denial, crosses either-ors into a grid of headings, asks yes-or-no questions in a fixed order, adds up forces for and against a change, runs a fixed list of prompts over a design, and walks through a recipe one line at a time.</p>
+  <p class="gesture" data-pid="3b2aaf">Before looking for an answer, lay out every place the answer could be. Split on a statement and its denial, where you can, so the split checks itself; where you cannot, check that every case lands in exactly one class. Then visit the classes one by one, and write something in each, even if it is “nothing here”.</p>
+</header>
+
+<section class="class step" data-step="4logic31">
+  <h2 class="sthead"><span class="stno">4logic31</span>Split on a Statement and Its Denial</h2>
+  <p data-pid="a46e00">Terry’s car will not start. Rather than guess, she splits the question. Either the engine turns over when she turns the key, or it does not: a statement and its denial, so exactly one is so (1c11), and no fault is left out.</p>
+  <p data-pid="f96cf5">Each branch splits again the same way. If the engine does not turn over: are the lights bright, or dim? If it turns over: is fuel reaching the engine, or not? If fuel reaches it: is there a spark, or not?</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s split tree">
+\text{turns over? no: lights dim?} @@ yes: the battery
+\qquad \text{lights bright} @@ the starter or its wiring
+\text{turns over? yes: fuel arrives?} @@ no: the fuel line
+\qquad \text{fuel arrives: a spark?} @@ no: the spark
+\qquad\quad \text{fuel and a spark} @@ the timing or the air
+  </pre>
+  <p data-pid="224ad2">From here on, on this page, a <i>split tree</i> is a question split into branches, each branch split again, so that the branches under every split do not overlap and leave nothing out. Its leaves are a partition (2i17) of every way the car can fail. Split-tree technique: <b>split a question into branches that do not overlap and leave nothing out, and split each branch the same way; a split on a statement and its denial passes that check by itself, and any other split must be checked by asking whether every case lands in exactly one branch.</b></p>
+  <p data-pid="3a2211">A split like “the battery, the starter or the fuel” sounds complete and is not. It leaves out the spark, and a flat battery and a worn starter can both be so. 4e8 asked the same of any proof by cases: the or must be one you have, covering everything.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·logic3.1.1</span><span class="ph understand">understand</span>What makes a split of a question into branches leave nothing out and not overlap, and why does a split on a statement and its denial pass that check at once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4logic32">
+  <h2 class="sthead"><span class="stno">4logic32</span>A Grid of Headings</h2>
+  <p data-pid="1eb4d5">Claire plans to open a bike repair shop. Before she signs a lease she fills a grid. Across the top: what helps her and what hurts her. Down the side: what is inside the shop, which she controls, and what is outside it, which she does not. Two either-ors, crossed, make four cells (4k6), and every factor she can think of lands in exactly one.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>helps</th><th>hurts</th></tr>
+    <tr><th>inside</th><td>she has trained on electric bike motors</td><td>one pair of hands</td></tr>
+    <tr><th>outside</th><td>more people ride to work</td><td>a chain store nearby</td></tr>
+  </table></div>
+  <p data-pid="cb847e">The outside row she fills from a second set of headings: rules (a permit for a shop front), money (what people can spend), habits (more cycling) and machines (electric bikes need new tools). And to guess what the chain store will do next, she fills four headings about it: what drives it, what it does now, what it believes about the trade, and what it is able to do.</p>
+  <p data-pid="1284a8">Grid technique: <b>a fixed grid of headings gives every factor a cell, so an empty cell is a question not yet asked, not a sign that nothing belongs there; a grid made by crossing either-ors leaves nothing out by its build, while a plain list of headings is only as complete as the list.</b> The list of four outside headings was later grown by adding the law and the natural surroundings, because factors kept turning up that fit none of the four.</p>
+<div class="eqline c6" data-tex="2 \cdot 2 = 4 \text{ cells, each case in one}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·logic3.2.1</span><span class="ph understand">understand</span>Why does a grid made by crossing either-ors leave nothing out, and why is a plain list of headings weaker?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4logic33">
+  <h2 class="sthead"><span class="stno">4logic33</span>Questions in a Fixed Order</h2>
+  <p data-pid="cb971c">Claire wonders whether to build the shop around her skill with electric motors. She asks four yes-or-no questions, in order, and stops at the first no. Is it worth something to customers? Do few rivals have it? Is it hard to copy? Is the shop set up to use it?</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the first no falls">
+\text{not worth anything} @@ a cost, not a strength
+\text{worth something, not rare} @@ level with rivals
+\text{rare, easy to copy} @@ ahead, for a while
+\text{hard to copy, not set up} @@ ahead on paper only
+\htmlClass{new}{\text{all four yes}} @@ ahead, and lasting
+  </pre>
+  <p data-pid="a365d3">Four questions have 16 rows of answers (1e6, 4g4), but asked in order they give only five verdicts. Each verdict is a class of rows: those whose first no falls in the same place, or that have none. The five classes are a partition of the sixteen rows.</p>
+<div class="eqline c6" data-tex="2^4 = 16 \text{ rows},\ \ 4 + 1 = 5 \text{ verdicts}"></div>
+  <p data-pid="802f5e">Ordered-questions technique: <b>ask yes-or-no questions in a fixed order and stop at the first no; the verdict depends only on where the first no falls, so n questions give n + 1 verdicts, and together they cover every row of answers.</b> The order carries the judgment: a skill nobody values is of no use, however rare.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·logic3.3.1</span><span class="ph understand">understand</span>Why do yes-or-no questions asked in a fixed order, stopping at the first no, give one more verdict than there are questions, and what do the verdicts cover?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4logic34">
+  <h2 class="sthead"><span class="stno">4logic34</span>Forces For and Against</h2>
+  <p data-pid="623a3d">Sarah runs a print workshop and wants to swap paper order slips for a shared list on a tablet. She draws a line down a page, writes the forces pushing for the change on the left and those pushing against it on the right, and scores each from 1, weak, to 5, strong.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>for</th><th>score</th><th>against</th><th>score</th></tr>
+    <tr><th>fewer lost orders</th><td>4</td><th>staff unused to tablets</th><td>4</td></tr>
+    <tr><th>quicker prices for customers</th><td>3</td><th>the cost of the tablets</th><td>3</td></tr>
+    <tr><th>customers ask for it</th><td>2</td><th>the old habit</th><td>3</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: the two totals">
+4 + 3 + 2 = 9 @@ for
+4 + 3 + 3 = 10 @@ against
+9 \lt 10 @@ as things stand, the change stalls
+\htmlClass{new}{4 \to 1:\ \ 1 + 3 + 3 = 7 \lt 9} @@ after an afternoon of training
+  </pre>
+  <p data-pid="fc4ad2">Tally technique: <b>list every force for a change and every force against it, score each, add each side, and compare the totals; to move a change that stalls, look first for the strongest force against that can be weakened, since pushing harder on the side for often makes the side against push harder too.</b></p>
+  <p data-pid="c100df">The scores are judgments, not measurements, and adding them does not make them truer. What the tally does is set each one out, so two people who disagree can see which score they disagree about. And the two lists need a split tree’s check: a force left off the page still pushes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·logic3.4.1</span><span class="ph understand">understand</span>How does a tally of forces for and against a change show whether it will move, and why is weakening a force against often the better first step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4logic35">
+  <h2 class="sthead"><span class="stno">4logic35</span>A Fixed List of Prompts</h2>
+  <p data-pid="5608b9">Randy wants a better lead for walking Gomez and Finn. Instead of waiting for an idea, he runs a list of seven prompts over the old lead, and writes at least one new design for each.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>prompt</th><th>Randy’s new design</th></tr>
+    <tr><th>swap a part</th><td>a strap of webbing that shines in headlights</td></tr>
+    <tr><th>join two things</th><td>a lead with a bag holder in the handle</td></tr>
+    <tr><th>borrow from elsewhere</th><td>a climber’s clip that cannot open by itself</td></tr>
+    <tr><th>change size or shape</th><td>one handle that splits into two leads</td></tr>
+    <tr><th>use it for something else</th><td>a loop to tie a dog up outside a café</td></tr>
+    <tr><th>take something away</th><td>no handle: a belt round the walker’s waist</td></tr>
+    <tr><th>turn it around</th><td>the walker’s end slides, so a pull is spread</td></tr>
+  </table></div>
+  <p data-pid="d4454d">Prompt technique: <b>run a fixed list of prompts over a design, one at a time, and write at least one variant for each; the list does not find the best idea, it makes sure no kind of change is skipped.</b> Unlike a split tree, the prompts overlap, and one design may answer two of them. That does no harm, since the aim is to miss nothing, not to file each idea once.</p>
+  <p data-pid="5a9283">A second list is a grid. Across: before the walk, during it, after it. Down: a part of the lead, the lead, and what is around it, the dogs, the walker and the street. Three by three makes nine windows (4k6), and each window is a prompt.</p>
+<div class="eqline c6" data-tex="3 \cdot 3 = 9 \text{ windows}"></div>
+  <p data-pid="dd1dfe">Randy fills the window for what is around the lead before the walk: a hook by the door, where the lead hangs tangled. The new design is a lead that winds itself up on its own hook.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·logic3.5.1</span><span class="ph understand">understand</span>What does a fixed list of prompts guarantee about the designs it produces, and why does it do no harm that the prompts overlap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4logic36">
+  <h2 class="sthead"><span class="stno">4logic36</span>Explain Each Line Aloud</h2>
+  <p data-pid="f32ded">Joy wrote a recipe for her computer to count the even numbers in a list (4j8). It always gives one too many. She explains it aloud, a line at a time, to Serena the cat, who knows nothing about recipes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s recipe, as she says it">
+\text{let count be } 1 @@ “count starts at 1, because…”
+\text{for each number in the list:} @@ “look at each number once”
+\quad \text{if its remainder by 2 is 0, add 1} @@ “an even one: count it”
+\text{hand back count} @@ “the even numbers seen”
+  </pre>
+  <p data-pid="e9f527">Saying the first line aloud makes Joy say why it is right, and she cannot. Before any number is looked at, no even number has been counted, so count must start at 0. Serena found the fault without a sound.</p>
+  <p data-pid="c99620">Line-by-line technique: <b>to find a fault in a recipe, walk through it one line at a time and say aloud what each line does and why it is right, to a listener who knows nothing; the line whose reason you cannot say is the place to look.</b></p>
+  <p data-pid="5f4c38">It is 4a9’s column, every line with its reason beside it, asked of a recipe. And it checks 4l3’s invariant: “count is the number of even numbers seen so far” must hold at the start, and with count at 1 it is false before the first number is read.</p>
+<div class="eqline c6" data-tex="\text{start: count} = 0 = \text{evens seen so far}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·logic3.6.1</span><span class="ph understand">understand</span>Why does explaining a recipe line by line to a listener who knows nothing help find its fault, and what must each line be given?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4logic37">
+  <h2 class="sthead"><span class="stno">4logic37</span>Moves to Watch Out For</h2>
+  <p data-pid="97c184">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{battery, starter or fuel: that is all}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the split leaves out the spark, and two of its branches can both be so (4logic31)
+\text{an empty cell: nothing belongs there}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an empty cell is a question not yet asked (4logic32)
+\text{rare, so build the shop on it}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; worth is asked first; a rare skill nobody values is no use (4logic33)
+\text{the change stalls, so push harder}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it may work, but the side against often pushes back; weaken its strongest force first (4logic34)
+\text{file each idea under one prompt}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the prompts overlap by design; the aim is to miss nothing (4logic35)
+\text{line one is obvious: skip it}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every line needs its reason said aloud, the first included (4logic36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·logic3.7.1</span><span class="ph understand">understand</span>Which move above trusts a split of a question that overlaps and leaves something out, and how is such a split checked?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·logic3.8.1</span><span class="tagq">do</span>Build a split tree for why a light in a house will not come on, splitting only on statements and their denials, and say at each leaf what test would settle it.</div>
+  <div class="chq"><span class="chid">4·logic3.8.2</span><span class="tagq">make</span>Make a grid of headings for a decision of your own by crossing two either-ors, and put at least one factor in every cell.</div>
+  <div class="chq"><span class="chid">4·logic3.8.3</span><span class="tagq">converse</span>A split on a statement and its denial always leaves nothing out and does not overlap. Decide whether every partition of a finite set of cases can be built by repeating such splits, and give a reason.</div>
+  <div class="chq"><span class="chid">4·logic3.8.4</span><span class="tagq">edge</span>Say what a tally of forces shows when the two sides come out level, and what you would do next.</div>
+  <div class="chq"><span class="chid">4·logic3.8.5</span><span class="tagq">open</span>Lists of prompts for new ideas are judged by whether people who use them come up with more or better ideas. Say how you would test whether such a list helps, and what makes a fair test hard to run.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04logic2.html">← 4·logic2 · when does one more step prove everything?</a><a href="r04math.html">4·math · can you always leave your opponent a losing pile? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="10aa4c">A split tree is an <b>issue tree</b> or <b>logic tree</b>, and its check, no overlap and nothing left out, is called <b>MECE</b>: mutually exclusive, collectively exhaustive. The grid of inside and outside against helps and hurts is a <b>SWOT analysis</b> (strengths, weaknesses, opportunities, threats). The four outside headings are a <b>PEST analysis</b> (political, economic, social, technological), grown to <b>PESTLE</b> with legal and environmental; the four headings about a rival are <b>Porter’s four corners model</b> (drivers, current strategy, management assumptions, capabilities). The four questions in order are the <b>VRIO framework</b>: valuable, rare, inimitable, organized. The tally is a <b>force-field analysis</b>, with driving forces and restraining forces. The seven prompts are <b>SCAMPER</b> (substitute, combine, adapt, modify, put to another use, eliminate, reverse), one of many <b>creativity techniques</b>, among them <b>Synectics</b>, which prompts by likeness to other things; the nine windows are the <b>system operator</b> of TRIZ. Explaining a program aloud is <b>rubber duck debugging</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="746eb9">Barbara Minto set out the MECE rule at the consulting firm McKinsey in the 1960s. Francis Aguilar described the outside headings in <i>Scanning the Business Environment</i> (1967). SWOT is usually traced to Albert Humphrey and colleagues at the Stanford Research Institute in the 1960s, though its origin is disputed. Jay Barney set out the resource view behind VRIO in 1991, and the four corners come from Michael Porter’s <i>Competitive Strategy</i> (1980). Kurt Lewin described force fields in the 1940s and advised weakening the forces against a change rather than adding force for it. Alex Osborn published a checklist of idea prompts in <i>Applied Imagination</i> (1953), and Bob Eberle arranged it as SCAMPER in 1971. William Gordon and George Prince developed Synectics in the 1950s, and Genrich Altshuller the nine windows within TRIZ. Andrew Hunt and David Thomas told the story of the rubber duck in <i>The Pragmatic Programmer</i> (1999).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

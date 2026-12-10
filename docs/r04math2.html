@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·math2 · How Can One Call Save All the Prisoners but One?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04math11.html">← 4·math11 which doors are left open?</a><a href="r04math3.html">next: 4·math3 how do you get the wolf, the goat and the cabbage across? →</a></p>
+  <div class="tags"><span class="tag math">4·math2 · mathematics</span></div>
+  <h1>How Can One Call Save All the Prisoners but One?</h1>
+  <p data-pid="e1fa5c">How can one call save all the prisoners but one? A line of people wear hats, black or white. Each sees the hats ahead and not her own. One at a time, from the back, each must say a colour, and the room hears every word. Agree one thing in advance, the meaning of the first word, and every word after it is right. This page builds on 4j8’s even and odd and 4l3’s kept statement. A shared agreement, a parity or a single counting signal, lets one announcement tell everyone else their own unknown: hats in a line, three hats and a guess, a bulb that counts visitors, one coin flipped to name a square, and a table that learns whether one of them paid, and not who.</p>
+  <p class="gesture" data-pid="0476c8">Ask what each player can see and what they must find. Agree, before play, one fact about the whole that a single word or a single flip can carry: whether a count is even or odd, or how many have signalled so far. Then each player takes away what she can see from that whole fact, and what is left is her own unknown.</p>
+</header>
+
+<section class="class step" data-step="4math21">
+  <h2 class="sthead"><span class="stno">4math21</span>One Call of Even or Odd Saves the Line</h2>
+  <p data-pid="8a8c6b">Mike, Joy, Evita, Sarah and Claire stand in a line, Mike at the back, Claire at the front. Each wears a black or a white hat and sees only the hats ahead. Mike speaks first, then Joy, and so on forward. They agreed beforehand: Mike says “black” if he sees an odd count of black hats, and “white” if he sees an even count.</p>
+  <p data-pid="b679e9">Mike sees black hats on Joy, Sarah and Claire, three of them, odd, so he says “black”. Joy sees two black hats ahead, even. The call said odd, so the odd one out is her own: she says “black”. Evita adds the two she sees to the one she heard after the call, Joy’s, and gets three, odd, which matches the call, so her own is white.</p>
+  <pre class="lines" data-k="ember" data-label="this page: each one compares with the call">
+\text{call: odd} @@ Mike sees three blacks
+\text{Joy: } 2 \text{ seen, even} \to \text{black} @@ even does not match odd
+\text{Evita: } 2 + 1 = 3,\ \text{odd} \to \text{white} @@ matches the call
+\text{Sarah: } 1 + 1 = 2,\ \text{even} \to \text{black} @@ Claire seen; Joy heard
+\htmlClass{new}{\text{Claire: } 0 + 2 = 2 \to \text{black}} @@ Joy and Sarah heard
+  </pre>
+  <p data-pid="68d14a">Parity-call technique: <b>the back player calls whether the count of one colour he sees is even or odd; each later player counts that colour among the hats she sees and the hats called after the first call, and her own hat is that colour exactly when her count’s parity differs from the call.</b> It holds by 4h12’s strong induction along the line: if everyone before her was right, then the hats she sees and hears are exactly the hats the back player saw, all but her own. Adding her own one or not turns even to odd, by 4j8’s even-or-odd technique.</p>
+  <p data-pid="4f34ad">Only the back player is at risk, and his hat is right or wrong by luck. With more than two colours the call names a remainder of the count by the number of colours (4j7) in place of even or odd; rung 43’s clock arithmetic carries that version.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math2.1.1</span><span class="ph understand">understand</span>Why does a single call of even or odd let every player after the first work out her own hat, and why can no agreement save the first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math22">
+  <h2 class="sthead"><span class="stno">4math22</span>A Bulb Counts the Visitors</h2>
+  <p data-pid="725b4b">A hundred people are held apart. Each day one of them, chosen in any order, is taken to a room with a single bulb, which starts off. Each will be taken there again and again, with no end. Anyone may say, at any visit, “all of us have now been here”. Said too early, all lose; said truly, all go free. They may meet once beforehand to plan.</p>
+  <p data-pid="a3297a">They choose Randy as the counter. Each of the others, the first time she finds the bulb off, switches it on, and never touches it again. Randy, whenever he finds it on, switches it off and adds one to his count. When his count reaches ninety-nine, he speaks.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what each one does in the room">
+\text{others: off, and never switched} \to \text{on} @@ once each, at most
+\text{others: anything else} \to \text{leave it} @@ 
+\text{Randy: on} \to \text{off; count} + 1 @@ 
+\htmlClass{new}{\text{Randy: count} = 99 \to \text{speak}} @@ every other has switched
+  </pre>
+  <p data-pid="d2125a">Counting-signal technique: <b>when only one bit can be passed, make one player the only one who clears it and let every other player set it once only; the clearer’s count is then exactly the number of different players who have been.</b> The kept statement (4l3) is this: Randy’s count, plus one if the bulb is on, equals the number of others who have switched it on. Each visit keeps it. So when the count reaches ninety-nine, ninety-nine different people have switched it on, and with Randy that is everyone.</p>
+  <p data-pid="bc6970">The plan always ends, since every other person keeps coming back and finds the bulb off at some visit after Randy has cleared it. The wait is long, because the single bit travels only through Randy.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math2.2.1</span><span class="ph understand">understand</span>How can one shared bit, set by many and cleared by one, count how many different players have taken a turn, and what statement does every visit keep?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math23">
+  <h2 class="sthead"><span class="stno">4math23</span>Guess Only When the Others Match</h2>
+  <p data-pid="b84b6b">Jean, Terry and Mike play a game on a stage. A coin toss gives each a red or a blue hat. Each sees the other two hats, not her own. At the same moment, each writes a colour or writes “pass”. The team wins if at least one writes a colour and nobody writes a wrong one.</p>
+  <p data-pid="8f7086">One plan: one player guesses at random and the others pass. That wins half the time. A better plan: if the two hats you see are the same colour, write the other colour; if they differ, pass. There are 2 · 2 · 2 = 8 ways the hats can fall, by 4k9’s counted functions, all equally likely.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>hats of the three</th><th>who writes</th><th>result</th></tr>
+    <tr><th>red red red</th><td>all three write blue</td><td>lose</td></tr>
+    <tr><th>blue blue blue</th><td>all three write red</td><td>lose</td></tr>
+    <tr><th>two of one colour, one of the other</th><td>only the odd one out, right</td><td>win</td></tr>
+  </table></div>
+  <p data-pid="be0c64">The six mixed ways each give one right answer; the two same-colour ways each give three wrong answers. So the team wins in 6 of 8 cases, which is 3 of 4 (4stat4).</p>
+  <p data-pid="e25fa3">Pile-the-wrong technique: <b>each single guess is right only as often as it is wrong, so a team cannot change how many right and wrong guesses there are in all; it can arrange that the wrong guesses fall together in a few cases and the right ones spread one to a case.</b> Here six right guesses and six wrong guesses are spread over the cases unevenly on purpose. For larger teams the same plan is built from a code that catches errors; 44·comp carries it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math2.3.1</span><span class="ph understand">understand</span>How can a team whose single guesses are each right only as often as they are wrong still win most of the time, and what does a good plan do with the wrong guesses?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math24">
+  <h2 class="sthead"><span class="stno">4math24</span>One Flip Names a Square</h2>
+  <p data-pid="c14649">Joy and Evita play against a host. A row of eight coins lies on a table, each showing heads or tails as they fell. The host points at one coin and shows Joy only. Joy must turn over exactly one coin, any one, and leave. Evita comes in, looks at the row, and must name the coin the host pointed at.</p>
+  <p data-pid="9b7bbe">They number the places 0 to 7 and write each in twos with three bits (4i14). From here on, on this page, the <i>parity row</i> of some numbers in twos is the row whose bit in each place is 1 when an odd count of them have a 1 there, and 0 when an even count do. In each place it is 4comp4’s ⊕, done down the column; 4·math calls the same row a heap sum. Evita reads the parity row of the places showing heads, and names that place.</p>
+  <pre class="lines" data-k="ember" data-label="this page: heads at 1, 4, 6; the host points at 5">
+001,\ 100,\ 110 \to 011 @@ parity row of the heads now
+\text{wanted: } 101 @@ place 5 in twos
+011 \text{ and } 101 \text{ differ at } 110 @@ turn coin 6
+\htmlClass{new}{001,\ 100 \to 101 = 5} @@ heads at 1, 4: Evita says 5
+  </pre>
+  <p data-pid="65c948">Turning the coin at place c, heads to tails or tails to heads, changes by one the count in exactly the columns where c has a 1, so it changes the parity row in exactly those columns. Flip-to-name technique: <b>when the places are all the rows of some count of bits, one turned coin can set the parity row of the heads to any row you like: turn the coin whose place has a 1 exactly where the row now and the row wanted differ.</b></p>
+  <p data-pid="71bc08">If the row already names the right place, Joy turns coin 0, whose place has no 1 at all. A board of sixty-four squares works the same way with six bits, since 64 is 2⁶ (4g4). The idea of a check bit for every column returns in 44·comp as a code that finds a single wrong bit.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math2.4.1</span><span class="ph understand">understand</span>How does turning one coin change the parity row of the places showing heads, and why can one turn always make it name any chosen place?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math25">
+  <h2 class="sthead"><span class="stno">4math25</span>Who Paid, Without Saying Who</h2>
+  <p data-pid="222f96">Sarah, Claire and Randy finish dinner, and the waiter says the bill is paid. Either one of them paid, quietly, or their friend Mike paid in advance. They want to learn which, without the payer, if it is one of them, being found out. Each pair tosses a coin behind a menu, seen only by those two. So each diner sees two coins. Each says “same” or “different” about her two coins, except that the one who paid, if any, says the opposite.</p>
+  <p data-pid="d92c13">Write 1 for “different” and 0 for “same”. Each diner’s word is 1 when her two coins show an odd count of heads, flipped if she paid. Every coin is seen by exactly two diners, so in all six readings each head is counted twice, an even count. A sum is odd exactly when an odd count of its terms are odd (4j8), so with no word flipped the count of 1s among the three words is even, like the six readings.</p>
+  <pre class="lines" data-k="ember" data-label="this page: count the 1s among the words">
+\text{nobody paid: even count of } 1\text{s} @@ each head read twice
+\text{one paid: one word flipped} \to \text{odd} @@ odd and even swap (4j8)
+\htmlClass{new}{\text{odd means a diner paid}} @@ but not which one
+  </pre>
+  <p data-pid="a40bac">Shared-coins technique: <b>if every pair shares a secret coin and each player announces the parity of the coins she sees, flipped when she has the thing to report, then the parity of all the announcements tells whether some player has it and gives no sign of which.</b> To an outsider, or to the other two, each single word looks like a fair toss.</p>
+  <p data-pid="2af3ed">The same parity settles a toss between two people far apart. Claire writes a bit and seals it with Mike; Randy then says a bit aloud; Mike opens the note, and heads means the two bits are the same. Neither can steer it, since Claire chose before hearing and Randy could not see. Sealing a note over a telephone line, comparing two amounts without telling them, and dealing cards fairly at a distance need locks made from numbers, which rung 7’s cryptography carries.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math2.5.1</span><span class="ph understand">understand</span>How can shared coins and announced parities tell a group whether one of them did something without revealing which one did it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math26">
+  <h2 class="sthead"><span class="stno">4math26</span>Moves to Watch Out For</h2>
+  <p data-pid="671b12">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the back player names his own hat}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; he sees every hat but his own, and nothing tells him that one; his word carries the others’ parity (4math21)
+\text{later players count the first call as a hat}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the first call is a parity, not a hat; count only the hats seen and the hats called after it (4math21)
+\text{every visitor clears the bulb}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; then nobody’s count means anything; only one player may clear it (4math22)
+\text{guess whenever the hats differ}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; that spreads the wrong guesses into the mixed cases; guess only when the two hats seen match (4math23)
+\text{turn the coin at the wanted place}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; that changes the parity row by that place, not to it; turn the place where the rows differ (4math24)
+\text{the payer says nothing}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a missing word shows who paid; the payer must speak like the others and flip her word (4math25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math2.6.1</span><span class="ph understand">understand</span>Which move above confuses changing the parity row by a place with setting it to that place, and which coin should be turned instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·math2.7.1</span><span class="tagq">do</span>Choose a line of hats of your own, in two colours, and play the parity call through from the back, writing down at each player what she sees, what she has heard and what she says.</div>
+  <div class="chq"><span class="chid">4·math2.7.2</span><span class="tagq">make</span>Make a version of the line puzzle with more colours, where the first call names a remainder of a count, and show how each later player finds her own colour.</div>
+  <div class="chq"><span class="chid">4·math2.7.3</span><span class="tagq">converse</span>One flipped coin can name any place when the count of places is a power of two. Decide whether some count of places that is not a power of two also allows a plan, and give a reason.</div>
+  <div class="chq"><span class="chid">4·math2.7.4</span><span class="tagq">edge</span>Say what the bulb plan does if the bulb might start on instead of off, and change the plan so the counter is never wrong.</div>
+  <div class="chq"><span class="chid">4·math2.7.5</span><span class="tagq">open</span>For teams whose size is one less than a power of two, the best plan for the hat game with a guess or a pass is known. Say what makes other team sizes harder, and what you would try first for a small one.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04math11.html">← 4·math11 · which doors are left open?</a><a href="r04math3.html">4·math3 · how do you get the wolf, the goat and the cabbage across? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="95ef27">The line puzzle is the <b>prisoners and hats puzzle</b>, and the parity call is its <b>parity strategy</b>. The three-hat game is the <b>hat puzzle</b> known as <b>Ebert’s hat problem</b>, and the large-team plan uses a <b>Hamming code</b>, a <b>perfect code</b>. The bulb puzzle is <b>100 prisoners and a light bulb</b>, and Randy’s part is the <b>counter strategy</b>. The coin puzzle is the <b>chessboard puzzle</b>, sometimes called <b>the devil’s chessboard</b>; the parity row is the <b>bitwise exclusive or</b> (<b>XOR</b>) or <b>nim-sum</b>. The dinner is the <b>dining cryptographers problem</b>, and its plan is a <b>DC-net</b>. The sealed toss is <b>coin flipping by telephone</b> using a <b>commitment scheme</b>; comparing amounts without telling them is <b>Yao’s millionaires’ problem</b>, an example of <b>secure multi-party computation</b>; dealing cards at a distance is <b>mental poker</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="6834ad">Todd Ebert set the three-hat game in his doctoral thesis at the University of California, Santa Barbara, in 1998, and Sara Robinson wrote it up in the <i>New York Times</i> in 2001. Richard Hamming published his codes in 1950. Charles Bouton named and used the nim-sum in 1901. The first source of the line puzzle, the bulb puzzle and the chessboard puzzle is not settled; all three spread among puzzle lovers late in the twentieth century and early in the twenty-first. David Chaum gave the dining cryptographers in the <i>Journal of Cryptology</i> in 1988. Andrew Yao posed the millionaires in 1982. Adi Shamir, Ron Rivest and Leonard Adleman wrote on mental poker in 1979, published in 1981, and Manuel Blum gave coin flipping by telephone in 1981.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

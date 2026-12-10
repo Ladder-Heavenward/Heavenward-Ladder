@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6·econ4 · Who Wins When Every Pair Is Compared?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r06econ3.html">← 6·econ3 how do you cut a cake so nobody envies anyone?</a><a href="r06econ5.html">next: 6·econ5 how can a committee mirror its voters? →</a></p>
+  <div class="tags"><span class="tag econ">6·econ4 · economics</span></div>
+  <h1>Who Wins When Every Pair Is Compared?</h1>
+  <p data-pid="af900b">Who wins when every pair is compared? 6econ found that the majority between two can go round, and that points for places let a losing option decide. A club still has to choose. This page builds the table of every pair and breaks a circle five ways: by counting wins, by the smallest worst defeat, by locking in the biggest wins, by the strongest chains of wins, and by counting agreements and swaps. It cuts down to the top group first, counts grade ballots, tick ballots and middle grades, tests rules against named criteria, lets members bank votes and pass them on, shares time by ticks, prices what ranks alone cannot see, rotates the printed order, and marks three ballots so a member can check her vote was counted.</p>
+  <p class="gesture" data-pid="56ff65">Lay out what the ballots say before choosing any rule: the pair table for ranks, the sums and medians for grades. Then say how the rule breaks a circle, and test it: build the smallest set of ballots that could break a criterion, and count. Every rule gives something up, and a small example shows exactly what.</p>
+</header>
+
+<section class="class step" data-step="6econ41">
+  <h2 class="sthead"><span class="stno">6econ41</span>The Table of Every Pair</h2>
+  <p data-pid="030356">The rowing club’s twenty members choose a summer trip: the aquarium, the beach, the castle or the dunes, A, B, C and D. Each ranks all four, in 6econ1’s sense. Eight rank A ≻ B ≻ C ≻ D, seven rank B ≻ C ≻ A ≻ D, and five rank C ≻ A ≻ B ≻ D.</p>
+  <p data-pid="e4bf91">From here on, the <i>pair table</i> lists, for every two options, how many members rank each above the other: 6econ2’s majority between two, done for every pair at once. An option is a <i>beats-all option</i> when it wins every one of its pairs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pair table">
+A \text{ over } B:\ 8 + 5 = 13 \text{ to } 7 @@ A wins
+B \text{ over } C:\ 8 + 7 = 15 \text{ to } 5 @@ B wins
+C \text{ over } A:\ 7 + 5 = 12 \text{ to } 8 @@ C wins
+\htmlClass{new}{D \text{ loses every pair, } 20 \text{ to } 0} @@ last on every ballot
+  </pre>
+  <p data-pid="660f94">A beats B, B beats C and C beats A: 6econ3’s circle, so there is no beats-all option. The plainest rule counts each option’s wins. A, B and C each have two and D none: a three-way tie.</p>
+  <p data-pid="94c06d">Win-count technique: <b>build the pair table, give each option one point for every pair it wins, and choose the most points; a beats-all option always wins, but when the majority goes round the count often ties.</b> Every rule on footings 1 to 6 starts from the pair table and differs in how it breaks a circle.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·econ4.1.1</span><span class="ph understand">understand</span>What does the pair table record, and why does counting each option’s pair wins often end in a tie when the majority goes round?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6econ42">
+  <h2 class="sthead"><span class="stno">6econ42</span>The Smallest Worst Defeat</h2>
+  <p data-pid="68dbb3">A rule that looks deeper asks, for each option, how badly it loses at worst. A loses only to C, by 12. B loses only to A, by 13. C loses only to B, by 15. D loses to everyone, by 20.</p>
+  <pre class="lines" data-k="ember" data-label="this page: worst defeats">
+A:\ 12 @@ C over A
+B:\ 13 @@ A over B
+C:\ 15 @@ B over C
+D:\ 20 @@ every option over D
+\htmlClass{new}{A \text{ is chosen}} @@ the smallest worst defeat
+  </pre>
+  <p data-pid="ff45fd">From here on, an option’s <i>worst defeat</i> is the largest number of members who rank some one other option above it. Worst-defeat technique: <b>choose the option whose worst defeat is smallest: the option that comes nearest to beating all.</b> A beats-all option’s worst defeat is under half the members, since it wins every pair, and every other option loses to it by more than half, so a beats-all option is always chosen.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·econ4.2.1</span><span class="ph understand">understand</span>What is an option’s worst defeat, and why does choosing the smallest worst defeat always pick a beats-all option when there is one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6econ43">
+  <h2 class="sthead"><span class="stno">6econ43</span>Lock In the Biggest Wins</h2>
+  <p data-pid="23f800">Another rule builds a whole ranking for the club. List every pair win from the biggest down. Lock each one into the club’s ranking in turn, unless it would close a circle with wins already locked; skip that one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: locking wins, biggest first">
+A, B, C \text{ over } D:\ 20 \text{ each} @@ locked
+B \text{ over } C:\ 15 @@ locked
+A \text{ over } B:\ 13 @@ locked
+C \text{ over } A:\ 12 @@ skipped: A over B over C is locked
+\htmlClass{new}{A \succ B \succ C \succ D} @@ A is chosen
+  </pre>
+  <p data-pid="f334d1">Lock-in technique: <b>sort the pair wins from biggest to smallest, lock each into the club’s ranking unless it closes a circle with those already locked, and choose the option on top; the locked wins always make a ranking.</b> The skipped win is the one that would have broken 2i12’s transitivity, and in each circle it is the weakest win that is given up.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·econ4.3.1</span><span class="ph understand">understand</span>In which order are pair wins locked in, and why is a win skipped?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6econ44">
+  <h2 class="sthead"><span class="stno">6econ44</span>Strongest Chains of Wins</h2>
+  <p data-pid="83bd77">A fourth rule lets wins run in chains. A beats B by 13 and B beats C by 15, so a chain runs from A to C through B, though A loses to C head to head. From here on, a <i>chain of wins</i> runs from one option to another through options each beating the next, and its <i>strength</i> is its weakest link, the smallest winning count along it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: strongest chains">
+A \to C:\ A \to B \to C,\ 13 @@ the weaker of 13 and 15
+C \to A:\ 12 @@ C beats A directly
+A \to B:\ 13;\quad B \to A:\ B \to C \to A,\ 12 @@ 
+B \to C:\ 15;\quad C \to B:\ C \to A \to B,\ 12 @@ 
+\htmlClass{new}{A \text{ beats both on strongest chains}} @@ A is chosen
+  </pre>
+  <p data-pid="516f7f">Strongest-chain technique: <b>for every two options, find the strongest chain of wins from each to the other, a chain being as strong as its weakest link; one option beats another when its strongest chain to it is the stronger, and the option that beats every other in this way is chosen.</b> Beating by strongest chains never goes round: it is transitive, so such an option, or a tie, always exists, though the proof takes more than this page.</p>
+  <p data-pid="83e24a">With three options in a circle, the worst-defeat, lock-in and strongest-chain rules always agree, as they do here; they part only with four or more in a circle. Searching all chains among many options is a question on graphs, and rung 42 carries it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·econ4.4.1</span><span class="ph understand">understand</span>How is the strength of a chain of wins measured, and how does the strongest-chain rule decide between two options?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6econ45">
+  <h2 class="sthead"><span class="stno">6econ45</span>Fewest Disagreements, Fewest Swaps</h2>
+  <p data-pid="0326a2">Two more rules count. The first scores every ranking the club might adopt: for each two options, count the members who order them the same way round as that ranking, and add. With D last on every ballot, only the order of A, B and C is open: 3 · 2 · 1 = 6 rankings (4k11).</p>
+  <pre class="lines" data-k="ember" data-label="this page: agreement scores">
+A \succ B \succ C:\ 13 + 8 + 15 = 36 @@ A over B, A over C, B over C
+B \succ C \succ A:\ 15 + 7 + 12 = 34 @@ 
+C \succ A \succ B:\ 12 + 5 + 13 = 30 @@ 
+\text{the other three: } 30,\ 26,\ 24 @@ 
+\htmlClass{new}{A \succ B \succ C \succ D} @@ the most agreement
+  </pre>
+  <p data-pid="81f9a8">The second asks how far each option is from being a beats-all option: the fewest swaps of two options side by side on the ballots that would make it win every pair. A loses to C by 8 to 12; swap C and A on three of the five C ≻ A ≻ B ballots, and A wins 11 to 9.</p>
+  <pre class="lines" data-k="ember" data-label="this page: swaps needed">
+A:\ 3 \text{ swaps} @@ 8 to 12 against C becomes 11 to 9
+B:\ 4 \text{ swaps} @@ 7 to 13 against A becomes 11 to 9
+C:\ 6 \text{ swaps} @@ 5 to 15 against B becomes 11 to 9
+\htmlClass{new}{A \text{ is chosen}} @@ nearest to beating all
+  </pre>
+  <p data-pid="483776">From here on, a ranking’s <i>agreement score</i> adds, over every pair, the members who order that pair as the ranking does. Agreement technique: <b>choose the ranking with the highest agreement score, and its top option.</b> Swap-count technique: <b>choose the option that needs the fewest swaps of neighbours on the ballots to become a beats-all option.</b> Both are easy to state and slow to work: the rankings to score grow as 4k11’s factorials.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·econ4.5.1</span><span class="ph understand">understand</span>What does a ranking’s agreement score add up, and how does the swap-count rule measure how near an option is to beating all?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6econ46">
+  <h2 class="sthead"><span class="stno">6econ46</span>The Top Group, Then a Second Rule</h2>
+  <p data-pid="e8ce80">D loses to everyone, and no rule should let it matter. From here on, the <i>top group</i> is the smallest set of options each of which beats every option outside it. Here it is A, B and C; a beats-all option is a top group of one. To find it, start with an option with the most pair wins and keep adding any option that beats one already in, until no option outside beats one inside. When some pairs tie, a stricter version keeps only what no outsider beats; with no ties the two are the same.</p>
+  <p data-pid="37c08c">Many rules first cut down to the top group, then finish with a second rule. The first finish below drops the option in the group with the fewest first places and finds the group again. The second uses 6econ5’s points for places, three, two, one and none, and drops every option below the mean of the points, then counts again. The third takes a beats-all option if there is one and otherwise the most points.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three finishes">
+\text{fewest firsts: drop } C\ (5) @@ then A beats B: A
+\text{points } 41,\ 42,\ 37,\ 0:\ \text{drop } D @@ below the mean of 30
+\text{again } 21,\ 22,\ 17:\ \text{drop } C @@ below the mean of 20; A beats B: A
+\htmlClass{new}{\text{no beats-all, so most points: } B} @@ the only finish choosing B
+  </pre>
+  <p data-pid="d548cf">Dropping only the lowest each time gives A too. The third finish chooses B because points for places reach outside the circle, where D’s last places count.</p>
+  <p data-pid="d45add">Top-group technique: <b>the top group is the smallest set of options each beating every option outside it; a rule that first cuts down to the top group always chooses a beats-all option when there is one, and its finish breaks the circle inside.</b> Whether the finish counts first places, points or pair wins decides which member of the circle wins.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·econ4.6.1</span><span class="ph understand">understand</span>What is the top group, and why does a rule that first cuts down to it always choose a beats-all option when there is one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6econ47">
+  <h2 class="sthead"><span class="stno">6econ47</span>Grades Instead of Ranks</h2>
+  <p data-pid="cd8c2d">The chess club chooses a club night: puzzles, blitz or a lecture, P, B and L. Five members each give each a grade from 0 to 5. From here on, a <i>grade ballot</i> gives every option a grade on a fixed scale, and a <i>tick ballot</i> ticks any number of options: a grade ballot with only 0 and 1.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>P</th><th>B</th><th>L</th></tr>
+    <tr><th>Sarah</th><td>1</td><td>3</td><td>5</td></tr>
+    <tr><th>Claire</th><td>0</td><td>3</td><td>5</td></tr>
+    <tr><th>Randy</th><td>5</td><td>3</td><td>2</td></tr>
+    <tr><th>Jean</th><td>4</td><td>3</td><td>2</td></tr>
+    <tr><th>Terry</th><td>2</td><td>3</td><td>2</td></tr>
+    <tr><th>sum</th><td>12</td><td>15</td><td>16</td></tr>
+  </table></div>
+  <p data-pid="0f6657">Adding the grades chooses L, with 16. If each member instead ticks the options she would grade 3 or more, B has five ticks and P and L two each, and ticks choose B. A third count adds the grades, then holds a run-off between the top two, each ballot backing whichever of the two it grades higher.</p>
+  <pre class="lines" data-k="ember" data-label="this page: grades, then a run-off">
+\text{sums: } P\ 12,\ B\ 15,\ L\ 16 @@ L and B go on
+B \text{ above } L \text{ on three ballots} @@ Randy, Jean and Terry
+\htmlClass{new}{B \text{ wins the run-off}} @@ the sum alone chose L
+  </pre>
+  <p data-pid="bfd84b">A fourth count, used to fill several places, gives each member a fixed number of points to spread as she likes, all on one option if she wishes. A group too small to win a place by ticks can pile its points on one option and win a place with it.</p>
+  <p data-pid="72d499">Grade technique: <b>a grade ballot is counted by adding each option’s grades, a tick ballot by counting ticks, and a grade-then-run-off count adds the grades and then backs, between the top two, whichever each ballot grades higher; the same feelings, counted these ways, can choose different options.</b> The run-off reads each grade ballot as a ranking of two, so grades decide who reaches it and ranks decide who wins.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·econ4.7.1</span><span class="ph understand">understand</span>How are grade ballots and tick ballots counted, and why can adding grades and a grade-then-run-off count choose differently?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6econ48">
+  <h2 class="sthead"><span class="stno">6econ48</span>The Middle Grade</h2>
+  <p data-pid="b8bd7d">One more count of footing 7’s ballots: give each option the median of its grades (5stat2), and choose the highest. Sort each option’s five grades and take the third.</p>
+  <pre class="lines" data-k="ember" data-label="this page: middle grades">
+P:\ 0, 1, 2, 4, 5 \to 2 @@ 
+B:\ 3, 3, 3, 3, 3 \to 3 @@ 
+L:\ 2, 2, 2, 5, 5 \to 2 @@ two fives do not lift it
+\htmlClass{new}{B \text{ is chosen}} @@ the highest middle grade
+  </pre>
+  <p data-pid="79a6a0">From here on, an option’s <i>middle grade</i> is the median of its grades. Middle-grade technique: <b>choose the option with the highest middle grade; a member whose grade is above the middle grade cannot raise it by grading higher, and one below cannot lower it by grading lower.</b> Sarah’s and Claire’s fives for L count no more than threes would: 5stat2’s median stays put when the high values grow. Ties between equal middle grades are broken by looking at the grades nearest the middle.</p>
+  <p data-pid="5a8ee7">6econ6 asked three things of a rule that turns rankings into a ranking. Grade ballots are not rankings, so 6econ6’s technique does not bind them: adding grades decides X against Y from X’s and Y’s grades alone, follows the members when all grade X above Y, and copies no one. The price is a shared scale: every member must mean the same by a 3, and a member who wants her ballot to count most grades only at the ends.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·econ4.8.1</span><span class="ph understand">understand</span>What is an option’s middle grade, and why can a member not move it by grading an option at the very top or bottom of the scale?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6econ49">
+  <h2 class="sthead"><span class="stno">6econ49</span>A Later Choice That Hurts</h2>
+  <p data-pid="7ab91f">The garden club ticks the plants it wants for a new bed: herbs or roses. Four members tick only herbs and three tick only roses. Two of the herb members like roses as a second choice and tick them too. Now roses have five ticks to the herbs’ four: by naming a later choice, those two beat their first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ticking a second choice">
+\text{herbs } 4,\ \text{roses } 3 @@ first choices only
+\text{two herb members tick roses too} @@ 
+\htmlClass{new}{\text{herbs } 4,\ \text{roses } 5} @@ their later choice won
+  </pre>
+  <p data-pid="b984f4">From here on, a rule is <i>later-safe</i> when naming a later choice can never hurt a member’s earlier one, and <i>later-idle</i> when naming it can never help the earlier one. Counting ticks is not later-safe. The rule that drops the option with the fewest first places, again and again, is both: a member’s second choice is read only after her first is gone. No rule that always chooses a beats-all option is later-safe.</p>
+  <p data-pid="3e732b">From here on, a rule passes the <i>majority-last test</i> when an option that more than half rank last can never win, and the <i>majority-group test</i> when, if more than half rank every option of some group above every option outside it, the winner comes from that group. The choir picks a song, the march, the ballad or the waltz, by most first places, and fails both.</p>
+  <pre class="lines" data-k="ember" data-label="this page: most first places">
+4:\ \text{march} \succ \text{ballad} \succ \text{waltz} @@ 
+3:\ \text{ballad} \succ \text{waltz} \succ \text{march} @@ 
+2:\ \text{waltz} \succ \text{ballad} \succ \text{march} @@ 
+\htmlClass{new}{\text{the march wins with } 4 \text{ firsts}} @@ five of nine rank it last
+  </pre>
+  <p data-pid="00f206">Test technique: <b>to test a rule against a criterion, build the smallest set of ballots that could break it and count; one set that breaks it is enough (4e9), and only a reason covering every set shows it holds.</b> The five who rank the march last rank the ballad and the waltz above it, so one set of ballots breaks both majority tests at once.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·econ4.9.1</span><span class="ph understand">understand</span>What do the later-safe and later-idle tests ask of a rule, and how is a single set of ballots used to show a rule fails one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6econ410">
+  <h2 class="sthead"><span class="stno">6econ410</span>Squeezed Out, Spoiled, Counted in Halls</h2>
+  <p data-pid="fed2a2">The walking club chooses between the lake, the meadow and the ridge. Four rank lake ≻ meadow ≻ ridge, three rank ridge ≻ meadow ≻ lake, and two rank meadow ≻ lake ≻ ridge. The meadow beats the lake 5 to 4 and the ridge 6 to 3: a beats-all option. But the rule that drops the fewest first places drops the meadow first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the middle squeezed">
+\text{firsts: lake } 4,\ \text{ridge } 3,\ \text{meadow } 2 @@ 
+\text{drop the meadow} @@ fewest firsts
+\text{lake over ridge, } 6 \text{ to } 3 @@ the meadow’s two go to the lake
+\htmlClass{new}{\text{the lake wins}} @@ though the meadow beats it
+  </pre>
+  <p data-pid="7834e2">From here on, an option is <i>squeezed</i> when it is liked by most in the middle but first by few, and dropped first for it; and a <i>spoiler</i> is an option that cannot win but changes who does by being on the list, as C did in 6econ5. A rule passes the <i>top-group-only test</i> when adding or taking away an option outside the top group never changes the winner. The lock-in and strongest-chain rules pass it; points for places fail it, as 6econ5 showed.</p>
+  <p data-pid="4081a7">Two tests concern the count itself. A rule is <i>countable in halls</i> when each hall can send in a short tally and the tallies add up to the result: the pair table is, since tables add pair by pair, but dropping the fewest first places needs every whole ballot sent in. A rule is <i>decisive</i> as far as ties between options are rare: footing 1’s win count tied three ways where the worst-defeat rule did not.</p>
+  <p data-pid="49b3a5">Criteria technique: <b>judge a voting rule by the tests it passes, among them choosing a beats-all option, later-safe, later-idle, the majority tests, top-group-only, countable in halls and decisive; no rule passes them all, and a set of ballots that breaks a test shows exactly what the rule gives up.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·econ4.10.1</span><span class="ph understand">understand</span>What happens to a squeezed option under a rule that drops the fewest first places, and why is the pair table countable in halls when dropping fewest firsts is not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6econ411">
+  <h2 class="sthead"><span class="stno">6econ411</span>Votes Across Many Questions</h2>
+  <p data-pid="5ac756">The drama club decides three questions over a year. Each member gets one vote on each and a bank of two extra votes to spend on any question. Six members want yes on all three and care about each alike; four care little about the first two and much about the third, and want no on it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: banked votes">
+\text{the six spend theirs on questions 1 and 2} @@ they care about all alike
+\text{question 3: yes } 6,\ \text{no } 4 + 8 = 12 @@ the four spend all theirs
+\htmlClass{new}{\text{no wins the third}} @@ what the four care most about
+  </pre>
+  <p data-pid="58fd7f">From here on, <i>banked votes</i> are extra votes a member may save and spend on whichever questions she chooses. Banked-vote technique: <b>give each member the same bank of extra votes to spend across many questions; a group that loses most questions can win the one it cares about most, because how hard each member presses is now counted.</b> A gentler way keeps no bank and weights each member by her past: a member whose choice lost last time counts for more next time, and back to one when her choice wins.</p>
+  <p data-pid="f037e4">Some clubs let a member pass her vote to another, who may pass it on. Joy passes hers to Evita, Evita hers to Sarah, and Mike his to Sarah. Randy passes his to Jean, and Jean hers back to Randy.</p>
+  <pre class="lines" data-k="ember" data-label="this page: passed votes">
+\text{Joy} \to \text{Evita} \to \text{Sarah} @@ two arrive
+\text{Mike} \to \text{Sarah} @@ one more
+\text{Sarah’s weight: } 1 + 2 + 1 = 4 @@ her own and three passed
+\htmlClass{new}{\text{Randy} \to \text{Jean} \to \text{Randy}} @@ a circle: both votes lost
+  </pre>
+  <p data-pid="5fc891">From here on, a <i>passed vote</i> is one handed along a chain of members to the last, who casts it. Passed-vote technique: <b>follow each chain of passed votes to the member at its end and add one weight there for each vote that arrives; a chain that closes a circle reaches no one, and its votes are lost unless the rule says otherwise.</b></p>
+  <p data-pid="5b5e0b">Deciding many questions one at a time has its own trap. Joy votes yes, yes, no on three questions; Randy yes, no, yes; Jean no, yes, yes. Each question passes yes, two to one, so the club adopts yes, yes, yes: a package no member chose.</p>
+<div class="eqline c6" data-tex="\text{YYN},\ \text{YNY},\ \text{NYY} \to \text{YYY}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·econ4.11.1</span><span class="ph understand">understand</span>What do banked votes let a member do that one vote per question does not, and how is a member’s weight found when votes are passed along chains?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6econ412">
+  <h2 class="sthead"><span class="stno">6econ412</span>Sharing Time, and What Ranks Alone Cost</h2>
+  <p data-pid="a904a1">The youth club shares its hall’s evenings between chess and dance by tick ballots. Three members tick only chess and one ticks only dance. Giving every evening to the most ticked leaves the dance member nothing. Another rule gives each member an equal part of the time, a quarter here, to spend on what she ticked: three quarters to chess, a quarter to dance.</p>
+  <p data-pid="659889">A third rule measures each member by the share of the time spent on what she ticked, and chooses the split whose product of those shares is largest. Write t for chess’s share: the three chess members each have t and the dance member 1 − t.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the product, for a few splits">
+t = \tfrac12:\ \tfrac18 \cdot \tfrac12 = \tfrac{16}{256} @@ 
+t = \tfrac34:\ \tfrac{27}{64} \cdot \tfrac14 = \tfrac{27}{256} @@ the largest of these
+t = 1:\ 1 \cdot 0 = 0 @@ the dance member has nothing
+\htmlClass{new}{\text{three quarters to chess}} @@ the equal-part split again
+  </pre>
+  <p data-pid="51de2c">Time-sharing technique: <b>to share time or money by tick ballots, give each member an equal part to spend on what she ticked, or choose the split that makes the product of the members’ ticked shares largest; neither leaves a group of members with nothing.</b> A member with nothing would make the product 0. Here the two rules agree; showing that the product is largest at three quarters, and not only among the splits tried, needs rung 28’s way of finding the top of a curve.</p>
+  <p data-pid="95c74f">Ranks alone hide how much a member cares. Two members rank X above Y, but only just; a third ranks Y above X and cares about nothing else. Give each member worths adding to 1: the two give X a little over a half, the third gives Y all of hers. The majority chooses X.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the ranks could not see">
+X:\ \text{just over } \tfrac12 + \tfrac12 + 0 @@ about 1
+Y:\ \text{just under } \tfrac12 + \tfrac12 + 1 @@ about 2
+\htmlClass{new}{\text{shortfall factor near } 2} @@ best total over chosen total
+  </pre>
+  <p data-pid="4a6311">From here on, a rule’s <i>shortfall factor</i> is the most that the best total worth can be over the chosen option’s total, among all worths that fit the ballots. Shortfall technique: <b>to judge a ranked-ballot rule by hidden worths, find worths that fit the ballots and make the chosen option look worst; the shortfall factor says how far the rule can fall short of the best total.</b> Every rule that sees only ranks has a shortfall factor above 1; how small it can be made with many options waits for later rungs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·econ4.12.1</span><span class="ph understand">understand</span>How can time be shared from tick ballots so that no group of members is left with nothing, and what does a rule’s shortfall factor measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6econ413">
+  <h2 class="sthead"><span class="stno">6econ413</span>Rotating the Printed Order</h2>
+  <p data-pid="df4df5">When the sailing club prints its tick ballots, the option named first gets a few extra ticks from members who tick the top of the list. So the club prints three orders of its options A, B and C, a third of the ballots each.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>printing</th><th>first</th><th>second</th><th>third</th></tr>
+    <tr><th>one</th><td>A</td><td>B</td><td>C</td></tr>
+    <tr><th>two</th><td>B</td><td>C</td><td>A</td></tr>
+    <tr><th>three</th><td>C</td><td>A</td><td>B</td></tr>
+  </table></div>
+  <p data-pid="3dad92">Each option is first on a third of the ballots, second on a third and last on a third. From here on, a <i>rotation square</i> is a square of orders in which each option stands once in every row and once in every column. Rotation technique: <b>print the ballots in the orders of a rotation square, in equal numbers, so every option stands in every place equally often and the extra ticks for any place favour no option.</b></p>
+  <p data-pid="623a5d">Shifting each row one place along gives a rotation square for any number of options. With four or more, the shifted square always puts A just before B; a better square also mixes which option follows which, and for some numbers of options a square does that perfectly.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·econ4.13.1</span><span class="ph understand">understand</span>What is a rotation square, and why does printing ballots in its orders cancel the extra ticks for being first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6econ414">
+  <h2 class="sthead"><span class="stno">6econ414</span>Three Ballots and a Receipt</h2>
+  <p data-pid="df7a74">The book club wants members to check that their votes were counted, without anyone learning how they voted. Each member gets three joined ballots, each listing the options X and Y. Terry wants X: she marks X on two of the three ballots and Y on exactly one. A member who wants Y does the reverse. Every option gets one or two marks from each member, never none or three.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three members">
+\text{your choice: two marks} @@ 
+\text{every other option: one mark} @@ 
+X\text{’s marks} = X\text{’s votes} + \text{members} @@ one mark each, one more per vote
+\htmlClass{new}{X:\ 5 \text{ marks, } 3 \text{ members} \to 2 \text{ votes}} @@ Terry, Jean for X; Mike for Y
+  </pre>
+  <p data-pid="6ac140">All three ballots go into the box, and Terry takes home a copy of any one she chooses. From here on, that copy is her <i>receipt</i>. It shows one ballot, with X marked or not and Y marked or not, and a ballot like it could come from a member wanting either option. So it shows her ballot is among those posted, without showing her vote; if the posted ballots lacked it, she would know.</p>
+  <p data-pid="5d3748">Receipt technique: <b>mark your choice on two of three ballots and every other option on exactly one, so each option’s marks are its votes plus the number of members; any one ballot fits every choice, so a copy of one can show it was counted without showing the vote.</b> The count is 4k5’s separate piles, one pile of marks for each member. The scheme has weak points, such as a member who marks a telltale pattern, and later rungs build stronger ways on 6crypt’s choices.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·econ4.14.1</span><span class="ph understand">understand</span>How are three ballots marked so each option’s total shows its votes, and why does a copy of one ballot not reveal the member’s choice?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6econ415">
+  <h2 class="sthead"><span class="stno">6econ415</span>Moves to Watch Out For</h2>
+  <p data-pid="7ec786">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{no beats-all option, so toss a coin}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a stated rule breaks the circle: smallest worst defeat, lock-in or strongest chains (6econ42)
+\text{lock in the smallest wins first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the biggest wins are locked first, and the weakest win in a circle is the one skipped (6econ43)
+\text{a chain is as strong as its best link}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; its weakest link sets its strength (6econ44)
+\text{tick a second choice too: it is free}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but counting ticks is not later-safe: your second can beat your first (6econ49)
+\text{most first places obeys the majority}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it can choose an option more than half rank last (6econ49)
+\text{add up each hall’s winner}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; halls send tallies such as pair tables, not winners, and only some rules can be added that way (6econ410)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·econ4.15.1</span><span class="ph understand">understand</span>Which move above treats naming a later choice as free, and which kind of count makes it cost something?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">6·econ4.16.1</span><span class="tagq">do</span>Make up ballots for a small club where the majority goes round among three options, and choose by the worst-defeat rule, the lock-in rule and points for places. Say where they agree and why.</div>
+  <div class="chq"><span class="chid">6·econ4.16.2</span><span class="tagq">make</span>Make up a set of ballots on which the worst-defeat rule and the lock-in rule choose different options. Say why the circle must hold more than three options.</div>
+  <div class="chq"><span class="chid">6·econ4.16.3</span><span class="tagq">converse</span>Every rule that first cuts down to the top group chooses a beats-all option when there is one. Decide whether every rule that always chooses a beats-all option must choose from the top group, and give a reason or a set of ballots.</div>
+  <div class="chq"><span class="chid">6·econ4.16.4</span><span class="tagq">edge</span>Every member gives every option the same grade. Say what adding grades, the middle grade and ticks each choose, and what a club must add to its rules.</div>
+  <div class="chq"><span class="chid">6·econ4.16.5</span><span class="tagq">open</span>For rules that may choose by lot, how small the shortfall factor can be made with many options and many members is not fully settled. Say what you would test first with a few options and a few members.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r06econ3.html">← 6·econ3 · how do you cut a cake so nobody envies anyone?</a><a href="r06econ5.html">6·econ5 · how can a committee mirror its voters? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="8e8788">A rule that always chooses a beats-all option is a <b>Condorcet method</b>; the pair table is the <b>pairwise comparison matrix</b>, and a beats-all option is a <b>Condorcet winner</b>. The win count is <b>Copeland’s method</b>, the worst-defeat rule is the <b>minimax Condorcet method</b>, the lock-in rule is <b>ranked pairs</b>, and the strongest-chain rule is the <b>Schulze method</b>, whose chain strength is a <b>widest path</b>. The agreement score is the <b>Kemeny score</b> and its rule the <b>Kemeny and Young method</b>; the swap count is <b>Dodgson’s method</b>. The top group is the <b>Smith set</b>, and the stricter version with ties the <b>Schwartz set</b>. Dropping the fewest first places is <b>instant-runoff voting</b>, and inside the Smith set it is <b>Tideman’s alternative method</b>; dropping below the mean of the points is <b>Nanson’s method</b>, dropping the lowest one at a time is <b>Baldwin’s method</b>, and a beats-all option else most points is <b>Black’s method</b>. Adding grades is <b>score voting</b>, ticks are <b>approval voting</b>, grades then a run-off is <b>STAR voting</b>, spread points are <b>cumulative voting</b>, and the highest middle grade is <b>majority judgment</b>. Most first places is <b>plurality</b>. Later-safe is <b>later-no-harm</b> and later-idle <b>later-no-help</b>; the majority-last test is the <b>majority loser criterion</b>, the majority-group test the <b>mutual majority criterion</b>, top-group-only is <b>independence of Smith-dominated alternatives</b>, countable in halls is <b>summability</b>, and decisive is <b>resolvability</b>. A squeezed option suffers <b>centre squeeze</b>, and a spoiler shows the <b>spoiler effect</b>. Banked votes are <b>storable votes</b>, weighting by past losses is <b>perpetual voting</b>, and passed votes are <b>liquid democracy</b>, or <b>delegative voting</b>; the package no one chose is a <b>multiple-issue voting paradox</b>, beside <b>Anscombe’s paradox</b> and the <b>Ostrogorski paradox</b>. Sharing time by ticks is <b>fractional approval voting</b>, the largest product is the <b>Nash product rule</b>, judging ranks by hidden worths is <b>implicit utilitarian voting</b>, and the shortfall factor is the <b>distortion</b>. Printing in rotated orders is <b>Robson rotation</b>, a rotation square is a <b>Latin square</b>, and three ballots with a receipt are <b>ThreeBallot</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="795a12">Ramon Llull compared options in pairs in the thirteenth century, and Nicolas de Condorcet described the majority circle in 1785. Arthur Copeland gave the win count in 1951. Paul Simpson in 1969 and Gerald Kramer in 1977 gave the worst-defeat rule. Nicolaus Tideman gave ranked pairs in 1987, and Markus Schulze his method in 1997. John Kemeny gave the agreement score in 1959, and H. Peyton Young showed its links to Condorcet; Charles Dodgson gave the swap count in 1876. John H. Smith studied the top group in 1973 and Thomas Schwartz its stricter form in the 1970s. Edward Nanson gave his method in 1882, Joseph Baldwin his in 1926, and Duncan Black his in 1958. Steven Brams and Peter Fishburn named approval voting in 1978. Michel Balinski and Rida Laraki proposed majority judgment in 2007, and STAR voting was proposed in 2014. Douglas Woodall set out later-no-harm and later-no-help in the 1990s. Alessandra Casella proposed storable votes in 2005, and Martin Lackner perpetual voting in 2020. Steven Brams, Marc Kilgour and William Zwicker studied the package paradox in 1998. Anna Bogomolnaia, Hervé Moulin and Richard Stong studied sharing by ticks in 2005, and Ariel Procaccia and Jeffrey Rosenschein defined distortion in 2006. Ronald Rivest proposed ThreeBallot in 2006.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

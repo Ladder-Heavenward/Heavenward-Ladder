@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·logi2 · How Fast Must the Line Run?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05logi.html">← 5·logi which items deserve the best spot?</a><a href="r05logi3.html">next: 5·logi3 how many parts for next week’s bikes? →</a></p>
+  <div class="tags"><span class="tag logi">5·logi2 · logistics</span></div>
+  <h1>How Fast Must the Line Run?</h1>
+  <p data-pid="96fa0e">How fast must the line run? A kettle line has so many working minutes in a day and so many kettles to make, and every station has to keep up. A day of mixed models can be run in big runs or spread out. One worker can mind several machines, but how many? Every station spoils a few, a machine stops and slows, a scarce machine has to be shared between products, and a counter has to be staffed so the queue stays short. This page finds the beat a line must keep by one division, spreads models evenly through the day, finds how many machines one person can tend, multiplies stations’ good shares into the line’s, multiplies a machine’s time, speed and good shares, ranks products by earnings per minute of the scarce machine, and sizes a counter by a rule of thumb.</p>
+  <p class="gesture" data-pid="fc19ff">Divide the time you have by the units wanted, and every station must finish within that beat. Where a unit has to pass several stations, or a machine has to run, keep pace and make good parts, multiply the shares that survive each one. Where something is scarce, rank by what it earns per unit of the scarce thing, not per unit made.</p>
+</header>
+
+<section class="class step" data-step="5logi21">
+  <h2 class="sthead"><span class="stno">5logi21</span>The Beat a Line Must Keep</h2>
+  <p data-pid="e01f37">Jean runs a kettle line. A shift is 8 hours, 480 minutes, and breaks take 60 of them, so the line works 420 minutes a day. The shop wants 210 kettles a day. A kettle passes four stations: body, element, wiring, and test and pack.</p>
+  <p data-pid="0153a2">From here on, the line’s <i>beat</i> is the working time over the units wanted: one unit must leave the line every beat. It is a ratio with units, minutes per kettle (5j4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the beat of the kettle line">
+480 - 60 = 420 \text{ minutes} @@ working time
+\htmlClass{new}{420 \div 210 = 2 \text{ minutes a kettle}} @@ the beat
+  </pre>
+  <p data-pid="da3dee">Each station’s work must fit inside the beat, or kettles pile up in front of it. The stations take 1.6, 1.8, 2.5 and 1.4 minutes. Wiring takes 2.5, so it falls half a minute behind with every kettle. The work adds to 7.3 minutes, and no station may hold more than 2, so the line needs at least 7.3 over 2 stations, rounded up. From here on, a number <i>rounded up</i> is the least whole number at or above it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: stations against the beat">
+1.6 + 1.8 + 2.5 + 1.4 = 7.3 @@ work in one kettle
+7.3 \div 2 = 3.65, \text{ rounded up } 4 @@ least stations
+\text{move } 0.5 \text{ from wiring to packing} @@ 1.4 + 0.5 = 1.9
+\htmlClass{new}{1.6,\ 1.8,\ 2.0,\ 1.9 \le 2} @@ every station within the beat
+  </pre>
+  <p data-pid="e8e0af">Beat technique: <b>divide the working time by the units wanted to get the beat; every station’s work must be no more than the beat, and the least number of stations is the total work over the beat, rounded up</b>. If the shop wants 280 a day, the beat falls to 420 over 280, which is 1.5 minutes, and the line needs at least 7.3 over 1.5, about 4.87, so 5 stations.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi2.1.1</span><span class="ph understand">understand</span>How is the beat of a line found, and what does it tell you about each station and about how many stations the line needs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi22">
+  <h2 class="sthead"><span class="stno">5logi22</span>Spreading the Models Through the Day</h2>
+  <p data-pid="6f645d">Jean’s line makes three models: a plain kettle A, a glass kettle B and a travel kettle C. The shop wants 120 of A, 60 of B and 30 of C a day, 210 in all, at the beat of footing 1. One station upstream fits the glass jugs that only B uses.</p>
+  <p data-pid="715e0a">Run in big runs, A takes the first 240 minutes, B the next 120 and C the last 60. The jug station sits idle for 300 minutes and then must fit a jug every 2 minutes. Spread out, it would see a B now and then all day.</p>
+  <p data-pid="309ff2">The demands are 120, 60 and 30, and their gcd is 30 (4j11). Divided by it, they give 4, 2 and 1: in every 7 kettles, 4 are A, 2 are B and 1 is C. From here on, a <i>mix pattern</i> is the shortest run of models that, repeated all day, meets every model’s demand, with each model spread as evenly through it as it will go.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one mix pattern, repeated">
+120 : 60 : 30 = 4 : 2 : 1 @@ divide by the gcd, 30 (5j1)
+\text{A B A C A B A} @@ 7 kettles, A every other place
+7 \cdot 2 = 14 \text{ minutes a pattern} @@ seven beats
+\htmlClass{new}{420 \div 14 = 30 \text{ patterns a day}} @@ 120 A, 60 B, 30 C
+  </pre>
+  <p data-pid="33e2f0">Now the jug station fits 2 jugs every 14 minutes, one every 7, all day long, instead of one every 2 minutes for two hours. It can be a slower, smaller station, and the stock of jugs beside it stays small.</p>
+  <p data-pid="9f262b">Levelling technique: <b>divide each model’s daily demand by the gcd of all the demands to get the smallest pattern, spread each model as evenly as it will go through the pattern, and repeat the pattern all day, so every station upstream sees a steady flow</b>. The price is more changes from model to model, so it pays only when a change is quick.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi2.2.1</span><span class="ph understand">understand</span>Why does spreading models evenly through the day help the stations that feed the line, and how is the repeating pattern found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi23">
+  <h2 class="sthead"><span class="stno">5logi23</span>How Many Machines One Person Can Tend</h2>
+  <p data-pid="274cca">Randy minds automatic lathes. Loading a part and taking off the last one takes him 1 minute, and the lathe is stopped while he does it. Then the lathe runs by itself for 6 minutes, and walking to the next lathe takes him half a minute.</p>
+  <p data-pid="90bf49">From here on, a <i>two-row timeline</i> is a time line drawn twice, once for the worker and once for a machine, with each minute marked as working, running or waiting. Drawn for Randy and one lathe, it shows the lathe’s cycle is 1 + 6 = 7 minutes, and each other lathe costs Randy 1 + 0.5 = 1.5 minutes of it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tending count">
+\text{lathe cycle: } 1 + 6 = 7 @@ load, then run
+\text{Randy per lathe: } 1 + 0.5 = 1.5 @@ load, then walk
+\htmlClass{new}{7 \div 1.5 \approx 4.67} @@ between 4 and 5 lathes (5h9)
+  </pre>
+  <p data-pid="aa8155">From here on, the <i>tending count</i> is the machine’s cycle over the worker’s time per machine: load plus run, over load plus walk. With fewer machines than the count, the worker waits; with more, the machines wait. It is seldom whole, so cost the whole number below it against the one above. Say Randy costs 0.5 a minute and a lathe 1 a minute.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four lathes against five">
+4:\ \text{cycle } 7,\ \text{Randy waits } 1 @@ the lathes set the pace
+(0.5 + 4) \cdot 7 \div 4 = 7.875 @@ cost per part
+5:\ \text{cycle } 5 \cdot 1.5 = 7.5 @@ Randy sets the pace
+\htmlClass{new}{(0.5 + 5) \cdot 7.5 \div 5 = 8.25} @@ four lathes are cheaper
+  </pre>
+  <p data-pid="91b002">Tending technique: <b>the number of machines one worker can keep busy is the machine’s cycle, load plus run, over the worker’s time per machine, load plus walk; when it is not whole, find the cost per part for the whole number below and the one above, and take the cheaper</b>. The answer turns on the prices. If Randy cost 1 a minute and a lathe 0.25, four lathes would give 3.5 a part and five 3.375, and five would win.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi2.3.1</span><span class="ph understand">understand</span>How do you find how many machines one worker can tend, and why must the whole numbers on either side be costed rather than simply rounded?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi24">
+  <h2 class="sthead"><span class="stno">5logi24</span>The Share Right First Time</h2>
+  <p data-pid="fc9943">Claire makes circuit boards in three stations: placing the parts, soldering, and testing. Of the boards each station receives, placing passes 95% right, soldering 90% and testing 98%. A board that fails anywhere is thrown out.</p>
+  <p data-pid="025c3a">From here on, a station’s <i>good share</i> is the units it passes right over the units it receives, and the line’s <i>right-first share</i> is the share of boards started that leave the line right. A board must pass every station, so the shares multiply: a share of a share is a product (5c7).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the line’s right-first share">
+0.95 \cdot 0.90 = 0.855 @@ after two stations
+0.855 \cdot 0.98 = 0.8379 @@ after three
+\htmlClass{new}{\text{about } 84\% \text{ right first time}} @@ not the average, 94%
+  </pre>
+  <p data-pid="202fa8">To ship 1000 good boards, Claire must start 1000 over the right-first share, rounded up (footing 1).</p>
+<div class="eqline c6" data-tex="1000 \div 0.8379 \approx 1193.5 \to 1194"></div>
+  <p data-pid="de8b6f">A station can also count its slips finely. Every board has 40 joints to solder. In one week 1000 boards reached soldering, giving 40,000 chances to go wrong, and the 100 that failed there held 120 bad joints between them. Scaled to a million chances, that is 3000 bad joints in a million (5j2).</p>
+<div class="eqline c6" data-tex="\tfrac{120}{40000} \cdot 1000000 = 3000"></div>
+  <p data-pid="024fd9">Right-first technique: <b>multiply the good shares of all the stations a unit must pass to get the share right first time, divide the output wanted by that share and round up to get the units to start, and count slips per million chances to compare stations whose units hold different numbers of chances</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi2.4.1</span><span class="ph understand">understand</span>Why are the good shares of the stations multiplied rather than averaged, and how does the product tell you how many units to start?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi25">
+  <h2 class="sthead"><span class="stno">5logi25</span>Time, Speed and Good Parts, Multiplied</h2>
+  <p data-pid="01767a">Terry runs a bottling machine planned to work 400 minutes a shift. At full speed it fills 60 bottles a minute. Today it stood stopped for 40 minutes, it filled 19,440 bottles in the 360 minutes it ran, and 18,468 of them were good.</p>
+  <p data-pid="84ecf8">Three shares say where the shift went. The time share is the minutes running over the minutes planned; the speed share is the bottles made over what full speed would make in the running minutes; and the good share is the good bottles over the bottles made.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three shares of one shift">
+360 \div 400 = 0.9 @@ time share
+19440 \div (360 \cdot 60) = 0.9 @@ speed share
+18468 \div 19440 = 0.95 @@ good share
+\htmlClass{new}{0.9 \cdot 0.9 \cdot 0.95 = 0.7695} @@ about 77%
+  </pre>
+  <p data-pid="3ea82c">From here on, a machine’s <i>full-time share</i> is the good units it made over what it would make at full speed for all the planned time. The product of the three shares is exactly that, because each share’s bottom cancels the next one’s top.</p>
+<div class="eqline c6" data-tex="18468 \div (400 \cdot 60) = 0.7695"></div>
+  <p data-pid="ede50f">Full-time technique: <b>a machine’s full-time share is its time share times its speed share times its good share, and it equals good units over what full speed for all the planned time would give</b>. Kept apart, the three shares say where to look: here stops and slow running each cost a tenth, and spoiled bottles a twentieth.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi2.5.1</span><span class="ph understand">understand</span>What three shares make up a machine’s full-time share, and why does their product equal good units over the most the machine could make?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi26">
+  <h2 class="sthead"><span class="stno">5logi26</span>Earnings per Minute of the Scarce Machine</h2>
+  <p data-pid="d4d39b">Mike’s workshop makes tables and chairs, and every piece is cut on one router, which has 2400 minutes a week. A table earns 40 and takes 20 router minutes; a chair earns 25 and takes 10. The shop could sell up to 80 tables and 150 chairs a week.</p>
+  <p data-pid="863a96">A table earns more each, so tables first looks right. But the router is what runs out. From here on, a product’s <i>earnings per scarce minute</i> is what one unit earns over the minutes it takes on the machine that runs out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two rankings of the router’s week">
+\text{table: } 40 \div 20 = 2,\ \text{chair: } 25 \div 10 = 2.5 @@ per router minute
+\text{tables first: } 80 \cdot 20 = 1600,\ 800 \text{ left} @@ 80 chairs
+80 \cdot 40 + 80 \cdot 25 = 5200 @@ 
+\text{chairs first: } 150 \cdot 10 = 1500,\ 900 \text{ left} @@ 45 tables
+\htmlClass{new}{150 \cdot 25 + 45 \cdot 40 = 5550} @@ chairs first earns 350 more
+  </pre>
+  <p data-pid="2b353b">Scarce-minute technique: <b>when one machine limits what can be made, rank the products by earnings over minutes on that machine, and fill its time down the ranking, each product up to what can be sold</b>. When two or more machines run out at once, no single ranking settles it; rung 18’s best corner (18logi) carries that case.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi2.6.1</span><span class="ph understand">understand</span>Why are products ranked by earnings per minute of the scarce machine rather than by earnings per unit, and when does one ranking stop being enough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi27">
+  <h2 class="sthead"><span class="stno">5logi27</span>Staffing a Counter by Rule of Thumb</h2>
+  <p data-pid="aedaad">Sarah runs a ferry ticket office. In the busy hour 90 travellers arrive, each takes a clerk 4 minutes, and she wants the average wait in the queue to be no more than 2 minutes.</p>
+  <p data-pid="fb5c9a">From here on, the <i>load</i> of a counter is the arrivals in a minute times the minutes each one takes: the number of clerks busy, on average. Fewer clerks than the load, and the queue grows without end. Exactly the load, and every clerk is busy every minute, so the queue never settles either.</p>
+  <pre class="lines" data-k="ember" data-label="this page: clerks for the busy hour">
+90 \div 60 = 1.5 \text{ a minute} @@ arrivals
+1.5 \cdot 4 = 6 @@ the load: 6 clerks busy
+4 \div 2 = 2 @@ spare clerks: service over wait
+\htmlClass{new}{6 + 2 = 8 \text{ clerks}} @@ rounded up if not whole
+  </pre>
+  <p data-pid="4276be">Counter technique: <b>to size a counter by rule of thumb, take the load, the arrivals per minute times the minutes each takes, and add the service time over the target wait, rounded up</b>. A shorter target wait asks for more spare clerks: a wait of 1 minute asks for 6 + 4 = 10. The rule is a guide, not a promise: the true wait depends on how unevenly people arrive, and working it out needs chances, which 10logi’s queues and later rungs carry.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi2.7.1</span><span class="ph understand">understand</span>How does a rule of thumb turn arrivals, service time and a target wait into a number of servers, and why is the load alone never enough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi28">
+  <h2 class="sthead"><span class="stno">5logi28</span>Moves to Watch Out For</h2>
+  <p data-pid="4021be">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{beat} = \text{units} \div \text{minutes}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the beat is working time over units wanted, minutes per unit (5logi21)
+\text{all of one model, then the next}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; big runs leave a feeding station idle for hours and then rushed; spread the models in a mix pattern (5logi22)
+\text{machines} = \text{run} \div \text{load}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the cycle is load plus run, and each machine costs the worker load plus walk (5logi23)
+\text{line share} = \text{average of good shares}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a unit must pass every station, so the good shares multiply (5logi24)
+\text{tables earn more each, so tables first}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; rank by earnings per minute of the scarce machine; chairs first earns more (5logi26)
+\text{clerks} = \text{load}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with every clerk busy every minute the queue never settles; add service time over target wait (5logi27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi2.8.1</span><span class="ph understand">understand</span>Which move above averages shares that a unit must pass one after another, and what should be done with them instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·logi2.9.1</span><span class="tagq">do</span>Choose a line with several stations, a working day and a demand. Find the beat, the least number of stations, and a way to move work between stations so every one keeps within the beat.</div>
+  <div class="chq"><span class="chid">5·logi2.9.2</span><span class="tagq">make</span>Make up two products and one scarce machine so that ranking by earnings per unit and ranking by earnings per scarce minute disagree, and find how much the right ranking earns over the wrong one.</div>
+  <div class="chq"><span class="chid">5·logi2.9.3</span><span class="tagq">converse</span>A line whose every station keeps within the beat meets the demand. Decide whether a line that meets the demand over a week must have every station within the beat, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">5·logi2.9.4</span><span class="tagq">edge</span>The tending count comes out exactly whole. Say who waits, the worker or the machines, and what the cost per part comparison of the two whole numbers then shows.</div>
+  <div class="chq"><span class="chid">5·logi2.9.5</span><span class="tagq">open</span>The rule of thumb for staffing a counter ignores how unevenly people arrive. Say what you would measure at a real counter to decide whether the rule staffs it too generously or too tightly.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05logi.html">← 5·logi · which items deserve the best spot?</a><a href="r05logi3.html">5·logi3 · how many parts for next week’s bikes? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9ec704">The beat is <b>takt time</b>, and the least number of stations is the <b>theoretical minimum number of workstations</b> of <b>line balancing</b>. Spreading models through the day is <b>production levelling</b>, <b>heijunka</b>, or a <b>mixed-model sequence</b>. A two-row timeline is a <b>man-machine chart</b> or <b>multiple activity chart</b>, and machines waiting for a worker who is busy at another is <b>machine interference</b>. A good share is a <b>first-pass yield</b>, the right-first share is the <b>rolled throughput yield</b>, and slips per million chances are <b>defects per million opportunities</b> (DPMO), used in <b>Six Sigma</b>. The full-time share is <b>overall equipment effectiveness</b> (OEE), its three shares being <b>availability</b>, <b>performance</b> and <b>quality</b>. Ranking by earnings per scarce minute is <b>throughput per constraint unit</b> in the <b>theory of constraints</b>, the scarce machine being the <b>bottleneck</b> or <b>constraint</b>. The load is the <b>offered load</b>, measured in <b>erlangs</b>, and the staffing rule is a <b>queueing rule of thumb</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8c3acb">Takt is German for the beat of music; the word was used for the paced assembly of aircraft in Germany in the 1930s and was taken into the Toyota Production System, where Taiichi Ohno also made heijunka a pillar. Seiichi Nakajima set out overall equipment effectiveness in Japan within total productive maintenance, from the late 1960s. Motorola, where Bill Smith worked out Six Sigma in 1986, counted defects per million opportunities. Eliyahu Goldratt set out the theory of constraints in the novel <i>The Goal</i> in 1984. Agner Krarup Erlang, a Danish engineer, studied how many telephone lines a town needs from 1909, and the unit of load bears his name. No first source is settled here for the man-machine chart or the staffing rule of thumb.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

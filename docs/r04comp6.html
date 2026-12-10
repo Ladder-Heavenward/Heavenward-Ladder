@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·comp6 · Can Bars and Pulses Spell a Number?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04comp5.html">← 4·comp5 how do letters become bytes?</a><a href="r04comp7.html">next: 4·comp7 can a number catch its own mistakes? →</a></p>
+  <div class="tags"><span class="tag comp">4·comp6 · computing</span></div>
+  <h1>Can Bars and Pulses Spell a Number?</h1>
+  <p data-pid="37a9a3">Can bars and pulses spell a number? A carton on a packing line, a tin at a shop till, a letter in the post, a label on a parcel, a small plane on a radar screen and a card held to a door: each one hands a machine a number, and none of them writes a digit. They write bars, thin and thick, tall and short, or pulses with gaps between. Every one is a numeral in 4i’s sense, in an unusual base or with unusual digits, and most carry one more part that lets the reader notice a misread. This page reads thin and thick bars in twos, the bars on a shop tin by their halves, codes that make each digit two wide out of five, a label checked by weighting each symbol by its place, the base-eight code a plane sends back, a height sent so a misread is never far out, and a card number between two parity bits.</p>
+  <p class="gesture" data-pid="9efe5c">Find the smallest unit: a module of width, a bar, a pulse. Ask how many units make one digit, and how many patterns that allows (4k6, 4k13). Read the patterns as digits, the digits as a numeral by 4i’s reading technique, and then test the part that is there only to catch a misread.</p>
+</header>
+
+<section class="class step" data-step="4comp61">
+  <h2 class="sthead"><span class="stno">4comp61</span>Thin and Thick Bars Count in Twos</h2>
+  <p data-pid="2e86c5">Sarah works on a line that packs medicine into printed cartons. Each carton carries a short row of thin and thick bars, and a camera reads them to check that each carton matches its medicine. The row she checks reads, from the left: thick, thin, thin, thick.</p>
+  <p data-pid="360385">Read from the right, the places are worth 1, 2, 4, 8, as in 4i14. But the digits are not 0 and 1: a thin bar is 1 and a thick bar is 2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: thick, thin, thin, thick">
+2 \cdot 1 + 1 \cdot 2 + 1 \cdot 4 + 2 \cdot 8 @@ from the right
+= 2 + 2 + 4 + 16 = \htmlClass{new}{24} @@ the carton’s number
+  </pre>
+  <p data-pid="e4d3da">Writing a number goes the other way. If it is odd, the last bar is thin: take 1 away and halve. If it is even, the last bar is thick: take 2 away and halve. Stop at 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: writing 24">
+24 \text{ even: thick; } (24 - 2) \div 2 = 11 @@ 
+11 \text{ odd: thin; } 5 \text{ odd: thin} @@ (11 − 1) ÷ 2 = 5, then 2
+\htmlClass{new}{2 \text{ even: thick; } 0} @@ read back: thick, thin, thin, thick
+  </pre>
+  <p data-pid="e5c889">Thin-and-thick technique: <b>in twos with the digits 1 and 2 every number from 1 up has exactly one numeral; the last digit is fixed by even or odd, and the rest is the numeral of a smaller number.</b> 4j8’s even-or-odd fixes each digit and 4h12’s strong induction does the rest. There is no 0 digit, so no numeral can be padded with one. The cartons use from two to sixteen bars, so their numbers run from 3 to sixteen thick bars, which is twice sixteen 1s in twos: 131070.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp6.1.1</span><span class="ph understand">understand</span>Why does every number other than zero have exactly one numeral in twos when the digits are the two smallest numbers above zero, and how is it written down?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp62">
+  <h2 class="sthead"><span class="stno">4comp62</span>Seven Modules a Digit, and Which Half Is Which</h2>
+  <p data-pid="a8a3be">Evita works at a shop till. She sweeps a tin across the scanner any way round, even upside down, and it beeps with the right number every time. The bars on the tin are built from one narrowest width. From here on, a <i>module</i> is that narrowest width, dark or light.</p>
+  <p data-pid="eef6ad">The code is 95 modules: a guard of dark, light, dark at each end, six digits of seven modules on the left, a middle guard of five, and six digits on the right. Each digit is two bars and two gaps in its seven modules. A left digit has an odd number of dark modules; a right digit is the left pattern with dark and light swapped, so it has an even number.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>digit</th><th>left pattern</th><th>dark</th><th>right pattern</th><th>dark</th></tr>
+    <tr><th>0</th><td>0001101</td><td>3</td><td>1110010</td><td>4</td></tr>
+    <tr><th>3</th><td>0111101</td><td>5</td><td>1000010</td><td>2</td></tr>
+    <tr><th>6</th><td>0101111</td><td>5</td><td>1010000</td><td>2</td></tr>
+  </table></div>
+  <p data-pid="d3820d">Halves technique: <b>give each digit a fixed pattern of seven modules, and tell left-half digits from right-half digits by the parity of their dark modules; reading a pattern backwards keeps its parity, so a scanner learns from the parity both which half it read and which way.</b></p>
+  <p data-pid="b9ef5d">Codes with thirteen digits keep the same 95 modules. The first digit is not drawn: it chooses, for each of the six left digits, the odd pattern or an even one, the right pattern turned backwards. The first left digit is always odd; 0 makes all six odd, and 1 to 9 each make three of the other five even. Choosing three of five gives ten patterns (4k13), so one is spare. A twelve-digit code is a thirteen-digit code that starts with 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the check on 036000291452">
+3 \cdot (0 + 6 + 0 + 2 + 1 + 5) = 42 @@ odd places, times 3
+42 + (3 + 0 + 0 + 9 + 4) + 2 = 60 @@ even places, and the last digit
+\htmlClass{new}{60 = 10 \cdot 6 + 0} @@ remainder 0 by 10 (4j7): it passes
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp6.2.1</span><span class="ph understand">understand</span>How does a scanner tell a left-half digit from a right-half one, and how does that tell it which way round it read the bars?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp63">
+  <h2 class="sthead"><span class="stno">4comp63</span>Two Wide Out of Five</h2>
+  <p data-pid="f171f3">Mike’s letters from the United States used to carry a row of tall and short bars along the bottom: the postcode, in bars. Each digit was five bars, and exactly two of them tall.</p>
+  <p data-pid="5ff6a6">Choosing two of five bars gives exactly ten patterns (4k13), one for each digit. The bars are worth 7, 4, 2, 1 and 0, and the two tall bars add to the digit, except that 7 + 4 = 11 stands for 0.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>digit</th><th>bars</th><th>digit</th><th>bars</th></tr>
+    <tr><th>1</th><td>...||</td><th>6</th><td>.||..</td></tr>
+    <tr><th>2</th><td>..|.|</td><th>7</th><td>|...|</td></tr>
+    <tr><th>3</th><td>..||.</td><th>8</th><td>|..|.</td></tr>
+    <tr><th>4</th><td>.|..|</td><th>9</th><td>|.|..</td></tr>
+    <tr><th>5</th><td>.|.|.</td><th>0</th><td>||...</td></tr>
+  </table></div>
+  <p data-pid="bdcd43">Two-of-five technique: <b>make every digit a choice of exactly k of n elements; with two of five there are exactly ten choices, and any one misread element leaves one or three marked, which is no digit, so the misread shows.</b></p>
+  <p data-pid="7363f4">Other codes use the same choice in widths: two wide out of five, with wide in place of tall. One packs digits in pairs, the first digit in the five bars and the second in the five gaps between them, so a pair of digits takes the room of one. Another makes each character nine elements with three wide; choosing three of nine gives 84 patterns, enough for capitals, digits, seven signs and a start pattern.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp6.3.1</span><span class="ph understand">understand</span>How does a fixed count of marked elements give one pattern per digit, and why does that make any single misread element show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp64">
+  <h2 class="sthead"><span class="stno">4comp64</span>A Label Checked by Place</h2>
+  <p data-pid="49c89e">Claire prints a parcel label carrying the code PJJ123C. The bars on it are symbols of eleven modules each, three bars and three gaps, and each symbol has a value from 0 to 102. A start symbol, here with value 104, says which set of values is in use: in this set, each sign’s value is its seven-bit code (4·comp5) less 32.</p>
+  <p data-pid="c296f2">Before the stop symbol comes one more symbol, the check. Its value is the start value plus each symbol’s value times its place, the remainder by 103 (4j7).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the check for PJJ123C">
+\text{P J J 1 2 3 C} \to 48,\,42,\,42,\,17,\,18,\,19,\,35 @@ values
+104 + 1 \cdot 48 + 2 \cdot 42 + 3 \cdot 42 @@ start, then places 1, 2, 3
+\quad + 4 \cdot 17 + 5 \cdot 18 + 6 \cdot 19 + 7 \cdot 35 @@ places 4 to 7
+= 879 = 103 \cdot 8 + \htmlClass{new}{55} @@ the check symbol has value 55
+  </pre>
+  <p data-pid="1f336e">Place-check technique: <b>weight each symbol’s value by its place, add the start value, and send the remainder by a number larger than every value as one more symbol; the reader does the sum again and compares.</b> Without the weights a swap of two symbols would leave the sum unchanged; with them it moves the sum. Which mistakes a weighted sum catches, and why, is 4·comp7’s subject.</p>
+  <p data-pid="bfa14c">A third set of values packs two digits into one symbol: the pairs 00 to 99 are a hundred values, base hundred in 4i’s sense, so a long run of digits takes half the symbols.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp6.4.1</span><span class="ph understand">understand</span>Why is each symbol weighted by its place before the remainder is taken, and what does the reader do with the check symbol?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp65">
+  <h2 class="sthead"><span class="stno">4comp65</span>A Code Sent in Base Eight</h2>
+  <p data-pid="6ec9a9">Terry flies a small plane. The controller says “squawk four five two one”, and Terry turns the four wheels of the box called the transponder to 4, 5, 2, 1. Each wheel goes from 0 to 7 only; no code has an 8 or a 9.</p>
+  <p data-pid="84652a">Each wheel is a digit in base eight, three bits, so the code is twelve bits and there are 8 · 8 · 8 · 8 = 4096 codes (4k6). The reply is twelve pulse slots between two framing pulses, each slot filled for 1 and empty for 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the code 4521">
+4521_8 = 4 \cdot 512 + 5 \cdot 64 + 2 \cdot 8 + 1 @@ reading in base eight (4i14)
+= 2385 @@ the same number in tens
+\htmlClass{new}{100\ 101\ 010\ 001} @@ three bits a wheel: twelve slots
+  </pre>
+  <p data-pid="02c0e7">The radar asks its question with two pulses, and the gap between them is the question. Two pulses 8 millionths of a second apart ask “which code are you?”; 21 millionths apart ask “how high are you?”. A third pulse, sent from the side of the radar beam, tells planes off to the side not to answer.</p>
+  <p data-pid="9c5eaa">Pulse-gap technique: <b>read the question from the gap between the pulses of the pair, and read the reply as a numeral of three-bit digits in base eight, one slot a bit.</b> Some codes are kept for one meaning everywhere: 7700 says the plane needs help, and 7600 says its radio has failed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp6.5.1</span><span class="ph understand">understand</span>How does the radar say which question it is asking, and why do the reply code’s digits stop below the base?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp66">
+  <h2 class="sthead"><span class="stno">4comp66</span>A Height Never Far Out</h2>
+  <p data-pid="dcba5a">When the radar asks “how high are you?”, Terry’s box sends a reading from the altimeter in steps of 100 feet. The reading comes from sensors over a turning disc. If two bits changed at once as the height passed a step, a sensor read a moment early would give a code far from either height.</p>
+  <p data-pid="22b769">So neighbouring steps must differ in one bit: a one-bit list, as in 4·math5. The steps of 500 feet are counted in that list. The five hundreds inside each 500 use five patterns, each one bit from the next: 001, 011, 010, 110, 100. Five patterns cannot close into a ring this way, since 100 and 001 differ in two bits.</p>
+  <p data-pid="e80681">So the hundreds run up the list in one 500 and back down it in the next. Here three band bits stand in for the eight the real code uses.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>step</th><th>band</th><th>hundreds</th><th>step</th><th>band</th><th>hundreds</th></tr>
+    <tr><th>1</th><td>000</td><td>001</td><th>6</th><td>001</td><td>100</td></tr>
+    <tr><th>2</th><td>000</td><td>011</td><th>7</th><td>001</td><td>110</td></tr>
+    <tr><th>3</th><td>000</td><td>010</td><th>8</th><td>001</td><td>010</td></tr>
+    <tr><th>4</th><td>000</td><td>110</td><th>9</th><td>001</td><td>011</td></tr>
+    <tr><th>5</th><td>000</td><td>100</td><th>10</th><td>001</td><td>001</td></tr>
+  </table></div>
+  <p data-pid="5999ef">Reflected-height technique: <b>send a reading that moves in steps in a code where neighbouring steps differ in one bit; when the inner list cannot close into a ring, run it forward in one band and backward in the next, so the step between bands changes only the band bit.</b> From step 5 to step 6 the hundreds stay at 100 and one band bit changes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp6.6.1</span><span class="ph understand">understand</span>Why must neighbouring heights differ in only one bit, and why does the inner list run backwards in every other band?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp67">
+  <h2 class="sthead"><span class="stno">4comp67</span>A Card Number Between Two Parity Bits</h2>
+  <p data-pid="1c0fdb">Randy holds his card to the reader at the office door. The reader sends the card’s number to the door’s controller on two wires: a short pulse on one wire for each 0, on the other for each 1. The frame is 26 bits.</p>
+  <p data-pid="5a86ad">The middle 24 bits are a site number of 8 bits, 256 sites, and a card number of 16 bits, 65536 cards a site (4k9). The first bit makes the count of 1s in itself and the first twelve data bits even; the last bit makes the count of 1s in itself and the last twelve data bits odd. Each is 4·comp’s exclusive or of its twelve bits, the second then flipped.</p>
+  <pre class="lines" data-k="ember" data-label="this page: site 5, card 300">
+00000101\ \ 0000000100101100 @@ site, then card, in twos
+\text{first twelve: two 1s} \to 0 @@ already even
+\text{last twelve: four 1s} \to 1 @@ made odd
+\htmlClass{new}{0\ 00000101\ 0000000100101100\ 1} @@ the frame
+  </pre>
+  <p data-pid="6b2a58">Two-parity technique: <b>guard each half of a frame with its own parity bit, even over one half and odd over the other; one flipped bit spoils its half’s count, and a frame stuck at all 0s or all 1s fails, because the two halves ask for different counts.</b> All 0s gives the odd half no 1s at all; all 1s gives the even half thirteen.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp6.7.1</span><span class="ph understand">understand</span>What does a parity bit over each half of a frame catch, and why does making one half even and the other odd catch a frame stuck at one value?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp68">
+  <h2 class="sthead"><span class="stno">4comp68</span>Moves to Watch Out For</h2>
+  <p data-pid="0c6d09">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{thin is 0, thick is 1}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the digits are 1 and 2; read as 0 and 1 the carton names another number (4comp61)
+\text{upside down, the digits read wrong}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; parity of dark modules tells the half and the way it was read (4comp62)
+\text{one tall bar misread: still a digit}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one or three tall bars is no digit, so the misread shows (4comp63)
+\text{every symbol weighted 1}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; then a swap of two symbols leaves the sum alone (4comp64)
+\text{squawk } 7800\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each wheel is a base-eight digit, 0 to 7 (4comp65)
+\text{both parity bits even}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; then a frame of all 0s passes; one even and one odd catch it (4comp67)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp6.8.1</span><span class="ph understand">understand</span>Which move above weights every symbol alike, and which mistake does that let through?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·comp6.9.1</span><span class="tagq">do</span>Choose a number of your own, write it as thin and thick bars, and read it back from the bars to check.</div>
+  <div class="chq"><span class="chid">4·comp6.9.2</span><span class="tagq">make</span>Make up a code of tall and short bars in which every digit has the same count of tall bars, with as few bars a digit as give one pattern for every decimal digit, and say which single misreads it catches.</div>
+  <div class="chq"><span class="chid">4·comp6.9.3</span><span class="tagq">converse</span>Parity of dark modules tells left-half digits from right-half ones. Decide whether a code could still tell the direction of reading if every digit pattern had the same parity, and give one or a reason.</div>
+  <div class="chq"><span class="chid">4·comp6.9.4</span><span class="tagq">edge</span>Say what the two-parity frame does when exactly two bits flip, once with both in one half and once with one in each half.</div>
+  <div class="chq"><span class="chid">4·comp6.9.5</span><span class="tagq">open</span>A camera reading bars may see them blurred, and must guess where each bar ends. Say what a bar code could do so that blurred widths are still read right, and what that would cost in modules.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04comp5.html">← 4·comp5 · how do letters become bytes?</a><a href="r04comp7.html">4·comp7 · can a number catch its own mistakes? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0d7723">Thin and thick bars in twos are <b>Pharmacode</b>, and a numeral with digits 1 and 2 is <b>bijective base-2 numeration</b>. The shop code is the <b>Universal Product Code</b> (UPC-A) and its thirteen-digit form the <b>EAN-13</b>, now the <b>GTIN</b>; the end and middle patterns are <b>guard patterns</b>, the left, even-left and right patterns are the <b>L-, G- and R-codes</b>, and the first digit hidden in their choice is <b>parity encoding</b>. Two of five is the <b>two-out-of-five code</b>; the post’s bars are <b>POSTNET</b>, the pairs in bars and gaps are <b>Interleaved 2 of 5</b>, and three wide of nine is <b>Code 39</b>. The label code is <b>Code 128</b>, with code sets A, B and C, and its check is the <b>modulo 103 checksum</b>. The box is a <b>transponder</b> in <b>secondary surveillance radar</b>; the code question is <b>Mode A</b>, the height question <b>Mode C</b>, the four wheels give the <b>squawk code</b>, and the pulses are <b>P1</b>, <b>P2</b> (side-lobe suppression) and <b>P3</b>, answered between the <b>framing pulses</b> F1 and F2. The height code is the <b>Gillham code</b>, a kind of <b>Gray code</b>. The door wiring is the <b>Wiegand interface</b>, and the frame is the <b>26-bit Wiegand format</b> with its <b>facility code</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a043a5">Norman Joseph Woodland and Bernard Silver filed a patent for a bar code in 1949, granted in 1952. George Laurer at IBM designed the UPC, chosen in 1973, and the first scan in a shop was a pack of chewing gum in Troy, Ohio, on 26 June 1974; the thirteen-digit European code followed in 1977. David Allais at Intermec designed Interleaved 2 of 5 in 1972 and, with Ray Stevens, Code 39 in 1974; Computer Identics introduced Code 128 in 1981. The United States Postal Service began POSTNET in the early 1980s. The German firm Laetus devised Pharmacode. Radar replies grew from the identification sets of the Second World War, and the civil modes A and C were standardised later. John R. Wiegand studied the magnetic effect named for him in the 1970s, and readers built on it gave the interface its name.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

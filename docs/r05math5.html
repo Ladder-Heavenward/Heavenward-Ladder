@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·math5 · How Do Board Players Count Who Is Ahead?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05math4.html">← 5·math4 how did people reckon without machines?</a><a href="r05math6.html">next: 5·math6 how do lightning calculators do it? →</a></p>
+  <div class="tags"><span class="tag math">5·math5 · mathematics</span></div>
+  <h1>How Do Board Players Count Who Is Ahead?</h1>
+  <p data-pid="5b5a1b">How do board players count who is ahead? Not by the pieces on the board alone. A Go player counts the empty points next to each group, the points a group surrounds and what each move gains against playing elsewhere. A Reversi player counts moves and corners, not discs. A draughts player counts the gap that decides who must step in, and a hunter on a chase board counts colours. This page works each count, turns a gap in rank into stones or pieces given as odds, and solves a small board in full by listing its positions up to turns and flips.</p>
+  <p class="gesture" data-pid="e73b20">Ask what the game is really won by: the last breath of a group, surrounded points, the last move, a trapped piece. Then find a count that follows it move by move, and ask what each move does to that count. When two moves compete, count what each gains against playing elsewhere, and play the larger. When the count only changes by one each turn, look at whether it is odd or even.</p>
+</header>
+
+<section class="class step" data-step="5math51">
+  <h2 class="sthead"><span class="stno">5math51</span>Breaths and Capture</h2>
+  <p data-pid="f21d85">Jean plays Go: two players take turns putting stones on the points where the lines of a board cross. Stones of one colour joined along the lines make a group. From here on, a <i>breath</i> of a group is an empty point next to one of its stones along a line, counted once however many stones touch it. A group with no breaths is taken off the board. A lone stone in the middle has 4 breaths, on an edge 3, in a corner 2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: breaths">
+\text{one stone: } 4,\ 3,\ 2 @@ middle, edge, corner
+\text{two side by side, middle: } 6 @@ 
+\text{race: } a \text{ against } b,\ \text{you to move} @@ 
+\htmlClass{new}{\text{you take it if } a \ge b} @@ no breaths shared
+  </pre>
+  <p data-pid="babdfb">Breath technique: <b>count a group’s breaths as the empty points next to it, each once; the move that fills its last breath takes it; and in a race between two groups that share no breaths, the side to move wins if its group has at least as many breaths as the other.</b> Each turn takes one breath from one group. After your k-th move the other group has b − k breaths, and yours still has a − (k − 1), so you reach 0 on theirs first when a is at least b.</p>
+  <p data-pid="12e1da">Beginners play a first game in which the first capture wins. It is all breath counting, and teaches the race before the rest of the game.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math5.1.1</span><span class="ph understand">understand</span>How do you count the breaths of a group, and in a race between two groups that share no breaths, how do the counts decide who takes the other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math52">
+  <h2 class="sthead"><span class="stno">5math52</span>Two Holes Live, and No Quick Repeat</h2>
+  <p data-pid="30f690">Evita’s group surrounds two separate empty points, each closed in by her stones alone. From here on, a <i>hole</i> is such a point. Mike cannot play in a hole: his stone would have no breaths, so it would be taken at once, unless it took Evita’s group first by filling its last breath. With two holes, a stone in one leaves the other still empty, so no move fills the last breath. Her group can never be taken.</p>
+  <p data-pid="0da233">Two-hole technique: <b>a group with two separate holes cannot be taken, because the other side can fill only one at a time and a stone with no breaths is not allowed unless it takes; a group with one hole can be closed in and taken.</b></p>
+  <p data-pid="c7a3be">One shape could repeat for ever: a stone takes one stone, and the taken stone’s point at once lets the other side take back one stone, and so on. From here on, the <i>repeat ban</i> is the rule that a move may not bring back the whole board as it stood after one’s own last move. So the side that was just taken must play elsewhere first, and that move elsewhere must be a threat big enough to answer.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math5.2.1</span><span class="ph understand">understand</span>Why can a group with two separate holes never be taken while a group with one can, and what does the repeat ban forbid?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math53">
+  <h2 class="sthead"><span class="stno">5math53</span>Counting the Score</h2>
+  <p data-pid="640d6d">At the end of Randy’s game against Claire on a board of 9 lines by 9, every point is a stone or is empty and closed in by one colour. Randy counts his stones and the empty points he closes in: 45. Claire has the other 36. The second player gets points for not moving first. From here on, those are the <i>second-move points</i>, and Claire, second to move, gets 7.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the score">
+45 + 36 = 81 = 9 \cdot 9 @@ every point counted once
+45 - 36 = 9 @@ before second-move points
+\htmlClass{new}{9 - 7 = 2} @@ Randy by 2
+  </pre>
+  <p data-pid="704374">Score technique: <b>count each side’s stones plus the empty points it closes in, or its closed-in points plus the stones it has taken; both counts nearly always name the same winner, and second-move points given to the second player make up for moving second.</b> A half point added to them rules out a tie.</p>
+  <p data-pid="2bb6c4">Small boards can be read out in full, move by move. On a board of 5 lines by 5 the first player, starting in the middle, can take the whole board; on the full board of 19 by 19 no one can list the moves, so players count as they go.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math5.3.1</span><span class="ph understand">understand</span>How is a finished Go game scored, and what are the points given to the second player for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math54">
+  <h2 class="sthead"><span class="stno">5math54</span>What a Move Gains Against Playing Elsewhere</h2>
+  <p data-pid="1210df">Near the end of a game Terry has two places to play. At the first, if she plays she ends 6 points better off than if Joy plays there. At the second, the difference is 4. From here on, the <i>swing</i> of a place is the score if you play there less the score if the other side does. Write a₁ for her score at the first place if she plays it and a₂ if Joy does, and b₁ and b₂ at the second. If she plays the first, Joy takes the second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two closing moves">
+\text{she first, Joy second: } a_1 + b_2 @@ 
+\text{she second, Joy first: } b_1 + a_2 @@ 
+\text{difference: } (a_1 - a_2) - (b_1 - b_2) @@ swing less swing
+\htmlClass{new}{= 6 - 4 = 2} @@ the larger first gains 2
+  </pre>
+  <p data-pid="a3eb4d">From here on, a <i>closing move</i> is one the other side need not answer, so the turn passes, and a <i>forcing move</i> is one that threatens so much that the other side must answer, so you keep the turn. Swing technique: <b>count each move’s swing, what it gains against the other side playing there, and play the largest first; a forcing move keeps the turn, so it can be played before any closing move at no cost, and players count it as worth twice a closing move of the same swing.</b></p>
+  <p data-pid="084490">Playing elsewhere instead of answering a move is a choice too: count what the other side gains by playing again in the same place, and play elsewhere if your move there is larger.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math5.4.1</span><span class="ph understand">understand</span>How do you count what a move gains against playing elsewhere, and why does a move that must be answered count for more than one that need not be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math55">
+  <h2 class="sthead"><span class="stno">5math55</span>Shape by Breaths per Stone</h2>
+  <p data-pid="735655">Sarah lays three stones in the middle of the board, first in a straight line, then bent round a corner so that the fourth point of a little square is left empty. The straight three have 8 breaths; the bent three only 7, because two of their stones share a breath at the empty point.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three stones, two shapes">
+\text{straight: } 2 + 3 + 3 = 8 @@ ends, then the two long sides
+\text{bent round an empty point: } 7 @@ one breath shared
+\htmlClass{new}{8 \gt 7} @@ the bent shape wastes a breath
+  </pre>
+  <p data-pid="8a9d28">Shape technique: <b>judge a shape by its breaths per stone: a shape that makes two stones share a breath, as three stones bent round an empty point do, is slow, and shapes that keep many breaths per stone are strong.</b> Four stones left round the point of a single stone just taken face out in every direction with nothing inside, and an old saying values that shape very highly. Stones a knight’s move apart keep their breaths apart and still hold together.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math5.5.1</span><span class="ph understand">understand</span>How does counting breaths per stone judge whether a shape of stones is good or wasteful?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math56">
+  <h2 class="sthead"><span class="stno">5math56</span>One Rank, One Stone</h2>
+  <p data-pid="ad2d18">Go players climb a ladder of ranks. The lower part counts down to one, the upper part counts up from one, with no zero between. Evita is 5 on the lower part and Jean is 2 on the upper part: the gap is 4 steps down to 1, one step across, and one step up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a gap in rank">
+5 \to 1 \text{ lower}:\ 4 @@ 
+1 \text{ lower} \to 1 \text{ upper}:\ 1 @@ no zero between
+1 \text{ upper} \to 2 \text{ upper}:\ 1 @@ 
+\htmlClass{new}{4 + 1 + 1 = 6 \text{ stones}} @@ Evita starts with six
+  </pre>
+  <p data-pid="e38a60">Rank technique: <b>place ranks on one ladder of steps, read the gap between two players as a count of steps, and pay it in stones placed before play, one stone a step; a gap of one step is paid by letting the weaker take the first move with no second-move points.</b> With stones given, the second-move points drop to a half point, to rule out a tie.</p>
+  <p data-pid="9eb079">The ladder is a straight count, but the chance that the weaker wins at a given gap is not a straight line; rung 32’s curve for chances carries that part.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math5.6.1</span><span class="ph understand">understand</span>How is a gap in rank turned into stones placed before play, and why must the count of steps take care where the two parts of the ladder meet?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math57">
+  <h2 class="sthead"><span class="stno">5math57</span>Pieces Taken Off for Odds</h2>
+  <p data-pid="30c3ab">Mike plays shogi, a board game with kings, rooks, bishops and smaller pieces. He is much stronger than Joy, so he plays with pieces taken off his side before the start. For a small gap he removes one lance; for more, the bishop; then the rook; then rook and lance; then rook and bishop together, a two-piece handicap.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the odds ladder">
+\text{two-piece: rook, bishop} @@ 
+\text{four-piece: } + \text{ two lances} @@ 
+\text{six-piece: } + \text{ two knights} @@ 
+\text{eight-piece: } + \text{ two silvers} @@ 
+\htmlClass{new}{\text{ten-piece: } + \text{ two golds}} @@ king and pawns left
+  </pre>
+  <p data-pid="ccbb10">Odds-ladder technique: <b>arrange the odds a stronger player can give in order, each step taking off more than the one before, and read a gap between players as a number of steps on that ladder.</b> At the far end, the stronger player may keep only the king and three pawns held in hand.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math5.7.1</span><span class="ph understand">understand</span>How do odds given by taking pieces off form an ordered ladder, and how is a gap between players read on it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math58">
+  <h2 class="sthead"><span class="stno">5math58</span>Moves and Corners Over Discs</h2>
+  <p data-pid="4cc9e5">Claire plays Reversi. A disc placed so that it closes in a line of the other colour, at both ends, flips that line to her colour. Midway through, Randy has 20 discs and she has 6, but she has 9 places she can play and he has 2. She is ahead.</p>
+  <p data-pid="1451f9">A disc is flipped only when it lies between two discs of the other colour on a line. A corner disc ends every line through it, so it can never be flipped. Discs along an edge next to a filled corner become fixed the same way. From here on, a <i>fixed disc</i> is one that can never be flipped.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three counts">
+\text{moves: } 9 \text{ against } 2 @@ room to choose
+\text{fixed discs: corners first} @@ they never change
+\htmlClass{new}{60 \text{ empty at the start}} @@ without passes, the second player moves last
+  </pre>
+  <p data-pid="20821e">Mobility technique: <b>judge a Reversi position by the moves each side has and by its fixed discs, not by its discs now; leave the other side few moves, take corners, and aim to make the last move in each empty region.</b> Each move fills one square, so in an empty region of odd size, the side that plays there first also plays there last, if both play on in it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math5.8.1</span><span class="ph understand">understand</span>Why is a Reversi position judged by moves and discs that can never be flipped rather than by the discs each side has now?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math59">
+  <h2 class="sthead"><span class="stno">5math59</span>Forced Capture and the Squeeze</h2>
+  <p data-pid="88e4c5">Terry plays draughts against Jean. A piece takes an enemy piece next to it by jumping over it to the empty square beyond, and a player who can take must take. Late in the game each has one piece left, facing along one narrow diagonal lane with no room to step aside, and each must step forward one square a turn. Whoever steps next to the other with an empty square behind is jumped.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a gap of empty squares">
+\text{each turn: gap less } 1 @@ 
+\text{gap } 1 \text{ on your turn: you step in} @@ and are jumped
+\htmlClass{new}{\text{gap odd on your turn: you lose the piece}} @@ two steps a round
+  </pre>
+  <p data-pid="3f21e0">From here on, a side has <i>the squeeze</i> when the other side is to move with an odd gap. Squeeze technique: <b>when a gap closes by one each turn and the side that must step in loses, the side to move loses if the gap is odd; each spare move one side can make elsewhere changes who must step in.</b> Forced capture makes a related count: give one piece to force a jump that lets you jump two back.</p>
+  <p data-pid="604305">Draughts players use a fuller count of the squeeze over the whole board. The whole game of draughts on the board of 8 by 8 has been worked out by computer: with best play on both sides, it is a draw.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math5.9.1</span><span class="ph understand">understand</span>When a gap between two pieces closes by one each turn, how does its count decide who must step in, and what do spare moves elsewhere change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math510">
+  <h2 class="sthead"><span class="stno">5math510</span>Hunters and a Runner: Colour the Points</h2>
+  <p data-pid="efb851">Joy plays a chase game on a grid of points. Her one hunter and Sarah’s runner take turns stepping along a line to a neighbouring point, and the hunter wins by stepping onto the runner. Colour the points like a chessboard: every step changes a piece’s colour.</p>
+  <p data-pid="e525be">Between two of the hunter’s turns, the hunter steps once and the runner steps once, so both colours change and whether the two pieces stand on the same colour is kept. To step onto the runner, the hunter must start next to it, on the other colour. So if they stand on the same colour on the hunter’s turn, the hunter can never land on the runner (4l3’s kept statement).</p>
+  <pre class="lines" data-k="ember" data-label="this page: colours on the hunter’s turn">
+\text{hunter steps: its colour changes} @@ 
+\text{runner steps: its colour changes} @@ 
+\htmlClass{new}{\text{same or different: kept}} @@ two changes a round
+  </pre>
+  <p data-pid="d1969e">Colour technique: <b>on a board where every step joins two colours, whether a chaser can ever land on its runner is fixed by their colours on the chaser’s turn; to change it, a side needs a waiting move, which a board with a triangle of lines allows.</b> Hunt games make the sides unequal, a few hunters against one runner or one strong piece against many, and their boards often have slanting lines. On the small hare-and-hounds board this kind of count decides who wins.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math5.10.1</span><span class="ph understand">understand</span>On a board where every step changes colour, why can a chaser who stands on the runner’s colour on its turn never land on it, and what lets a side change that?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math511">
+  <h2 class="sthead"><span class="stno">5math511</span>Mills: Solve a Small Board by Hand</h2>
+  <p data-pid="e509c0">Randy and Claire play a small mill game on a board of 3 points by 3, each with three pieces, trying to make a row of three. The board looks the same after a quarter turn or a flip, eight ways in all, so many positions are copies of each other. From here on, a <i>turned copy</i> of a position is what it becomes after a turn or a flip of the board.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one piece each, up to turned copies">
+9 \cdot 8 = 72 \text{ positions} @@ stages multiply (4k6)
+\text{first in the middle: } 2 @@ other in a corner or on a side
+\text{first in a corner: } 5,\ \text{on a side: } 5 @@ 
+\htmlClass{new}{2 + 5 + 5 = 12} @@ twelve kinds, not seventy-two
+  </pre>
+  <p data-pid="5a045b">Turned-copy technique: <b>to solve a small game by hand, list its positions only up to turned copies, since a turned copy wins or loses exactly as the position does, and work back from the positions already won or lost.</b> Working back is the reasoning from the end of 5·econ7. On the three-by-three boards the whole tree fits on a few pages; the larger mill board with nine pieces each needed a computer, which found a draw.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math5.11.1</span><span class="ph understand">understand</span>Why may a small board game be solved by listing positions only up to turns and flips, and how does that shrink the count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math512">
+  <h2 class="sthead"><span class="stno">5math512</span>Moves to Watch Out For</h2>
+  <p data-pid="e39caa">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one hole, so it lives}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with one hole the other side fills the outside breaths, then the hole, and takes it (5math52)
+\text{count only the stones taken}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the score also counts closed-in points, or stones on the board (5math53)
+\text{play the closing move first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a forcing move keeps the turn, so it costs nothing to play it before the largest closing move (5math54)
+\text{a gap of one rank: one stone}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; one step is paid by the first move with no second-move points; stones start at two steps (5math56)
+\text{Reversi: most discs now}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; discs flip back; moves and fixed discs decide the end (5math58)
+\text{same colour, the hunter closes in}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; on its turn the colours are kept, so it never lands on the runner (5math510)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math5.12.1</span><span class="ph understand">understand</span>Which move above trusts a count of discs or stones that can still change, and what count should replace it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·math5.13.1</span><span class="tagq">do</span>Set up a capturing race of your own between two groups that share no breaths, count the breaths, say who wins with each side to move, and play it out to check.</div>
+  <div class="chq"><span class="chid">5·math5.13.2</span><span class="tagq">make</span>Make up a small game on a board of your choice where every step changes colour, and give a rule that lets one side change the colour count; say how it changes who can win.</div>
+  <div class="chq"><span class="chid">5·math5.13.3</span><span class="tagq">converse</span>A group with two separate holes cannot be taken. Decide whether every group that cannot be taken must have two separate holes, and find a group that lives some other way, or give a reason none does.</div>
+  <div class="chq"><span class="chid">5·math5.13.4</span><span class="tagq">edge</span>Say what the breath race gives when the two groups share a breath, and how the count must change.</div>
+  <div class="chq"><span class="chid">5·math5.13.5</span><span class="tagq">open</span>Small Go boards have been read out in full by computer, but the full board has not. Say what grows so fast with the size of the board that full reading stops, and what a player counts instead.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05math4.html">← 5·math4 · how did people reckon without machines?</a><a href="r05math6.html">5·math6 · how do lightning calculators do it? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d08059">A breath is a <b>liberty</b>, a breath race is a <b>capturing race</b> or <b>semeai</b>, and the first-capture-wins game is <b>capture go</b> or <b>atari go</b>. A hole is an <b>eye</b>, and a group with two is said to <b>live</b>; the repeat ban is the <b>ko</b> rule, and a threat made elsewhere is a <b>ko threat</b>. Counting stones plus closed-in points is <b>area scoring</b>, counting closed-in points plus captures is <b>territory scoring</b>, and the second-move points are <b>komi</b>. A swing is counted by <b>deiri</b> counting; a closing move is <b>gote</b>, a forcing move <b>sente</b>, taking away the other side’s forcing move is <b>reverse sente</b>, and playing elsewhere is <b>tenuki</b>. Three stones bent round an empty point are the <b>empty triangle</b>, the four stones round a taken stone the <b>ponnuki</b>, and the knight’s move the <b>keima</b>. The ranks are <b>kyu</b> (the lower part) and <b>dan</b> (the upper), paid in <b>handicap stones</b>. The shogi odds are <b>handicaps</b>: lance, bishop, rook, rook and lance, <b>two-piece</b>, four-piece, six-piece, eight-piece, ten-piece and <b>three pawns</b>. Reversi is also sold as <b>Othello</b>; the counts are <b>mobility</b>, <b>stable discs</b> and <b>parity</b>. In draughts (checkers), the squeeze is <b>the move</b> or <b>opposition</b>, and the rule to take is <b>forced capture</b>. The chase boards are <b>hunt games</b>: fox and geese, <b>hare and hounds</b>, bagh-chal and the tafl games. The small mill game is <b>three men’s morris</b>, the larger <b>nine men’s morris</b>, with achi, picaria and morabaraba as kin; a game read out in full is <b>solved</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="13c44e">Go was played in China more than two thousand years ago. Erik van der Werf and colleagues read out the board of 5 by 5 by computer in 2002. Komi became standard in Japan in the twentieth century, and has been set at 6½ or 7½ points since the early 2000s. Reversi was devised in England in the 1880s, and Goro Hasegawa sold its modern form as Othello in 1971. Jonathan Schaeffer’s team, with the program Chinook, showed in 2007 that draughts on the board of 8 by 8 is a draw. Ralph Gasser showed by computer in the 1990s that nine men’s morris is a draw. Édouard Lucas wrote on hare and hounds in the nineteenth century, and Elwyn Berlekamp, John Conway and Richard Guy took it up in <i>Winning Ways</i> (1982).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

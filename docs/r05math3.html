@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·math3 · How Can You Count Without Counting One by One?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05math2.html">← 5·math2 can a picture do the sum?</a><a href="r05math4.html">next: 5·math4 how did people reckon without machines? →</a></p>
+  <div class="tags"><span class="tag math">5·math3 · mathematics</span></div>
+  <h1>How Can You Count Without Counting One by One?</h1>
+  <p data-pid="30355a">How can you count without counting one by one? A cup with thirteen players, a chessboard full of squares, a pancake under a knife, a tower of people standing on backs: each has a count that is slow to tally and quick to reason out. This page counts what each step removes or adds, sorts things by size and adds the piles, counts one collection from two ends, singles out one member and splits on whether it is in, and builds three tables by adding entries above. Along the way a pattern that starts 1, 2, 4, 8, 16 breaks, a pairing makes a sum come out as a square, and a count of pieces of lines caps how many triangles straight lines can make.</p>
+  <p class="gesture" data-pid="039337">Before you count, ask what each step does to the count: removes one, adds the pieces it cuts, or adds the entries above it. Or find the total two ways, and set the two counts equal. Check every formula against a small case you can tally by hand, and never trust a pattern of first few cases until a reason backs it.</p>
+</header>
+
+<section class="class step" data-step="5math31">
+  <h2 class="sthead"><span class="stno">5math31</span>Count What Each Match Removes</h2>
+  <p data-pid="d18bfa">Joy runs a knockout cup for 13 players. Each match has two players and a loser who goes home; a player with no opponent in a round waits for the next. Joy wants to book the hall for the right number of matches. Rounds are messy with 13, but every match sends exactly one player home, and at the end exactly one player is left.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a knockout cup of 13">
+\text{start: } 13 \text{ players} @@ 
+\text{each match: one player out} @@ 
+\text{end: } 1 \text{ player left} @@ the winner
+\htmlClass{new}{13 - 1 = 12 \text{ matches}} @@ one match for each player out
+  </pre>
+  <p data-pid="ba0c48">Removal technique: <b>when every step removes exactly one thing and the steps stop with a known number left, the number of steps is the number at the start less the number at the end, however the steps are grouped.</b> The matches and the players sent home are matched one to one (4k1), so they have one count (4k4).</p>
+  <p data-pid="9f0cbe">The same count settles other puzzles. A bar of chocolate of 6 squares by 4 is snapped along lines into single squares, one piece snapped in two at each snap. Each snap makes one more piece, so 24 squares need 23 snaps, in any order.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math3.1.1</span><span class="ph understand">understand</span>How do you count the matches of a knockout cup without counting its rounds, and why does the grouping into rounds not matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math32">
+  <h2 class="sthead"><span class="stno">5math32</span>Sort by Size, Then Add</h2>
+  <p data-pid="db318f">Evita asks how many squares are drawn on a chessboard. Not 64: there are the small ones, and bigger squares made of 2 by 2, 3 by 3, up to the whole board. Sort them by size. A square of 2 by 2 can have its top left corner in 7 places across and 7 down, so there are 7 · 7 of them. A square of k by k has 9 − k places each way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: squares on a chessboard, by size">
+1 \times 1:\ 8 \cdot 8 = 64 @@ 
+2 \times 2:\ 7 \cdot 7 = 49 @@ 
+3 \times 3, \ldots, 8 \times 8:\ 36, 25, 16, 9, 4, 1 @@ 
+\htmlClass{new}{64 + 49 + \cdots + 1 = 204} @@ the sum of the first eight squares
+  </pre>
+  <p data-pid="2e1f59">Sort-and-add technique: <b>split what you count into piles by a feature such as size, count each pile by its own rule, and add the piles (4k5).</b> On an n by n board the piles are the squares of 1 to n, and their sum has a closed count. Like 4k8’s doubled sum, it is stated multiplied, so no dividing is needed: six times the sum of the first n squares is n times n + 1 times 2n + 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: six times the sum of squares, by induction">
+6 \cdot 0 = 0 = 0 \cdot 1 \cdot 1 @@ the base
+\text{assume } 6 \textstyle\sum_{i \le n} i^2 = n(n + 1)(2n + 1) @@ the hypothesis
+n(n + 1)(2n + 1) + 6(n + 1)^2 @@ sum-one-more (4k7)
+= (n + 1)(2n^2 + 7n + 6) @@ grid of cells (5i2)
+\htmlClass{new}{= (n + 1)(n + 2)(2n + 3)} @@ the claim for n + 1 (4c)
+  </pre>
+<div class="eqline c6" data-tex="8 \cdot 9 \cdot 17 = 1224 = 6 \cdot 204"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math3.2.1</span><span class="ph understand">understand</span>How does sorting by size turn a count of all the squares on a square board into a sum, and how is a closed count for that sum proved?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math33">
+  <h2 class="sthead"><span class="stno">5math33</span>Count From Both Ends</h2>
+  <p data-pid="d412f4">Sarah’s garden bed has six sides, with a post at each corner. She runs a string between every two posts that are not next to each other. Each post sends a string to the three posts that are not itself or its two neighbours: 6 · 3 = 18 string ends. Every string has two ends, so there are 9 strings.</p>
+  <p data-pid="b26522">Count-two-ways technique: <b>count one collection of pairs, such as a string and one of its ends, once by the first member and once by the second; the two counts are equal, and each tells you something about the other.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: strings across a bed with n corners">
+n \cdot (n - 3) \text{ ends} @@ n posts, n − 3 strings each
+2 \cdot \text{strings} = n(n - 3) @@ two ends a string
+\htmlClass{new}{6 \cdot 3 = 18 = 2 \cdot 9} @@ Sarah’s six sides
+  </pre>
+  <p data-pid="4b9d86">The same counting proves a fact about the choosing table. Count the committees of k from n people that have one member named chair. Choose the committee first and then its chair, or the chair first and then the other k − 1 from the n − 1 left. Both count the same pairs (4k6, 4k13).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a committee and its chair">
+k \cdot \tbinom{n}{k} = n \cdot \tbinom{n - 1}{k - 1} @@ committee first; chair first
+\htmlClass{new}{3 \cdot 10 = 30 = 5 \cdot 6} @@ three from five
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math3.3.1</span><span class="ph understand">understand</span>What is it to count one collection of pairs two ways, and how does that give the number of lines joining corners that are not neighbours?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math34">
+  <h2 class="sthead"><span class="stno">5math34</span>Single Out One Member</h2>
+  <p data-pid="f73576">Claire has runners numbered 0 to 4 and picks a team of three. She sorts the teams by the highest number on the team. If the highest is 4, the other two come from 0 to 3; if it is 3, from 0 to 2; if it is 2, they are 0 and 1. Every team has exactly one highest number, so the piles add.</p>
+  <pre class="lines" data-k="ember" data-label="this page: teams of three from five, by the highest">
+\text{highest } 2:\ \tbinom{2}{2} = 1 @@ 
+\text{highest } 3:\ \tbinom{3}{2} = 3 @@ 
+\text{highest } 4:\ \tbinom{4}{2} = 6 @@ 
+\htmlClass{new}{1 + 3 + 6 = 10 = \tbinom{5}{3}} @@ every team, once
+  </pre>
+  <p data-pid="db512a">Single-out technique: <b>pick one member of the set, ask of each thing counted whether that member is in it, or which member plays a special part, and add the piles.</b> 4k13 used it to prove the choosing table counts parts: a committee has Joy on it or not.</p>
+  <p data-pid="aa9eb2">With the highest member singled out, the parts with k + 1 members of a set of n + 1 numbered members sort by their highest member m, and the other k come from the m below it.</p>
+<div class="eqline c6" data-tex="\textstyle\sum_{m \le n} \tbinom{m}{k} = \tbinom{n + 1}{k + 1}"></div>
+  <p data-pid="155fdf">On the choosing table this sum runs down one slanting line and turns at the bottom to the entry below and beside it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math3.4.1</span><span class="ph understand">understand</span>How does singling out one member, or the highest member, split a count into piles, and what sum down the choosing table does it give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math35">
+  <h2 class="sthead"><span class="stno">5math35</span>Coins in a Fountain</h2>
+  <p data-pid="37ee28">Randy lays coins in a row touching, then stacks more coins above, each one resting in the dip between two touching coins of the row below. From here on, a <i>fountain</i> is such a stack, counted by its bottom row. With 3 coins at the bottom there are 5 fountains: nothing above, one coin in either dip, two coins in both dips, or those two with one more on top.</p>
+  <p data-pid="fcfb89">Single out the leftmost coin of the bottom row. Walk along the dips of the second row from the left until the first empty dip, or to the end. Say that dip lies just right of bottom coin j. Above coins 1 to j sits a full second row of j − 1 coins, with any fountain on it. Right of the empty dip, coins j + 1 to the end carry any fountain of their own.</p>
+  <pre class="lines" data-k="ember" data-label="this page: fountains, by the first empty dip">
+F(0) = 1,\ F(1) = 1 @@ no coins; one coin
+F(m) = \textstyle\sum_{j = 1}^{m} F(j - 1) \cdot F(m - j) @@ left part, then right part (4k6)
+F(3) = 2 + 1 + 2 = 5 @@ 
+\htmlClass{new}{F(4) = 5 + 2 + 2 + 5 = 14} @@ 
+  </pre>
+  <p data-pid="974d22">First-gap technique: <b>to count stacks that split at a first gap, single out that gap: the part before it and the part after it are smaller stacks of the same kind, so the count is a sum of products of smaller counts.</b> Each F needs only the F of fewer coins, so 4h12’s strong induction fixes the whole list: 1, 1, 2, 5, 14, 42.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math3.5.1</span><span class="ph understand">understand</span>How does singling out the first empty place in the second row turn a count of coin stacks into a sum of products of smaller counts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math36">
+  <h2 class="sthead"><span class="stno">5math36</span>Six Around One Entry</h2>
+  <p data-pid="363533">Terry circles the entry 10 in row 5 of 4k12’s choosing table. Around it stand six entries: 4 and 6 above, 5 and 10 beside, 15 and 20 below. Going round, she takes every other one and multiplies, then the other three.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the six around ten">
+4 \cdot 10 \cdot 15 = 600 @@ above left, right, below left
+6 \cdot 20 \cdot 5 = 600 @@ above right, below right, left
+\htmlClass{new}{600 = 600} @@ 
+  </pre>
+  <p data-pid="1b4f59">Six-around technique: <b>around any entry of the choosing table, the product of three alternate neighbours equals the product of the other three.</b> Each entry is a quotient of factorials: by 4k14’s product identity and 5c’s division, n choose k is n! over k! times (n − k)!.</p>
+  <p data-pid="95d21f">Both products have (n − 1)!, n! and (n + 1)! on top. Below, one product has (k − 1)!, k! and (k + 1)!, and (n − k − 1)!, (n − k)! and (n − k + 1)!, and the other product has the same six in a different order. So the products are equal.</p>
+<div class="eqline c6" data-tex="\tbinom{n-1}{k-1}\tbinom{n}{k+1}\tbinom{n+1}{k} = \tbinom{n-1}{k}\tbinom{n+1}{k+1}\tbinom{n}{k-1}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math3.6.1</span><span class="ph understand">understand</span>Around an entry of the choosing table, which two groups of three neighbours have equal products, and why do the factorials make them equal?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math37">
+  <h2 class="sthead"><span class="stno">5math37</span>What Each New Cut Adds</h2>
+  <p data-pid="a89afb">Mike cuts a round pancake with straight cuts, not caring if the pieces match, to get as many pieces as he can. One cut gives 2, two give 4, three give 7. A new cut that crosses every earlier cut, at points of its own, is chopped by them into one piece more than it crosses, and each piece of the cut splits one piece of pancake in two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pieces of pancake">
+\text{cut } k + 1 \text{ crosses } k:\ +\,(k + 1) @@ one piece more than it crosses
+1 + (1 + 2 + \cdots + n) @@ 
+\htmlClass{new}{1 + \tfrac{n(n + 1)}{2}:\ 1, 2, 4, 7, 11, 16} @@ the doubled sum (4k8)
+  </pre>
+  <p data-pid="c62ccd">Add-the-new technique: <b>start from the count before any cut, and add what each new cut adds; a cut chopped into a number of pieces by the earlier cuts adds that number of pieces.</b></p>
+  <p data-pid="1f95ee">For a cake cut by flat cuts, the new cut is itself a flat face, and the earlier cuts slice it the way straight cuts slice a pancake. So cut n + 1 adds the pancake count for n cuts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pieces of cake">
+\text{cake}(n + 1) = \text{cake}(n) + \text{pancake}(n) @@ 
+1,\ 1 + 1,\ 2 + 2,\ 4 + 4,\ 8 + 7,\ 15 + 11 @@ 
+\htmlClass{new}{1,\ 2,\ 4,\ 8,\ 15,\ 26} @@ 
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math3.7.1</span><span class="ph understand">understand</span>How do you count the most pieces that straight or flat cuts can make, by counting what each new cut adds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math38">
+  <h2 class="sthead"><span class="stno">5math38</span>A Pattern That Breaks</h2>
+  <p data-pid="40ba51">Jean marks points round a circle and joins every two with a straight line, placing the points so that no three lines meet at one point inside. Two points make 2 regions, three make 4, four make 8, five make 16. Six make 31, not 32.</p>
+  <p data-pid="10c476">Count what each line adds. A new line crossing c earlier lines is cut into c + 1 pieces, and each piece splits a region in two. So the regions are 1, plus one for each line, plus one for each crossing. Each crossing is made by two lines whose four ends are four of the points, and every four points give exactly one crossing: the two lines that join them across.</p>
+  <pre class="lines" data-k="ember" data-label="this page: regions from n points">
+1 + \tbinom{n}{2} + \tbinom{n}{4} @@ start, lines, crossings (4k13)
+n = 5:\ 1 + 10 + 5 = 16 @@ 
+\htmlClass{new}{n = 6:\ 1 + 15 + 15 = 31} @@ not 32
+  </pre>
+  <p data-pid="4150b4">Broken-pattern technique: <b>a guess that fits the first cases is not a count; count by a reason, such as what each step adds, and check the guess against the reason.</b> Doubling fits five cases here and fails at the sixth. The pancake, the cake and the circle all begin 1, 2, 4, 8, and part after. Rung 42 counts the same regions again by its rule for corners, edges and faces.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math3.8.1</span><span class="ph understand">understand</span>Why can a pattern that fits the first several cases still be wrong, and how does counting what each line adds give the true count of regions in a circle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math39">
+  <h2 class="sthead"><span class="stno">5math39</span>Three Above, Not Two</h2>
+  <p data-pid="605746">Joy rides a lift in a tall building. Each minute it goes up a floor, stays, or goes down a floor. She counts the ways to be at each floor after some minutes, starting from the middle. To be on a floor now, the lift was on that floor, the one above or the one below a minute ago, so each count is the sum of three counts in the row before.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the three-way table">
+1 @@ start
+1\ \ 1\ \ 1 @@ one minute
+1\ \ 2\ \ 3\ \ 2\ \ 1 @@ 
+1\ \ 3\ \ 6\ \ 7\ \ 6\ \ 3\ \ 1 @@ 
+1\ \ 4\ \ 10\ \ 16\ \ \htmlClass{new}{19}\ \ 16\ \ 10\ \ 4\ \ 1 @@ four minutes
+  </pre>
+  <p data-pid="983f9f">From here on, the <i>three-way table</i> is this table: row 0 is a single 1, and each entry of a next row is the sum of the three entries above it, counting a missing one as 0. Three-above technique: <b>each entry of the three-way table is the sum of the three entries above it, and row n gives the counts of the terms of (1 + x + x²) multiplied by itself n times.</b> By 5i2’s grid of cells, multiplying a row by 1 + x + x² adds each count to the terms one and two places on, which is the sum of three above.</p>
+  <p data-pid="e150d3">The middle entries, 1, 1, 3, 7, 19, count the rides that end where they began. If the lift may never go below its starting floor, the count is the middle entry less the entry two to its side. A ride that dips below first touches the floor under the start; reflect every step after that touch, up for down, and it ends two floors below the start. That matches the dipping rides one to one with all rides ending two below (4k1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: rides that never dip">
+3 - 1,\ 7 - 3,\ 19 - 10 @@ 
+\htmlClass{new}{2,\ 4,\ 9} @@ rows two, three, four
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math3.9.1</span><span class="ph understand">understand</span>How is each entry of the three-way table made from the row above, and how does reflecting part of a ride count the rides that never dip below their start?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math310">
+  <h2 class="sthead"><span class="stno">5math310</span>Weight Down a Pyramid of People</h2>
+  <p data-pid="b164aa">Evita, Sarah, Claire and others stand in a pyramid of people: one on top, two under, then three, then four, then five, each person kneeling on two below. Count each person’s weight as 1. From here on, a person’s <i>load</i> is the weight on their back. Each person passes their own weight plus their load down, half to each of the two below.</p>
+  <pre class="lines" data-k="ember" data-label="this page: loads, row by row">
+\text{row 2: } \tfrac12,\ \tfrac12 @@ half of the top person each
+\text{row 3: } \tfrac34,\ \tfrac32,\ \tfrac34 @@ half of 1½ from each side
+\text{row 4: } \tfrac78,\ \tfrac{17}8,\ \tfrac{17}8,\ \tfrac78 @@ 
+\htmlClass{new}{\text{row 5: } \tfrac{15}{16},\ \tfrac52,\ \tfrac{25}8,\ \tfrac52,\ \tfrac{15}{16}} @@ the middle carries most
+  </pre>
+  <p data-pid="b3cb6b">Load technique: <b>work down a triangle of rows; each person’s load is half the weight and load of each of the two people above, so each row follows from the row before by halves and adding.</b> The fractions are 5c’s and 5h3’s.</p>
+  <p data-pid="1b344e">A check: a row’s loads add to the weight of everyone above it. Above row 5 stand 1 + 2 + 3 + 4 = 10 people (4k8), and the loads of row 5 add to 10. The person at an end of a row carries less than one person’s weight; the person in the middle of a long bottom row carries the most.</p>
+<div class="eqline c6" data-tex="\tfrac{15}{16} + \tfrac52 + \tfrac{25}8 + \tfrac52 + \tfrac{15}{16} = 10"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math3.10.1</span><span class="ph understand">understand</span>How do you work out the weight on each person in a pyramid of people, row by row, and what checks the row’s total?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math311">
+  <h2 class="sthead"><span class="stno">5math311</span>Small Half Against Big Half</h2>
+  <p data-pid="91ab37">Sarah writes 1 to 6 on cards and deals them into two hands of three. She sorts one hand up and the other down, sets them in pairs, and adds the gap in each pair, the larger less the smaller. With hands 1, 4, 5 and 6, 3, 2 the gaps are 5, 1 and 3, and they add to 9. Every deal gives 9.</p>
+  <p data-pid="ca6662">From here on, the <i>small half</i> is the numbers 1 to N and the <i>big half</i> is N + 1 to 2N. In every pair, one card is small and one is big. Say the cards of pair i were both small. The hand sorted up has i cards at most as large as its card in pair i, and the hand sorted down has N − i + 1 cards at most as large as its card there. That is N + 1 different small cards, and there are only N. Both big fails the same way.</p>
+  <p data-pid="f08487">Pairing technique: <b>when a pairing always puts one member from each of two known halves together, a sum of gaps is the sum of one half less the sum of the other, whatever the pairing was.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the sum of the gaps">
+(N + 1) + \cdots + 2N - (1 + \cdots + N) @@ big half less small half
+= N + N + \cdots + N @@ pair the two sums term by term
+\htmlClass{new}{= N \cdot N} @@ 4 + 5 + 6 − 1 − 2 − 3 = 9
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math3.11.1</span><span class="ph understand">understand</span>When the numbers up to twice a count are split into two equal sets sorted opposite ways, why does every pair hold one small and one big number, and what does that make the sum of the gaps?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math312">
+  <h2 class="sthead"><span class="stno">5math312</span>Triangles From Straight Lines</h2>
+  <p data-pid="02f7c4">Terry draws 5 straight lines on paper, no two parallel and no three through one point, and wants as many separate triangles as she can, triangles whose insides hold no part of a line. Her best is 5. Could a cleverer drawing make 6?</p>
+  <p data-pid="f25b14">Count the pieces of lines. Each line is crossed by the other 4 at 4 points, which cut it into 3 inner pieces and two ends running off the page. A triangle’s three sides are inner pieces of three lines. A piece is a side of at most one triangle: the triangles on its two sides would both be bounded by the same three lines, and two lines cross only once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: k lines, inner pieces">
+k \text{ lines},\ k - 2 \text{ inner pieces each} @@ k − 1 crossings on each line
+3 \cdot \text{triangles} \le k(k - 2) @@ three pieces each, none shared
+\htmlClass{new}{k = 5:\ 3 \cdot \text{triangles} \le 15} @@ so at most 5
+  </pre>
+  <p data-pid="1beff7">Piece-count technique: <b>to cap how many shapes fit, count the parts each shape must use and how many shapes can share a part; the shapes are at most the parts times the sharing, over the parts each shape uses.</b> For lines this caps the triangles at the largest whole number at most k(k − 2) over 3. The cap is reached for 3, 4 and 5 lines, but 6 lines make at most 7, one short of the cap.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math3.12.1</span><span class="ph understand">understand</span>How does counting the inner pieces of lines cap the number of separate triangles that straight lines can make?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math313">
+  <h2 class="sthead"><span class="stno">5math313</span>Moves to Watch Out For</h2>
+  <p data-pid="d5f925">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+13 \text{ players: } 6 + 3 + 2 + 1 \text{ matches}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the rounds with a waiting player are easy to miss; count the players sent home instead (5math31)
+\text{squares on a chessboard: } 64\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the bigger squares made of several small ones count too; sort by size and add (5math32)
+\text{strings: } 6 \cdot 3 = 18\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each string was counted once at each end; halve the count of ends (5math33)
+1, 2, 4, 8, 16, \text{ so next } 32\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a pattern of first cases is not a reason; six points give 31 (5math38)
+\text{each entry: the two above}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; that is the choosing table; the three-way table adds three above (5math39)
+\text{a piece borders two triangles}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; two triangles on one piece would need two lines to cross twice (5math312)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math3.13.1</span><span class="ph understand">understand</span>Which move above trusts a pattern of first cases, and what reason gives the true count instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·math3.14.1</span><span class="tagq">do</span>Count the rectangles of every shape drawn on a square board of your choice by sorting them by the rows and columns their edges lie on, and check the total against a small board tallied by hand.</div>
+  <div class="chq"><span class="chid">5·math3.14.2</span><span class="tagq">make</span>Make up a counting fact about committees, teams or stacks that comes from counting one collection two ways, and give both counts.</div>
+  <div class="chq"><span class="chid">5·math3.14.3</span><span class="tagq">converse</span>Counting what each cut adds gives the most pieces when every new cut crosses every earlier one at new points. Decide whether any drawing with fewer crossings can still reach that most, and give a reason.</div>
+  <div class="chq"><span class="chid">5·math3.14.4</span><span class="tagq">edge</span>Say what the count of regions in a circle gives when three of the lines are allowed to meet at one point inside, and which step of the count breaks.</div>
+  <div class="chq"><span class="chid">5·math3.14.5</span><span class="tagq">open</span>For most numbers of lines nobody knows the greatest number of separate triangles. Say what a drawing would have to do to reach the cap from counting pieces, and why that is hard to arrange.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05math2.html">← 5·math2 · can a picture do the sum?</a><a href="r05math4.html">5·math4 · how did people reckon without machines? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a89bf6">Counting what each match removes is the count of a <b>single-elimination tournament</b>. The sum of the first n squares is a <b>square pyramidal number</b>. Counting one collection two ways is <b>double counting</b>, and the proofs of this page are <b>combinatorial proofs</b>; singling out one member is the <b>method of distinguished element</b>, and the sum down a slanting line of the choosing table is the <b>hockey-stick identity</b> or <b>Christmas stocking identity</b>. A fountain counted by its bottom row is counted by the <b>Catalan numbers</b>; the stacks are <b>coins in a fountain</b>, an article that also counts them by their total coins. The six around one entry is the <b>Star of David</b> property of <b>Pascal’s triangle</b>, which has a twin for greatest common divisors. The <b>glove problem</b> is a further short counting puzzle of the same family. The pancake count is the <b>lazy caterer’s sequence</b> (the <b>central polygonal numbers</b>), the cake count the <b>cake numbers</b>, and the regions in a circle <b>Moser’s circle problem</b> or <b>dividing a circle into areas</b>. The three-way table is the <b>trinomial triangle</b>, its middle entries the <b>central trinomial coefficients</b>, and the rides that never dip are counted by the <b>Motzkin numbers</b>; reflecting a ride is the <b>reflection principle</b>. The pyramid of people is a <b>human pyramid</b>. The sum of gaps is <b>Proizvolov’s identity</b>, and the triangles from lines are the <b>Kobon triangle problem</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="6bbc5e">Jakob Steiner counted the regions made by lines in the plane in 1826. Leo Moser posed the circle problem, which appeared widely in the twentieth century as a warning about guessing from cases. Archimedes summed squares in <i>On Spirals</i> in the third century BCE, and Leonardo of Pisa (Fibonacci) gave the sum in 1225. Leonhard Euler studied the central trinomial coefficients in the eighteenth century, and Theodore Motzkin introduced his numbers in 1948. Verner Hoggatt and Walter Hansell published the product form of the Star of David in 1971, and Henry Gould its common divisor form in 1972. Andrew Odlyzko and Herbert Wilf studied coins in a fountain in 1988. Vyacheslav Proizvolov posed his identity in the 1980s. Kobon Fujimura, a Japanese puzzle author, posed the triangle problem, and Saburo Tamura proved the cap from counting pieces; G. Clément and J. Bader lowered it by one for some numbers of lines in 2007.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

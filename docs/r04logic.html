@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·logic · How Do You Solve a Puzzle by Crossing Out Cases?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04eng.html">← 4·eng how are loops and knots counted into cloth?</a><a href="r04logic2.html">next: 4·logic2 when does one more step prove everything? →</a></p>
+  <div class="tags"><span class="tag logic">4·logic · logic</span></div>
+  <h1>How Do You Solve a Puzzle by Crossing Out Cases?</h1>
+  <p data-pid="0a1ab4">How do you solve a puzzle by crossing out cases? Two friends are each told half of a secret date, and say only “I don’t know” and “now I know”, and from those words alone you can find the date. A visitor is told a product and a sum and still cannot name three ages, and that failure names them. Letters stand for digits in a sum, and the carries pin them one by one. Each of these is a set of cases and a run of clues, and every clue, even a statement that someone does not know, is a sift (2f5) that keeps some cases and strikes the rest. This page sifts a table of dates by what each speaker knows, finds ages by a total that repeats, uses 4j17’s prime lists to work a famous puzzle of a sum and a product, reads a letter sum from its leading column with 4i12’s carries, and counts faces to fit every day of a month on two cubes.</p>
+  <p class="gesture" data-pid="86d145">Write every case down first: a table of dates, a list of factor triples, a list of pairs. Then take the clues one at a time. For each clue ask: in which cases could this have been said? Strike the rest. A clue about what someone knows is answered by counting the cases still open in that person’s row, not by looking at the world.</p>
+</header>
+
+<section class="class step" data-step="4logic1">
+  <h2 class="sthead"><span class="stno">4logic1</span>What “I Don’t Know” Strikes</h2>
+  <p data-pid="73938e">Claire tells Randy and Terry that her birthday is one of ten dates, and shows them the list. Then she tells Randy the month alone, and Terry the day alone. Randy says: “I don’t know the date, but I know that Terry doesn’t know either.” Terry says: “At first I didn’t know, but now I do.” Randy says: “Then I know too.”</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th></tr>
+    <tr><th>May</th><td></td><td>•</td><td>•</td><td></td><td></td><td>•</td></tr>
+    <tr><th>June</th><td></td><td></td><td></td><td>•</td><td>•</td><td></td></tr>
+    <tr><th>July</th><td>•</td><td></td><td>•</td><td></td><td></td><td></td></tr>
+    <tr><th>August</th><td>•</td><td>•</td><td></td><td>•</td><td></td><td></td></tr>
+  </table></div>
+  <p data-pid="2a6aaa">From here on, on this page, a <i>case table</i> has a row for each thing one listener may have been told, a column for each thing the other may have been told, and a dot in every square still possible. Randy knows his row and Terry his column. Terry would know at once if his column held one dot: the 18 and the 19 are alone. Randy knows that Terry doesn’t know, so no dot in Randy’s row is alone in its column. That strikes May and June, whole.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four statements, four sifts">
+\text{18, 19: alone in their columns} @@ Terry would know
+\text{Randy is sure Terry can’t know} @@ May, June struck
+\text{Terry now knows} @@ 14 struck: two dots left in it
+\htmlClass{new}{\text{Randy knows: July 16}} @@ one dot left in July
+  </pre>
+  <p data-pid="4068b8">Knowing technique: <b>a speaker told the row who says “I don’t know” is saying that the row holds two or more dots, and “now I know” that it holds one; “I know that you don’t know” strikes every row holding a dot that is alone in its column; each statement is a sift of the cases, made by counting dots, not by looking at the world.</b> The second statement strikes whole rows because Randy can only be sure of something about Terry if it holds at every dot in Randy’s row.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·logic.1.1</span><span class="ph understand">understand</span>How does a statement that a speaker does or does not know strike cases from a case table, and why does being sure that another speaker does not know strike whole rows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4logic2">
+  <h2 class="sthead"><span class="stno">4logic2</span>The Total That Repeats</h2>
+  <p data-pid="1b97b3">Mike is taking a count of households. At one door Evita tells him: “I have three children. The product of their ages is 36, and their sum is the number on the house next door.” Mike looks at the house next door, thinks, and says: “I still can’t tell.” Evita adds: “My eldest is asleep upstairs.” Mike says: “Then I know.”</p>
+  <p data-pid="c1533e">Ages here are whole years, at least 1. Every triple of ages comes from 36’s prime list 3, 3, 2, 2 (4j17), by handing each prime to one of the children; a child given none is 1. List every triple, with its sum.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>ages</th><th>sum</th><th>ages</th><th>sum</th></tr>
+    <tr><th>1, 1, 36</th><td>38</td><th>1, 6, 6</th><td>13</td></tr>
+    <tr><th>1, 2, 18</th><td>21</td><th>2, 2, 9</th><td>13</td></tr>
+    <tr><th>1, 3, 12</th><td>16</td><th>2, 3, 6</th><td>11</td></tr>
+    <tr><th>1, 4, 9</th><td>14</td><th>3, 3, 4</th><td>10</td></tr>
+  </table></div>
+  <p data-pid="398fab">Mike knows the sum, and still cannot tell. So his sum belongs to two triples or more, and only 13 does. You never learn the house number from Evita; Mike’s “I can’t tell” tells it to you. Of the two triples left, 1, 6, 6 has no single eldest, so the ages are 2, 2 and 9.</p>
+<div class="eqline c6" data-tex="\text{sum } 13:\ 1, 6, 6 \text{ or } 2, 2, 9"></div>
+  <p data-pid="dce508">Repeat technique: <b>when a listener who knows a total still cannot tell, the true case lies among cases that share that total; so list every case with its total, keep the totals that repeat, and let the next clue choose within them.</b> A total no other case shares would have settled it, so a “can’t tell” strikes every case whose total is alone.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·logic.2.1</span><span class="ph understand">understand</span>When a listener who knows a total still cannot name the case, which cases does that strike, and why does the clue that follows work only within what is left?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4logic3">
+  <h2 class="sthead"><span class="stno">4logic3</span>Prime Lists Do the Striking</h2>
+  <p data-pid="e32ab1">Randy picks two whole numbers, each at least 2, whose sum is at most 100. He tells Sarah their sum and Jean their product. Jean says: “I can’t tell the numbers.” Sarah says: “I knew you couldn’t.” Jean says: “Now I can.” Sarah says: “Now so can I.”</p>
+  <p data-pid="afec4b">Jean’s “I can’t” says her product splits into allowed pairs in two ways or more: it is not, for instance, a product of two primes, which by 4j18 has only one prime list. Sarah’s “I knew” says that every way of splitting her sum into two numbers gives such a product. Run that test over every sum.</p>
+  <pre class="lines" data-k="ember" data-label="this page: which sums Sarah can have">
+\text{even sums: two primes each} @@ checked one by one; struck
+\text{odd sum} = 2 + \text{a prime} @@ 2 times a prime: struck
+\text{sum} \ge 55:\ 53 + \text{the rest} @@ 53 times anything: struck
+\htmlClass{new}{11, 17, 23, 27, 29, 35, 37, 41, 47, 53} @@ the sums left
+  </pre>
+  <p data-pid="8ec419">Jean’s “now I can” says that of her product’s splits, exactly one has its sum on that list. Sarah’s “now so can I” says that of her sum’s splits, exactly one passes Jean’s test. Try the sum 17.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>split</th><th>product</th><th>sums of its splits on the list</th><th>Jean could tell?</th></tr>
+    <tr><th>2 + 15</th><td>30</td><td>17, 11</td><td>no</td></tr>
+    <tr><th>3 + 14</th><td>42</td><td>23, 17</td><td>no</td></tr>
+    <tr><th>4 + 13</th><td>52</td><td>17</td><td>yes</td></tr>
+    <tr><th>5 + 12</th><td>60</td><td>23, 17</td><td>no</td></tr>
+    <tr><th>6 + 11</th><td>66</td><td>35, 17</td><td>no</td></tr>
+    <tr><th>7 + 10</th><td>70</td><td>37, 17</td><td>no</td></tr>
+    <tr><th>8 + 9</th><td>72</td><td>27, 17</td><td>no</td></tr>
+  </table></div>
+  <p data-pid="f1f994">Only 4 + 13 passes, so a sum of 17 lets Sarah know. Every other sum on the list has two splits or more that pass (the sum 11 has three), so the numbers are 4 and 13. Product technique: <b>when one speaker knows a product and another the sum, “I can’t tell” strikes every product with only one split, and each later statement counts the splits that survive the statements before it; prime lists make every count.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·logic.3.1</span><span class="ph understand">understand</span>When one speaker knows a product and another knows the sum, what does each statement of knowing or not knowing say about the splits, and what makes those splits countable?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4logic4">
+  <h2 class="sthead"><span class="stno">4logic4</span>Letters for Digits, From the Left</h2>
+  <p data-pid="9c6689">Mike sends a note with a sum in letters: SEND + MORE = MONEY. Each letter is a different digit, the same letter is the same digit everywhere, and no number starts with 0. Which digits are they?</p>
+  <p data-pid="c64f43">Start at the leftmost column, not the units. Two numbers of four digits add to five digits, and a column never sends on more than one 10 (4i12), so the fifth digit is a carry of 1. Then work right, one column at a time, keeping track of each carry.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the columns, from the left">
+M = 1 @@ the carry out of the thousands
+S + 1 + \text{carry} = 10 + O @@ thousands column
+O = 0 @@ O is at most 1, and 1 is M
+\text{hundreds send no carry} @@ else E = 9 and N = 0, O’s
+S = 9,\ \ N = E + 1 @@ so the tens send a carry
+\htmlClass{new}{R = 8,\ \ D + E = Y + 10} @@ tens and units
+  </pre>
+  <p data-pid="4da7a1">Now the columns stop forcing. The digits 2 to 7 are left for D, E, N and Y, with N one more than E and D + E at least 12. List the cases for E and strike each that clashes.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>E</th><th>N</th><th>D needs to be</th><th>left</th></tr>
+    <tr><th>2</th><td>3</td><td>at least 10</td><td>struck</td></tr>
+    <tr><th>3</th><td>4</td><td>9</td><td>struck: S is 9</td></tr>
+    <tr><th>4</th><td>5</td><td>8</td><td>struck: R is 8</td></tr>
+    <tr><th>5</th><td>6</td><td>7, so Y = 2</td><td>stands</td></tr>
+    <tr><th>6</th><td>7</td><td>6 or more, all taken</td><td>struck</td></tr>
+  </table></div>
+  <p data-pid="25be70">Column technique: <b>in a sum written in letters, begin at the leftmost column, where the carry pins the leading letter; use that a column sends on at most one 10 to settle each column in turn; when the columns stop forcing, list the cases of one letter and strike each that clashes.</b> One case stands, so the answer is the only one.</p>
+<div class="eqline c6" data-tex="9567 + 1085 = 10652"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·logic.4.1</span><span class="ph understand">understand</span>In a sum written in letters, why do you start from the leftmost column, and what do you do once the columns no longer force a digit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4logic5">
+  <h2 class="sthead"><span class="stno">4logic5</span>Two Cubes for Every Day</h2>
+  <p data-pid="d6cb07">Joy has a desk calendar of two wooden cubes, side by side, each face showing one digit. Turned the right way, they show any day of the month, 01 to 31. Which digits go on which faces?</p>
+  <p data-pid="a6c61c">There are twelve faces. The day 11 needs a 1 on each cube, and 22 a 2 on each. The days 01 to 09 need a 0 beside each of nine digits: with a 0 on one cube only, the other cube would need all nine digits on its six faces. So 0 goes on both.</p>
+  <pre class="lines" data-k="ember" data-label="this page: faces against digits">
+0,\ 1,\ 2 \text{ on each cube} @@ 6 faces used
+12 - 6 = 6 \text{ faces left} @@ 
+3, 4, 5, 6, 7, 8, 9 \text{ still needed} @@ 7 digits: one too many
+  </pre>
+  <p data-pid="a938d0">One face must do two jobs: a 6 turned upside down is a 9. Then six faces hold the seven digits. Put 3, 4, 5 on one cube and 6, 7, 8 on the other. Each day pairs a digit on one cube with a digit on the other: 30 and 31 take the 3 from the first, 19 the turned 6 from the second.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>cube</th><th>faces</th></tr>
+    <tr><th>first</th><td>0, 1, 2, 3, 4, 5</td></tr>
+    <tr><th>second</th><td>0, 1, 2, 6, 7, 8</td></tr>
+  </table></div>
+  <p data-pid="3f1964">Face-count technique: <b>to place symbols on a few faces so that every needed pair can be shown, first find what the pairs force: a symbol paired with itself, or with more symbols than one cube can hold, goes on both; then count the faces left against the symbols left, and when they fall short, look for one face that can do two jobs.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·logic.5.1</span><span class="ph understand">understand</span>How do the pairs that must be shown force some symbols onto both cubes, and what does counting the faces left against the symbols left tell you?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4logic6">
+  <h2 class="sthead"><span class="stno">4logic6</span>Moves to Watch Out For</h2>
+  <p data-pid="63fa15">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{“I don’t know” tells you nothing}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it strikes every case whose row holds one dot (4logic1)
+\text{“you don’t know” strikes the lone dates}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it strikes each whole row that holds a lone date (4logic1)
+\text{no house number, so no answer}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the “can’t tell” says the sum repeats, and only one does (4logic2)
+\text{product } 52\text{, so Jean knows at once}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; before Sarah speaks, 2 and 26 are still open; Jean knows only after (4logic3)
+\text{start at the units column}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but the units force nothing; the leading column pins M at once (4logic4)
+\text{one cube carries the } 0\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the 0 must sit beside nine digits, more than six faces hold (4logic5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·logic.6.1</span><span class="ph understand">understand</span>Which move above treats a statement that someone does not know as empty, and what does such a statement strike instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·logic.7.1</span><span class="tagq">do</span>Solve the letter sum TWO + TWO = FOUR, each letter a different digit and no word starting with zero, beginning from the leftmost column, and find every answer.</div>
+  <div class="chq"><span class="chid">4·logic.7.2</span><span class="tagq">make</span>Make a list of possible dates, and a run of statements of who knows what, so that the date is settled at the end and every statement strikes at least one case.</div>
+  <div class="chq"><span class="chid">4·logic.7.3</span><span class="tagq">converse</span>A statement of not knowing strikes cases. Decide whether a statement of knowing can ever strike nothing, and give a case table that shows it or a reason none can.</div>
+  <div class="chq"><span class="chid">4·logic.7.4</span><span class="tagq">edge</span>Say what changes in the ages puzzle if the clue about a single eldest child may be read as true of twins born minutes apart, and which case the clue then fails to strike.</div>
+  <div class="chq"><span class="chid">4·logic.7.5</span><span class="tagq">open</span>In the puzzle of the sum and the product, the bound on the total was chosen by hand. Say what you expect to happen to the answer as the bound grows, and why checking that every even total is two primes cannot be done for all totals by checking alone.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04eng.html">← 4·eng · how are loops and knots counted into cloth?</a><a href="r04logic2.html">4·logic2 · when does one more step prove everything? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2ab990">The date puzzle is <b>Cheryl’s Birthday</b>, and puzzles whose clues are statements about what someone knows belong to <b>epistemic logic</b>, where a statement said aloud that strikes cases is a <b>public announcement</b>. The ages puzzle is the <b>census-taker puzzle</b> or the <b>ages of three children puzzle</b>. The sum and product puzzle is also called the <b>impossible puzzle</b> or <b>Freudenthal’s problem</b>. A sum in letters is <b>verbal arithmetic</b>, a <b>cryptarithm</b> or, when the letters spell words, an <b>alphametic</b>. The cubes are the <b>two-cube calendar</b>. The claim that every even number above 2 is a sum of two primes is <b>Goldbach’s problem</b>; it has been checked far past 100 and never proved.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2306c0">Cheryl’s Birthday was set in the Singapore and Asian Schools Math Olympiad of 2015 and spread worldwide in April 2015. Hans Freudenthal posed the sum and product puzzle in the Dutch journal <i>Nieuw Archief voor Wiskunde</i> in 1969, and Martin Gardner brought it to a wide audience in <i>Scientific American</i> in 1979. The census-taker puzzle is old and has no settled first source. Henry Dudeney published SEND + MORE = MONEY in <i>The Strand Magazine</i> in July 1924; the word “cryptarithm” was coined in the Belgian puzzle magazine <i>Sphinx</i> in 1931. A desk calendar of two cubes was patented in Britain by John Singleton in 1957, and Martin Gardner set it as a puzzle in <i>Scientific American</i>. Christian Goldbach wrote his claim about even numbers to Leonhard Euler in 1742.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

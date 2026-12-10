@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6·stat4 · How Lucky Would You Have to Be?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r06stat3.html">← 6·stat3 how do you pick at random when nobody trusts anybody?</a><a href="r06stat5.html">next: 6·stat5 how do you put a number on a small risk? →</a></p>
+  <div class="tags"><span class="tag stat">6·stat4 · statistics</span></div>
+  <h1>How Lucky Would You Have to Be?</h1>
+  <p data-pid="c1722c">How lucky would you have to be? A dog picks the right cup nine times in ten; a taster sorts every cup of tea; a landlord offers a flat to one visitor and not another. Each time the question is the same: could plain luck have done this? Imagine a world where only luck is at work, list every way the counts could have fallen there with the totals held fixed, and see what share of the ways are at least as lopsided as what you saw. This page does it for a run of right and wrong answers, for a tasting test, for pairs of answers that disagree, for paired visits and paired letters that differ in one thing only, for runs in a row of tosses, and for two samples compared at their ends and around their middle.</p>
+  <p class="gesture" data-pid="71bdb1">Say what pure luck would do: every arrangement with the same totals equally likely. Count all the arrangements with 4k13’s choosing counts, count those at least as lopsided as the one seen, and divide (4·stat). A small share means you would have to be very lucky; it does not say how big the effect is.</p>
+</header>
+
+<section class="class step" data-step="6stat41">
+  <h2 class="sthead"><span class="stno">6stat41</span>Adding Up the Exact Chances</h2>
+  <p data-pid="2a249a">Mike says Gomez can smell which of two cups hides a treat. He sets out the cups, swapping them at random out of the dog’s sight, ten times. Gomez picks the right cup nine times. If he were only guessing, each pick would be right with chance one half.</p>
+  <p data-pid="1fe824">From here on, the <i>luck chance</i> of a result is the chance, in a world where only luck is at work, of a result at least as lopsided as the one seen. Ten guesses fall in 2 to the 10 equally likely ways, and 10 choose k of them have k right (4·stat’s footing 4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: nine right of ten">
+\tbinom{10}{9} + \tbinom{10}{10} = 10 + 1 = 11 @@ nine or ten right
+2^{10} = 1024 \text{ ways} @@ 
+\htmlClass{new}{\text{either way: } \tfrac{22}{1024} \approx 2\%} @@ nine or more wrong counts too
+  </pre>
+  <p data-pid="105d1b">Exact-count technique: <b>to judge a count of successes against pure guessing, add the exact chances of every count at least as far from the middle as the one seen, on both sides unless the side was named before looking.</b> Gomez would have to be lucky about once in fifty tries; a small luck chance says luck is a poor explanation, not how good his nose is.</p>
+  <p data-pid="abf03b">For big counts, adding every choosing count is slow, and rung 30 reads the share from a smooth bell-shaped curve instead (30j). A count of 9 is then a bar from 8½ to 9½, so “nine or more” is read from 8½ onwards, half a step toward the middle; that half step, and the tests that use it, wait for 30s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat4.1.1</span><span class="ph understand">understand</span>What does the luck chance of a count measure, how is it found exactly by counting, and what does it not tell you?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6stat42">
+  <h2 class="sthead"><span class="stno">6stat42</span>A Tasting Test With the Totals Fixed</h2>
+  <p data-pid="acf4f6">Claire says she can taste whether the milk went into the cup before the tea or after. Jean makes eight cups, four of each kind, in a shuffled order, and tells Claire there are four of each. Claire must pick the four with milk first. She gets all four right.</p>
+  <p data-pid="716ce0">If she cannot taste the difference, every set of four cups she might pick is equally likely. There are 8 choose 4 sets (4k13), and only one is right.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s four picks">
+\tbinom84 = 70 \text{ sets of four} @@ 
+\text{all four right: } \tfrac{1}{70} @@ about 1.4%
+\text{three right: } \tbinom43\tbinom41 = 16 @@ three of the right, one wrong
+\htmlClass{new}{\text{three or more: } \tfrac{17}{70} \approx 24\%} @@ not convincing
+  </pre>
+  <p data-pid="294678">Her picks make a table of two rows, milk first or not, and two columns, picked or not, with every row and column total fixed at four. From here on, a <i>fixed-total table</i> is a two-by-two table of counts whose row totals and column totals are both held at their seen values. Fixed-total technique: <b>to judge a two-by-two table, hold its row and column totals fixed, count by choosing counts how many ways give each possible table, and add the shares of the tables at least as lopsided as the one seen.</b></p>
+  <p data-pid="873383">Holding both totals fixed matches Claire’s test, where she knew there were four of each and had to pick four. When only one set of totals is fixed by the design, other tests count over the totals that could have come out instead; they can be sharper, and need more work than one choosing count.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat4.2.1</span><span class="ph understand">understand</span>Why are the row and column totals held fixed when a two-by-two table is judged by counting, and how are the tables at least as lopsided added up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6stat43">
+  <h2 class="sthead"><span class="stno">6stat43</span>Throw Away the Pairs That Agree</h2>
+  <p data-pid="ca9a27">Jean asks 30 people whether they like a new song, then plays it to them live and asks again. Twelve say yes both times and eight say no both times. Eight change from no to yes, and two from yes to no.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>yes after</th><th>no after</th></tr>
+    <tr><th>yes before</th><td>12</td><td>2</td></tr>
+    <tr><th>no before</th><td>8</td><td>8</td></tr>
+  </table></div>
+  <p data-pid="ec3ca5">People who answered the same twice say nothing about whether hearing it live changes minds. From here on, a <i>disagreeing pair</i> is a pair of answers from one person that differ. If hearing it live changes nothing, each disagreeing pair is as likely to go one way as the other: a fair coin, ten times.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ten disagreeing pairs, eight one way">
+\tbinom{10}{8} + \tbinom{10}{9} + \tbinom{10}{10} = 56 @@ 
+\htmlClass{new}{\text{either way: } \tfrac{112}{1024} \approx 11\%} @@ luck is a fair explanation
+  </pre>
+  <p data-pid="9cc6c3">Disagreeing-pairs technique: <b>for yes-or-no answers given twice by the same people, set aside the pairs that agree and judge the pairs that disagree as tosses of a fair coin, by footing 1’s exact count.</b> With three or more conditions in place of two, the same idea compares how often each condition gets yes from the same people; that test waits for 30s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat4.3.1</span><span class="ph understand">understand</span>Why can the pairs that agree be set aside when yes-or-no answers are given twice by the same people, and what is done with the rest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6stat44">
+  <h2 class="sthead"><span class="stno">6stat44</span>Two Visitors Who Differ in One Thing</h2>
+  <p data-pid="4eda4d">A tenants’ group wants to know whether landlords turn away people with dogs. Sarah and Terry are alike in age, dress, work and manner, and say the same things. They visit the same 40 landlords on the same day, in an order set by a coin, and Terry mentions Finn, her dog. Sarah has no dog.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>Terry offered</th><th>Terry not offered</th></tr>
+    <tr><th>Sarah offered</th><td>22</td><td>10</td></tr>
+    <tr><th>Sarah not offered</th><td>2</td><td>6</td></tr>
+  </table></div>
+  <p data-pid="451fcc">From here on, a <i>paired visit</i> sends two testers who differ in one trait only to the same place. The 28 landlords who treated both alike say nothing about the dog. Of the 12 who treated them differently, 10 favoured Sarah.</p>
+  <pre class="lines" data-k="ember" data-label="this page: twelve landlords who chose">
+\tbinom{12}{10} + \tbinom{12}{11} + \tbinom{12}{12} = 79 @@ ten or more for Sarah
+\htmlClass{new}{\text{either way: } \tfrac{158}{4096} \approx 4\%} @@ Sarah would have to be lucky
+  </pre>
+  <p data-pid="ecb396">Paired-visit technique: <b>to test whether one trait changes how people are treated, send pairs of testers alike in everything else to the same places, set out the four outcomes in a table, and judge the places that treated the two differently by an exact coin count.</b> The coin that sets who visits first matters: a landlord may have let the flat to the first visitor.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat4.4.1</span><span class="ph understand">understand</span>What does a paired visit hold fixed, why are the places that treated both testers alike set aside, and why is the order of the visits set at random?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6stat45">
+  <h2 class="sthead"><span class="stno">6stat45</span>Two Letters Alike but for One Line</h2>
+  <p data-pid="a6e3ab">Evita wants to know whether employers call back fewer applicants who list a two-year break from work. She writes two letters of application, equally strong, and sends a pair to each of 100 job adverts: one letter lists a break and the other does not.</p>
+  <p data-pid="e5e1a3">One letter might simply read better, so she makes two versions of each letter, a plain one and a different-looking one, and a coin decides which version carries the break for each advert. Over the adverts the break sits on each version equally often, so only the break separates the pair.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>break called</th><th>break not called</th></tr>
+    <tr><th>no break called</th><td>9</td><td>12</td></tr>
+    <tr><th>no break not called</th><td>2</td><td>77</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: fourteen adverts that chose">
+\tbinom{14}{12} + \tbinom{14}{13} + \tbinom{14}{14} = 106 @@ twelve or more against the break
+\htmlClass{new}{\text{either way: } \tfrac{212}{16\,384} \approx 1.3\%} @@ 
+  </pre>
+  <p data-pid="4807c4">Paired-letter technique: <b>to test whether one line on paper changes the replies, send to each place two letters alike but for that line, swap the line between the two versions at random, and judge the places that answered the two differently by an exact coin count.</b> Paper costs less than visits, so the count of places can be large; but it tests only the first reply, not what happens in person.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat4.5.1</span><span class="ph understand">understand</span>How do paired letters make sure that only one line separates them, and what can they test that paired visits cannot, and the other way round?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6stat46">
+  <h2 class="sthead"><span class="stno">6stat46</span>Too Few Runs, or Too Many</h2>
+  <p data-pid="1242a4">Randy is asked to write down twelve coin tosses as if made by a real coin. He writes HTHTHTHTHTTH: six heads, six tails. It looks random to him, but it switches almost every time.</p>
+  <p data-pid="a55d7a">From here on, a <i>run</i> is a stretch of like letters with a different letter, or the end, on each side. Randy’s row has 11 runs. Holding the totals at six and six, all 12 choose 6 = 924 rows are equally likely. To make k runs of heads, cut the six heads into k pieces, choosing k − 1 of the 5 gaps between them (4k13).</p>
+  <pre class="lines" data-k="ember" data-label="this page: six heads and six tails, runs counted">
+12 \text{ runs: } 2 \text{ rows} @@ all switches; start with either
+11 \text{ runs: } \tbinom55\tbinom54 + \tbinom54\tbinom55 = 10 @@ 6 runs of one, 5 of the other
+\htmlClass{new}{\text{either way: } \tfrac{24}{924} \approx 2.6\%} @@ as few as 3 runs too
+  </pre>
+  <p data-pid="3207c2">Runs technique: <b>to test whether a row of two kinds is in random order, count its runs and find, with the totals held fixed, the share of rows with at least as many runs or at least as few; too few runs means like follows like, too many means the kinds alternate.</b> Real coins make long runs more often than people expect, so made-up rows usually have too many runs. For long rows the share is read from 30j’s bell.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat4.6.1</span><span class="ph understand">understand</span>What does the number of runs in a row of two kinds say about its order, and how are the rows with a given number of runs counted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6stat47">
+  <h2 class="sthead"><span class="stno">6stat47</span>Counting From the Ends and Around the Middle</h2>
+  <p data-pid="827aba">Joy grows eight tomato plants in each of two soils, A and B, and weighs the fruit of each plant. She lines all sixteen up from lightest to heaviest and writes only the soil of each: BBBABABBABBAAAAA.</p>
+  <p data-pid="72be0a">From here on, the <i>end count</i> of two samples is found when the heaviest belongs to one and the lightest to the other: count the heaviest sample’s members above all of the other, plus the other’s members below all of the first. Joy’s end count is five A’s on top plus three B’s at the bottom.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s end count">
+5 + 3 = 8 @@ beyond 7, short of 10
+\htmlClass{new}{\text{luck chance under } 5\%} @@ 7, 10, 13: about 5%, 1%, 0.1%
+  </pre>
+  <p data-pid="9d621a">End-count technique: <b>for two samples of similar size, an end count of 7 or more has a luck chance of about 5% or less, 10 or more about 1%, and 13 or more about 0.1%, whatever the measurements are.</b> With eight in each, counting all 16 choose 8 orders gives 508 of 12,870 with an end count of 7 or more. The test needs no arithmetic on the weights, only their order.</p>
+  <p data-pid="80b19a">Around the middle, split all sixteen at the halfway place: A has 2 below and 6 above, B has 6 below and 2 above. That is a fixed-total table, judged by footing 2: its luck chance either way is about 13%, so the middle split alone does not convince, though the ends do. Turning the line-up to rank from both ends at once compares spread instead of level; those tests wait for 30s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat4.7.1</span><span class="ph understand">understand</span>How is the end count of two samples found and read, and why can a split around the middle miss what the ends show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6stat48">
+  <h2 class="sthead"><span class="stno">6stat48</span>Moves to Watch Out For</h2>
+  <p data-pid="3c24de">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{9 of 10: the chance of exactly 9}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; add every count at least as lopsided, on both sides (6stat41)
+\text{all four right, so she surely can taste}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a luck chance of 1 in 70 makes luck unlikely, not impossible (6stat42)
+\text{count the pairs that agree too}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; agreeing pairs carry no sign; judge the disagreeing ones (6stat43)
+\text{the same tester always visits first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; set the order by a coin, or first visits count as the trait (6stat44)
+\text{a row that switches often is random}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; too many runs is as unlikely as too few (6stat46)
+\text{a small luck chance means a big effect}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it says luck is a poor explanation, not how large the effect is (6stat41)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat4.8.1</span><span class="ph understand">understand</span>Which move above reads a small luck chance as a measure of size, and what does the luck chance measure instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">6·stat4.9.1</span><span class="tagq">do</span>Run a tasting test of your own with cups of two kinds in equal numbers, and work out the luck chance of the result by holding the totals fixed.</div>
+  <div class="chq"><span class="chid">6·stat4.9.2</span><span class="tagq">make</span>Make up a table of paired yes-or-no answers in which the share saying yes changes a lot, yet the disagreeing pairs give a large luck chance, and explain how both can be true.</div>
+  <div class="chq"><span class="chid">6·stat4.9.3</span><span class="tagq">converse</span>A small luck chance makes luck a poor explanation. Decide whether a large luck chance shows the effect is absent, and say what more you would need to know.</div>
+  <div class="chq"><span class="chid">6·stat4.9.4</span><span class="tagq">edge</span>Say what the runs test can say about a row of one kind only, what the end count is when the heaviest and the lightest belong to the same sample, and what a fixed-total table gives when one row is empty.</div>
+  <div class="chq"><span class="chid">6·stat4.9.5</span><span class="tagq">open</span>A luck chance depends on what was decided before looking: the side, the totals held fixed, when to stop. Say how two people could get different luck chances from the same counts, and which they should report. Statisticians still argue over this.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r06stat3.html">← 6·stat3 · how do you pick at random when nobody trusts anybody?</a><a href="r06stat5.html">6·stat5 · how do you put a number on a small risk? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="73b52f">The luck chance is the <b>p-value</b>, and the world where only luck is at work is the <b>null hypothesis</b>. Footing 1 is the <b>exact binomial test</b> (one-sided or two-sided), and the half step is the <b>continuity correction</b> (Yates’s correction in tables). A fixed-total table is judged by <b>Fisher’s exact test</b>, which uses the <b>hypergeometric</b> counts; tests that fix only one set of totals are <b>Barnard’s</b> and <b>Boschloo’s tests</b>. The tasting test is the <b>lady tasting tea</b>. Judging disagreeing pairs is <b>McNemar’s test</b>, and its form for three or more conditions is <b>Cochran’s Q test</b>; the coin count is the <b>sign test</b>, and the pairs that disagree are the <b>discordant pairs</b>. Paired visits are <b>matched pair testing</b> (paired audits), and paired letters are an <b>audit</b> or <b>correspondence study</b>. Counting runs is the <b>Wald and Wolfowitz runs test</b>. The end count is the <b>Tukey and Duckworth test</b>; the split at the middle is the <b>median test</b>, and the tests of spread that rank from both ends are the <b>Siegel and Tukey</b>, <b>Cucconi</b> and <b>Lepage tests</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ad169b">John Arbuthnot ran a sign test on yearly births in London in 1710. Ronald Fisher described the tea tasting in his book The Design of Experiments in 1935, after a colleague, Muriel Bristol, made the claim; Frank Yates gave the continuity correction in 1934. George Barnard proposed his test in 1945 and R. D. Boschloo his in 1970. Quinn McNemar published his test in 1947, and William Cochran his Q in 1950. Abraham Wald and Jacob Wolfowitz gave the runs test in 1940. John Tukey published the end count in 1959, building on a proposal by Peter Duckworth; Sidney Siegel and Tukey gave their spread test in 1960. Paired audits of housing were run on a large scale in the United States from the 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

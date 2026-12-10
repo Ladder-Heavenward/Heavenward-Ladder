@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·math3 · How Do You Get the Wolf, the Goat and the Cabbage Across?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04math2.html">← 4·math2 how can one call save all the prisoners but one?</a><a href="r04math4.html">next: 4·math4 how do you solve a puzzle you have never seen? →</a></p>
+  <div class="tags"><span class="tag math">4·math3 · mathematics</span></div>
+  <h1>How Do You Get the Wolf, the Goat and the Cabbage Across?</h1>
+  <p data-pid="82e55c">How do you get the wolf, the goat and the cabbage across? A farmer has a boat that holds him and one more. Left alone, the wolf eats the goat and the goat eats the cabbage. Guessing runs in circles. Writing down every allowed state, and which states are one trip apart, turns the puzzle into a search that cannot miss. This page treats a state the way 4l1 treats the state of an algorithm. It searches outward from the start, wave by wave, to find the fewest moves, then uses the same map for words changed a letter at a time, a trail with a colour rule, a hand game, a bridge crossed by torchlight, mazes walked on foot, a path that never branches, and the question of whether one answer can be turned into another.</p>
+  <p class="gesture" data-pid="086a51">List what the puzzle must remember between moves: that is the state. Strike the states the rules forbid. Join two states when one move turns one into the other. Then search out from the start, all states one move away, then two, and so on: the first wave that holds the goal gives the fewest moves.</p>
+</header>
+
+<section class="class step" data-step="4math31">
+  <h2 class="sthead"><span class="stno">4math31</span>Every Safe State, and the Fewest Trips</h2>
+  <p data-pid="6ff220">Jean is the farmer. The puzzle only has to remember who is on the starting bank: Jean, wolf, goat, cabbage, each there or not, 2⁴ = 16 ways (4k10). Six of them leave the wolf with the goat or the goat with the cabbage on a bank without Jean. Ten states are safe.</p>
+  <p data-pid="1e8709">From here on, the <i>move map</i> of a puzzle is its set of allowed states, with a link between two states whenever one move turns one into the other. And the <i>waves</i> of the map are sets of states: wave 0 holds only the start, and wave n + 1 holds the states linked to a state of wave n that are in no earlier wave.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the starting bank, wave by wave">
+0:\ \text{J W G C} \quad 1:\ \text{W C} @@ Jean takes the goat
+2:\ \text{J W C} \quad 3:\ \text{W} \text{ or } \text{C} @@ back alone; take one across
+4:\ \text{J W G} \text{ or } \text{J G C} @@ bring the goat back
+5:\ \text{G} \quad 6:\ \text{J G} @@ take the other; back alone
+\htmlClass{new}{7:\ \text{nobody left}} @@ take the goat: seven trips
+  </pre>
+  <p data-pid="3382a0">Wave-search technique: <b>to find the fewest moves from a start to a goal, build the waves of the move map one by one; the goal lies in wave n exactly when n is the fewest moves that reach it, and if the waves run out first the goal cannot be reached.</b> By induction on n (4c): every state in wave n is reached in n moves, and a state reached in n + 1 moves and no fewer is linked to one reached in n, so it is in wave n + 1. The map is finite, so the waves stop (4l2).</p>
+  <p data-pid="8e3830">The goat crosses three times; that surprise is the whole puzzle, and the map shows it is forced. Puzzles with more travellers and rules about who may be left with whom yield to the same map, only larger.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math3.1.1</span><span class="ph understand">understand</span>How do the waves of a move map find the fewest moves from start to goal, and how do they show when a goal cannot be reached?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math32">
+  <h2 class="sthead"><span class="stno">4math32</span>One Letter at a Time</h2>
+  <p data-pid="a2e19e">Claire turns the word COLD into WARM, changing one letter at each step, every step a real word: COLD, CORD, CARD, WARD, WARM. The states are the four-letter words, and two are linked when they differ in one place.</p>
+  <p data-pid="e45cdd">Is four the fewest? COLD and WARM differ in all four places, and each step changes one place. So no ladder is shorter than the count of places that differ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: COLD to WARM">
+\text{C O L D} \to \text{C O R D} @@ third place
+\to \text{C A R D} \to \text{W A R D} @@ second; first
+\htmlClass{new}{\to \text{W A R M}} @@ fourth: four steps
+\text{places that differ: } 4 @@ no ladder is shorter
+  </pre>
+  <p data-pid="cf15d0">Ladder technique: <b>a word ladder is a path in the move map of words; wave search finds the shortest, and the count of places where the two words differ is a floor that no ladder can go under.</b> When a ladder meets the floor, it is shortest with no search at all. When the floor cannot be met, because a word in between does not exist, only the waves settle it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math3.2.1</span><span class="ph understand">understand</span>Why can no word ladder be shorter than the count of places where its two ends differ, and when does that floor fail to give the answer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math33">
+  <h2 class="sthead"><span class="stno">4math33</span>The Place Is Not the Whole State</h2>
+  <p data-pid="4a33cb">Mike walks Finn in a park whose trails are painted red or blue. His game: he must alternate, red, blue, red, and so on. He starts at the gate A and wants the pond D.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>trail</th><th>colour</th></tr>
+    <tr><th>A to B</th><td>red</td></tr>
+    <tr><th>B to D</th><td>red</td></tr>
+    <tr><th>B to C</th><td>blue</td></tr>
+    <tr><th>C to E</th><td>red</td></tr>
+    <tr><th>E to B</th><td>blue</td></tr>
+  </table></div>
+  <p data-pid="bc4574">The short way A, B, D is red then red, which breaks the rule. At B, the walk must also remember which colour came last. Being at B after a red trail and at B after a blue trail are different states, linked to different trails.</p>
+  <pre class="lines" data-k="ember" data-label="this page: states are (place, last colour)">
+(A) \to (B, \text{red}) @@ 
+\to (C, \text{blue}) \to (E, \text{red}) @@ 
+\to (B, \text{blue}) @@ B again, a new state
+\htmlClass{new}{\to (D, \text{red})} @@ five trails
+  </pre>
+  <p data-pid="ef76c4">Place-and-memory technique: <b>when the rule for the next move depends on more than where you stand, make each state a pair, the place and whatever the rule needs to remember, and search the move map of the pairs.</b> The map of pairs has at most as many states as places times memories, by 4k6’s stages-multiply, and a route may pass the same place twice in different states.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math3.3.1</span><span class="ph understand">understand</span>When the rule for the next move depends on what came before, what must a state hold, and why may a shortest route then visit the same place twice?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math34">
+  <h2 class="sthead"><span class="stno">4math34</span>Hands That Count by Fives</h2>
+  <p data-pid="d9b135">Joy and Randy play a hand game. Each holds up two hands, starting with one finger on each. In turn, a player taps one of the other’s hands with one of her own; the tapped hand adds the tapper’s fingers. A hand is kept as the remainder of its count by five (4j7), and a hand at 0 is out. A player with both hands out loses.</p>
+  <p data-pid="f36f2c">A state is the four hands and whose turn it is. Each hand is 0 to 4, so there are 5 · 5 · 5 · 5 · 2 = 1250 states (4k6). But a player’s two hands can be swapped without changing anything, so a pair of hands is just which two values, in any order: 15 kinds. And the game looks the same to whoever is to move, so the turn can be left out by always writing the mover’s hands first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: shrinking the map">
+5^4 \cdot 2 = 1250 @@ every hand, every turn
+15 \cdot 15 \cdot 2 = 450 @@ hands of a player in any order
+\htmlClass{new}{15 \cdot 15 = 225} @@ the mover’s hands written first
+  </pre>
+  <p data-pid="c44eaa">Fold technique: <b>when two states differ only by a change that no rule can see, such as swapping two alike hands or swapping the players’ names, count them as one state; the move map shrinks and every answer found on it holds for all the states folded together.</b> On the folded map, each state can be marked won, lost or drawn by working back from the states where a player has no hands, as 4·math does for heaps.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math3.4.1</span><span class="ph understand">understand</span>When may two states of a game be counted as one, and why does every answer found on the smaller map still hold?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math35">
+  <h2 class="sthead"><span class="stno">4math35</span>Minutes, Not Trips</h2>
+  <p data-pid="3af78b">Four friends reach a narrow bridge at night with one torch. At most two cross at once, and whoever crosses carries the torch, so someone must bring it back. Sarah crosses in 1 minute, Terry in 2, Evita in 5 and Claire in 10; two together go at the slower pace.</p>
+  <p data-pid="593b9a">Plan one: Sarah walks each friend across and comes back with the torch. Plan two: send the two slow ones together.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two plans">
+\text{one: } 10 + 1 + 5 + 1 + 2 = 19 @@ Sarah escorts each
+\text{two: } 2 + 1 + 10 + 2 + 2 = 17 @@ Evita and Claire together
+\text{cancel } 10,\ 1,\ 2:\ 1 + 5 \text{ against } 2 + 2 @@ the terms both share (4f10)
+\htmlClass{new}{2 + 2 \lt 1 + 5} @@ so plan two wins
+  </pre>
+  <p data-pid="528f44">Compare-plans technique: <b>to choose between two plans, cancel the costs they share and compare what is left; for the bridge, sending the two slowest together beats escorting each exactly when twice the second-fastest time is less than the fastest time plus the second-slowest.</b> The friends’ times are the fastest a, then b, c, and the slowest d. Plan one costs b + c + d and two trips by a; plan two costs a + d and three trips by b. Cancelling a, b and d leaves a + c against b + b, by 4h9’s adding keeps order.</p>
+  <p data-pid="430d43">Here the links of the move map carry minutes, not single trips, so the first wave to hold the goal is not always the quickest. Search that adds up costs along the links waits for rung 42; for four walkers the plans are few enough to check.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math3.5.1</span><span class="ph understand">understand</span>How do you compare two crossing plans by cancelling what they share, and why does counting waves not give the quickest crossing when moves take different times?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math36">
+  <h2 class="sthead"><span class="stno">4math36</span>A Hand on the Wall</h2>
+  <p data-pid="dc38a1">Terry enters a hedge maze and keeps her right hand on the hedge the whole way. She never lifts it, and she walks out of the far gate. If the hedges are all joined to the outer hedge, the hand on the wall walks round one long hedge, and both gates lie on it.</p>
+  <p data-pid="83b664">Wall-follower technique: <b>keeping one hand on the wall always reaches the exit when every wall is joined to the outer wall; a wall standing alone, like an island, can carry the hand round and round it.</b></p>
+  <p data-pid="d44574">Inside a maze, with a far exit in a known direction, an island can trap the hand. One fix: choose a heading. Walk straight on it until a wall stops you, then follow the wall, counting left turns and right turns. Leave the wall as soon as the two counts are equal again, which means you face the heading.</p>
+  <pre class="lines" data-k="ember" data-label="this page: leaving the wall">
+\text{left turns} = \text{right turns} @@ facing the heading again
+\text{equal} \to \text{walk straight on} @@ not merely facing that way
+\htmlClass{new}{\text{a turn about counts as two}} @@ four the same way is a full circle
+  </pre>
+  <p data-pid="d5f044">Turn-count technique: <b>to escape a maze toward a heading, walk straight until blocked, follow the wall while counting left and right turns, and leave it only when the two counts are equal.</b> Leaving when the walker merely faces the heading, with the counts unequal, can put her back on the island.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math3.6.1</span><span class="ph understand">understand</span>When does keeping a hand on one wall reach the exit, and why must turns be counted, not just the facing direction checked, to escape a wall that stands alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math37">
+  <h2 class="sthead"><span class="stno">4math37</span>Chalk Marks at Every Passage</h2>
+  <p data-pid="d84cfd">Evita explores a cave with a stick of chalk. Every time she enters or leaves a passage she makes a mark at its mouth. At a junction she has never seen, she takes any unmarked passage. If she reaches a junction she has seen by a passage just marked once, she turns back. Otherwise she takes the passage with fewest marks, and never one with two.</p>
+  <p data-pid="545e73">Mark technique: <b>marking each passage at both ends, entering a new passage when there is one, turning back on meeting old ground, and never walking a passage marked twice, explores every passage reachable from the start and returns there.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why it stops">
+\text{each passage: at most two walks} @@ once each way
+\text{measure: walks still allowed} @@ falls at every passage walked
+\htmlClass{new}{\text{every run stops}} @@ falling measure (4l2)
+  </pre>
+  <p data-pid="b0767b">The rules are the move map searched on foot, deep first: go on into the new while you can, and step back only when everything near is old. The marks are the memory the puzzle needs, written on the walls.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math3.7.1</span><span class="ph understand">understand</span>How do marks at the mouths of passages let a walker explore every reachable passage, and what measure shows that the walk must stop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math38">
+  <h2 class="sthead"><span class="stno">4math38</span>A Path With No Choices</h2>
+  <p data-pid="337498">Sarah draws a garden path in the old seven-ring pattern. Draw a cross. In each of the four corners between its arms draw a right angle opening outward, and a dot inside each angle. Now join the top of the cross to the nearest end on its right with a small arch. Join the next free end on the left to the next free end on the right with an arch over the first, and keep going, each arch over the last, until every end is joined.</p>
+  <p data-pid="cc8f9c">The result looks like a maze but is not one. From the gate there is one way on at every point, never a choice, and it ends at the centre. From here on, a <i>one-path labyrinth</i> is a figure whose move map is a single line: every place has two neighbours, except the gate and the centre, which have one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rings in the order walked">
+3,\ 2,\ 1,\ 4,\ 7,\ 6,\ 5 @@ rings counted from the outside
+\htmlClass{new}{\text{then the centre}} @@ every ring once
+  </pre>
+  <p data-pid="6ac556">One-path technique: <b>a figure with one path and no branches is told from a maze by its move map: a single line from gate to centre, with no place offering two new ways on; its design is the order in which the path visits the rings, an arrangement of the rings.</b> The order walked is one of 7! = 5040 arrangements of seven rings (4k11); other orders give other one-path designs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math3.8.1</span><span class="ph understand">understand</span>How is a path with no choices told apart from a maze by its move map, and what records the design of such a path?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math39">
+  <h2 class="sthead"><span class="stno">4math39</span>Can One Answer Become Another?</h2>
+  <p data-pid="d5dcd4">Jean paints a ring of houses round a green, and the rule is that two neighbours never share a colour. He wants to change from one good painting to another, one house at a time, keeping the rule after every repaint. With three houses and three colours, every house already sees the other two colours next door, so no house can change at all.</p>
+  <p data-pid="2f0111">From here on, the <i>answer map</i> of a puzzle is its move map when the states are its answers and a move is one small change that leaves an answer: one house repainted, one token slid. The question is whether two answers lie in one piece of it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rings of houses">
+3 \text{ houses, } 3 \text{ colours: stuck} @@ no repaint keeps the rule
+4 \text{ houses: } A\,B\,A\,B \to C\,B\,A\,B @@ house one sees only B
+\htmlClass{new}{\text{a stuck answer is alone}} @@ linked to no other
+  </pre>
+  <p data-pid="4970b8">Answer-map technique: <b>to ask whether one answer can be turned into another by single legal changes, search the answer map from the first; to show it cannot, find an answer that no change can leave, or a statement every change keeps (4l3) that one answer has and the other lacks.</b> Small puzzles are settled by the waves. For large ones the answer map is far too big to list, and the work is in the kept statements and the stuck answers.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math3.9.1</span><span class="ph understand">understand</span>How do you show that one answer of a puzzle can or cannot be turned into another by single legal changes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math310">
+  <h2 class="sthead"><span class="stno">4math310</span>Moves to Watch Out For</h2>
+  <p data-pid="3893b7">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the goat never comes back}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; leaving the goat across while fetching the wolf or the cabbage puts two foes together; the waves show the goat must come back (4math31)
+\text{the first path found is shortest}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a path found by wandering need not be; only the first wave to hold the goal gives the fewest moves (4math31)
+\text{the state is just the place}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; when the rule remembers the last colour, the state must hold it too (4math33)
+\text{fewest trips is fewest minutes}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; trips take different times; compare the plans’ minutes (4math35)
+\text{leave the wall when facing the heading}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; with unequal turn counts that can return you to the island; wait until the counts are equal (4math36)
+\text{a stuck answer can wait a move}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; no single change leaves it, so it is alone in the answer map (4math39)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math3.10.1</span><span class="ph understand">understand</span>Which move above takes the first path found for the shortest, and what does the search have to do instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·math3.11.1</span><span class="tagq">do</span>Take a short word ladder of your own between two words that differ in every place, find a ladder that meets the floor, or show why none can.</div>
+  <div class="chq"><span class="chid">4·math3.11.2</span><span class="tagq">make</span>Make a small puzzle in which the rule for the next move depends on the last move, draw the move map of its pairs, and find the shortest route by waves.</div>
+  <div class="chq"><span class="chid">4·math3.11.3</span><span class="tagq">converse</span>Every state in a later wave is further from the start. Decide whether every state further from the start must be in a later wave, and prove your answer.</div>
+  <div class="chq"><span class="chid">4·math3.11.4</span><span class="tagq">edge</span>Say what wave search reports when the start is already the goal, and when the start has no links at all.</div>
+  <div class="chq"><span class="chid">4·math3.11.5</span><span class="tagq">open</span>For many families of puzzles nobody knows a quick way to decide whether two answers lie in one piece of the answer map. Say why listing the map fails for large puzzles, and what kind of kept statement would settle a case.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04math2.html">← 4·math2 · how can one call save all the prisoners but one?</a><a href="r04math4.html">4·math4 · how do you solve a puzzle you have never seen? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="cb15ef">These are <b>river crossing puzzles</b>: the <b>wolf, goat and cabbage problem</b>, with its cousins <b>missionaries and cannibals</b> and the <b>jealous husbands</b>. A move map is a <b>state graph</b> or <b>state space</b>, its states are <b>vertices</b> or <b>nodes</b> and its links <b>edges</b>; wave search is <b>breadth-first search</b>, and the fewest moves is a <b>shortest path</b>. The letter puzzle is a <b>word ladder</b> (also <b>doublets</b> or <b>word golf</b>), and the count of differing places is the <b>Hamming distance</b>. Trails with rules are <b>logic mazes</b>, and the pairs form a <b>product</b> of a graph with a memory. The hand game is <b>chopsticks</b>, and folding alike states is <b>symmetry reduction</b>. The torch puzzle is the <b>bridge and torch problem</b>; search that adds up costs is <b>Dijkstra’s algorithm</b>. The hand on the wall is the <b>wall follower</b>, the turn count the <b>Pledge algorithm</b>, the chalk marks <b>Trémaux’s algorithm</b>, a <b>depth-first search</b>. The seven-ring path is the <b>classical</b> or <b>Cretan labyrinth</b>, a <b>unicursal</b> labyrinth, known in Britain as a <b>Troy Town</b>, in Wales as <b>Caerdroia</b>, and cut in grass as a <b>turf maze</b>; the order of rings walked is its <b>level sequence</b>. Turning one answer into another is a <b>reconfiguration problem</b>, such as <b>token sliding</b> or <b>recolouring</b>, and the answer map is the <b>reconfiguration graph</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4a1288">Alcuin of York set the wolf, goat and cabbage and the jealous husbands in <i>Propositiones ad Acuendos Juvenes</i> around 800. Lewis Carroll published word ladders as “Doublets” in <i>Vanity Fair</i> in 1879. The bridge and torch problem appeared in Saul Levmore and Elizabeth Cook’s <i>Super Strategies for Puzzles and Games</i> in 1981. Robert Abbott popularised logic mazes in <i>Mad Mazes</i> (1990). Charles Pierre Trémaux’s method was set out by Édouard Lucas in <i>Récréations mathématiques</i> in 1882. The turn count is named for Jon Pledge of Exeter, who found it as a boy; Harold Abelson and Andrea diSessa described it in <i>Turtle Geometry</i> (1980). The seven-ring labyrinth is scratched on a clay tablet from Pylos of about 1200 BCE and stamped on coins of Knossos from about the fourth century BCE. Takehiro Ito and coauthors framed reconfiguration problems in general in 2011.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

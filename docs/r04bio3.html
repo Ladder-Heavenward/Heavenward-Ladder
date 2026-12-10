@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·bio3 · How Do You Read DNA Letters Off a Machine?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04bio2.html">← 4·bio2 how does a lab tell one germ from another?</a><a href="r04bio4.html">next: 4·bio4 how often does a short word turn up in dna? →</a></p>
+  <div class="tags"><span class="tag bio">4·bio3 · biology</span></div>
+  <h1>How Do You Read DNA Letters Off a Machine?</h1>
+  <p data-pid="7f1fa5">How do you read DNA letters off a machine? No machine sees a letter. It sees bands on a gel, flashes of light, colours, or steps in an electric current, and a fixed rule turns that pattern into A, C, G and T. This page reads the output of six such machines, as a learner handed the results would: copies sorted by length, four lanes cut by sets of letters, flows offered in turn, pairs read as colours, a single letter for a set of letters, a C that stays C when marked, and a strand read through a pore. The chemistry inside each machine is not taught; the decoding rule is.</p>
+  <p class="gesture" data-pid="c5e920">Ask what the machine reports for each place: a length, a lane, a height, a colour, a level. Write the rule that sends each report to a letter or a set of letters. Then ask what the rule cannot tell apart, and what a second reading of each letter would catch.</p>
+</header>
+
+<section class="class step" data-step="4bio31">
+  <h2 class="sthead"><span class="stno">4bio31</span>Stopped Copies, Sorted by Length</h2>
+  <p data-pid="689a31">Mike is handed the result of a run that made copies of a short strand, each copy stopped at some place and tagged with the letter it stopped on. The machine reports each copy as a pair: its length, and its last letter. The pairs come in any order.</p>
+  <pre class="lines" data-k="ember" data-label="this page: six copies, sorted">
+(3, G),\ (1, A),\ (5, T), @@ 
+(2, C),\ (6, A),\ (4, G) @@ as reported
+1, 2, 3, 4, 5, 6 \to A, C, G, G, T, A @@ sorted by length (4h6)
+\htmlClass{new}{\text{ACGGTA}} @@ the copy, read
+  </pre>
+  <p data-pid="50844c">Sort-and-read technique: <b>when there is exactly one stopped copy of each length from one up, sorting the copies by length and reading the last letter of each gives the copy, letter by letter.</b> The letters read are the copy’s; each pairs with the strand copied, A with T and C with G.</p>
+  <p data-pid="c547e7">What can go wrong: a missing length leaves a place with no letter, written N; two copies of one length with different letters leave the place in doubt. Order is settled (4h7), so with no gaps and no doubles the reading is unique.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·bio3.1.1</span><span class="ph understand">understand</span>Why does sorting stopped copies by length give the sequence, and what do a missing length or a doubled length do to the reading?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4bio32">
+  <h2 class="sthead"><span class="stno">4bio32</span>Four Lanes, Cut by Sets of Letters</h2>
+  <p data-pid="ac4a16">Jean reads an older kind of gel with four lanes side by side. Each lane holds pieces cut where a letter from one set sat: the first lane where G sat, the second where A or G sat, the third where C or T sat, the fourth where C sat. Bands at the same height in different lanes mark the same place.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>lanes with a band</th><th>letter</th></tr>
+    <tr><th>G and A or G</th><td>G</td></tr>
+    <tr><th>A or G only</th><td>A</td></tr>
+    <tr><th>C or T and C</th><td>C</td></tr>
+    <tr><th>C or T only</th><td>T</td></tr>
+  </table></div>
+  <p data-pid="fb2c9b">An A is in the set “A or G” and not in “G”: it is a member left over (2g8). Every place has a band in exactly one of the two middle lanes, by cases (1c7), and the outer lane settles which of its two letters it is.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reading up the gel">
+\{A, G\} \setminus \{G\} = \{A\} @@ members left over (2g8)
+\{C, T\} \setminus \{C\} = \{T\} @@ 
+\htmlClass{new}{\text{band in G only} \to \text{fault}} @@ G is a part of A or G (2e9)
+  </pre>
+  <p data-pid="9c6ef0">Lanes-as-sets technique: <b>when each lane marks the places whose letter lies in a known set, the letter at a place is the one letter in every set whose lane has a band and in no set whose lane lacks one; a pattern no letter fits is a fault.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·bio3.2.1</span><span class="ph understand">understand</span>How does reading which lanes show a band at a place give one letter, and why does some pattern of bands show a fault?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4bio33">
+  <h2 class="sthead"><span class="stno">4bio33</span>Flow by Flow: Heights Are Runs</h2>
+  <p data-pid="5904ba">Randy’s machine offers the four letters one at a time in a fixed cycle, T, then A, then C, then G, over and over. When the offered letter is the next on the strand it is added, and a flash is seen. If the next two letters are both C, both are added in one flow and the flash is twice as tall.</p>
+  <pre class="lines" data-k="ember" data-label="this page: twelve flows">
+T1\ A0\ C2\ G1 @@ T, CC, G
+T0\ A3\ C0\ G1 @@ AAA, G
+T2\ A1\ C0\ G0 @@ TT, A
+\htmlClass{new}{\text{TCCGAAAGTTA}} @@ each letter copied by its height
+  </pre>
+  <p data-pid="eb9bc8">From here on, a <i>run</i> is a stretch of one letter repeated, as long as it goes. Flow technique: <b>read the flows in order, and write each flow’s letter as many times as its height; the height is the length of a run.</b> Two flows of one letter never sit next to each other, so a run is never split between flows.</p>
+  <p data-pid="239277">The weak point is the height, which is measured, not counted. If the machine can tell heights apart only to within one, a run of seven and a run of eight look alike. So long runs of one letter are where this machine misreads, while a change of letter is always seen.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·bio3.3.1</span><span class="ph understand">understand</span>How does a list of flow heights in a fixed cycle rebuild a sequence, and why are long runs of one letter where it fails?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4bio34">
+  <h2 class="sthead"><span class="stno">4bio34</span>Pairs Read as Colours</h2>
+  <p data-pid="062ade">Sarah’s machine never reports a letter. It reports a colour for each pair of neighbouring letters, from four colours numbered 0 to 3. Write each letter in twos: A is 00, C is 01, G is 10, T is 11. The colour of a pair is found bit by bit: 0 where the two bits agree, 1 where they differ, the or-but-not-both of 1c11.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>colour</th><th>pairs</th></tr>
+    <tr><th>0</th><td>AA, CC, GG, TT</td></tr>
+    <tr><th>1</th><td>AC, CA, GT, TG</td></tr>
+    <tr><th>2</th><td>AG, GA, CT, TC</td></tr>
+    <tr><th>3</th><td>AT, TA, CG, GC</td></tr>
+  </table></div>
+  <p data-pid="a1b326">Given one letter and a colour, exactly one next letter fits. So the colours decode once the first letter is known.</p>
+  <pre class="lines" data-k="ember" data-label="this page: first letter T, colours 3, 2, 0, 1">
+T = 11,\ 11 \text{ vs } 3 = 11 \to 00 = A @@ flip both bits
+A = 00,\ \text{colour } 2 \to 10 = G @@ flip the left bit
+G,\ \text{colour } 0 \to G @@ same letter
+\htmlClass{new}{G,\ \text{colour } 1 \to 11 = T} @@ TAGGT
+  </pre>
+  <p data-pid="ad050e">Two-base technique: <b>code each neighbouring pair as the bit-by-bit differences of its letters; then every letter is in two pairs, a true change of one letter changes two neighbouring colours, and a single wrong colour, alone, is a reading fault.</b> Decoding a single wrong colour from the start would change every letter after it, which is why the reads are compared as colours first.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·bio3.4.1</span><span class="ph understand">understand</span>Why does a colour for each neighbouring pair let one letter be read twice, and how does that tell a true change from a reading fault?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4bio35">
+  <h2 class="sthead"><span class="stno">4bio35</span>One Letter for a Set of Letters</h2>
+  <p data-pid="356b55">Claire reads a report where some places are uncertain, or where a cutting site allows a choice. A place that may be A or G is written R; C or T, Y; any letter at all, N. Each letter of this code names a set of plain letters.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>code</th><th>set</th><th>code</th><th>set</th></tr>
+    <tr><th>R</th><td>A, G</td><th>Y</th><td>C, T</td></tr>
+    <tr><th>S</th><td>C, G</td><th>W</th><td>A, T</td></tr>
+    <tr><th>K</th><td>G, T</td><th>M</th><td>A, C</td></tr>
+    <tr><th>B</th><td>not A</td><th>D</th><td>not C</td></tr>
+    <tr><th>H</th><td>not G</td><th>V</th><td>not T</td></tr>
+    <tr><th>N</th><td>any</td><th>A, C, G, T</th><td>itself</td></tr>
+  </table></div>
+  <p data-pid="764b19">There are 15 codes: one for each part of the four letters except the empty part, since the parts number 2 to the power 4 (4k10). A coded string stands for as many plain strings as the product of its sets’ sizes (4k6). To take the reverse complement, reverse the string and swap each code for the code of the paired set: R with Y, K with M, B with V, D with H; S, W and N stay.</p>
+  <pre class="lines" data-k="ember" data-label="this page: GTYRAC">
+1 \cdot 1 \cdot 2 \cdot 2 \cdot 1 \cdot 1 = 4 @@ plain strings it stands for
+\text{reverse: CARYTG} @@ 
+\htmlClass{new}{\text{pair each: GTYRAC}} @@ it is its own reverse complement
+  </pre>
+  <p data-pid="c147ac">Set-code technique: <b>each code letter names a non-empty part of the four letters, a coded string stands for the product of its parts’ sizes in plain strings, and its reverse complement swaps each part for the part of paired letters.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·bio3.5.1</span><span class="ph understand">understand</span>How many plain strings does a coded string stand for, and how is its reverse complement taken?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4bio36">
+  <h2 class="sthead"><span class="stno">4bio36</span>A Marked C Stays C</h2>
+  <p data-pid="392c42">Evita reads a report on marks carried by some C letters in a stretch of DNA. Before reading, the DNA was treated so that every unmarked C reads as T, while a marked C still reads as C. At one C place, twenty reads cover it: fourteen show C and six show T.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one place, twenty reads">
+14 + 6 = 20 @@ every read shows C or T
+\htmlClass{new}{\text{marked in } 14 \text{ of } 20} @@ count of successes (4stat4)
+  </pre>
+  <p data-pid="730da3">Letter-change technique: <b>after the treatment, at a place that is C in the plain sequence, a read showing C counts as marked and a read showing T as unmarked; the mark is reported as the C reads out of all reads there.</b> Only places that are C in the plain sequence are scored, since a true T reads T either way. Writing “14 of 20” as one number is a fraction, which rung 5 brings.</p>
+  <p data-pid="474954">The marks sit mostly on a C followed by a G, and over long times a marked C tends to change into T. So CG is rarer than its letters suggest. Compare the CG count with the C and G counts by whole numbers: if neighbours were unrelated, the expected count would be C times G, divided by the length.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a stretch of length 1000">
+C = 200,\ G = 200,\ CG = 9 @@ counts in the stretch
+200 \cdot 200 = 40000 = 40 \cdot 1000 @@ expected: about 40 (4j7)
+\htmlClass{new}{9 \cdot 1000 \lt 40000} @@ CG is short of expected
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·bio3.6.1</span><span class="ph understand">understand</span>How is a mark on a letter read from a letter change, and how do whole-number counts show that a pair of letters is rarer than expected?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4bio37">
+  <h2 class="sthead"><span class="stno">4bio37</span>A Strand Read Through a Pore</h2>
+  <p data-pid="5ca9ce">Terry’s report comes from a strand pulled through a tiny hole, with an electric current flowing through the hole. The current settles at a level for a while, then steps to another. Each level is set by the few letters inside the hole at that moment; on this page, three. A table, made beforehand, gives the three letters for each level.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four levels, four windows">
+\text{ACG},\ \text{CGT},\ \text{GTT},\ \text{TTA} @@ from the table
+\text{each overlaps the last in two} @@ a check on every step
+\htmlClass{new}{\text{ACGTTA}} @@ first window, then each last letter
+  </pre>
+  <p data-pid="94e6f0">From here on, a <i>window</i> is the run of letters inside the hole at one level. Overlap technique: <b>each new window is the last one moved on by a letter, so the strand is the first window followed by the last letter of each later window; two windows that do not overlap correctly show a fault.</b></p>
+  <p data-pid="6d75cf">The weak point again is a long run of one letter: windows such as TTT, TTT give the same level, and a step from a level to itself is hard to see. How the current’s size follows from the hole’s length and width needs proportion, which rung 8 carries.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·bio3.7.1</span><span class="ph understand">understand</span>How does a list of overlapping windows rebuild a strand, and why is a long run of one letter hard for this reading?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4bio38">
+  <h2 class="sthead"><span class="stno">4bio38</span>Moves to Watch Out For</h2>
+  <p data-pid="60e39c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{band in A or G and in G} \to A\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a band in the G lane too means G; A is the member left over (4bio32)
+\text{height } 3 \text{ in a C flow} \to C\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a height is a run length: three C letters (4bio33)
+\text{one colour differs: a true change}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a true change alters two neighbouring colours; one alone is a fault (4bio34)
+\text{RN stands for } 2 + 4 = 6\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each place is a stage, so the sizes multiply: 8 (4bio35)
+\text{reverse complement of R is R}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; pair each letter of the set: A, G become T, C, which is Y (4bio35)
+\text{score T reads at every place}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a true T reads T either way; score only places that are C (4bio36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·bio3.8.1</span><span class="ph understand">understand</span>Which move above adds where it should multiply, and which technique of counting fixes it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·bio3.9.1</span><span class="tagq">do</span>Choose a short strand, write the colours of its neighbouring pairs, change one letter in the middle, and check that exactly two colours change; then change one colour alone and decode, and see what happens to the letters after it.</div>
+  <div class="chq"><span class="chid">4·bio3.9.2</span><span class="tagq">make</span>Make up a flow order other than the cycle of four, and say whether every strand can still be rebuilt from the heights, and what the order costs in flows.</div>
+  <div class="chq"><span class="chid">4·bio3.9.3</span><span class="tagq">converse</span>A coded string that is its own reverse complement must have even length when it uses only plain letters. Decide whether the same holds when code letters such as N are allowed, and say why.</div>
+  <div class="chq"><span class="chid">4·bio3.9.4</span><span class="tagq">edge</span>Say what the lanes, the flows and the pore each report for a strand that is one letter repeated, and which of them can still give its length.</div>
+  <div class="chq"><span class="chid">4·bio3.9.5</span><span class="tagq">open</span>Every way of reading here fails on some pattern. Say whether a reading rule could be built that reads every strand twice in independent ways, and what each way would have to report.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04bio2.html">← 4·bio2 · how does a lab tell one germ from another?</a><a href="r04bio4.html">4·bio4 · how often does a short word turn up in dna? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="61c1ad">Sorting stopped copies is <b>chain-termination sequencing</b>, or <b>Sanger sequencing</b>. Four lanes cut by sets is <b>Maxam-Gilbert sequencing</b>, or chemical-cleavage sequencing. Flow by flow is <b>pyrosequencing</b>; a run of one letter is a <b>homopolymer</b>, and the list of heights a <b>flowgram</b>. Pairs read as colours is <b>two-base encoding</b>, used in <b>SOLiD sequencing</b> by ligation, and comparing as colours is <b>colour space</b>. The code letters are <b>IUPAC nucleotide codes</b> (<b>nucleic acid notation</b>), and a place with a choice is a <b>degenerate</b> place. The marked C is a <b>methylated cytosine</b> (5-methylcytosine), the treatment is <b>bisulfite sequencing</b>, a C followed by a G is a <b>CpG site</b>, and its shortfall is <b>CpG suppression</b>, measured by the <b>observed over expected ratio</b>. Reading through a hole is <b>nanopore sequencing</b>, and the window is the <b>k-mer</b> in the pore.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f7d71d">Frederick Sanger and colleagues published chain-termination sequencing in 1977, and Allan Maxam and Walter Gilbert their chemical method the same year; Sanger and Gilbert shared a Nobel Prize in 1980. Pål Nyrén and Mostafa Ronaghi developed pyrosequencing in the 1990s. Two-base encoding was used in the SOLiD machines sold from 2007. The IUPAC codes were set by a committee in 1970 and in 1985. Bisulfite sequencing was described by Marianne Frommer and colleagues in 1992. Adrian Bird described the shortfall of CpG in 1980. Reading DNA through a pore was proposed by David Deamer, Daniel Branton and others in the late 1980s and 1990s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

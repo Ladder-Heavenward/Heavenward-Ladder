@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7·eng5 · What Could Go Wrong, and What Stops It?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r07eng4.html">← 7·eng4 how do you draw what a system does?</a><a href="r07eng6.html">next: 7·eng6 how is a dangerous job made safe? →</a></p>
+  <div class="tags"><span class="tag eng">7·eng5 · engineering</span></div>
+  <h1>What Could Go Wrong, and What Stops It?</h1>
+  <p data-pid="bce971">What could go wrong, and what stops it? An engineer is paid to find a failure on paper, before the thing is built, while it costs a pencil line to fix. 7eng4’s fault tree started from a failure and worked down to its causes. This page adds the other searches: walking a plan step by step and asking “what if?”, pairing every property of a pipe with a short list of guide words, scoring every part’s ways to fail and ranking them, following one starting event forward through each safeguard, asking which way every part falls when it fails, pushing every part of a circuit to its worst at once, and hunting for current paths nobody drew. Each one is a method for listing what can fail and what stops it, so that nothing is left to luck.</p>
+  <p class="gesture" data-pid="6bcbc2">Pick a way to walk the design: by plan step, by pipe and property, by part, by event, or by wire. At each stop ask what could fail, what that would do, and what already stops it. Write every answer down, score or count what you can, and put the work where the list says the risk is.</p>
+</header>
+
+<section class="class step" data-step="7eng51">
+  <h2 class="sthead"><span class="stno">7eng51</span>Asking “What If?” at Every Step</h2>
+  <p data-pid="e49255">Randy is changing the well pump at his water works, and the town must keep its water while he does. His plan has four steps: start the spare pump, close the valves either side of the old pump, lift the old pump out, fit and test the new one. Before he starts, he walks the plan with Evita. Under each step they write what could go wrong, and under each of those, what they will do about it.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>step</th><th>what if</th><th>countermeasure</th></tr>
+    <tr><th>start the spare</th><td>it will not start</td><td>keep the old pump running until it does</td></tr>
+    <tr><th>close the valves</th><td>a valve lets water by</td><td>close the next valve along as well</td></tr>
+    <tr><th>lift the old pump</th><td>the new one does not fit</td><td>check its fittings against the old first</td></tr>
+    <tr><th>fit and test</th><td>it runs the wrong way round</td><td>check the wiring order before filling</td></tr>
+  </table></div>
+  <p data-pid="468098">From here on, a <i>what-if chart</i> is a plan drawn as a tree: the steps along the top, the ways each step could go wrong hung under it, and a countermeasure under each of those. A countermeasure is itself a small plan, so it can fail too, and the same question is asked under it. The tree stops growing when a what-if is one the team agrees to accept.</p>
+  <p data-pid="b5e148">What-if technique: <b>write the plan as steps, hang under each step every way it could go wrong, and under each of those a countermeasure or an agreed “accept”; a branch left with neither changes the plan before it starts.</b> The chart is finished only when every lowest branch ends in one of the two. Randy’s third line moved a check ahead of the lift: the countermeasure changed the order of the plan itself.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·eng5.1.1</span><span class="ph understand">understand</span>How is a what-if chart built from a plan, and when is it finished?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7eng52">
+  <h2 class="sthead"><span class="stno">7eng52</span>Guide Words Ask the Questions</h2>
+  <p data-pid="aeecef">Randy’s works sends water down one main to a tower on a hill. Instead of waiting for ideas, Sarah takes the main and its properties, flow, pressure, temperature and level in the tower, and pairs each with a short fixed list of words: no, more, less, reverse, other than. Each pair is a question. “No flow”: a valve shut, a pump stopped. “Reverse flow”: water draining back when the pump stops, so a one-way valve is needed. “More pressure”: a valve shut against a running pump.</p>
+  <pre class="lines" data-k="ember" data-label="this page: questions from pairs">
+4 \text{ properties} \times 5 \text{ words} = 20 @@ every pair once (4k6)
+\text{no flow, more pressure, ...} @@ keep the pairs that make sense
+\htmlClass{new}{\text{cause, effect, what stops it}} @@ written for each kept pair
+  </pre>
+  <p data-pid="76db5a">From here on, a <i>guide word</i> is one word from a short fixed list, and a <i>drift</i> is a property pushed off its design value by a guide word, such as “more pressure”. Some pairs make no sense, such as “reverse temperature”, and are dropped. The rest get a line in a table: what could cause the drift, what it would do, and what in the design already stops it. A drift with nothing to stop it becomes an action.</p>
+  <p data-pid="2aec77">Guide-word technique: <b>split a design into lines, and for each line pair every property with every guide word; each pair that makes sense is a drift, written with its causes, its effects and what already stops it.</b> The list does the remembering. Two people of different trades, going through the same pairs, ask the same questions, and no pair is skipped because nobody thought of it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·eng5.2.1</span><span class="ph understand">understand</span>How do a fixed list of guide words and a design’s properties produce the questions, and what is written for each drift that makes sense?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7eng53">
+  <h2 class="sthead"><span class="stno">7eng53</span>A Worksheet of Parts, Ways to Fail and Effects</h2>
+  <p data-pid="8bead2">Sarah now goes part by part through the tower’s level control. Each part gets a row for every way it can fail, and each row says what that does to the whole system, what would cause it, and what would notice it before it matters.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>part</th><th>way to fail</th><th>effect on the whole</th><th>noticed by</th></tr>
+    <tr><th>level switch</th><td>stuck high</td><td>pump never stops; tower fills</td><td>the alarm</td></tr>
+    <tr><th>pump relay</th><td>contacts stuck shut</td><td>pump runs on</td><td>the alarm</td></tr>
+    <tr><th>high-level alarm</th><td>silent</td><td>nothing, until it is needed</td><td>nothing</td></tr>
+    <tr><th>overflow pipe</th><td>blocked</td><td>nothing, until it is needed</td><td>a look inside</td></tr>
+  </table></div>
+  <p data-pid="cf6d64">Then each row is scored from 1 to 10 three times: how bad its effect is, how often it happens, and how likely it is to go unnoticed. From here on, as in 7logi3, a row’s <i>watch score</i> is the three scores multiplied. The worksheet’s last column sets the third score: a row noticed by nothing scores high.</p>
+  <pre class="lines" data-k="ember" data-label="this page: scores, multiplied">
+\text{switch stuck high: } 7 \cdot 3 \cdot 6 = 126 @@ 
+\text{relay stuck shut: } 7 \cdot 2 \cdot 7 = 98 @@ 
+\text{alarm silent: } 5 \cdot 4 \cdot 9 = 180 @@ first on the list
+\text{overflow blocked: } 8 \cdot 2 \cdot 8 = 128 @@ 
+\htmlClass{new}{\text{alarm tested weekly: } 5 \cdot 4 \cdot 2 = 40} @@ now noticed within a week
+  </pre>
+  <p data-pid="f5f61c">Worksheet technique: <b>go through the design part by part, write each way the part can fail with its effect on the whole, its cause and what would notice it, then score and rank the rows; a row whose effect is among the worst is acted on whatever its rank.</b> The last clause is there because a product can hide one large score: a very bad but rare row, 10 · 1 · 2 = 20, sits below a mild common one, 3 · 5 · 5 = 75. So many teams also mark each row on a grid of badness against how often, with a band of cells that must be acted on.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>badness by how often</th><th>rare</th><th>sometimes</th><th>often</th></tr>
+    <tr><th>severe</th><td>review</td><td>act</td><td>act</td></tr>
+    <tr><th>serious</th><td>accept</td><td>review</td><td>act</td></tr>
+    <tr><th>minor</th><td>accept</td><td>accept</td><td>review</td></tr>
+  </table></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·eng5.3.1</span><span class="ph understand">understand</span>What does each row of a worksheet of parts record, how does its last column feed the scores, and why is a row with a very bad effect acted on whatever its rank?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7eng54">
+  <h2 class="sthead"><span class="stno">7eng54</span>Layers Between a Starting Event and Harm</h2>
+  <p data-pid="449fa4">Jean takes one event, “the fill valve to the tower sticks open”, which Randy’s records put at 1 year in 10. Three safeguards stand between it and water over the top of the tower: a high-level switch that stops the pump, an alarm that calls the operator, and an overflow pipe. The switch fails 1 time in 10 when called on, the operator misses the alarm 1 time in 10, and the overflow is blocked 1 time in 100. Randy’s target is no more than 1 year in 100,000 with water over the top.</p>
+  <p data-pid="a4cfdd">From here on, a <i>starting event</i> is the first thing that goes wrong. Jean draws a tree that runs forward in time: at each safeguard the path splits into works and fails, and the chances multiply along each path, as 7eng2 multiplied chances in a row. The paths must add back to the starting chance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: chances per year along each path">
+\tfrac{1}{10} \cdot \tfrac{9}{10} = \tfrac{9}{100} @@ the switch stops it
+\tfrac{1}{100} \cdot \tfrac{9}{10} = \tfrac{9}{1000} @@ the operator stops it
+\tfrac{1}{1000} \cdot \tfrac{99}{100} = \tfrac{99}{100000} @@ the overflow takes it
+\tfrac{1}{1000} \cdot \tfrac{1}{100} = \tfrac{1}{100000} @@ over the top: on target
+\text{the four add to } \tfrac{1}{10} @@ every path counted once
+  </pre>
+  <p data-pid="ac1d3f">Then she finds that the alarm takes its reading from the same level switch. One stuck switch silences both, so they are one safeguard, not two (7eng5). From here on, a <i>layer</i> is a safeguard that can stop the event on its own, shares no part with the cause or with any other layer, and can be tested.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting only layers">
+\tfrac{1}{10} \cdot \tfrac{1}{10} \cdot \tfrac{1}{100} = \tfrac{1}{10000} @@ switch and alarm as one
+\text{target: } \tfrac{1}{100000} @@ ten times short
+\htmlClass{new}{\tfrac{1}{10000} \cdot \tfrac{1}{10} = \tfrac{1}{100000}} @@ a second sensor with its own trip
+  </pre>
+  <p data-pid="15d5f6">Layer technique: <b>follow one starting event forward, splitting at each safeguard into works and fails and multiplying along each path; count a safeguard as a layer only if it can stop the event alone and shares no part with the cause or another layer, multiply the layers’ chances of failing, and add layers until the result meets the target.</b></p>
+  <p data-pid="146ed0">Put 7eng4’s fault tree on the left, its causes running in to the starting event, and this tree on the right, its paths running out to what follows. The drawing looks like a bow tie, with the starting event at the knot. Layers on the left keep the event from starting; layers on the right keep it from growing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·eng5.4.1</span><span class="ph understand">understand</span>How does a forward tree follow one starting event through its safeguards, and which safeguards may be counted as separate layers whose chances multiply?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7eng55">
+  <h2 class="sthead"><span class="stno">7eng55</span>Which Way a Part Falls</h2>
+  <p data-pid="c1c37d">Mike looks after the brake on a goods lift. The brake is built so that springs squeeze it shut, and an electric coil, while it has power, pulls it open. If the power goes, or a wire breaks, or the coil burns out, the springs win and the brake holds. Built the other way, held shut by the coil, every one of those failures would let it go.</p>
+  <p data-pid="a901d3">From here on, a part’s <i>fall state</i> is the state it takes when it fails: when it loses power, a wire breaks, a spring breaks, or it sticks. A part is <i>fail-safe</i> when its fall state is the safe one. A relay whose coil holds a pump on (7eng31) is fail-safe for “the pump is off”: cut its wire and the pump stops.</p>
+  <p data-pid="03f2ec">The next question is whether one part’s failure alone stops everything. In 7eng4’s tree the single power line was such a part: it sat alone under the top or gate. Mike’s town needs two pumps running to meet the evening use, so he fits three. Each fails 1 day in 10, on its own.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two needed, three fitted">
+\text{all three work: } (\tfrac{9}{10})^3 = \tfrac{729}{1000} @@ in a row (7eng2)
+\text{one fails: } 3 \cdot \tfrac{1}{10} \cdot \tfrac{81}{100} = \tfrac{243}{1000} @@ three ways to choose it (4k12)
+\htmlClass{new}{\text{two or more work: } \tfrac{972}{1000}} @@ against 810 with only two fitted
+  </pre>
+  <p data-pid="0e2436">Fall-state technique: <b>ask of every part which state it falls to when it fails, and make that state the safe one; then find every part whose failure alone stops the whole, and give it a spare, so that N needed are N + 1 fitted.</b> Where one safeguard cannot be made perfect, several are stacked, each of a different kind, so that a hole in one is covered by the next: 7eng54’s layers show the chances multiply when they share nothing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·eng5.5.1</span><span class="ph understand">understand</span>What is a part’s fall state, how do you find a part whose failure alone stops everything, and what does fitting one more unit than needed buy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7eng56">
+  <h2 class="sthead"><span class="stno">7eng56</span>Every Part at Its Worst at Once</h2>
+  <p data-pid="7800b1">Claire builds 7phys3’s lamp circuit for a product that will be made by the thousand: a 9 V battery, a red LED and a 390 Ω resistor. No two will be the same. A battery reads 9.6 V new and 8 V near its end; one LED takes 1.8 V, another 2.2 V; a resistor marked 390 Ω may be 5% either way. The LED must get no more than 25 mA, or it wears out early, and at least 10 mA, or it looks dim.</p>
+  <p data-pid="9a9c68">For the most current, every part goes to the end that raises it: the highest battery, the lowest LED voltage, the smallest resistor. For the least, every part goes the other way. The proportion law (7phys3) gives the current at each corner.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two worst corners">
+390 \cdot 0.95 = 370.5,\ \ 390 \cdot 1.05 = 409.5 @@ the resistor’s range (5j)
+I_{\max} = \tfrac{9.6 - 1.8}{370.5} \approx 0.021 \text{ A} @@ 21 mA: under 25
+\htmlClass{new}{I_{\min} = \tfrac{8 - 2.2}{409.5} \approx 0.014 \text{ A}} @@ 14 mA: over 10
+  </pre>
+  <p data-pid="b19d7c">Worst-case technique: <b>for each limit the circuit must meet, push every part to the end of its range that hurts that limit, all at once, and check the limit still holds; when each part pushes the result one way only, holding at that corner means holding for every mix inside the ranges.</b> Here more battery always means more current and more resistance always less, so the two corners are enough. A part whose effect turns round inside its range needs more than corners.</p>
+  <p data-pid="b7aac6">Every part at its worst together is rare, and designing for it can cost more than needed. A gentler sum of the parts’ spreads, the root of the sum of their squares, needs rung 8’s spread of a list.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·eng5.6.1</span><span class="ph understand">understand</span>Why are all the parts pushed to their hurtful ends at the same time, and when is checking those corners enough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7eng57">
+  <h2 class="sthead"><span class="stno">7eng57</span>Paths Nobody Drew</h2>
+  <p data-pid="4fd415">Terry wires a panel. Switch S₁ lights lamp L₁; switch S₂ lights lamp L₂. Then she adds a small lamp L₃ between the two lamps’ feeds, meant to glow when the panel is in use. With S₁ closed and S₂ open, current goes from S₁ through L₃ and on through L₂, and L₂ glows dimly though its switch is open.</p>
+  <p data-pid="652718">Write each lamp’s “lit” as a statement (7phys7). A lamp is lit when some closed path from the battery to the return runs through it, and each path is the and of the switches along it. So the lamp’s statement is the or of its paths.</p>
+  <pre class="lines" data-k="ember" data-label="this page: every path through L₂">
++ \to S_2 \to L_2 \to - @@ the drawn path: S₂
++ \to S_1 \to L_3 \to L_2 \to - @@ a path nobody meant: S₁
+\htmlClass{new}{L_2 \text{ lit} \Leftrightarrow S_2 \lor S_1} @@ meant: S₂ alone
+  </pre>
+  <p data-pid="f17028">Sneak-path technique: <b>list every closed path through the net from supply to return, write each part’s on-statement as the or of the paths through it, and compare it with the statement the designer meant; every extra path is a sneak path to block or reroute.</b> A one-way part in L₃’s line, or feeding L₃ from its own switch, removes Terry’s extra path. Searching large nets for every path is rung 42’s work on paths in a graph.</p>
+  <p data-pid="6e0af9">The same search runs over a connector. Its pins sit in a row, and a pin bent over touches the pin beside it. List each pair of neighbours and what joining them would do: supply onto return, supply onto a signal, or nothing that matters. Put a spare or return pin between supply and anything it must not touch.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>pins</th><th>carry</th><th>if joined</th></tr>
+    <tr><th>1 and 2</th><td>supply, signal</td><td>signal forced on</td></tr>
+    <tr><th>2 and 3</th><td>signal, spare</td><td>nothing</td></tr>
+    <tr><th>3 and 4</th><td>spare, return</td><td>nothing</td></tr>
+  </table></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·eng5.7.1</span><span class="ph understand">understand</span>How do you find every path current can take through a wiring net, and how does that reveal a path the designer never meant?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7eng58">
+  <h2 class="sthead"><span class="stno">7eng58</span>Moves to Watch Out For</h2>
+  <p data-pid="eccd2e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{countermeasures first, what-ifs after}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; each countermeasure answers a named what-if, so the what-ifs are listed first (7eng51)
+\text{a fault nobody notices scores low}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; going unnoticed is scored high, and it raises the product (7eng53)
+\text{alarm and switch on one sensor: } \tfrac{1}{10} \cdot \tfrac{1}{10}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; safeguards that share a part fail together and count as one layer (7eng54)
+\text{a brake held shut by its coil}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its fall state is open; a fail-safe brake is held open by power and shut by springs (7eng55)
+\text{each part at its worst, one at a time}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the worst case pushes every part to its hurtful end at once (7eng56)
+\text{current only flows where wires are drawn}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; current takes every closed path; list them all (7eng57)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·eng5.8.1</span><span class="ph understand">understand</span>Which move above counts two safeguards as separate when they share a part, and what must be true of safeguards before their chances multiply?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">7·eng5.9.1</span><span class="tagq">do</span>Choose a plan with several steps from your own week, draw its what-if chart down to countermeasures, and say which branch changed the plan.</div>
+  <div class="chq"><span class="chid">7·eng5.9.2</span><span class="tagq">make</span>Make up a way to fail whose watch score ranks it low though it should be fixed first, and change the ranking rule so that it comes out on top without lifting every other way to fail.</div>
+  <div class="chq"><span class="chid">7·eng5.9.3</span><span class="tagq">converse</span>A circuit that meets its limits at the worst corners meets them everywhere inside, when each part pushes the result one way. Decide whether a circuit that meets its limits at every corner must meet them everywhere inside when a part’s effect turns round, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">7·eng5.9.4</span><span class="tagq">edge</span>A forward tree has a safeguard that never fails, and another that always fails. Say what each does to the paths and to the check that they add back to the starting chance.</div>
+  <div class="chq"><span class="chid">7·eng5.9.5</span><span class="tagq">open</span>Safeguards are rarely fully on their own. Say what records you would keep to estimate how far two safeguards fail together, and how you would put that into the forward tree.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r07eng4.html">← 7·eng4 · how do you draw what a system does?</a><a href="r07eng6.html">7·eng6 · how is a dangerous job made safe? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="007f28">The what-if chart is the <b>process decision program chart</b>, one of the <b>seven management and planning tools</b>; walking a plan with open questions is <b>what-if analysis</b>. Pairing properties with guide words is a <b>hazard and operability study</b>, <b>HAZOP</b>, and a drift is a <b>deviation</b>. Scoring ways to fail is <b>failure mode and effects analysis</b>, <b>FMEA</b>, or with a criticality ranking <b>FMECA</b>; the three scores are <b>severity</b>, <b>occurrence</b> and <b>detection</b>, and the watch score is the <b>risk priority number</b>, RPN. The grid is a <b>risk matrix</b>. Following a starting event is <b>event tree analysis</b>; the starting event is the <b>initiating event</b>, a safeguard’s chance of failing when called on is its <b>probability of failure on demand</b>, counting layers this way is <b>layer of protection analysis</b>, a layer is an <b>independent protection layer</b>, LOPA, and the fault tree joined to the event tree is a <b>bow-tie diagram</b>. A fall state is a <b>failure mode</b> or <b>default state</b>; a part whose failure alone stops everything is a <b>single point of failure</b>; three fitted where two are needed is <b>N + 1 redundancy</b>; stacked safeguards of different kinds are <b>defence in depth</b>, drawn as the <b>Swiss cheese model</b>. Pushing every part to its limit is <b>worst-case circuit analysis</b> or <b>extreme value analysis</b>, and the gentler sum is the <b>root-sum-square</b> method. Hunting unintended paths is <b>sneak circuit analysis</b>, and the connector search is <b>bent pin analysis</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a1c772">The United States armed forces set out a failure mode and effects procedure in 1949, and it spread through aerospace work in the 1960s. HAZOP grew up at Imperial Chemical Industries in Britain in the 1960s, and H. G. Lawley published it in 1974. Event trees were used at scale in the Reactor Safety Study, WASH-1400, of 1975, led by Norman Rasmussen. The Japanese Union of Scientists and Engineers gathered the seven management and planning tools, the decision chart among them, in the 1970s. Elisha Otis showed a lift brake that held when the rope was cut in New York in 1854, and George Westinghouse’s air brake, which applies itself when the air is lost, followed in the 1870s. James Reason drew the Swiss cheese model in 1990. Boeing developed sneak circuit analysis in the late 1960s. No first source is settled for bent pin analysis or for worst-case circuit analysis.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

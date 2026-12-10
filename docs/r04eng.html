@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·eng · How Are Loops and Knots Counted Into Cloth?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04cvl.html">← 4·cvl how do you carry a height across a site?</a><a href="r04logic.html">next: 4·logic how do you solve a puzzle by crossing out cases? →</a></p>
+  <div class="tags"><span class="tag eng">4·eng · engineering</span></div>
+  <h1>How Are Loops and Knots Counted Into Cloth?</h1>
+  <p data-pid="d7e53f">How are loops and knots counted into cloth? A knotted rug, a hooked rug, a strip of beadwork and a sewn seam are all built one small unit at a time, on a grid the work itself makes: a knot round two warp threads, a loop through a backing, a bead beside a bead, a stitch through two layers. Before the work starts, the maker can count it. This page counts knots per square and days at the loom, yarn in a hooked rug, beads on three kinds of bead grid, the round a bead rope’s pattern must fit, and the thread in a seam, and shows why one sewn seam runs out when pulled and another holds. The counting is rung 4’s: products in stages (4k6), remainders (4j7) and sums (4k8).</p>
+  <p class="gesture" data-pid="6e5194">Find the smallest unit the work repeats: a knot, a loop, a wrap, a bead, a stitch. Ask how many units go across and how many go up, and multiply. Then ask what one unit costs, in thread, beads or minutes, and multiply again. Where units share a part, count the parts, not the units.</p>
+</header>
+
+<section class="class step" data-step="4eng1">
+  <h2 class="sthead"><span class="stno">4eng1</span>Two Knots Round a Pair of Warps</h2>
+  <p data-pid="cf12a0">A knotted rug is woven on an upright frame of tight warp threads. The weaver ties a short piece of wool round a pair of warps, cuts it, ties the next round the next pair, and so on across the row; a few rows of plain weft are beaten down on top, and the next row of knots begins. The cut ends stand up and make the pile.</p>
+  <p data-pid="69df92">There are two common knots. In the first, the wool passes over both warps and wraps each one, and both ends come up between them; it is the same from either side. In the second, the wool wraps one warp fully and only passes under the other, so one end comes up between the warps and one outside, and the pile leans open to the left or to the right.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>knot</th><th>warps wrapped</th><th>ends come up</th><th>pile</th></tr>
+    <tr><th>both-sides knot</th><td>both</td><td>both between the warps</td><td>upright</td></tr>
+    <tr><th>one-side knot</th><td>one</td><td>one between, one outside</td><td>leans to one side</td></tr>
+    <tr><th>four-warp knot</th><td>two pairs</td><td>between the pairs</td><td>thinner</td></tr>
+  </table></div>
+  <p data-pid="83abb7">From here on, a <i>knot pair</i> is the two warps one knot is tied round. Knot-pair technique: <b>each pile knot takes a pair of warps, so a row has half as many knots as there are warps; a knot tied round two pairs at once halves the knots again, and the work, and thins the pile.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: knots in a row of 240 warps">
+240 = 2 \cdot 120 @@ 120 knots, one per pair (4j7)
+\htmlClass{new}{240 = 4 \cdot 60} @@ 60 knots round two pairs each
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng.1.1</span><span class="ph understand">understand</span>How many warps does a pile knot take, and what does tying each knot round two pairs do to the count, the work and the pile?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng2">
+  <h2 class="sthead"><span class="stno">4eng2</span>Knots per Square, and Days at the Loom</h2>
+  <p data-pid="c64412">Joy is planning a rug two metres by three. Her knots sit 40 to every ten centimetres across, and her rows 40 to every ten centimetres up. A square ten centimetres on a side then holds 40 rows of 40 knots. She ties about 8000 knots in a day.</p>
+  <p data-pid="cb31e4">From here on, the <i>fineness</i> of a pile rug is the number of knots in a square ten centimetres on a side. Fineness technique: <b>fineness is knots across times rows up, in the same square; the rug’s knots are fineness times the number of such squares, and its days are knots split by the knots tied in a day.</b> Each step is 4k6’s stages-multiply, and the last is 4j7’s split.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s rug">
+40 \cdot 40 = 1600 @@ fineness
+20 \cdot 30 = 600 @@ squares in two metres by three
+600 \cdot 1600 = 960000 @@ knots
+\htmlClass{new}{960000 = 8000 \cdot 120} @@ 120 days at the loom
+  </pre>
+  <p data-pid="59db17">Doubling the knots each way does not double the work. Eighty across and eighty up give 6400 in the square, four times 1600, so the same rug would take four times as many days. Fineness grows as the count across times itself.</p>
+<div class="eqline c6" data-tex="80 \cdot 80 = 4 \cdot (40 \cdot 40)"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng.2.1</span><span class="ph understand">understand</span>How is the fineness of a pile rug counted, and why does doubling the knots each way multiply the work by four?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng3">
+  <h2 class="sthead"><span class="stno">4eng3</span>Loops Pulled Through a Backing</h2>
+  <p data-pid="269be1">A hooked rug needs no loom. Evita stretches a loose cloth backing on a frame, holds yarn underneath, and with a hook pulls a loop of it up through the backing, then the next loop a few threads along, row after row. The loops stand on top as the pile. A punch needle does the same from the back, pushing each loop through.</p>
+  <p data-pid="ec6131">Each loop takes yarn up to its height and back down, and then the yarn runs along underneath to the next hole. Her loops stand 8 millimetres high, 4 millimetres apart each way, so a row ten centimetres long holds 25 loops and the square holds 25 rows of 25.</p>
+  <pre class="lines" data-k="ember" data-label="this page: yarn for a hooked rug">
+2 \cdot 8 + 4 = 20 \text{ mm} @@ one loop: up, down, along
+25 \cdot 25 = 625 @@ loops in a ten centimetre square
+625 \cdot 20 = 12500 \text{ mm} @@ yarn for the square
+\htmlClass{new}{54 \cdot 12500 = 675000 \text{ mm}} @@ 675 metres for 60 cm by 90 cm
+  </pre>
+  <p data-pid="01b7e5">From here on, the <i>step</i> is the yarn that runs underneath from one loop to the next. Loop-yarn technique: <b>a loop costs twice its height plus its step; the yarn for a rug is that, times loops per square, times squares.</b> Taller loops cost more but not in step: loops twice as high, 16 millimetres, cost 36 millimetres each, not 40, since the step stays the same.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng.3.1</span><span class="ph understand">understand</span>What does one loop of a hooked rug cost in yarn, and why does doubling the loop height not double the yarn?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng4">
+  <h2 class="sthead"><span class="stno">4eng4</span>Wrapping the Warps: Forward Four, Back Two</h2>
+  <p data-pid="366301">Some flat rugs carry their pattern in a weft that is wrapped instead of woven. Sarah’s weft goes forward over four warps, back under two, forward over four again, so it wraps round the warps in a row of slanting stitches. Each wrap moves it along by four less two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: wraps across 120 warps">
+4 - 2 = 2 @@ warps gained per wrap (4f10)
+4 + 2 = 6 @@ warps passed per wrap
+\htmlClass{new}{120 = 2 \cdot 60} @@ 60 wraps for the row
+  </pre>
+  <p data-pid="f6664f">From here on, a <i>wrap</i> is one forward pass over some warps and one pass back under fewer. Wrap technique: <b>a weft that goes forward over f warps and back under b, with b less than f, gains f less b warps per wrap and passes f plus b; a row of w warps takes w split by the gain wraps.</b> The yarn follows the passing, not the gain, so a wrapped row uses about three times the yarn of a row woven straight across.</p>
+  <p data-pid="fa67e6">Rows wrapped in turn left to right and right to left slant opposite ways and make a herringbone. A rug with long knotted pile, tied as in step 1 but with the ends left long, is the opposite trade: few rows, much yarn standing up.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng.4.1</span><span class="ph understand">understand</span>How far does a wrapped weft move along with each wrap, and how much yarn does it use compared with weaving straight across?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng5">
+  <h2 class="sthead"><span class="stno">4eng5</span>Square Rows and Brick Rows</h2>
+  <p data-pid="713112">Claire charts a beaded strap on squared paper and sews it in square stitch: each bead sits straight above the bead below, so the beads make a grid of squares and any chart on squared paper can be beaded as drawn. Then she tries brick stitch, where each bead sits across the gap between two beads below, like bricks in a wall. Her chart must now be drawn on paper whose rows are offset by half a bead.</p>
+  <p data-pid="9fa0d4">Brick stitch makes points naturally. Each bead needs two beads below it, so a row worked inside the row below has one bead fewer. A point started on a row of 10 beads ends at a single bead.</p>
+  <pre class="lines" data-k="ember" data-label="this page: beads in a brick-stitch point">
+10 + 9 + \cdots + 1 @@ one fewer each row
+2 \cdot (0 + 1 + \cdots + 10) = 10 \cdot 11 @@ the doubled sum (4k8)
+\htmlClass{new}{0 + 1 + \cdots + 10 = 55} @@ beads in the point
+  </pre>
+  <p data-pid="13bdab">From here on, a stitch’s <i>grid</i> is the pattern of places its beads can sit in. Bead-grid technique: <b>a bead stitch fixes its grid, square or offset, and a design must be charted on that grid; in the offset grid a row worked inside the one below has one bead fewer, so a point on n beads holds the sum from 1 to n.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng.5.1</span><span class="ph understand">understand</span>Why must a beadwork design be charted on the grid its stitch makes, and how many beads does a brick-stitch point on a row of a given length hold?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng6">
+  <h2 class="sthead"><span class="stno">4eng6</span>Four Beads Round Every Square</h2>
+  <p data-pid="025ef0">Terry beads a mat in right-angle weave. Each unit is four beads round a little square, and the thread passes through all four. The next unit shares one bead with it, the one on the side they have in common.</p>
+  <p data-pid="b49eac">Count the beads by sides, not by units. A mat 3 units across and 2 up has 3 rows of beads lying across, with 3 beads in each, and 4 columns of upright beads, 2 in each.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a mat 3 units by 2">
+(2 + 1) \cdot 3 = 9 @@ beads lying across
+(3 + 1) \cdot 2 = 8 @@ beads standing up
+\htmlClass{new}{9 + 8 = 17} @@ not 4 · 6 = 24: shared beads count once
+  </pre>
+  <p data-pid="fc0ee8">From here on, a <i>side bead</i> is a bead lying along one side of a unit square. Side-bead technique: <b>a mat of a units across and b up has b plus 1 rows of a side beads lying across and a plus 1 columns of b standing up, so it holds (b + 1) · a + (a + 1) · b beads.</b> Units that share sides cost fewer beads than units counted alone, and the saving grows with the mat.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng.6.1</span><span class="ph understand">understand</span>Why are the beads of a right-angle weave mat counted by sides rather than by units, and what is the count for a mat of a given size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng7">
+  <h2 class="sthead"><span class="stno">4eng7</span>A Bead Rope’s Pattern Must Fit the Round</h2>
+  <p data-pid="697445">Randy makes a bead crochet rope: all the beads are strung first, in order, and then crocheted into a tube 6 beads round. Each new stitch sits on the stitch one round below, 6 places back along the string. He strings red, white, blue, red, white, blue, and the rope comes out in stripes running along it, two of each colour.</p>
+  <p data-pid="d1e4c0">Then he strings red, white, blue, green. The bead above any bead is 6 places on, and 6 = 4 · 1 + 2, so it is the colour 2 places on in the repeat. Each round slides the pattern by two, and the colours wind round the rope instead of running along it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a round of 6, repeats of 3 and of 4">
+6 = 3 \cdot 2 + 0 @@ slide 0: stripes along the rope
+\htmlClass{new}{6 = 4 \cdot 1 + 2} @@ slide 2: the pattern winds
+  </pre>
+  <p data-pid="013dec">From here on, the <i>repeat</i> is the number of beads after which the stringing order starts again. Repeat technique: <b>in a rope of n beads round, a repeat of r beads slides by the remainder of n by r each round; it runs straight along the rope exactly when r divides n.</b> A charted design for a rope is drawn as many beads wide as the round, so that it fits.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng.7.1</span><span class="ph understand">understand</span>When does the stringing pattern of a bead rope run straight along it, and what does it do when it does not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng8">
+  <h2 class="sthead"><span class="stno">4eng8</span>One Thread or Two</h2>
+  <p data-pid="352618">The simplest sewing machine makes a chain: one thread, pushed down through the cloth as a loop by the needle, is caught underneath and held until the next loop comes down through it. Each loop holds the one before. Mike pulls the free end at the last stitch, the last loop lets go, then the one before it, and the whole seam runs out.</p>
+  <p data-pid="043c8d">A household machine uses two threads. The needle carries the top thread down; underneath, a hook catches its loop and carries it right round a small spool of the second thread, the bobbin, so the bobbin thread passes through the loop. The top thread is drawn up tight, and the two threads lock round each other inside the cloth. A plate of teeth then moves the cloth along by one stitch.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>seam</th><th>threads</th><th>what each stitch holds</th><th>pull the end</th></tr>
+    <tr><th>chain</th><td>one</td><td>the loop before it</td><td>runs out, loop by loop</td></tr>
+    <tr><th>locked</th><td>two</td><td>itself, round the other thread</td><td>only that stitch gives</td></tr>
+  </table></div>
+  <p data-pid="8e1b83">Lock technique: <b>a seam whose every loop is held only by the next loop comes undone from its end, one loop freeing the one before; a seam whose two threads link round each other at every hole holds each stitch on its own.</b> The chain is 4c6’s dominoes run backwards from the last one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng.8.1</span><span class="ph understand">understand</span>Why does a one-thread chain seam run out when its end is pulled while a two-thread locked seam does not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng9">
+  <h2 class="sthead"><span class="stno">4eng9</span>Thread for a Seam</h2>
+  <p data-pid="bd2a66">Jean sews a seam 600 millimetres long through cloth 2 millimetres thick, with stitches 3 millimetres long. In a locked seam the two threads meet in the middle of the cloth, so for each stitch the top thread runs along the top for the stitch length and goes down half the thickness and back up half. The bobbin thread does the same underneath.</p>
+  <pre class="lines" data-k="ember" data-label="this page: thread for Jean’s seam">
+600 = 3 \cdot 200 @@ 200 stitches (4j7)
+3 + 2 = 5 \text{ mm} @@ top thread per stitch
+200 \cdot 5 = 1000 \text{ mm} @@ top thread
+\htmlClass{new}{2 \cdot 1000 = 2000 \text{ mm}} @@ top and bobbin together
+  </pre>
+  <p data-pid="45d0fb">From here on, the <i>stitch thread</i> is the thread one stitch uses on one side: the stitch length plus the cloth’s thickness. Seam-thread technique: <b>a locked seam takes the seam length split by the stitch length in stitches, and each stitch takes twice the stitch thread, once on top and once from the bobbin.</b></p>
+  <p data-pid="0ab33a">Longer stitches mean fewer of them, and the thickness is paid fewer times: stitches of 4 millimetres need 150, at 6 millimetres each side, 1800 millimetres in all. Real thread runs on a slant and bends round the other; measuring a slanted length waits for rung 18’s distance, so sewers add a margin to the count.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng.9.1</span><span class="ph understand">understand</span>How is the thread for a locked seam counted from its length, its stitch length and the cloth’s thickness, and why do longer stitches use less thread?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4eng10">
+  <h2 class="sthead"><span class="stno">4eng10</span>Moves to Watch Out For</h2>
+  <p data-pid="02ad5d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one knot per warp}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each pile knot is tied round a pair of warps, so a row has half as many knots as warps (4eng1)
+\text{twice as fine each way, twice the work}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; twice across and twice up gives four times the knots in the square (4eng2)
+\text{loops twice as high, twice the yarn}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the step underneath stays the same, so the yarn grows by less (4eng3)
+\text{forward four, back two: gains four}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it gains four less two, and passes four plus two (4eng4)
+\text{any repeat gives stripes along a rope}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only a repeat that divides the round; otherwise each round slides by the remainder (4eng7)
+\text{pull the end of a locked seam}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only a chain seam runs out; a locked stitch holds on its own (4eng8)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·eng.10.1</span><span class="ph understand">understand</span>Which move above doubles the knots each way and expects only twice the work, and what does the fineness count give instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·eng.11.1</span><span class="tagq">do</span>Plan a small pile rug of your own: choose its size and its knots across and rows up, and count its knots and the days it would take at a rate you choose.</div>
+  <div class="chq"><span class="chid">4·eng.11.2</span><span class="tagq">make</span>Make a bead rope design whose stringing repeat does not divide the round, and say how far the pattern slides each round and after how many rounds it comes back to where it began.</div>
+  <div class="chq"><span class="chid">4·eng.11.3</span><span class="tagq">converse</span>A repeat that divides the round runs straight along the rope. Decide whether a pattern that runs straight must have a repeat that divides the round, and give a reason or a stringing that shows otherwise.</div>
+  <div class="chq"><span class="chid">4·eng.11.4</span><span class="tagq">edge</span>Say what the wrap rule gives when the weft goes back under as many warps as it went forward over, and when it goes back under none.</div>
+  <div class="chq"><span class="chid">4·eng.11.5</span><span class="tagq">open</span>Say what a fair way would be to compare the work in a knotted rug with the work in a hooked rug of the same size, when a knot and a loop take different times, and what you would need to measure.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04cvl.html">← 4·cvl · how do you carry a height across a site?</a><a href="r04logic.html">4·logic · how do you solve a puzzle by crossing out cases? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0b5538">The both-sides knot is the <b>symmetric</b> or <b>Turkish knot</b>, also called the <b>Ghiordes knot</b>; the one-side knot is the <b>asymmetric</b> or <b>Persian knot</b>, the <b>Senneh knot</b>; the four-warp knot is the <b>jufti knot</b>, and the rug is a <b>knotted-pile carpet</b>. Fineness is <b>knot density</b>, counted as knots per square decimetre or per square inch. Loops through a backing are <b>rug hooking</b> and <b>punch needle</b> work, often with strips of old cloth in a <b>rag rug</b>; tall loose pile is <b>shag</b>, and long knotted pile is <b>rya</b>. The wrapped weft is <b>soumak</b>, and rows wrapped in turn are <b>countered soumak</b>. The bead stitches are <b>square stitch</b>, <b>brick stitch</b> and <b>right-angle weave</b>, all kinds of <b>bead weaving</b>, and the rope is <b>bead crochet</b>. The chain seam is <b>chain stitch</b>, the locked seam is <b>lockstitch</b>, the hook is a <b>rotary hook</b> (an older machine swung the bobbin through the loop in a <b>vibrating shuttle</b>), the plate of teeth is the <b>feed dog</b>, and the foot that presses the cloth to it is the <b>presser foot</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="fa4f48">The oldest knotted-pile carpet known, the Pazyryk carpet, was tied in symmetric knots around the fifth century before the common era and found in a frozen tomb in the Altai mountains by Sergei Rudenko in 1949. Rug hooking grew up in the nineteenth century in eastern Canada and New England, when cheap jute backing became common. Soumak is named after Shemakha, a town in the Caucasus. Thomas Saint drew a chain-stitch machine in a patent of 1790, and Barthélemy Thimonnier built working chain-stitch machines in 1830. Walter Hunt made a lockstitch machine around 1833, Elias Howe patented one in 1846, Isaac Singer’s machine followed in 1851, and Allen B. Wilson patented the rotary hook in 1851 and 1852.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

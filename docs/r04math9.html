@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·math9 · What Endless Patterns Can a Simple Rule Write?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04math8.html">← 4·math8 what can digits alone prove?</a><a href="r04concl.html">next: 4·∎ counting is an object, so induction works →</a></p>
+  <div class="tags"><span class="tag math">4·math9 · mathematics</span></div>
+  <h1>What Endless Patterns Can a Simple Rule Write?</h1>
+  <p data-pid="76c9f3">What endless patterns can a simple rule write? Read a number aloud and write down what you said. Follow a row of digits by its flip. Fold a strip of paper in half again and again. Cross out every third whole number and add up what is left. Each rule takes a line and makes it longer, for ever, the way 4d’s recursion makes a function from a start and a step. The lines look tangled, but they keep hidden rules, and those rules show up in the digits of a position written in twos (4i14) or in a running sum (4k7). This page writes such lines, proves one fact about each by 4c’s induction, and says plainly where an easy question about them is still open.</p>
+  <p class="gesture" data-pid="b923dc">Write the first few lines by hand until the step is clear. Look for a fact that each line hands on to the next, such as a count, a parity, or a pattern in the twos numeral of a place. Then prove it by induction on the steps: the start has it, and the step keeps it.</p>
+</header>
+
+<section class="class step" data-step="4math91">
+  <h2 class="sthead"><span class="stno">4math91</span>Say What You See</h2>
+  <p data-pid="2198e3">Joy writes 1 and asks Evita to read it aloud: “one 1”. Evita writes that down as 11. Read aloud, that is “two 1s”, written 21. Then “one 2, one 1”, written 1211, and so on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: each line reads the one before">
+1 \to 11 \to 21 \to 1211 @@ 
+\to 111221 \to 312211 @@ 
+\htmlClass{new}{\to 13112221} @@ one 3, one 1, two 2s, two 1s
+  </pre>
+  <p data-pid="da52d1">Describe technique: <b>to make the next line of a describing sequence, split the line into runs of one repeated digit and write each run as its length followed by its digit; a fact about every line is proved by induction from which pairs can and cannot stand side by side.</b></p>
+  <p data-pid="4e486b">No line ever shows a 4. Every line after the first is made of pairs, a count then a digit, and two neighbouring pairs never have the same digit, or their runs would have been one run. A run of four equal digits in a line would need two neighbouring pairs with the same digit, wherever the run starts. So from the second line on no line has a run of four, the next line has no count of 4, and a digit 4 can only be copied from a line that already had one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why no 4 appears">
+x\,x \mid x\,x @@ two pairs with digit x side by side
+\cdot\,x \mid x\,x \mid x\,\cdot @@ again two neighbouring x pairs
+\htmlClass{new}{\text{counts and digits stay } 1,\ 2,\ 3} @@ induction on the lines (4c)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math9.1.1</span><span class="ph understand">understand</span>How is each line of a describing sequence made from the one before, and how does looking at which pairs can stand side by side show that no line contains a four?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math92">
+  <h2 class="sthead"><span class="stno">4math92</span>A Row That Spells Its Own Runs</h2>
+  <p data-pid="e83c38">Sarah writes a row of 1s and 2s whose run lengths, read in order, spell the row itself. It starts 1, then a run of two 2s, then a run of two 1s, then one 2, and so on: the row is built while it is read, each entry saying how long the next run is, and the runs take turns between 1 and 2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: runs marked off">
+1 \mid 2\,2 \mid 1\,1 \mid 2 \mid 1 \mid 2\,2 \mid 1 \mid 2\,2 @@ 
+\htmlClass{new}{\text{lengths: } 1,\ 2,\ 2,\ 1,\ 1,\ 2,\ 1,\ 2} @@ the row’s own start
+  </pre>
+  <p data-pid="f500fa">Self-defining technique: <b>a sequence can be defined by what it says about itself, provided each new entry is fixed by entries already written; then it is made one step at a time, as 4d’s recursion makes a function, and it has exactly one value at each place.</b></p>
+  <p data-pid="0b6469">Two more are built the same way. In one, each whole number n is written as many times as the entry at place n says: 1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5, 6. In another, start at 0 and at step n go back n if that lands on a number not below 0 and not yet seen, and otherwise go forward n: 0, 1, 3, 6, 2, 7, 13, 20, 12, 21, 11, 22, 10, 23, 9, 24, 8, 25, 43, 62, 42, 63, 41, 18, 42. Going forward may land on a number already seen, as 42 shows.</p>
+  <p data-pid="68d69e">Such rows are easy to make and hard to know. Whether 1s and 2s are equally common in Sarah’s row is not known, and neither is whether every whole number turns up in the back-and-forth row; computers have run both very far.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math9.2.1</span><span class="ph understand">understand</span>When can a sequence be defined by what it says about itself, and why does that give exactly one value at each place?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math93">
+  <h2 class="sthead"><span class="stno">4math93</span>Double and Flip</h2>
+  <p data-pid="13ae7b">Randy and Jean pick teams from a line of players. Whoever picks first gets an edge, so they take turns in an order that keeps undoing it: Randy, Jean, Jean, Randy, then the whole of that again with the names swapped. Write 0 for Randy and 1 for Jean.</p>
+  <pre class="lines" data-k="ember" data-label="this page: follow each word by its flip">
+0 \to 01 \to 0110 @@ 
+\to 01101001 @@ 
+\htmlClass{new}{\to 0110100110010110} @@ sixteen picks
+  </pre>
+  <p data-pid="85f82f">Flip technique: <b>start with 0 and follow the word written so far by its flip, 1 for 0 and 0 for 1; the digit at place n, counting from 0, is 0 when n written in twos has an even number of 1s and 1 when it has an odd number.</b> By induction on the doublings: a place below 2ᵏ is in the old word, and the place 2ᵏ further on has the same bits with one more 1 in front, so its parity flips, which is exactly the flip.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the second half is the flip">
+n \lt 2^k:\ \ 2^k + n \text{ in twos} @@ 
+= 1 \text{ then } n\text{’s } k \text{ bits} @@ place value in twos (4i14)
+\htmlClass{new}{\text{one more } 1:\ \text{the parity flips}} @@ even and odd (4j8)
+  </pre>
+  <p data-pid="74636a">The word never shows three equal digits in a row: it is made of the blocks 01 and 10, so two equal digits meet only where two blocks touch. More is true, that no block of any length comes three times running, but that proof is longer. Counting the 1s between neighbouring 0s gives a word in three letters, 2, 1, 0, 2, 0, 1, 2, 1, 0, 1, 2, 0, in which no block ever comes twice running.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math9.3.1</span><span class="ph understand">understand</span>How is the doubling-and-flip word made, and why does the parity of the ones in a place’s twos numeral give the digit at that place?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math94">
+  <h2 class="sthead"><span class="stno">4math94</span>Two Groups With Equal Power Sums</h2>
+  <p data-pid="944212">Mike splits the numbers 0 to 7 between two groups by the doubling-and-flip word: a number goes to the first group if its digit is 0 and to the second if it is 1. The groups are 0, 3, 5, 6 and 1, 2, 4, 7. Their sums agree, and so do the sums of their squares. The cubes do not.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 0, 3, 5, 6 against 1, 2, 4, 7">
+0 + 3 + 5 + 6 = 14 = 1 + 2 + 4 + 7 @@ sums
+0 + 9 + 25 + 36 = 70 = 1 + 4 + 16 + 49 @@ squares
+\htmlClass{new}{368 \ne 416} @@ cubes: the run stops
+  </pre>
+  <p data-pid="544263">Equal-powers technique: <b>split the numbers below 2ᵏ by the doubling-and-flip word; the two groups have the same count, the same sum, the same sum of squares, and so on up to the same sum of powers one less than k.</b> Here k is 3, so the run stops at squares.</p>
+  <p data-pid="c051e9">Induct on k. The groups for k + 1 are the old first group with the old second group moved up by 2ᵏ, and the old second group with the old first moved up. Spread each moved-up power by 4k15’s two-term power. The top terms are the same on both sides, and every lower term is a lower power sum, equal by the hypothesis.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the step, with c = 2ᵏ">
+A_{k + 1} = A_k \cup (B_k + c) @@ the second half is the flip
+(x + c)^j = \textstyle\sum_{i + l = j} \tbinom{j}{i}\, x^i c^l @@ two-term power (4k15)
+\text{top: } \textstyle\sum_A x^j + \sum_B x^j \text{ on each side} @@ 
+\htmlClass{new}{\text{the rest: lower powers, equal}} @@ the hypothesis; induction (4c)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math9.4.1</span><span class="ph understand">understand</span>Why do the two groups made by the doubling-and-flip word have equal power sums up to a point, and where does the induction use the two-term power?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math95">
+  <h2 class="sthead"><span class="stno">4math95</span>Fold a Strip in Half</h2>
+  <p data-pid="78f5c7">Claire folds a strip of paper in half, always the same way, three times over. Then she opens it so that every crease makes a right angle and walks along it. At each crease the strip turns left or right.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the turns after each fold">
+\text{one fold: } L @@ 
+\text{two folds: } L\,L\,R @@ 
+\htmlClass{new}{\text{three folds: } L\,L\,R\;L\;L\,R\,R} @@ old turns, L, old turns reversed and swapped
+  </pre>
+  <p data-pid="d9dd8a">Folding technique: <b>the turns of a strip folded n + 1 times are the turns for n folds, then a left, then the turns for n folds read backwards with left and right swapped; turn number k is a left when the odd number left after halving k as often as it will go leaves remainder 1 by 4, and a right when it leaves 3.</b></p>
+  <p data-pid="118d03">The first half is the strip before the last fold, the middle crease is the last fold, and the second half is the first half lying back over it, so it is met in the opposite order and bent the opposite way. In twos, halving k as often as it will go drops its zeros on the right, and the remainder by 4 is the bit just left of the lowest 1 (4i14).</p>
+  <pre class="lines" data-k="ember" data-label="this page: turn 6">
+6 = 2 \cdot 3 @@ halve once
+3 = 4 \cdot 0 + 3 @@ remainder 3 (4j7)
+\htmlClass{new}{\text{turn 6 is } R} @@ the sixth letter above
+  </pre>
+  <p data-pid="04f723">Drawn on squared paper, one square a segment, the opened strip after many folds is a twisting curve that never runs along the same edge twice.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math9.5.1</span><span class="ph understand">understand</span>How are the turns of a strip folded once more built from the turns before, and how does halving the turn’s number tell whether it is a left or a right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math96">
+  <h2 class="sthead"><span class="stno">4math96</span>Cross Out and Add Up</h2>
+  <p data-pid="a7b9b7">Terry writes 1, 2, 3, 4 and on, crosses out every second number, and adds up what is left as she goes. The odd numbers 1, 3, 5, 7, 9 give running sums 1, 4, 9, 16, 25: the squares. To reach the cubes she crosses out every third number, takes running sums, then crosses out every second and takes running sums again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two passes to the cubes">
+1,\ 2,\ 4,\ 5,\ 7,\ 8,\ 10,\ 11,\ 13 @@ every third crossed out
+1,\ 3,\ 7,\ 12,\ 19,\ 27,\ 37,\ 48,\ 61 @@ running sums (4k7)
+1,\ 7,\ 19,\ 37,\ 61 @@ every second crossed out
+\htmlClass{new}{1,\ 8,\ 27,\ 64,\ 125} @@ running sums: the cubes
+  </pre>
+  <p data-pid="8fb67e">Cross-and-sum technique: <b>to reach the k-th powers, cross out every k-th whole number and take running sums, then cross out one place earlier in each block and take running sums again, and so on until the last pass crosses out every second; the last running sums are 1, 2ᵏ, 3ᵏ, and on.</b></p>
+  <p data-pid="65f7b0">The squares are proved by induction on n: the running sum of the first n odd numbers is n², and the next odd number is twice n, plus one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: odd numbers add to squares">
+1 = 1^2 @@ the base
+n^2 + (2 \cdot n + 1) @@ the hypothesis, plus the next odd
+\htmlClass{new}{= (n + 1)^2} @@ spread the product (4g8); induction (4c)
+  </pre>
+  <p data-pid="764fcf">The same check by hand works for the cubes and the fourth powers. The proof for every k needs sums of powers handled in general, which rung 22 carries.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math9.6.1</span><span class="ph understand">understand</span>How does crossing out and summing reach the squares, and why does the running sum of the odd numbers give the squares?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math97">
+  <h2 class="sthead"><span class="stno">4math97</span>Moves to Watch Out For</h2>
+  <p data-pid="c53249">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+1211 \to 3112\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the next line describes runs, not totals: one 1, one 2, two 1s, so 111221 (4math91)
+\text{follow each word by a copy}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a copy of 0 gives only 0s; the step follows the word by its flip (4math93)
+\text{place } n\text{: 0 when } n \text{ is even}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the digit is the parity of the count of 1s in n written in twos, not of n (4math93)
+\text{0 to 7 split: the cubes agree too}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; for numbers below 2ᵏ the run of equal sums stops one power short of k (4math94)
+\text{second half: the same turns again}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the second half is the first read backwards with left and right swapped (4math95)
+\text{second pass crosses out every third again}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; each pass crosses out one place earlier than the pass before (4math96)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math9.7.1</span><span class="ph understand">understand</span>Which move above counts the digits of a whole line where it should count runs, and how is the next line of a describing sequence made?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·math9.8.1</span><span class="tagq">do</span>Write out the turns of a strip folded five times by the folding rule, and check several of the turns against the rule from halving the turn’s number.</div>
+  <div class="chq"><span class="chid">4·math9.8.2</span><span class="tagq">make</span>Make a describing sequence of your own, with a rule that fixes each new entry from entries already written, and prove one fact about every line by induction.</div>
+  <div class="chq"><span class="chid">4·math9.8.3</span><span class="tagq">converse</span>The doubling-and-flip split gives two groups with equal power sums. Decide whether every split of the numbers below a power of two into two groups of equal count, equal sum and equal sum of squares must be that split or its swap, and give an example or a reason.</div>
+  <div class="chq"><span class="chid">4·math9.8.4</span><span class="tagq">edge</span>Say what the cross-and-sum process should mean for the first powers, where no pass crosses out anything, and check that the technique’s description still gives the right answer there.</div>
+  <div class="chq"><span class="chid">4·math9.8.5</span><span class="tagq">open</span>Whether every whole number turns up in the back-and-forth row is not known. Say what a computer run can show about one number, what it cannot show about all of them, and what kind of argument would settle it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04math8.html">← 4·math8 · what can digits alone prove?</a><a href="r04concl.html">4·∎ · counting is an object, so induction works →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3068da">The reading-aloud sequence is the <b>look-and-say sequence</b>; its lines grow in length by a fixed ratio in the long run, <b>Conway’s constant</b>. The row that spells its own runs is the <b>Kolakoski sequence</b>; the row where n is written as often as its entry says is <b>Golomb’s sequence</b>; the back-and-forth row is <b>Recamán’s sequence</b>. The doubling-and-flip word is the <b>Thue-Morse sequence</b> (also <b>Prouhet-Thue-Morse</b>), used as a <b>fair sharing sequence</b>; a word with no block three times running is <b>cube-free</b>, and with no block twice running and one letter more, <b>overlap-free</b>; the three-letter word is a <b>square-free word</b>. Groups with equal power sums solve the <b>Prouhet-Tarry-Escott problem</b>. The turns of the folded strip are the <b>regular paperfolding sequence</b>, and the curve it draws is the <b>dragon curve</b>, or <b>Heighway dragon</b>. Cross-and-sum is <b>Moessner’s process</b>, named for Alfred Moessner.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="af3cd2">John Conway analysed the look-and-say sequence in 1986. Rufus Oldenburger described the run-length row in 1939, and William Kolakoski posed it in the <i>American Mathematical Monthly</i> in 1965. Solomon Golomb posed his sequence in 1966, and Bernardo Recamán Santos sent his to Neil Sloane in 1991. Eugène Prouhet used the doubling-and-flip split for equal power sums in 1851; Axel Thue studied the word in 1906 and 1912, and Marston Morse in 1921. Gaston Tarry and Edward Escott worked on equal power sums around 1910. The physicists John Heighway, Bruce Banks and William Harter found the dragon curve in the 1960s, and Martin Gardner wrote about it in <i>Scientific American</i> in 1967. Alfred Moessner published the cross-and-sum process in 1951, and Oskar Perron proved it the same year.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

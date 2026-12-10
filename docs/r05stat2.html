@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·stat2 · How Do You Count Births, Deaths and Moves?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05stat3.html">← 5·stat3 what are the odds of a full house?</a><a href="r05cb2.html">next: 5·cb2 classes of equal pairs →</a></p>
+  <div class="tags"><span class="tag stat">5·stat2 · statistics</span></div>
+  <h1>How Do You Count Births, Deaths and Moves?</h1>
+  <p data-pid="166149">How do you count births, deaths and moves? A region’s yearly report says how many babies were born, how many people died, and how many moved in and out. Counts alone compare nothing: a big region has more of everything. Each count becomes a rate only when it is divided by the right number, and two regions that count the same babies by different lines can land far apart in a league table. This page chooses the base for each birth and death rate, reads growth as the gap between births and deaths, adds age rates into one number of children per woman, reads a table of ages by year along its rows, columns and diagonals, measures crowding three ways and how unevenly people are spread, scores sprawl, and finds where movers go and how long they stay.</p>
+  <p class="gesture" data-pid="b6454e">For every rate ask: which events are counted, and which group could each of them have come from? Divide by that group, as 5c divides, and say it per 1,000. Then add rates that cover separate pieces, multiply shares that follow one another, and check every answer by counting a round group through it.</p>
+</header>
+
+<section class="class step" data-step="5stat21">
+  <h2 class="sthead"><span class="stno">5stat21</span>Each Rate Over Its Own Base</h2>
+  <p data-pid="17c4f2">In one year a region of 400,000 people records 3,980 live births and 20 babies born dead after a set week of pregnancy. Of the live-born, 12 die in their first week and 16 in their first year, the 12 among them. The region’s deaths of all ages come to 3,180.</p>
+  <p data-pid="3a7d0f">From here on, a rate’s <i>base</i> is the group its events could have come from. A death in the first year can only happen to a baby born alive; a baby born dead can come from any birth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four rates, four bases">
+\tfrac{20}{4000} \cdot 1000 = 5 @@ born dead, per 1,000 of all births
+\tfrac{16}{3980} \cdot 1000 \approx 4.0 @@ first-year deaths, per 1,000 live births
+\tfrac{20 + 12}{4000} \cdot 1000 = 8 @@ around birth, per 1,000 of all births
+\htmlClass{new}{\tfrac{3980 - 3180}{400\,000} \cdot 1000 = 2} @@ growth, per 1,000 people
+  </pre>
+  <p data-pid="2c021a">Base technique: <b>a rate is the count of events over the group they could have come from, per 1,000; when places draw a line between kinds of event differently, compare a rate that counts both kinds over a base that holds both.</b> A second region records the same 8 very early babies who breathe for a moment as born dead, where the first records them as born alive and dying at once. Its first-year death rate is lower, and the rate around birth, which counts both kinds over all births, is the same in both.</p>
+  <p data-pid="ffb8c1">A mother’s own record is kept the same way: how many times she has been pregnant, and how many of those pregnancies reached the set week, whether the baby was born alive or not.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat2.1.1</span><span class="ph understand">understand</span>How do you choose the base of a birth or death rate, and which rate stays fair when places count a borderline birth differently?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5stat22">
+  <h2 class="sthead"><span class="stno">5stat22</span>Growth as the Gap Between Births and Deaths</h2>
+  <p data-pid="20eb23">A country’s history can be told in four stages. At first both rates are high and nearly equal. Then better food and clean water cut the death rate while the birth rate stays high. Later the birth rate falls too. At last both are low and nearly equal again.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>stage</th><th>births per 1,000</th><th>deaths per 1,000</th><th>growth per 1,000</th></tr>
+    <tr><th>1</th><td>40</td><td>38</td><td>2</td></tr>
+    <tr><th>2</th><td>40</td><td>20</td><td>20</td></tr>
+    <tr><th>3</th><td>25</td><td>10</td><td>15</td></tr>
+    <tr><th>4</th><td>11</td><td>10</td><td>1</td></tr>
+  </table></div>
+  <p data-pid="9a0a45">Gap technique: <b>growth per 1,000 is the birth rate less the death rate, and the population is a running total: each year adds the gap times the people it already has, over 1,000.</b> The gap is widest in the middle stages, so that is when a country grows fastest, even though its birth rate is already falling in stage 3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three years at stage 2">
+1\,000\,000 + 20 \cdot 1000 = 1\,020\,000 @@ year one
+1\,020\,000 + 20 \cdot 1020 = 1\,040\,400 @@ year two: the gap times more people
+\htmlClass{new}{1\,040\,400 + 20 \cdot 1040.4 = 1\,061\,208} @@ year three
+  </pre>
+  <p data-pid="822628">Each year adds a little more than the last, because the same gap acts on more people. Drawing the two rates and the running total as curves against time waits for rung 9, and the shape of growth at a fixed gap for rung 17. Moves in and out are added to the gap in the same way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat2.2.1</span><span class="ph understand">understand</span>How is a population’s growth read from its birth and death rates, and why does a fixed gap add more people each year?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5stat23">
+  <h2 class="sthead"><span class="stno">5stat23</span>Adding the Age Rates</h2>
+  <p data-pid="ec85ae">A country’s report gives births per 1,000 women in each five-year band of age: 10 at 15 to 19, 60 at 20 to 24, 100 at 25 to 29, 80 at 30 to 34, 40 at 35 to 39, 10 at 40 to 44, and none after. Evita wants one number: how many children a woman would have if she met each of these rates in turn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: children per woman">
+10 + 60 + 100 + 80 + 40 + 10 = 300 @@ per 1,000 women, per year
+300 \cdot 5 = 1500 @@ each band lasts five years
+\htmlClass{new}{1500 \div 1000 = 1.5} @@ children per woman
+  </pre>
+  <p data-pid="4bc0c1">From here on, a country’s <i>children per woman</i> is the sum of the age rates, times the width of a band, over 1,000. To ask whether a generation replaces itself, count only daughters, about 49 in every 100 births, and only the women who live to each age, here 98 in 100.</p>
+  <pre class="lines" data-k="ember" data-label="this page: daughters who replace their mothers">
+1.5 \cdot 0.49 \cdot 0.98 \approx 0.72 @@ daughters per woman
+\htmlClass{new}{\tfrac{1}{0.49 \cdot 0.98} \approx 2.1} @@ children per woman for exactly 1
+  </pre>
+  <p data-pid="89f2b0">Age-rate technique: <b>add the age rates, times the band width, to get children per woman; weight each band’s daughters by the share of women who live to that age to get daughters per woman, and 1 means each generation exactly replaces the one before.</b> That is why about 2.1 children per woman is called replacement where few women die young: the extra tenth makes up for sons and for early deaths.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat2.3.1</span><span class="ph understand">understand</span>How are the birth rates of the age bands added into one number of children per woman, and what must be counted to ask whether a generation replaces itself?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5stat24">
+  <h2 class="sthead"><span class="stno">5stat24</span>Ages by Year: Rows, Columns and Diagonals</h2>
+  <p data-pid="f07070">A town keeps a table of its people with a row for each year and a column for each age. Read along one row, it is that year’s make-up by age; drawn as bars, men to one side and women to the other, it is the picture called a pyramid. Read down one column, it follows one age through the years.</p>
+  <p data-pid="2a6610">From here on, a <i>birth group</i> is everyone born in the same year. A birth group is in one cell this year and, next year, one row down and one column to the right: it moves along a diagonal. Its count can only fall along the diagonal, except for people moving in.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>year</th><th>age 0</th><th>age 1</th><th>age 2</th></tr>
+    <tr><th>first</th><td><b>500</b></td><td>480</td><td>470</td></tr>
+    <tr><th>second</th><td>510</td><td><b>497</b></td><td>478</td></tr>
+    <tr><th>third</th><td>490</td><td>506</td><td><b>495</b></td></tr>
+  </table></div>
+  <p data-pid="a9e09b">A row also gives the burden on the working ages. From here on, a row’s <i>support ratio</i> is the people under 15 and over 64, for every 100 aged 15 to 64. A row with 18,000 young, 62,000 of working age and 20,000 old has a support ratio of about 61.</p>
+<div class="eqline c6" data-tex="\tfrac{18\,000 + 20\,000}{62\,000} \cdot 100 \approx 61"></div>
+  <p data-pid="cdaf8d">Age-table technique: <b>in a table of people by year and age, a row is one year’s make-up, a column follows one age through the years, and a diagonal follows one birth group as it ages.</b> A deaths table laid out the same way shows which birth group each death belongs to, so a death rate for a birth group divides the deaths on its diagonal by the counts on its diagonal.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat2.4.1</span><span class="ph understand">understand</span>In a table of people by year and age, what do a row, a column and a diagonal each follow, and what does the support ratio read from a row?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5stat25">
+  <h2 class="sthead"><span class="stno">5stat25</span>Crowding Measured Three Ways</h2>
+  <p data-pid="46f0c4">A country has 50,000 km² of land, 8,000 km² of it fit to farm, 10 million people, and 1.2 million of them farming. One number for crowding hides which kind matters: crowding on the land, on the food land, or of farmers on their fields.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three densities">
+\tfrac{10\,000\,000}{50\,000} = 200 @@ people per km² of all land
+\tfrac{10\,000\,000}{8000} = 1250 @@ people per km² of farmable land
+\htmlClass{new}{\tfrac{1\,200\,000}{8000} = 150} @@ farmers per km² of farmable land
+  </pre>
+  <p data-pid="5a5e0a">Density technique: <b>a density is a count over an area, and the count and the area must match the question: all people over all land for crowding, all people over farmable land for pressure on food, farmers over farmable land for how many hands work each field.</b> A desert country can look empty by the first and crowded by the second.</p>
+  <p data-pid="f269c6">The units check the work (5j6): people over km² gives people per km² each time, so a number with any other unit was divided by the wrong thing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat2.5.1</span><span class="ph understand">understand</span>What three densities can be worked from people, farmers and land, and which question does each answer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5stat26">
+  <h2 class="sthead"><span class="stno">5stat26</span>How Many Would Have to Move</h2>
+  <p data-pid="dab1c0">A country has four districts. The first holds half the people on a tenth of the land; the last holds a twentieth of the people on two fifths of the land. Claire wants one number for how unevenly the people are spread.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>district</th><th>share of people</th><th>share of land</th><th>gap</th></tr>
+    <tr><th>1</th><td>50%</td><td>10%</td><td>40</td></tr>
+    <tr><th>2</th><td>30%</td><td>20%</td><td>10</td></tr>
+    <tr><th>3</th><td>15%</td><td>30%</td><td>15</td></tr>
+    <tr><th>4</th><td>5%</td><td>40%</td><td>35</td></tr>
+  </table></div>
+  <p data-pid="094355">From here on, the <i>move-out share</i> is half the sum, over the districts, of the gap between the share of people and the share of land, each gap the larger less the smaller (4stat2). Here the gaps add to 100, so the move-out share is 50%.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why half">
+40 + 10 = 50 @@ districts with more people than land
+15 + 35 = 50 @@ districts with more land than people
+\htmlClass{new}{\tfrac{100}{2} = 50\%} @@ the people who would have to move
+  </pre>
+  <p data-pid="2c199d">Move-out technique: <b>the move-out share is half the sum of the gaps between each district’s share of people and its share of land; it is the share of people who would have to move to spread everyone evenly over the land.</b> Both columns of shares add to 100, so the gaps on the crowded side add to the same as the gaps on the empty side, and moving exactly that many people from one side to the other closes every gap. It is 0 for an even spread and near 100% when everyone lives on a speck.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat2.6.1</span><span class="ph understand">understand</span>What does the move-out share measure, and why is it half the sum of the gaps and not the whole sum?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5stat27">
+  <h2 class="sthead"><span class="stno">5stat27</span>Scoring Sprawl</h2>
+  <p data-pid="c4c892">Two towns sit on the same square of 16 cells, each cell 1 km². Each has 4 built cells. In the first they form a square block of four, and 40,000 people live there. In the second they sit in the four corners, and 20,000 people live there. Both have built on a quarter of the land, yet the second sprawls.</p>
+  <p data-pid="f62ffe">From here on, a town’s <i>scatter</i> is the mean distance between pairs of built cells, counted on this page in steps across plus steps up. Four cells make 4 · 3 ÷ 2 = 6 pairs, by 4k12’s choosing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: scatter and land per person">
+\text{block: } \tfrac{4 \cdot 1 + 2 \cdot 2}{6} = \tfrac43 @@ side pairs and corner-to-corner
+\text{corners: } \tfrac{4 \cdot 3 + 2 \cdot 6}{6} = 4 @@ a side of the square, or across
+\text{block: } \tfrac{4\,000\,000 \text{ m}^2}{40\,000} = 100 \text{ m}^2 @@ per person
+\htmlClass{new}{\text{corners: } 200 \text{ m}^2} @@ per person
+  </pre>
+  <p data-pid="5b2b16">Sprawl technique: <b>score sprawl as the product of three numbers: the share of land built on, the scatter of the built land, and the built land per resident or job; each alone misses a kind of sprawl, and the product is high only when all three are.</b> The block scores ¼ · 4/3 · 100 ≈ 33 and the corners ¼ · 4 · 200 = 200, six times as much.</p>
+  <p data-pid="c67164">The full score counts only pairs closer than a set horizon, so that a far village does not count as sprawl of the town. It measures straight distance, which waits for rung 18, and bends each factor by a weighting curve, which waits for rung 17.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat2.7.1</span><span class="ph understand">understand</span>What three numbers are multiplied to score sprawl, and why does each one alone miss a kind of sprawl?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5stat28">
+  <h2 class="sthead"><span class="stno">5stat28</span>Nearer Chances, Not Distance</h2>
+  <p data-pid="da95f3">Joy’s home town has 200 job openings a year that suit its movers. Out along one road lie town A with 100 openings, then town B with 300, then town C with 300. Of 400 people who leave home for work, where do they go?</p>
+  <p data-pid="134454">From here on, a town’s <i>chances between</i> are the openings nearer to home than it, home’s own included. A mover takes the first good opening found, so a far town gets movers only when the nearer chances do not catch them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: openings over chances between">
+\text{A: } \tfrac{100}{200} = \tfrac12 @@ home’s 200 lie nearer
+\text{B: } \tfrac{300}{200 + 100} = 1 @@ 
+\text{C: } \tfrac{300}{200 + 100 + 300} = \tfrac12 @@ 
+\htmlClass{new}{\text{shares } \tfrac14,\ \tfrac12,\ \tfrac14:\ 100,\ 200,\ 100} @@ in proportion, out of 400 (5j2)
+  </pre>
+  <p data-pid="e54f14">Chances-between technique: <b>the movers going to each place are in proportion to its openings over the chances between it and home; distance counts only through the openings it puts in the way.</b> Here the farthest town gets as many movers as the nearest. Push from home and pull from the destination set how many leave; the chances between say where they go.</p>
+  <p data-pid="c56f88">Movers also follow movers. People who went first send word home, and later movers go where they know someone, so a stream, once started, keeps a place’s share higher than its openings alone would.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat2.8.1</span><span class="ph understand">understand</span>How does counting the chances between a place and home decide where movers go, and how can a far place draw as many as a near one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5stat29">
+  <h2 class="sthead"><span class="stno">5stat29</span>The Longer You Stay</h2>
+  <p data-pid="ae307b">Sarah’s town surveys people who arrived recently. Of those in their first year, 1 in 5 move on within the year. Of those in their second year, 1 in 8. In their third, 1 in 10. The longer people stay, the less likely they are to move.</p>
+  <pre class="lines" data-k="ember" data-label="this page: still here after three years">
+\tfrac45 \cdot \tfrac78 \cdot \tfrac{9}{10} = \tfrac{252}{400} = 0.63 @@ stay shares, multiplied
+\tfrac45 \cdot \tfrac45 \cdot \tfrac45 = \tfrac{64}{125} \approx 0.51 @@ if the chance stayed 1 in 5
+\htmlClass{new}{1000 \to 800 \to 700 \to 630} @@ a count of 1,000 arrivals
+  </pre>
+  <p data-pid="270ebf">Staying technique: <b>the share still in place after several years is the product of each year’s share staying, by 5stat4’s chance-product; when the chance of moving falls with years stayed, more remain than a fixed yearly chance would predict.</b> Each year’s stay share is a chance given that the person stayed every year before.</p>
+  <p data-pid="84d6fc">A single survey that mixes newcomers and old residents and reports one moving rate hides this. Split the people by years stayed first, then multiply. The smooth falling curve that fits such counts waits for rung 17.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat2.9.1</span><span class="ph understand">understand</span>How is the share still in place after several years found from yearly chances of moving, and what changes when the chance of moving falls with years stayed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5stat210">
+  <h2 class="sthead"><span class="stno">5stat210</span>Moves to Watch Out For</h2>
+  <p data-pid="e2423d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{first-year deaths per 1,000 of all births}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a baby born dead cannot die in its first year: divide by live births (5stat21)
+\text{a fixed gap adds the same people every year}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the gap acts on a growing total, so each year adds more (5stat22)
+\text{children per woman} = \text{the sum of the age rates} \div 1000\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each band lasts five years: multiply by the band width (5stat23)
+\text{move-out share} = \text{the sum of the gaps}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; each move closes a gap on both sides at once: take half (5stat26)
+\text{the farthest town draws the fewest movers}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; movers follow openings over the chances between, not distance (5stat28)
+\text{one yearly moving chance for everyone}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the chance falls with years stayed; split by years first (5stat29)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat2.10.1</span><span class="ph understand">understand</span>Which move above divides a count by a group its events could not have come from, and which footing fixes the base?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·stat2.11.1</span><span class="tagq">do</span>Choose a set of age rates, a share of daughters and a share surviving, and work out children per woman and daughters per woman. Then scale all the age rates by one number so that each generation exactly replaces itself.</div>
+  <div class="chq"><span class="chid">5·stat2.11.2</span><span class="tagq">make</span>Make up a set of districts whose move-out share is a figure you choose in advance, and check it by saying who would move where.</div>
+  <div class="chq"><span class="chid">5·stat2.11.3</span><span class="tagq">converse</span>A high birth rate with a low death rate gives fast growth. Decide whether fast growth tells you the birth rate is high, and give an example or a reason.</div>
+  <div class="chq"><span class="chid">5·stat2.11.4</span><span class="tagq">edge</span>Say what the move-out share is when every district has the same share of people as of land, and what it is when all the people live in one district that has almost none of the land.</div>
+  <div class="chq"><span class="chid">5·stat2.11.5</span><span class="tagq">open</span>Rates counted by different lines in different places are hard to compare. Say which rate you would choose to compare the care of mothers and babies across many countries, and what you would still not trust about it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05stat3.html">← 5·stat3 · what are the odds of a full house?</a><a href="r05cb2.html">5·cb2 · classes of equal pairs →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="59550c">The rates of footing 1 are the <b>stillbirth rate</b>, the <b>infant mortality rate</b> and the <b>perinatal mortality rate</b>, with the <b>crude birth rate</b> and <b>crude death rate</b>; births less deaths is the <b>rate of natural increase</b> or <b>natural population growth</b>. A mother’s record is her <b>gravidity</b> and <b>parity</b>, and the shift of a country’s mothers’ care through stages is the <b>obstetric transition</b>. The four stages are the <b>demographic transition model</b>. Children per woman is the <b>total fertility rate</b>, built from <b>age-specific fertility rates</b>; daughters per woman is the <b>net reproduction rate</b>, and 2.1 is <b>replacement-level fertility</b>. The table by year and age is a <b>Lexis diagram</b> when drawn on a grid, a birth group is a <b>cohort</b>, a row drawn as bars is a <b>population pyramid</b>, and the support ratio is the <b>dependency ratio</b>. The three densities are <b>arithmetic</b>, <b>physiological</b> and <b>agricultural density</b>, studied in <b>population geography</b>; the move-out share is the <b>index of concentration</b> or <b>Hoover index</b>, close kin of the <b>index of dissimilarity</b>. Large joined cities are <b>conurbations</b> and <b>megaregions</b>. The sprawl score is <b>weighted urban proliferation</b>, and scatter is its <b>dispersion</b>; the chances-between rule is the <b>theory of intervening opportunities</b>; the fall in moving with years stayed is the <b>axiom of cumulative inertia</b>; the others are <b>push and pull factors</b>, <b>chain migration</b>, the <b>Zelinsky model</b> of the mobility transition, and <b>buffer theory</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="be325c">Warren Thompson set out the stages of the demographic transition in 1929, and Frank Notestein gave the model its usual form in 1945. Wilhelm Lexis described his diagram in 1875. Richard Böckh worked out the net reproduction rate in 1886, and Robert Kuczynski made it widely used in the 1920s. Edgar Hoover proposed his index of concentration in 1936. Jochen Jaeger and Christian Schwick published weighted urban proliferation in 2014. Samuel Stouffer stated the theory of intervening opportunities in 1940. John McGinnis and Robert Myers stated cumulative inertia in the 1960s, and Wilbur Zelinsky proposed his model of the mobility transition in 1971.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

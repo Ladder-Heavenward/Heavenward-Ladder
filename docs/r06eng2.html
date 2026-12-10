@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6·eng2 · How Do You Invent a Better Design?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r06eng.html">← 6·eng which design should you choose?</a><a href="r06logi2.html">next: 6·logi2 which job should go first? →</a></p>
+  <div class="tags"><span class="tag eng">6·eng2 · engineering</span></div>
+  <h1>How Do You Invent a Better Design?</h1>
+  <p data-pid="c5f185">How do you invent a better design? A team round a table can talk for an hour and hear mostly the loudest voice. A desk lamp can cost more than it needs to because nobody asked what each part is for. Its base can take a dozen parts and a minute to put together when two parts would do. And its arm can be strong or light, but every fix for one seems to spoil the other. This page fills sheets of ideas in silence and counts them, names each part’s job as a verb and a noun and weighs its cost against its worth, asks of every part whether it must exist, looks up a clash between two demands in a table of prompts that resolved it before, and aims at a design that does the job with as little of itself as possible.</p>
+  <p class="gesture" data-pid="3c33ba">Get many ideas down before judging any. Then name what each part does, in two words, and ask what that job is worth and what it costs. Ask of every part whether it moves, must be another material, or must come off; if not, it can merge with a neighbour. When improving one feature spoils another, name the pair and look up what has resolved that pair before, instead of settling for the trade.</p>
+</header>
+
+<section class="class step" data-step="6eng21">
+  <h2 class="sthead"><span class="stno">6eng21</span>Six Sheets Passed Round in Silence</h2>
+  <p data-pid="7d567f">Mike’s workshop wants ideas for a new desk lamp. Six people sit round a table, each with a sheet ruled into rows of three boxes. Each writes three ideas in the top row in five minutes and passes the sheet to the right. On the next sheet each reads the ideas above and writes three more, building on them or setting off in a new direction. After six passes every sheet is full.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how many ideas">
+6 \text{ sheets} \cdot 6 \text{ rows} \cdot 3 = 108 @@ stages multiply (4k6)
+6 \text{ rounds} \cdot 5 \text{ minutes} = 30 @@ minutes in all
+\htmlClass{new}{108 \text{ ideas in half an hour}} @@ 
+  </pre>
+  <p data-pid="514f58">From here on, a <i>pass-round sheet</i> is a sheet that each person adds a row of ideas to in turn, in silence, reading the rows already there. Nobody talks, so nobody waits for a turn, and a quiet person’s idea goes on the sheet as surely as anyone’s.</p>
+  <p data-pid="782108">Pass-round technique: <b>to get many ideas fast, give each of a few people a sheet, have each write a fixed number of ideas in a fixed time, pass the sheets on until every person has written on every sheet, and judge nothing until the sheets are full.</b> The count is a product, so it is known before the session starts. Many ideas repeat, and many are poor; the gain is that the few good ones are on paper, in writing that can be sorted.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·eng2.1.1</span><span class="ph understand">understand</span>How does a pass-round sheet gather ideas, and how is the number of ideas known before the session starts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6eng22">
+  <h2 class="sthead"><span class="stno">6eng22</span>A Part’s Job as a Verb and a Noun</h2>
+  <p data-pid="07adfb">The workshop’s current lamp costs too much to make. Instead of asking “how can each part be cheaper?”, Mike names what each part does in two words, a verb and a noun, and asks for each job the least it could cost done any way at all.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>part</th><th>job</th><th>cost</th><th>worth</th><th>worth over cost</th></tr>
+    <tr><th>heavy base</th><td>resist tipping</td><td>6</td><td>2</td><td>0.33</td></tr>
+    <tr><th>sprung arm</th><td>place light</td><td>8</td><td>6</td><td>0.75</td></tr>
+    <tr><th>switch</th><td>control power</td><td>2</td><td>1.5</td><td>0.75</td></tr>
+    <tr><th>shade</th><td>direct light</td><td>3</td><td>3</td><td>1</td></tr>
+    <tr><th>chrome finish</th><td>please eye</td><td>5</td><td>1</td><td>0.2</td></tr>
+  </table></div>
+  <p data-pid="69ad97">From here on, a job’s <i>worth</i> is the least cost anyone knows of for doing that job, and its <i>value ratio</i> is its worth over what the design spends on it (5j). A clamp on the desk edge resists tipping for 2, so the heavy base’s ratio is 2 over 6.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lowest value ratios">
+\text{please eye: } 1 \div 5 = 0.2 @@ look here first
+\text{resist tipping: } 2 \div 6 \approx 0.33 @@ then here
+\htmlClass{new}{5 + 6 = 11 \text{ of } 24 \text{ spent}} @@ on the two worst jobs
+  </pre>
+  <p data-pid="9fc379">Job technique: <b>name each part’s job as a verb and a noun, cost what the design spends on each job, set beside it the least anyone could spend on that job, and work first on the jobs whose worth over cost is lowest.</b> Naming the job, not the part, is the trick: “heavy base” suggests a lighter base, but “resist tipping” suggests a clamp, a wider foot or a wall bracket. Jobs with a ratio near 1 are already well spent.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·eng2.2.1</span><span class="ph understand">understand</span>Why is a part’s job named as a verb and a noun, and which jobs does the value ratio say to work on first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6eng23">
+  <h2 class="sthead"><span class="stno">6eng23</span>Must This Part Exist?</h2>
+  <p data-pid="ac0e02">The lamp’s base has 11 parts: a cast base, a steel weight, four screws, a cover plate and four rubber feet. Mike asks three questions of each part in turn. Does it move against the parts already fitted? Must it be a different material? Must it be separate so the lamp can be put together or mended? A part with three noes could be merged into a neighbour.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>part</th><th>moves?</th><th>other material?</th><th>must come apart?</th><th>needed</th></tr>
+    <tr><th>cast base</th><td></td><td></td><td></td><td>1 (the first part)</td></tr>
+    <tr><th>steel weight</th><td>no</td><td>no</td><td>no</td><td>0</td></tr>
+    <tr><th>four screws</th><td>no</td><td>no</td><td>no</td><td>0</td></tr>
+    <tr><th>cover plate</th><td>no</td><td>no</td><td>no</td><td>0</td></tr>
+    <tr><th>four rubber feet</th><td>no</td><td>yes</td><td>no</td><td>1 (one ring would do)</td></tr>
+  </table></div>
+  <p data-pid="3d2d4d">From here on, the <i>fewest-parts count</i> is the number of parts that pass at least one question, and the <i>fitting score</i> is that count times 3 seconds, the time an easy part takes to pick up and fit, over the real time to fit all the parts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the base, before and after">
+4 + 5 + 4 \cdot 8 + 6 + 4 \cdot 4 = 63 \text{ s} @@ the real fitting time
+2 \cdot 3 \div 63 \approx 0.1 @@ before: a tenth
+\text{weight cast in; ring snapped on} @@ 2 parts, 4 + 5 = 9 s
+\htmlClass{new}{2 \cdot 3 \div 9 = \tfrac23} @@ after
+  </pre>
+  <p data-pid="a4556f">Fewest-parts technique: <b>ask of every part whether it moves against the parts already fitted, must be another material, or must be separate for fitting or mending; parts that pass none are candidates to merge, the parts that pass give the fewest-parts count, and that count times the time of an easy part, over the real fitting time, scores how near the design is to the fewest.</b> The same habit of asking one question of every part, for fitting, for mending or for taking apart at the end of its life, can be aimed at any goal.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·eng2.3.1</span><span class="ph understand">understand</span>What three questions are asked of every part, and how do the answers give a score for how easily the design is put together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6eng24">
+  <h2 class="sthead"><span class="stno">6eng24</span>Two Demands That Clash</h2>
+  <p data-pid="12edca">The lamp’s arm must be stronger, so it does not sag under a big shade. A thicker arm is stronger but heavier, and a heavy arm needs stronger springs and a heavier base. Most teams split the difference. Mike instead names the clash: improve strength, and the weight of a moving part gets worse.</p>
+  <p data-pid="14d8ce">From here on, a <i>clash</i> is a pair of features where improving the first makes the second worse, and a <i>clash table</i> has the feature to improve down the side, the feature that worsens along the top, and in each cell a short list of prompts that past inventions used to resolve that pair.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one lookup">
+\text{improve: strength} @@ the row
+\text{worsens: weight of a moving part} @@ the column
+\htmlClass{new}{\text{cut into pieces; counterweight; mix materials}} @@ some prompts in the cell
+  </pre>
+  <p data-pid="04c005">Each prompt suggests a design. Cut into pieces: a hollow arm of two thin tubes is stiff and light. Counterweight: a small weight behind the pivot carries the shade, so the springs and base can shrink. Mix materials: a light tube with a stiff strip along the top.</p>
+  <p data-pid="b6e87c">Clash technique: <b>state the problem as a clash, one feature to improve and one that worsens, look up that pair in a table built from many past inventions, and try each prompt it lists as a way to improve the first feature without paying with the second.</b> When one feature must take two opposite values, thick and thin, the prompts are to separate them in time, in space or between the part and the whole: thick at the pivot, thin at the end.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·eng2.4.1</span><span class="ph understand">understand</span>What is a clash between two features, and how does a clash table suggest a way out instead of a trade?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6eng25">
+  <h2 class="sthead"><span class="stno">6eng25</span>The Job Done With Nothing</h2>
+  <p data-pid="8e0f55">Mike asks one last question of the lamp: what if the arm were not there at all, and light still landed on the page? A lamp clipped to a shelf above the desk needs no arm, no base and no springs, and places light as well.</p>
+  <p data-pid="0f08ff">From here on, a design’s <i>ideal ratio</i> is the useful jobs it does over what it costs, counting harms such as heat, noise and parts that wear. Raising the useful jobs, cutting the cost, or both, raises the ratio; a design that does the job with nothing at all would have no cost, and is the direction to move in, not a place to arrive.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two lamps, the same two jobs">
+\text{desk lamp: } 2 \div 24 @@ place light, direct light
+\text{shelf clip: } 2 \div 7 @@ the same jobs
+\htmlClass{new}{\tfrac27 > \tfrac{2}{24}} @@ cross-multiply (5f3)
+  </pre>
+  <p data-pid="9e11bb">Ideal technique: <b>judge a design by the useful jobs it does over everything it costs, harms included, and push toward the design that does the same jobs with fewer parts, less material and less harm, until the job is done by something already there.</b> This joins the page’s other steps: the job names of footing 2, the parts that need not exist of footing 3, and the clash prompts of footing 4 all raise the ratio.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·eng2.5.1</span><span class="ph understand">understand</span>What is a design’s ideal ratio, and why is a design that does its job with nothing a direction rather than a goal?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6eng26">
+  <h2 class="sthead"><span class="stno">6eng26</span>Moves to Watch Out For</h2>
+  <p data-pid="7f74a3">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+6 \cdot 3 \cdot 5 = 90 \text{ ideas}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the five is minutes; each sheet passes through six rows, so the count is six times six times three (6eng21)
+\text{cut the dearest part first}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; look first at the lowest worth over cost, not the highest cost (6eng22)
+\text{job: “heavy base”}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that names a part, not a job; a verb and a noun such as “resist tipping” invites other ways (6eng22)
+\text{screws are cheap, so keep them}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but every screw adds handling and fitting time and fails the three questions (6eng23)
+\text{stronger arm, so accept the weight}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but it settles for the trade; the clash table offers ways round it (6eng24)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·eng2.6.1</span><span class="ph understand">understand</span>Which move above names a part where a job should be named, and how should the job be written?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">6·eng2.7.1</span><span class="tagq">do</span>Take an everyday object with several parts, name each part’s job as a verb and a noun, and ask the three must-it-exist questions of every part. Give the fewest-parts count.</div>
+  <div class="chq"><span class="chid">6·eng2.7.2</span><span class="tagq">make</span>Make up a clash between two features of a familiar object and three different designs that improve the first without worsening the second.</div>
+  <div class="chq"><span class="chid">6·eng2.7.3</span><span class="tagq">converse</span>Parts that pass none of the three questions are candidates to merge. Decide whether every part that passes one of them must stay separate, and give an example either way.</div>
+  <div class="chq"><span class="chid">6·eng2.7.4</span><span class="tagq">edge</span>One of a pass-round group leaves halfway through. Say what happens to the count of ideas and to the sheets, and how you would run the rest of the session.</div>
+  <div class="chq"><span class="chid">6·eng2.7.5</span><span class="tagq">open</span>Whether a table of prompts from past inventions helps people invent more than free thinking does is still argued over. Say what you would compare, and how, to judge it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r06eng.html">← 6·eng · which design should you choose?</a><a href="r06logi2.html">6·logi2 · which job should go first? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b40600">Pass-round sheets are <b>6-3-5 brainwriting</b>, a kind of <b>brainwriting</b>. Naming jobs and weighing worth against cost is <b>value engineering</b> or <b>value analysis</b>; a job named as a verb and a noun is a <b>function</b>, and the value ratio is the <b>value index</b>. The three questions are <b>design for assembly</b> (DFA), part of <b>design for manufacture and assembly</b> (DFMA); the fewest-parts count is the <b>theoretical minimum number of parts</b>, the fitting score is the <b>design efficiency</b> or <b>assembly efficiency</b>, and aiming the same habit at other goals is <b>design for X</b>. Clash tables and prompts are <b>TRIZ</b>, the theory of inventive problem solving: a clash is a <b>technical contradiction</b>, the clash table is the <b>contradiction matrix</b> of 39 parameters, and its prompts are the <b>40 inventive principles</b>, among them <b>segmentation</b>, <b>anti-weight</b> and <b>composite materials</b>. One feature needing opposite values is a <b>physical contradiction</b>, resolved by the <b>separation principles</b>. The ideal ratio is <b>ideality</b>, and the design that does the job with nothing is the <b>ideal final result</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="44fd27">Bernd Rohrbach published 6-3-5 brainwriting in 1968. Lawrence Miles developed value analysis at General Electric from 1947, after wartime shortages made him ask what each part was for. Geoffrey Boothroyd and Peter Dewhurst developed design for assembly in the 1970s and 1980s, with the three questions and the three-second ideal part. Genrich Altshuller began TRIZ in the Soviet Union from 1946 by studying patents, published with Rafael Shapiro in 1956, and set out the contradiction matrix with its 39 parameters and 40 principles around 1971.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

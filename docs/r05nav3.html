@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·nav3 · How Many Days Lie Between Two Dates?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05nav2.html">← 5·nav2 how do you pack a message into fixed places?</a><a href="r05nav4.html">next: 5·nav4 which day of the week will it fall on? →</a></p>
+  <div class="tags"><span class="tag nav">5·nav3 · navigation</span></div>
+  <h1>How Many Days Lie Between Two Dates?</h1>
+  <p data-pid="082504">How many days lie between two dates? Within one year, 5nav8’s day numbers answer it. Across centuries the calendar changed under people’s feet, the year began on different days in different places, and every era counts its years from a different start. The way through is one long running count of days, with every date in every calendar turned into it by carrying with remainders, as 5nav1 turned seconds into days. Then any two dates can be subtracted. This page builds that count, brings old dates into the calendar in use, shifts years between eras, reads dates in calendars with fixed months, numbers weeks from their Thursdays, writes a moment so it sorts and cannot be misread, and keeps the books on calendars that drifted or broke.</p>
+  <p class="gesture" data-pid="2df98f">Turn each date into its day count: move January and February to the end of the year before, add the days of the months before, the days of the years before with their leap days, and an offset. Subtract two counts for the days between, and take the remainder by 7 for the weekday. To go to another calendar, start from the count and take away its years and months in turn.</p>
+</header>
+
+<section class="class step" data-step="5nav31">
+  <h2 class="sthead"><span class="stno">5nav31</span>One Count of Days From a Far Start</h2>
+  <p data-pid="272d65">Sarah wants the days from 15 October 1582, the first day of the new calendar in Rome (5nav4), to 10 December 2026. 5nav8’s day numbers start again every year. She needs one count that runs on through every year, from a start so far back that no record falls before it. Astronomers use such a count, from noon on a day in 4713 BC.</p>
+  <p data-pid="156ac4">On this page quo(a, b) is the quotient of a by b (4j7). The recipe moves January and February to the end of the year before, so the leap day is the last day of its year and never shifts a month. Months then count from March as 0, and their lengths run 31, 30, 31, 30, 31 and repeat, five months making 153 days. So quo(153m + 2, 5) is the number of days before month m.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>m</th><th>month</th><th>days before</th></tr>
+    <tr><th>0</th><td>March</td><td>0</td></tr>
+    <tr><th>1</th><td>April</td><td>31</td></tr>
+    <tr><th>2</th><td>May</td><td>61</td></tr>
+    <tr><th>5</th><td>August</td><td>153</td></tr>
+    <tr><th>9</th><td>December</td><td>275</td></tr>
+    <tr><th>11</th><td>February</td><td>337</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: 10 December 2026 as a day count">
+y = 2026 + 4800 = 6826,\ m = 9 @@ not January or February
+10 + \mathrm{quo}(1379, 5) = 10 + 275 @@ the date, the months before
+365 \cdot 6826 = 2\,491\,490 @@ the years before
++\,1706 - 68 + 17 @@ quo by 4, 100, 400: leap days (5nav4)
+-\,32\,045 @@ sets the start
+\htmlClass{new}{= 2\,461\,385} @@ the day count
+  </pre>
+  <p data-pid="b5a20c">The same recipe gives 2 299 161 for 15 October 1582. The days between are 2 461 385 − 2 299 161 = 162 224. The remainder of a day count by 7 gives the weekday, 0 for Monday: 2 461 385 leaves 3, a Thursday.</p>
+<div class="eqline c6" data-tex="162\,224 = 7 \cdot 23\,174 + 6\text{: Friday} + 6 = \text{Thursday}"></div>
+  <p data-pid="12d8b6">Day-count technique: <b>turn a date into one running count of days by moving January and February to the year before, adding the date, the days of the months before, the days of the years before with their leap days counted by quotients, and a fixed offset; the days between two dates are the difference of their counts, and the remainder by 7 gives the weekday.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·nav3.1.1</span><span class="ph understand">understand</span>Why does the day-count recipe move the first two months to the end of the year before, and how do two counts give the days between two dates and the weekday?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5nav32">
+  <h2 class="sthead"><span class="stno">5nav32</span>Old Style, New Style, and the Year Before 1</h2>
+  <p data-pid="c03366">An English parish register records a baptism on 11 February 1731. England still used the old calendar then (5nav4), and its year number changed on 25 March, not 1 January. So the baptism fell in the year now called 1732, and the old calendar ran 11 days behind the new one. In the calendar in use it was 22 February 1732.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 11 February 1731, old style">
+1731 \to 1732 @@ before 25 March: next year number
+11 + 11 = 22 @@ the gap from 1700 to 1800
+\htmlClass{new}{22 \text{ February } 1732} @@ new style
+  </pre>
+  <p data-pid="4099c7">The gap is not fixed. It grows by one day in each century year that the old calendar keeps as a leap year and the new one does not: 1700, 1800, 1900, but not 2000. For the century c = quo(year, 100), from 1 March of the century year, the gap is c − quo(c, 4) − 2.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>from</th><th>gap in days</th></tr>
+    <tr><th>1582</th><td>15 − 3 − 2 = 10</td></tr>
+    <tr><th>1700</th><td>11</td></tr>
+    <tr><th>1800</th><td>12</td></tr>
+    <tr><th>1900</th><td>13</td></tr>
+    <tr><th>2100</th><td>14</td></tr>
+  </table></div>
+  <p data-pid="d79a65">Counting across the start of the era needs care too. The year before AD 1 is 1 BC: there is no year 0. Astronomers write 1 BC as year 0, 2 BC as −1, and n BC as 1 − n, and then use 5b’s integers. From 44 BC to AD 14 is 14 − (−43) = 57 years, not 58.</p>
+  <p data-pid="8bf042">Old-style technique: <b>to bring an old-calendar date into the calendar in use, move dates before the old new-year day into the next year number and add the gap for the century, which grows by one in each century year the old calendar keeps as leap and the new does not; to count across the start of the era, write n BC as 1 − n and subtract.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·nav3.2.1</span><span class="ph understand">understand</span>How do you bring a date from the old calendar into the one in use, why does the gap grow, and how do you count years across the start of the era?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5nav33">
+  <h2 class="sthead"><span class="stno">5nav33</span>Shifting a Year to Another Era</h2>
+  <p data-pid="c761e0">Claire is in Bangkok, where a newspaper dated 10 December 2026 shows the year 2569. Thailand counts its years from a start 543 years earlier. Many counts work the same way: a fixed number added or taken away.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one year, several counts">
+2026 + 543 = 2569 @@ Thai solar years
+2026 - 2018 = 8 @@ the eighth year of Japan’s present era
+2026 + 753 = 2779 @@ years from the founding of Rome
+\htmlClass{new}{2026 + 10\,000 = 12\,026} @@ a count from near the end of the last ice age
+  </pre>
+  <p data-pid="261ba9">A count whose year starts on another day straddles two years of the calendar in use. India’s national era starts its year on 22 March: before that day the year is the calendar year less 79, from it on less 78. So the offset depends on which side of the new-year day the date falls.</p>
+  <p data-pid="dfc178">A count of shorter years cannot be shifted at all. The Islamic calendar counts lunar years of 12 months, about 354.37 days, from 16 July 622, whose day count is 1 948 440. So count the days since its start with footing 1’s recipe and divide by its year.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 10 December 2026 in lunar years">
+2\,461\,385 - 1\,948\,440 = 512\,945 @@ days since the start
+512\,945 \div 354.37 \approx 1447.5 @@ lunar years passed
+\htmlClass{new}{\text{year } 1448} @@ 1447 whole years gone, the next running
+  </pre>
+  <p data-pid="6ee270">The rough rule that 33 lunar years last about as long as 32 of the sun’s gives (2026 − 622) · 33/32 ≈ 1448 as well, by 5j3’s scaling. But 33/32 is a little too big, so over many centuries the rule can come out a year wrong; the day count settles it.</p>
+  <p data-pid="abbf09">Era technique: <b>a year count that runs on the same years as another differs from it by a fixed offset; a count whose year starts on another day takes one offset before its new-year day and another after; and a count of shorter years is found from the day count, dividing the days since its start by its year’s length, since a ratio of year lengths only approximates.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·nav3.3.1</span><span class="ph understand">understand</span>How do you turn a year in one era into a year in another, and what changes when the other count starts its year on another day or uses shorter years?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5nav34">
+  <h2 class="sthead"><span class="stno">5nav34</span>Fixed Months in a Fixed Year</h2>
+  <p data-pid="7a8f63">Jean has a letter dated by India’s national calendar. Its year starts on 22 March (21 March in a leap year). Its first month has 30 days (31 in a leap year), the next five have 31, and the last six have 30. Jean wants 10 December 2026 in it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 10 December 2026, Indian national calendar">
+344 - 81 = 263 @@ days since 22 March (5nav8)
+30,\ 61,\ 92,\ 123,\ 154,\ 185 @@ month ends: one of 30, five of 31
+215,\ 245,\ 275 @@ then months of 30
+263 - 245 = 18 @@ nine months gone, 18 days into the tenth
+\htmlClass{new}{\text{day } 19 \text{ of month } 10\text{, year } 1948} @@ 2026 − 78
+  </pre>
+  <p data-pid="2a21ce">When all the months are one length, taking them away in order is 4j7’s division with remainder. The Baháʼí calendar has 19 months of 19 days, with 4 or 5 extra days before the last month. Day 200 after its new-year day, counting that day as 0, is 200 = 19 · 10 + 10: day 11 of month 11.</p>
+<div class="eqline c6" data-tex="200 = 19 \cdot 10 + 10"></div>
+  <p data-pid="21cb90">A fixed calendar without a leap rule drifts. Ancient Egypt’s year was 12 months of 30 days and 5 extra days, 365 in all, so by 5nav4 its new year slid against the sun by about a day every four years.</p>
+  <p data-pid="41651c">Fixed-month technique: <b>to read a date in a calendar with fixed month lengths, count the days since its new-year day and take away whole months in order until fewer days are left than the next month holds; when the months are all one length this is division with remainder, and the year number is the era’s offset, changing at the new-year day.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·nav3.4.1</span><span class="ph understand">understand</span>How do you read a date in a calendar whose months have fixed lengths, and when does the reading become a single division with remainder?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5nav35">
+  <h2 class="sthead"><span class="stno">5nav35</span>The Week Numbered by Its Thursday</h2>
+  <p data-pid="d976e5">Terry’s factory plans by week number: the order is due in “week 50, day 4”. Its weeks start on Monday, and week 1 is the week that holds the year’s first Thursday. A week belongs to the year that holds its Thursday, so a few days at the edges of a year belong to a week of the next or last year.</p>
+  <p data-pid="dd8b61">Let d be the day of the year (5nav8) and w the weekday, Monday 1 to Sunday 7, from the day count’s remainder by 7. The Thursday of that week is day d − w + 4, and the week number is quo(d − w + 10, 7). A 0 means the last week of the year before.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two dates as week dates">
+10 \text{ Dec } 2026\text{: } d = 344,\ w = 4 @@ a Thursday
+\mathrm{quo}(344 - 4 + 10, 7) = 50 @@ week 50, day 4
+1 \text{ Jan } 2027\text{: } d = 1,\ w = 5 @@ a Friday
+\htmlClass{new}{\mathrm{quo}(6, 7) = 0} @@ week 53 of 2026, which began on a Thursday
+  </pre>
+  <p data-pid="be5ef7">Machines keep time as a count of seconds from 1 January 1970, and 4comp21 showed when such a count in 32 bits runs out. That count joins the day count by 5nav1’s reading: divide by 86 400 for whole days, and add the day count of the start, 2 440 588.</p>
+<div class="eqline c6" data-tex="\mathrm{quo}(1\,800\,000\,000,\ 86\,400) + 2\,440\,588 = 2\,461\,421"></div>
+  <p data-pid="de4e3a">Week-date technique: <b>number weeks from Monday and give each week to the year that holds its Thursday, so week 1 holds the year’s first Thursday and the week number is the quotient of the day of the year, less the weekday, plus 10, by 7; a count of seconds joins the day count by dividing by the seconds in a day and adding the count of its start.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·nav3.5.1</span><span class="ph understand">understand</span>Why does a week belong to the year that holds its Thursday, how is the week number found, and how does a machine’s count of seconds join the day count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5nav36">
+  <h2 class="sthead"><span class="stno">5nav36</span>A Moment Written So It Sorts</h2>
+  <p data-pid="8ff408">Randy’s notes from a trip say “03/04/26”. Written in the United States that is 4 March; written in Britain it is 3 April. Written the other way, with the largest unit first and every field at a fixed width, the moment cannot be misread and sorts by itself.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two moments written largest first">
+2026\,04\,03\,0930 @@ 3 April 2026, 09:30
+2026\,03\,04\,1700 @@ 4 March 2026, 17:00
+\htmlClass{new}{04 \gt 03 \text{ at the month}} @@ the first figures that differ decide (4i)
+  </pre>
+  <p data-pid="be9a1e">Compared figure by figure from the left, two such strings agree in the year, then differ first in the month, so the April moment comes later, as 4comp23’s packed fields compared by their first field. Every field needs its leading zeros, or 2026111 could be 1 November or 11 January.</p>
+  <p data-pid="fcf090">Ships and armies write a moment another way, as day, hour, minute, a letter for the clock, then the month in letters and the year: 031430Z APR 26. The month in letters cannot be taken for a day. Z means Greenwich time; A to M, skipping J, mean one to twelve hours ahead, and N to Y one to twelve hours behind.</p>
+  <p data-pid="d4644c">Sortable-moment technique: <b>write a moment with its largest unit first and every field at a fixed width with leading zeros, so that the order of the strings is the order in time; where fields could be confused, write one in letters, and say in the line itself which clock it was read on.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·nav3.6.1</span><span class="ph understand">understand</span>Why does writing a moment with its largest unit first and fixed widths make it sort by itself, and what stops a date from being misread?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5nav37">
+  <h2 class="sthead"><span class="stno">5nav37</span>Calendars That Drifted or Broke</h2>
+  <p data-pid="2500bd">In 1700 Sweden began to move to the new calendar gently: it would leave out the leap days of the next forty years, one at a time. It left out the leap day of 1700, then kept those of 1704 and 1708 by oversight, so its dates matched neither calendar. In 1712 it went back to the old one by giving February two leap days. That year Sweden had a 30 February.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Swedish dates less old-calendar dates">
+1700\text{: no leap day: } +1 @@ one day ahead of the old calendar
+1704,\ 1708\text{: leap days kept: } +1 @@ still ahead; 10 behind the new
+\htmlClass{new}{1712\text{: two leap days: } 0} @@ 29 and 30 February
+  </pre>
+  <p data-pid="75f29a">Calendar technique: <b>keep a running total of a calendar’s days less the days of the sun’s year, or less another calendar’s days; a rule followed exactly keeps the total small, a rule left to judgment or broken lets it grow, and a fix adds or cuts days all at once.</b> Sweden finally cut 11 days in 1753.</p>
+  <p data-pid="5bb91c">Rome’s old calendar added a leap month when officials chose to. They often did not, and by 46 BC the calendar ran about three months ahead of the seasons; that year was given 445 days to set it right. France’s calendar of the 1790s had 12 months of 30 days and 5 or 6 extra days, but which years got 6 was settled by watching for the autumn day of equal night, not by a rule, so no one could compute its dates far ahead. Iceland’s old calendar had 52 weeks, 364 days, and added a whole week every few years when the running total called for it.</p>
+  <p data-pid="092038">The week is a separate count (5nav3). The Soviet Union tried a five-day week from 1929 and a six-day week from 1931, and kept the months. The years stayed in step with the sun, but every weekday count that crossed those years needs its own remainder.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·nav3.7.1</span><span class="ph understand">understand</span>How does a running total of days show that a calendar has drifted or broken, and why does a rule left to judgment let the total grow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5nav38">
+  <h2 class="sthead"><span class="stno">5nav38</span>Moves to Watch Out For</h2>
+  <p data-pid="1d4b02">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+44 \text{ BC to AD } 14 \text{ is } 58 \text{ years}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; there is no year 0 between them; from −43 to 14 is 57 (5nav32)
+\text{the old-style gap is always } 10 \text{ days}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the gap grows by one in 1700, 1800 and 1900 (5nav32)
+\text{lunar year} = \text{year} - 622\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; lunar years are shorter, so more of them have passed; divide the days since the start by the lunar year (5nav33)
+1 \text{ January is always in week } 1\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a week belongs to the year that holds its Thursday; 1 January 2027 is in week 53 of 2026 (5nav35)
+03/04/26 \text{ is } 3 \text{ April}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the order of day and month depends on who wrote it; write the largest unit first (5nav36)
+\text{leave out leap days when it suits}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a skipped or late leap day sets the running total off, as Sweden found (5nav37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·nav3.8.1</span><span class="ph understand">understand</span>Which move above forgets that the year before the first year of the era is not a year zero, and how should years be counted across that start?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·nav3.9.1</span><span class="tagq">do</span>Find the day count of your own birth date and of today by the recipe, subtract to get the days you have lived, and check the weekday you were born on by the remainder.</div>
+  <div class="chq"><span class="chid">5·nav3.9.2</span><span class="tagq">make</span>Make a calendar of your own with fixed month lengths and a leap rule, and give the recipe that turns its dates into this page’s day count and back.</div>
+  <div class="chq"><span class="chid">5·nav3.9.3</span><span class="tagq">converse</span>Every date gives exactly one day count. Decide whether every day count gives exactly one date in each calendar of this page, and what goes wrong for a calendar whose new year is set by watching the sky.</div>
+  <div class="chq"><span class="chid">5·nav3.9.4</span><span class="tagq">edge</span>A date falls in the days a calendar change skipped, or a record is dated in one calendar where another was in use. Say what the day count does with such a date and how a careful record should write it.</div>
+  <div class="chq"><span class="chid">5·nav3.9.5</span><span class="tagq">open</span>Leap rules keep a calendar near the sun’s year, but the day itself slowly lengthens. Say what a calendar rule would need in order to stay right for many thousands of years, and why nobody can yet write it down for certain.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05nav2.html">← 5·nav2 · how do you pack a message into fixed places?</a><a href="r05nav4.html">5·nav4 · which day of the week will it fall on? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6f2f35">The running count is the <b>Julian day number</b>, and with a fraction for the time of day the <b>Julian date</b>; its start begins the <b>Julian period</b>. The old and new calendars are the Julian and Gregorian, and their dates are <b>Old Style and New Style</b> dates; writing both years, as 1731/32, is <b>dual dating</b>. Counting 1 BC as year 0 is <b>astronomical year numbering</b>. A year count from a fixed start is a <b>calendar era</b>: the Thai count is the <b>Buddhist Era</b>, the count from Rome’s founding <b>Ab urbe condita</b>, the long count is the <b>Holocene calendar</b>, the Japanese count the <b>Japanese era name</b> (now Reiwa), the Islamic count the <b>Hijri year</b>, and India’s national era the <b>Shaka era</b>; others are the <b>Seleucid era</b>, <b>Anno Mundi</b>, <b>Vikram Samvat</b>, <b>Before Present</b> and <b>regnal years</b>. The fixed-month calendars are the <b>Indian national calendar</b>, the <b>Baháʼí calendar</b> (its extra days are <b>Ayyám-i-Há</b>), and the <b>ancient Egyptian calendar</b> (its extra days are <b>epagomenal</b>); others are the <b>Thai solar</b>, <b>Dangun</b>, <b>Nanakshahi</b>, <b>Berber</b>, <b>Assyrian</b> and <b>Tabarian</b> calendars. Week numbers are the <b>ISO week date</b> of the standard <b>ISO 8601</b>, which also sets the largest-first order; the machine count is <b>Unix time</b>. The ships’ form is the <b>date-time group</b>, the zone letters are <b>military time zones</b>, and the national orders are <b>DMY</b> and <b>MDY</b>. The broken calendars are the <b>Swedish calendar</b>, the Roman leap month <b>Mercedonius</b>, the <b>French Revolutionary calendar</b>, the <b>Soviet calendar</b> and the <b>Icelandic calendar</b>, whose extra week is the <b>sumarauki</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f7585e">Joseph Scaliger set out the Julian period, starting in 4713 BC, in 1583, and John Herschel proposed counting days in it for astronomy in 1849. Henry Fliegel and Thomas Van Flandern published the whole-number recipe in 1968. Jacques Cassini used a year 0 in astronomical tables in 1740. Britain moved its new-year day to 1 January and changed calendars by an Act of 1750, in force in 1752. Julius Caesar ended the Roman leap month in 46 BC. The French Revolutionary calendar ran from 1793 to 1805, the Soviet five- and six-day weeks from 1929 to 1940, and the Swedish calendar from 1700 to 1712; Sweden changed for good in 1753. India adopted its national calendar in 1957. ISO 8601 was first published in 1988, and Unix time counts from 1 January 1970.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7·econ4 · When Does Being Predictable Lose?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r07econ3.html">← 7·econ3 can a group be logical when its members are?</a><a href="r07eng4.html">next: 7·eng4 how do you draw what a system does? →</a></p>
+  <div class="tags"><span class="tag econ">7·econ4 · economics</span></div>
+  <h1>When Does Being Predictable Lose?</h1>
+  <p data-pid="4627f9">When does being predictable lose? A penalty taker who always aims left soon meets a keeper who always dives left. In 7·econ one choice was better whatever the other prisoner did, so there was nothing to hide. In many contests no choice is: whatever fixed plan you settle on, the other side can find the answer to it. This page uses 5stat3’s expected value to find the chances that leave the other side nothing to gain by switching. It works a penalty kick, a two-plan card game, three towns fought over, a ticket inspector, a bluff at cards and a lottery built from votes, and ends with crowds, where the stable outcome is a split of the crowd, not one plan everyone follows.</p>
+  <p class="gesture" data-pid="0dc71e">Write the contest as a table, your moves in rows and the other side’s in columns. Check first whether any fixed plan is safe. If none is, give each of your moves a chance, work out the expected result of each of her moves (5stat3), and choose your chances so that her moves all come out the same: then she has nothing to gain by switching. Her chances come from your table in the same way.</p>
+</header>
+
+<section class="class step" data-step="7econ41">
+  <h2 class="sthead"><span class="stno">7econ41</span>Leave the Other Side Nothing to Gain</h2>
+  <p data-pid="eb486e">Claire takes penalties and Mike keeps goal. Each picks a side before the kick, and the table gives how many kicks in ten go in. If Claire always kicks left, Mike always dives left and she scores 5 in 10; if she always kicks right, he dives right and she scores 4. Any fixed plan is read and answered.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>goals in 10</th><th>Mike dives left</th><th>Mike dives right</th></tr>
+    <tr><th>Claire kicks left</th><td>5</td><td>9</td></tr>
+    <tr><th>Claire kicks right</th><td>10</td><td>4</td></tr>
+  </table></div>
+  <p data-pid="8a125d">From here on, a <i>mix</i> is a plan that picks each move with a set chance, as a coin or a die would. Say Claire kicks left with chance p. Each of Mike’s dives then gives an expected number of goals, by 5stat3’s sum of each payout times its chance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s mix">
+\text{dive left: } 5p + 10(1 - p) = 10 - 5p @@ 
+\text{dive right: } 9p + 4(1 - p) = 4 + 5p @@ 
+10 - 5p = 4 + 5p @@ set them equal (5g)
+\htmlClass{new}{p = \tfrac{3}{5}:\ 7 \text{ goals in } 10} @@ whatever Mike does
+  </pre>
+  <p data-pid="51a94e">Mixing technique: <b>when every fixed plan can be read and answered, choose your chances so that each of the opponent’s moves gives her the same expected result; then switching gains her nothing, and the chances come from setting her moves’ expected results equal.</b> Mike does the same with Claire’s rows: diving left with chance one half makes her kicks score 7 in 10 either way, so the two mixes meet at 7. Your mix is set by the payouts the other side faces, not by your own.</p>
+  <p data-pid="67bff6">Matching coins, where one player wins if the faces match and the other if they differ, gives one half each. Rock, paper, scissors gives one third each: against that mix every move wins a third of the time, loses a third and ties a third, so nothing beats it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·econ4.1.1</span><span class="ph understand">understand</span>When every fixed plan can be answered, how do you choose the chances of a mix, and why does it leave the opponent nothing to gain by switching?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7econ42">
+  <h2 class="sthead"><span class="stno">7econ42</span>A Floor No Opponent Can Push You Below</h2>
+  <p data-pid="5e3517">Le Her is an old card game for two. Each gets one card; the player may swap with the dealer, then the dealer may swap with the top of the pack, and the higher card wins. All the real choosing is which cards to swap: each side has two sensible plans, a bold one and a careful one. The true table is full of long fractions; this one is made up with the same shape, in wins for the player per hundred games.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>player’s wins in 100</th><th>dealer bold</th><th>dealer careful</th></tr>
+    <tr><th>player bold</th><td>46</td><td>43</td></tr>
+    <tr><th>player careful</th><td>40</td><td>45</td></tr>
+  </table></div>
+  <p data-pid="097e7f">From here on, a plan’s <i>floor</i> is the least it wins on average, whatever the other side does. Bold has floor 43 and careful has floor 40. A mix can do better than both.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the player mixes, bold with chance p">
+46p + 40(1 - p) = 43p + 45(1 - p) @@ leave the dealer nothing to choose
+40 + 6p = 45 - 2p @@ 
+p = \tfrac{5}{8} @@ bold five times in eight
+\htmlClass{new}{\tfrac{5}{8}\cdot 46 + \tfrac{3}{8}\cdot 40 = 43\tfrac{3}{4}} @@ a floor above 43
+  </pre>
+  <p data-pid="2a6aab">Floor technique: <b>work out each fixed plan’s floor; a mix can have a higher floor than any fixed plan, and in a two-by-two contest with no safe fixed plan, the mix that leaves the opponent nothing to choose has the highest floor; the opponent’s own such mix holds you to exactly that amount.</b> Here the dealer, bold one time in four, holds the player to 43¾. That the two floors always meet, for tables of any size, is carried by rung 42.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·econ4.2.1</span><span class="ph understand">understand</span>What is a plan’s floor, and why can a mix have a higher floor than any fixed plan?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7econ43">
+  <h2 class="sthead"><span class="stno">7econ43</span>No Split Is Safe</h2>
+  <p data-pid="e4d648">Terry’s and Jean’s delivery firms each have 6 vans to place in three towns for a season. In each town the firm with more vans wins the contract, and equal counts win nothing. The firm that wins more towns wins the season. From here on, a <i>field</i> is one of the places fought over, won by whoever puts more there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: every split is beaten">
+(2, 2, 2) \text{ loses to } (3, 3, 0) @@ towns one and two
+(3, 3, 0) \text{ loses to } (4, 1, 1) @@ towns one and three
+(4, 1, 1) \text{ loses to } (2, 2, 2) @@ towns two and three
+\htmlClass{new}{\text{back where it started}} @@ a circle, as in 6econ3
+  </pre>
+  <p data-pid="56344e">The beating split is always found the same way. Take the other firm’s two weakest towns and put one more van than it did in each. Its largest town holds at least 2 vans, so its two weakest hold at most 4, and one more in each needs at most 6.</p>
+<div class="eqline c6" data-tex="\text{two weakest} \le 4 \Rightarrow \text{beat both with} \le 6"></div>
+  <p data-pid="1a4096">Fields technique: <b>when two sides split equal forces over three or more fields and the side that wins more fields wins, every fixed split, with enough forces, is beaten by another that wins its two weakest fields by one; so no fixed split is safe, and only a mix can be, one that keeps the other side from knowing which fields you leave weak.</b> Finding the best mix over all the splits is a large contest of the kind rung 42 solves.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·econ4.3.1</span><span class="ph understand">understand</span>Why is every fixed way of splitting equal forces over several fields beaten by some other split, and what does that force a side to do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7econ44">
+  <h2 class="sthead"><span class="stno">7econ44</span>How Often Must an Inspector Check?</h2>
+  <p data-pid="a38111">Randy’s tram has no gates. The fare is 3 and the fine for riding without a ticket is 60. If an inspector checks a ride with chance c, riding without a ticket costs 60c on average. A rider who counts only money buys a ticket when the average fine is at least the fare.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rider’s side">
+60c \ge 3 @@ average fine at least the fare
+\htmlClass{new}{c \ge \tfrac{3}{60} = \tfrac{1}{20}} @@ one ride in twenty checked
+  </pre>
+  <p data-pid="525241">From here on, the <i>break-even chance</i> is the fare over the fine: the check rate at which dodging costs, on average, exactly the fare. Now give the company a side too. A check costs it 2 in wages, and a catch brings it 40 of the fine. If riders dodge with chance d, a check earns 40d − 2 on average, so the company keeps checking only while d is at least 1/20.</p>
+  <pre class="lines" data-k="ember" data-label="this page: both sides together">
+\text{riders: } c = \tfrac{3}{60} = \tfrac{1}{20} @@ set by fare and fine
+\text{company: } d = \tfrac{2}{40} = \tfrac{1}{20} @@ set by check cost and catch
+\htmlClass{new}{\text{fine } 120:\ c = \tfrac{1}{40},\ d = \tfrac{1}{20}} @@ fewer checks, the same dodging
+  </pre>
+  <p data-pid="8b092e">Inspection technique: <b>where one side checks and the other may cheat, the check chance must make the expected fine at least the price, so it is the price over the fine; in the stable mix each side’s chance is fixed by the other side’s numbers, so a bigger fine buys fewer checks, not less cheating, unless what a check earns the checker changes too.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·econ4.4.1</span><span class="ph understand">understand</span>How is the check rate that makes dodging not pay found, and why does a bigger fine change the checks and not the cheating in the stable mix?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7econ45">
+  <h2 class="sthead"><span class="stno">7econ45</span>Pot Odds and How Often to Bluff</h2>
+  <p data-pid="e2d9d2">At a card table, Evita faces a bet of 3 into a pot of 9. Calling costs her 3 for a chance at the 12 already there. From here on, a call’s <i>price share</i> is the call over the whole pot once the call is in.</p>
+  <pre class="lines" data-k="ember" data-label="this page: is the call worth it?">
+\tfrac{3}{9 + 3 + 3} = \tfrac{1}{5} @@ the price share
+w \cdot 12 - (1 - w) \cdot 3 \ge 0 @@ expected gain of calling, winning with chance w
+\htmlClass{new}{15w \ge 3 \iff w \ge \tfrac{1}{5}} @@ call when w is at least the price share
+  </pre>
+  <p data-pid="0e5a8a">Now the betting side. A tiny game uses only a jack, a queen and a king: each player puts in 1 and gets one card, and the higher card wins. Evita checks; Sarah may bet 1 into the pot of 2. Sarah bets every king, and bluffs with a jack some of the time. Evita holds the queen, which beats only a jack. Her price share is 1/4, so Sarah’s bluffs should be a quarter of her bets.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah bluffs a jack with chance b">
+\text{bets: } \tfrac12 \text{ (king)} + \tfrac12 b \text{ (jack)} @@ each card equally likely
+\tfrac{b/2}{1/2 + b/2} = \tfrac{1}{4} @@ bluffs a quarter of bets
+\htmlClass{new}{b = \tfrac{1}{3}} @@ bluff one jack in three
+  </pre>
+  <p data-pid="98b9cc">Bluffing technique: <b>call when your chance of winning is at least the price share; when you bet, mix in bluffs so that they make up exactly the caller’s price share of your bets, the bet over the pot after a call, and the caller then has nothing to gain by calling more or less.</b> In turn, Evita should call often enough that Sarah’s bluff gains nothing: a bluff risks 1 to win 2, so, counting her kings, which always call, she calls two times in three. Played this way through, the tiny game costs the player who must act first about one eighteenth of a chip a hand.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·econ4.5.1</span><span class="ph understand">understand</span>How does the price of a call compare with the chance of winning, and how often should a bettor bluff so that the caller has nothing to gain?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7econ46">
+  <h2 class="sthead"><span class="stno">7econ46</span>A Lottery No Majority Would Trade Away</h2>
+  <p data-pid="bcd635">Nine singers choose which of three pieces, A, B or C, to sing at a concert. Four rank A ≻ B ≻ C, three rank B ≻ C ≻ A and two rank C ≻ A ≻ B. A beats B 6 to 3, B beats C 7 to 2, and C beats A 5 to 4: 6econ3’s circle, so no piece beats every other.</p>
+  <p data-pid="5a97fc">From here on, the <i>margin table</i> gives, for each two options, how many more voters rank the first above the second than the other way round, a negative number when fewer do. Treat it as a contest: each side names a piece and wins the margin. Its even-making mix, used as a lottery, is a <i>majority lottery</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the margins and the lottery">
+A \text{ over } B:\ 6 - 3 = 3 @@ a margin
+B \text{ over } C:\ 7 - 2 = 5,\ \ C \text{ over } A:\ 1 @@ the other two
+p_A : p_B : p_C = 5 : 1 : 3 @@ each the margin of the pair it is not in
+\text{against } A:\ -3 \cdot \tfrac{1}{9} + 1 \cdot \tfrac{3}{9} = 0 @@ no gain; the same against B and C
+\htmlClass{new}{A\ \tfrac{5}{9},\ \ B\ \tfrac{1}{9},\ \ C\ \tfrac{3}{9}} @@ draw the piece with these chances
+  </pre>
+  <p data-pid="9c47fe">Lottery technique: <b>turn the pairwise majorities into a margin table, play it as a contest, and draw the winner by the contest’s even-making mix; no other lottery is preferred by a majority on average. An option that beats every other gets the whole lottery, and in a circle of three each option’s chance is in proportion to the margin of the one pair it is not in.</b> With more options the table is a larger contest, and solving it is rung 23’s work.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·econ4.6.1</span><span class="ph understand">understand</span>How is a lottery over candidates built from the table of pairwise majorities, and what makes it one that no majority would trade for another?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7econ47">
+  <h2 class="sthead"><span class="stno">7econ47</span>If Everyone Thinks Alike, Everyone Is Wrong</h2>
+  <p data-pid="71ceae">Ten friends like the music night at a café, but it is only fun if at most six come; with more it is miserable, and staying home is in between. Each decides alone each week. Suppose all of them trust the same forecast. If it says the café will be quiet, all ten go and it is crowded; if it says crowded, nobody goes and it is empty.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a shared forecast refutes itself">
+\text{suppose a forecast all follow is right} @@ for contradiction (7f)
+\text{“quiet”} \Rightarrow \text{all go} \Rightarrow \text{crowded} @@ wrong
+\text{“crowded”} \Rightarrow \text{none go} \Rightarrow \text{quiet} @@ wrong
+\htmlClass{new}{\text{no shared forecast can be right}} @@ by cases (7e7)
+  </pre>
+  <p data-pid="6818cc">The simplest form has three players, each picking a side, and the side with fewer players wins. If all reason alike, all pick the same side and all lose. If each picks a side with chance one half, then for any one player both sides win a quarter of the time, so no one gains by switching.</p>
+  <p data-pid="83e4e7">Crowd technique: <b>when it pays to do what most others do not, no forecast shared by everyone can be right, since acting on it makes it false; a stable crowd outcome is a split of the crowd, either by different people keeping different habits or by each person mixing with a chance.</b> Finding the exact chance for a crowd of ten needs equations of higher degree than rung 7 can solve; rung 42 carries mixed play among many players.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·econ4.7.1</span><span class="ph understand">understand</span>Why can no forecast that everyone follows be right when it pays to do what most others do not, and what does a stable outcome look like?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7econ48">
+  <h2 class="sthead"><span class="stno">7econ48</span>Why Prices Cannot Tell Everything</h2>
+  <p data-pid="87d92b">Ten traders deal in grain. A crop report costs 2. Traders who read it win, between them, what the others lose: 3 for each trader who did not read it, shared equally among the readers. If k traders read it, each reader earns 3(10 − k)/k.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how many will pay for the report">
+k = 1:\ \tfrac{3 \cdot 9}{1} = 27 \ge 2 @@ the first reader gains a lot
+k = 6:\ \tfrac{3 \cdot 4}{6} = 2 @@ just pays for itself
+k = 7:\ \tfrac{3 \cdot 3}{7} = \tfrac{9}{7} \lt 2 @@ a seventh would lose
+\htmlClass{new}{\text{six read, four do not}} @@ the stable split
+  </pre>
+  <p data-pid="fb3319">If all ten read the report, the price would show everything in it, the readers would win nothing, and none would pay 2. But if none read it, the price would show nothing, and the first reader would gain 27. So neither “all” nor “none” can last: the market settles at a split.</p>
+  <p data-pid="487d76">Paid-knowledge technique: <b>if prices showed everything that can be found out, nobody would pay to find it out, and then prices would show nothing; so in a stable market just enough traders pay for knowledge that what it earns the last of them matches its cost, and prices show only part of what is known.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·econ4.8.1</span><span class="ph understand">understand</span>Why can prices not show everything that traders could find out, and what fixes how many traders pay to find it out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7econ49">
+  <h2 class="sthead"><span class="stno">7econ49</span>Moves to Watch Out For</h2>
+  <p data-pid="66a5c7">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{kick to your stronger side every time}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a fixed plan is read and answered; only a mix leaves nothing to gain (7econ41)
+\text{mix half and half, whatever the table}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the chances come from setting the opponent’s expected results equal (7econ41)
+\text{choose the plan with the higher best case}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; compare floors, the least a plan wins, and a mix can beat both (7econ42)
+\text{double the fine to halve the dodging}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; in the stable mix the fine sets the checks; the dodging is set by the checker’s numbers (7econ44)
+\text{bet only good hands, never bluff}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it is allowed, but a caller then folds to every bet and the good hands win little (7econ45)
+\text{follow the forecast everyone trusts}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; acting on a shared forecast makes it false (7econ47)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·econ4.9.1</span><span class="ph understand">understand</span>Which move above trusts a fixed plan in a contest where every fixed plan can be answered, and what replaces it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">7·econ4.10.1</span><span class="tagq">do</span>Choose a two-by-two contest table in which no fixed plan is safe. Find both sides’ mixes, check that each leaves the other nothing to gain, and find the expected result.</div>
+  <div class="chq"><span class="chid">7·econ4.10.2</span><span class="tagq">make</span>Make up a check-or-cheat contest with a price, a fine, a cost of checking and what a catch earns the checker, and find the stable chances. Then change one number so that cheating, not checking, falls.</div>
+  <div class="chq"><span class="chid">7·econ4.10.3</span><span class="tagq">converse</span>A mix that leaves the opponent nothing to gain makes all her moves equally good for her. Decide whether, whenever your mix makes her moves equally good, her mix must also make yours equally good, and give a reason or a table.</div>
+  <div class="chq"><span class="chid">7·econ4.10.4</span><span class="tagq">edge</span>In a contest table, one fixed plan does at least as well as the other in every column. Say what setting the opponent’s results equal gives, and why the answer is no longer a sensible mix.</div>
+  <div class="chq"><span class="chid">7·econ4.10.5</span><span class="tagq">open</span>For splitting forces over many fields, best mixes are known only for some sizes and rules. Say what you would try first to find a good mix for unequal forces over three fields.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r07econ3.html">← 7·econ3 · can a group be logical when its members are?</a><a href="r07eng4.html">7·eng4 · how do you draw what a system does? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c5ca5c">A mix is a <b>mixed strategy</b>, and choosing chances that make the opponent indifferent is the <b>indifference principle</b>; a pair of mixes where neither side gains by switching is a <b>Nash equilibrium</b>. The coin game is <b>matching pennies</b>, and rock, paper, scissors is the standard example of a game with no pure equilibrium. A plan’s floor is its <b>security level</b> or <b>maximin</b> value, and the meeting of the two floors is von Neumann’s <b>minimax</b> result; the card game is <b>Le Her</b>, and its solution is the <b>Waldegrave problem</b>. The fields contest is the <b>Blotto game</b>, or <b>Colonel Blotto</b>. The check-or-cheat contest is an <b>inspection game</b>, and a ticket system with spot checks is <b>proof-of-payment</b>. The price share is <b>pot odds</b>, and the jack, queen and king game is <b>Kuhn poker</b>. The margin table is the <b>majority margin matrix</b> and the majority lottery is a <b>maximal lottery</b>; an option beating every other is a <b>Condorcet winner</b>. The café is the <b>El Farol Bar problem</b>, its three-player form the <b>minority game</b>, and the paid-knowledge result is the <b>Grossman-Stiglitz paradox</b>, which answers the <b>efficient-market hypothesis</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4f987c">James Waldegrave found a mixed solution to Le Her in 1713, reported in letters of Pierre Rémond de Montmort and Nicolaus Bernoulli; it is the earliest minimax solution on record. Émile Borel studied mixed play and the fields contest in 1921, and John von Neumann proved the minimax result in 1928. Oliver Gross and Robert Wagner named Colonel Blotto in 1950. Harold Kuhn published his three-card poker in 1950. Germain Kreweras described maximal lotteries in 1965 and Peter Fishburn studied them in 1984. W. Brian Arthur posed the El Farol problem in 1994, and Damien Challet and Yi-Cheng Zhang introduced the minority game in 1997. Sanford Grossman and Joseph Stiglitz published their paradox in 1980.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

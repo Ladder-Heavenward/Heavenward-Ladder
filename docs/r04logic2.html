@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·logic2 · When Does One More Step Prove Everything?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04logic.html">← 4·logic how do you solve a puzzle by crossing out cases?</a><a href="r04logic3.html">next: 4·logic3 how do you make sure nothing is left out? →</a></p>
+  <div class="tags"><span class="tag logic">4·logic2 · logic</span></div>
+  <h1>When Does One More Step Prove Everything?</h1>
+  <p data-pid="df2055">When does one more step prove everything? Children with mud on their foreheads, who can see every forehead but their own, all step forward on the same bell, and induction proves which bell. But a pattern that holds seven times in a row breaks on the eighth, four pieces of a triangle rearranged leave a hole, one grain of sand never makes a heap, and the least number nobody can name briefly gets named. This page runs 4c’s induction correctly on a puzzle of who knows what, then takes apart arguments that look like inductions or least-member searches and are not: checking small cases, trusting a picture, stepping along a word with no sharp edge, and searching a set that 4h14 would not call settled.</p>
+  <p class="gesture" data-pid="4ca721">An induction needs three things: a condition that has an answer at every number, a base, and a step proved at every number from the base on, the first included. A least-member search needs a settled set with a member. When an argument of this kind reaches something false, one of those is missing. Find which.</p>
+</header>
+
+<section class="class step" data-step="4logic21">
+  <h2 class="sthead"><span class="stno">4logic21</span>Muddy Foreheads, One Bell per Child</h2>
+  <p data-pid="92d9c0">Children play in Terry’s garden, and some get mud on their foreheads. Each can see every forehead but her own; there are no mirrors, and nobody says what she sees. Jean calls them together: “At least one of you has mud on her forehead. I will ring a bell again and again. Step forward at a bell once you know you are muddy.” Every child reasons perfectly, and every child knows that.</p>
+  <p data-pid="54ba5d">With one muddy child, she sees no mud anywhere, so it must be her: she steps forward at the first bell. With two, each sees one other. Each thinks: “If I were clean, she would be the only one, and she would step forward at the first bell.” Nobody does, so at the second bell both step forward.</p>
+  <pre class="lines" data-k="ember" data-label="this page: induction on the muddy children">
+\varphi(n):\ n \text{ muddy, all step at bell } n @@ and nobody sooner
+\varphi(1) @@ she sees no mud: the base (3f4)
+n + 1 \text{ muddy: each sees } n @@ the step opens
+\text{if I were clean: they step at bell } n @@ the hypothesis
+\htmlClass{new}{\text{nobody did, so I step at } n + 1} @@ φ(n + 1)
+  </pre>
+  <p data-pid="f6897c">Bell technique: <b>when n children are muddy and all are told that at least one is, all n step forward at bell n and none sooner; the proof is induction on n, and its step is each muddy child’s own reasoning: “if I were clean, the muddy ones would be one fewer, and by the hypothesis they would have stepped forward a bell ago.”</b> A clean child sees one more muddy forehead than a muddy child does, so she waits one bell longer, and never steps forward.</p>
+  <p data-pid="cc8ef6">With two or more muddy children, every child could already see mud, so what did Jean add? From here on, a fact is <i>known all the way up</i> when everyone knows it, everyone knows that everyone knows it, and so on to every depth. With n muddy children the fact is known only n − 1 deep before Jean speaks, and the step at bell n needs it n deep. Said aloud to all, it is known all the way up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy, Evita and Sarah, all muddy">
+\text{Joy knows someone is muddy} @@ she sees two
+\text{she knows Evita knows it} @@ Evita sees Sarah
+\text{does Evita know Sarah knows?} @@ not from what Joy sees
+\htmlClass{new}{\text{Jean’s words supply that depth}} @@ known all the way up
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·logic2.1.1</span><span class="ph understand">understand</span>Why do the muddy children all step forward at the same bell, how does induction prove which one, and what does saying the clue aloud add when every child could already see some mud?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4logic22">
+  <h2 class="sthead"><span class="stno">4logic22</span>A Pattern That Holds, Then Breaks</h2>
+  <p data-pid="a61a0c">Claire writes 31, 331, 3331, and so on, a 3 added in front each time, and checks each for divisors (4j9). All seven, up to 33333331, are prime. The eighth is not.</p>
+<div class="eqline c6" data-tex="333333331 = 17 \cdot 19607843"></div>
+  <p data-pid="5035e2">Sarah marks points on a circle, joins every pair by a straight cut, and counts the pieces, taking care that no three cuts meet at one point. One point gives 1 piece, two give 2, then 4, 8 and 16. The doubling looks certain. Six points give 31.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>points</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+    <tr><th>doubling guesses</th><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td></tr>
+    <tr><th>pieces counted</th><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td><td>31</td></tr>
+  </table></div>
+  <p data-pid="b06412">The count that holds at every number of points is one, plus the number of cuts, plus the number of crossings: a cut is a choice of two points, and a crossing a choice of four (4k12). That rule and doubling agree on the first five rows and then part.</p>
+  <p data-pid="d93899">Small-cases technique: <b>a pattern seen in the first few cases is a guess, because many different rules agree on a few small numbers; it becomes a technique only when a step is proved that carries it from each case to the next.</b> 4c15 said that checking is not a step. The reason is that small numbers are few and rules are many.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·logic2.2.1</span><span class="ph understand">understand</span>Why can a pattern that holds in many small cases still fail, and what turns such a pattern into something proved?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4logic23">
+  <h2 class="sthead"><span class="stno">4logic23</span>Where Did the Square Go?</h2>
+  <p data-pid="c828e6">Randy draws a triangle on squared paper, 13 squares along the bottom and 5 up, and cuts it into four pieces: a thin triangle 8 across and 3 up, a thin triangle 5 across and 2 up, and two bent pieces of 7 and 8 squares. He rearranges them in the same outline, and one square is left empty.</p>
+  <p data-pid="a871ba">Count. Two copies of a right triangle make a rectangle, so a triangle’s doubled area is its width times its height (4k6). Doubled areas need no halves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: doubled areas, in squares">
+13 \cdot 5 = 65 @@ the outline
+8 \cdot 3 + 5 \cdot 2 = 34 @@ the thin triangles
+2 \cdot 7 + 2 \cdot 8 = 30 @@ the bent pieces
+\htmlClass{new}{34 + 30 = 64 \ne 65} @@ the outline is not a triangle
+  </pre>
+  <p data-pid="f7b536">So the long side is not straight. One thin triangle climbs 3 in 8 across, the other 2 in 5 across. Repeat each climb until both reach 40 across: the first rises 15, the second 16. They lean differently, so their long sides meet at a slight bend, and the bend hides a sliver one square in area. Rung 8’s slope turns this into a comparison of single numbers.</p>
+<div class="eqline c6" data-tex="3 \cdot 5 = 15 \ne 16 = 2 \cdot 8"></div>
+  <p data-pid="2aa681">Flaw technique: <b>to find the flaw in an argument that reaches something false, check the step at its smallest case, and check every claim the picture makes that the words never prove, such as a line that looks straight.</b> 4c’s horses, worked in its cellar, fail at their first step; the square fails at a line the eye takes on trust. Rung 5 carries the fake where crossing out a digit top and bottom of a fraction lands on a right answer by a wrong move.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·logic2.3.1</span><span class="ph understand">understand</span>How do you find the flaw in an argument or a picture that reaches a false conclusion, and which two places should you check first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4logic24">
+  <h2 class="sthead"><span class="stno">4logic24</span>One Grain Never Makes a Heap</h2>
+  <p data-pid="0ad4bc">Mike pours sand onto a table, one grain at a time. One grain is not a heap. Adding a single grain to something that is not a heap never makes a heap. So, by induction, no number of grains is a heap. But a sackful poured out is a heap.</p>
+  <pre class="lines" data-k="ember" data-label="this page: an induction that goes wrong">
+\varphi(n):\ n \text{ grains are not a heap} @@ the condition?
+\varphi(1) @@ one grain is no heap
+\varphi(n) \Rightarrow \varphi(n + 1) @@ one grain never makes one
+\htmlClass{new}{\forall n\ \varphi(n)} @@ false for a sackful
+  </pre>
+  <p data-pid="1419ef">The induction technique is proved (4c), so something else gives way. Either the step fails at some number, a grain that turns a non-heap into a heap, though nobody can say which grain; or “is a heap” is not a condition with an answer at every number, and induction needs one. 4h14 makes the same demand of a set before it may be searched.</p>
+  <p data-pid="be067f">Sharp-line technique: <b>an induction proves only what its condition says at every number; a word with no sharp edge must first be made sharp by a stated line, and then the step fails exactly at that line.</b> Say a heap is a thousand grains or more: then the step fails at 999, and the induction proves nothing past it.</p>
+<div class="eqline c6" data-tex="\varphi(999) \text{ true},\ \varphi(1000) \text{ false}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·logic2.4.1</span><span class="ph understand">understand</span>Why does an induction along a word with no sharp edge reach a false conclusion, and what must be done to the word before induction can be used?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4logic25">
+  <h2 class="sthead"><span class="stno">4logic25</span>The Least Number Nobody Can Name Briefly</h2>
+  <p data-pid="6149c7">Evita and Jean play a game: name a number in a phrase of English with fewer than sixty letters. There are only finitely many such phrases (4k9), so only finitely many numbers can be named that way, and some number cannot. Take the least of those.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a least member that names itself">
+\text{phrases under sixty letters: finitely many} @@ counting strings (4k9)
+\text{so some number is not named} @@ 
+\text{take the least: least-member (4h15)} @@ ?
+\text{“the least number not nameable} @@ 
+\text{in under sixty letters”} @@ 44 letters
+\htmlClass{new}{\text{named in under sixty after all}} @@ a clash
+  </pre>
+  <p data-pid="6a936e">Least-member is proved for a settled set: one with a yes or no at each number (4h15). “Nameable in under sixty letters” has no fixed yes or no. Whether a phrase names a number depends on what its words mean, and this phrase leans on the very word it is sifting by. The set is not one the search can run on.</p>
+  <p data-pid="04c986">Settled-first technique: <b>before citing least-member, make sure the set is picked out by a condition with a definite answer at each number; a condition that is vague, or that speaks of naming or of itself, is not yet one.</b> The same flaw runs through the joke that every number is interesting, since the least dull one would be interesting for being that: “interesting” has no definite answer. Rung 38 takes naming apart.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·logic2.5.1</span><span class="ph understand">understand</span>What does the least-member technique need of a set before it may be cited, and why does a set picked out by what can be named fail that need?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4logic26">
+  <h2 class="sthead"><span class="stno">4logic26</span>Moves to Watch Out For</h2>
+  <p data-pid="400d50">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{all can see mud, so the clue adds nothing}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the clue makes the fact known all the way up; without it nobody ever steps forward (4logic21)
+\text{seven primes in a row, so all are prime}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; many rules agree on small cases; only a proved step carries a pattern on (4logic22)
+\text{the pieces fit, so the areas match}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; doubled areas of 64 and 65 show the outline was never a triangle (4logic23)
+\text{the step works from two on, so done}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the step must hold from the base on, the first case included (4logic23)
+\text{nobody can name the grain, so no heaps}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; either the step fails at an unnamed grain or “heap” is no condition; heaps are not refuted (4logic24)
+\text{least-member, on “nameable”}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the set is not settled, so least-member does not apply to it (4logic25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·logic2.6.1</span><span class="ph understand">understand</span>Which move above runs an induction along a word with no sharp edge, and what must be fixed before such an induction can run?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·logic2.7.1</span><span class="tagq">do</span>Write out the induction for the muddy children in full, base and step, including the part that says nobody steps forward sooner, and say at which bell a clean child learns that she is clean.</div>
+  <div class="chq"><span class="chid">4·logic2.7.2</span><span class="tagq">make</span>Make a pattern of whole numbers that holds for the first several cases you check and then fails, and show the first case where it fails.</div>
+  <div class="chq"><span class="chid">4·logic2.7.3</span><span class="tagq">converse</span>The missing square shows that pieces which seem to fill one outline may not. Decide whether the same pieces, laid without gaps or overlaps in two outlines, must always fill the same number of squares, and say what doubled areas show.</div>
+  <div class="chq"><span class="chid">4·logic2.7.4</span><span class="tagq">edge</span>A vague word is made sharp by a stated line. Say what happens to the heap argument when the line is put at the very first case, so that the base itself fails.</div>
+  <div class="chq"><span class="chid">4·logic2.7.5</span><span class="tagq">open</span>There is still no agreement on what vague words mean. Say which way out of the heap you find more convincing, a sharp line nobody can find or a word that is neither true nor false at some sizes, and what could settle the matter.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04logic.html">← 4·logic · how do you solve a puzzle by crossing out cases?</a><a href="r04logic3.html">4·logic3 · how do you make sure nothing is left out? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0da87a">Puzzles like the muddy children are <b>induction puzzles</b>; the best known are the <b>muddy children puzzle</b> and the <b>blue-eyed islanders</b>. A fact known all the way up is <b>common knowledge</b>, and a fact that everyone merely knows is <b>mutual knowledge</b>. A pattern that holds for small numbers and then fails is an instance of the <b>strong law of small numbers</b>, and the pieces of a circle are <b>Moser’s circle problem</b>. Randy’s triangle is the <b>missing square puzzle</b>, one of the <b>dissection fallacies</b>, along with <b>Hooper’s paradox</b>; crossing out digits of a fraction is <b>anomalous cancellation</b>. The heap is the <b>sorites paradox</b>, and the least number not nameable briefly is the <b>Berry paradox</b>. The interesting numbers are the <b>interesting number paradox</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9ccf1e">John Edensor Littlewood told a version of the muddy children, with ladies in a railway carriage whose faces are smudged, in <i>A Mathematician’s Miscellany</i> (1953). David Lewis named common knowledge in <i>Convention</i> (1969), and Robert Aumann gave it a mathematical form in 1976. Richard Guy named the strong law of small numbers in the <i>American Mathematical Monthly</i> in 1988. Paul Curry, an amateur magician, made the missing square dissection in 1953; William Hooper printed his paradox in <i>Rational Recreations</i> (1774). The heap goes back to Eubulides of Miletus in the fourth century before the common era. G. G. Berry, a librarian at the Bodleian Library in Oxford, suggested his paradox to Bertrand Russell, who printed it in 1906.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

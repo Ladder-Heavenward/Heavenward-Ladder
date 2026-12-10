@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·crypt2 · Can a Message Hide Behind Ordinary Words?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04comp7.html">← 4·comp7 can a number catch its own mistakes?</a><a href="r04cvl.html">next: 4·cvl how do you carry a height across a site? →</a></p>
+  <div class="tags"><span class="tag crypt">4·crypt2 · cryptography</span></div>
+  <h1>Can a Message Hide Behind Ordinary Words?</h1>
+  <p data-pid="f43f86">Can a message hide behind ordinary words? 4crypt hid letters by shifting each one along the alphabet. This page works one level up, with whole words. A codebook swaps each word for a number, a shared book points at words by where they sit, a spoken code gives a letter several words, and a postcard can carry a message in letters chosen by place, through holes in a card, or in two kinds of type. The counting comes from rung 4: numerals of 4i, remainders of 4j7, choosing of 4k and bits of 4i14.</p>
+  <p class="gesture" data-pid="b49df6">Ask what the two sides share before any message is sent: a book of words and numbers, a printed book, a list of code words, a card with holes, a rule of place. Then ask what a stranger can count without it: repeated numbers, tallies of words, the letters at each place. Every method on this page is a trade between what is shared and what is left to count.</p>
+</header>
+
+<section class="class step" data-step="4crypt21">
+  <h2 class="sthead"><span class="stno">4crypt21</span>A Book of Words and Numbers</h2>
+  <p data-pid="d10d91">An office sends the same few hundred words again and again: “arrive”, “bread”, “tomorrow”, “north”. Its clerks keep a codebook, a list of words with a four-digit number beside each, and send the numbers. A shift like 4crypt’s changes letters; a codebook never looks at letters at all.</p>
+  <p data-pid="368b87">From here on, a <i>code group</i> is the number a codebook gives a word. In the simplest book the words are in alphabetical order and the groups count up beside them, so one book does both jobs: find the word to send, find the group to read.</p>
+  <pre class="lines" data-k="ember" data-label="this page: an alphabetical book">
+\text{arrive} \to 1120 @@ 
+\text{bread} \to 1250 @@ 
+\text{bridge} \to 1260 @@ 
+\htmlClass{new}{1250 \lt 1255 \lt 1260} @@ so 1255 lies between bread and bridge
+  </pre>
+  <p data-pid="15a73e">That order is a gift to a stranger. Once one group is known, every group near it is a word near it in the alphabet, read off by 4h6’s any-two-compare. The cure is two books: one sorted by word for sending, one sorted by group for reading, with the groups handed out in a scrambled order.</p>
+  <p data-pid="9fc4b5">Two-book technique: <b>a code that hands out its groups in scrambled order hides the alphabet’s order from a stranger, at the price of a second book sorted by group for reading.</b> A book of n words can be scrambled in n! ways, by 4k11’s arrangements.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·crypt2.1.1</span><span class="ph understand">understand</span>Why does a codebook whose groups count up with the alphabet help a stranger, and what does a code with scrambled groups need in exchange?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4crypt22">
+  <h2 class="sthead"><span class="stno">4crypt22</span>A Code for Words, a Cipher for the Rest</h2>
+  <p data-pid="4ff1d4">A codebook cannot hold every name. A court’s secretaries kept a table that mixed the two methods: whole groups for the names and words they wrote most often, and a cipher alphabet, several groups for each letter, to spell anything else. The best of these tables gave groups to syllables as well, so a long name went out as a few groups.</p>
+  <p data-pid="ac6413">From here on, a <i>mixed table</i> is a codebook with a cipher alphabet inside it. Its groups for common words save length and hide the words; its alphabet keeps every message sendable.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>what is sent</th><th>how</th><th>groups used</th></tr>
+    <tr><th>a common word</th><td>its own group</td><td>1</td></tr>
+    <tr><th>a common syllable</th><td>its own group</td><td>1</td></tr>
+    <tr><th>a rare name</th><td>spelled, letter by letter</td><td>one per letter</td></tr>
+  </table></div>
+  <p data-pid="784c84">Mixed-table technique: <b>give whole groups to what is sent often and spell the rest, so a message is short and the spelled part is rare.</b> The weak place is the spelled part: a stranger who counts groups finds the alphabet’s groups turning up in the patterns of letters, so the best tables gave each common letter more than one group, an idea step 6 comes back to.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·crypt2.2.1</span><span class="ph understand">understand</span>What does a table that mixes a codebook with a cipher alphabet gain over either one alone, and where is it weakest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4crypt23">
+  <h2 class="sthead"><span class="stno">4crypt23</span>A Book Both Sides Already Own</h2>
+  <p data-pid="7cef69">Sarah and Jean each own the same printing of the same novel. Sarah wants to send “bring the map”. She finds each word in the book and sends where it sits: page, line, and place in the line. Jean opens the book at those places and reads the words.</p>
+  <pre class="lines" data-k="ember" data-label="this page: page, line, word">
+\text{bring} \to 112\,.\,7\,.\,3 @@ 
+\text{the} \to 9\,.\,1\,.\,4 @@ 
+\htmlClass{new}{\text{map} \to 203\,.\,15\,.\,6} @@ three numerals name one word (4i8)
+  </pre>
+  <p data-pid="5b08ad">Shared-book technique: <b>a printed book both sides own is a codebook nobody had to write: a word is sent as the place where it stands, and the book is the key.</b> A different printing moves every place, so the book must match to the page.</p>
+  <p data-pid="0e3b3e">A word that is sent twice should be sent from two different places, since one place sent twice tells a stranger the word repeats. A word missing from the book is spelled from first letters: the place of any word starting with m stands for m.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·crypt2.3.1</span><span class="ph understand">understand</span>Why does a shared printed book work as a key, and what should a sender do with a word that turns up twice in a message?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4crypt24">
+  <h2 class="sthead"><span class="stno">4crypt24</span>A Number Added on Top</h2>
+  <p data-pid="e814d2">A navy’s codebook of five-digit groups was used for years, and its groups would soon have been learned. So every group was hidden again before it was sent: a clerk took the next five digits from a long book of random digits and added them on, digit by digit, keeping only the last digit of each sum.</p>
+  <p data-pid="0c8049">From here on, the <i>no-carry sum</i> of two groups adds each pair of digits and keeps the remainder by ten (4j7), with nothing carried to the next place; it is 4crypt’s starting again past Z, with ten in place of twenty-six. The added digits are the <i>additive</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the word’s group, plus the additive">
+4+7,\ 1+0,\ 5+3,\ 2+9,\ 6+4 @@ digit by digit
+11,\ 1,\ 8,\ 11,\ 10 @@ the sums
+\htmlClass{new}{41526 \oplus 70394 = 11810} @@ keep the last digit of each
+  </pre>
+  <p data-pid="d71de6">To read, the receiver takes the same additive away, digit by digit: where the sent digit is the smaller, take away from it with ten added first (4f10). Additive technique: <b>a group hidden by a no-carry sum with a shared run of digits is read back by taking the same digits away place by place, so the codebook stays the same while the groups sent change every time.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: taking the additive away">
+1-7 \to 11-7 = 4 @@ ten added first
+1-0 = 1,\quad 8-3 = 5 @@ 
+1-9 \to 11-9 = 2,\quad 0-4 \to 6 @@ 
+\htmlClass{new}{11810 \ominus 70394 = 41526} @@ the group comes back
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·crypt2.4.1</span><span class="ph understand">understand</span>How is a code group hidden by a no-carry sum with a run of digits, and how does the receiver get it back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4crypt25">
+  <h2 class="sthead"><span class="stno">4crypt25</span>Two Messages on One Stretch of Additive</h2>
+  <p data-pid="1cc47f">Clerks under pressure started two messages at the same place in the additive book. A codebreaker who lines the two up, group under group, has two groups hidden by the same digits. From here on, two messages are <i>stacked</i> when they used the same stretch of additive.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two words, one additive">
+41526 \oplus 70394 = 11810 @@ first message
+30117 \oplus 70394 = 00401 @@ second message
+11810 \ominus 00401 = 11419 @@ take one from the other
+\htmlClass{new}{41526 \ominus 30117 = 11419} @@ the additive is gone
+  </pre>
+  <p data-pid="0108f7">Stacking technique: <b>taking one stacked group from the other, place by place without carrying, removes the additive and leaves the difference of the two code groups.</b> Adding a digit and taking the same digit away leaves nothing behind, at every place.</p>
+  <p data-pid="48b5d1">Now one good guess opens both. If the codebreaker guesses the first word’s group, the difference gives the second, and the first group taken from the sent one gives the additive itself, which then reads every other message on that stretch. This navy’s groups were all multiples of three, a check against slips, and the codebreakers used it against them: a guessed additive that left a group not divisible by three (4j7) was wrong.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·crypt2.5.1</span><span class="ph understand">understand</span>What does taking one stacked group from another, place by place, remove, and how does one right guess then open every message on that stretch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4crypt26">
+  <h2 class="sthead"><span class="stno">4crypt26</span>Several Words for One Letter</h2>
+  <p data-pid="543fb9">Radio operators who spoke Navajo built a code on their language. A letter was sent as a Navajo word for a thing whose English name starts with it: for a, the word for “ant”. Common letters had two or three such words, and the words their work used most had a code word of their own, so they were never spelled at all. Few outsiders spoke the language, and the code sat on top of it.</p>
+  <p data-pid="56c1ed">Why more than one word for a letter? A stranger who tallies the words sent finds that the most common word is the most common letter. Evita sends a message with 12 e’s, 9 t’s and 3 z’s. With one word per letter, the tallies are 12, 9 and 3, and e stands out. Give e three words and t three words, used in turn, and z one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: tallies of the code words">
+12 = 3 \cdot 4 @@ each word for e: 4
+9 = 3 \cdot 3 @@ each word for t: 3
+\htmlClass{new}{4,\ 4,\ 4,\ 3,\ 3,\ 3,\ 3} @@ nothing stands out
+  </pre>
+  <p data-pid="c274e2">From here on, a <i>spare word</i> is a second or third code word for the same letter. Spare-word technique: <b>give each letter a number of code words in step with how often it is used, and use them in turn, so every code word is tallied about as often as every other and the tallies no longer point at letters.</b> The split is exact when the tally divides by the number of words; otherwise the remainder (4j7) leaves some words one ahead.</p>
+  <p data-pid="76d3c5">Two layers work together: whole-word substitutes take the common words out, and spare words flatten what is left. A stranger must first know the language, then the list.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·crypt2.6.1</span><span class="ph understand">understand</span>Why does giving a common letter several code words, used in turn, defeat a stranger who tallies the words, and when is the flattening exact?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4crypt27">
+  <h2 class="sthead"><span class="stno">4crypt27</span>Letters Chosen by Place</h2>
+  <p data-pid="1b988a">Terry sends a postcard from the coast: “Busy ride in nice green countryside; all kids eager.” Claire reads only the first letter of each word: b, r, i, n, g, c, a, k, e. Bring cake.</p>
+  <p data-pid="7ec9d5">From here on, a <i>place rule</i> says which letter of each word, or each line, carries the message: the first of each word, the second, the last, or the first of each line, as in a poem whose line starts spell a name.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first letter of each word">
+\text{Busy ride in nice green} @@ b, r, i, n, g
+\text{countryside; all kids eager} @@ c, a, k, e
+\htmlClass{new}{\text{BRING CAKE}} @@ 
+  </pre>
+  <p data-pid="7dac59">Place-rule technique: <b>hide a message in the letters an agreed place rule picks out of an innocent text; the text must read naturally, and the secret is only that anyone is looking.</b> A suspicious reader tries the few place rules there are, one by one, as 4crypt5 found that a few keys are soon all tried, so a place rule hides from the careless and not from the careful.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·crypt2.7.1</span><span class="ph understand">understand</span>What does a place rule hide a message in, and why does it protect a message only from a reader who is not looking?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4crypt28">
+  <h2 class="sthead"><span class="stno">4crypt28</span>A Card With Holes</h2>
+  <p data-pid="c620bf">Joy and Mike each keep a card the size of a letter page, with the same holes cut in it. Joy lays her card on the paper and writes the secret words through the holes. Then she lifts the card and writes an ordinary letter around them, so the secret words sit in the flow of the sentences. Mike lays his card on the letter and reads what shows.</p>
+  <p data-pid="042891">From here on, a <i>hole card</i> is a card with holes cut in agreed places of a grid of writing places. The card is the key: without it, every word of the letter could be part of the message.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how many cards">
+\text{grid } 4 \times 5 = 20 \text{ places} @@ 
+\text{holes: } 5 @@ 
+\htmlClass{new}{\tbinom{20}{5} = 15504 \text{ cards}} @@ choosing counts parts (4k13)
+  </pre>
+  <p data-pid="d7622c">Hole-card technique: <b>cut holes in a card shared by both sides, write the secret through them, and fill the rest with innocent text; the number of possible cards is the number of ways to choose the holes from the places.</b> The count is large where a place rule’s was small, but the hard work is the filling: the letter must read as if the secret words were chosen for it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·crypt2.8.1</span><span class="ph understand">understand</span>What is the key of a card with holes, and how is the number of possible cards counted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4crypt29">
+  <h2 class="sthead"><span class="stno">4crypt29</span>Two Typefaces Spell Five Bits</h2>
+  <p data-pid="48e075">A printer can set a page in two typefaces that differ only slightly, one plain and one a little bolder. Read plain as 0 and bold as 1, and every five letters of the page spell five bits. Five bits make 2⁵ = 32 numerals (4k9), enough for 26 letters, which four bits, with 2⁴ = 16, are not.</p>
+  <p data-pid="dbadd7">Number the letters from a = 0, as 4crypt did, and write each number in five bits (4i14). To hide “hi”, Randy takes ten letters of a sentence about Serena and sets each one plain or bold.</p>
+  <pre class="lines" data-k="ember" data-label="this page: hiding “hi” in ten letters">
+h = 7 = 00111_2 @@ plain, plain, bold, bold, bold
+i = 8 = 01000_2 @@ plain, bold, plain, plain, plain
+\htmlClass{new}{\text{Se}\textbf{ren}\text{a}\textbf{s}\text{leeps}} @@ the last two letters are spare
+  </pre>
+  <p data-pid="fcfdef">From here on, a <i>two-face text</i> is a text whose letters each carry one bit by the typeface they are set in. Two-face technique: <b>any text of five times as many letters as the secret can carry it, one bit per letter, five bits per secret letter; what the words say does not matter, only how each letter is set.</b></p>
+  <p data-pid="77cb28">So the cover text can be anything at all, unlike a place rule’s, but it must be five times longer than the secret, and a reader who notices two typefaces has the bits at once.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·crypt2.9.1</span><span class="ph understand">understand</span>How does a text set in two typefaces carry a message, and why must the cover text be several times longer than the secret?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4crypt210">
+  <h2 class="sthead"><span class="stno">4crypt210</span>Moves to Watch Out For</h2>
+  <p data-pid="549966">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one book is enough for a scrambled code}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; scrambled groups are not in order, so reading needs a second book sorted by group (4crypt21)
+\text{the same place for every “the”}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a place sent twice tells a stranger the word repeats; send each from a new place (4crypt23)
+\text{stacked, so the additive must be guessed first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; taking one stacked group from the other removes the additive before any guess (4crypt25)
+\text{one code word for every letter}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the tallies of the words are the tallies of the letters, and the common letters stand out (4crypt26)
+\text{nobody will try the first letters}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the place rules are few, and a careful reader tries them all (4crypt27)
+\text{four bits per letter in two faces}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; four bits make sixteen numerals, fewer than the letters; five are needed (4crypt29)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·crypt2.10.1</span><span class="ph understand">understand</span>Which move above leaves each letter a single code word, and what do a stranger’s tallies show instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·crypt2.11.1</span><span class="tagq">do</span>Hide a short word in a sentence of your own by setting its letters in two typefaces, and count how many cover letters it uses and how many are spare.</div>
+  <div class="chq"><span class="chid">4·crypt2.11.2</span><span class="tagq">make</span>Make a two-book code of a dozen words, with the sending book and the reading book, and say how many ways the groups could have been handed out.</div>
+  <div class="chq"><span class="chid">4·crypt2.11.3</span><span class="tagq">converse</span>Taking one stacked group from another gives the difference of two code groups. Decide whether the difference and one of the groups always give the other, and show how, or find where it fails.</div>
+  <div class="chq"><span class="chid">4·crypt2.11.4</span><span class="tagq">edge</span>Say what a no-carry additive does to a group when every digit of the additive is zero, and what a shared-book code does when the two sides own different printings.</div>
+  <div class="chq"><span class="chid">4·crypt2.11.5</span><span class="tagq">open</span>Say whether a searcher can ever show that a given text hides no message at all, and what kinds of hiding a search by place rules, typefaces and holes would still miss.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04comp7.html">← 4·comp7 · can a number catch its own mistakes?</a><a href="r04cvl.html">4·cvl · how do you carry a height across a site? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="58aff2">A codebook is a <b>code</b>, as against a <b>cipher</b>, which works on letters; a book with groups in alphabetical order is a <b>one-part code</b>, and one with scrambled groups and a second book is a <b>two-part code</b>. A mixed table is a <b>nomenclator</b>; the syllable table of the French court is the <b>Great Cipher</b>. A code from a shared printed book is a <b>book cipher</b> or <b>book code</b>. Hiding groups again with added digits is <b>superencipherment</b>, the digits are an <b>additive</b>, the no-carry sum is <b>non-carrying</b> or <b>false addition</b>, stacked messages are <b>in depth</b>, and taking one from another is <b>differencing</b>; the navy code was <b>JN-25</b>. The spoken code is the work of the <b>code talkers</b>, and spare words are <b>homophones</b>. Hiding the fact of a message is <b>steganography</b>; a place rule gives a <b>null cipher</b>, or an <b>acrostic</b> when it reads the first letters of lines; a hole card is a <b>Cardan grille</b>; and a two-face text is <b>Bacon’s cipher</b>, or the <b>biliteral cipher</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f460f1">Antoine and Bonaventure Rossignol built the Great Cipher for Louis XIV in the seventeenth century, with groups for syllables, and it went unread until Étienne Bazeries broke it in the 1890s; Antoine Rossignol is credited with the two-part code. Benedict Arnold and John André used a book code built on a legal handbook in 1779 and 1780, and the Beale pamphlet of 1885 used the Declaration of Independence as its book. JN-25, with five-digit groups that were all multiples of three and an additive book, was used by the Japanese navy from 1939 and read by American and British codebreakers by differencing. Choctaw speakers sent coded messages by telephone in 1918, and Navajo code talkers served from 1942, after a proposal by Philip Johnston; spare words for common letters were added to their alphabet in a revision of 1943. Girolamo Cardano described the grille in 1550, and Francis Bacon devised his two-letter cipher around 1605 and published it in 1623, with an alphabet of 24 letters. Johannes Trithemius gave steganography its name in a book written around 1499.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

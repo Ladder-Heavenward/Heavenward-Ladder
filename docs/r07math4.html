@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7·math4 · Who Wins When Everyone Thinks Ahead?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r07math3.html">← 7·math3 who really wins at the dice and card table?</a><a href="r07phys3.html">next: 7·phys3 how do you pile up charge by hand? →</a></p>
+  <div class="tags"><span class="tag math">7·math4 · mathematics</span></div>
+  <h1>Who Wins When Everyone Thinks Ahead?</h1>
+  <p data-pid="0f2c52">Who wins when everyone thinks ahead? A crew splitting too few coins, two players each guessing the number on their own forehead, two players filling a big grid with noughts and crosses, two players biting a bar of chocolate: in each, every player reasons perfectly and knows the others do. Playing it out can take longer than anyone has. There are two ways round that. Work back from the last move, as 5econ7 did with five pirates, or show that a winning plan for the second player could be borrowed by the first, as 4math9 did for one bar, so that the second player has none. This page works back through a crew whose coins run short, crosses out cases after each “I do not know”, finds what borrowing the second player’s plan gives when draws are possible, and solves the bar of two rows by induction.</p>
+  <p class="gesture" data-pid="640153">Ask what happens at the last move, then the one before, and keep going back; each player compares what is offered with what the smaller case would give. For a game in turns, ask two questions: can it end in a draw, and can an extra move ever hurt the player who makes it? If no draw and no hurt, the second player cannot have a winning plan, so the first one has one, named or not.</p>
+</header>
+
+<section class="class step" data-step="7math41">
+  <h2 class="sthead"><span class="stno">7math41</span>Pirates When the Coins Run Short</h2>
+  <p data-pid="d8ebbf">A crew shares one gold coin by 5econ71’s rules: the most senior proposes a split, all vote, and if at least half vote yes, her own vote counted, it passes; if not, she leaves the crew with nothing and the next most senior proposes. Each pirate wants first to stay in the crew, then the coin, and, with those equal, would rather vote no. Number the pirates from the most junior, so that in a crew of n, pirate n proposes.</p>
+  <p data-pid="21b410">Work up from the smallest crew. In a crew of one or two, the proposer’s own vote is enough and she keeps the coin. In a crew of three she needs one more vote and buys it with the coin from pirate 1, who would get nothing in a crew of two. In a crew of four she gives the coin to one of the two who get nothing in a crew of three. In a crew of five she needs two votes besides her own and has only one coin: she leaves.</p>
+  <p data-pid="bac339">Now the turn. In a crew of six, pirate 5 knows that if this split fails she proposes next and leaves. Staying in the crew comes first, so she votes yes for nothing. With her vote and one coin, pirate 6 has the three she needs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: votes needed and votes had, one coin">
+7: \text{ needs } 4, \text{ has } 1 + 1 @@ nobody is in danger; she leaves
+8: \text{ needs } 4, \text{ has } 1 + 1 + 1 @@ pirate 7; she leaves
+9: \text{ needs } 5, \text{ has } 1 + 2 + 1 @@ pirates 8, 7; she leaves
+\htmlClass{new}{10: \text{ needs } 5, \text{ has } 1 + 3 + 1} @@ pirates 9, 8, 7: she stays
+  </pre>
+  <p data-pid="501581">Doomed-vote technique: <b>a voter who would leave if the offer fails votes yes for nothing, so after a crew that survives comes a run of crews whose proposers leave, each adding one free vote, until the free votes and the coins together reach half; that crew survives, and the run starts again, twice as long.</b> With one coin the crews that survive past four are 6, 10, 18, 34: 2 plus a power of two (4g). With c coins the same working back gives 2c plus a power of two.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math4.1.1</span><span class="ph understand">understand</span>Why does a voter who would leave the crew if an offer fails vote for an offer that gives her nothing, and how does that make the surviving crews spread out further and further?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math42">
+  <h2 class="sthead"><span class="stno">7math42</span>Two Numbers One Apart</h2>
+  <p data-pid="9a506f">Jean sticks a card on Terry’s forehead and one on Mike’s, each with a whole number at least 1, and tells them both, aloud, that the two numbers are one apart. Each sees the other’s card, not his own. Jean asks Terry, then Mike, then Terry again, and so on: “Do you know your number?” Terry has 4 and Mike has 3. Terry says no, Mike says no, and then Terry says yes.</p>
+  <p data-pid="06661a">Each player’s own number is the one he sees plus one or less one. A player who sees 1 knows his own is 2. So Terry’s first no tells Mike that Mike’s number is not 1. A player who then sees 2 has 1 or 3, and 1 is crossed out, so he would know. So Mike’s no tells Terry that Terry’s number is neither 1 nor 2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what each answer crosses out">
+\text{answer 1, Terry: no} @@ so Terry does not see 1
+\text{so Mike’s number} \ne 1 @@ 
+\text{answer 2, Mike: no} @@ so Mike sees neither 1 nor 2
+\text{so Terry’s number} \ne 1, 2 @@ 
+\htmlClass{new}{\text{Terry sees 3: 2 or 4, so 4}} @@ answer 3: yes
+  </pre>
+  <p data-pid="7d93cd">Not-knowing technique: <b>when players answer in turn whether they know, and all hear every answer, each “no” crosses out every case in which that player would have known; work out by induction on the answers what has been crossed out so far, and a player knows as soon as only one case he cannot tell apart is left.</b> Here, by induction on k, after k answers of no the player about to answer has a number above k, so he knows exactly when the number he sees is at most k + 1. Nobody learns anything about the cards; each learns what the other could not see.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math4.2.1</span><span class="ph understand">understand</span>How does each public answer of “I do not know” cross out cases, and how does induction on the answers tell when a player first knows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math43">
+  <h2 class="sthead"><span class="stno">7math43</span>Borrowing a Plan When Draws Are Possible</h2>
+  <p data-pid="011fd2">Randy and Claire play noughts and crosses on a grid of 15 by 15, and five in a row wins. Randy draws crosses and goes first. Suppose Claire had a plan that always wins. Randy puts down a cross anywhere, then follows her plan with his crosses as if he were second, ignoring the extra cross; if the plan names the cell his extra cross already holds, he plays anywhere else. An extra cross never stops a line of his from counting and may block one of hers, so the plan would win for him too. Both cannot win: she has no such plan, a refutation in 7f1’s sense.</p>
+  <p data-pid="8b9e13">That is 4math9’s borrowed-plan argument, which 7logic34 ran on the board of hexagons. There a full board always has a winner, so “the second player has no winning plan” gave “the first player has one”. Noughts and crosses can be drawn, so here it does not. With 4math5’s three labels, the start is won for the first player or drawn, never lost, and the argument names no first move either way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the borrowing gives, with and without draws">
+\text{second has a winning plan} \Rightarrow \bot @@ borrowed, one move ahead
+\text{no draws: first player wins} @@ the hexagon board (7logic34)
+\text{draws: first player never loses} @@ noughts and crosses
+\htmlClass{new}{\text{won or drawn: a search decides}} @@ the borrowing cannot (7c3)
+  </pre>
+  <p data-pid="c16c89">No-loss technique: <b>in a game in turns with finitely many ways to go, where an extra move never hurts the player who has it, the second player has no winning plan; if draws are possible this means only that the first player can always force a draw or better, and which of the two takes another argument.</b> Every game of putting marks on a grid to fill a set of cells in a line is of this kind, whatever the grid and the line. On the grid of 3 by 3 the start is drawn; on 15 by 15 with five in a row, a computer search has shown it is won for the first player.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math4.3.1</span><span class="ph understand">understand</span>When a game can be drawn, what does borrowing the second player’s plan prove about the first player, and what does it leave unsettled?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math44">
+  <h2 class="sthead"><span class="stno">7math44</span>Chomp on Two Rows, Solved by Induction</h2>
+  <p data-pid="d17b84">Sarah and Mike play 4math9’s game on a bar of two rows of chocolate, each row 6 squares long, the top left square burnt. A bite takes a square and every square below it and to its right; whoever must take the burnt square loses. 4math9 named Sarah’s plan: bite the bottom right square, then keep the top row one square longer than the bottom row. Here is why it works.</p>
+  <p data-pid="507c92">Write a bar as (a, b): a squares left in the top row, b in the bottom, b at most a. From here on, a <i>step shape</i> is a bar with a = b + 1. The step shape (1, 0) is the burnt square alone, and the player to move must take it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: every bite from a step shape, and the answer">
+(k + 1, k) \to (k + 1, j), \ j \lt k @@ a bite in the bottom row
+\quad \text{answer: bite the top at } j + 2 \to (j + 1, j) @@ a step shape again
+(k + 1, k) \to (j, j), \ j \le k @@ a bite in the top row
+\quad \text{answer: bite the bottom right} \to (j, j - 1) @@ a step shape again
+\htmlClass{new}{\text{the step shapes are lost positions}} @@ induction on k (4c)
+  </pre>
+  <p data-pid="b053f0">Step-shape technique: <b>in Chomp on two rows, a bar whose top row is one longer than its bottom row is a lost position for the player to move: every bite breaks the shape and the other player can always restore it, until the burnt square is all that is left; so from a full bar the winning first bite is the bottom right square.</b> On a square bar the first player bites the square diagonally next to the burnt one, leaving two equal arms, and copies every bite on one arm with the same bite on the other.</p>
+  <p data-pid="f02bad">For bars of three rows or more, the borrowed-plan argument still says the first player wins, but no rule is known that names the winning bite for every bar; computers find it bar by bar.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math4.4.1</span><span class="ph understand">understand</span>Why is a bar of two rows with the top row one longer than the bottom a lost position for the player to move, and how does the player who leaves it keep it that way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7math45">
+  <h2 class="sthead"><span class="stno">7math45</span>Moves to Watch Out For</h2>
+  <p data-pid="d14a0b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{she gets nothing, so she votes no}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a pirate who would leave if the offer fails votes yes for nothing (7math41)
+\text{“no” tells the other player nothing}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each “no” crosses out every case in which that player would have known (7math42)
+\text{the borrowing names the winning move}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it proves no plan for the second player exists and names no first move (7math43)
+\text{borrowing, so the first player wins}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; where draws are possible it gives only that the first player never loses (7math43)
+\text{two rows: bite the top right}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; that leaves two equal rows; the other player bites the bottom right and leaves a step shape (7math44)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·math4.5.1</span><span class="ph understand">understand</span>Which move above draws a win for the first player from a game that can be drawn, and what does the borrowed plan prove there instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">7·math4.6.1</span><span class="tagq">do</span>Work back through a crew splitting a small number of coins of your choice, under the rules of this page, until you reach a crew whose proposer leaves, and check where the next surviving crew falls.</div>
+  <div class="chq"><span class="chid">7·math4.6.2</span><span class="tagq">make</span>Make up a game in turns in which an extra move can hurt the player who has it, and show that the second player has a winning plan there, so the borrowing argument fails.</div>
+  <div class="chq"><span class="chid">7·math4.6.3</span><span class="tagq">converse</span>The borrowing argument needs an extra move never to hurt. Decide whether every game with no draws and finitely many ways to go, in which the first player wins, has that property, and give a game that shows it or a reason.</div>
+  <div class="chq"><span class="chid">7·math4.6.4</span><span class="tagq">edge</span>Say what the not-knowing argument gives when the numbers on the cards may also be zero, and when the players are told that the numbers differ by some larger fixed amount.</div>
+  <div class="chq"><span class="chid">7·math4.6.5</span><span class="tagq">open</span>No rule is known that names a winning first bite in Chomp for every bar of three rows. Say what you would look for in small bars first, and why the borrowing argument gives no help in finding it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r07math3.html">← 7·math3 · who really wins at the dice and card table?</a><a href="r07phys3.html">7·phys3 · how do you pile up charge by hand? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="386438">Working back from the last move is <b>backward induction</b>, and the coin crew is the <b>pirate game</b>; the free votes of pirates who would otherwise leave are the reason the surviving crews fall at <b>2c + 2ᵏ</b>. Puzzles where each answer of “I do not know” crosses out cases are <b>induction puzzles</b>, and the two foreheads are the <b>consecutive numbers puzzle</b>; others of the kind are the <b>muddy children puzzle</b>, the <b>blue-eyed islanders</b>, <b>Cheryl’s Birthday</b> and the <b>sum and product puzzle</b>, all resting on <b>common knowledge</b>. Borrowing the second player’s plan is the <b>strategy-stealing argument</b>, used for <b>Hex</b>, <b>Chomp</b> and every grid game of marks in a line. Noughts and crosses on a large grid with a fixed line length is an <b>m,n,k-game</b>, five in a row is <b>gomoku</b>, and these games are studied as <b>positional games</b>. The bar game is <b>Chomp</b>, and the step shapes are its <b>P-positions</b> on two rows.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1b9d2e">Ian Stewart worked out the pirate game with more pirates than coins in <i>Scientific American</i> in 1999, finding the surviving crews at 2c plus a power of two. John Edensor Littlewood gave the two foreheads with numbers in <i>A Mathematician’s Miscellany</i> in 1953. Fred Schuh described the game as one of divisors in 1952. David Gale invented the bar form, which Martin Gardner named Chomp in <i>Scientific American</i> in 1973, and Gale’s own paper followed in 1974. Victor Allis showed by computer search in 1994 that five in a row on a grid of 15 by 15 is won for the first player.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

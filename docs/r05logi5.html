@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·logi5 · How Many Vehicles Does a Line Need?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05logi4.html">← 5·logi4 what does it cost to move it there?</a><a href="r05logi6.html">next: 5·logi6 when does the clock stop counting? →</a></p>
+  <div class="tags"><span class="tag logi">5·logi5 · logistics</span></div>
+  <h1>How Many Vehicles Does a Line Need?</h1>
+  <p data-pid="abb814">How many vehicles does a line need? A bus company promises a bus every few minutes and must decide how many buses to buy and how many drivers to hire. A planner must say whether the line can carry the morning crowd, or whether some buses should turn back before the end. A town cut off by snow must be fed by air, and somebody must say how many planes that takes. A city must decide whether a lane is better given to cars or to shared cars and buses, and what a ban on some number plates really takes off the road. Each answer is a product or a quotient of 5j’s rates. This page finds a fleet from a loop and a timetable, counts the people a line carries past its busiest stop, turns some buses back early, works out tonnes a day by air, compares lanes by the people they move, and finds what a plate ban removes.</p>
+  <p class="gesture" data-pid="807e26">Time one vehicle round its whole loop, rests included, and divide by the minutes between vehicles; round up, since part of a bus cannot run. Multiply vehicles an hour by the load each carries to get people an hour, and count people, never vehicles, when two plans are compared.</p>
+</header>
+
+<section class="class step" data-step="5logi51">
+  <h2 class="sthead"><span class="stno">5logi51</span>Loop Time Over Spacing</h2>
+  <p data-pid="ac8b34">Jean plans a bus line from the station to the hospital. One way takes 26 minutes, the time standing at stops included. At each end the bus rests 4 minutes, so the driver has a break and a late bus can catch up. Her timetable promises a bus every 8 minutes. How many buses must run?</p>
+  <p data-pid="7dc272">From here on, a line’s <i>loop time</i> is the time one vehicle takes to go out and back, every stop and every rest included, and its <i>spacing</i> is the minutes between one vehicle and the next past any stop. In one loop time each bus comes round once, and a bus must pass every spacing, so the buses needed are loop time over spacing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one loop, a bus every 8 minutes">
+26 + 4 + 26 + 4 = 60 \text{ min} @@ out, rest, back, rest
+60 \div 8 = 7.5 @@ loop time over spacing
+60 = 8 \cdot 7 + 4 @@ remainder 4 (4j7)
+\htmlClass{new}{8 \text{ buses}} @@ round up
+  </pre>
+  <p data-pid="53864f">From here on, to <i>round up</i> a quotient is to take 4j7’s quotient, and one more when the remainder is not 0. Seven buses would come round only every 60 ÷ 7 minutes, more than 8, so the timetable fails. Eight buses keep it, and the 4 spare minutes go into longer rests.</p>
+  <p data-pid="8e0f72">Fleet technique: <b>the vehicles a line needs are its loop time divided by its spacing, rounded up; anything that shortens the loop, such as quicker stops or shorter rests, can save a whole vehicle once the quotient falls past a whole number</b>. If riders pay before boarding and each trip spends 4 minutes less at stops, the loop is 52 minutes and seven buses do the work.</p>
+<div class="eqline c6" data-tex="52 = 8 \cdot 6 + 4 \;\Rightarrow\; 7 \text{ buses}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi5.1.1</span><span class="ph understand">understand</span>Why are the vehicles a line needs found by dividing its loop time by its spacing, why is the answer rounded up, and how can shorter stops save a vehicle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi52">
+  <h2 class="sthead"><span class="stno">5logi52</span>People Past the Busiest Stop</h2>
+  <p data-pid="854091">Jean’s buses each hold 40 people seated and 30 standing in comfort. Squeezed in, they hold 100. At the morning peak a count at the busiest stop finds 600 people an hour riding towards the hospital. Is a bus every 8 minutes enough?</p>
+  <p data-pid="cb9d74">From here on, a vehicle’s <i>planned load</i> is the people it carries in comfort, and its <i>packed load</i> is the most that can be squeezed in. A bus every 8 minutes is 60 ÷ 8 buses an hour, and each carries its load past the stop.</p>
+  <pre class="lines" data-k="ember" data-label="this page: people an hour past the busiest stop">
+60 \div 8 = 7.5 \text{ buses an hour} @@ 
+7.5 \cdot 70 = 525 @@ planned load
+7.5 \cdot 100 = 750 @@ packed load
+600 \div 70 \approx 8.6 @@ buses an hour needed
+\htmlClass{new}{9 \text{ an hour: every } 6\tfrac23 \text{ min}} @@ round up
+  </pre>
+  <p data-pid="83eddb">The line could carry 600 an hour only by packing, so Jean plans 9 buses an hour, every 60 ÷ 9 minutes. Footing 1 then gives the fleet: 60 over 6⅔ is 9 buses.</p>
+  <p data-pid="eae451">Capacity technique: <b>the people a line carries in an hour, in one direction, are its vehicles an hour times the load of each; plan with the planned load at the busiest stop in the busiest direction, and keep the packed load as a ceiling for short bursts, not for every day</b>. A count anywhere else underrates the need, since the busiest stretch decides the spacing for the whole line.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi5.2.1</span><span class="ph understand">understand</span>Why is a line’s capacity counted at its busiest stop in its busiest direction, and why is it planned with the comfortable load rather than the squeezed one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi53">
+  <h2 class="sthead"><span class="stno">5logi53</span>Turning Some Buses Back Early</h2>
+  <p data-pid="7860cd">The 600 an hour ride only on the inner part of Jean’s line, near the hospital. On the outer part a count finds 200 an hour. Nine buses an hour all the way out carry mostly air on the outer part. Instead she sends some buses round only the inner part: 11 minutes each way and a 4 minute rest at each end.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two patterns on one line">
+200 \div 70 \approx 2.9 \Rightarrow 3 @@ full-length buses an hour
+60 \div 20 = 3 \text{ buses} @@ every 20 min, loop 60
+9 - 3 = 6 @@ more needed on the inner part
+30 \div 10 = 3 \text{ buses} @@ every 10 min, loop 30
+\htmlClass{new}{3 + 3 = 6 \text{ buses, not } 9} @@ 
+  </pre>
+  <p data-pid="eb46a8">From here on, a <i>short loop</i> is a run that turns back before the end of the line. Each pattern is its own small line, and footing 1 works on each: loop time over spacing, rounded up, then add the fleets. Jean times them so a full-length bus and two short ones pass the inner stops in turn.</p>
+  <p data-pid="5fceb1">Short-loop technique: <b>where the crowd lives on one part of a line, run full-length vehicles at the spacing the quiet part needs and short loops to make up the busy part, and find each pattern’s fleet by footing 1 before adding</b>. It saves vehicles because a short loop comes round faster, so each vehicle passes the busy stops more often.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi5.3.1</span><span class="ph understand">understand</span>When a crowd rides only part of a line, how do short loops save vehicles, and how is the fleet for a mix of full and short runs found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi54">
+  <h2 class="sthead"><span class="stno">5logi54</span>Tonnes a Day by Air</h2>
+  <p data-pid="1d4f03">Snow has closed every road into a valley town for weeks, and the town needs 160 tonnes of food and supplies a day. Mike plans an airlift. Each plane lifts 12 tonnes of fuel and cargo together. A flight takes 1½ hours each way, and loading or unloading takes 1½ hours at each end. The airfields work 18 hours a day.</p>
+  <p data-pid="7cf02d">The town has no fuel to sell, so each plane leaves home with fuel for the whole loop: 2 tonnes out and 2 back. Only what is left of its lift is cargo.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one plane’s day">
+1\tfrac12 \cdot 4 = 6 \text{ h a loop} @@ two flights, two turnarounds
+18 \div 6 = 3 \text{ loops a day} @@ 
+12 - 4 = 8 \text{ t cargo a loop} @@ lift less fuel
+8 \cdot 3 = 24 \text{ t a day} @@ per plane
+\htmlClass{new}{160 \div 24 \approx 6.7 \Rightarrow 7 \text{ planes}} @@ round up
+  </pre>
+  <p data-pid="97ba2a">Now suppose the only open airfield is twice as far. The flights take 3 hours, so a loop takes 9 hours and a plane flies 2 loops a day; the fuel doubles to 8 tonnes, so each loop brings only 4. Each plane now delivers 8 tonnes a day, and the airlift needs 20 planes.</p>
+<div class="eqline c6" data-tex="160 \div (4 \cdot 2) = 20 \text{ planes}"></div>
+  <p data-pid="ad6f1c">Airlift technique: <b>tonnes delivered a day are vehicles times cargo per loop times whole loops a day, where cargo is the lift less the fuel the loop burns; loops a day round down, since part of a loop delivers nothing, and the fleet rounds up</b>. Fuel grows in direct proportion to the route (5j3), so a longer route loses twice: fewer loops, and less cargo in each. Doubling the distance here nearly tripled the fleet.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi5.4.1</span><span class="ph understand">understand</span>Why does a longer supply route cost far more than its extra distance suggests, and which counts in an airlift are rounded down and which up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi55">
+  <h2 class="sthead"><span class="stno">5logi55</span>Counting People, Not Cars</h2>
+  <p data-pid="dbd820">Terry’s city has an avenue with three lanes into town. At the morning peak each lane carries 1,800 cars an hour, with on average 1.2 people in a car. The city proposes to keep one lane for buses and for cars with at least two people in them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: people an hour into town">
+3 \cdot 1800 \cdot 1.2 = 6480 @@ now: three lanes of cars
+900 \cdot 2.5 + 30 \cdot 50 = 3750 @@ shared lane: cars, then buses
+2 \cdot 1800 \cdot 1.1 = 3960 @@ the other two lanes
+\htmlClass{new}{3750 + 3960 = 7710} @@ more people, fewer vehicles
+  </pre>
+  <p data-pid="8fe704">From here on, a lane’s <i>people flow</i> is the vehicles it carries in an hour times the people in each, added over every kind of vehicle in it. The shared lane carries half as many cars as before, yet more people than any lane did.</p>
+  <p data-pid="a96531">People in the two open lanes now wait longer, so the plan must also add up delay: people times minutes lost, against people times minutes saved. If the 3,960 each lose 4 minutes and the 3,750 each save 6, the plan saves time overall.</p>
+  <pre class="lines" data-k="ember" data-label="this page: total delay in person-minutes">
+3960 \cdot 4 = 15840 @@ lost in the open lanes
+\htmlClass{new}{3750 \cdot 6 = 22500} @@ saved in the shared lane
+  </pre>
+  <p data-pid="429e3f">Lane technique: <b>compare lane layouts by people flow, vehicles times people per vehicle added over the lanes, and by total delay, people times minutes lost or saved; a layout that carries fewer vehicles can carry more people</b>. A middle lane that changes direction between morning and evening is judged the same way, by the people it moves each way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi5.5.1</span><span class="ph understand">understand</span>Why are lane layouts compared by the people they move and the person-minutes they cost, and how can a layout with fewer vehicles move more people?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi56">
+  <h2 class="sthead"><span class="stno">5logi56</span>What a Plate Ban Really Removes</h2>
+  <p data-pid="fef8e2">Claire’s city bans cars from the centre on weekdays by the last digit of their number plate: on each weekday, plates ending in two of the ten digits may not drive in the peak hours. The city expects a fifth of the cars to go. A survey of drivers says otherwise.</p>
+  <p data-pid="723830">One in four households whose car is banned that day has a second car with another ending, and drives that instead. Of the rest, one in five simply drives earlier, before the ban starts. Each way round keeps only part of the banned cars off the road, and a percent change is multiplying by a fraction (5h10).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the share of cars really removed">
+\tfrac{2}{10} = 20\% @@ plates banned each day
+20\% \cdot \tfrac34 = 15\% @@ less those with a second car
+\htmlClass{new}{15\% \cdot \tfrac45 = 12\%} @@ less those who drive earlier
+  </pre>
+  <p data-pid="d237c7">Ban technique: <b>the share of trips a ban removes is the share of vehicles banned times, for each way round it, the share of those drivers who do not take it; each way round multiplies the expected effect by a fraction less than 1</b>. Over years the way round can grow: some households buy a second car with a different ending, and the second fraction shrinks.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi5.6.1</span><span class="ph understand">understand</span>Why does a ban on some number plates remove fewer cars than the share of plates it bans, and how are the ways round it combined?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi57">
+  <h2 class="sthead"><span class="stno">5logi57</span>Moves to Watch Out For</h2>
+  <p data-pid="f23aec">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+60 \div 8 = 7.5, \text{ so } 7 \text{ buses}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; seven buses come round only every 60 ÷ 7 minutes; the fleet rounds up (5logi51)
+\text{loop time without the rests}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a bus resting at the end is still one of the fleet; the rests belong in the loop (5logi51)
+\text{plan every day at the packed load}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the line works on paper, but every bus is squeezed and late; plan with the planned load (5logi52)
+\text{count the load at the quiet end}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the busiest stop in the busiest direction decides the spacing (5logi52)
+18 \div 7 \approx 2.6, \text{ so } 3 \text{ loops}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; part of a loop delivers nothing; loops a day round down (5logi54)
+\text{a ban on a fifth removes a fifth}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; second cars and earlier trips each multiply the effect by a fraction less than 1 (5logi56)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi5.7.1</span><span class="ph understand">understand</span>Which move above forgets that part of a vehicle cannot run, and which rounding does each count in a fleet plan need?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·logi5.8.1</span><span class="tagq">do</span>Choose a bus line near you, or make one up with a loop time and a spacing, and find its fleet. Then find how much the stops must speed up to save one vehicle.</div>
+  <div class="chq"><span class="chid">5·logi5.8.2</span><span class="tagq">make</span>Make up a line where the crowd rides only the inner part, and design a mix of full-length runs and short loops that needs fewer vehicles than running every vehicle to the end.</div>
+  <div class="chq"><span class="chid">5·logi5.8.3</span><span class="tagq">converse</span>More vehicles on a lane always means more people moved, when the people in each vehicle stay the same. Decide whether the reverse holds: does more people moved always need more vehicles? Give a reason or an example.</div>
+  <div class="chq"><span class="chid">5·logi5.8.4</span><span class="tagq">edge</span>In an airlift, the route grows longer until the fuel for a loop equals the whole lift. Say what the plane then delivers, what fleet the method asks for, and what that says about how far such a supply route can reach.</div>
+  <div class="chq"><span class="chid">5·logi5.8.5</span><span class="tagq">open</span>A lane given to shared cars can make some drivers start sharing, and a plate ban can make some households buy a second car. Say what you would count, before and after, to tell how much of a change in people flow came from people changing what they do.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05logi4.html">← 5·logi4 · what does it cost to move it there?</a><a href="r05logi6.html">5·logi6 · when does the clock stop counting? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="019e43">The spacing is the <b>headway</b>, the loop time is the <b>cycle time</b> or <b>round trip time</b>, the rest at each end is <b>layover</b> or <b>recovery time</b>, and the time standing at stops is <b>dwell time</b>. Loop time over headway, rounded up, gives the <b>fleet size</b> or <b>peak vehicle requirement</b>. People an hour past a point in one direction are <b>passengers per hour per direction</b>, the planned load is the <b>design load</b> or <b>planning capacity</b>, and the packed load is the <b>crush load</b>. A short loop is a <b>short turn</b> or <b>short working</b>, and paying before boarding is <b>off-board fare collection</b>. Supplying a place by air is an <b>airlift</b> or <b>airbridge</b>, and the cargo a vehicle carries beyond its fuel is its <b>payload</b>. A lane for buses and cars with two or more people is a <b>high-occupancy vehicle lane</b>, or <b>HOV lane</b>, called a <b>diamond lane</b> from its painted mark; one that changes direction is a <b>reversible lane</b>, and a lane run against the usual flow is a <b>contraflow lane</b>. People flow is <b>person throughput</b>. A ban by the last digit of the plate is <b>road space rationing</b>, known in Bogotá as <b>pico y placa</b> and in São Paulo as the <b>rodízio</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="110762">The largest airlift of its kind supplied West Berlin by air from June 1948 to September 1949, with about 2.3 million tonnes delivered. In 1944 a lorry route in France called the Red Ball Express ran supplies over hundreds of kilometres, and burned much of what it carried on the way. An early lane reserved for buses ran on the Shirley Highway near Washington from 1969, later opened to shared cars. São Paulo began its plate rotation in 1997 and Bogotá its pico y placa in 1998. Planners of tram and bus lines have used loop time over headway for as long as there have been timetables, and no first source is settled for it.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

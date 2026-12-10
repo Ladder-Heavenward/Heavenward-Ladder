@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6·math · How Few Questions Find the Answer?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r06logi2.html">← 6·logi2 which job should go first?</a><a href="r06math2.html">next: 6·math2 what can careful counting say about a game not yet finished? →</a></p>
+  <div class="tags"><span class="tag math">6·math · mathematics</span></div>
+  <h1>How Few Questions Find the Answer?</h1>
+  <p data-pid="63c355">How few questions find the answer? A friend thinks of a number from 1 to 1000 and answers yes or no. Ten questions always find it, and nine never can be sure. The reason is a count: k answers of yes or no fall in 2<sup>k</sup> patterns (4k9), and each pattern can point to only one case, so a good question splits the cases still open as evenly as it can. This page reads that count off cards, pooled tests and lockers, allows one lie, meets replies with more than two outcomes, drops eggs from a tower, finds a star at a party and the second-best player, sorts with comparisons fixed in advance, and sees how a few yes-or-no trials gave away a bank card’s number.</p>
+  <p class="gesture" data-pid="180e3f">Count the cases still open and the patterns of answers the questions can give. If there are fewer patterns than cases, no plan can be sure. Then look for questions that split the cases as evenly as the patterns allow, and check that every case lands on a pattern of its own.</p>
+</header>
+
+<section class="class step" data-step="6math1">
+  <h2 class="sthead"><span class="stno">6math1</span>Each Question Halves the Cases</h2>
+  <p data-pid="626d75">Joy thinks of a whole number from 1 to 1000. Mike asks only yes-or-no questions. He asks “is it more than 500?”, then halves what is left each time: 500, 250, 125, 63, 32, 16, 8, 4, 2, 1. Ten questions always pin it down.</p>
+  <p data-pid="864fcb">Nine never can be sure. Nine answers, each yes or no, make 2<sup>9</sup> patterns, by 4k9’s counted functions from nine questions to two answers. That is 512, fewer than 1000 numbers, so two numbers share a pattern, and Mike cannot tell them apart.</p>
+  <pre class="lines" data-k="ember" data-label="this page: patterns against cases">
+2^9 = 512 \lt 1000 @@ nine questions cannot be sure
+\htmlClass{new}{2^{10} = 1024 \ge 1000} @@ ten can
+  </pre>
+  <p data-pid="bb5707">From here on, a <i>halving question</i> is one whose yes cases and no cases differ in number by at most one. Halving technique: <b>k yes-or-no questions tell apart at most 2<sup>k</sup> cases, so N cases need at least the least k with 2<sup>k</sup> at least N; halving questions, asked in turn, reach that many.</b> A lopsided question is worse: if it leaves 900 numbers on a no, the worst answer leaves almost as much work as before.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·math.1.1</span><span class="ph understand">understand</span>Why can a fixed number of yes-or-no questions never tell apart more cases than a power of two, and why should each question split the open cases evenly?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6math2">
+  <h2 class="sthead"><span class="stno">6math2</span>Cards That Read a Mind</h2>
+  <p data-pid="421f32">Mike shows Sarah four cards and asks her to think of a number from 1 to 15 and say which cards show it. She says the first, third and fourth. He adds their top-left numbers, 1 + 4 + 8, and says 13.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>card</th><th>numbers on it</th></tr>
+    <tr><th>1</th><td>1 3 5 7 9 11 13 15</td></tr>
+    <tr><th>2</th><td>2 3 6 7 10 11 14 15</td></tr>
+    <tr><th>4</th><td>4 5 6 7 12 13 14 15</td></tr>
+    <tr><th>8</th><td>8 9 10 11 12 13 14 15</td></tr>
+  </table></div>
+  <p data-pid="a6a43f">From here on, a <i>place card</i> lists the numbers whose numeral in twos (4i14) has a 1 in one place. The card for the place worth 4 holds exactly the numbers with a 4 in their sum of powers of two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 13 in twos">
+13 = 8 + 4 + 1 = 1101_2 @@ 4i14
+\htmlClass{new}{\text{cards } 8, 4, 1 \to 13} @@ one card for each 1
+  </pre>
+  <p data-pid="2aa858">Place-card technique: <b>a set of place cards asks all its yes-or-no questions at once, fixed in advance, and the answers are the numeral in twos of the number, so adding the top-left numbers of the cards that show it gives the number.</b> Each card is a halving question: it holds half the numbers. Six cards read any number up to 63.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·math.2.1</span><span class="ph understand">understand</span>How do place cards ask all their questions at once, and why does adding the first number on each chosen card give the number back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6math3">
+  <h2 class="sthead"><span class="stno">6math3</span>Pooled Tests</h2>
+  <p data-pid="ca4225">Claire has eight jars of jam, labelled 0 to 7, and one has spoiled. A lab test on a mixed spoonful says whether any spoiled jam is in it, but the results take a day, so all tests must be sent off together. She writes each label in twos with three bits. Test 1 mixes the jars with a 1 in the place worth 1, test 2 those with a 1 in the place worth 2, test 4 those worth 4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three pooled tests for eight jars">
+\text{test } 1:\ 1, 3, 5, 7 @@ place worth 1
+\text{test } 2:\ 2, 3, 6, 7 @@ place worth 2
+\text{test } 4:\ 4, 5, 6, 7 @@ place worth 4
+\htmlClass{new}{\text{tests } 1, 4 \text{ show spoiled: } 101_2 = 5} @@ jar 5
+  </pre>
+  <p data-pid="2cf5a2">From here on, a <i>pooled test</i> is one test run on a mix of many items, saying only whether a bad item is somewhere in the mix. Pooled-test technique: <b>to find one bad item among N with tests sent off together, label the items in twos and let pooled test k mix every item with a 1 in place k; the tests that show bad spell the bad item’s label, so the least k with 2<sup>k</sup> at least N tests do it.</b> If no test shows bad, the bad jar is jar 0, which is in no mix. Ten tests find one bad jar among 1000.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·math.3.1</span><span class="ph understand">understand</span>How do pooled tests sent off together find one bad item, and why does labelling the items in twos tell which test to put each item in?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6math4">
+  <h2 class="sthead"><span class="stno">6math4</span>Which Lockers End Open</h2>
+  <p data-pid="806b78">A school hall has 100 closed lockers. A hundred pupils walk past in turn. The first opens every locker; the second changes every second locker, closing the open and opening the closed; the third changes every third, and so on to the hundredth. Locker n is changed once for each divisor of n (4j1), so it ends open exactly when n has an odd number of divisors.</p>
+  <p data-pid="9500b6">Pair each divisor d of n with n divided by d. The two are different unless d times d is n. So the divisors come in pairs, with one left over exactly when n is a square.</p>
+  <pre class="lines" data-k="ember" data-label="this page: divisors in pairs">
+12:\ (1, 12),\ (2, 6),\ (3, 4) @@ six divisors: closed
+16:\ (1, 16),\ (2, 8),\ 4 @@ five divisors: open
+\htmlClass{new}{1, 4, 9, \ldots, 100} @@ the ten squares end open
+  </pre>
+  <p data-pid="930328">Divisor-pair technique: <b>the divisors of a number pair off as d and the number divided by d, so their count is odd exactly when the number is a square.</b> Each locker keeps one bit about its number: odd or even, the count of its divisors (4j8).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·math.4.1</span><span class="ph understand">understand</span>Why does a number have an odd count of divisors exactly when it is a square?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6math5">
+  <h2 class="sthead"><span class="stno">6math5</span>When One Answer May Be a Lie</h2>
+  <p data-pid="e86ad5">Joy thinks of a number from 0 to 15, and may lie once, or not at all. Mike must still be sure. Count what he must tell apart: the number, and where the lie is, if there is one. With k questions that is 16 numbers times k + 1 places for the lie.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cases with one lie, against patterns">
+k = 6:\ 16 \cdot 7 = 112 \gt 64 @@ six questions cannot be sure
+\htmlClass{new}{k = 7:\ 16 \cdot 8 = 128 = 2^7} @@ seven may; they do
+  </pre>
+  <p data-pid="a59d72">Seven questions fixed in advance do it. Ask whether the number has a 1 in each of the four places of its numeral in twos. Then ask three check questions, each “is there an odd number of 1s among these three places?”: the places worth 8, 4, 1; then 8, 2, 1; then 4, 2, 1. Mike works out what each check should be from the four place answers. A lie on a place question upsets two or three checks, a different set for each place; a lie on a check upsets that check alone; no lie upsets none. Eight ways, eight patterns of upset checks.</p>
+  <p data-pid="6cbb66">One-lie technique: <b>if one answer in k may be a lie, the N cases times the k + 1 places the lie could be must be no more than 2<sup>k</sup>; good questions add checks whose upsets point to the lie.</b> For a number up to a million, the count says 25 questions are needed, and 25 are enough.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·math.5.1</span><span class="ph understand">understand</span>When one answer may be a lie, what must be counted against the patterns of answers, and how do check questions point to the lie?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6math6">
+  <h2 class="sthead"><span class="stno">6math6</span>Replies With More Than Two Outcomes</h2>
+  <p data-pid="46ffe1">Randy hides a code of two pegs, each red, blue, green or yellow, repeats allowed: 16 codes. For each guess Evita gets a reply: how many pegs are the right colour in the right place, and how many more are a right colour in the wrong place. Which first guess is better, red-red or red-blue? Sort the 16 codes by the reply each guess would get.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the codes sorted by reply">
+\text{red-red: } 9,\ 6,\ 1 @@ largest group 9
+\text{red-blue: } 6,\ 4,\ 4,\ 1,\ 1 @@ largest group 6
+\htmlClass{new}{\text{guess red-blue}} @@ the worst reply leaves fewer
+  </pre>
+  <p data-pid="4edbe7">From here on, the <i>worst leftover</i> of a guess is the largest group of cases that share one reply to it. Worst-leftover technique: <b>when replies have many outcomes, sort the open cases by the reply each guess would get, and make the guess whose worst leftover is smallest; with r kinds of reply, k guesses tell apart at most r<sup>k</sup> cases.</b> The same works for the guessing game played with digits, where every digit in the code is different. For the usual game of four pegs and six colours, 1296 codes, five guesses always suffice.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·math.6.1</span><span class="ph understand">understand</span>When a reply can come out in several ways, how do you compare two guesses, and what does the number of kinds of reply say about how many guesses are needed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6math7">
+  <h2 class="sthead"><span class="stno">6math7</span>Dropping Eggs From a Tower</h2>
+  <p data-pid="35a15c">Terry has two eggs and a tower of 100 floors. An egg dropped from some floor and every floor above breaks; from every floor below it survives and can be dropped again. She wants the fewest drops that surely find the lowest floor that breaks.</p>
+  <p data-pid="d06ed8">With one egg she can only go up a floor at a time. With two, she drops the first from floor 14. If it breaks, the second egg tries 1 to 13 in turn: 14 drops at most. If not, she goes up 13 floors to 27, then 12 more to 39, one floor less each time, so the drops left always cover the floors left.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two eggs, the floors 14 drops cover">
+14 + 13 + 12 + \cdots + 1 @@ one less each time
+= \tfrac{14 \cdot 15}{2} = 105 \ge 100 @@ 4k8’s doubled sum
+\htmlClass{new}{\tfrac{13 \cdot 14}{2} = 91 \lt 100} @@ 13 drops cannot be sure
+  </pre>
+  <p data-pid="700f44">From here on, the <i>tower reach</i> of d drops and e eggs is the most floors for which d drops surely find the breaking floor. The first drop splits the tower: if it breaks, d − 1 drops and e − 1 eggs search below; if not, d − 1 drops and e eggs search above.</p>
+<div class="eqline c6" data-tex="\text{reach}(d, e) = \text{reach}(d{-}1, e{-}1) + 1 + \text{reach}(d{-}1, e)"></div>
+  <p data-pid="de781f">Egg technique: <b>the tower reach of d drops and e eggs is the sum of the choosing counts d choose 1, d choose 2, up to d choose e; with as many eggs as drops it is 2<sup>d</sup> − 1, the halving count.</b> The sum obeys the same step, by 4k12’s row-step, and starts the same way, so by induction they agree.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>drops</th><th>1 egg</th><th>2 eggs</th><th>3 eggs</th></tr>
+    <tr><th>1</th><td>1</td><td>1</td><td>1</td></tr>
+    <tr><th>2</th><td>2</td><td>3</td><td>3</td></tr>
+    <tr><th>3</th><td>3</td><td>6</td><td>7</td></tr>
+    <tr><th>4</th><td>4</td><td>10</td><td>14</td></tr>
+  </table></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·math.7.1</span><span class="ph understand">understand</span>How does the first drop split the tower into two smaller problems, and why do choosing counts give the most floors a number of drops can cover?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6math8">
+  <h2 class="sthead"><span class="stno">6math8</span>Finding the Star of a Party</h2>
+  <p data-pid="7e7754">At Evita’s party of six, a star is someone everyone knows and who knows nobody. There is at most one: two stars would each know the other, and a star knows nobody. Evita may ask any guest about any other: “do you know them?”.</p>
+  <p data-pid="8b642c">From here on, a <i>candidate</i> is a guest not yet ruled out as the star. Ask A whether A knows B. If yes, A knows someone and is not the star; if no, B is not known by everyone and is not the star. Either way, one candidate goes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: six guests">
+5 \text{ questions}:\ 1 \text{ candidate left} @@ one goes each time
+\text{check: knows nobody, known by all} @@ at most 10 more
+\htmlClass{new}{\text{at most } 15 \text{ questions}} @@ against 30 for every pair both ways
+  </pre>
+  <p data-pid="1fcd72">Star technique: <b>each question about one guest knowing another rules out one of the two, so n − 1 questions leave one candidate, and at most 2(n − 1) more check whether that candidate is the star.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·math.8.1</span><span class="ph understand">understand</span>Why does each question about who knows whom rule out one candidate, and why must the last candidate still be checked?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6math9">
+  <h2 class="sthead"><span class="stno">6math9</span>The Second Best Lost to the Best</h2>
+  <p data-pid="8e3d47">Eight club players meet in a knockout. Joy beats Evita, Sarah beats Claire, Randy beats Jean, Mike beats Terry; then Joy beats Sarah and Mike beats Randy; Joy beats Mike in the final. Seven games find the best.</p>
+  <p data-pid="785e5d">Who is second best? The second best can lose only to the best, so the second best is one of the three Joy beat: Evita, Sarah and Mike. Two more games among them settle it, not six more for a second knockout of the seven.</p>
+  <pre class="lines" data-k="ember" data-label="this page: games for the top two">
+7 + 6 = 13 @@ a second knockout
+\htmlClass{new}{7 + 2 = 9} @@ only those the winner beat
+  </pre>
+  <p data-pid="d1ea48">Runner-up technique: <b>after a knockout of n players, the second best is among those who lost to the winner, at most the least k with 2<sup>k</sup> at least n, so n − 1 games and then at most k − 1 more find the top two.</b> For 1000 players that is 999 + 9 = 1008 games.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·math.9.1</span><span class="ph understand">understand</span>Why must the second-best player be among those the winner beat, and how many players can that be after a knockout?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6math10">
+  <h2 class="sthead"><span class="stno">6math10</span>Comparisons Fixed in Advance</h2>
+  <p data-pid="dea773">Jean has four parcels in a row and a helper who can only follow a written list. Each line says: weigh the parcels in two places and put the lighter in the first of them. Jean writes five lines: places 1 and 2, 3 and 4, 1 and 3, 2 and 4, 2 and 3.</p>
+  <p data-pid="8eea68">From here on, a <i>compare-swap</i> is one such line. After the first two lines each pair is in order; place 1 against place 3 brings the lightest of all to place 1, and place 2 against place 4 brings the heaviest to place 4. The last line puts the middle two in order.</p>
+  <pre class="lines" data-k="ember" data-label="this page: parcels of 7, 3, 9, 2">
+(1,2):\ 3, 7, 9, 2;\ \ (3,4):\ 3, 7, 2, 9 @@ 
+(1,3):\ 2, 7, 3, 9;\ \ (2,4):\ 2, 7, 3, 9 @@ 
+\htmlClass{new}{(2,3):\ 2, 3, 7, 9} @@ in order
+  </pre>
+  <p data-pid="06ed89">Fixed-list technique: <b>a list of compare-swaps fixed in advance sorts every order of its items only if its comparisons have at least as many outcome patterns as there are orders: n items have n! orders (4k11), and c comparisons have 2<sup>c</sup> patterns.</b> Four items have 4! = 24 orders and four comparisons only 2<sup>4</sup> = 16 patterns, so Jean needs five, and her five suffice. A fixed list does the same work every time, which is why machines that sort in hardware use one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·math.10.1</span><span class="ph understand">understand</span>What must a list of comparisons fixed in advance do to sort every order, and how does counting orders against outcome patterns show how short it can be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6math11">
+  <h2 class="sthead"><span class="stno">6math11</span>A Bank Card Number Found by Halving</h2>
+  <p data-pid="4a55f8">An old way for a bank to make a card’s four-digit number: scramble the account number with a secret key into a numeral in sixteens, with digits 0 to 9 and A to F (4i14 works in any base). Take its first four digits and turn each into 0 to 9 by a table: 0 to 9 stay, A to F become 0 to 5. Then add the customer’s offset place by place, keeping only the last digit.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one card’s number">
+3\,\text{A}\,7\,\text{C} \to 3\,0\,7\,2 @@ the table: A to 0, C to 2
+3{+}4,\ 0{+}1,\ 7{+}5,\ 2{+}9 @@ offset 4159
+\htmlClass{new}{7\,1\,2\,1} @@ last digits: remainders by 10 (4j7)
+  </pre>
+  <p data-pid="fc7824">The checking box took the account, the table, the offset and a typed number, and said only yes or no. An insider could send it a changed table. A table that sends every digit to 0 makes the number equal the offset: yes. A table that sends the digits that would give 7 to 1, and all others to 0, asks a yes-or-no question: typed as the offset, the number is accepted exactly when no scrambled digit gives 7. Here the box says no, so there is a 7.</p>
+  <p data-pid="3cd6b1">Table-trial technique: <b>when a checker answers yes or no about a secret built through a table, and the table can be changed, each changed table asks a question about the secret; ten tables show which digits occur, and a few more find their places.</b> There are 10<sup>4</sup> card numbers and 2<sup>14</sup> is the first power of two past that, so 14 questions is the least any method can need; the attack took about 15 on average. Banks stopped letting the table come from outside the box.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·math.11.1</span><span class="ph understand">understand</span>How can a checker that only says yes or no give away a secret, and how does counting give the fewest questions any such attack needs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6math12">
+  <h2 class="sthead"><span class="stno">6math12</span>Moves to Watch Out For</h2>
+  <p data-pid="44804b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{nine questions find a number up to } 1000\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; nine answers have only 512 patterns, so two numbers share one (6math1)
+\text{first ask: is it } 1\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it may win at once, but a no leaves almost every case; a halving question splits them evenly (6math1)
+\text{one lie costs one extra question}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the cases are multiplied by every place the lie could be, so the count grows by more (6math5)
+\text{two eggs: drop every tenth floor}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but the drops left do not shrink with the floors left; one floor less each time needs fewer (6math7)
+\text{second best: run a new knockout of the rest}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but the second best lost only to the best, so only those the winner beat need play (6math9)
+\text{four compare-swaps can sort four parcels}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; four comparisons have 16 patterns, fewer than 24 orders (6math10)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·math.12.1</span><span class="ph understand">understand</span>Which move above forgets to count the patterns of answers against the cases, and what does that count say about how many questions are needed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">6·math.13.1</span><span class="tagq">do</span>Make a set of place cards for the numbers up to a power of two less one, and use them on a friend. Then explain why no number appears on no card except zero.</div>
+  <div class="chq"><span class="chid">6·math.13.2</span><span class="tagq">make</span>Make up a guessing game where a reply has three outcomes, and find a first guess whose worst leftover is as small as the count of replies allows.</div>
+  <div class="chq"><span class="chid">6·math.13.3</span><span class="tagq">converse</span>The halving count says no plan can tell apart more cases than there are patterns of answers. Decide whether a plan always exists that reaches that count when the questions must all be fixed in advance, and give a reason or a case where it fails.</div>
+  <div class="chq"><span class="chid">6·math.13.4</span><span class="tagq">edge</span>Find the tower reach with exactly as many eggs as drops, and with more eggs than drops. Say why extra eggs never help past that point.</div>
+  <div class="chq"><span class="chid">6·math.13.5</span><span class="tagq">open</span>The fewest compare-swaps in a fixed list that sorts every order of n items is known only for small n. Say why counting orders against patterns gives only a floor, and what makes a list longer than that floor.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r06logi2.html">← 6·logi2 · which job should go first?</a><a href="r06math2.html">6·math2 · what can careful counting say about a game not yet finished? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bbceb6">Halving questions are <b>binary search</b>, and the count of patterns against cases is the <b>information-theoretic lower bound</b>; the questions game is <b>twenty questions</b>. Place cards are <b>binary mind-reading cards</b>, built on <b>binary numbers</b>. Pooled tests are <b>group testing</b>, and labelling items in twos is <b>non-adaptive group testing</b> with a binary code; the jam is usually told as the <b>poisoned wine puzzle</b>. The lockers are the <b>locker problem</b> or <b>hundred doors puzzle</b>. Questions with one lie are <b>Ulam’s game</b>, or the <b>Rényi-Ulam game</b>; the count is the <b>volume bound</b> or <b>sphere-packing bound</b>, and the four place questions with three checks are the <b>Hamming code</b> of seven bits. Replies with many outcomes are <b>Mastermind</b> and <b>Bulls and Cows</b>, and choosing the guess with the smallest worst leftover is the <b>minimax</b> strategy. The eggs are the <b>egg dropping puzzle</b>, solved by <b>dynamic programming</b>. The star is the <b>celebrity problem</b>. The second best is found by a <b>tournament</b> or <b>tournament sort</b>, and n plus the least k minus 2 is the number of <b>comparisons for the second largest</b>. A fixed list of compare-swaps is a <b>sorting network</b>, and a compare-swap is a <b>comparator</b>. The bank card method is the <b>IBM 3624 PIN</b> method, the table is the <b>decimalisation table</b>, the offset is the <b>PIN offset</b>, and the trial is the <b>decimalisation table attack</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="503ec6">Gottfried Wilhelm Leibniz wrote up numbers in twos in 1703. Robert Dorfman proposed pooled blood tests in 1943. Alfréd Rényi posed questions with lies in 1961 and Stanisław Ulam in his 1976 autobiography; Andrzej Pelc showed in 1987 that 25 questions find a number up to a million with one lie. Richard Hamming published his codes in 1950. Mordecai Meirowitz invented Mastermind in 1970, and Donald Knuth showed in 1977 that five guesses always suffice. Józef Schreier asked in 1932 how few games find the top two, and S. S. Kislitsyn proved in 1964 that n plus the least k minus 2 cannot be beaten. R. C. Bose and R. J. Nelson studied sorting networks in 1962. Mike Bond and Piotr Zieliński, and independently Jolyon Clulow, published the table attack in 2003. No first source is settled for the mind-reading cards, the lockers, the eggs or the star.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

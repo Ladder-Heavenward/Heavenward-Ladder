@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7·stat2 · Why Do Chance Puzzles Fool Almost Everyone?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r07phys4.html">← 7·phys4 how do you measure a resistance exactly?</a><a href="r07stat3.html">next: 7·stat3 why does chance fool our judgement? →</a></p>
+  <div class="tags"><span class="tag stat">7·stat2 · statistics</span></div>
+  <h1>Why Do Chance Puzzles Fool Almost Everyone?</h1>
+  <p data-pid="c11ace">Why do chance puzzles fool almost everyone? 7·stat counted ten thousand people through a test and found a first guess far off. Short puzzles about children, cards, prizes and dice fool people just as well, including people who teach chance. This page lists the equally likely cases, crosses out those the news rules out, and counts what is left. It finds that the answer moves with how the news was got, counts faces rather than cards, weighs how likely an answer was to be given, and meets a puzzle on which careful people still disagree. It then splits the stake of an unfinished game, ignores the rounds that decide nothing, finds that only two seats matter on a full plane, catches a lift going the wrong way, and rolls three dice that beat one another in a ring.</p>
+  <p class="gesture" data-pid="06d9b8">Write down every equally likely case before any news, as 4·stat counted cases. Ask exactly how the news reached you: what else could have been said, and how likely each case was to give what was said. Cross out the cases the news rules out, keep each survivor with its chance of giving that news, and count. Check by playing the puzzle many times on paper.</p>
+</header>
+
+<section class="class step" data-step="7stat21">
+  <h2 class="sthead"><span class="stno">7stat21</span>Two Children: List, Cross Out, Count</h2>
+  <p data-pid="abffc9">A new neighbour tells Joy, “I have two children, and at least one of them is a girl.” What is the chance that both are girls? Most people say a half: the other child is a girl or a boy.</p>
+  <p data-pid="1fce5d">From here on, a puzzle’s <i>case list</i> is the list of its equally likely cases before any news is given. List the families, older child first. Each child is a girl or a boy, equally likely and separately, so 4k6’s stages give four equally likely families. The news rules out one of them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two children, at least one a girl">
+\text{GG},\ \text{GB},\ \text{BG},\ \text{BB} @@ the case list
+\text{at least one girl: cross out BB} @@ three left
+\htmlClass{new}{\text{both girls: } \tfrac13} @@ one of the three
+  </pre>
+  <p data-pid="4b4659">Cross-out technique: <b>write the case list, cross out every case the news rules out, and the chance of an event is the surviving cases that give it over all the surviving cases.</b> It is 5stat4’s chance given that, done by counting, and 7stat3’s count of the positives on a small scale.</p>
+  <p data-pid="d24518">The half came from looking at “the other child”. But the news did not say which child is the girl, so there is no other child to look at: in GB and BG the girl is a different child.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat2.1.1</span><span class="ph understand">understand</span>How is a chance found by listing the equally likely cases and crossing out those the news rules out, and why must the news be read for exactly what it says and no more?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat22">
+  <h2 class="sthead"><span class="stno">7stat22</span>How the News Was Got</h2>
+  <p data-pid="debd7a">Change one thing. Joy meets the neighbour in the street with one of her two children, whichever happened to come along, and it is a girl. Now the chance that the other child is a girl is a half.</p>
+  <p data-pid="167fd6">The case list is the same, but each family must now be kept with the chance it had of giving what Joy saw. GG always shows a girl; GB and BG show a girl half the time; BB never does.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a girl seen by chance">
+\text{GG}: \tfrac14 \cdot 1 = \tfrac14 @@ always a girl
+\text{GB},\ \text{BG}: \tfrac14 \cdot \tfrac12 = \tfrac18 \text{ each} @@ half the time
+\text{BB}: \tfrac14 \cdot 0 = 0 @@ 
+\htmlClass{new}{\tfrac{1/4}{1/4 + 1/8 + 1/8} = \tfrac12} @@ both girls, given a girl seen
+  </pre>
+  <p data-pid="4fcc64">News technique: <b>multiply each case’s chance by the chance it had of giving the news exactly as it was got; the chance of an event is the total of those products for the cases that give it, over the total for all cases.</b> Crossing out is the case where each of those chances is 1 or 0. It is 5stat4’s turned chance, done case by case.</p>
+  <p data-pid="82e0a5">The words “one is a girl” fit both ways of finding out, and give a third or a half. Say the neighbour, asked whether she has a girl born on a Tuesday, says yes. List each child by sex and day, 14 kinds each, 196 families: 27 have a Tuesday girl, and 13 of those have two girls. That is 13 in 27, close to a half: the more particular the news, the nearer it comes to singling out one child.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat2.2.1</span><span class="ph understand">understand</span>Why can the same words of news give different chances depending on how the news was got, and how is a case counted when it would have given the news only some of the time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat23">
+  <h2 class="sthead"><span class="stno">7stat23</span>Three Cards: Count Faces, Not Cards</h2>
+  <p data-pid="404599">Sarah has three cards in a hat: one red on both sides, one white on both sides, and one red on one side and white on the other. She draws one at random and lays it down. The face up is red. What is the chance the face down is red too? Most people say a half: it is the red-red card or the red-white card.</p>
+  <p data-pid="d26309">The cards are not the equally likely cases. Each of the six faces is equally likely to be the one on top, so the faces are.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the red faces that could be up">
+R_1, R_2 \text{ of red-red},\ R_3 \text{ of red-white} @@ three, equally likely
+R_1 \text{ up: } R_2 \text{ below};\ \ R_2 \text{ up: } R_1 \text{ below} @@ red below
+R_3 \text{ up: white below} @@ 
+\htmlClass{new}{\text{red below: } \tfrac23} @@ two of the three
+  </pre>
+  <p data-pid="1fa054">Faces technique: <b>make the case list from the things that are equally likely to be seen, not from the objects they belong to; an object that can show the news in more ways counts once for each way.</b> The red-red card can show red in two ways, the red-white card in one. Play it thirty times with real cards and about two red tops in three have red below.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat2.3.1</span><span class="ph understand">understand</span>Why should the equally likely cases be the things that could be seen rather than the objects they belong to, and what does that do to the chance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat24">
+  <h2 class="sthead"><span class="stno">7stat24</span>What the Clerk Chose to Say</h2>
+  <p data-pid="15231b">Joy, Evita and Claire have each applied for one scholarship, and the panel has picked one of them, each equally likely. The clerk knows who, but may not tell an applicant her own result. Joy asks, “Tell me the name of one of the others who did not win.” The clerk says, “Evita did not win.” Joy reasons that it is now her or Claire, so her chance has risen to a half.</p>
+  <p data-pid="dd7870">Weigh how likely the clerk was to say “Evita” in each case, by footing 2. If Joy won, both others lost, and the clerk names either, each with chance a half. If Claire won, the clerk must name Evita. If Evita won, the clerk cannot.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the clerk names Evita">
+\text{Joy won: } \tfrac13 \cdot \tfrac12 = \tfrac16 @@ the clerk picks either
+\text{Claire won: } \tfrac13 \cdot 1 = \tfrac13 @@ the clerk must say Evita
+\text{Evita won: } \tfrac13 \cdot 0 = 0 @@ 
+\htmlClass{new}{\text{Joy: } \tfrac{1/6}{1/2} = \tfrac13,\ \ \text{Claire: } \tfrac23} @@ Joy stays; Claire doubles
+  </pre>
+  <p data-pid="610af7">Chosen-answer technique: <b>when an informant chooses what to say, weigh each case by the chance the informant would have said exactly that; news the informant could give whatever your own result leaves your chance unchanged.</b> Joy learned nothing about herself, since a loser could be named whoever won. Claire’s chance doubled, because in her case the clerk had no choice. Rung 30 meets the same count in a game of three doors.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat2.4.1</span><span class="ph understand">understand</span>When an informant chooses what to say, how is each case weighed, and why can a true statement leave one person’s chance unchanged while doubling another’s?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat25">
+  <h2 class="sthead"><span class="stno">7stat25</span>When Careful People Disagree</h2>
+  <p data-pid="ac2cb3">Sarah takes part in a sleep study. On Sunday night she is put to sleep and a fair coin is tossed. Heads: she is woken on Monday only. Tails: she is woken on Monday and again on Tuesday, and before Tuesday she is made to forget Monday’s waking. Each time she is woken she is asked what chance she gives that the coin landed heads.</p>
+  <p data-pid="d62762">One count says a half: the coin is fair, and waking tells her nothing new, since she knew she would be woken. Another counts wakings: run the study many times, and of every three wakings, one follows heads and two follow tails, so a third.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two counts of one study">
+\text{per study: } \tfrac12 \text{ heads} @@ count coins
+\text{per waking: heads } 1,\ \text{tails } 2 @@ count wakings
+\htmlClass{new}{\tfrac{1}{1 + 2} = \tfrac13} @@ heads, per waking
+  </pre>
+  <p data-pid="6892ef">Case-list technique: <b>before counting, say what the equally likely cases are and exactly how the news was got; when two honest case lists give two answers, the puzzle has not fixed which question is being asked.</b> Each count is right about its own question. Which question Sarah’s waking chance answers is still argued, and this page does not settle it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat2.5.1</span><span class="ph understand">understand</span>How can two careful counts of the same experiment give different chances, and what must be fixed before a case list settles a puzzle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat26">
+  <h2 class="sthead"><span class="stno">7stat26</span>Splitting the Stake of an Unfinished Game</h2>
+  <p data-pid="35211d">Randy and Jean each put 12 coins into a pot and play rounds, each a fair toss; the first to win 3 rounds takes all 24. With 2 rounds to Randy and 1 to Jean, the game must stop. How should the pot be split?</p>
+  <p data-pid="dff56b">Splitting by rounds won, 2 to 1, ignores what was still to play. Count instead how the game could finish. At most two more rounds settle it. Imagine both played, even when the first decides it, so the four outcomes are equally likely.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two rounds that could be left">
+\text{RR},\ \text{RJ},\ \text{JR},\ \text{JJ} @@ R: Randy wins a round
+\text{Randy reaches 3 in RR, RJ, JR} @@ Jean only in JJ
+\htmlClass{new}{24 \cdot \tfrac34 = 18,\ \ 24 \cdot \tfrac14 = 6} @@ the split
+  </pre>
+  <p data-pid="ef2b4e">Unfinished-game technique: <b>split a stake in the shares each player would win if the game were played out: list every way the remaining rounds could fall, playing out the full number that must settle it so that the cases are equally likely, and count.</b> The extra imagined rounds change no winner, but they make the cases equal.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat2.6.1</span><span class="ph understand">understand</span>How is the stake of an interrupted game split by counting the ways it could finish, and why imagine rounds that would not be needed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat27">
+  <h2 class="sthead"><span class="stno">7stat27</span>Which Comes First</h2>
+  <p data-pid="f65b24">Mike rolls two dice again and again. Which is more likely to come first, a total of 6 or a total of 7? Rounds giving any other total decide nothing.</p>
+  <p data-pid="93941e">Of the 36 equally likely pairs, 5 give 6 and 6 give 7. A round that decides is one of those 11 pairs, each equally likely. So 6 comes first with chance 5 in 11.</p>
+  <pre class="lines" data-k="ember" data-label="this page: six before seven">
+6:\ (1,5),(2,4),(3,3),(4,2),(5,1) @@ 5 of 36
+7:\ 6 \text{ of } 36 @@ 
+\htmlClass{new}{\text{6 first: } \tfrac{5}{5 + 6} = \tfrac{5}{11}} @@ deciding rounds only
+  </pre>
+  <p data-pid="73b4b3">First-to-come technique: <b>if each round gives A with chance a, B with chance b, and otherwise nothing, then A comes before B with chance a over a + b.</b> It is 5stat4’s chance given that: given that a round decides, it is A with chance a over a + b. Adding up the chances of every run of undecided rounds gives the same answer, by summing endlessly many terms, which waits for rung 22.</p>
+  <p data-pid="f7bdc8">A whole two-dice game played at fairs follows. The first roll wins on 7 or 11 and loses on 2, 3 or 12. Any other total becomes the point, and the player then wins if the point comes before a 7.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the fair game in a few lines">
+\text{first roll wins: } \tfrac{6 + 2}{36} = \tfrac{8}{36} @@ 7 or 11
+\text{4 or 10: } 2 \cdot \tfrac{3}{36} \cdot \tfrac{3}{9} = \tfrac{2}{36} @@ point, then first-to-come
+\text{5 or 9: } 2 \cdot \tfrac{4}{36} \cdot \tfrac{4}{10} = \tfrac{4}{45} @@ 
+\text{6 or 8: } 2 \cdot \tfrac{5}{36} \cdot \tfrac{5}{11} = \tfrac{25}{198} @@ 
+\htmlClass{new}{\text{all: } \tfrac{488}{990} = \tfrac{244}{495}} @@ a little under a half
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat2.7.1</span><span class="ph understand">understand</span>When rounds that decide nothing can repeat, how is the chance found that one outcome comes before another?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat28">
+  <h2 class="sthead"><span class="stno">7stat28</span>Only Two Seats Matter</h2>
+  <p data-pid="742f35">A plane has 100 seats and 100 passengers, each with a seat number. The first passenger has lost her pass and sits in a seat chosen at random. Each later passenger takes her own seat if it is free, and otherwise a free seat chosen at random. What is the chance that the last passenger finds her own seat free?</p>
+  <p data-pid="0c3f79">Watch only seat 1, the first passenger’s, and seat 100, the last passenger’s. Whenever someone chooses at random while both are free, the two are equally likely to be chosen. Once one of them is taken, the end is fixed. If seat 1 goes first, nobody after that is turned out of her seat, and the last passenger finds hers free; if seat 100 goes first, she does not. Every other seat only passes the choice on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three seats, to check">
+\text{first takes seat 1}: \tfrac13 @@ the last gets hers
+\text{first takes seat 3}: \tfrac13 @@ she does not
+\text{first takes seat 2}: \tfrac13 \cdot \tfrac12 @@ the second picks 1 or 3
+\htmlClass{new}{\tfrac13 + \tfrac16 = \tfrac12} @@ as the two seats say
+  </pre>
+  <p data-pid="c9cd37">Two-outcomes technique: <b>when a chain of random choices ends as soon as one of two outcomes happens, and at every choice those two are equally likely, the chain ends in each with chance a half, however long it is.</b> The number of seats never enters.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat2.8.1</span><span class="ph understand">understand</span>When a chain of random choices ends as soon as one of two equally likely outcomes happens, why does its chance of ending each way not depend on how long the chain is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat29">
+  <h2 class="sthead"><span class="stno">7stat29</span>The Lift Is Usually Going the Wrong Way</h2>
+  <p data-pid="da8fdf">Claire works on floor 1 of a building with floors 0 to 9, served by one lift that runs steadily up from 0 to 9 and back down again. She notices that when the lift reaches her floor it is nearly always going down, though she wants to go up.</p>
+  <p data-pid="13d5da">Picture the lift’s round trip as a loop of 18 floor-steps, 9 up and 9 down. Claire arrives at a random moment. If the lift is now anywhere above floor 1, going up or coming down, it next reaches her going down. Only if it is on one of the two steps between floor 0 and floor 1 does it next reach her going up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the lift is when she arrives">
+\text{loop: } 9 + 9 = 18 \text{ steps} @@ 
+\text{below floor 1: } 2 \text{ steps} @@ next arrives going up
+\htmlClass{new}{\text{going down: } \tfrac{16}{18} = \tfrac89} @@ above her, either way
+  </pre>
+  <p data-pid="9c450f">Loop-share technique: <b>when something runs steadily round a loop and you arrive at a random moment, the chance it next reaches you from one side is the share of the loop lying on that side of you.</b> Near the bottom of a building most of the loop is above, so most arrivals are going down. With several lifts, each in its own place on the loop, the lean grows weaker.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat2.9.1</span><span class="ph understand">understand</span>When something runs steadily round a loop and you wait at a point near one end, why does it usually reach you from the far side?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat210">
+  <h2 class="sthead"><span class="stno">7stat210</span>Dice That Beat Each Other in a Ring</h2>
+  <p data-pid="769273">Terry offers Mike a game with three dice. Die A has faces 2, 2, 4, 4, 9, 9; die B has 1, 1, 6, 6, 8, 8; die C has 3, 3, 5, 5, 7, 7. Mike picks a die, then Terry picks one, they roll, and the higher number wins. Terry nearly always comes out ahead.</p>
+  <p data-pid="b677d4">Each die shows each of its three values with chance a third, so two dice give nine equally likely pairs of values (4k6). Fill the tables.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the three tables">
+A \text{ vs } B:\ 2{>}1;\ 4{>}1;\ 9{>}1,6,8 @@ A wins 5 of 9
+B \text{ vs } C:\ 6{>}3,5;\ 8{>}3,5,7 @@ B wins 5 of 9
+\htmlClass{new}{C \text{ vs } A:\ 3{>}2;\ 5{>}2,4;\ 7{>}2,4} @@ C wins 5 of 9
+  </pre>
+  <p data-pid="41dabc">A beats B, B beats C, and C beats A, each with chance 5 in 9. Whatever Mike picks, Terry picks the die that beats it. Ring technique: <b>to compare two dice, fill the table of all equally likely pairs of faces and count the wins; “beats more often than not” need not pass along a chain as 4h’s order does, so every pair must be tested.</b></p>
+  <p data-pid="891397">A different surprise: dice with faces 1, 2, 2, 3, 3, 4 and 1, 3, 4, 5, 6, 8 give each total from 2 to 12 exactly as often as two ordinary dice. Fill their 6 by 6 table and tally the totals to check. Finding such dice, rather than checking them, is done by factoring, at rung 42.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat2.10.1</span><span class="ph understand">understand</span>Why must every pair of chance games be compared by filling the table of their outcomes, and how can three of them each beat another in a ring?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat211">
+  <h2 class="sthead"><span class="stno">7stat211</span>Moves to Watch Out For</h2>
+  <p data-pid="93216b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one is a girl, so the other is: } \tfrac12\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the news singles out no child; list the families and cross out (7stat21)
+\text{red on top: two cards could, so } \tfrac12\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; count faces: the red-red card shows red two ways (7stat23)
+\text{a loser is named, so I am at } \tfrac12\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a loser could be named whoever won; weigh what was said (7stat24)
+\text{split the pot by rounds won}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; split by the ways the game could still finish (7stat26)
+\text{more seats, a smaller chance for the last}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only the first and last seats matter, so it is a half for any number (7stat28)
+A \text{ beats } B,\ B \text{ beats } C,\ \text{so } A \text{ beats } C\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; beating more often than not need not chain; test every pair (7stat210)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat2.11.1</span><span class="ph understand">understand</span>Which move above trusts a first answer without asking how the news was got, and which footing corrects it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">7·stat2.12.1</span><span class="tagq">do</span>Choose a puzzle in which news about a group is given, write its case list, and work the chance twice: once for news that was asked for and once for news that came by chance. Check both by playing the puzzle on paper many times.</div>
+  <div class="chq"><span class="chid">7·stat2.12.2</span><span class="tagq">make</span>Make up three dice, different from any on this page, that beat one another in a ring, and show their tables.</div>
+  <div class="chq"><span class="chid">7·stat2.12.3</span><span class="tagq">converse</span>News that the informant could give whatever your own result leaves your chance unchanged. Decide whether news that leaves your chance unchanged must be news the informant could have given whatever your result, and give a reason.</div>
+  <div class="chq"><span class="chid">7·stat2.12.4</span><span class="tagq">edge</span>Say what happens in the scholarship puzzle if the clerk, when free to choose, always names the same applicant; then say what the unfinished-game technique gives when no rounds remain.</div>
+  <div class="chq"><span class="chid">7·stat2.12.5</span><span class="tagq">open</span>Careful people still disagree about the chance of heads at a waking in the sleep study. Say which answer you would give, what question you take it to answer, and what bet offered at each waking would show the difference between the two answers.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r07phys4.html">← 7·phys4 · how do you measure a resistance exactly?</a><a href="r07stat3.html">7·stat3 · why does chance fool our judgement? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a27cf4">The two-children puzzle is the <b>boy or girl paradox</b>, and the day-of-the-week form is the <b>Tuesday boy problem</b>. Crossing out and counting is computing a <b>conditional probability</b> on a <b>sample space</b> of equally likely outcomes; the news technique is <b>Bayes’ rule</b>, and the way the news was got is the <b>protocol</b>. The three cards are <b>Bertrand’s box paradox</b>. The scholarship puzzle is the <b>three prisoners problem</b>, a twin of the <b>Monty Hall problem</b>; the rule that a forced answer says more than a free one is called <b>restricted choice</b> by card players. The sleep study is the <b>Sleeping Beauty problem</b>, whose two camps are the <b>halfers</b> and the <b>thirders</b>. Splitting the pot is the <b>problem of points</b>. The first-to-come rule is the <b>craps principle</b>, and the fair game is <b>craps</b>, with its <b>pass line</b> bet. The plane is the <b>lost boarding pass problem</b>, and the lift is the <b>elevator paradox</b>. Dice that beat one another in a ring are <b>intransitive</b> or <b>nontransitive dice</b>, of which Efron’s dice are the best known set; the dice with the ordinary totals are <b>Sicherman dice</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="95f01c">Luca Pacioli posed the problem of points in 1494, and Blaise Pascal and Pierre de Fermat solved it in letters in 1654, a correspondence often taken as the start of the mathematics of chance. Joseph Bertrand gave the box puzzle in his <i>Calcul des probabilités</i> of 1889. Martin Gardner published the boy or girl paradox and the three prisoners problem in his <i>Scientific American</i> column in 1959. George Gamow and Marvin Stern described the elevator paradox in <i>Puzzle-Math</i> in 1958. Bradley Efron devised his dice in the 1960s, and Gardner made them famous in 1970; George Sicherman found his dice, and Gardner reported them in 1978. Michele Piccione and Ariel Rubinstein raised the waking puzzle’s ancestor in 1997, Adam Elga named and set out the Sleeping Beauty problem in 2000, and David Lewis answered for the halfers in 2001. Gary Foshee posed the Tuesday form in 2010. The boarding pass puzzle is in Peter Winkler’s <i>Mathematical Puzzles: A Connoisseur’s Collection</i> of 2004.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

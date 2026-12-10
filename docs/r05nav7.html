@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·nav7 · How Do You Give Every Place on Earth a Code?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05nav.html">← 5·nav why does a calendar need leap years?</a><a href="r05eng.html">next: 5·eng how do gears change speed? →</a></p>
+  <div class="tags"><span class="tag nav">5·nav7 · navigation</span></div>
+  <h1>How Do You Give Every Place on Earth a Code?</h1>
+  <p data-pid="66b8d5">How do you give every place on Earth a code? A parcel label says FR, a ship’s radio sends a nine-digit number, a weather log names a square of sea with four digits, a map shop sells a sheet by a letter and two numbers, and a sign beside a road gives a route and a distance. Each is a short code built from a small alphabet. This page counts how many codes a few letters allow, splits a long number into its country digits and the rest by 4j’s division with remainder, numbers squares of the ocean by whole-number division, halves the world in turn so that nearby places share the start of their code, names map sheets so that a sheet’s neighbours can be found from its name, and names a point on a road by its distance along the road, with a jump where the road was rebuilt.</p>
+  <p class="gesture" data-pid="208317">Ask how many marks a code has and how many choices each mark has: by 4k6’s stages-multiply, the number of codes is the product. Then ask what each mark does: names a big region, or narrows a region already named. When each mark narrows the one before, places that are near share the start of their code, except where a dividing line runs between them.</p>
+</header>
+
+<section class="class step" data-step="5nav71">
+  <h2 class="sthead"><span class="stno">5nav71</span>Two Letters for Every Country</h2>
+  <p data-pid="88fc24">Sarah posts a parcel to France and writes FR on the label. The same two letters name France in a web address and on a ship’s papers. The world list of country codes uses two capital letters from the 26 of the alphabet, and it holds 249 countries and territories.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how many codes, how full">
+26 \cdot 26 = 676 @@ two letters, stages-multiply (4k6)
+\tfrac{249}{676} \approx 0.37 @@ about 37% in use (5h10)
+26 \cdot 26 \cdot 26 = 17\,576 @@ three letters
+\htmlClass{new}{10 \cdot 10 \cdot 10 = 1000} @@ three digits
+  </pre>
+  <p data-pid="5fc357">From here on, a code scheme’s <i>room</i> is the number of codes its marks allow: the choices for each mark, multiplied. Code-room technique: <b>a code of k marks, each chosen from an alphabet of a signs, has a<sup>k</sup> codes, and the share in use is the number used over that.</b> A scheme kept well below full leaves codes free for new countries and lets most codes look like the names they stand for.</p>
+  <p data-pid="4524b8">A phone shows FR as a small flag. Inside the phone every letter is stored as a number: A is 65, B is 66, and so on to Z at 90. A second alphabet of 26 flag letters sits elsewhere in the same list, starting at 127,462. Adding one fixed number turns a letter into its flag letter, and two flag letters side by side are drawn as the flag.</p>
+  <pre class="lines" data-k="ember" data-label="this page: FR as a flag">
+127\,462 - 65 = 127\,397 @@ the fixed number
+\text{F}:\ 70 + 127\,397 = 127\,467 @@ 
+\htmlClass{new}{\text{R}:\ 82 + 127\,397 = 127\,479} @@ flag F, flag R: the French flag
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·nav7.1.1</span><span class="ph understand">understand</span>How do you count the codes a scheme allows, and what does keeping a scheme far from full buy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5nav72">
+  <h2 class="sthead"><span class="stno">5nav72</span>Country Digits at the Front</h2>
+  <p data-pid="29a685">Every ship’s radio has a nine-digit number. Randy’s fishing boat sends 366 123 456. The first three digits, 366, say the boat is registered in the United States; the other six pick out the boat. Phone networks do the same with a three-digit country code, and a United States county code is two digits for the state and three for the county.</p>
+  <p data-pid="ad2cee">Splitting off the front digits is 4j7’s division with remainder by a power of ten. Dividing by 10<sup>6</sup> leaves the first three digits as the whole part and the last six as the remainder, by 4i8’s place value.</p>
+  <pre class="lines" data-k="ember" data-label="this page: splitting by place">
+366\,123\,456 = 10^6 \cdot 366 + 123\,456 @@ country digits, boat digits
+06\,053 = 1000 \cdot 6 + 53 @@ state 06, county 053
+\htmlClass{new}{10^6 = 1\,000\,000 \text{ boats per prefix}} @@ six free digits
+  </pre>
+  <p data-pid="879298">Prefix technique: <b>a fixed-length number with a prefix of k digits gives each prefix 10 to the power of the remaining digits; the prefix is the whole part of the number divided by that power, and the rest is the remainder.</b> A country with more boats than one prefix holds is given several prefixes. In both the ship and the phone schemes the first digit names a region of the world: 2 for Europe, 3 for North America, 4 for Asia, 5 for Oceania, 6 for Africa, 7 for South America.</p>
+  <p data-pid="73c90b">Aircraft do it with letters of different lengths: N alone for the United States, G for the United Kingdom, VH for Australia. A code with no fixed length must be built so that no prefix is the start of another, or the split would not be the only one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·nav7.2.1</span><span class="ph understand">understand</span>How is a long identity number split into its country part and the rest, and how many identities does a prefix hold?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5nav73">
+  <h2 class="sthead"><span class="stno">5nav73</span>Numbered Squares on the Ocean</h2>
+  <p data-pid="dacb51">Ships’ weather logs give each report a square of ocean. A place is named by two numbers in degrees: how far north or south of the equator, and how far east or west of Greenwich, out of 360 parts of the way round as 5nav6 counted it. Measuring the first waits for 21·nav. The Point Pinos light stands at about 36.6 degrees north and 121.9 degrees west.</p>
+  <p data-pid="2e1339">From here on, a <i>quarter digit</i> says which quarter of the world a place is in: 1 for north and east, 3 for south and east, 5 for south and west, 7 for north and west. The square’s code is the quarter digit, then the tens of the latitude, then the tens of the longitude, each the whole part of a division by 10.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the square of Point Pinos">
+\text{north and west: } 7 @@ the quarter digit
+36.6 = 10 \cdot 3 + 6.6 @@ tens of latitude: 3
+121.9 = 10 \cdot 12 + 1.9 @@ tens of longitude: 12
+\htmlClass{new}{7\,3\,12} @@ a square ten degrees each way
+  </pre>
+  <p data-pid="07099e">Square-number technique: <b>a square’s code is a quarter digit followed by the whole parts of the latitude and the longitude divided by the square’s size, so the number of squares is the product of the choices for each part.</b> Latitude tens run 0 to 8 and longitude tens 0 to 17, so there are 4 · 9 · 18 = 648 squares.</p>
+  <p data-pid="c5ae4b">For finer squares, cut each square into four and add a letter: on this page A and B for the top two, C and D for the bottom two. Each letter halves the side and multiplies the number of squares by 4. Point Pinos is in the north and east quarter of 7 3 12, B, and then in the south and east quarter of that, D: 7 3 12 BD, a square two and a half degrees across.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·nav7.3.1</span><span class="ph understand">understand</span>How is a square of ocean numbered from a latitude and longitude, and what does each added letter do to the size and the count of squares?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5nav74">
+  <h2 class="sthead"><span class="stno">5nav74</span>Halving in Turn: Codes Where Neighbours Share a Start</h2>
+  <p data-pid="916681">Mike shares a meeting point by a short code of letters and digits. The code comes from halving. Write west longitudes as negatives, from −180 to 180, and south latitudes as negatives, from −90 to 90. Is the place in the east half of the longitudes or the west? Write 1 or 0. Halve the half it is in, and ask again. Do the same for latitude.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Point Pinos, three halvings each">
+\text{lon } {-121.9}:\ 0,\ 0,\ 1 @@ west, west, east
+\text{lat } 36.6:\ 1,\ 0,\ 1 @@ north, south, north
+\htmlClass{new}{0\,1\,0\,0\,1\,1} @@ taken in turn, longitude first
+  </pre>
+  <p data-pid="1fdd60">From here on, <i>taking in turn</i> means writing one longitude digit, then one latitude digit, then the next of each. Read in twos (4i14), each group of five digits is a number below 32, written as one of 32 letters and digits. Five halvings of each give ten digits and two signs; Point Pinos starts 9q, as does most of California.</p>
+  <p data-pid="1af284">Halving technique: <b>halve longitude and latitude in turn, write 1 for the upper half and 0 for the lower, and read the digits in groups as signs; every added sign shrinks the box, and two places in the same box share every sign up to that point.</b> Places near a halving line can share nothing: just east and just west of Greenwich differ in the first digit.</p>
+  <p data-pid="d55ad6">Web maps cut the world into square tiles the same way. At zoom level z there are 2<sup>z</sup> columns and 2<sup>z</sup> rows, so 4<sup>z</sup> tiles. A tile’s column is the whole part of the longitude plus 180, over 360, times 2<sup>z</sup>; at zoom 3, Point Pinos is in column 1. The row needs the stretched latitude of a flat world map, which waits for 22·nav.</p>
+<div class="eqline c6" data-tex="\tfrac{-121.9 + 180}{360} \cdot 8 \approx 1.29 \to 1"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·nav7.4.1</span><span class="ph understand">understand</span>How does halving latitude and longitude in turn give codes where nearby places share a start, and where does that fail?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5nav75">
+  <h2 class="sthead"><span class="stno">5nav75</span>Sheets of a Map Series</h2>
+  <p data-pid="877b20">Jean buys walking maps. Her country’s series cuts each block of one degree by one degree into 8 rows and 8 columns of sheets, each seven and a half minutes on a side, since 60 ÷ 8 = 7.5. A block is named by its south and east corner; rows run A to H from the south, columns 1 to 8 from the east.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sheet holding Point Pinos">
+\text{block: } 36 \text{ north},\ 121 \text{ west} @@ the south and east corner
+0.62 \cdot 60 = 37.2,\ \ 37.2 \div 7.5 \approx 4.96 @@ row 4 from 0: E
+0.93 \cdot 60 = 55.8,\ \ 55.8 \div 7.5 \approx 7.44 @@ column 7 from 0: 8
+\htmlClass{new}{36121\ \text{E}8} @@ one of 64 sheets in the block
+  </pre>
+  <p data-pid="d40f1b">From here on, a <i>sheet name</i> is a block name followed by a row and a column. The neighbour to the north is the next letter, to the east the column before. Off the edge of a block the name changes block: west of column 8 is column 1 of block 36 122.</p>
+  <p data-pid="ef1cb8">Sheet technique: <b>cut the land into sheets of fixed size in degrees, name each by its block, row and column, count the sheets as rows times columns, and find a neighbour by stepping the row or column, crossing to the next block at an edge.</b> The size on paper is the size on the ground over the scale (5j): seven and a half minutes of latitude is about 13.9 km, and at 1 to 24,000 that is about 58 cm.</p>
+  <p data-pid="fad676">A world series at 1 to 1,000,000 uses sheets 4 degrees high and 6 wide: rows lettered A to V from the equator, 22 in each half, and 60 columns, so 2 · 22 · 60 = 2640 sheets. Toward the poles a degree of longitude is shorter, so two or more sheets are joined into one to keep them near the same size; how much shorter waits for 21·nav and 22·nav.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·nav7.5.1</span><span class="ph understand">understand</span>How does a map series name its sheets so that a sheet’s neighbours can be found, and how do you count how many sheets it needs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5nav76">
+  <h2 class="sthead"><span class="stno">5nav76</span>Where on the Road: Route and Distance</h2>
+  <p data-pid="8df90e">Terry breaks down on a coast road and reads the small post beside it: the county, the route, and 13.5. The number is the distance in miles along the route from where it enters the county. Every county starts again at 0. A motorway sign in another country does the same in kilometres, with a letter for which side of the road.</p>
+  <p data-pid="49c07e">Years ago a stretch of the road was rebuilt on a new line, 0.4 miles longer. Renumbering every post to the county’s far edge would have cost a great deal, so the posts past the new stretch kept their old numbers. Where the new stretch rejoins the old road, a post reads 12.6 on one side and 12.2 on the other. From here on, that place is a <i>jump point</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from post 10.0 to post 15.0">
+12.6 - 10.0 = 2.6 @@ up to the jump point, new numbers
+15.0 - 12.2 = 2.8 @@ past it, old numbers
+\htmlClass{new}{2.6 + 2.8 = 5.4} @@ not 15.0 − 10.0 = 5.0
+  </pre>
+  <p data-pid="77499c">Road-position technique: <b>a point is named by route, direction and distance from a start; the distance between two posts is the difference of their numbers, corrected by the jump at every jump point between them.</b> The number line has a jump in it, as a calendar has a leap day (5nav8).</p>
+  <p data-pid="08729f">To put a post on a map, find two posts whose map positions are known, in kilometres east and north of a corner. If the road between them is near straight, a post a share of the way along is that share of the way between them, by 5j’s proportion. Posts 12.0 and 14.0 sit at 40 east, 10 north and 44 east, 13 north; post 13.5 is three quarters of the way.</p>
+<div class="eqline c6" data-tex="40 + \tfrac34 \cdot 4 = 43,\ \ 10 + \tfrac34 \cdot 3 = 12.25"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·nav7.6.1</span><span class="ph understand">understand</span>How is a point on a road named by distance, and how is the distance between two posts found when the road was rebuilt between them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5nav77">
+  <h2 class="sthead"><span class="stno">5nav77</span>Moves to Watch Out For</h2>
+  <p data-pid="6458b4">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{three letters: } 3 \cdot 26 \text{ codes}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; each mark is a stage, so the choices multiply: 26 · 26 · 26 (5nav71)
+\text{near places share the start of their code}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; not across a halving line or a tens line: the first digit can differ (5nav74)
+\text{the boat digits are the first six}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the prefix is the front; the boat is the remainder after dividing by a million (5nav72)
+\text{west of column 8 is column 9}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; there are 8 columns; the next sheet west is column 1 of the next block (5nav75)
+\text{between posts: later less earlier}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; add the jump at every jump point between them (5nav76)
+\text{tile row by the same division as the column}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a flat world map stretches latitude, so the row waits for 22·nav (5nav74)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·nav7.7.1</span><span class="ph understand">understand</span>Which move above forgets that a code’s neighbours can differ in the first mark, and which footing shows why?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·nav7.8.1</span><span class="tagq">do</span>Choose a place, write its latitude and longitude, and give it a code by each scheme on this page that uses them: a numbered square with added letters, a halving code, and a sheet name. Say which code has the smallest box.</div>
+  <div class="chq"><span class="chid">5·nav7.8.2</span><span class="tagq">make</span>Make up a code scheme for the seats of a large hall, with a letter for the block and digits for row and seat, that leaves room for the hall to grow. Say how many codes it has and how full it starts.</div>
+  <div class="chq"><span class="chid">5·nav7.8.3</span><span class="tagq">converse</span>In a halving code, two places in the same box share the start of their code. Decide whether two places that share a long start must be near each other, and whether two near places must share a long start, with a reason for each.</div>
+  <div class="chq"><span class="chid">5·nav7.8.4</span><span class="tagq">edge</span>Say what happens to the square number, the halving code and the sheet name of a place that lies exactly on a dividing line, and what rule each scheme needs so that every place still gets exactly one code.</div>
+  <div class="chq"><span class="chid">5·nav7.8.5</span><span class="tagq">open</span>No way of numbering the squares of a map in one long list keeps every pair of neighbours close in the list. Say what you would measure to compare two such numberings, and which you would expect to do better.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05nav.html">← 5·nav · why does a calendar need leap years?</a><a href="r05eng.html">5·eng · how do gears change speed? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0828d1">The two-letter country codes are <b>ISO 3166-1 alpha-2</b>, with <b>alpha-3</b> and <b>numeric</b> codes beside them and <b>ISO 3166-2</b> for regions inside a country; the same letters make most <b>country code top-level domains</b>, and the flag letters are <b>regional indicator symbols</b> in Unicode. A place in trade is named by a <b>UN/LOCODE</b>. The ship’s number is a <b>Maritime Mobile Service Identity</b> (MMSI), whose prefix is the <b>maritime identification digits</b>; the phone prefix is the <b>mobile country code</b>; the county code is a <b>FIPS county code</b>; aircraft carry <b>registration prefixes</b>. A code that can be split in only one way is a <b>prefix code</b>. Ten-degree squares of ocean are <b>Marsden squares</b>; the quarter-digit form is the <b>World Meteorological Organization square</b>, extended by <b>c-squares</b>; quartering by letters is the <b>quarter degree grid cell</b> (QDGC) scheme, and fishery areas use <b>ICES Statistical Rectangles</b>. The halving code is the <b>geohash</b>, and taking digits in turn is the <b>Z-order</b> or <b>Morton order</b>; the 20-by-20 version is the <b>Open Location Code</b> or <b>plus code</b>; web tiles are numbered as <b>tiled web map</b> or slippy-map tiles, and a tile’s digits in base four are its <b>quadkey</b>. Sheets with their <b>sheet lines</b> make a <b>map series</b>, shown on an <b>index map</b>; the walking sheets are the <b>USGS 7.5-minute quadrangles</b>, the world series is the <b>International Map of the World</b> at 1 to 1,000,000, followed by the <b>World Map 1:2,500,000</b>, and Mars is mapped in thirty <b>Mars quadrangles</b>. The road post is a <b>California postmile</b>, the jump point an <b>equation point</b>; the motorway signs are <b>driver location signs</b>, and others are <b>highway location markers</b>, <b>reference markers</b> and the old <b>milestone</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="aff427">William Marsden, Secretary to the British Admiralty, devised the ten-degree squares in the early nineteenth century. ISO 3166 was first published in 1974. The regional indicator symbols entered Unicode in 2010. G. M. Morton described the taking-in-turn order in 1966; Gustavo Niemeyer published the geohash in 2008, and Google released the Open Location Code in 2014. Tony Rees proposed c-squares in 2003. Albrecht Penck proposed the International Map of the World in 1891. The thirty Mars quadrangles were drawn up by the United States Geological Survey in the 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·math8 · What Can Digits Alone Prove?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04math7.html">← 4·math7 what can counting squares tell a chess player?</a><a href="r04math9.html">next: 4·math9 what endless patterns can a simple rule write? →</a></p>
+  <div class="tags"><span class="tag math">4·math8 · mathematics</span></div>
+  <h1>What Can Digits Alone Prove?</h1>
+  <p data-pid="e61e47">What can digits alone prove? A puzzle hands over a sum written in letters, a square of numbers whose lines all add up alike, a ten-digit number with a rule for every one of its starts, or a number that is meant to hold a picture. None of them needs a guess. 4i8 says a row of digits names a number by place value, and 4j7 says that dividing leaves a remainder smaller than the divisor. With those two, and 4k8’s doubled sum, this page settles every column of a letter sum, finds what each line of a same-sum square must add to and builds such squares by rule, builds a number digit by digit and goes back when a test fails, finds the number that counts its own digits, tests products made of their own digits by remainders, and stores a picture as one number.</p>
+  <p class="gesture" data-pid="e28cf6">Write what the puzzle says as statements about digits, places and remainders. Count the same thing two ways when you can, since two counts of one total must agree. Then let the strongest facts fix what they can, list the cases that are left, and cross out each case that breaks a rule. What stands is the whole answer.</p>
+</header>
+
+<section class="class step" data-step="4math81">
+  <h2 class="sthead"><span class="stno">4math81</span>Columns as Remainders</h2>
+  <p data-pid="a93d82">Evita finds a sum in letters in a puzzle book: TWO + TWO = FOUR. Each letter stands for a different digit, the same letter for the same digit, and no number starts with 0. 4·logic worked a letter sum from its leftmost column alone; this one is worked from both ends, and every answer is counted.</p>
+  <p data-pid="0d85b1">Each column is an addition split by ten (4j7): the digit written is the remainder, and the carry is the number of tens. Two digits and a carry add to at most 19, so every carry is 0 or 1. So F, the carry out of the hundreds, is 1, and T is at least 5. The units say twice O ends in R, so R is even.</p>
+  <pre class="lines" data-k="ember" data-label="this page: TWO + TWO = FOUR">
+F = 1 @@ the last carry
+T + T + c_2 = 10 + O @@ hundreds: T is 5 or more
+O + O = R + 10 \cdot c_1 @@ units: R is even
+\htmlClass{new}{W + W + c_1 = U + 10 \cdot c_2} @@ tens
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>T</th><th>O</th><th>R</th><th>what stands</th></tr>
+    <tr><th>5</th><td>0</td><td>0, clashes with O</td><td>none</td></tr>
+    <tr><th>6</th><td>2 or 3</td><td>4, or 6 clashing with T</td><td>none: no W fits</td></tr>
+    <tr><th>7</th><td>4 or 5</td><td>8 or 0</td><td>734, 765</td></tr>
+    <tr><th>8</th><td>6 or 7</td><td>2 or 4</td><td>836, 846, 867</td></tr>
+    <tr><th>9</th><td>8</td><td>6</td><td>928, 938</td></tr>
+  </table></div>
+  <p data-pid="d0353b">Remainder-column technique: <b>in a sum written in letters, each column is an addition split by ten, the digit below being the remainder and the carry the number of tens, at most 1 when two digits and a carry are added; use the carries, parities and sizes to cut the cases, list what is left, and cross out each case that clashes; the answers that stand are all of them.</b> Here seven stand, so the puzzle has seven answers, from 734 + 734 = 1468 to 938 + 938 = 1876.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math8.1.1</span><span class="ph understand">understand</span>How does reading each column of a letter sum as a division by ten with a remainder cut down the cases, and when can you be sure every answer has been found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math82">
+  <h2 class="sthead"><span class="stno">4math82</span>What Every Line Must Add To</h2>
+  <p data-pid="8719e2">Sarah copies an old square of the numbers 1 to 9 from a book. Every row, every column and both corner-to-corner lines add to 15. Why 15 and no other number? The nine numbers add to 45, and the three rows share them out, each row the same: 3 · 15 = 45.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th></th><th></th></tr>
+    <tr><td>4</td><td>9</td><td>2</td></tr>
+    <tr><td>3</td><td>5</td><td>7</td></tr>
+    <tr><td>8</td><td>1</td><td>6</td></tr>
+  </table></div>
+  <p data-pid="c9feed">From here on, a <i>same-sum square</i> of side n holds the numbers 1 to n², each once, with every row, every column and both corner-to-corner lines adding to one number, its <i>line sum</i>. Line-sum technique: <b>in a same-sum square of side n, the n rows share out 1 + 2 + ⋯ + n² equally, so twice the line sum is n times n² + 1.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the line sum L">
+2 \cdot (1 + \cdots + n^2) = n^2 \cdot (n^2 + 1) @@ doubled sum (4k8)
+2 \cdot n \cdot L = n \cdot n \cdot (n^2 + 1) @@ n rows of L
+2 \cdot L = n \cdot (n^2 + 1) @@ cancel n (4h11)
+\htmlClass{new}{n = 3:\ L = 15;\quad n = 4:\ L = 34} @@ 2L is 30, and 68
+  </pre>
+  <p data-pid="a12c27">The same counting fixes the middle of the square of side 3. The middle row, the middle column and the two corner lines pass through every cell once, and through the middle four times. So four line sums are the whole total plus three more middles: 60 = 45 + 3 · 5, and by 4f10’s cancelling the middle is 5.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math8.2.1</span><span class="ph understand">understand</span>Why must twice the line sum of a same-sum square equal its side times one more than the side squared, and how does counting lines through the middle fix the middle cell?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math83">
+  <h2 class="sthead"><span class="stno">4math83</span>A Staircase That Fills the Square</h2>
+  <p data-pid="230042">Terry builds a same-sum square of side 5 by a rule. She puts 1 in the middle of the top row. Each next number goes one up and one to the right, wrapping round from the top edge to the bottom and from the right edge to the left. If that cell is already full, the number goes one down instead.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th></th><th></th><th></th><th></th></tr>
+    <tr><td>17</td><td>24</td><td>1</td><td>8</td><td>15</td></tr>
+    <tr><td>23</td><td>5</td><td>7</td><td>14</td><td>16</td></tr>
+    <tr><td>4</td><td>6</td><td>13</td><td>20</td><td>22</td></tr>
+    <tr><td>10</td><td>12</td><td>19</td><td>21</td><td>3</td></tr>
+    <tr><td>11</td><td>18</td><td>25</td><td>2</td><td>9</td></tr>
+  </table></div>
+  <p data-pid="d678c4">Staircase technique: <b>for an odd side, start in the middle of the top row and write each next number one up and one right, wrapping round the edges, and step one down instead whenever the cell is full; the result is a same-sum square.</b> Every row, column and corner line of Terry’s square adds to 65, which the line-sum technique asks for: twice 65 is 5 · 26. Why the staircase always works is a matter of remainders by the side; rung 43’s clock arithmetic writes it out.</p>
+  <p data-pid="414136">For a side that is a multiple of 4 there is another rule. Write 1 to n² in order, row by row. Then, on each cell of the corner lines of every 4 by 4 block, replace the number by its partner, the number that adds to it to make n² + 1. For side 4 the partners add to 17.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th></th><th></th><th></th></tr>
+    <tr><td>16</td><td>2</td><td>3</td><td>13</td></tr>
+    <tr><td>5</td><td>11</td><td>10</td><td>8</td></tr>
+    <tr><td>9</td><td>7</td><td>6</td><td>12</td></tr>
+    <tr><td>4</td><td>14</td><td>15</td><td>1</td></tr>
+  </table></div>
+  <p data-pid="cb11b3">Each row and column of the result adds to 34, the line sum of side 4: in each line, two numbers were swapped for partners, and the swaps balance. Sides that are even but not multiples of 4 need a rule of their own, which the cellar names.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math8.3.1</span><span class="ph understand">understand</span>How does the staircase rule fill a square of odd side, and how do partners that add to one more than the side squared fill a square whose side is a multiple of four?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math84">
+  <h2 class="sthead"><span class="stno">4math84</span>Building a Number Digit by Digit</h2>
+  <p data-pid="85ec2f">Claire wants a ten-digit number that uses every digit once, whose first digit divides by 1, first two digits by 2, first three by 3, and so on, up to all ten digits by 10. Place value gives quick tests. A number is ten times the number without its last digit, plus that digit (4i8), and 10 is a multiple of 2 and 5, so 4j’s divides-a-sum and divides-the-rest settle 2, 5 and 10 by the last digit, 4 by the last two and 8 by the last three. And 10 is 9 + 1, so a number leaves the same remainder by 3, and by 9, as the sum of its digits.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the tests force">
+\text{digit 10 is } 0,\ \text{digit 5 is } 5 @@ tests for 10 and 5
+\text{digits 2, 4, 6, 8: even} @@ so 1, 3, 7, 9 hold the odd digits
+\text{digits 4 and 8: 2 and 6} @@ an odd digit before: tests for 4, 8
+\htmlClass{new}{\text{digits 4, 5, 6 add to } 15} @@ test for 3, then for 6
+  </pre>
+  <p data-pid="1c45c2">Backtrack technique: <b>to build a number digit by digit under a rule for each of its starts, fix first the digits the strongest tests force, then try the choices left in order, going back to the last choice whenever a test fails; when the list runs out, the answers found are all of them.</b> The forced digits leave ten numbers that pass every test but the one for 7. Dividing their first seven digits by 7 rules out nine.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>candidate</th><th>first seven, remainder by 7</th></tr>
+    <tr><th>1472589630</th><td>6</td></tr>
+    <tr><th>1836547290</th><td>6</td></tr>
+    <tr><th>1896543270</th><td>5</td></tr>
+    <tr><th>1896547230</th><td>2</td></tr>
+    <tr><th>3816547290</th><td>0, stands</td></tr>
+    <tr><th>7412589630</th><td>2</td></tr>
+    <tr><th>7896543210</th><td>4</td></tr>
+    <tr><th>9816543270</th><td>2</td></tr>
+    <tr><th>9816547230</th><td>6</td></tr>
+    <tr><th>9876543210</th><td>5</td></tr>
+  </table></div>
+  <p data-pid="adcaeb">So 3816547290 is the only such number. It uses each digit once, and every number that does has digit sum 45, a multiple of 9, so every one of them is a multiple of 9.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math8.4.1</span><span class="ph understand">understand</span>How does fixing the digits that the strongest tests force, and going back when a test fails, find every number that obeys a rule for each of its starts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math85">
+  <h2 class="sthead"><span class="stno">4math85</span>A Number That Counts Its Own Digits</h2>
+  <p data-pid="519908">Jean is set a puzzle: write a ten-digit number whose first digit says how many 0s it has, its second digit how many 1s, and so on, to its last digit, which says how many 9s. Number the places 0 to 9, so the digit at place k counts the k’s.</p>
+  <p data-pid="f62cb7">Count the digits two ways. Each of the ten digits is counted once, by the place of its value, so the digits add to 10. And adding each place’s digit times the value it counts adds up every digit by its value, which is the digit sum again: 10.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two sums, the same digits">
+d_0 + d_1 + \cdots + d_9 = 10 @@ every digit counted once
+1 \cdot d_1 + 2 \cdot d_2 + \cdots + 9 \cdot d_9 = 10 @@ the digits added by value
+d_0 = 6:\ d_6 = 1,\ \text{the rest add to } 3 @@ the first sum
+\htmlClass{new}{d_1 = 2,\ d_2 = 1} @@ the second sum leaves 4 for them
+  </pre>
+  <p data-pid="044441">Self-count technique: <b>when a list of digits must count its own digits, add the digits two ways: as counts they add to the number of digits, and weighted by the value each counts they add to the digit sum, the same total; the two sums leave only a few cases.</b> The answer is 6210001000: six 0s, two 1s, one 2 and one 6. Trying each other first digit against the same two sums and the counts rules it out, so this is the only one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math8.5.1</span><span class="ph understand">understand</span>Why do the digits of a number that counts its own digits add up to the number of digits, and why does adding them by value give the same total?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math86">
+  <h2 class="sthead"><span class="stno">4math86</span>Products Made of Their Own Digits</h2>
+  <p data-pid="a5d76d">Mike notices that 1260 = 21 · 60, and that the two factors use exactly the digits of the product: 1, 2, 6 and 0. He wants to find more, but there are many pairs of two-digit numbers to try.</p>
+  <p data-pid="abbcd4">From here on, an <i>own-digit product</i> is a number with an even count of digits that is a product of two numbers with half as many digits each, the two together using exactly its digits. A number and its digit sum leave the same remainder by 9, and the factors’ digits are the product’s digits. So the sum of the factors and their product must leave the same remainder by 9.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 21 times 60">
+21 + 60 = 81 @@ remainder 0 by 9
+1 + 2 + 6 + 0 = 9 @@ remainder 0 by 9: they agree
+\htmlClass{new}{\text{remainders } (2, 2),\ (3, 6),\ (5, 8),\ (0, 0)} @@ the only pairs that can work
+  </pre>
+  <p data-pid="665d48">Remainder-check technique: <b>when two numbers together use exactly the digits of a third, their sum and the third leave the same remainder by 9; so an own-digit product needs its factors’ sum and product to agree by 9, and that rules out most pairs before any multiplying.</b> A table of the nine remainders against the nine remainders shows that only the pairs listed above agree.</p>
+  <p data-pid="63c3d1">Digits play other games. Read upside down on a calculator’s screen, 0, 1, 3, 5, 7 and 8 look like O, I, E, S, L and B, so 7718 spells BILL and 35007 spells LOOSE. Such words are found by place value read backwards, not by remainders.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math8.6.1</span><span class="ph understand">understand</span>Why must the sum and the product of two numbers agree by nine when the two together use exactly the product’s digits, and how does that save work in a search?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math87">
+  <h2 class="sthead"><span class="stno">4math87</span>A Picture Hidden in a Number</h2>
+  <p data-pid="8649a6">Randy draws a picture on squared paper, three squares tall and two wide: the whole left column filled, and the right column filled only at the bottom. He reads the squares column by column, bottom to top, left column first, writing 1 for filled and 0 for empty, and takes the bits as a numeral in twos, the first square read at the place worth 1 (4i14).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a picture three squares tall">
+\text{left: } 1, 1, 1;\ \ \text{right: } 1, 0, 0 @@ places 0 to 5
+1 + 2 + 4 + 8 = 15 @@ the picture’s number
+15 = 16 \cdot 0 + 15 @@ place 4: quotient 0, even
+\htmlClass{new}{\text{place 4 is empty}} @@ the right column, middle
+  </pre>
+  <p data-pid="2e7714">Picture technique: <b>a picture of filled and empty squares is a number: number the squares in a fixed order, and the square at place p is filled exactly when the number, divided by 2 to the p, gives a quotient that is odd.</b> In a picture 17 squares tall, the square in column x and row r, both counted from 0, sits at place 17 · x + r.</p>
+  <p data-pid="92dc53">Decoding needs only 4j7 twice: divide by the power of 2, keep the quotient, and see whether it is even or odd (4j8). Encoding runs the other way: write the bits and read them as a numeral in twos. A famous formula writes the decoding test as one inequality, so that drawing it over a band of the plane draws the picture of any number, the formula’s own picture included at a number of more than five hundred digits. It uses fractions and the floor of a number, which come at rungs 5 and 9.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math8.7.1</span><span class="ph understand">understand</span>How can a picture of filled and empty squares be stored as one number, and how is a square of the picture read back out of the number?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math88">
+  <h2 class="sthead"><span class="stno">4math88</span>Moves to Watch Out For</h2>
+  <p data-pid="66e29a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a column can carry } 2\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; two digits and a carry add to at most 19, so a carry is 0 or 1 (4math81)
+\text{line sum of side 4: } 36\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; twice the line sum is the side times one more than the side squared: 68, so 34 (4math82)
+\text{staircase rule for side 4}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the staircase is for odd sides; multiples of 4 swap the corner lines for partners (4math83)
+\text{test 7 first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it works, but the strong tests for 10, 5 and 2 should fix digits first, or the list is long (4math84)
+\text{digits add to } 45 \text{ in the self-counting number}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the digits count the ten digits, so they add to 10, not to the digits 0 to 9 (4math85)
+\text{read the bits from the top down}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the order is part of the code; reading another order draws another picture (4math87)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math8.8.1</span><span class="ph understand">understand</span>Which move above forgets how large a carry can be, and what limits the carry out of any column of a sum of two numbers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·math8.9.1</span><span class="tagq">do</span>Solve a letter sum of your choice by writing each column as an addition split by ten, and count all its answers with a table of cases.</div>
+  <div class="chq"><span class="chid">4·math8.9.2</span><span class="tagq">make</span>Make a same-sum square of side seven by the staircase rule, and check one row, one column and both corner lines against the line-sum technique.</div>
+  <div class="chq"><span class="chid">4·math8.9.3</span><span class="tagq">converse</span>Every same-sum square has the line sum the technique gives. Decide whether every square of the numbers one to n squared whose rows and columns all add to that line sum is a same-sum square, and give an example or a reason.</div>
+  <div class="chq"><span class="chid">4·math8.9.4</span><span class="tagq">edge</span>Say what the line-sum technique gives for a square of side one and for a square of side two, and decide for each whether a same-sum square of that side exists.</div>
+  <div class="chq"><span class="chid">4·math8.9.5</span><span class="tagq">open</span>Whether a same-sum square of side three can be made from nine different whole numbers that are all squares is not known. Say what the line-sum count and the middle-cell count tell you about such a square, and what they leave open.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04math7.html">← 4·math7 · what can counting squares tell a chess player?</a><a href="r04math9.html">4·math9 · what endless patterns can a simple rule write? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ecf417">A letter sum is a <b>cryptarithm</b>, also <b>verbal arithmetic</b> or an <b>alphametic</b>. A same-sum square is a <b>magic square</b>, its line sum the <b>magic constant</b>; the square of side 3 is the <b>Lo Shu square</b>; the staircase is the <b>Siamese method</b> or <b>de la Loubère method</b>; the partner swap is the rule for <b>doubly even</b> squares, and even sides that are not multiples of 4, the <b>singly even</b> squares, use the <b>LUX method</b> of John Conway or the Strachey method. A number whose every start divides by its length is <b>polydivisible</b>; a number that uses every digit once is <b>pandigital</b>. A number that counts its own digits is <b>self-descriptive</b>. An own-digit product is a <b>vampire number</b>, and its factors are its <b>fangs</b>; the remainder by 9 check is <b>casting out nines</b>. Upside-down words are <b>calculator spelling</b>. The picture formula is <b>Tupper’s self-referential formula</b>. The square of squares asked about in the open question is the <b>magic square of squares</b> problem.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b77bfc">Henry Dudeney published SEND + MORE = MONEY in <i>The Strand Magazine</i> in 1924, and the word “alphametic” is J. A. H. Hunter’s, from 1955. The Lo Shu square is told of in Chinese legend and appears in writing from about the first century. Simon de la Loubère brought the staircase rule to France from Siam in 1693. The vampire numbers were named by Clifford Pickover in 1994. Jeff Tupper published his formula in 2001. Martin LaBar asked in 1984 for a magic square of side 3 made of squares, and Martin Gardner offered a prize for one in 1996; none has been found. No first source is settled for the polydivisible number, the self-descriptive number or calculator spelling.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

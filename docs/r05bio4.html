@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·bio4 · How Related Are Two Relatives?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05bio3.html">← 5·bio3 what happens when genes hide each other?</a><a href="r05bio5.html">next: 5·bio5 how big is a genome, and how fast is it copied and read? →</a></p>
+  <div class="tags"><span class="tag bio">5·bio4 · biology</span></div>
+  <h1>How Related Are Two Relatives?</h1>
+  <p data-pid="b15d41">How related are two relatives? Cousins are “close family” to some rules and distant to others. Brothers and sisters share about half their genes, cousins about an eighth, and the child of two cousins carries a small chance that both copies of a gene are one copy come down two roads. Go back thirty generations and a family tree has more places in it than there were people alive. A bird gives a warning call that puts itself at risk; a zoo chooses which of its antelopes to breed. This page counts degrees on a family tree two ways, adds a power of one half for every road between two relatives, finds that ancestors run out, weighs help to a relative against its cost, and ranks a captive herd by how related each animal is to the rest.</p>
+  <p class="gesture" data-pid="a2e945">Draw the family tree and find every common ancestor. Count steps along each road from one relative up to that ancestor and down to the other. Each step hands a given copy on with chance one half (5bio2), so a road of n steps carries a half to the n, and separate roads add.</p>
+</header>
+
+<section class="class step" data-step="5bio41">
+  <h2 class="sthead"><span class="stno">5bio41</span>Counting Steps Up and Down a Family Tree</h2>
+  <p data-pid="4bcd73">Joy and Evita are sisters. Joy’s son is Randy and Evita’s daughter is Sarah, so Randy and Sarah are cousins, and Randy’s son Mike is Sarah’s cousin’s child. To say how near two people are, find their nearest common ancestor, here Joy and Evita’s parents, and count each person’s depth: the steps from that person up to the ancestor.</p>
+  <pre class="lines" data-k="ember" data-label="this page: depths below Joy and Evita’s parents">
+\text{Joy, Evita: } 1,\ 1 @@ sisters
+\text{Randy, Sarah: } 2,\ 2 @@ first cousins
+\text{Mike, Sarah: } 3,\ 2 @@ first cousins once removed
+\text{Joy, Sarah: } 1,\ 2 @@ aunt and niece
+  </pre>
+  <p data-pid="5e41fb">There are two old ways to turn depths into one number. The first counts every step up and down: the sum of the two depths. The second counts only the longer side: the larger depth. From here on, the first is the <i>full count</i> and the second the <i>long-side count</i>. Cousin names come from the depths too: two people whose depths are both more than 1 are cousins of rank one less than the smaller depth, removed by the difference of the depths.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike and Sarah">
+\text{full count: } 3 + 2 = 5 @@ every step
+\text{long-side count: } 3 @@ the larger depth
+\text{rank: } 2 - 1 = 1,\ \text{removed: } 3 - 2 = 1 @@ first cousins, once removed
+  </pre>
+  <p data-pid="3ba504">Rules are written in one count or the other. Many legal codes, when someone dies leaving no will, pass the estate to the nearest living relatives by the full count, and some set the closest degree within which relatives may not marry. A rule “within the fourth degree” by the full count takes in Randy and Sarah, at 4, and leaves out Mike and Sarah, at 5; by the long-side count it reaches much further out, to third cousins. Some rules set different limits on the two sides of a family; the test is the same comparison, made on each side.</p>
+  <p data-pid="387f4f">Degree technique: <b>find the nearest common ancestor and each relative’s depth below it; the full count is the sum of the depths, the long-side count is the larger depth, and the relation is cousins of rank one less than the smaller depth, removed by the difference; a pair is tested against a rule by comparing the right count with its limit</b>.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·bio4.1.1</span><span class="ph understand">understand</span>How are the full count and the long-side count found from two relatives’ depths below their common ancestor, and how do the depths give a cousin’s rank and removal?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5bio42">
+  <h2 class="sthead"><span class="stno">5bio42</span>A Half for Every Step</h2>
+  <p data-pid="c7b12c">How many of their genes do Randy and Sarah share by descent? Take one copy of one gene in their grandmother. It reaches Joy with chance a half, then Randy with chance a half; it reaches Evita with chance a half, then Sarah with chance a half. Every step is a separate stage, so the chances multiply (5bio5). The grandfather is a second road of the same length, and the two roads add.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy and Sarah’s roads">
+\text{via grandmother: } 4 \text{ steps} \to \left(\tfrac12\right)^4 @@ up two, down two
+\text{via grandfather: } 4 \text{ steps} \to \left(\tfrac12\right)^4 @@ 
+\htmlClass{new}{\tfrac1{16} + \tfrac1{16} = \tfrac18} @@ first cousins
+  </pre>
+  <p data-pid="dccda3">From here on, the <i>shared share</i> of two relatives is the share of their genes they hold as copies of one ancestral copy. The same counting gives a half for brothers and sisters, two roads of two steps, and a quarter for a half-brother, one road of two steps. A parent and child are one step apart, so a half.</p>
+  <p data-pid="077342">If Randy and Sarah had a child, that child’s two copies of a gene could be one grandparent’s copy come down both sides. The chance is half their shared share: a copy picked at random from Randy and one from Sarah are one copy with chance half their shared share, and the child gets one random copy from each. From here on, the <i>kinship</i> of two individuals is that chance, and a child’s <i>doubling chance</i> is its parents’ kinship.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a child of first cousins">
+\text{kinship of Randy and Sarah: } \tfrac12 \cdot \tfrac18 @@ 
+\htmlClass{new}{\text{doubling chance} = \tfrac1{16}} @@ both copies one ancestral copy
+  </pre>
+  <p data-pid="388d9d">Road-counting technique: <b>the shared share of two relatives is the sum, over every road that runs up from one to a common ancestor and down to the other without passing anyone twice, of a half to the number of steps in the road; their kinship is half that, and the doubling chance of their child is their kinship</b>. An ancestor who is already inbred multiplies the roads through it by one more than its own doubling chance.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·bio4.2.1</span><span class="ph understand">understand</span>Why does each road between two relatives add a half to the number of its steps, and how is the doubling chance of their child found from their shared share?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5bio43">
+  <h2 class="sthead"><span class="stno">5bio43</span>More Ancestor Slots Than People</h2>
+  <p data-pid="6f37c0">Terry draws his family tree backwards: 2 parents, 4 grandparents, 8 great-grandparents, doubling at each generation (4g4). Thirty generations back, at a generation every twenty-five to thirty years, is about eight hundred years ago. The tree has a slot for each ancestor in that generation.</p>
+  <pre class="lines" data-k="ember" data-label="this page: slots thirty generations back">
+2^{10} = 1024 > 1000 @@ 
+2^{30} = \left(2^{10}\right)^3 > 1000^3 @@ a power of a power (4g13)
+\htmlClass{new}{2^{30} > 1\,000\,000\,000} @@ over a thousand million slots
+  </pre>
+  <p data-pid="18aec0">Eight hundred years ago the whole world held only a few hundred million people. There are more slots than people, so some person must fill more than one slot, and many fill a great many. The tree folds in on itself. It folds sooner in a small or isolated people, and it folds visibly in one step whenever cousins have children: a child of Randy and Sarah has 8 great-grandparent slots and only 6 great-grandparents.</p>
+  <p data-pid="e57dda">Go further back and the fold is total. Once someone is an ancestor of everyone alive now, so are that person’s parents, and the share of the people of a past time who are everyone’s ancestor only grows going back. Far enough back, everyone then alive is either an ancestor of all people now or of none. Computer models of how people moved and married put that time at only several thousand years ago.</p>
+  <p data-pid="dfda4a">Fold technique: <b>n generations back a family tree has 2 to the n slots; once that passes the number of people then alive, slots must repeat, and far enough back every person then alive is an ancestor of everyone now or of no one</b>. Saying how far back needs a model of how people moved and paired, which rung 17 carries.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·bio4.3.1</span><span class="ph understand">understand</span>Why must the slots of a family tree repeat far enough back, and what is true of every person alive at a time far enough in the past?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5bio44">
+  <h2 class="sthead"><span class="stno">5bio44</span>When Helping a Relative Pays</h2>
+  <p data-pid="2a9462">Claire watches a flock of small birds. When a hawk comes, one bird calls a warning, and the caller is more likely to be caught than the rest. A gene that makes a bird call loses copies when the caller dies. It gains copies if the call saves relatives who carry the same gene, each with chance their shared share. Count the cost and the benefit in young that will be raised: c lost by the caller, b saved among those it warns.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one call">
+c = \tfrac1{10} @@ the caller’s risk, in its own young
+b = 1,\ \ r = \tfrac12 @@ young saved among sisters
+\htmlClass{new}{r \cdot b = \tfrac12 > \tfrac1{10}} @@ calling spreads
+  </pre>
+  <p data-pid="c4ac12">Among strangers, with shared share 0, the same call never pays. The rule gives the old quip its arithmetic: giving your life pays for more than two brothers or more than eight cousins, since two times a half and eight times an eighth are each exactly one life. In honeybees a father has one set of chromosomes, not two, and hands all of it to every daughter, so sisters share a half times one plus a half times a half: three quarters, more than they would share with daughters.</p>
+<div class="eqline c6" data-tex="\tfrac12 \cdot 1 + \tfrac12 \cdot \tfrac12 = \tfrac34"></div>
+  <p data-pid="880df7">Kin-help technique: <b>a gene for helping relatives spreads when the shared share of helper and helped, times the benefit to the helped, is more than the cost to the helper, benefit and cost measured in young raised</b>. It is an inequality (5a5), and footing 2 supplies the shared share. Measuring benefit and cost in a wild flock is the hard part, not the arithmetic.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·bio4.4.1</span><span class="ph understand">understand</span>When does a gene for helping relatives spread, and why does help between strangers never pay by that rule?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5bio45">
+  <h2 class="sthead"><span class="stno">5bio45</span>Breeding the Least Related First</h2>
+  <p data-pid="d8e969">Evita keeps the studbook for a zoo herd of a desert antelope that once survived only in captivity. Every pairing should keep as much of the founders’ variety as she can. From the studbook she fills a table of kinships: animals A and B are full siblings, C is their half-sibling, and D is unrelated. An animal’s kinship with itself is a half, the chance that two copies picked from it with replacement are the same copy.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>row mean</th></tr>
+    <tr><td>A</td><td>1/2</td><td>1/4</td><td>1/8</td><td>0</td><td>7/32</td></tr>
+    <tr><td>B</td><td>1/4</td><td>1/2</td><td>1/8</td><td>0</td><td>7/32</td></tr>
+    <tr><td>C</td><td>1/8</td><td>1/8</td><td>1/2</td><td>0</td><td>6/32</td></tr>
+    <tr><td>D</td><td>0</td><td>0</td><td>0</td><td>1/2</td><td>4/32</td></tr>
+  </table></div>
+  <p data-pid="b91a44">The table is symmetric: A’s kinship with B is B’s with A. From here on, an animal’s <i>mean kinship</i> is the mean of its row (5stat1). A low mean kinship means its genes are rare in the herd. So D breeds first, then C, and a pair is chosen with low kinship to each other: D with C.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the herd as a whole">
+\text{herd: } \tfrac{7 + 7 + 6 + 4}{32 \cdot 4} = \tfrac3{16} @@ the mean of the row means
+\text{variety: } 1 - \tfrac3{16} = \tfrac{13}{16} @@ chance two copies drawn are not one copy
+\text{four founders: } 1 - \tfrac18 = \tfrac78 @@ no two related
+\htmlClass{new}{\tfrac{13}{16} \div \tfrac78 = \tfrac{13}{14}} @@ about 93% of the founders’ variety
+  </pre>
+  <p data-pid="e00b28">Mean-kinship technique: <b>build the table of kinships of every pair in the herd from the studbook, take each animal’s row mean, breed the animals with the lowest mean kinship first and pair animals with low kinship to each other, and track the herd’s variety as one less its mean kinship, against the founders’ own</b>. Programmes aim to keep at least nine tenths of the founders’ variety for a hundred years. How fast a herd of a given size loses variety each generation is carried by rung 30.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·bio4.5.1</span><span class="ph understand">understand</span>Why does an animal with the lowest mean kinship breed first, and how is the herd’s variety read from its table of kinships?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5bio46">
+  <h2 class="sthead"><span class="stno">5bio46</span>Moves to Watch Out For</h2>
+  <p data-pid="87bdba">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{first cousins share } \left(\tfrac12\right)^4\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; there are two roads, one through each grandparent, and they add to an eighth (5bio42)
+\text{child of cousins: doubling chance } \tfrac18\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the doubling chance is the parents’ kinship, half their shared share (5bio42)
+\text{full count} = \text{the larger depth}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; that is the long-side count; the full count adds both depths (5bio41)
+2^{30} \text{ different ancestors}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; there were far fewer people than slots, so slots repeat (5bio43)
+\text{help whenever } b > c\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the benefit to a relative counts only times the shared share (5bio44)
+\text{breed the most related pair first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the lowest mean kinship breeds first, paired with low kinship (5bio45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·bio4.6.1</span><span class="ph understand">understand</span>Which move above forgets that two relatives can be joined by more than one road, and how are the roads combined?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·bio4.7.1</span><span class="tagq">do</span>Draw a family tree with a pair of second cousins, and find their full count, long-side count, shared share, and the doubling chance of a child of theirs.</div>
+  <div class="chq"><span class="chid">5·bio4.7.2</span><span class="tagq">make</span>Make up a family tree in which two people are related through two different common ancestors at different depths, and add their roads.</div>
+  <div class="chq"><span class="chid">5·bio4.7.3</span><span class="tagq">converse</span>A larger shared share always means a smaller full count when there is one road. Decide whether that still holds when relatives are joined by several roads, and give an example or a reason.</div>
+  <div class="chq"><span class="chid">5·bio4.7.4</span><span class="tagq">edge</span>Two relatives are joined through a common ancestor who is already inbred. Say how the roads through that ancestor change, and why.</div>
+  <div class="chq"><span class="chid">5·bio4.7.5</span><span class="tagq">open</span>Helping a relative is said to pay when shared share times benefit beats cost. Say what you would have to measure in a wild group to test the rule, and why that is hard.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05bio3.html">← 5·bio3 · what happens when genes hide each other?</a><a href="r05bio5.html">5·bio5 · how big is a genome, and how fast is it copied and read? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f65d34">Relation by descent is <b>consanguinity</b>. The full count is the <b>civil law method</b> of computing degrees and the long-side count the <b>canon law</b> or <b>common law method</b>; limits on marriage are <b>prohibited degrees of kinship</b>, a marriage of an aunt or uncle with a niece or nephew is <b>avunculate marriage</b>, and laws differ by place, as in <b>cousin marriage law in the United States</b> and <b>Article 809 of the Korean Civil Code</b>. The shared share is the <b>coefficient of relationship</b>, r; the kinship is the <b>coefficient of kinship</b> or <b>coancestry</b>; the doubling chance is the <b>inbreeding coefficient</b>, F; one ancestral copy in two places is <b>identity by descent</b>; and road counting is <b>path analysis</b> or <b>path counting</b>. Repeated slots are <b>pedigree collapse</b>; the time when everyone was an ancestor of all or none is the <b>identical ancestors point</b>, later than the <b>most recent common ancestor</b> of everyone alive. The kin-help rule is <b>Hamilton’s rule</b>, part of <b>kin selection</b> and <b>inclusive fitness</b>; the bees’ one-set fathers make them <b>haplodiploid</b>. Mean kinship is used in a <b>Species Survival Plan</b>, the variety is <b>gene diversity</b> or <b>expected heterozygosity</b>, and the founders’ share kept is the usual goal of animals in <b>captivity</b> for conservation; the antelope is the <b>Arabian oryx</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="00d5d5">Sewall Wright introduced the coefficients of inbreeding and relationship and path counting in 1921 to 1922. William D. Hamilton published his rule in 1964; J. B. S. Haldane’s quip about two brothers or eight cousins is told from the 1950s. Douglas Rohde, Steve Olson and Joseph Chang modelled the identical ancestors point in 2004. The Arabian oryx died out in the wild in 1972 and was returned to Oman from captive herds in 1982. The Species Survival Plan began in 1981, and Robert Lacy and others set out breeding by mean kinship in the 1990s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

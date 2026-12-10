@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·crypt2 · Can Writing a Message in a Square Hide It?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05comp2.html">← 5·comp2 what sells together?</a><a href="r05crypt3.html">next: 5·crypt3 how many names can a few signs make? →</a></p>
+  <div class="tags"><span class="tag crypt">5·crypt2 · cryptography</span></div>
+  <h1>Can Writing a Message in a Square Hide It?</h1>
+  <p data-pid="35a203">Can writing a message in a square hide it? A puzzle club writes in shapes cut from a grid. Two friends signal across a valley by holding up torches for a row and a column. A note is written across in rows and copied out down the columns, and every letter is still there, only out of place. A square can do three things to a message: swap each letter for a sign, move the letters to new places, or split each letter into a row and a column and send the two parts apart. This page works each one, counts how many ways it can be done with 4k’s counting, and shows how tallies of letter pairs undo each of them.</p>
+  <p class="gesture" data-pid="999cbc">Draw the square and write the letters in. To swap, read each letter’s cell as a sign. To move, write the message in rows and read it out by columns in an agreed order. To split, write each letter as its row and its column, then shuffle or regroup those parts. To break any of them, look for what survived: the letters themselves, their tallies, or the tallies of pairs.</p>
+</header>
+
+<section class="class step" data-step="5crypt21">
+  <h2 class="sthead"><span class="stno">5crypt21</span>A Strange Alphabet Is Still a Swap</h2>
+  <p data-pid="f49fdb">Terry’s puzzle club writes notes in shapes. The first nine letters sit in the cells of a noughts-and-crosses grid, the next nine in a second grid with a dot in each cell, and the last eight in the four wedges of two X shapes, the second dotted. A letter is written as the outline of its cell: a letter in the middle cell is a square, a letter in a corner cell is an angle.</p>
+  <p data-pid="19046e">The club’s second alphabet is the alphabet read backwards: a and z swap, b and y, and so on. With letters as numbers, a as 0 to z as 25 (4crypt1), it is one line, and running it twice gives back the start, by 4f10’s taking away.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the backwards alphabet">
+p \mapsto 25 - p @@ a is 0, z is 25
+25 - (25 - p) = p @@ twice is no change
+\htmlClass{new}{\text{wizard} \mapsto \text{draziw}} @@ w 22 to d 3, i 8 to r 17, and so on
+  </pre>
+  <p data-pid="44459b">Sign technique: <b>a fixed alphabet of signs, however strange it looks, is a matching of signs with letters (4k1); it has no key, so its whole secret is the table, and once each sign is named by a letter it is an ordinary swap of letters.</b> Shapes, runes or stick figures change nothing: give each new sign a letter of its own and the message becomes a swapped alphabet, and every letter keeps its tally. Breaking a swap from tallies is 10crypt’s; here it is enough that anyone who has seen the table can read every note.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·crypt2.1.1</span><span class="ph understand">understand</span>Why is a fixed alphabet of strange signs no stronger than a swap of letters, and what is its whole secret?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5crypt22">
+  <h2 class="sthead"><span class="stno">5crypt22</span>Every Letter Has a Row and a Column</h2>
+  <p data-pid="009ed7">Jean and Randy signal across a valley with torches. They agree on a square of five rows and five columns holding the alphabet, i and j sharing a cell. For each letter Jean raises torches for its row, then torches for its column, and Randy writes the two numbers down.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the square, rows by columns">
+1\!:\ \text{a b c d e}\qquad 2\!:\ \text{f g h i k} @@ 
+3\!:\ \text{l m n o p}\qquad 4\!:\ \text{q r s t u} @@ 
+5\!:\ \text{v w x y z} @@ i and j share 24
+\htmlClass{new}{\text{come} \mapsto 13\ 34\ 32\ 15} @@ row first, then column
+  </pre>
+  <p data-pid="d90792">From here on, a letter’s <i>grid pair</i> is its row number and its column number, an ordered pair in 2i’s sense. Five rows by five columns give 5 · 5 = 25 cells (4k6), one short of the alphabet, which is why two letters share.</p>
+  <p data-pid="7fd788">Grid-pair technique: <b>a square of side n turns each of up to n · n signs into a pair of numbers, each below n + 1, so a few small signals can send a whole alphabet.</b> Jean needs at most five torches at a time. Alone the square is only a swap, letters for pairs, and a pair keeps its letter’s tally. Its strength comes when the two halves of each pair are sent apart, in footing 5.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·crypt2.2.1</span><span class="ph understand">understand</span>What does a square of rows and columns do to each letter, and why is it, by itself, no stronger than a swap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5crypt23">
+  <h2 class="sthead"><span class="stno">5crypt23</span>Write in Rows, Read in Columns</h2>
+  <p data-pid="124482">Claire passes Sarah a note: the key is in the blue pot. She writes it in rows of four under the agreed word CAKE, then copies out the columns in the alphabetical order of the word’s letters: A, C, E, K.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four columns under CAKE">
+\text{C A K E} @@ the key word
+\text{t h e k}\ \ \text{e y i s}\ \ \text{i n t h} @@ rows 1 to 3
+\text{e b l u}\ \ \text{e p o t} @@ rows 4 and 5
+\htmlClass{new}{\text{HYNBP TEIEE KSHUT EITLO}} @@ columns A, C, E, K
+  </pre>
+  <p data-pid="eb83f1">From here on, a <i>place-shuffle cipher</i> keeps every letter as it is and changes only where it stands. Writing on two lines in a zigzag is the same move with two rows; winding a strip round a rod and writing along it is the same move with as many columns as the rod has turns. Writing into a grid and reading it along a spiral or a snaking route is another.</p>
+  <p data-pid="b2216e">Column technique: <b>write the message in rows of k letters and read the columns out in the order the key gives; there are k! orders of k columns (4k11), and every letter keeps its tally, so the cipher text has the tallies of plain writing.</b> That last fact gives the method away at once: a cipher text whose letters are counted like plain writing has been shuffled, not swapped.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·crypt2.3.1</span><span class="ph understand">understand</span>What does a place-shuffle cipher change and what does it keep, and how many orders can columns be read in?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5crypt24">
+  <h2 class="sthead"><span class="stno">5crypt24</span>Breaking a Column Shuffle</h2>
+  <p data-pid="c82228">Mike finds Claire’s note: twenty letters, HYNBPTEIEEKSHUTEITLO. The tallies look like plain writing, so he guesses a column shuffle. A full grid has the same number of letters in each column, so he tries column counts that divide twenty: two, four, five, ten.</p>
+  <p data-pid="016267">With four columns he cuts the text into four pieces of five and stands them side by side. Then he moves the columns about, looking for rows that begin with common pairs such as th, he and in.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s four columns">
+\text{H T K E},\ \ \text{Y E S I},\ \ \text{N I H T} @@ the first three rows as cut
+\text{T H: th, ey, in, eb, ep} @@ second before first
+\text{T H E K: the, eyi, int} @@ then the fourth
+\htmlClass{new}{\text{thek eyis inth eblu epot}} @@ then the third: the key is in the blue pot
+  </pre>
+  <p data-pid="38ed91">Anagram technique: <b>to break a column shuffle, try column counts that fit the length, cut the text into columns, and move them about until the rows show common letter pairs; each good pair fixes two columns next to each other.</b> Mike never tried the 24 orders one by one: two good pairs fixed three columns, and the fourth had only one place left. Shuffling twice, with a second key on the first one’s output, breaks the rows apart and defeats this attack; it is still a shuffle, and two messages of the same length shuffled with the same keys can be lined up and broken together.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·crypt2.4.1</span><span class="ph understand">understand</span>How does an attacker choose the number of columns, and what tells them which columns stand next to each other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5crypt25">
+  <h2 class="sthead"><span class="stno">5crypt25</span>Pulling a Letter’s Two Halves Apart</h2>
+  <p data-pid="fa4d39">Evita sends Mike a postcard in a club cipher built on footing 2’s square. She writes the grid pair of each letter of “meet” in a column, rows on top and columns underneath, then reads the top line and the bottom line as one string, two numbers at a time, and turns each pair back into a letter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: “meet” pulled apart">
+\text{rows: } 3\ 1\ 1\ 4 @@ m 32, e 15, e 15, t 44
+\text{columns: } 2\ 5\ 5\ 4 @@ 
+3\,1\ 1\,4\ 2\,5\ 5\,4 @@ one string, read in pairs
+\htmlClass{new}{\text{meet} \mapsto \text{LDKY}} @@ cells 31, 14, 25, 54
+  </pre>
+  <p data-pid="405103">From here on, to <i>pull apart</i> a message is to turn each letter into its grid pair and then move the halves so that the two halves of one letter no longer travel together. In “meet” the two e’s came out as two different letters, D and K: each cipher letter is built from halves of two different plain letters, so neither letter tallies nor pair tallies carry straight through.</p>
+  <p data-pid="d0dbf6">Pull-apart technique: <b>turn each letter into its row and its column, then regroup or shuffle the halves before turning them back into signs; every sent sign then mixes halves of different letters.</b> A square of six by six holds 6 · 6 = 36 signs, the letters and the ten digits, and labelling its rows and columns with six letters lets the halves be shuffled by footing 3’s columns before they are sent. A board that gives the commonest letters one digit and the rest two pulls the message into an uneven string of digits.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·crypt2.5.1</span><span class="ph understand">understand</span>What does pulling a message apart do to the two halves of each letter, and why do the tallies of single letters stop showing through?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5crypt26">
+  <h2 class="sthead"><span class="stno">5crypt26</span>Letters Two at a Time</h2>
+  <p data-pid="3011e6">Joy sends Randy “meet at noon”. They share the key word lantern: its letters go into the square first, repeats dropped, then the rest of the alphabet, i and j sharing. Joy splits the message into pairs, me et at no on, and turns each pair into a new pair by three rules.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lantern square">
+\text{l a n t e}\quad \text{r b c d f} @@ 
+\text{g h i k m}\quad \text{o p q s u} @@ 
+\text{v w x y z} @@ five rows of five
+  </pre>
+  <p data-pid="e0b8a4">Same row: each letter becomes the one to its right, starting again at the row’s end. Same column: each becomes the one below it. Otherwise the two letters mark two corners of a box, and each becomes the corner in its own row and the other letter’s column. A pair of the same letter, as in “balloon”, is split with an x: ba lx lo on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s five pairs">
+\text{me} \to \text{UF} @@ same column: one down each
+\text{et} \to \text{LE} @@ same row: one right, l after e
+\text{at} \to \text{NE},\ \ \text{no} \to \text{LQ} @@ box corners
+\htmlClass{new}{\text{on} \to \text{QL}} @@ the reverse of no’s pair
+  </pre>
+  <p data-pid="5656f4">Pair technique: <b>split the message into pairs and replace each pair through a keyed square, by row, column and box rules; the cipher works on 25 · 24 = 600 pairs (4k6), not on 26 letters, so single-letter tallies no longer show.</b> Two or four squares used together, one for each letter of the pair, do the same job with more key.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·crypt2.6.1</span><span class="ph understand">understand</span>What rules turn a pair of letters into a new pair through a keyed square, and why does working on pairs hide the tallies of single letters?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5crypt27">
+  <h2 class="sthead"><span class="stno">5crypt27</span>Pair Tallies Break the Pair Square</h2>
+  <p data-pid="e84d75">Mike collects many of Joy’s letters in the lantern square, all of them long. Single letters tell him little now, but each plain pair always becomes the same cipher pair, so pairs keep their tallies, as single letters did in a swap.</p>
+  <p data-pid="8219cc">Three facts narrow his search. The commonest cipher pairs stand for the commonest plain pairs, such as th, he, in and er. A pair and its reverse become a pair and its reverse, because every rule treats the two letters alike: no became LQ and on became QL. And no cipher pair, read in place, has a letter twice, because doubled letters were split before encrypting.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reverses in the lantern square">
+\text{er} \to \text{LF},\ \ \text{re} \to \text{FL} @@ 
+\text{th} \to \text{AK},\ \ \text{ht} \to \text{KA} @@ 
+\htmlClass{new}{\alpha\beta \to \gamma\delta \;\Rightarrow\; \beta\alpha \to \delta\gamma} @@ always
+  </pre>
+  <p data-pid="b43d27">Pair-tally technique: <b>a cipher that replaces pairs keeps the tally of each pair, so rank the cipher pairs against the commonest plain pairs, use the rule that a pair and its reverse go to a pair and its reverse, and rebuild the square from the pairs found.</b> Each pair found puts two letters in a row, a column or a box of the square, and a few such placings fix most of it. Six hundred pairs need much more text than twenty-six letters to tally, which is all the strength the square buys.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·crypt2.7.1</span><span class="ph understand">understand</span>Why does a cipher that replaces pairs keep the tallies of pairs, and what does the rule about a pair and its reverse give an attacker?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5crypt28">
+  <h2 class="sthead"><span class="stno">5crypt28</span>Moves to Watch Out For</h2>
+  <p data-pid="9aef8c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{new signs, so a new kind of cipher}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a fixed sign alphabet is a matching of signs with letters, a swap with no key (5crypt21)
+\text{tallies like plain writing, so a swap}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a swap moves the tallies to other letters; tallies that look plain mean the letters were only shuffled (5crypt23)
+\text{try all column orders one by one}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but each good letter pair fixes two columns side by side and cuts the search (5crypt24)
+\text{grid pairs alone hide the tallies}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each pair stands for one letter and keeps its tally until the halves are pulled apart (5crypt22)
+\text{me then em: unrelated pairs}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a pair and its reverse always go to a pair and its reverse (5crypt27)
+\text{encrypt the pair ee as it stands}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a doubled pair is split with an x before the square is used (5crypt26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·crypt2.8.1</span><span class="ph understand">understand</span>Which move above mistakes a shuffle for a swap, and what do the letter tallies of a shuffled message look like?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·crypt2.9.1</span><span class="tagq">do</span>Choose a short message and a key word, write the message in rows under the key word, and read out the columns in the key’s order. Then break your own cipher text from the letter pairs, without the key.</div>
+  <div class="chq"><span class="chid">5·crypt2.9.2</span><span class="tagq">make</span>Make up a fixed alphabet of signs of your own, built from a grid, and say exactly how much of its strength is left once an attacker names each sign by a letter.</div>
+  <div class="chq"><span class="chid">5·crypt2.9.3</span><span class="tagq">converse</span>Every pair rule of the keyed square turns a pair and its reverse into a pair and its reverse. Decide whether any cipher that keeps this property must work on pairs through a square, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">5·crypt2.9.4</span><span class="tagq">edge</span>A message’s length does not fill the last row of a column grid. Say how that changes the attacker’s choice of column counts, and what the short columns give away.</div>
+  <div class="chq"><span class="chid">5·crypt2.9.5</span><span class="tagq">open</span>Pulling letters apart into halves spreads each letter through the message. Say how you would measure how far a single letter’s influence spreads, and whether doing it twice is always better than doing it once.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05comp2.html">← 5·comp2 · what sells together?</a><a href="r05crypt3.html">5·crypt3 · how many names can a few signs make? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="cca39d">A fixed sign alphabet is a <b>monoalphabetic substitution</b> in disguise: the club’s shapes are the <b>pigpen cipher</b> (or Freemasons’ cipher), the backwards alphabet is <b>Atbash</b>, and stick figures and runes are other examples, such as the <b>dancing men</b>. The square of grid pairs is the <b>Polybius square</b>; knocked through a wall it is the <b>tap code</b>. A place-shuffle cipher is a <b>transposition cipher</b>: writing in columns under a key word is <b>columnar transposition</b>, the zigzag is the <b>rail fence cipher</b>, the rod is the <b>scytale</b>, a spiral or snaking read is a <b>route cipher</b>, and shuffling twice is <b>double transposition</b>; breaking by moving columns is <b>multiple anagramming</b>. Pulling apart is <b>fractionation</b>: footing 5’s rows-then-columns method is the <b>bifid cipher</b> (the three-coordinate cube version is <b>trifid</b>), the six by six square with a column shuffle is <b>ADFGVX</b>, the board of one and two digits is the <b>straddling checkerboard</b>, and adding square numbers to a key’s numbers is the <b>Nihilist cipher</b>. The pair square is the <b>Playfair cipher</b>, its cousins are the <b>two-square</b> and <b>four-square ciphers</b>, and a cipher on pairs is a <b>digraph</b> (or digraphic) substitution.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="57ce28">Atbash appears in Hebrew writing more than two thousand years ago. Polybius described signalling letters by torches from a five by five table in the second century BC, and Spartan generals were said to wind messages round a scytale. The pigpen cipher was used by Freemasons in the eighteenth century, and Arthur Conan Doyle’s “The Adventure of the Dancing Men” appeared in 1903. Charles Wheatstone invented the pair square in 1854, and it took the name of Lyon Playfair, who promoted it; Félix Delastelle described bifid in 1901 and four-square soon after. Fritz Nebel’s ADFGVX went into service in 1918 and was broken that year by Georges Painvin.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

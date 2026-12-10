@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·comp7 · Can a Number Catch Its Own Mistakes?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04comp6.html">← 4·comp6 can bars and pulses spell a number?</a><a href="r04crypt2.html">next: 4·crypt2 can a message hide behind ordinary words? →</a></p>
+  <div class="tags"><span class="tag comp">4·comp7 · computing</span></div>
+  <h1>Can a Number Catch Its Own Mistakes?</h1>
+  <p data-pid="3de69e">Can a number catch its own mistakes? A number copied by hand, read over a phone or typed into a form goes wrong in a few common ways: one digit changed, or two neighbours swapped. A number can be made to carry a little extra that notices. The oldest version carries a sealed copy of the count with the goods. The newer ones add digits: a weighted sum of the digits, divided, with the remainder kept (4j7). This page seals a count in clay, builds two check digits by remainders of eleven and proves what they catch with 4j14’s prime that divides a product, finds the swaps that weights of seven, three and one miss, checks a long bank number by remainders of 97 taken piece by piece, and checks an adding machine by multiplying every number before it is added.</p>
+  <p class="gesture" data-pid="95cf1f">Ask what mistake you want to catch, and what it does to the weighted sum: a changed digit adds its weight times the change, a swap adds the difference of the weights times the difference of the digits. The mistake goes unnoticed exactly when that amount is a multiple of the number you divide by. So choose weights and a divisor that share no factor with any change a mistake can make.</p>
+</header>
+
+<section class="class step" data-step="4comp71">
+  <h2 class="sthead"><span class="stno">4comp71</span>A Count Sealed With the Goods</h2>
+  <p data-pid="592532">Joy sells six sheep to Claire, who lives a day’s walk away, and Randy drives them there. Joy makes six small clay tokens, one for each sheep, presses each into the outside of a soft clay ball, puts the tokens inside and closes the ball. She rolls a small carved roller of her own across the clay, so her pattern covers it. Randy carries the ball with the flock.</p>
+  <p data-pid="dee164">Claire matches the sheep one to one with the marks on the outside (4k1). If they match, the ball stays shut. If Randy says a sheep died on the road, or Claire says one is missing, they break the ball together and count the tokens, which nobody could change without breaking Joy’s pattern.</p>
+  <p data-pid="58f270">From here on, a <i>sealed count</i> is a copy of a count that travels with the goods and cannot be changed without leaving a sign. Sealed-count technique: <b>send with the goods a sealed copy of the count and a copy anyone can read; check the goods against the open copy, and open the sealed one only when the open copy is disputed.</b></p>
+  <p data-pid="d53b62">The same idea guards goods at a border: a sealed paper from the officer says the duty is paid and how much was declared, and the officer at the far end checks the load against it. Every check digit below is a sealed count made of arithmetic: a short number worked out from the rest, which a changed digit no longer fits.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp7.1.1</span><span class="ph understand">understand</span>What does a sealed count protect against that an open count alone does not, and why is the sealed copy opened only in a dispute?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp72">
+  <h2 class="sthead"><span class="stno">4comp72</span>Two Check Digits From Remainders of Eleven</h2>
+  <p data-pid="642818">Jean fills in a form with her tax number, nine digits and then two check digits: 111.444.777-35. The form tests the last two before it accepts the rest.</p>
+  <p data-pid="ef82e7">The first check digit: weight the nine digits by 10, 9, 8, down to 2, add, and take the remainder by 11. The digit is 11 less the remainder, but 0 when the remainder is 0 or 1. The second does the same over ten digits, the first check digit included, with weights 11 down to 2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 111.444.777">
+10 + 9 + 8 + 4 \cdot (7 + 6 + 5) + 7 \cdot (4 + 3 + 2) @@ weights 10 to 2
+= 162 = 11 \cdot 14 + 8 @@ remainder 8 (4j7)
+11 + 10 + 9 + 4 \cdot (8 + 7 + 6) + 7 \cdot (5 + 4 + 3) + 2 \cdot 3 @@ weights 11 to 2, with the 3
+= 204 = 11 \cdot 18 + 6 @@ remainder 6
+\htmlClass{new}{11 - 8 = 3,\ \ 11 - 6 = 5} @@ the check digits 3 and 5
+  </pre>
+  <p data-pid="8ae2aa">Remainder-of-eleven technique: <b>weight the digits by different numbers from 2 to 10 and divide the sum by 11; a changed digit moves the sum by its weight times the change, a swap of neighbours by the difference of the digits, and 11, a prime, divides neither, so the remainder changes.</b> By 4j14 a prime that divides a weight times a change divides one of them, and both are less than 11 and not 0. Neighbouring weights differ by 1, so a swap of digits a and b moves the sum by the larger less the smaller.</p>
+  <p data-pid="5989c9">Turning remainder 1 into the digit 0 has a cost: a mistake that moves the remainder from 0 to 1 goes through. Journal numbers avoid that cost by writing X for a check of ten, so every remainder has its own check character.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp7.2.1</span><span class="ph understand">understand</span>Why does dividing a weighted sum by a prime catch every single changed digit and every swap of neighbours, and what is lost when two remainders share one check digit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp73">
+  <h2 class="sthead"><span class="stno">4comp73</span>Weights Seven, Three, One</h2>
+  <p data-pid="0d3d70">Mike’s travel document has a line of letters and digits along the bottom, made for machines to read. Each field ends in a check digit. Its rule: weight the characters by 7, 3, 1, 7, 3, 1 and so on, add, and keep the remainder by 10. Letters count as 10 to 35, and the filler sign as 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: document number 740512">
+7 \cdot 7 + 3 \cdot 4 + 1 \cdot 0 + 7 \cdot 5 + 3 \cdot 1 + 1 \cdot 2 @@ 
+= 49 + 12 + 0 + 35 + 3 + 2 = 101 @@ 
+\htmlClass{new}{101 = 10 \cdot 10 + 1} @@ check digit 1
+  </pre>
+  <p data-pid="5279d0">Every single changed digit is caught. The change moves the sum by w · d, with w one of 7, 3, 1 and d from 1 to 9. For 10 to divide it, 2 and 5 must both divide it; neither divides w, so by 4j14 both divide d, which is less than 10.</p>
+  <p data-pid="f31230">Swaps are another matter. Swapping neighbours with weights 7 and 1 moves the sum by 6 times the difference of the digits; with 3 and 1, by 2 times it; with 7 and 3, by 4 times it. Each is a multiple of 10 when the digits differ by 5.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the 0 and the 5 swapped">
+745012:\ 49 + 12 + 5 + 0 + 3 + 2 = 71 @@ weights 1 and 7 swapped digits
+\htmlClass{new}{71 = 10 \cdot 7 + 1} @@ check digit 1 again: missed
+  </pre>
+  <p data-pid="70d73a">Missed-swap technique: <b>a swap of neighbours goes unnoticed exactly when the difference of their weights times the difference of the digits is a multiple of the divisor; with a divisor of 10 some weight differences are even, so swaps of digits five apart get through.</b> A prime divisor larger than every weight and digit, as with eleven, leaves no such gap.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp7.3.1</span><span class="ph understand">understand</span>Which swaps of neighbouring digits does a check miss when its divisor is not prime, and why can every single changed digit still show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp74">
+  <h2 class="sthead"><span class="stno">4comp74</span>Remainders of Ninety-Seven, Piece by Piece</h2>
+  <p data-pid="761bde">Terry types a bank account number from abroad: GB82 WEST 1234 5698 7654 32. The two digits after the country letters are the check. The test: move the first four characters to the end, turn each letter into a number, A as 10 up to Z as 35, and divide by 97. The remainder must be 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: moving and turning">
+\text{WEST12345698765432GB82} @@ first four to the end
+\text{W, E, S, T} \to 32,\ 14,\ 28,\ 29 @@ letters as numbers
+3214282912345698765432161182 @@ twenty-eight digits
+  </pre>
+  <p data-pid="5c9121">Twenty-eight digits are too many to divide at once by hand. Take nine digits, keep the remainder, write it in front of the next seven, and go on. This works because the part already divided only matters through its remainder:</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the pieces work">
+u = 97 \cdot q + r @@ division with remainder (4j7)
+u \cdot 10^k + v = 97 \cdot q \cdot 10^k + (r \cdot 10^k + v) @@ spread (4g8)
+\htmlClass{new}{\text{same remainder as } r \cdot 10^k + v} @@ divides-the-rest (4j3)
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: four pieces">
+321428291 = 97 \cdot 3313693 + 70 @@ 
+702345698 \to 29,\ \ 297654321 \to 24 @@ remainder put in front each time
+\htmlClass{new}{2461182 = 97 \cdot 25373 + 1} @@ remainder 1: it passes
+  </pre>
+  <p data-pid="46c53e">Piecewise-remainder technique: <b>to find the remainder of a long number by a divisor, divide a front piece, write its remainder in front of the next digits, and repeat; the last remainder is the whole number’s.</b> Two check digits from remainders of 97, a prime, catch every single changed character and every swap of neighbours. Shipping containers use weights that double at each place with remainders of 11, a check of the same family.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp7.4.1</span><span class="ph understand">understand</span>Why may a long number be divided piece by piece, keeping only each remainder, and what does the remainder of the whole tell the reader?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp75">
+  <h2 class="sthead"><span class="stno">4comp75</span>Multiply First, Then Add</h2>
+  <p data-pid="aec85b">Mike’s adding machine sometimes slips: a single bit of its answer, in twos, comes out wrong. He stores every number three times over: 5 as 15, 4 as 12. The machine adds the stored numbers, 15 + 12 = 27, and 27 is three times 9, the true sum. Three times a plus three times b is three times a + b (4g8).</p>
+  <p data-pid="ed9bda">A slip adds or takes away one power of two. No power of two is a multiple of 3, since its only prime is 2 (4j18), so the slipped answer is not a multiple of 3 and the slip shows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a slip in the 4s bit">
+27 = 11011_2 \to 11111_2 = 31 @@ the 4s bit slips to 1
+\htmlClass{new}{31 = 3 \cdot 10 + 1} @@ remainder 1: a slip
+  </pre>
+  <p data-pid="915a1c">Multiply-first technique: <b>store every number as A times itself before adding; sums stay multiples of A, and a slip that adds or takes away an amount A does not divide leaves a remainder that shows it.</b> With a larger A the remainder can also say which bit slipped and which way. With A = 19, the powers of two from 1 to 256, added or taken away, leave eighteen different remainders.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>bit worth</th><th>1</th><th>2</th><th>4</th><th>8</th><th>16</th><th>32</th><th>64</th><th>128</th><th>256</th></tr>
+    <tr><th>slip up</th><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td><td>13</td><td>7</td><td>14</td><td>9</td></tr>
+    <tr><th>slip down</th><td>18</td><td>17</td><td>15</td><td>11</td><td>3</td><td>6</td><td>12</td><td>5</td><td>10</td></tr>
+  </table></div>
+  <p data-pid="501ffd">So 19 · 3 + 19 · 5 = 152, and an answer of 184 leaves remainder 13: the 32s bit slipped up. Take 32 away, and 152 is back. Rung 43 carries the arithmetic of such remainders further.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp7.5.1</span><span class="ph understand">understand</span>Why does a sum of numbers each stored as a multiple stay a multiple, and how can the remainder of a slipped answer say which bit slipped?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp76">
+  <h2 class="sthead"><span class="stno">4comp76</span>Moves to Watch Out For</h2>
+  <p data-pid="82f1ab">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{break the seal at every delivery}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but the seal is spent; check the open copy and break the seal only in a dispute (4comp71)
+\text{remainder 1: check digit 10}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a check is one digit: remainders 0 and 1 both give 0, or a letter stands for ten (4comp72)
+\text{weights } 7, 3, 1 \text{ catch every swap}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a swap of digits five apart moves the sum by a multiple of 10 (4comp73)
+\text{remainder 1 means a wrong account}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the test asks for remainder 1, and the check digits are chosen so (4comp74)
+\text{start the pieces from the right}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; each remainder goes in front of the next digits, so work from the left (4comp74)
+\text{store every number times 4}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a slip of a bit worth 4 or more is a multiple of 4 and slips through (4comp75)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp7.6.1</span><span class="ph understand">understand</span>Which move above trusts weights whose differences share a factor with the divisor, and which swaps get through?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·comp7.7.1</span><span class="tagq">do</span>Choose a number and work out two chained check digits by remainders of a prime. Then change one digit, and separately swap two neighbours, and show that each is caught.</div>
+  <div class="chq"><span class="chid">4·comp7.7.2</span><span class="tagq">make</span>Make up weights for a short number, with remainders by a divisor that is not prime, that catch every swap of neighbours, or show that no weights can, and say what changes when the divisor is a prime larger than every digit.</div>
+  <div class="chq"><span class="chid">4·comp7.7.3</span><span class="tagq">converse</span>A check that catches every single changed digit: decide whether it must also catch every swap of neighbours, and give a check that shows it or a reason none exists.</div>
+  <div class="chq"><span class="chid">4·comp7.7.4</span><span class="tagq">edge</span>Say what the multiply-first check does when two bits slip at once, and find two slips that cancel so that the answer is still a multiple.</div>
+  <div class="chq"><span class="chid">4·comp7.7.5</span><span class="tagq">open</span>Some primes have the property that the powers of two leave every nonzero remainder by them, which makes them good multipliers for finding which bit slipped. Whether such primes go on for ever is not known. Find a few, and say what a proof that they never run out would need to show.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04comp6.html">← 4·comp6 · can bars and pulses spell a number?</a><a href="r04crypt2.html">4·crypt2 · can a message hide behind ordinary words? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="33a498">A clay ball of tokens is a <b>bulla</b> (plural bullae), the roller is a <b>cylinder seal</b>, and a sealed paper from a customs officer is a <b>cocket</b>. A short number worked out from the rest is a <b>check digit</b>, or a <b>check character</b> when it may be a letter. The two digits from remainders of eleven are those of the Brazilian <b>CPF number</b>, and the X for ten is the <b>ISSN</b> check. The line along the bottom of a travel document is the <b>machine-readable zone</b>, set out in ICAO Document 9303 with the weights 7, 3, 1. The bank number is the <b>International Bank Account Number</b> (IBAN, ISO 13616), and its check is <b>MOD 97-10</b> of <b>ISO/IEC 7064</b>; doubling weights with remainders of eleven are the <b>ISO 6346</b> container check. Phone serial numbers (<b>IMEI</b>) use the <b>Luhn algorithm</b>, which r44comp teaches. Multiplying first is an <b>AN code</b>, a kind of <b>arithmetic code</b>; A is the code’s <b>generator</b>, and a prime whose powers of two leave every nonzero remainder has 2 as a <b>primitive root</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e64c87">Clay tokens and bullae were used in Mesopotamia from about 3500 BC; a bulla found at Nuzi held 48 tokens with a written list of 48 animals. Denise Schmandt-Besserat argued from the 1970s that the marks pressed on bullae led to writing, in <i>Before Writing</i> (1992). Cylinder seals date from the same period. The cocket was used by English customs from the late thirteenth century. Brazil set up the CPF in the 1960s. ICAO published the first machine-readable passport standard in 1980. ISO 7064 appeared in 1983, and the IBAN was standardised in 1997. Joseph Diamond proposed arithmetic codes in 1955, and David Brown studied AN codes for correcting single bits in 1960.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

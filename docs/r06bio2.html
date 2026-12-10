@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6·bio2 · How Do You Rebuild a Molecule From Its Pieces?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r06f.html">← 6f three things choice does</a><a href="r06chem2.html">next: 6·chem2 how do you pull a substance out and find its boiling point from a few drops? →</a></p>
+  <div class="tags"><span class="tag bio">6·bio2 · biology</span></div>
+  <h1>How Do You Rebuild a Molecule From Its Pieces?</h1>
+  <p data-pid="c87dcb">How do you rebuild a molecule from its pieces? A stretch of DNA is too small to read by eye, but an enzyme cuts it at every place that spells one short word, and a gel sorts the pieces by length. A protein is too small too, but an enzyme cuts it after certain units, and a machine weighs the pieces. Nobody sees the order. What is seen is a list of sizes, and the order is whatever arrangement gives every list at once. This page places cut sites on a line or a ring so that every cut’s pieces come out right, reads a plant’s or a dog’s inheritance off one band, two or three, weighs a piece by how long it takes to fly, names a protein by matching its pieces’ masses, scores a chain for how long it will last from its neighbouring pairs, and turns a chain round a wheel to see which side its oily units face.</p>
+  <p class="gesture" data-pid="b36e44">List every arrangement the pieces allow. Work out, for each one, the sizes it would give. Cross out each arrangement that gives a size not seen, or misses one that is, and keep what is left. When two arrangements survive, look for one more measurement that tells them apart.</p>
+</header>
+
+<section class="class step" data-step="6bio21">
+  <h2 class="sthead"><span class="stno">6bio21</span>Placing the Cuts So Every List Fits</h2>
+  <p data-pid="bd3fc2">Sarah has a piece of DNA ten thousand letters long. From here on, a <i>thousand-letter</i> is a length of a thousand DNA letters, the unit a gel is read in. Enzyme A cuts the piece into lengths 3 and 7. Enzyme B cuts it into 2 and 8. Cut by both, it gives 2, 1 and 7. The gel says which lengths are there, not in what order.</p>
+  <p data-pid="28f701">A’s cut is 3 from one end or 7 from it; B’s is 2 or 8. That is four placings, and Sarah works out what each would give when both enzymes cut.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four placings, both enzymes">
+\text{A at 3, B at 2: } 2,\ 1,\ 7 @@ fits
+\text{A at 3, B at 8: } 3,\ 5,\ 2 @@ crossed out
+\text{A at 7, B at 2: } 2,\ 5,\ 3 @@ crossed out
+\htmlClass{new}{\text{A at 7, B at 8: } 7,\ 1,\ 2} @@ fits: the first, read from the other end
+  </pre>
+  <p data-pid="33884d">From here on, a <i>cut map</i> is a placing of every enzyme’s cut sites along a piece. Map technique: <b>list every placing of the cut sites that each single cut’s lengths allow, work out the lengths each placing gives when the enzymes cut together, and keep only the placings that give exactly what was seen; a map and its mirror always fit together, since a piece has no marked front.</b> If A gives a pieces and B gives b, all of different lengths, there are a! · b! placings to check, by 4k11’s arrangements and 6c5’s count of pickings.</p>
+  <p data-pid="7670d3">A ring of DNA, of the kind bacteria carry, gives as many pieces as it has cuts, not one more, since no end is left over. A ring of ten with one A site and one B site gives 10 for each enzyme alone and two pieces, such as 4 and 6, for both: the gap between the sites, read either way round. 5·chem4 used the same plan on a protein: two cuts at different kinds of place, ordered by overlaps (5chem42), and units read off the gaps of a ladder (5chem43). Cutting only some of the sites, and fitting every distance between sites at once, is a longer search that rung 40 carries.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·bio2.1.1</span><span class="ph understand">understand</span>How does a list of lengths from two cuts, alone and together, fix where the cut sites lie, and why does a map’s mirror always fit as well?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6bio22">
+  <h2 class="sthead"><span class="stno">6bio22</span>One Band, Two or Three</h2>
+  <p data-pid="e9f205">Jean grows tomatoes, and one gene comes in two forms that look alike in the plant. In one form a single letter has changed, and that change breaks a place where an enzyme cuts. She copies a 500-letter stretch round the place from each plant and cuts it. The copy with the site gives 300 and 200; the copy without it stays at 500.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>the plant’s pair</th><th>pieces after the cut</th><th>bands on the gel</th></tr>
+    <tr><th>both with the site</th><td>300, 200</td><td>two</td></tr>
+    <tr><th>both without</th><td>500</td><td>one</td></tr>
+    <tr><th>one of each</th><td>500, 300, 200</td><td>three</td></tr>
+  </table></div>
+  <p data-pid="07961a">Every pair shows, so the bands read the pair the way 5bio10 read two forms that both show. Two three-band plants crossed give, by 5bio4’s grid, a quarter one-band, a half three-band and a quarter two-band.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three-band crossed with three-band">
+\{\text{with, without}\} \times \{\text{with, without}\} @@ 5bio4’s grid
+\htmlClass{new}{\tfrac14 \text{ two},\ \tfrac12 \text{ three},\ \tfrac14 \text{ one}} @@ bands in the offspring
+  </pre>
+  <p data-pid="6594c6">Jean’s dog Finn has a litter, and the father is Gomez or a neighbour’s dog. At one place in the DNA a short word repeats, and dogs differ in how many times. Each dog shows two lengths, one from each parent, or one length if both are the same. Finn shows 120 and 128, a pup 128 and 136, Gomez 132 and 140, the neighbour’s dog 136 and 144.</p>
+  <pre class="lines" data-k="ember" data-label="this page: who could be the father">
+\text{pup: } 128 \text{ and } 136 @@ one from each parent
+128 \text{ from Finn, so } 136 \text{ from the father} @@ 
+\text{Gomez: } 132,\ 140 @@ no 136: crossed out
+\htmlClass{new}{\text{neighbour: } 136,\ 144} @@ fits
+  </pre>
+  <p data-pid="988eb6">Band technique: <b>predict the bands each pair of forms gives, then read every plant or animal’s pair off its bands; an offspring must hold one band from each parent, so a parent with neither of the offspring’s bands is crossed out.</b> One place can cross a candidate out but never prove one in: many dogs share a length. Labs read many places at once, and how sure that makes them is a count of chances that rung 17 carries.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·bio2.2.1</span><span class="ph understand">understand</span>Why does a pair with one form of each give three bands when one form loses a cut site, and how do an offspring’s bands cross a parent out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6bio23">
+  <h2 class="sthead"><span class="stno">6bio23</span>Weighing by Time of Flight</h2>
+  <p data-pid="3b22f7">Evita’s machine gives each protein piece one unit of charge, as 5chem43’s ions, and every ion the same push down a long empty tube. A light ion leaves fast and a heavy one slow, and a clock reads when each hits the far end. The time is all that is measured.</p>
+  <p data-pid="bffb2e">Measurement shows that, for one charge each, the square of the flight time grows in proportion to the mass: four times the mass, twice the time. So the machine is set with one ion of known mass, and every other mass is read against it, a ratio in 5j’s sense.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a known ion and an unknown one">
+\text{known: } 400,\ 20 \text{ millionths of a second} @@ the setting
+\text{unknown: } 30 \text{ millionths} @@ 
+\left(\tfrac{30}{20}\right)^2 = \tfrac94 @@ 6phys2’s power of a fraction
+\htmlClass{new}{400 \cdot \tfrac94 = 900} @@ the unknown’s mass
+  </pre>
+  <p data-pid="7240b3">Flight technique: <b>for ions of one charge given the same push, the mass is in proportion to the square of the flight time, so time one ion of known mass and read every other mass as the known mass times the square of the ratio of times.</b> An ion with two charges flies as one with half the mass, so the machine really reads mass for each charge. Finding a time from a mass, the way back, needs the square root that rung 9 carries.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·bio2.3.1</span><span class="ph understand">understand</span>Why is a flight time turned into a mass by the square of a ratio of times, and what does an ion of known mass add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6bio24">
+  <h2 class="sthead"><span class="stno">6bio24</span>Naming a Protein by Its Pieces’ Masses</h2>
+  <p data-pid="a4c0d6">Mike has one spot of protein from a gel and a list of two candidates it might be. He cuts it with the enzyme of 5chem42, which cuts after every K and R, and the flight machine reads the pieces: 375, 390, 488, 586 and 612.</p>
+  <p data-pid="4f4a9d">He cuts each candidate in thought. A piece weighs its units, from 5chem43’s table, with 18 for the end water and 1 for the charge.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cut in thought after K and R">
+\text{first: GASR, VLEK, FYTR, NNK} @@ 
+390,\ 488,\ 586,\ 375 @@ all four seen
+\text{second: AVSK, GLTR, YEFK, SAR} @@ 
+404,\ 446,\ 586,\ 333 @@ only 586 seen
+\htmlClass{new}{4 \text{ to } 1} @@ the first candidate
+  </pre>
+  <p data-pid="dffc50">From here on, a protein’s <i>mass list</i> is the masses of the pieces a named cut would give. Mass-list technique: <b>cut every candidate in thought where the enzyme cuts, add up each piece’s units with the end water and the charge, and count how many of the measured masses each candidate’s list holds; the candidate that holds the most is the best match, and masses no candidate holds are set aside.</b></p>
+  <p data-pid="174410">One match proves little: both candidates have a piece at 586. A list of thousands of proteins holds many chance matches, so labs weight each match by how rare a piece of that mass is, and the 612 is set aside as something else on the spot. Deciding how many matches are too many for chance is rung 17’s work.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·bio2.4.1</span><span class="ph understand">understand</span>How is a protein named by the masses of its pieces, and why does a single matching mass prove little?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6bio25">
+  <h2 class="sthead"><span class="stno">6bio25</span>Scoring a Chain by Its Neighbouring Pairs</h2>
+  <p data-pid="810167">Claire must choose which of two proteins to make in bulk, and one that falls apart in days is no use. A table, read from proteins that last and proteins that do not, gives a weight to every pair of units that stand side by side in a chain: twenty kinds of unit, so 20 · 20 = 400 pairs.</p>
+  <p data-pid="156086">Each chain is ten units long, so it has nine neighbouring pairs, one fewer than its units. She reads nine weights from the table for each and adds them. The weights below are made up for practice.</p>
+  <pre class="lines" data-k="ember" data-label="this page: nine pair weights for each chain">
+1 + 1 + 33 + 1 + 1 + 13 + 1 + 1 + 1 = 53 @@ the first chain
+1 + 1 + 1 + 13 + 1 + 1 + 1 + 1 + 1 = 21 @@ the second chain
+\tfrac{10}{10} \cdot 53 = 53 \gt 40 @@ short-lived
+\htmlClass{new}{\tfrac{10}{10} \cdot 21 = 21 \le 40} @@ lasts
+  </pre>
+  <p data-pid="5f6879">From here on, a chain’s <i>pair score</i> is the sum of its neighbouring pairs’ weights, times 10, over the number of units. Pair-score technique: <b>read a weight for every neighbouring pair from the table, add them along the chain, multiply by ten and divide by the length; a chain whose score is above 40 is called short-lived.</b> Dividing by the length lets chains of any length be compared: a chain twice as long, with pairs of the same kinds, has twice the sum and the same score.</p>
+  <p data-pid="c54257">The line at 40 was drawn by sorting proteins already known to last or not, and a score near it is a guess. The table is a summary of measurement, not a reason, and the score says nothing about where in the chain the weak pair sits.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·bio2.5.1</span><span class="ph understand">understand</span>Why is the sum of neighbouring-pair weights divided by the chain’s length, and what does a score above the line claim?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6bio26">
+  <h2 class="sthead"><span class="stno">6bio26</span>Round a Wheel a Hundred Steps at a Time</h2>
+  <p data-pid="41dc1d">Terry has a short protein, 18 units long, that is known to coil into a spiral, and wants to know whether its oily units all face one way. In such a spiral each unit stands a little further round than the one before. Split a full turn into 360 equal steps, called degrees: each unit stands 100 degrees round from the one before.</p>
+  <p data-pid="25dc34">Where unit k stands is 100 times k − 1, less every whole turn: the remainder by 360 (4j7). Unit 19 would stand where unit 1 does, since 18 · 100 = 1800 = 5 · 360: eighteen units in five turns.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s oily units round the wheel">
+1:\ 0 \quad 4:\ 300 \quad 5:\ 40 \quad 8:\ 340 @@ 100(k − 1) by 360
+11:\ 280 \quad 12:\ 20 \quad 15:\ 320 @@ 
+18:\ 1700 = 4 \cdot 360 + 260 @@ remainder 260
+\htmlClass{new}{\text{all from } 260 \text{ round to } 40} @@ one side of the wheel
+  </pre>
+  <p data-pid="dc1cca">The other ten units stand from 60 round to 240, the far side. So the spiral has an oily face and a watery face: it can lie along a fatty layer with one face in it, or pair up with another spiral oily face to oily face.</p>
+  <p data-pid="e0d6b8">From here on, a <i>spiral wheel</i> is a circle with each unit of a chain marked at its place round the turn. Wheel technique: <b>mark each unit of a spiral chain 100 degrees round from the one before, taking the remainder by a whole turn, and see whether units of one kind gather on one side; eighteen units fill the wheel before it repeats.</b> The wheel says what the faces would be if the chain coiled; whether it coils at all is a separate measurement.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·bio2.6.1</span><span class="ph understand">understand</span>How is each unit of a spiral chain placed on the wheel, why does the wheel repeat after a whole number of turns, and what does a gathering of one kind on one side tell you?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6bio27">
+  <h2 class="sthead"><span class="stno">6bio27</span>Moves to Watch Out For</h2>
+  <p data-pid="867ded">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one placing fits, so the map is settled}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its mirror fits too, and other placings must each be worked and crossed out (6bio21)
+\text{a ring cut at two sites gives three pieces}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a ring has no ends, so it gives as many pieces as cuts (6bio21)
+\text{the offspring shares a band, so he is the father}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one place can only cross a candidate out; many share a length (6bio22)
+\text{twice the flight time, twice the mass}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; mass goes with the square of the time: twice the time is four times the mass (6bio23)
+\text{one piece matches, so it is that protein}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; chance matches are common; count how many of the list each candidate holds (6bio24)
+\text{compare the sums of pair weights}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a longer chain has a bigger sum; divide by the length first (6bio25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·bio2.7.1</span><span class="ph understand">understand</span>Which move above trusts a single match or a single shared band, and what must be counted before anything is named?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">6·bio2.8.1</span><span class="tagq">do</span>Choose a length of DNA and two enzymes that each cut it twice, write down the lengths each alone and both together would give, and hand the lists to someone else to rebuild the map. Check that the mirror is the only other answer, or find why it is not.</div>
+  <div class="chq"><span class="chid">6·bio2.8.2</span><span class="tagq">make</span>Make up two short candidate proteins whose mass lists share as many masses as you can manage, and say what other cut would tell them apart.</div>
+  <div class="chq"><span class="chid">6·bio2.8.3</span><span class="tagq">converse</span>Every cut map gives one list of lengths for each digest. Decide whether every set of lists that fits some map fits only one map and its mirror, and look for two different maps that give the same lists.</div>
+  <div class="chq"><span class="chid">6·bio2.8.4</span><span class="tagq">edge</span>Two pieces of a digest have the same length, so the gel shows one band where there are two pieces. Say what this does to the count of placings and to how the fitting is done.</div>
+  <div class="chq"><span class="chid">6·bio2.8.5</span><span class="tagq">open</span>How likely a protein is to fall apart depends on more than its neighbouring pairs. Say what you would measure to test whether the pair score predicts how long proteins last, and what a fair test needs.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r06f.html">← 6f · three things choice does</a><a href="r06chem2.html">6·chem2 · how do you pull a substance out and find its boiling point from a few drops? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d4815b">A cut map is a <b>restriction map</b>, made by <b>restriction mapping</b> from <b>restriction enzymes</b>; one enzyme alone is a <b>single digest</b>, two together a <b>double digest</b>, and cutting only some sites is a <b>partial digest</b>, whose fitting is the <b>partial digest problem</b> or <b>turnpike problem</b>. A ring of DNA in bacteria is a <b>plasmid</b>, and the gel is <b>gel electrophoresis</b>. A thousand-letter is a <b>kilobase</b> (kb). Reading forms by a broken cut site is a <b>cleaved amplified polymorphic sequence</b> (CAPS) or, on uncopied DNA, a <b>restriction fragment length polymorphism</b>; repeated short words are <b>short tandem repeats</b> or <b>microsatellites</b>, read many at once in an <b>STR multiplex</b>; ruling a father in or out is <b>parentage testing</b>. The flight machine is a <b>time-of-flight mass spectrometer</b>, and giving pieces their charge from a dried spot hit by a laser is <b>MALDI</b> (with SELDI a variant on a prepared surface); it reads <b>mass-to-charge ratio</b>, m/z. Naming a protein by its mass list is <b>peptide mass fingerprinting</b>, the gut enzyme is <b>trypsin</b>, and weighting matches by rarity is the <b>MOWSE score</b>. Reading units in rounds from one end is <b>Edman degradation</b>. The pair score is the <b>instability index</b>, and the spiral is the <b>alpha helix</b>, drawn as a <b>helical wheel</b>; a spiral with an oily face is <b>amphipathic</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d0e876">Kathleen Danna and Daniel Nathans made the first restriction map, of the virus SV40, in 1971; Nathans, Hamilton Smith and Werner Arber shared the 1978 Nobel Prize for restriction enzymes. David Botstein and colleagues proposed mapping human genes by restriction fragment length differences in 1980. Alec Jeffreys showed DNA patterns could tell people apart in 1984. Michael Konieczny and Frederick Ausubel described CAPS markers in 1993. Pehr Edman published his round-by-round method in 1950. William Stephens proposed the time-of-flight mass spectrometer in 1946. Michael Karas and Franz Hillenkamp, and Koichi Tanaka, brought laser-desorbed proteins into mass spectrometers in 1987 and 1988, and Tanaka shared the 2002 Nobel Prize. Several groups, among them Darryl Pappin, Peter Hojrup and Alan Bleasby, published peptide mass fingerprinting in 1993, and Pappin and colleagues gave the MOWSE score. Kunchur Guruprasad, B. V. Bhasker Reddy and Madhusudan Pandit published the instability index, with its line at 40, in 1990. Marianne Schiffer and Allen Edmundson drew the helical wheel in 1967.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

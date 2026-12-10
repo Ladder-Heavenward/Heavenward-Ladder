@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·logi6 · When Does the Clock Stop Counting?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05logi5.html">← 5·logi5 how many vehicles does a line need?</a><a href="r05logi7.html">next: 5·logi7 how do you test a plan before it starts? →</a></p>
+  <div class="tags"><span class="tag logi">5·logi6 · logistics</span></div>
+  <h1>When Does the Clock Stop Counting?</h1>
+  <p data-pid="d4b588">When does the clock stop counting? A lorry driver may drive only so long before a break and only so long in a day, and must plan where the stops fall. A ship has so many hours in port to unload, but rain and holidays do not count, and every hour over the limit costs money. An office keeps each kind of paper for so many years, counted from an event, not from the day the paper was written. A shop must decide how long each job may stop and how much work it may lose. Each is a sum of times against a limit, leaving out the stretches the rules leave out. This page lays a long drive on a time line, counts the hours a ship spends in port, dates each box of files, and chooses a way of recovering from a breakdown.</p>
+  <p class="gesture" data-pid="54237f">Write the events in order with their times. Mark which stretches count against the limit and which the rules leave out, add only the ones that count, and compare the sum with the limit. Then ask what each stop resets, and what each hour over or under is worth.</p>
+</header>
+
+<section class="class step" data-step="5logi61">
+  <h2 class="sthead"><span class="stno">5logi61</span>Breaks on a Long Drive</h2>
+  <p data-pid="040d4f">Mike drives a lorry 1,040 kilometres at an average of 80 kilometres an hour, so the trip needs 13 hours at the wheel. The rules where he drives say: at most 4½ hours of driving before a break of 45 minutes; at most 9 hours of driving in a day; then a rest of 11 hours. He sets off at 06:00.</p>
+  <p data-pid="f990cb">From here on, a <i>driving clock</i> is a running sum of driving time that a rule sets a limit on. Mike has two: one for driving since his last break, one for driving since his last daily rest. A break sets the first back to 0 and leaves the second alone; a daily rest sets both back to 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the drive on a time line">
+06{:}00 + 4{:}30 = 10{:}30 @@ drive; first clock full
+10{:}30 + 0{:}45 = 11{:}15 @@ break; first clock to 0
+11{:}15 + 4{:}30 = 15{:}45 @@ drive; second clock at 9 h
+15{:}45 + 11{:}00 = 02{:}45 @@ daily rest; both clocks to 0
+\htmlClass{new}{02{:}45 + 4{:}00 = 06{:}45} @@ the last 4 hours; arrive
+  </pre>
+  <p data-pid="72e6b7">Mike arrives at 06:45 the next morning: 13 hours of driving, 45 minutes of break and 11 hours of rest, 24¾ hours after setting off. A box in his cab logs every stretch of driving and stopping, so an inspector can add the same sums.</p>
+  <p data-pid="7b6190">Drivers’-hours technique: <b>lay the trip on a time line and add driving time to every driving clock at once; when any clock reaches its limit, put in the stop that rule asks for, set back only the clocks that stop sets back, and go on; the arrival is the start plus all the driving, breaks and rests</b>. A stop taken where the road allows, before a clock is full, is never wrong; a clock run past its limit always is.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi6.1.1</span><span class="ph understand">understand</span>When a long drive is laid on a time line under limits on driving, what does each kind of stop set back, and how is the arrival time found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi62">
+  <h2 class="sthead"><span class="stno">5logi62</span>Counting the Hours in Port</h2>
+  <p data-pid="a532e3">Claire hires a ship to bring grain and unload it at a port. The contract allows 48 hours for unloading. The count starts 6 hours after the captain tells the port the ship is ready, and hours when rain stops the work do not count. If unloading runs over, Claire pays 12,000 a day for the extra time; if it finishes early, the owner pays her half that rate for the time saved.</p>
+  <p data-pid="2bb797">From here on, the <i>allowance</i> is the hours the contract gives, and <i>stopped time</i> is any stretch the contract says does not count. A day is 24 hours, so the late fee is 12,000 ÷ 24 = 500 an hour, and the early reward 250. The port keeps a log of every event, and Claire counts from it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the port log, counted">
+\text{Mon } 08{:}00 \text{: ready} @@ count starts at 14:00
+\text{Mon } 14{:}00 \to \text{Tue } 10{:}00 @@ 20 hours count
+\text{Tue } 10{:}00 \to 16{:}00 \text{: rain} @@ stopped time
+\text{Tue } 16{:}00 \to \text{Wed } 20{:}00 @@ 28 hours count
+\htmlClass{new}{20 + 28 = 48} @@ the allowance runs out Wed 20:00
+  </pre>
+  <p data-pid="efe4c8">Unloading ends on Thursday at 08:00, 12 hours after the allowance ran out. It rained from 02:00 to 04:00 on Thursday, but those hours count too: once the allowance is used up, the ship is held on Claire’s time, and only stretches the contract names for the overrun stop the clock.</p>
+<div class="eqline c6" data-tex="12 \cdot 500 = 6000 \text{ late fee}"></div>
+  <p data-pid="cea477">Allowance technique: <b>from the log, add only the hours that run against the allowance, leaving out stopped time, until the allowance is used up; every hour after that counts unless the contract says otherwise, and the hours over are priced at the late rate, the hours saved at the early rate</b>. Had the unloading ended on Wednesday at 08:00, 12 hours inside the allowance, the owner would have paid Claire 12 · 250 = 3,000.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi6.2.1</span><span class="ph understand">understand</span>How are the hours that count against a time allowance found from a log of events, and why do excluded stretches stop counting once the allowance is used up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi63">
+  <h2 class="sthead"><span class="stno">5logi63</span>Keep Until, Counted From an Event</h2>
+  <p data-pid="f60e3f">Jean keeps the files of a small building firm. At the start of 2027 she sorts the store room: which boxes may be destroyed, which go to the town archive, and which stay. The firm’s schedule says how long each kind of record is kept, and from when.</p>
+  <p data-pid="815532">From here on, a record’s <i>trigger</i> is the event its keeping is counted from, and its <i>keep-until date</i> is the trigger plus the keep-for period. Invoices are kept 7 years from the end of the year they belong to; a staff file 6 years from the day the person leaves; a building contract 12 years from the end of its guarantee; minutes of meetings 20 years, and then they go to the archive.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>box</th><th>trigger</th><th>keep for</th><th>keep until</th><th>in 2027</th></tr>
+    <tr><th>invoices of 2019</th><td>end of 2019</td><td>7 years</td><td>end of 2026</td><td>destroy</td></tr>
+    <tr><th>invoices of 2020</th><td>end of 2020</td><td>7 years</td><td>end of 2027</td><td>keep</td></tr>
+    <tr><th>a contract of 2008</th><td>guarantee ends 2014</td><td>12 years</td><td>end of 2026</td><td>destroy</td></tr>
+    <tr><th>a staff file from 2005</th><td>left in 2022</td><td>6 years</td><td>2028</td><td>keep</td></tr>
+    <tr><th>a staff file, still working</th><td>not yet</td><td>6 years</td><td>none yet</td><td>keep</td></tr>
+    <tr><th>minutes of 2005</th><td>end of 2005</td><td>20 years</td><td>end of 2025</td><td>to the archive</td></tr>
+  </table></div>
+  <p data-pid="ea074b">The staff file from 2005 is the oldest box but must stay, since its keeping counts from the day the person left. A box with no trigger yet has no date at all. And a box that holds two kinds of record is kept until the later of their two dates.</p>
+  <p data-pid="ecb1c0">Keep-until technique: <b>for each record, find its trigger, add the keep-for period to get its keep-until date, and act on a box only when every record in it has passed its date; a record whose trigger has not happened is kept with no date</b>. The age of a paper says nothing by itself; the trigger decides.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi6.3.1</span><span class="ph understand">understand</span>Why is a record’s keeping counted from a trigger event rather than from the day it was made, and when may a box holding several records be destroyed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi64">
+  <h2 class="sthead"><span class="stno">5logi64</span>How Long Can Each Job Stop?</h2>
+  <p data-pid="163157">Sarah runs a bakery that takes orders online. If the order computer breaks, every hour stopped loses about 400 in sales, and the bakery can bear losing at most 1,600 before customers go elsewhere. Orders taken since the last copy of the records are lost too, and the staff can re-enter at most an hour of them by hand.</p>
+  <p data-pid="bd7be4">From here on, an activity’s <i>bearable stop</i> is the longest it may be down, and its <i>bearable loss</i> is the most recent work it may lose. The bearable stop comes from the cost of each hour stopped against what the business can bear.</p>
+<div class="eqline c6" data-tex="1600 \div 400 = 4 \text{ hours bearable stop}"></div>
+  <p data-pid="37ad2e">Sarah’s supplier offers four ways to recover. Each has a time to restore, a gap between copies, which is the most work it can lose, and a yearly price.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>way</th><th>restore in</th><th>copies every</th><th>yearly price</th></tr>
+    <tr><th>night copy</th><td>24 hours</td><td>24 hours</td><td>1,000</td></tr>
+    <tr><th>hourly copy elsewhere</th><td>8 hours</td><td>1 hour</td><td>4,000</td></tr>
+    <tr><th>standby computer</th><td>2 hours</td><td>15 minutes</td><td>9,000</td></tr>
+    <tr><th>mirrored computer</th><td>15 minutes</td><td>none lost</td><td>30,000</td></tr>
+  </table></div>
+  <p data-pid="e8d291">For orders, cross out every way that restores in more than 4 hours or copies less often than every hour. The night copy and the hourly copy go; of the two left, the standby computer is cheaper. Paying the staff, by contrast, can stop for three days and lose a day’s work, and the night copy meets both for 1,000.</p>
+  <p data-pid="c07917">Recovery technique: <b>for each activity, set its bearable stop from the cost of each hour against what can be borne, and its bearable loss from the work that can be redone; cross out every recovery way that misses either, and choose the cheapest left</b>. The dearest way is not the answer for every activity: each pays only for the speed it needs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi6.4.1</span><span class="ph understand">understand</span>How is the cheapest acceptable recovery chosen for an activity, and why must a recovery meet both the longest bearable stop and the most work that may be lost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5logi65">
+  <h2 class="sthead"><span class="stno">5logi65</span>Moves to Watch Out For</h2>
+  <p data-pid="c2383b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a break resets the day’s driving}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a break sets back only the clock since the last break; the day’s clock needs a daily rest (5logi61)
+\text{start the port count at “ready”}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the contract starts the count some hours after the ship is ready (5logi62)
+\text{leave out rain after the allowance}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; once the allowance is used up every hour counts, rain or not, unless the contract says otherwise (5logi62)
+\text{keep for counted from the paper’s date}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the keeping counts from the trigger, which may come years after the paper was made (5logi63)
+\text{check the bearable stop only}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a way that restores fast but copies rarely can lose more work than the activity can redo (5logi64)
+\text{buy the fastest way for every job}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it meets every limit, but each activity needs only the cheapest way that meets its own (5logi64)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·logi6.5.1</span><span class="ph understand">understand</span>Which moves above start a count from the wrong event, and what event should each count start from?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·logi6.6.1</span><span class="tagq">do</span>Plan a long drive of your own choosing under limits on driving before a break, driving in a day and rest, and find where each stop falls and when you arrive.</div>
+  <div class="chq"><span class="chid">5·logi6.6.2</span><span class="tagq">make</span>Make up a port log, with stretches the contract leaves out both before and after the allowance runs out, such that the ship finishes early by one way of counting and late by a careless one.</div>
+  <div class="chq"><span class="chid">5·logi6.6.3</span><span class="tagq">converse</span>A box may be destroyed only when every record in it has passed its keep-until date. Decide whether the converse holds: if no record in a box has passed its date, must the box be kept whole? Say what a careful records keeper could do instead.</div>
+  <div class="chq"><span class="chid">5·logi6.6.4</span><span class="tagq">edge</span>A driver reaches a limit at exactly the moment he arrives. Say whether a stop is needed, and what a limit on driving says about a clock that is exactly full.</div>
+  <div class="chq"><span class="chid">5·logi6.6.5</span><span class="tagq">open</span>The cost of each hour an activity is stopped is rarely known well in advance. Say what you would measure to set a bearable stop, and how you would check, after a real breakdown, whether it was set right.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05logi5.html">← 5·logi5 · how many vehicles does a line need?</a><a href="r05logi7.html">5·logi7 · how do you test a plan before it starts? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ba03b8">Limits on driving are <b>drivers’ working hours</b>, called <b>hours of service</b> in the United States; the box in the cab is a <b>tachograph</b>, or an <b>electronic logging device</b>. The break after continuous driving and the <b>daily rest period</b> are the rules’ own names. The contract to hire a ship is a <b>charterparty</b>; the allowance is <b>laytime</b>, the captain’s message is the <b>notice of readiness</b>, the port log is the <b>statement of facts</b>, and stopped time is made of <b>excepted periods</b>, such as days that are not <b>weather working days</b>. The late fee is <b>demurrage</b> and the early reward is <b>despatch</b>, and the rule that excepted periods no longer stop the clock once laytime is used up is summed up as <b>once on demurrage, always on demurrage</b>. A firm’s list of how long each record is kept is a <b>retention schedule</b>, the keep-for period a <b>retention period</b>, and the trigger a <b>trigger event</b>; destroying or archiving a record is its <b>disposition</b>, and the whole path from making to disposition is the <b>records life cycle</b>, set beside the <b>records continuum</b>. Planning for breakdowns is <b>business continuity</b>; working out the cost of each hour stopped is a <b>business impact analysis</b>; the bearable stop is the <b>recovery time objective</b> (RTO), bounded by the <b>maximum tolerable period of disruption</b>, and the bearable loss is the <b>recovery point objective</b> (RPO).</p>
+  <h3>Who said it first</h3>
+  <p data-pid="643d7b">The European Union’s rules of 2006 set 4½ hours of driving before a 45-minute break, 9 hours of driving in a day and 11 hours of daily rest. The United States made electronic logging devices compulsory for most lorry drivers in 2017. Despatch is by custom half the demurrage rate. Frank Upward set out the records continuum in Australia in the 1990s, and the National Archives of Australia published its DIRKS method for record keeping in 2001. ISO 22301, the international standard for business continuity, first appeared in 2012.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

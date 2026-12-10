@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7·crypt2 · Where Is the Weakest Way In?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r07comp.html">← 7·comp how do you search every possibility without trying them all?</a><a href="r07crypt3.html">next: 7·crypt3 can cards and paper compute without peeking? →</a></p>
+  <div class="tags"><span class="tag crypt">7·crypt2 · cryptography</span></div>
+  <h1>Where Is the Weakest Way In?</h1>
+  <p data-pid="8b3a44">Where is the weakest way in? A shed has a strong lock, a window with bars, and a spare key under a flowerpot. A thief does not try the lock. He takes the cheapest way, and the lock’s strength is wasted. This page prices every way in and takes the least, rolls the prices up a tree of steps that must all be done or need only one, and then adds gates the attacker cannot pass alone: two keys held by two people, whose chances of going wrong multiply. It ends with a secret sent on every request, which opens one more way in each time, and a narrow ticket that lets another service act for you without ever seeing your password.</p>
+  <p class="gesture" data-pid="aa8209">List every way the attacker could reach the goal. Split each way into the steps it needs, and say whether all of them are needed or any one will do. Price the smallest steps, add along an all-of step, take the least along an any-of step, and read the price of the goal at the top. Mend the cheapest way first, and make each gate need two people who decide apart.</p>
+</header>
+
+<section class="class step" data-step="7crypt21">
+  <h2 class="sthead"><span class="stno">7crypt21</span>Price Every Way In</h2>
+  <p data-pid="4c9bcd">Claire keeps her bikes in a garden shed. A thief could pick the door lock, which takes him about 20 minutes, force the window, about 10, or lift the flowerpot and find the spare key, about 2. He needs only one of them, so the shed costs him 2 minutes, the least of the three.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three ways into the shed">
+\text{lock } 20,\ \text{window } 10,\ \text{key } 2 @@ minutes of work
+\text{least of } \{20, 10, 2\} = 2 @@ a least member (4h14)
+\htmlClass{new}{\text{the shed costs } 2} @@ the key under the pot
+  </pre>
+  <p data-pid="6a2c13">Claire buys a lock that takes an hour to pick. The least of 60, 10 and 2 is still 2: she has spent money and the shed is no harder to enter. She takes the key indoors instead, and the shed now costs 10.</p>
+  <p data-pid="ccd1de">From here on, a <i>way in</i> is one route by which an attacker can reach the goal. What it costs him, in whatever measure you choose, minutes, money or tools, is simply called its price. Weakest-way technique: <b>when an attacker may use any one of several ways in, the goal costs him the least of their prices; making any way dearer except the cheapest changes nothing, and only mending the cheapest raises the price.</b></p>
+  <p data-pid="e21a44">The proof is by cases on the way he uses. There are finitely many, so 7c3’s search settles which is cheapest, and whichever he takes, he pays at least the least price; the cheapest way shows he need pay no more.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·crypt2.1.1</span><span class="ph understand">understand</span>Why does a goal reachable by any one of several ways cost an attacker only the least of their prices, and which way must a defender mend to raise it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7crypt22">
+  <h2 class="sthead"><span class="stno">7crypt22</span>Steps That Must All Be Done</h2>
+  <p data-pid="83cfeb">With the key gone, Claire looks again. The window is not one step: the thief must unscrew the bars, about 8 minutes, and then slip the latch, about 3. Both are needed, so the window costs 8 + 3 = 11. The door can be picked, 20, or taken off its hinges, which means prising off the cover, 4, and cutting the pins, 9. Digging under the wall takes 30.</p>
+  <p data-pid="0b07c9">From here on, a <i>way-in tree</i> puts the goal at the top and splits each step into the steps under it. An <i>any-of step</i> is done when one step under it is done; an <i>all-of step</i> needs every step under it. A step with nothing under it is priced by hand.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rolling the shed up its tree">
+\text{hinges: } 4 + 9 = 13 @@ all of: add
+\text{door: least of } 20, 13 = 13 @@ any of: least
+\text{window: } 8 + 3 = 11 @@ all of: add
+\htmlClass{new}{\text{shed: least of } 13, 11, 30 = 11} @@ any of: the window
+  </pre>
+  <p data-pid="181934">Roll-up technique: <b>price each step with nothing under it; an all-of step costs the sum of the steps under it and an any-of step the least of them; working up from the bottom gives the price of the goal, and following the least choice back down names the cheapest attack.</b> Each step’s price is defined from the prices just under it, the way 4d8 defines a function from a start and a step.</p>
+  <p data-pid="a6f02d">The cheapest single step on the drawing, the latch at 3, is not an attack on its own: it sits under an all-of step and brings the bars with it. Prices that add along an all-of step, such as minutes or money, roll up this way. Chances of being caught do not add; footing 3 shows they multiply.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·crypt2.2.1</span><span class="ph understand">understand</span>How do you find the price of a goal from a tree of steps, and why is the cheapest single step not always part of the cheapest attack?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7crypt23">
+  <h2 class="sthead"><span class="stno">7crypt23</span>Two Keys, Two Holders</h2>
+  <p data-pid="05936a">Jean and Terry run the hiking club’s cash box. It has two locks, and opens only with both keys: Jean holds one, Terry the other, so neither can open it alone. Say, as a story number, that in any year a member is tempted to take from the box with chance 1 in 100. With one key holder, the box goes wrong with chance 1/100. With two who decide apart, it goes wrong only when both are tempted in the same year.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one key holder, then two">
+\text{one holder: } \tfrac{1}{100} @@ 
+100 \cdot 100 = 10\,000 \text{ pairs} @@ stages multiply (4k6)
+\htmlClass{new}{\tfrac{1}{100} \cdot \tfrac{1}{100} = \tfrac{1}{10\,000}} @@ one pair: both tempted (5c7)
+  </pre>
+  <p data-pid="6484d2">From here on, a <i>two-key rule</i> is a rule that an act needs two different people to agree, each with a part only they hold. Two-key technique: <b>when an act needs two people who decide independently, the chance it is done wrongly is the product of their chances, far below either one; in the way-in tree the act is an all-of step, so an attacker must win over both and pay both prices.</b></p>
+  <p data-pid="7484a5">The product needs the two to decide apart, as the rounds of 7·crypt’s cave did. If Jean can talk Terry round, the second key adds little, and the chance falls back toward 1/100. So the rule pairs people who do not answer to each other, and changes the pairs from time to time.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·crypt2.3.1</span><span class="ph understand">understand</span>Why does needing two independent people to agree multiply the chance of a wrongful act, and what must be true of the two for the product to hold?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7crypt24">
+  <h2 class="sthead"><span class="stno">7crypt24</span>A Password Sent on Every Request</h2>
+  <p data-pid="50c96d">Some websites ask the browser to send the user’s name and password again with every page it asks for. Each sending is one more moment the password crosses a network, lands in a server’s records, or is typed into a page that only looks like the right one.</p>
+  <p data-pid="5931fe">Mike wants a printing service to print the photos he keeps at a photo store. The service asks for his photo store password. Now the password sits in two places, and the printing service can do anything Mike can: read, delete, change the password, until Mike changes it himself.</p>
+  <p data-pid="e67eda">Draw the goal “learn Mike’s password”. It is an any-of step: the attacker may take it from the store, from Mike, from the network on any request, or now from the printing service. Adding a place adds a way under the any-of step, and the least of a bigger set of prices is never larger.</p>
+<div class="eqline c6" data-tex="\text{least of more ways} \le \text{least of fewer}"></div>
+  <p data-pid="669f55">Every-sending technique: <b>each place a secret is sent to or kept in is one more way in under an any-of step, so each new place can only lower the cheapest price; send a secret as seldom, and to as few places, as you can.</b> The old cheapest way is still among the ways, so the least of the bigger set is at most its price (4h14).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·crypt2.4.1</span><span class="ph understand">understand</span>Why does every extra place a secret is sent to or kept in make the weakest way in no harder, and what does that say about sending a password on every request?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7crypt25">
+  <h2 class="sthead"><span class="stno">7crypt25</span>A Narrow Ticket, Signed After You Agree</h2>
+  <p data-pid="b9e352">The better way, used by photo stores, mail services and many others: the printing service sends Mike to the photo store’s own page. Mike signs in there, so his password goes only to the store. The store asks him: “Let the printing service read your photos for one hour?” He agrees, and the store hands the service a ticket. The service shows the ticket each time it fetches a photo.</p>
+  <p data-pid="a801c5">From here on, a <i>narrow ticket</i> is a token the account holder’s own store issues, after the user agrees, that names the service it is for, the few acts it allows, and the time it runs out. The acts it allows are a subset (2e9) of what Mike may do: reading photos, but not deleting them or changing the password.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>who</th><th>password</th><th>ticket</th><th>can do</th></tr>
+    <tr><th>Mike</th><td>yes</td><td>no</td><td>everything</td></tr>
+    <tr><th>photo store</th><td>yes</td><td>yes</td><td>checks both</td></tr>
+    <tr><th>printing service</th><td>no</td><td>yes</td><td>read photos, one hour</td></tr>
+    <tr><th>listener on its line</th><td>no</td><td>perhaps</td><td>read photos, one hour</td></tr>
+  </table></div>
+  <p data-pid="32d536">Ticket technique: <b>let another service act for a user by having the user agree, at the holder of the account, to a ticket naming that service, a narrow set of acts and a short life; the service never learns the password, and a stolen ticket opens only that little, for that while.</b> In the way-in tree, the printing service drops out from under “learn Mike’s password”, and the goal “delete Mike’s photos” no longer has a way through it at all.</p>
+  <p data-pid="647d7a">A school or firm often goes one step further: the user signs in once at a single ticket office, and it hands out tickets to every service the user opens. The password goes to one place only, but that one place now sits under an any-of step above every service, so it is the place to guard hardest.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·crypt2.5.1</span><span class="ph understand">understand</span>How does a narrow, short-lived ticket let one service act for a user without learning the user’s password, and who learns what at each step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7crypt26">
+  <h2 class="sthead"><span class="stno">7crypt26</span>Moves to Watch Out For</h2>
+  <p data-pid="c013d4">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the cheapest single step is the attack}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; under an all-of step it brings the other steps with it, and their prices add (7crypt22)
+\text{a stronger lock, so a safer shed}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it helps only if the lock was the cheapest way in; otherwise the price stays where it was (7crypt21)
+\text{two holders, so } \tfrac{1}{100} \cdot \tfrac{1}{100} \text{ always}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the chances multiply only when the two decide apart; a holder who can talk the other round leaves the first chance (7crypt23)
+\text{one person keeps both keys}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the act then needs only one person, and the all-of step has one step under it (7crypt23)
+\text{the service is honest, so share the password}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; every place the password sits is one more way in, however honest its owner (7crypt24)
+\text{a ticket for every act, good for a year}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but a stolen ticket then opens everything for a long while; narrow and short is the point (7crypt25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·crypt2.6.1</span><span class="ph understand">understand</span>Which move above multiplies two chances that may not be independent, and what must be true of two people for the chance that both go wrong to be the product?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">7·crypt2.7.1</span><span class="tagq">do</span>Draw a way-in tree for getting into one account of your own, such as a phone or a mail account, with both all-of and any-of steps. Price the bottom steps, roll the tree up, and name the cheapest attack and the step you would mend first.</div>
+  <div class="chq"><span class="chid">7·crypt2.7.2</span><span class="tagq">make</span>Make up a way-in tree in which the cheapest step on the whole drawing belongs to no cheapest attack, and one in which it does.</div>
+  <div class="chq"><span class="chid">7·crypt2.7.3</span><span class="tagq">converse</span>Making dearer a step that is not on the cheapest attack leaves the goal’s price as it was. Decide whether making dearer a step that is on the cheapest attack always raises the goal’s price, and give a reason or a tree.</div>
+  <div class="chq"><span class="chid">7·crypt2.7.4</span><span class="tagq">edge</span>Two ways in tie for cheapest. Say what the roll-up gives, which attack it names, and what mending only one of them does to the price.</div>
+  <div class="chq"><span class="chid">7·crypt2.7.5</span><span class="tagq">open</span>Prices of different kinds, such as time, money and the risk of being seen, do not add into one number, and attackers differ in which they care about. No single way to roll such prices up a tree suits every case. Say how you would choose which way to mend first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r07comp.html">← 7·comp · how do you search every possibility without trying them all?</a><a href="r07crypt3.html">7·crypt3 · can cards and paper compute without peeking? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="8f49be">A way-in tree is an <b>attack tree</b>; an any-of step is an <b>OR node</b>, an all-of step an <b>AND node</b>, and a step priced by hand a <b>leaf</b>. The price of the goal is the <b>minimal attack cost</b>, and the saying that a defence is only as strong as its cheapest way in is the <b>weakest link</b> principle. The same tree run for faults instead of attackers is a <b>fault tree</b>. A two-key rule is the <b>two-person rule</b>, as on a bank’s safe deposit box, opened only by the customer’s key and the bank’s guard key together, also called <b>dual control</b> or the <b>four-eyes principle</b>; splitting an act between people is <b>separation of duties</b> or <b>separation of privilege</b>, and two holders acting together are in <b>collusion</b>. A password sent with every request is <b>HTTP basic access authentication</b>. A narrow ticket is an <b>access token</b>, its acts are its <b>scope</b>, and its running out is its <b>expiry</b>; the scheme is <b>delegated authorization</b>, best known as <b>OAuth</b>. Giving each party only what it needs is the <b>principle of least privilege</b>. Signing in once at a ticket office is <b>single sign-on</b>, and the oldest widely used ticket office is <b>Kerberos</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f63445">Bruce Schneier set out attack trees in <i>Dr. Dobb’s Journal</i> in 1999. Fault trees were developed at Bell Laboratories in 1962. Jerome Saltzer and Michael Schroeder named separation of privilege and least privilege in “The Protection of Information in Computer Systems” in 1975; two-key boxes and two-signature cheques are much older and have no settled first source. Kerberos was built at the Massachusetts Institute of Technology in the 1980s, and its fifth version was published as RFC 1510 in 1993. Basic authentication was written into HTTP/1.0 in 1996. OAuth was begun in 2006 by Blaine Cook, Chris Messina and others; its second version was published as RFC 6749 in 2012.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6·math2 · What Can Careful Counting Say About a Game Not Yet Finished?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r06math.html">← 6·math how few questions find the answer?</a><a href="r06math3.html">next: 6·math3 which few out of many cover the most? →</a></p>
+  <div class="tags"><span class="tag math">6·math2 · mathematics</span></div>
+  <h1>What Can Careful Counting Say About a Game Not Yet Finished?</h1>
+  <p data-pid="7b06ba">What can careful counting say about a game not yet finished? Two players stop a game halfway, with a pot on the table and one of them ahead. Splitting the pot by the score sounds fair and is not. The fair split comes from counting the equally likely ways the rest of the game could go, with 4·stat’s chance by counting and 4k’s choosing table. This page splits the pot of a stopped game, by listing and then by the table; counts what is left in one bag when the other is found empty; and, from the counts of singles, pairs and triples, finds how many cases fall in exactly some number of overlapping groups, or at least that many.</p>
+  <p class="gesture" data-pid="06ad87">List what could still happen, in pieces that are equally likely. Count the pieces that give each result, and divide by all the pieces. When groups overlap, count each case by how many groups it is in, and add and take away the counts of singles, pairs and triples so that each case is counted the number of times you want.</p>
+</header>
+
+<section class="class step" data-step="6math21">
+  <h2 class="sthead"><span class="stno">6math21</span>Splitting the Pot of a Stopped Game</h2>
+  <p data-pid="ad6b9d">Joy and Randy play rounds of a card game, each as likely as the other to win any round. The first to win 5 rounds takes a pot of 24 coins. Rain stops them at 4 rounds to 3, Joy ahead. Joy needs 1 more round and Randy needs 2.</p>
+  <p data-pid="e2438f">At most two more rounds would settle it. Play both out in the mind, even if the first already decides the game: they fall in 4 equally likely ways (4k6). Joy wins the game in 3 of them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the next two rounds, J for Joy, R for Randy">
+JJ,\ JR,\ RJ \to \text{Joy};\ \ RR \to \text{Randy} @@ 4 equally likely ways
+P(\text{Joy}) = \tfrac34,\ \ P(\text{Randy}) = \tfrac14 @@ chance by counting (5stat3)
+\htmlClass{new}{24 \cdot \tfrac34 = 18,\ \ 24 \cdot \tfrac14 = 6} @@ the fair split
+  </pre>
+  <p data-pid="79bced">Counting the round that would not be played does no harm. Listed as the game would really end, Joy wins at once with chance one half, or loses a round and then wins with chance one half of one half (5stat4’s chance product): one half and one quarter make three quarters again.</p>
+  <p data-pid="aeecfe">Stopped-game technique: <b>split the pot of a stopped game in proportion to each player’s chance of winning from the score reached, counted over the equally likely ways the rounds still needed could fall; each share is the pot times that chance, what the game is worth to that player.</b> Splitting by rounds already won, 4 to 3, would give Joy less than 14 of the 24 coins, though she wins three times in four.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·math2.1.1</span><span class="ph understand">understand</span>Why may the rounds that would never be played be counted when a stopped game is split, and what does each player’s share stand for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6math22">
+  <h2 class="sthead"><span class="stno">6math22</span>The Choosing Table Splits the Pot</h2>
+  <p data-pid="017649">Sarah and Mike play the same kind of game for a pot of 32 coins and stop when Sarah needs 2 more rounds and Mike needs 3. Listing every way is slower now, so count them.</p>
+  <p data-pid="04317a">Play out 2 + 3 − 1 = 4 rounds. In 4 rounds exactly one of them reaches their target: if Sarah wins at most 1, Mike wins at least 3; and both cannot, since 2 + 3 is more than 4. So Sarah wins the game exactly when she wins at least 2 of the 4 rounds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah needs 2, Mike needs 3">
+\tbinom42 + \tbinom43 + \tbinom44 = 6 + 4 + 1 = 11 @@ Sarah wins 2, 3 or 4 rounds (4k13)
+2^4 = 16 \text{ ways} @@ row 4 adds to 16 (4stat4)
+\htmlClass{new}{32 \cdot \tfrac{11}{16} = 22,\ \ 32 \cdot \tfrac{5}{16} = 10} @@ the fair split
+  </pre>
+  <p data-pid="00a510">Choosing-table technique: <b>when one player needs a rounds and the other b, each round equally likely to go either way, play out a + b − 1 rounds; the first player wins with chance equal to the sum of the entries of that row of the choosing table from a onwards, over 2 to the power of the row number.</b> When the players are not equally likely to win a round, each way gets its own chance by the chance product; the counts of ways are still the choosing table.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·math2.2.1</span><span class="ph understand">understand</span>Why does playing out one round fewer than the two players need between them settle every stopped game, and how does a row of the choosing table give each share?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6math23">
+  <h2 class="sthead"><span class="stno">6math23</span>One Bag Found Empty</h2>
+  <p data-pid="eed098">Evita walks Gomez with a bag of 3 treats in each coat pocket. Each time he earns one, she tosses a coin to pick a pocket. At some point she reaches into a pocket and finds that bag empty. How many treats are left in the other bag?</p>
+  <p data-pid="629d6c">Say she finds the left bag empty with k treats left in the right. Then she has taken 3 from the left and 3 − k from the right, in some order, and then reached left once more. Each order is a run of coin tosses, and a run of m tosses has chance one half to the m (5stat4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: 3 treats in each bag">
+\text{left empty, } k \text{ right: } \tbinom{6-k}{3} \text{ orders} @@ which of the 6 − k draws were left (4k13)
+\text{each: } \tfrac{1}{2^{7-k}};\ \text{either bag: twice} @@ 
+P(k) = \tbinom{6-k}{3} \big/ 2^{6-k} @@ 
+\htmlClass{new}{\tfrac{20}{64},\ \tfrac{20}{64},\ \tfrac{16}{64},\ \tfrac{8}{64}} @@ k = 0, 1, 2, 3; they add to 1
+  </pre>
+  <p data-pid="11edf1">Empty-bag technique: <b>with n in each of two bags and each draw from either bag equally likely, the chance that k are left in one bag when the other is found empty is the choosing count of 2n − k and n, over 2 to the power of 2n − k.</b> Each run of draws is a path that steps one way for a left draw and the other for a right, and the count of paths is a choosing count. Notice that none left and one left are equally likely.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·math2.3.1</span><span class="ph understand">understand</span>When one of two bags is found empty, how does counting the orders of draws give the chance of each number left in the other, and why does each order have its own chance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6math24">
+  <h2 class="sthead"><span class="stno">6math24</span>Exactly k of the Groups</h2>
+  <p data-pid="c48408">Jean runs a three-day fair and asks 40 visitors which days they came. A is the Friday group, B Saturday, C Sunday. She knows each group’s size, each pair’s overlap and the triple overlap, and wants to know how many came on exactly one day, exactly two, and all three.</p>
+  <p data-pid="f36bec">From here on, S<sub>1</sub> is the sum of the sizes of the groups, S<sub>2</sub> the sum of the sizes of the overlaps of two groups, and S<sub>3</sub> the size of the overlap of all three. A visitor who came on m days is counted m choose 1 times in S<sub>1</sub>, m choose 2 in S<sub>2</sub>, and m choose 3 in S<sub>3</sub> (4k13).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>days came</th><th>in S₁</th><th>in S₂</th><th>in S₃</th><th>S₁ − 2S₂ + 3S₃</th></tr>
+    <tr><th>1</th><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+    <tr><th>2</th><td>2</td><td>1</td><td>0</td><td>0</td></tr>
+    <tr><th>3</th><td>3</td><td>3</td><td>1</td><td>0</td></tr>
+  </table></div>
+  <p data-pid="c89ff7">So S<sub>1</sub> − 2S<sub>2</sub> + 3S<sub>3</sub> counts each one-day visitor once and everyone else not at all. In the same way, S<sub>2</sub> − 3S<sub>3</sub> counts the two-day visitors, and S<sub>3</sub> the three-day ones.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s fair">
+S_1 = 13 + 14 + 12 = 39 @@ the three days
+S_2 = 5 + 4 + 6 = 15,\ \ S_3 = 2 @@ the overlaps
+\text{exactly } 1:\ 39 - 30 + 6 = 15 @@ 
+\text{exactly } 2:\ 15 - 6 = 9 @@ 
+\htmlClass{new}{\text{exactly } 3:\ 2;\ \ \text{none}:\ 14} @@ 15 + 9 + 2 = 26 came
+  </pre>
+  <p data-pid="203bc1">Exactly-k technique: <b>the number of cases in exactly k of n groups is S<sub>k</sub>, take away k + 1 choose k times S<sub>k+1</sub>, add k + 2 choose k times S<sub>k+2</sub>, and so on with signs turning, to S<sub>n</sub>.</b> A case in exactly m groups, m more than k, is counted by the turning sum m choose k times a row of the choosing table with signs turning, which adds to 0 by 4k15’s two-term power with 1 and −1.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·math2.4.1</span><span class="ph understand">understand</span>How is a case in several overlapping groups counted in the sums of singles, pairs and triples, and how do turning signs make each case count only when it is in exactly the number of groups wanted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6math25">
+  <h2 class="sthead"><span class="stno">6math25</span>At Least k, and the Chances</h2>
+  <p data-pid="71daf6">Claire puts three letters into three addressed envelopes at random, each of the 6 arrangements equally likely (4k11). What is the chance that at least one letter lands in its own envelope? Here the groups are events: letter 1 right, letter 2 right, letter 3 right.</p>
+  <p data-pid="a844ea">The sums S<sub>1</sub>, S<sub>2</sub>, S<sub>3</sub> are now sums of chances. One letter is right in 2 of the 6 arrangements, two given letters in 1, all three in 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three letters">
+S_1 = 3 \cdot \tfrac26 = 1,\ \ S_2 = 3 \cdot \tfrac16 = \tfrac12 @@ 
+S_3 = \tfrac16 @@ 
+\text{at least } 1:\ 1 - \tfrac12 + \tfrac16 = \tfrac23 @@ singles, less pairs, plus triples
+\text{at least } 2:\ \tfrac12 - 2 \cdot \tfrac16 = \tfrac16 @@ 
+\htmlClass{new}{\text{exactly } 1:\ 1 - 2 \cdot \tfrac12 + 3 \cdot \tfrac16 = \tfrac12} @@ footing 4’s sum
+  </pre>
+  <p data-pid="0a0b7c">At-least-k technique: <b>the chance that at least k of n events happen is S<sub>k</sub>, take away k choose k − 1 times S<sub>k+1</sub>, add k + 1 choose k − 1 times S<sub>k+2</sub>, and so on with signs turning, to S<sub>n</sub>; for k = 1 it is singles, less pairs, plus triples, and so on.</b> Every count of footing 4 becomes a chance when it is divided by the number of equally likely cases, so the same sums hold for chances.</p>
+  <p data-pid="cfbef3">A check by listing: of the 6 arrangements, one puts all three right, three put exactly one right, and two put none right. That is 4 of 6 with at least one right, and 3 of 6 with exactly one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·math2.5.1</span><span class="ph understand">understand</span>How does the chance that at least some number of events happen come from the sums of the chances of singles, pairs and triples, and how is that sum related to the one for exactly that number?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6math26">
+  <h2 class="sthead"><span class="stno">6math26</span>Moves to Watch Out For</h2>
+  <p data-pid="a4ca15">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{split the pot by rounds won, } 4 : 3\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the pot follows the chance of winning from here, counted over the ways the rest could fall (6math21)
+\text{do not count a round that would not be played}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it can be done with the chance product, but playing every round out keeps the ways equally likely and the count simple (6math21)
+\text{play out } a + b \text{ rounds}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; in that many both players might reach their target; one fewer settles exactly one winner (6math22)
+\text{every order of draws has the same chance}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a longer run of tosses is less likely; each order of m draws has chance one half to the m (6math23)
+\text{exactly one} = S_1 - S_2 + S_3\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; that is at least one; exactly one takes away twice the pairs and adds three times the triples (6math24)
+\text{at least one} = S_1\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a case in two groups is counted twice; the pairs must be taken away and the triples put back (6math25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·math2.6.1</span><span class="ph understand">understand</span>Which move above counts a case in two groups twice, and which sums of overlaps put the count right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">6·math2.7.1</span><span class="tagq">do</span>Take a stopped game where one player needs three rounds and the other needs four, and find each player’s share of the pot by the choosing table. Then check it by listing the ways the game would really end.</div>
+  <div class="chq"><span class="chid">6·math2.7.2</span><span class="tagq">make</span>Make up three overlapping groups for which the number in exactly two groups equals the number in exactly one, and give the sums of singles, pairs and triples.</div>
+  <div class="chq"><span class="chid">6·math2.7.3</span><span class="tagq">converse</span>From the sums of singles, pairs and triples you can find how many cases lie in exactly each number of groups. Decide whether the converse holds: do the counts in exactly each number of groups give back the sums? Give a reason.</div>
+  <div class="chq"><span class="chid">6·math2.7.4</span><span class="tagq">edge</span>In the empty-bag count, explain why none left and one left are always equally likely, whatever the number in each bag, using the step of the choosing table.</div>
+  <div class="chq"><span class="chid">6·math2.7.5</span><span class="tagq">open</span>In a stopped game for three players, each needing some rounds, the fair split is found the same way. Ask whether there is a single table, like the choosing table, whose entries give every three-player split at once, and say what you would try.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r06math.html">← 6·math · how few questions find the answer?</a><a href="r06math3.html">6·math3 · which few out of many cover the most? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="699744">Splitting the pot of a stopped game is the <b>problem of points</b>, or the <b>division of the stakes</b>, and each share is the player’s <b>expected value</b>. The choosing table is <b>Pascal’s triangle</b>, and its entries are <b>binomial coefficients</b>. The bag found empty is <b>Banach’s matchbox problem</b>, told of a pipe smoker’s two matchboxes. The sums S<sub>1</sub>, S<sub>2</sub>, S<sub>3</sub> are the <b>binomial moments</b>; adding and taking away them is <b>inclusion-exclusion</b>, the count for exactly k is <b>Jordan’s formula</b>, and its general form for exactly or at least k is the <b>Schuette-Nesbitt formula</b>. Letters in the wrong envelopes are the <b>problème des rencontres</b>, or the <b>matching problem</b>, and an arrangement with no letter right is a <b>derangement</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1c1a0d">Luca Pacioli split a stopped game by rounds won in his <i>Summa</i> of 1494, and Niccolò Tartaglia doubted that answer in 1556. Blaise Pascal and Pierre de Fermat solved it in letters of 1654, Fermat by playing out every round, Pascal by working back from the end with his triangle; Christiaan Huygens printed the method in 1657. Pierre Rémond de Montmort posed the matching problem in 1708, and Abraham de Moivre used inclusion-exclusion in 1718. Camille Jordan gave the formula for exactly k in 1867, and Donald R. Schuette and Cecil J. Nesbitt its general form in 1959. Hugo Steinhaus told the matchbox problem in honour of Stefan Banach, and William Feller made it widely known in his textbook of 1950.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

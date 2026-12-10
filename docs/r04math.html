@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·math · Can You Always Leave Your Opponent a Losing Pile?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04logic3.html">← 4·logic3 how do you make sure nothing is left out?</a><a href="r04math10.html">next: 4·math10 where does a number game end up? →</a></p>
+  <div class="tags"><span class="tag math">4·math · mathematics</span></div>
+  <h1>Can You Always Leave Your Opponent a Losing Pile?</h1>
+  <p data-pid="555df7">Can you always leave your opponent a losing pile? Two players take turns taking counters from a pile, and whoever takes the last one wins. Some piles are lost for the player who must move from them, whatever that player does; the rest are won. This page labels every position of a game won or lost, working back from the end the way 4h12’s strong induction climbs up from 0. For take-away games the lost positions follow a rule you can play by: a multiple of a number, a column sum in twos that comes to 0, a least missing number. The same labelling then meets draws, a machine of boxes and beads that learns a game, long chains of boxes, games where the last move loses, games where the two players have different moves, and a game the first player wins without anyone saying how.</p>
+  <p class="gesture" data-pid="a4fe28">Start from the positions with no move left and label them. Then go back one step at a time: a position is won if some move reaches a lost one, and lost if every move reaches a won one. Look at the table of labels for a pattern, state it as a rule, and prove the rule by checking that lost positions only lead to won ones and every won position has a move to a lost one.</p>
+</header>
+
+<section class="class step" data-step="4math1">
+  <h2 class="sthead"><span class="stno">4math1</span>Leave a Multiple of Four</h2>
+  <p data-pid="0ac0a2">Joy and Evita have a pile of 21 counters. They take turns, and each turn takes 1, 2 or 3 counters. Whoever takes the last counter wins. Joy goes first and takes 1, leaving 20. After that, whatever Evita takes, Joy takes enough to make four for the round: 20 becomes 16, then 12, 8, 4 and 0, and Joy takes the last counter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 21 counters, take one to three">
+21 = 4 \cdot 5 + 1 @@ remainder 1 by four (4j7)
+21 \to 20 @@ Joy takes the remainder
+20 \to 16 \to 12 \to 8 \to 4 @@ each round takes four
+\htmlClass{new}{4 \to 0} @@ Joy takes the last
+  </pre>
+  <p data-pid="489bbb">From here on, a <i>lost position</i> is one in which the player to move loses against best play, and a <i>won position</i> is one in which the player to move can force a win. The empty pile is lost: the player to move has no move, because the other player took the last counter.</p>
+  <p data-pid="394f92">Labelling technique: <b>a position is lost when every move from it reaches a won position, and won when some move reaches a lost position; label the positions back from the end, each from the positions it can reach.</b> Every move makes the pile smaller, so each label needs only the labels of smaller piles, and strong induction (4h12) labels every pile.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>pile</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
+    <tr><th>label</th><td>lost</td><td>won</td><td>won</td><td>won</td><td>lost</td><td>won</td><td>won</td><td>won</td><td>lost</td><td>won</td></tr>
+  </table></div>
+  <p data-pid="89a7e4">When a turn may take from 1 up to some number k, the lost piles are the multiples of k + 1: from one of them every take leaves a remainder that is not 0, and from any other pile you take the remainder by k + 1. Counting up works the same way: in a race to 100 where each player adds 1 to 10, the player who says 89, 78 and so on down to 1 says 100. Other sets of takes give other patterns. With takes of 1, 3 or 4, the table gives lost piles 0, 2, 7, 9, 14, 16, and the pattern repeats every 7.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math.1.1</span><span class="ph understand">understand</span>How are the positions of a take-away game labelled lost or won back from the end, and which piles are lost when a turn may take any amount from one up to a fixed number?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math2">
+  <h2 class="sthead"><span class="stno">4math2</span>Several Heaps: Add in Twos Without Carrying</h2>
+  <p data-pid="91ee4b">Randy sets out three heaps of beans, of 3, 4 and 5. A move takes any number of beans, at least one, from a single heap, and whoever takes the last bean wins. With one heap the first player takes it all. With three, a table of labels for every triple of heaps would be long; a rule does it at once.</p>
+  <p data-pid="cd8059">Write each heap in twos (4i14) and add each column without carrying: a column with an even count of 1s gives 0, an odd count gives 1. From here on, the <i>heap sum</i> of some numbers is this column by column result. It is the ⊕ of two bits that 4comp4 wired as a gate, done in every column.</p>
+  <pre class="lines" data-k="ember" data-label="this page: heaps of 3, 4 and 5, in twos">
+3 = 011_2 @@ 
+4 = 100_2 @@ 
+5 = 101_2 @@ 
+\htmlClass{new}{011 \oplus 100 \oplus 101 = 010} @@ columns: two 1s, one 1, two 1s
+  </pre>
+  <p data-pid="2240d1">Heap technique: <b>a position of heaps is lost exactly when the heap sum of the heaps is 0; from any other position, find the leftmost 1 of the sum, choose a heap with a 1 in that column, and shrink that heap to its own heap sum with the total.</b></p>
+  <p data-pid="28e9ba">Why it is right, by the labelling of 4math1. A move changes one heap, so it changes some column of that heap and no other heap: from a sum of 0, that column turns odd, and the sum is not 0. From a sum that is not 0, the chosen heap loses its 1 in the sum’s leftmost column and changes only in columns to the right of it, so by place value (4i10) it gets smaller: the move is allowed, and afterwards every column is even. The empty position has sum 0 and is lost.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s move">
+\text{leftmost 1 of } 010: \text{ the twos} @@ 
+3 = 011 \text{ has a 1 there} @@ the heap to shrink
+011 \oplus 010 = 001 @@ shrink 3 to 1
+\htmlClass{new}{001 \oplus 100 \oplus 101 = 000} @@ a lost position left
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math.2.1</span><span class="ph understand">understand</span>Why does a move from a position whose heap sum is zero always leave a sum that is not zero, and how is a move back to zero found from any other position?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math3">
+  <h2 class="sthead"><span class="stno">4math3</span>A Heap Number for Every Position</h2>
+  <p data-pid="774f4b">Sarah stands skittles in rows on the floor. A roll knocks down one skittle, or two that stand side by side, from any one row; knocking down skittles from the middle of a row leaves two shorter rows. Whoever knocks down the last skittle wins. A row is not a heap of beans: a row of 3 can never be cleared in one roll, and a roll in the middle turns one row into two.</p>
+  <p data-pid="a0ae94">From here on, the <i>least missing number</i> of a set of numbers is the least number not in it, found by 4h15’s least member. A position’s <i>heap number</i> is the least missing number of the heap numbers of the positions it can move to. A position with no move has heap number 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: heap numbers of rows of skittles">
+0 \text{ skittles}: \ 0 @@ no move
+1: \text{ reach } \{0\} \to 1 @@ 
+2: \text{ reach } \{1, 0\} \to 2 @@ one down; both down
+3: \text{ reach } \{2, 1 \oplus 1, 1\} \to 3 @@ 1 ⊕ 1 = 0
+\htmlClass{new}{4: \{3, 1 \oplus 2, 2, 1 \oplus 1\} \to 1} @@ 1 is missing
+  </pre>
+  <p data-pid="d175e3">Heap-number technique: <b>give every position the least number missing from the heap numbers of the positions it can reach; the position then plays like a heap of beans of that size, and a game made of separate parts, with a move in one part at a time, has the heap sum of the parts’ heap numbers as its own.</b> A position with heap number g can move to positions of every smaller heap number, as a heap of g can, and never to one of heap number g. It may move to a bigger heap number, but the other player answers by moving back down to g, so that move never helps. Strong induction (4h12) on the positions turns this into a proof, and positions with heap number 0 are exactly the lost ones.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>row</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th></tr>
+    <tr><th>heap number</th><td>0</td><td>1</td><td>2</td><td>3</td><td>1</td><td>4</td><td>3</td><td>2</td><td>1</td><td>4</td><td>2</td><td>6</td></tr>
+  </table></div>
+  <p data-pid="a5777a">Rows of 2 and 3 have heap numbers 2 and 3, and 2 ⊕ 3 = 1, so the first player wins: knock one skittle off the end of the row of 3, leaving 2 ⊕ 2 = 0. Other games of the same kind get heap numbers the same way: splitting a pile into two unequal piles, or knocking down exactly two side by side. For skittle rows, from 71 on, the heap numbers repeat every 12, so long rows are read off a short table. For splitting into unequal piles, no one knows whether they ever repeat.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math.3.1</span><span class="ph understand">understand</span>How is a position’s heap number found from the positions it can reach, and how do the heap numbers of separate games combine when a player may move in any one of them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math4">
+  <h2 class="sthead"><span class="stno">4math4</span>When Taking the Last Loses</h2>
+  <p data-pid="f11bf0">Claire and Jean play the heaps of beans again, but now whoever takes the last bean loses. From heaps of 1, 1 and 3, the usual rule says empty the 3, leaving two heaps of 1. Then Jean takes one and Claire must take the last. Claire should instead shrink the 3 to 1, leaving three heaps of 1: Jean takes one, Claire takes one, and Jean takes the last.</p>
+  <pre class="lines" data-k="ember" data-label="this page: heaps of 1, 1 and 3, last bean loses">
+1, 1, 3 \to 1, 1, 0 @@ the usual rule: loses
+\htmlClass{new}{1, 1, 3 \to 1, 1, 1} @@ odd count of 1s: wins
+  </pre>
+  <p data-pid="483b37">From here on, a game is played <i>last-move-loses</i> when the player who makes the last move loses. The labelling of 4math1 still works, with one change at the end: a position with no move is now won for the player to move, since the other player made the last move.</p>
+  <p data-pid="ecce6a">Last-move-loses technique: <b>when the last move loses, label the positions back from the end with the empty position won; for heaps of beans, play the usual heap-sum rule until a move would leave no heap bigger than 1, and then leave an odd number of heaps of 1, not an even number.</b> The two games differ only at the very end, so the usual rule carries the play until then.</p>
+  <p data-pid="38a332">A square of 16 counters, 4 by 4, gives a harder case. A move takes any number of counters that lie side by side in one row or one column, and whoever takes the last counter loses. Rows and columns cross, so the square is not a set of separate heaps, and the heap sum does not apply. Worse, in last-move-loses play separate games do not combine by the heap sum at all. Each board has to be labelled in full, which a computer does quickly for small boards.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math.4.1</span><span class="ph understand">understand</span>How does making the last move lose change the labels of a take-away game, and at what point does the usual rule for heaps stop working?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math5">
+  <h2 class="sthead"><span class="stno">4math5</span>Won, Lost or Drawn</h2>
+  <p data-pid="e363c0">Mike and Terry play noughts and crosses. A full grid with no line of three is a draw, so positions now take one of three labels. Turning or flipping the grid changes no label, so they count positions up to turning and flipping: a first cross goes in a corner, on an edge or in the centre, three kinds, and after two moves there are 12 kinds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: kinds of position, by number of marks">
+0, 1, 2, 3 \text{ marks}: 1,\ 3,\ 12,\ 38 @@ 
+4, 5, 6: \ 108,\ 174,\ 204 @@ 
+7, 8, 9: \ 153,\ 57,\ 15 @@ 
+\htmlClass{new}{\text{in all: } 765} @@ games stop at a line of three
+  </pre>
+  <p data-pid="32da95">Three-label technique: <b>when draws can happen, a position is won if some move reaches a position lost for the other player, drawn if no move does but some move reaches a draw, and lost otherwise; label back from the finished grids, one position for each shape up to turning and flipping.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: what the labels say">
+\text{empty grid: drawn} @@ 
+\text{cross in a corner: nought takes the centre} @@ every other reply loses
+\text{cross in the centre: nought takes a corner} @@ an edge loses
+\text{cross on an edge: centre, a near} @@ 
+\quad \text{corner or the far edge} @@ the other four lose
+  </pre>
+  <p data-pid="3dd3fd">The same labelling settles bigger games of k in a row on a board of m by n squares, but the positions grow so fast that people cannot do it by hand. Computers have labelled four in a row with counters dropped into columns, and five in a row on a 15 by 15 board: in both, the first player wins. Many other sizes are still unlabelled.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math.5.1</span><span class="ph understand">understand</span>How does a third label, the draw, change the backward labelling, and why may positions that differ by turning or flipping the board share one label?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math6">
+  <h2 class="sthead"><span class="stno">4math6</span>Boxes and Beads That Learn</h2>
+  <p data-pid="96a7f4">Evita plays a small pawn game on a board of 3 by 3. Each side has three pawns on its back row. A pawn moves one square straight forward into an empty square, or one square diagonally forward to take a pawn of the other side. A player wins by getting a pawn to the far row, by taking every pawn of the other side, or by leaving the other side with no move. White moves first.</p>
+  <p data-pid="ebc5cb">Labelled in full, by 4math1, every first move of White loses: Black wins with best play. Evita builds a machine to play Black that does not know this. From here on, a <i>bead box</i> is a box for one position Black can face, holding one bead for each move Black has there. To move, the machine draws a bead at random from the box for the position on the board.</p>
+  <p data-pid="a06ee6">When the machine loses, Evita takes out the bead of its last move. If a box ends up empty, every move from that position lost, so she also takes out the bead of the move that led to it. Bead-box technique: <b>keep one box of moves for each position, choose from it at random, and after each loss remove the move that led straight to it; a position whose box is empty is lost, and the move into it is removed too.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why the machine stops losing">
+\text{each loss removes a bead} @@ 
+\text{beads never come back} @@ 
+\htmlClass{new}{\text{losses} \le \text{beads at the start}} @@ falling measure (4l2)
+  </pre>
+  <p data-pid="7103dd">Only losing moves are ever removed: a move after which White wins at once reached a position won for White. So the moves that keep Black winning stay in every box, and once the losing ones are gone the machine plays as the labels say. The machine learns the labels by bookkeeping, one loss at a time, without ever making the table.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math.6.1</span><span class="ph understand">understand</span>Why does a learner that removes a move after each defeat stop losing, and which moves can it never remove when best play wins for its side?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math7">
+  <h2 class="sthead"><span class="stno">4math7</span>Long Chains and the Handback</h2>
+  <p data-pid="6b4f35">Sarah and Mike play on a grid of dots. A turn draws one line between two neighbouring dots. Whoever draws the fourth side of a box claims it and must draw again. The most boxes wins. Late in the game the boxes form chains: boxes with two sides drawn, joined side to side, so that a line anywhere in a chain lets the other player take the whole chain, box by box.</p>
+  <p data-pid="900a54">From here on, a <i>long chain</i> is a chain of three or more boxes. When Mike must open a long chain, Sarah takes every box but the last two, then draws the far line of those two, which claims nothing. Mike takes both with one line and, having to draw again, must open the next chain.</p>
+  <pre class="lines" data-k="ember" data-label="this page: chains of 3, 4 and 5, Sarah in control">
+3:\ \text{Sarah } 1, \text{ Mike } 2 @@ two handed back
+4:\ \text{Sarah } 2, \text{ Mike } 2 @@ two handed back
+5:\ \text{Sarah } 5 @@ the last chain: take all
+\htmlClass{new}{\text{Sarah } 8, \text{ Mike } 4} @@ 
+  </pre>
+  <p data-pid="fcf2f0">Who ends up in control is a count of turns. A turn ends with a line that claims no box, except the last turn. From here on, a <i>doubled line</i> is one that claims two boxes at once, as Mike’s line does after each handback. So the turns are the lines, less the lines that claim, plus one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: turns on a grid of 4 by 4 dots">
+\text{lines } 24,\ \text{boxes } 9,\ \text{doubled } d @@ 
+\text{claiming lines} = 9 \text{ less } d @@ 
+\text{turns} = 24 \text{ less } (9 \text{ less } d) + 1 @@ 
+\htmlClass{new}{= 16 + d} @@ 16 dots
+  </pre>
+  <p data-pid="6a880c">Handback technique: <b>when a long chain is opened, take all but two boxes and hand the two back with one line, so you keep control; on a grid of dots the turns are the dots plus the doubled lines, so the first player, who wants an odd count of turns, wants the dots plus the long chains to be even.</b> Each long chain but the last brings one doubled line, so the doubled lines are the long chains, less one. The count of turns for any rectangle of dots follows by spreading times over plus (4g8).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math.7.1</span><span class="ph understand">understand</span>Why does handing back two boxes of a long chain keep control, and how does counting turns tell which player wants an even number of long chains?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math8">
+  <h2 class="sthead"><span class="stno">4math8</span>When the Two Players Move Differently</h2>
+  <p data-pid="33fb1a">Jean plays toads and frogs with Randy on a row of squares. Jean’s toads face right, Randy’s frogs face left. A toad moves one square right into an empty square, or jumps right over one frog into the empty square beyond. Frogs do the same leftward. A player who cannot move loses.</p>
+  <p data-pid="bba8e6">Here the two players have different moves, so a position has no single label for “the player to move”. From here on, a <i>two-sided game</i> is one in which the players have different moves, and the <i>outcome</i> of a position is one of four: toads win whoever starts, frogs win whoever starts, the first player wins, or the second player wins.</p>
+  <pre class="lines" data-k="ember" data-label="this page: small rows (T toad, F frog, ▫ empty)">
+\text{T▫F: first player wins} @@ 
+\text{T▫▫F: second player wins} @@ 
+\text{T▫▫: toads win} @@ frogs have no move
+\htmlClass{new}{\text{TT▫FF: first player wins}} @@ 
+  </pre>
+  <p data-pid="1f51b2">Four-outcome technique: <b>in a two-sided game, label each position twice by the labelling from the end, once with each player to move; the two labels together give one of the four outcomes.</b> In T▫F, a toad that moves first slides, the frog must jump it, the toad slides again, and the frog is stuck; a frog that moves first wins the same way.</p>
+  <p data-pid="553b78">Many small boards are worked out like this: a game where you take a stone of the other colour beside one of yours, a game of colouring regions so that neighbours differ, a race of cars off a small board, which the first player wins on a 3 by 3 board. Heap numbers belong to games where both players have the same moves; two-sided games need finer numbers, which rung 42 builds.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math.8.1</span><span class="ph understand">understand</span>Why does a game in which the players have different moves need four outcomes, and how are they found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math9">
+  <h2 class="sthead"><span class="stno">4math9</span>Winning Without Knowing How</h2>
+  <p data-pid="c9bc53">Terry breaks a bar of chocolate into a grid of squares, and burns the top left square. Players take turns choosing a square and eating it along with every square below it and to its right. Whoever must eat the burnt square loses.</p>
+  <p data-pid="43586f">Suppose the second player had a winning plan. The first player eats only the bottom right square. Whatever the second player answers, that bite also takes the bottom right square, so the first player could have taken that bite as a first move and then followed the second player’s plan. Then the second player’s plan wins for the first player, and both cannot win. So the second player has no winning plan, and since the game cannot be drawn, the first player wins, on any bar bigger than one square (4econ3’s best-play end says one of them must).</p>
+  <p data-pid="0e6ac7">From here on, the <i>borrowed-plan argument</i> is this kind of proof. Borrowed-plan technique: <b>if a game has no draws, and some first move is part of every other first move, so that having made it never hurts, then the first player wins; the argument proves a winning first move exists without naming it.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: a bar of two rows, the plan found">
+\text{first: eat the bottom right square} @@ 
+\text{top row one longer than the bottom} @@ what the first player leaves
+\text{after any bite, restore it} @@ 
+\htmlClass{new}{\text{the other player eats the burnt one}} @@ 
+  </pre>
+  <p data-pid="1c99d9">For two rows the plan is easy to find, and for a square bar too: eat the square diagonally next to the burnt one and copy each bite across the diagonal. For most bars no one has a simple rule for the winning first move, though the argument says one is always there.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math.9.1</span><span class="ph understand">understand</span>How can an argument prove that the first player has a winning move without saying which move it is, and what must be true of the game for it to work?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math10">
+  <h2 class="sthead"><span class="stno">4math10</span>Moves to Watch Out For</h2>
+  <p data-pid="dd3222">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{take one to three: leave a multiple of } 3\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; from a multiple of 3 the other player can take 3 and win; leave a multiple of one more than the biggest take (4math1)
+011 + 100 + 101 = 1100\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; carrying is not the heap rule; add each column alone, without carrying (4math2)
+\text{heap number} = \text{count of moves}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the heap number is the least number missing from the options’ heap numbers, not how many options there are (4math3)
+\text{last loses: same rule to the end}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the usual rule holds only until no heap bigger than one is left; then leave an odd count of ones (4math4)
+\text{take the whole long chain}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it gains the boxes but hands over control of every chain after it (4math7)
+\text{two-sided game: one label}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; with different moves for each player, label twice, once for each player to move (4math8)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math.10.1</span><span class="ph understand">understand</span>Which move above adds numbers in twos with carrying, and what does the column by column rule for heaps give instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·math.11.1</span><span class="tagq">do</span>Choose a set of allowed takes for a one-pile game, label the piles from the end until the labels repeat, and state the rule that tells the lost piles.</div>
+  <div class="chq"><span class="chid">4·math.11.2</span><span class="tagq">make</span>Make up a game of splitting or knocking down in rows, work out the heap numbers of its first dozen positions, and use them to find a winning move in a sum of two of its positions.</div>
+  <div class="chq"><span class="chid">4·math.11.3</span><span class="tagq">converse</span>The borrowed-plan argument says a game with a first move contained in every other is won for the first player. Decide whether every game won for the first player has such a move, and give a game that shows it.</div>
+  <div class="chq"><span class="chid">4·math.11.4</span><span class="tagq">edge</span>Say what the heap-sum rule gives for a single heap, and for heaps that come in equal pairs, and check each against the labelling from the end.</div>
+  <div class="chq"><span class="chid">4·math.11.5</span><span class="tagq">open</span>For the game of splitting a pile into two unequal piles, no one knows whether the heap numbers ever start to repeat. Say what a table of heap numbers could show, and what it could never show, about that question.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04logic3.html">← 4·logic3 · how do you make sure nothing is left out?</a><a href="r04math10.html">4·math10 · where does a number game end up? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d8a467">Take-away games with a fixed set of takes are <b>subtraction games</b>; with takes from 1 to k it is <b>Bachet’s game</b>, and counting up to a target it is the <b>21 game</b> or the <b>race to 100</b>. A lost position is a <b>P-position</b> (previous player wins) and a won position an <b>N-position</b> (next player wins). The game of heaps is <b>Nim</b>, and the heap sum is the <b>nim-sum</b>, the same as bitwise <b>exclusive or</b>. The least missing number is the <b>mex</b> (minimum excludant), a heap number is a <b>Grundy value</b> or <b>nimber</b>, and the rule for sums is the <b>Sprague-Grundy</b> result about <b>impartial games</b>. The skittle game is <b>Kayles</b>; knocking down exactly two is <b>Dawson’s Kayles</b>, the same as <b>Dawson’s chess</b>; splitting into unequal piles is <b>Grundy’s game</b>; such games are coded as <b>octal games</b>. Last-move-loses play is <b>misère play</b>, the beans game played so is <b>misère Nim</b>, and the 4 by 4 square is <b>TacTix</b>; crosses on noughts-and-crosses grids where a line loses is <b>Notakto</b>. Noughts and crosses is <b>tic-tac-toe</b>, a labelled game is a <b>solved game</b>, k in a row on m by n is an <b>m,n,k-game</b>, and the bigger solved ones are <b>Connect Four</b> and <b>Gomoku</b>. The pawn game is <b>Hexapawn</b>, and a bead-box learner is a <b>matchbox learning machine</b>, the first being <b>MENACE</b>. The dot game is <b>Dots and Boxes</b>; the handback is <b>double-dealing</b>, a doubled line a <b>double-cross</b>, and the count of dots and chains the <b>long chain rule</b>. Two-sided games are <b>partisan games</b>, studied in <b>combinatorial game theory</b> with its four <b>outcome classes</b>; the toad game is <b>Toads and Frogs</b>, and the others are <b>Clobber</b>, <b>Col</b> and <b>Dodgem</b>, with the <b>L game</b> and <b>Phutball</b> among other small boards. The chocolate game is <b>Chomp</b>, one of the <b>poset games</b>, and the borrowed-plan argument is the <b>strategy-stealing argument</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a4a8b1">Claude-Gaspard Bachet de Méziriac set the race to 100 in <i>Problèmes plaisans et délectables</i> in 1612. Charles L. Bouton named Nim and gave the nim-sum rule in the <i>Annals of Mathematics</i> in 1901. Roland Sprague in 1935 and Patrick Grundy in 1939 found heap numbers independently. Henry Dudeney published Kayles in <i>The Canterbury Puzzles</i> in 1907; Thomas Rayner Dawson posed his chess puzzle in 1934; Richard Guy and Cedric Smith set out octal games in 1956 and showed the Kayles values repeat every 12. Piet Hein invented TacTix in the 1940s, and Thane Plambeck and Greg Whitehead worked out Notakto in 2013. James D. Allen and Victor Allis each solved Connect Four in 1988, and Allis solved Gomoku in 1994. Donald Michie built MENACE from matchboxes to play noughts and crosses in 1961, and Martin Gardner described Hexapawn and its matchbox player in <i>Scientific American</i> in March 1962. Édouard Lucas described Dots and Boxes in 1889, and Elwyn Berlekamp set out the long chain rule in <i>The Dots and Boxes Game</i> (2000). Berlekamp, John Conway and Richard Guy built partisan game theory in <i>Winning Ways for Your Mathematical Plays</i> (1982), with Toads and Frogs and Phutball; Colin Vout invented Col and Dodgem, Edward de Bono the L game, and Michael Albert, J. P. Grossman, Richard Nowakowski and David Wolfe Clobber in 2001. David Gale published Chomp in 1974; Frederik Schuh had studied the same game on divisors in 1952.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

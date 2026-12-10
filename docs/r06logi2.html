@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6·logi2 · Which Job Should Go First?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r06eng2.html">← 6·eng2 how do you invent a better design?</a><a href="r06math.html">next: 6·math how few questions find the answer? →</a></p>
+  <div class="tags"><span class="tag logi">6·logi2 · logistics</span></div>
+  <h1>Which Job Should Go First?</h1>
+  <p data-pid="c1741b">Which job should go first? A print shop has three customers waiting, a bakery has four cakes due at different hours, a workshop has pieces that must be cut and then sanded. Every order is a pick, as 6c1 picked in turn, and with n jobs there are n! orders to pick from (4k11). Trying them all is hopeless past a handful. This page orders jobs by a single key, shortest first or soonest due first, and proves the order best by one test: swap two neighbours that stand the wrong way round, and see that the swap never hurts. Then it throws out jobs to keep the most on time, runs two machines in a row and two in either order, prices lateness, orders film days, rations landing slots, and dispatches a shop with many machines.</p>
+  <p class="gesture" data-pid="81232b">Say what is being cut: the total wait, the worst lateness, the number of late jobs, or the finish of the last job. Pick a key for each job. Take two neighbours that stand against the key and swap them: only those two jobs move, so only their two finishing times change. If the swap never makes the score worse, sorting by the key is best.</p>
+</header>
+
+<section class="class step" data-step="6logi21">
+  <h2 class="sthead"><span class="stno">6logi21</span>Shortest First Cuts the Total Wait</h2>
+  <p data-pid="d8bd75">Jean runs a copy shop. Three customers arrive together with jobs of 6, 2 and 4 minutes, and each waits until their own job is done. Jean wants the waits to add up to as little as possible. Shortest first, 2 then 4 then 6, finishes jobs at 2, 6 and 12 minutes. Longest first finishes them at 6, 10 and 12.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three jobs, the total of the finishing times">
+6, 4, 2:\ 6 + 10 + 12 = 28 @@ longest first
+6, 2, 4:\ 6 + 8 + 12 = 26 @@ 
+\htmlClass{new}{2, 4, 6:\ 2 + 6 + 12 = 20} @@ shortest first: the least of all six
+  </pre>
+  <p data-pid="ea7703">Why shortest first? Look at two neighbours, i then j, with i the longer, and say t minutes have gone before them. Swap them. Every job before them is untouched, and every job after them still starts at t + i + j. Only the two finishing times change.</p>
+  <pre class="lines" data-k="ember" data-label="this page: swapping two neighbours">
+i, j:\ (t + i) + (t + i + j) @@ the longer first
+j, i:\ (t + j) + (t + j + i) @@ the shorter first
+\htmlClass{new}{\text{change} = j - i \lt 0} @@ the swap cuts the total (5b)
+  </pre>
+  <p data-pid="9da297">From here on, a <i>wrong-way pair</i> is two neighbours in an order whose keys stand against the sorted order: here, a longer job just before a shorter one. Neighbour-swap technique: <b>if swapping any wrong-way pair never makes the score worse, then the order sorted by the key is a best order.</b> A best order exists, since there are finitely many orders (4k11) and their scores have a least (4h14). Swap its wrong-way pairs one at a time: each swap keeps it best, and each puts one more pair of jobs in sorted order, so the swaps run out at the sorted order, which is therefore best too.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·logi2.1.1</span><span class="ph understand">understand</span>What happens to the other jobs when two neighbouring jobs swap places, and why does that make it enough to check neighbours to prove a sorted order best?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6logi22">
+  <h2 class="sthead"><span class="stno">6logi22</span>Soonest Due First Cuts the Worst Lateness</h2>
+  <p data-pid="3e58ca">Sarah’s bakery has four cakes to make, one at a time, starting now. Cake C takes 2 hours and is due at 4; B takes 5, due at 6; A takes 3, due at 9; D takes 4, due at 15. A cake’s lateness is its finishing time less its due time, an integer that is below 0 when the cake is early. Sarah wants the worst lateness as small as can be.</p>
+  <pre class="lines" data-k="ember" data-label="this page: soonest due first, C, B, A, D">
+C:\ 2 - 4 = -2 @@ early by 2
+B:\ 7 - 6 = 1 @@ 
+A:\ 10 - 9 = 1 @@ 
+\htmlClass{new}{D:\ 14 - 15 = -1} @@ worst lateness 1
+  </pre>
+  <p data-pid="644d89">Due-date technique: <b>to make the worst lateness as small as can be on one machine, run the jobs in order of due time.</b> Take a wrong-way pair: i due later, just before j due earlier, the second finishing at time T. Before the swap, j’s lateness is T less j’s due time. After it, i finishes at T, and its lateness is no more than that, since i is due later; j now finishes sooner. So the worse of the two never grows, and 6logi21’s neighbour-swap does the rest.</p>
+  <p data-pid="01ed39">From here on, a job’s <i>spare time</i> is its due time less its length: how long it could wait and still be on time. Spare time least first sounds just as sensible, and it is a good rule for picking the next job on a busy floor, but it is not the best order here. Sarah’s spare times are B 1, C 2, A 6, D 11, and that order loses.</p>
+  <pre class="lines" data-k="ember" data-label="this page: spare time least first, B, C, A, D">
+B:\ 5 - 6 = -1 @@ 
+C:\ 7 - 4 = 3 @@ C waited behind a long cake
+\htmlClass{new}{\text{worst lateness } 3 \gt 1} @@ due time beats spare time
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·logi2.2.1</span><span class="ph understand">understand</span>Why does ordering jobs by due time make the worst lateness as small as can be, and why can ordering by spare time do worse?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6logi23">
+  <h2 class="sthead"><span class="stno">6logi23</span>Throw Out the Longest to Keep the Most on Time</h2>
+  <p data-pid="258ab3">Claire repairs bicycles. Five are booked: A takes 4 hours, due at 5; B takes 3, due at 6; C takes 2, due at 8; D takes 5, due at 9; E takes 1, due at 10. Not all can be on time. She wants as many on time as she can, and the late ones may wait to the end.</p>
+  <p data-pid="d5af17">She takes them in due order. Each time the newest one would be late, she throws out the longest of those taken so far, which need not be the one that is late.</p>
+  <pre class="lines" data-k="ember" data-label="this page: due order, throwing out the longest">
+A:\ 4 \le 5;\ \ B:\ 7 \gt 6 @@ B would be late
+\text{out } A \text{, the longest};\ \ B:\ 3 @@ A was on time, and still goes
+C:\ 5 \le 8;\ \ D:\ 10 \gt 9 @@ D would be late: out D
+E:\ 6 \le 10 @@ 
+\htmlClass{new}{B, C, E \text{ on time; then } A, D} @@ three on time, the most possible
+  </pre>
+  <p data-pid="af0263">Fewest-late technique: <b>to keep the most jobs on time on one machine, take the jobs in due order, and whenever the newest would finish late, throw out the longest job taken so far; the jobs kept, in due order, are on time, and no order keeps more.</b> Throwing out the longest frees the most time for the jobs still to come. The proof that no order keeps more is a longer swap argument, not given here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·logi2.3.1</span><span class="ph understand">understand</span>When a job would finish late, which job does the fewest-late rule throw out, and why that one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6logi24">
+  <h2 class="sthead"><span class="stno">6logi24</span>Two Machines in a Row</h2>
+  <p data-pid="f22b8c">Mike’s workshop makes wooden boxes. Each piece is cut on the saw and then sanded, in that order, and each machine does one piece at a time. The times in minutes are A: 3 then 6, B: 5 then 2, C: 1 then 2, D: 6 then 6, E: 7 then 5. He wants the last piece sanded as soon as can be. In the order A to E it is 27 minutes; the sander sits idle while the saw catches up.</p>
+  <p data-pid="02ee9d">Two-machine technique: <b>put first the jobs whose first-machine time is no more than their second, shortest first time first; then the others, longest second time first.</b> A job quick on the saw goes early, so the sander gets work soon; a job quick on the sander goes late, so little sanding is left after the saw stops. The neighbour test is: i may go just before j when the smaller of i’s first time and j’s second time is no more than the smaller of j’s first time and i’s second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rule, C, A, D, E, B">
+\text{saw no longer: } C\ 1,\ A\ 3,\ D\ 6 @@ shortest saw time first
+\text{saw longer: } E\ 5,\ B\ 2 @@ longest sanding time first
+\text{sanding ends: } 3, 10, 16, 22, 24 @@ each starts when both are free
+\htmlClass{new}{24 \lt 27} @@ and no order beats 24
+  </pre>
+  <p data-pid="cfe2f6">For three machines in a row no such rule always gives the best order; the rule of two is used there only as a good first guess.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·logi2.4.1</span><span class="ph understand">understand</span>When every job visits the same two machines in the same order, which jobs should go early and which late, and why?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6logi25">
+  <h2 class="sthead"><span class="stno">6logi25</span>Two Machines in Either Order</h2>
+  <p data-pid="d4d7e9">At a school health check, each pupil has an eye test and a hearing test, in either order, and each test room sees one pupil at a time. The minutes are Joy: eye 4, hearing 3; Evita: 2 and 5; Sarah: 6 and 2; Mike: 3 and 3. Nothing can finish before the busier room has done its whole load, 15 minutes of eye tests, nor before the pupil with the most testing, Sarah with 8 minutes, has done both.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what no plan can beat">
+\text{eye room: } 4 + 2 + 6 + 3 = 15 @@ 
+\text{hearing room: } 3 + 5 + 2 + 3 = 13 @@ 
+\text{most for one pupil: } 6 + 2 = 8 @@ 
+\htmlClass{new}{\text{no finish before } 15} @@ the largest of these
+  </pre>
+  <p data-pid="f172d8">Either-order technique: <b>when each job visits two machines in either order, the best finish is the larger of the busier machine’s load and the longest single job, and this rule reaches it: whenever a machine is free, give it the waiting job that has not started anywhere and has the longest time on the other machine, or, if every job has started, any job free to come.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the rule, room by room">
+\text{eye: Evita 0 to 2, Joy 2 to 6} @@ 
+\text{hearing: Sarah 0 to 2, Mike 2 to 5} @@ 
+\text{hearing: Evita 5 to 10, Joy 10 to 13} @@ 
+\htmlClass{new}{\text{eye: Mike 6 to 9, Sarah 9 to 15}} @@ done at 15
+  </pre>
+  <p data-pid="6ce479">Freedom of order makes the problem easier than two machines in a row: the bound that no plan can beat is always reached. The proof is a careful look at who waits for whom and is not given here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·logi2.5.1</span><span class="ph understand">understand</span>When each job may visit two machines in either order, what two amounts does no plan beat, and why is the larger one reached?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6logi26">
+  <h2 class="sthead"><span class="stno">6logi26</span>When Lateness Has a Price</h2>
+  <p data-pid="c943ad">Randy’s print shop pays for each hour a job is late, and nothing for early jobs. Job A takes 4 hours, due at 2; B takes 6, due at 6; C takes 3, due at 7. Due order, A, B, C, pays 2 + 4 + 6 = 12 late hours; shortest first, C, A, B, also pays 12.</p>
+  <p data-pid="612eef">From here on, a job’s <i>pressing time</i>, at a moment, is the later of its due time and the moment it would finish if started now. At each moment Randy starts the job with the least pressing time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: least pressing time at each moment">
+0:\ A\ 4,\ B\ 6,\ C\ 7 @@ start A
+4:\ B\ 10,\ C\ 7 @@ start C
+\htmlClass{new}{A\ 2,\ C\ 0,\ B\ 7:\ 9 \text{ late hours}} @@ less than either rule alone
+  </pre>
+  <p data-pid="3a6505">Pressing-time technique: <b>to cut the total late time, at each moment start the job with the least pressing time; jobs that can no longer be on time are taken shortest first, and jobs that still can are taken soonest due first.</b> It is a rule of thumb: it does well, and it is not always best.</p>
+  <p data-pid="7874d3">Lateness can be priced by any table. A cake might be worth its full price up to its due time, half after that, and nothing a day late. Each job then has a table of what finishing at each moment is worth, and the order is chosen for the largest total worth. Due time and late hours are two such tables, and a neighbour swap is still the way to test an order: swap two neighbours and compare the two totals.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·logi2.6.1</span><span class="ph understand">understand</span>What is a job’s pressing time, and why does picking the least pressing time blend shortest first with soonest due first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6logi27">
+  <h2 class="sthead"><span class="stno">6logi27</span>Ordering the Film Days</h2>
+  <p data-pid="ae113d">A small film crew has four scenes to shoot, one a day, in any order. Scene W needs Joy and Randy; X needs Randy; Y needs Joy and Mike; Z needs Mike. Each actor is paid for every day from their first scene to their last, including days in between when they only wait. Shooting W, X, Y, Z keeps Joy on pay through day 2, when she is not needed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: paid waiting days">
+W, X, Y, Z:\ \text{Joy waits on day 2} @@ 1 waiting day
+\htmlClass{new}{X, W, Y, Z:\ \text{nobody waits}} @@ 0 waiting days
+  </pre>
+  <p data-pid="8b79e0">Film-day technique: <b>the paid waiting is the sum, over the actors, of the days between their first and last scene on which they are not needed; reorder the days to cut it, and test any order by swapping two days and recounting.</b> Here no single key sorts the days: each scene has a set of actors, not a number. No quick rule is known that always finds the best order, and with n days there are n! orders (4k11), so swaps are tried until none helps.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·logi2.7.1</span><span class="ph understand">understand</span>How is the paid waiting of an order of film days counted, and why does no single key sort the days?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6logi28">
+  <h2 class="sthead"><span class="stno">6logi28</span>Rationing Landing Slots</h2>
+  <p data-pid="9da13b">Fog cuts an airport’s landings from one every 5 minutes to one every 10. Five flights were due to land at 0, 5, 10, 15 and 20 minutes past the hour. The landing times left are 0, 10, 20, 30 and 40. Rather than let the flights circle in the air, the airport hands out the times before they take off and holds each on the ground at its starting airport by the difference.</p>
+  <pre class="lines" data-k="ember" data-label="this page: slots in order of the timetable">
+0 \to 0,\ \ 5 \to 10,\ \ 10 \to 20 @@ held 0, 5, 10
+15 \to 30,\ \ 20 \to 40 @@ held 15, 20
+\htmlClass{new}{\text{total held: } 50 \text{ minutes}} @@ (0 + 10 + 20 + 30 + 40) less (0 + 5 + 10 + 15 + 20)
+  </pre>
+  <p data-pid="84ea8f">Ration technique: <b>when slots are cut, hand them out in the order of the timetable, each flight taking the first free slot no earlier than its own time, and hold it on the ground by the difference; when a flight drops out, every flight behind it moves up one free slot.</b></p>
+  <p data-pid="1250f2">The total held is the sum of the slots less the sum of the timetabled times, so it is the same for every way of filling the same slots. The order decides only who waits. The timetable order is chosen because it is fair: no flight passes another, and none can gain by asking early.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·logi2.8.1</span><span class="ph understand">understand</span>When landing slots are cut, why is the total time held the same for every order of filling them, and what makes the timetable order the one used?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6logi29">
+  <h2 class="sthead"><span class="stno">6logi29</span>Many Machines: Dispatch by a Rule</h2>
+  <p data-pid="107368">Terry’s furniture shop has three benches: cut, sand and paint. Each piece has its own route. Piece A: cut 3, then sand 3. Piece B: sand 2, then paint 4. Piece C: sand 1, then cut 3. At the start, B and C both wait at the sanding bench. Shortest work first sends C; most work left first sends B.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two rules at the sanding bench">
+\text{shortest first: } C, \text{ then } B \text{ at } 1 @@ B paints 3 to 7
+\text{most left first: } B, \text{ then } C \text{ at } 2 @@ B paints 2 to 6
+\htmlClass{new}{\text{done at } 7 \text{ against } 6} @@ cut and sand each carry 6: no plan beats 6
+  </pre>
+  <p data-pid="84d575">Dispatch technique: <b>with many jobs on many machines, each with its own route, whenever a machine is free start the waiting job that comes first by a rule such as shortest work, soonest due, least spare time or most work left; no single rule is best for every shop, so try several and keep the best result.</b></p>
+  <p data-pid="f7f0da">A stronger method finds the machine that holds up the whole shop, fixes its order first, and repairs the rest around it. It needs a picture of jobs and machines as one-way links and the longest chain through them, which rung 42 builds.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·logi2.9.1</span><span class="ph understand">understand</span>When many jobs follow their own routes over many machines, how does a dispatch rule decide what each machine does next, and why is no single rule best?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6logi210">
+  <h2 class="sthead"><span class="stno">6logi210</span>Moves to Watch Out For</h2>
+  <p data-pid="36d91e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{longest job first, to get it out of the way}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each job waits for all before it, so a long job first adds its length to every wait (6logi21)
+\text{least spare time first cuts the worst lateness}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a short job due soon can wait behind a long one with less spare time; due order is the one that passes the swap test (6logi22)
+\text{throw out the job that would be late}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; throw out the longest job taken so far, which frees the most time (6logi23)
+\text{two machines in a row: sort by first-machine time}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; jobs quick on the second machine belong at the end, longest second time first (6logi24)
+\text{try every order of twelve jobs}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but there are twelve factorial orders; one swap test proves the sorted order best (6logi21)
+\text{let delayed flights circle until a slot frees}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the total delay is the same, but it is spent in the air; holding on the ground spends it waiting (6logi28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·logi2.10.1</span><span class="ph understand">understand</span>Which move above forgets that each job waits for every job before it, and what order does the swap of two neighbours prove best?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">6·logi2.11.1</span><span class="tagq">do</span>Choose five jobs with lengths and due times, and find by the fewest-late rule how many can be on time. Then check by trying every way of picking that many jobs whether more could be.</div>
+  <div class="chq"><span class="chid">6·logi2.11.2</span><span class="tagq">make</span>Make up three jobs for two machines in a row for which the order by first-machine time alone finishes later than the two-machine rule, and give both finishes.</div>
+  <div class="chq"><span class="chid">6·logi2.11.3</span><span class="tagq">converse</span>The neighbour-swap technique says a sorted order is best when no swap of a wrong-way pair hurts. Decide whether the converse holds: if the sorted order is best, must every such swap be harmless? Give a reason or an example.</div>
+  <div class="chq"><span class="chid">6·logi2.11.4</span><span class="tagq">edge</span>Two jobs have the same length, or the same due time. Say what the neighbour-swap argument gives when the key ties, and whether the best order is then unique.</div>
+  <div class="chq"><span class="chid">6·logi2.11.5</span><span class="tagq">open</span>For three machines in a row no quick rule is known that always finds the shortest finish. Say where the neighbour test for two machines breaks when a third machine is added, and what you would try first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r06eng2.html">← 6·eng2 · how do you invent a better design?</a><a href="r06math.html">6·math · how few questions find the answer? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="10e4c2">Ordering jobs to minimise a score is <b>single-machine scheduling</b>, and the neighbour-swap technique is the <b>exchange argument</b> or <b>adjacent pairwise interchange</b>. A wrong-way pair is an <b>inversion</b>. Shortest first is the <b>shortest processing time (SPT) rule</b>, minimising total <b>completion time</b> (the total of finishing times; with weights it is <b>Smith’s rule</b>). Soonest due first is the <b>earliest due date (EDD) rule</b>, or <b>Jackson’s rule</b>, minimising <b>maximum lateness</b>; spare time least first is the <b>minimum slack time</b> or <b>least slack</b> rule. The fewest-late technique is the <b>Moore-Hodgson algorithm</b>. Two machines in a row are a two-machine <b>flow shop</b>, the two-machine technique is <b>Johnson’s rule</b>, and the finish of the last job is the <b>makespan</b>. Two machines in either order are a two-machine <b>open shop</b>, and the rule given is the <b>longest alternate processing time (LAPT)</b> rule. The pressing time is the <b>modified due date</b>, and the rule is the <b>modified due date (MDD) heuristic</b> for <b>total tardiness</b>; a table of worth by finishing time is a <b>time-utility function</b>. Ordering film days is <b>talent scheduling</b>. Rationing landing slots is a <b>ground delay program</b>, the timetable order is <b>ration by schedule (RBS)</b>, and moving flights up into freed slots is <b>compression</b>. Many machines with their own routes are a <b>job shop</b>, the rules are <b>dispatching rules</b> (most work left is <b>most work remaining, MWKR</b>), and fixing the machine that holds up the shop first is the <b>shifting bottleneck heuristic</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="67c324">Selmer M. Johnson gave the two-machine rule in 1954. James R. Jackson showed in 1955 that due order minimises the maximum lateness, and Wayne E. Smith gave the shortest-first rule and its weighted form in 1956. J. Michael Moore published the fewest-late algorithm in 1968, with a simplification by Thomas J. Hodgson. Teofilo Gonzalez and Sartaj Sahni solved the two-machine open shop in 1976. Kenneth R. Baker and J. W. M. Bertrand proposed the modified due date in 1982. E. Douglas Jensen introduced time-utility functions for computer scheduling in 1977. Talent scheduling was posed by T. C. E. Cheng, J. E. Diamond and B. M. T. Lin in 1993. Joseph Adams, Egon Balas and Daniel Zawack gave the shifting bottleneck heuristic in 1988. The United States air traffic system ran ground delay programs from the 1980s, and ration by schedule came in with collaborative decision making in the late 1990s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

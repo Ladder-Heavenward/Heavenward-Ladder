@@ -2805,7 +2805,7 @@ const href=(p,id)=>p+'.html'+(id?'#'+id:'');
    newsflash, conclusion; floor pages around their rungs), then the footing. Subject annexes, the blue sky and the index have no place. */
 const FK='ladder:furthest';
 const furthest=()=>{ try{ return JSON.parse(LS.getItem(FK)||'null'); }catch(e){ return null; } };
-const OPTX=/(phys|chem|bio|comp|eng|econ|logi|crypt|nav|stat|math|logic)\d*$/; /* annextab (Andrew 2026-12-10): statistics and math annexes are off the climb too */
+const OPTX=/(phys|chem|bio|comp|eng|econ|logi|crypt|nav|stat|math|logic|mech|elec|strc|cvl|meas|auto|marine|aero|rail|space)\d*$/; /* annextab (Andrew 2026-12-10): statistics and math annexes are off the climb too */
 function placeOf(stem){ const M=window.LADMAP; if(stem==='start') return -2000; if(stem==='intro') return -1000; /* the first run's pages, below floor 1 */ let m=String(stem||'').match(/^floor(\d+)(concl)?$/);
   if(m){ if(!M) return null; const F=M.find(x=>x[0]===+m[1]); if(!F||!F[1].length) return null; return m[2]?F[1][F[1].length-1][0]*1000+960:F[1][0][0]*1000; }
   m=String(stem||'').match(/^r(\d+)(.*)$/); if(!m) return null; const r=+m[1], suf=m[2];
@@ -3507,7 +3507,7 @@ const page=()=>window.ladderPage?ladderPage():(location.pathname.split('/').pop(
 /* annexreach (Andrew 2026-11-26 20:30Z: "unlocked only to rung 3 but i have all of floor 1's annexes unlocked"): an annex's own record
    (opened, footings read, passed or measured) and footings read anywhere no longer move the reach, as reachfix (2026-11-15) already ruled
    for the climb; the reach is the furthest footing, a rung opened, a climb page passed or measured, a test-in and a floor measured */
-const ANXS=/^r\d\d(phys|chem|bio|comp|eng|econ|logi|crypt|nav|stat|math|logic)\d*$/;
+const ANXS=/^r\d\d(phys|chem|bio|comp|eng|econ|logi|crypt|nav|stat|math|logic|mech|elec|strc|cvl|meas|auto|marine|aero|rail|space)\d*$/;
 function high(){ const P=get('pages:done',{}); let h=-1; const up=n=>{ if(n>h) h=n; }, rn=s=>{ const m=String(s||'').match(/^r(\d\d)/); return m&&!ANXS.test(String(s))?+m[1]:null; };
   for(const k in P){ if(!(P[k]&&P[k].v)) continue; const m=k.match(/^open:r(\d+)$/); if(m){ up(+m[1]); continue; } const n=rn(k); if(n!=null) up(n); }
   const fl={}; (window.LADMAP||[]).forEach(([f,rungs])=>{ fl[f]=Math.max(-1,...rungs.map(x=>+x[0])); });
@@ -3579,7 +3579,11 @@ function catalogue(want){ data().then(D=>{ if(!D) return;
       +'</ul>'+(nx?'<p class="ax-next">'+esc(open.length?nx:nx.replace('next annex','first annex'))+'</p>':'')+'</div>'; };
   box.innerHTML='<div class="sk-card"><div class="sk-top" data-slug="By Subject"><span>the annexes</span><button type="button" class="sk-x" aria-label="close">×</button></div>'
     +'<p class="sk-n sk-n0" hidden></p>'
-    +'<div class="ax-grid">'+subjects.map(btn).join('')+'</div>'+subjects.map(pane).join('')+'</div>';
+    +(()=>{ /* engsplit (Andrew 2026-12-10): subjects in groups, engineering and vehicles under their own headings */
+        const G=(D.groups||[[null,subjects]]).map(g=>[g[0],g[1].filter(k=>subjects.includes(k))]), seen=new Set(G.flatMap(g=>g[1]));
+        const rest=subjects.filter(k=>!seen.has(k)); if(rest.length) G[0][1].push(...rest);
+        return G.filter(g=>g[1].length).map(g=>(g[0]?'<p class="ax-gh">'+esc(g[0])+'</p>':'')+'<div class="ax-grid">'+g[1].map(btn).join('')+'</div>').join(''); })()
+    +subjects.map(pane).join('')+'</div>';
   { const show=k=>{ box.querySelectorAll('.ax-b').forEach(b=>{ const on=b.dataset.k===k; b.classList.toggle('on',on); b.setAttribute('aria-expanded',on?'true':'false'); });
       box.querySelectorAll('.ax-pane').forEach(p=>{ p.hidden=p.dataset.k!==k; }); };
     box.querySelectorAll('.ax-b').forEach(b=>b.onclick=()=>{ const k=b.classList.contains('on')?null:b.dataset.k; show(k);
@@ -3626,7 +3630,7 @@ function lock(){
   const idx={}; rows.forEach((r,i)=>{ if(r.stem&&!(r.stem in idx)) idx[r.stem]=i; });
   let reach=-1; let furStem=fur&&fur.page?String(fur.page).replace(/\.html$/,''):null;
   if(furStem&&furStem in idx) reach=Math.max(reach,idx[furStem]);
-  for(const s in P){ if(P[s]&&P[s].v&&s in idx&&!/^r\d\d(phys|chem|bio|comp|eng|econ|logi|crypt|nav|stat|math|logic)\d*$/.test(s)) reach=Math.max(reach,idx[s]); } /* annexreach: a passed annex shows its own row only */
+  for(const s in P){ if(P[s]&&P[s].v&&s in idx&&!/^r\d\d(phys|chem|bio|comp|eng|econ|logi|crypt|nav|stat|math|logic|mech|elec|strc|cvl|meas|auto|marine|aero|rail|space)\d*$/.test(s)) reach=Math.max(reach,idx[s]); } /* annexreach: a passed annex shows its own row only */
   let fu=fur; if(reach<0){ reach=rows.findIndex(r=>r.stem&&/^r\d\d[a-z]/.test(r.stem)); /* a new learner stands on the first step, on its first footing */
     const r0=rows[reach], a0=r0&&r0.li.querySelector(':scope>details.flist ol>li a'), h0=a0&&(a0.getAttribute('href')||'').split('#')[1]; if(r0&&h0) fu={page:r0.stem,id:h0}; }
   if(fu!==fur){ furStem=fu.page; }
@@ -3645,8 +3649,8 @@ function lock(){
   /* annexunlock (Andrew 2026-11-14 16:59Z): an annex row shows once its rung is passed by any route (the catalogue's reach),
      and the floor that reach stands on is open */
   const AH=window.LadderAnnexes&&LadderAnnexes.high?LadderAnnexes.high():-1;
-  const ANX=/(^|\s)k-(phys|chem|bio|comp|stat|now|econ|logi|eng|crypt|nav|math|logic)(\s|$)/;
-  const ANXT=/(^|\s)k-(phys|chem|bio|comp|stat|econ|logi|eng|crypt|nav|math|logic)(\s|$)/;
+  const ANX=/(^|\s)k-(phys|chem|bio|comp|stat|now|econ|logi|eng|crypt|nav|math|logic|mech|elec|strc|cvl|meas|auto|marine|aero|rail|space)(\s|$)/;
+  const ANXT=/(^|\s)k-(phys|chem|bio|comp|stat|econ|logi|eng|crypt|nav|math|logic|mech|elec|strc|cvl|meas|auto|marine|aero|rail|space)(\s|$)/;
   const flOpen=fl=>reachedFl.has(fl)||openFloor.has(fl)||flTouched.has(fl)||(AH>=0&&M.some(([f,rs])=>f===fl&&rs.some(([r])=>r<=AH)));
   const rOpen=n=>openRung.has(n)||openFloor.has(rungFloor[n]);
   rows.forEach((r,i)=>{ const li=r.li, fl=secFl.get(r.sec), isFloor=r.sec.classList.contains('floor'), n=rungNo(r.stem);
@@ -3695,7 +3699,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 (function(){
 'use strict';
 const J=(k,d)=>{ try{ const v=JSON.parse(LS.getItem(k)||'null'); return v==null?d:v; }catch(e){ return d; } };
-const SUBJ=/^r\d\d(phys|chem|bio|comp|eng|econ|logi|crypt|nav|stat|math|logic)\d*$/;
+const SUBJ=/^r\d\d(phys|chem|bio|comp|eng|econ|logi|crypt|nav|stat|math|logic|mech|elec|strc|cvl|meas|auto|marine|aero|rail|space)\d*$/;
 let ORD=null;
 function order(){ if(ORD) return ORD; const M=window.LADMAP; if(!M) return null; ORD={}; let i=0;
   M.forEach(([fl,rungs])=>{ ORD['floor'+fl]=i++; rungs.forEach(([r,core,annex])=>{ const R='r'+String(r).padStart(2,'0'); ORD[R]=i++;

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2·logic3 · How Far Can the Old Four Sentences Take You?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r02logic2.html">← 2·logic2 is there a faster way than the whole truth table?</a><a href="r02logic4.html">next: 2·logic4 how do you track down a cause? →</a></p>
+  <div class="tags"><span class="tag logic">2·logic3 · logic</span></div>
+  <h1>How Far Can the Old Four Sentences Take You?</h1>
+  <p data-pid="4efcfc">How far can the old four sentences take you? 2k5 sorted sentences into four kinds, every, no, some and some-not, and 2k11 joined them two at a time into syllogisms. A shelter keeper, a gardener, a party host and a mapmaker each hold a pile of such sentences and want to know what follows. This page swaps and denies the terms of one sentence, adds corners to 2k6’s diagram of opposition, chains a pile of everys into one conclusion, tests any syllogism with one rule, settles every argument about one-gap qualities by a check that always ends, proves an odd-sounding some by two cases, lets a name point at nothing, and carries the same reasoning from kinds of thing to regions on a map.</p>
+  <p class="gesture" data-pid="32d06f">Draw the kinds a sentence talks about as regions, as 2j1 did: each region is a row. Every one of the four sentences either empties a region or puts something in one. To see what follows from a pile of sentences, empty what the givens empty, fill what they fill, and read the conclusion off the drawing.</p>
+</header>
+
+<section class="class step" data-step="2logic31">
+  <h2 class="sthead"><span class="stno">2logic31</span>Swapping and Denying the Terms</h2>
+  <p data-pid="7dee31">Mike runs an animal shelter. A sign on the kennels says “no dog here is a biter”. A visitor asks whether any biter here is a dog. Mike answers at once: no. A biter that was a dog would be a dog that bites, and the sign rules that out. Trading the two terms of a no keeps it true.</p>
+  <p data-pid="0849d8">Trading does not work on every sentence. “Every dog here is a mammal” is true; “every mammal here is a dog” fails as soon as Serena is in the cat room. From here on, on this page, the <i>swap</i> of a sentence trades its two terms; the <i>flip</i> keeps the terms, denies the second, and trades every with no and some with some-not; the <i>turn</i> trades the terms and denies both.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one every, three moves">
+\text{every } S \text{ is } P @@ the start (A)
+\text{flip: no } S \text{ is non-}P @@ always safe
+\text{turn: every non-}P \text{ is non-}S @@ safe for A (1f9)
+\text{swap: every } P \text{ is } S\,? @@ can fail
+  </pre>
+  <p data-pid="b89011">The turn of an every is 1f9’s contrapositive used inside the every: ∀x (S(x) ⇒ P(x)) and ∀x (¬P(x) ⇒ ¬S(x)) agree, since the two ifs have one column for every thing. The flip is a not-not in disguise: “is P” and “is not non-P” say the same.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>sentence</th><th>swap</th><th>flip</th><th>turn</th></tr>
+    <tr><th>A, every</th><td>can fail</td><td>safe</td><td>safe</td></tr>
+    <tr><th>E, no</th><td>safe</td><td>safe</td><td>can fail</td></tr>
+    <tr><th>I, some</th><td>safe</td><td>safe</td><td>can fail</td></tr>
+    <tr><th>O, some-not</th><td>can fail</td><td>safe</td><td>safe</td></tr>
+  </table></div>
+  <p data-pid="a50154">Term technique: <b>every one of the four sentences may be flipped; a no and a some may be swapped; an every and a some-not may be turned; any other swap or turn can fail, and one small world shows it (2c20).</b> An every swapped gives only “some P is S”, and only when there is an S: the same catch as 2k7.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic3.1.1</span><span class="ph understand">understand</span>Which of the four sentences may have their terms swapped, which may be turned, and why does the flip keep every one of them true?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2logic32">
+  <h2 class="sthead"><span class="stno">2logic32</span>Six Corners, and Eight</h2>
+  <p data-pid="9cce64">Claire checks the apples in her orchard before picking. Three reports are possible: every apple is ripe, no apple is ripe, or some are ripe and some are not. As long as there is an apple, exactly one of the three is true. 2k6’s diagram has corners for the first two and none for the third.</p>
+  <p data-pid="b68d12">From here on, on this page, Y is the sentence “some S is P and some S is not P”, which is I ∧ O, and U is “every S is P or no S is P”, which is A ∨ E. Y is the denial of U, by not-through and 2k8’s crossing links.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two new corners">
+U = A \lor E @@ all or none
+Y = I \land O @@ some are, some are not
+\neg U = \neg A \land \neg E @@ not-through for or
+\htmlClass{new}{\neg U = O \land I = Y} @@ crossing links (2k8)
+  </pre>
+  <p data-pid="a64f6a">Split the S region of 2j1’s drawing in two: the piece that is P and the piece that is not. Each piece is empty or has something in it, and each corner is a choice among those ways.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>corner</th><th>the P piece</th><th>the non-P piece</th></tr>
+    <tr><th>A, every</th><td>any</td><td>empty</td></tr>
+    <tr><th>E, no</th><td>empty</td><td>any</td></tr>
+    <tr><th>Y, some are, some not</th><td>filled</td><td>filled</td></tr>
+    <tr><th>I, some</th><td>filled</td><td>any</td></tr>
+    <tr><th>O, some-not</th><td>any</td><td>filled</td></tr>
+    <tr><th>U, all or none</th><td>not both filled</td><td></td></tr>
+  </table></div>
+  <p data-pid="0ef993">Corner technique: <b>to place a sentence about S and P, say which pieces of S it empties and which it fills; every corner is a choice among the ways the pieces can be, so two corners can be true together exactly when their choices share a way.</b> With an S, the pieces can be filled in three ways, and A, E and Y take one each: no two are true together, and one of them is true. That is the triangle of contraries; I, O and U make the triangle the other way round, and at least one of them is always true.</p>
+  <p data-pid="9462d2">The cube goes one step further. Write the same four sentences about the things outside S, such as “every non-S is non-P”, and the eight sentences sit on the corners of a cube, each face a diagram of opposition. The check is the same, with four pieces in place of two.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic3.2.1</span><span class="ph understand">understand</span>What do the two added corners of the hexagon say, and how does splitting the subject into pieces decide which corners can be true together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2logic33">
+  <h2 class="sthead"><span class="stno">2logic33</span>A Chain of Everys</h2>
+  <p data-pid="89c49c">Terry plans a garden and writes four notes, in no order: every fern needs damp soil; every plant in the north bed is in shade; no plant in the gravel needs damp soil; every plant in shade is a fern. What follows about the north bed and the gravel?</p>
+  <p data-pid="dbefb4">Give each term a letter: N for in the north bed, S for in shade, F for a fern, D for needs damp soil, G for in the gravel. Write each note as an every, read inside ∀x as in 2k5. The no about the gravel is swapped by 2logic31, so that damp soil comes first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s notes, chained">
+N \Rightarrow S @@ north bed, then shade
+S \Rightarrow F @@ shade, then fern
+F \Rightarrow D @@ fern, then damp soil
+D \Rightarrow \neg G @@ the no, swapped (2logic31)
+\htmlClass{new}{N \Rightarrow \neg G} @@ no north-bed plant is in the gravel
+  </pre>
+  <p data-pid="d52ab9">Chain technique: <b>write every line as an every, start from the term that is never a then-part, follow each then-part to the line whose if-part it is, swapping or turning a line whose term faces the wrong way; the first if-part and the last then-part give the conclusion, and each link is one Barbara (2k11).</b></p>
+  <p data-pid="150963">Every term but the two ends appears twice, once as a then-part and once as an if-part: that is how each middle term vanishes, as 2k11’s did. A term left over, or a term met twice on the same side, says the pile does not chain, and a world from 2c20 will show the hoped-for conclusion can fail.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic3.3.1</span><span class="ph understand">understand</span>How is a pile of every-sentences ordered into one chain, and how does each middle term show where it belongs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2logic34">
+  <h2 class="sthead"><span class="stno">2logic34</span>Three Sentences That Cannot All Stand</h2>
+  <p data-pid="caeb6e">Jean marks a quiz of syllogisms and wants one test for every form, in place of a list of names. She takes one: every bird has feathers; every robin is a bird; so every robin has feathers. She denies the conclusion, some robin has no feathers, and sets it beside the premises. If the form is valid, the three cannot all be true.</p>
+  <p data-pid="22af2b">Rewrite each of the three as a claim about one piece of 2j1’s drawing: an every or a no says a piece is empty; a some or a some-not says a piece has something in it. Write the piece of things that are X and Y as [X Y], with a bar over a term for “not”.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s three, as pieces">
+[B\,\overline{F}] = \varnothing @@ every bird has feathers
+[R\,\overline{B}] = \varnothing @@ every robin is a bird
+[R\,\overline{F}] \ne \varnothing @@ some robin has none
+  </pre>
+  <p data-pid="58ae10">Two pieces are empty and one is filled. The empty ones share the term B, bare in one and barred in the other. The filled one is made of the two other terms, R and not-F, just as they stand in the empties. So the three clash: a thing in the filled piece is a bird or not, and either way it lands in an empty piece (1c7).</p>
+  <p data-pid="41eb5e">Triad technique: <b>a syllogism is valid exactly when its premises, with its conclusion denied, give two empty pieces and one filled piece, where the empties share one term, bare in one and barred in the other, and the filled piece is made of their two other terms as they stand.</b> One rule does the work of the list of named forms.</p>
+  <p data-pid="d1b93d">Test a form that fails: every robin is a bird; every sparrow is a bird; so every sparrow is a robin. The empties are the robins that are not birds and the sparrows that are not birds: they share B, barred in both, and the rule refuses, as 2k13 refused the undistributed middle. Darapti fares no better: with its conclusion denied it gives three empties and nothing filled.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic3.4.1</span><span class="ph understand">understand</span>What pattern must two empty pieces and one filled piece show to clash, and how does that pattern test a syllogism?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2logic35">
+  <h2 class="sthead"><span class="stno">2logic35</span>A World Counts Only by Its Kinds</h2>
+  <p data-pid="16d50e">Mike sorts claims about his shelter animals in which each claim says of an animal only whether it has a quality: is a dog, barks, is asleep. No claim links two animals, as “Gomez chases Serena” would. She asks whether “every dog barks; nothing that barks is asleep; so no dog is asleep” holds in every world.</p>
+  <p data-pid="4738f7">With three qualities, a thing can come out in the ways of 1e’s rows over three letters, and 2j1 drew each way as a region. From here on, on this page, a <i>kind</i> is one of those ways: one row of the table over the qualities. A one-gap claim cannot tell two things of one kind apart, so a world counts only by which kinds have something in them.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>kind: dog, barks, asleep</th><th>every dog barks</th><th>nothing that barks sleeps</th></tr>
+    <tr><th>T T T</th><td></td><td>empties it</td></tr>
+    <tr><th>T T F</th><td></td><td></td></tr>
+    <tr><th>T F T</th><td>empties it</td><td></td></tr>
+    <tr><th>T F F</th><td>empties it</td><td></td></tr>
+    <tr><th>F T T</th><td></td><td>empties it</td></tr>
+    <tr><th>F T F</th><td></td><td></td></tr>
+    <tr><th>F F T</th><td></td><td></td></tr>
+    <tr><th>F F F</th><td></td><td></td></tr>
+  </table></div>
+  <p data-pid="69cf38">The conclusion needs the kinds T T T and T F T empty, and the premises empty both. So no world makes the premises true and the conclusion false. Kind technique: <b>for an argument whose claims have one gap each, list the kinds as the rows over its qualities; the argument is valid exactly when no choice of filled kinds makes the premises true and the conclusion false, and since the choices can be listed, the check always ends.</b></p>
+  <p data-pid="a19a14">A counterexample, when there is one, needs at most one thing of each kind, and each new quality doubles the kinds (1g1). Claims with two gaps, like “chases”, have no such list: a world may need ever more things to break them, and later rungs show that no check of this sort can settle them all.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic3.5.1</span><span class="ph understand">understand</span>Why does a world count only by which kinds it fills when every claim has one gap, and why does that make the check of such an argument always end?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2logic36">
+  <h2 class="sthead"><span class="stno">2logic36</span>Someone Whose Dancing Means Everyone Dances</h2>
+  <p data-pid="4584e8">At Joy’s party a guest says: “there is someone here such that, if that one is dancing, everyone is dancing.” It sounds like a claim about a leader of the dance. It is true at every party with at least one guest, and two cases show why.</p>
+<div class="eqline c6" data-tex="\exists x\,\big(D(x) \Rightarrow \forall y\,D(y)\big)"></div>
+  <p data-pid="07e3ea">Case one: everyone is dancing. Pick any guest; the then-part is true, so the if is true of that guest by 1e’s if machine, and show an example (2c7). Case two: not everyone is dancing, so some guest is not (2c16). Pick that guest: the if-part is false, so the if is true of that guest, and show an example again. Either way the some holds (1c7).</p>
+  <p data-pid="603183">Two-case technique: <b>to prove a some whose inside is an if with an every as its then-part, split on whether the every holds; if it holds, any member serves, and if it fails, the member that breaks it serves, since its if has a false if-part.</b> It is 2k3’s cheap if put to honest use.</p>
+  <p data-pid="8e547e">Both cases pick a guest, so the proof needs a guest to pick. In an empty room the some has nothing to show, and the claim fails. The proof leans on there being a thing: the same lean 2c12 and 2k7 found.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic3.6.1</span><span class="ph understand">understand</span>How do two cases prove a some whose inside is an if, and why does the proof need at least one member?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2logic37">
+  <h2 class="sthead"><span class="stno">2logic37</span>Names That Point at Nothing</h2>
+  <p data-pid="dd9906">Astronomers once named a planet they expected to find circling close to the sun, and later learned that no such planet exists. Sarah reads an old book that says “that planet is hidden in the sun’s glare; so something is hidden in the sun’s glare”. The step looks like 2c7’s show an example, but the name points at nothing.</p>
+  <p data-pid="c8ac76">In 2c19’s worlds every name points at one thing, so use an every (2c6) and show an example (2c7) are always safe. From here on, on this page, a name is <i>grounded</i> when it points at a thing in the world, and G(t) says that t is grounded. A logic that lets names go ungrounded changes just those two techs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two techs, with grounding">
+\forall x\,P(x),\ G(t);\ \text{so } P(t) @@ use an every
+P(t),\ G(t);\ \text{so } \exists x\,P(x) @@ show an example
+  </pre>
+  <p data-pid="b80f7c">Grounding technique: <b>when names may point at nothing, use an every on a name, and show an example with it, only beside the line that the name is grounded; every other tech stays as it was.</b> The every and the some still range over the things there are; only the names are let loose.</p>
+  <p data-pid="6d1a74">Such a logic may go one step further and allow a world with nothing in it. Then the drinker’s claim of 2logic36 is no longer earned, ∀x P(x) no longer gives ∃x P(x) (2c12), and every member a proof needs must be written as a given, as 2k7 wrote “there is an S”.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic3.7.1</span><span class="ph understand">understand</span>Which two techs change when a name may point at nothing, and what line must stand beside them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2logic38">
+  <h2 class="sthead"><span class="stno">2logic38</span>Regions Instead of Things</h2>
+  <p data-pid="8cc14e">Randy draws a map of a park: a pond with an island, a reed bed along the bank inside the pond, a lawn that runs up to the water’s edge, and a path across the lawn. He is asked about pairs of places: is the island on the lawn? Does the path reach the pond?</p>
+  <p data-pid="8e5f9b">From here on, on this page, two regions are <i>apart</i>, <i>touching</i> (edges only), <i>overlapping</i>, the <i>same</i>, <i>edge-inside</i> (inside, meeting the edge) or <i>deep-inside</i> (inside, clear of the edge), or one of the two insides turned about (2i11): <i>edge-holds</i> and <i>deep-holds</i>. Any two regions stand in exactly one of the eight, so they split all pairs into classes (2i17).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>pair</th><th>relation</th></tr>
+    <tr><th>island, lawn</th><td>apart</td></tr>
+    <tr><th>lawn, pond</th><td>touching</td></tr>
+    <tr><th>path, lawn</th><td>overlapping</td></tr>
+    <tr><th>reed bed, pond</th><td>edge-inside</td></tr>
+    <tr><th>island, pond</th><td>deep-inside</td></tr>
+  </table></div>
+  <p data-pid="0cc87f">Now chain, as 2i18 chained steps. The island is deep-inside the pond, and the pond touches the lawn, so the island is apart from the lawn: it cannot reach the lawn without reaching the pond’s edge. Other chains leave more open. The path overlaps the lawn and the lawn touches the pond, so the path may be apart from the pond, touch it, overlap it, or hold it at the edge or clear of it: the map must be looked at.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>a to b</th><th>b to c</th><th>a to c can be</th></tr>
+    <tr><th>deep-inside</th><td>touching</td><td>apart</td></tr>
+    <tr><th>deep-inside</th><td>deep-inside</td><td>deep-inside</td></tr>
+    <tr><th>edge-inside</th><td>deep-inside</td><td>deep-inside</td></tr>
+    <tr><th>apart</th><td>deep-holds</td><td>apart</td></tr>
+    <tr><th>overlapping</th><td>touching</td><td>apart, touching, overlapping, edge-holds, deep-holds</td></tr>
+  </table></div>
+  <p data-pid="347dd8">Region technique: <b>to learn how a stands to c from how a stands to b and b to c, look the pair up in a table of chains, which lists the relations still possible; with several clues about one pair, keep only what every clue allows.</b> The table is drawn once for all pairs of the eight, and after that no map needs drawing. Timetables use the same idea with stretches of time: before, meets, overlaps, during, and their turnabouts.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic3.8.1</span><span class="ph understand">understand</span>Why do the relations between two regions split all pairs into classes, and how does a table of chains carry clues about two pairs into an answer about a third?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2logic39">
+  <h2 class="sthead"><span class="stno">2logic39</span>Moves to Watch Out For</h2>
+  <p data-pid="ca9ca9">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{every } S \text{ is } P\text{, so every } P \text{ is } S\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; an every may be turned, not swapped (2logic31)
+\text{no } S \text{ is } P\text{, so no non-}P \text{ is non-}S\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a no may be swapped, not turned (2logic31)
+\text{not every, so none}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the third way is Y: some are and some are not (2logic32)
+\text{the middle barred twice: valid}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the shared term must be bare once and barred once (2logic34)
+\text{one thing in the world is enough}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a counterexample may need one thing of each kind (2logic35)
+\text{a name, so the thing exists}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; when names may point at nothing, the grounding line comes first (2logic37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic3.9.1</span><span class="ph understand">understand</span>Which move above swaps the terms of an every, and what may be done with an every instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">2·logic3.10.1</span><span class="tagq">do</span>Order this pile into one chain and read off its conclusion: no quiet thing is a parrot; every bird in the aviary is a parrot; every thing that is not quiet is kept indoors.</div>
+  <div class="chq"><span class="chid">2·logic3.10.2</span><span class="tagq">make</span>Make a syllogism with a some-not conclusion, deny the conclusion, and check by the triad rule that it is valid; then change one premise so that the rule refuses, and build the small world that shows the failure.</div>
+  <div class="chq"><span class="chid">2·logic3.10.3</span><span class="tagq">converse</span>The triad rule says a valid form gives the clashing pattern. Decide whether every pattern of two empties and one filled piece that clashes comes from some valid syllogism, and say how to read the syllogism back off it.</div>
+  <div class="chq"><span class="chid">2·logic3.10.4</span><span class="tagq">edge</span>A world with nothing in it drops the drinker’s claim. Say which corners of the hexagon are true about a subject with nothing in it, and which links of the hexagon then break.</div>
+  <div class="chq"><span class="chid">2·logic3.10.5</span><span class="tagq">open</span>The table of chains for regions was built by drawing flat regions. Say what it would take to trust such a table for regions in space, or for regions with holes, and whether drawing could ever be enough.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r02logic2.html">← 2·logic2 · is there a faster way than the whole truth table?</a><a href="r02logic4.html">2·logic4 · how do you track down a cause? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="424001">The swap is <b>conversion</b>, the flip <b>obversion</b>, the turn <b>contraposition</b>; together they are the <b>immediate inferences</b>, and an every swapped into a some is <b>conversion by limitation</b> (per accidens). The six corners are the <b>hexagon of opposition</b>, with A, E, Y the <b>triangle of contraries</b>; the eight are the <b>cube of opposition</b>. A chain of everys is a <b>sorites</b> or <b>polysyllogism</b>. Three sentences that cannot all stand are an <b>inconsistent triad</b> or <b>antilogism</b>. Arguments with one-gap claims only are <b>monadic predicate logic</b>, which is <b>decidable</b>; a kind is a <b>Boolean combination</b> of the predicates. The party claim is the <b>drinker paradox</b> or drinker principle. A logic with ungrounded names is a <b>free logic</b>, and G(t) is the <b>existence predicate</b>, written E!t. The eight relations between regions are <b>RCC8</b> of the <b>region connection calculus</b>: DC, EC, PO, EQ, TPP, NTPP, TPPi, NTPPi, with a <b>composition table</b>; the timetable version is <b>Allen’s interval algebra</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0d0c12">Conversion and conversion by limitation are in Aristotle’s <i>Prior Analytics</i>. Augustin Sesmat and Robert Blanché drew the hexagon around 1950, Blanché in 1953; Didier Dubois and Henri Prade studied the cube in 2012. Rudolph Goclenius gave his name to the sorites with premises in reverse order, in 1598. Christine Ladd-Franklin gave the antilogism rule in 1883. Leopold Löwenheim showed in 1915 that monadic arguments can always be decided. Raymond Smullyan made the drinker principle known in <i>What Is the Name of This Book?</i> (1978). Karel Lambert named free logic in 1960. Urbain Le Verrier proposed the unseen planet Vulcan in 1859. David Randell, Zhan Cui and Anthony Cohn set out the region connection calculus in 1992, and James Allen the interval algebra in 1983.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6·math3 · Which Few Out of Many Cover the Most?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r06math2.html">← 6·math2 what can careful counting say about a game not yet finished?</a><a href="r06phys2.html">next: 6·phys2 how do you build a scale from ratios? →</a></p>
+  <div class="tags"><span class="tag math">6·math3 · mathematics</span></div>
+  <h1>Which Few Out of Many Cover the Most?</h1>
+  <p data-pid="ad18b7">Which few out of many cover the most? A shop can stock a few flavours out of many, a packing machine can tip a few of its hoppers into a bag, and a lock’s secret is a few heights out of many. Each time the choice is a part of a set, and 4k counted the parts: 2ⁿ in all, and the choosing count for parts of one size. This page scores each part by what it covers or what it adds up to. It counts the people a set of flavours reaches, each once, checks every set of a given size, and tries the quick rule of taking the best next pick, with how far it can fall short. Then it weighs a bag by trying every set of hoppers, and counts why a lock whose pins can be tried one at a time falls in a sum of trials, not a power.</p>
+  <p class="gesture" data-pid="d35b7e">Name what one choice covers, as a set, and score a set of choices by the union, or by the sum. Count the parts you would have to check with 4k’s counts. If that is too many, take the best next choice each time, and ask how far below the best it can land; if the secret can be tested part by part, the count adds instead of multiplying.</p>
+</header>
+
+<section class="class step" data-step="6math31">
+  <h2 class="sthead"><span class="stno">6math31</span>Reach Counted Once</h2>
+  <p data-pid="2dfcc5">Claire’s ice-cream van has room for two new flavours. She asks ten regular customers, numbered 1 to 10, which of four flavours they would buy. Mint suits customers 1, 2, 3, 6, 7 and 8; lemon suits 1 to 5; cherry suits 6 to 10; plum suits 1 and 10.</p>
+  <p data-pid="65673b">From here on, the <i>reach</i> of a set of choices is the number of people who would take at least one of them, each counted once. Mint reaches 6 and lemon 5, but mint and lemon together do not reach 11: customers 1, 2 and 3 like both.</p>
+  <pre class="lines" data-k="ember" data-label="this page: mint and lemon">
+\text{mint: } \{1, 2, 3, 6, 7, 8\} @@ reach 6
+\text{lemon, not mint: } \{4, 5\} @@ the new ones
+\htmlClass{new}{6 + 2 = 8} @@ not 6 + 5
+  </pre>
+  <p data-pid="eee1d8">Reach technique: <b>the reach of a set of choices is the number of members of the union of what each covers; add each new choice’s people who were not yet reached, so the reach of two is the first’s count plus the second’s, less the count of those both cover.</b> The union of A and B splits into A and the part of B outside A, two separate piles (4k5), and B splits into that part and the part inside A.</p>
+<div class="eqline c6" data-tex="|A \cup B| = |A| + |B| - |A \cap B|"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·math3.1.1</span><span class="ph understand">understand</span>How is the reach of a set of choices counted so that nobody is counted twice, and how do the counts of two choices and their overlap give the reach of both?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6math32">
+  <h2 class="sthead"><span class="stno">6math32</span>Every Set of Picks, Checked</h2>
+  <p data-pid="520d52">Claire lists every pair of the four flavours and its reach. By 4k13’s choosing count there are 4 choose 2 = 6 pairs.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>pair</th><th>reach</th></tr>
+    <tr><th>mint, lemon</th><td>8</td></tr>
+    <tr><th>mint, cherry</th><td>8</td></tr>
+    <tr><th>mint, plum</th><td>7</td></tr>
+    <tr><th>lemon, cherry</th><td>10</td></tr>
+    <tr><th>lemon, plum</th><td>6</td></tr>
+    <tr><th>cherry, plum</th><td>6</td></tr>
+  </table></div>
+  <p data-pid="fbf5f5">Lemon and cherry reach all ten, though neither is the most liked flavour. They suit different customers, and mint mostly suits people the other two already cover.</p>
+  <p data-pid="6411ca">Check-every-set technique: <b>to find the k choices out of n with the greatest reach, find the reach of every part with k members, n choose k of them, and keep the greatest.</b> It always finds the best, and the count grows fast: a shop choosing 5 flavours out of 20 has 15,504 sets to check.</p>
+<div class="eqline c6" data-tex="\tbinom{20}{5} = \tfrac{20 \cdot 19 \cdot 18 \cdot 17 \cdot 16}{5!} = 15504"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·math3.2.1</span><span class="ph understand">understand</span>How does checking every set of a given size find the choices with the greatest reach, and why does it soon become too much work?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6math33">
+  <h2 class="sthead"><span class="stno">6math33</span>The Best Next Pick, and How Far It Falls Short</h2>
+  <p data-pid="ce298c">A quicker way: take the flavour with the greatest reach, then the one that adds the most people not yet reached. Mint comes first, with 6. Then lemon adds customers 4 and 5, cherry adds 9 and 10, and plum adds 10: lemon or cherry, for a reach of 8. Checking every pair found 10.</p>
+  <p data-pid="a429dc">From here on, the <i>best-next rule</i> picks, at each step, the choice that adds the most people not yet reached. Best-next technique: <b>the best-next rule is quick, but it can miss the best set, because its first pick may cover people that two later picks would have covered anyway; for two picks it always reaches at least three quarters of the best.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: why three quarters, for two picks">
+\text{best pair } B, C \text{ reaches } R @@ 
+|A| \ge |B|,\ |C| \text{ so } |A| \ge \tfrac{R}{2} @@ A came first; B, C cover R
+\text{not reached by } A: \text{ at least } R - |A| @@ of the R
+\text{B or C adds at least half} @@ the two cover them all
+\htmlClass{new}{|A| + \tfrac{R - |A|}{2} = \tfrac{R + |A|}{2} \ge \tfrac34 R} @@ the second pick does at least this
+  </pre>
+  <p data-pid="934dbb">Claire’s 8 is at least three quarters of 10. For k picks the same argument, one step at a time, gives at least 1 − (1 − 1/k)<sup>k</sup> of the best, and for many picks no quick rule is known that does better on every survey.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·math3.3.1</span><span class="ph understand">understand</span>Why can taking the best next pick miss the best set, and why does it reach at least three quarters of the best when two choices are made?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6math34">
+  <h2 class="sthead"><span class="stno">6math34</span>Which Hoppers Make the Pack</h2>
+  <p data-pid="a7647f">Mike runs a packing machine for 100-gram bags of crisps. Above the bag sit six small hoppers, each holding a portion that a scale has weighed: 21, 26, 29, 34, 39 and 46 grams. The machine opens some of them into the bag. It must not give less than 100 grams, and every gram over is given away.</p>
+  <p data-pid="2f90d2">From here on, the <i>giveaway</i> of a bag is its weight over the target. A set of hoppers is a part of the six, and there are 2<sup>6</sup> = 64 parts (4k10); leaving out the empty part, 63 totals to try.</p>
+  <pre class="lines" data-k="ember" data-label="this page: totals at or above 100">
+21 + 34 + 46 = 101 @@ giveaway 1
+26 + 29 + 46 = 101 @@ giveaway 1
+29 + 34 + 39 = 102 @@ giveaway 2
+\htmlClass{new}{\text{open } 21,\ 34,\ 46} @@ the least giveaway
+  </pre>
+  <p data-pid="6f9844">Combination technique: <b>from n weighed portions, try every set of them, 2ⁿ less one, and open the set whose total is least among those at or above the target; the more portions, the more totals, and the closer the best one lands.</b> The six hoppers give 55 different totals. Ten give 1,023 sets and fourteen give 16,383, so with more hoppers the best total usually lands closer still. The opened hoppers refill while the next bag uses the others.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·math3.4.1</span><span class="ph understand">understand</span>How does trying every set of weighed portions find the pack with the least giveaway, and why do more portions land closer to the target?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6math35">
+  <h2 class="sthead"><span class="stno">6math35</span>Pins That Give Way One at a Time</h2>
+  <p data-pid="32601d">Sarah has a practice lock with 5 pins, and each pin has 6 possible heights. A key sets every pin to one height, so a key is a function from the pins to the heights, and by 4k9’s count there are 6<sup>5</sup> = 7,776 keys. Trying them all would take hours on end.</p>
+  <p data-pid="e20141">No lock is made perfectly: the holes for the pins are never exactly in line. So under a slight turn one pin catches first, and the others are free. That pin can be tried height by height until it gives way, then the next pin catches, and so on. Each pin takes at most 6 tries.</p>
+  <pre class="lines" data-k="ember" data-label="this page: whole tries and part tries">
+6 \cdot 6 \cdot 6 \cdot 6 \cdot 6 = 6^5 = 7776 @@ whole keys: stages multiply (4k6)
+\htmlClass{new}{6 + 6 + 6 + 6 + 6 = 5 \cdot 6 = 30} @@ pin by pin: separate piles add (4k5)
+  </pre>
+  <p data-pid="7f7b97">Part-by-part technique: <b>a secret of n parts, each with k values, has kⁿ values, and found by whole tries it can take kⁿ of them; if each part can be tested on its own, in some order, it takes at most n · k tries.</b> A whole try says only right or wrong. A part try says which part is right, and that turns a product of choices into a sum. This is why makers of locks, and of codes, try to make sure nothing can be learned about one part at a time.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·math3.5.1</span><span class="ph understand">understand</span>Why does a secret that can be tested one part at a time fall in a sum of tries rather than a power, and what must a whole try hide for the power to stand?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6math36">
+  <h2 class="sthead"><span class="stno">6math36</span>Moves to Watch Out For</h2>
+  <p data-pid="99723d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{reach of two} = 6 + 5 = 11\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; people who like both are counted twice; add only the new ones (6math31)
+\text{stock the two most liked}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the two most liked can suit the same people; reach scores the set, not the choices one by one (6math32)
+\text{the best next pick is always best}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its first pick can cover people two others would cover anyway (6math33)
+\text{try only sets of three hoppers}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal and quicker, but a set of another size may land closer (6math34)
+\text{five pins of six heights: } 30 \text{ keys}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; whole keys multiply, six to the five; only part tries add (6math35)
+\text{set the pins in any order}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; only the pin that catches can be found; the lock fixes the order (6math35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·math3.6.1</span><span class="ph understand">understand</span>Which move above counts a person twice, and how is the reach of a set of choices counted instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">6·math3.7.1</span><span class="tagq">do</span>Make a small survey of your own with a handful of choices, find the best set of a size you choose by checking every set, and compare it with what the best-next rule picks.</div>
+  <div class="chq"><span class="chid">6·math3.7.2</span><span class="tagq">make</span>Make up a survey on which the best-next rule, choosing two, reaches as little of the best as the guarantee allows.</div>
+  <div class="chq"><span class="chid">6·math3.7.3</span><span class="tagq">converse</span>When the best-next rule finds the best set of every size, those best sets grow by one choice at a time. Decide whether the converse holds: if the best sets of every size grow one choice at a time, must the best-next rule find them? Give a reason or an example.</div>
+  <div class="chq"><span class="chid">6·math3.7.4</span><span class="tagq">edge</span>Two sets of hoppers give the same least total at or above the target. Say how a machine might choose between them, and why it might prefer the set whose portions have waited longest.</div>
+  <div class="chq"><span class="chid">6·math3.7.5</span><span class="tagq">open</span>For very many portions, nobody knows a way to find the set with the least giveaway that is much quicker than trying nearly every set, and whether one exists is an open question. Say what a quick way would have to avoid.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r06math2.html">← 6·math2 · what can careful counting say about a game not yet finished?</a><a href="r06phys2.html">6·phys2 · how do you build a scale from ratios? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ff84e1">Choosing the few products that reach the most people is <b>TURF analysis</b>, for <b>total unduplicated reach and frequency</b>; in general it is the <b>maximum coverage problem</b>. The count of a union less the overlap is the simplest case of the <b>inclusion-exclusion principle</b>. The best-next rule is the <b>greedy algorithm</b>, and its guarantee, which tends to 1 − 1/e for many picks, is its <b>approximation ratio</b>. The packing machine is a <b>multihead weigher</b> or <b>combination weigher</b>, and finding the best set of portions is a form of the <b>subset sum problem</b>; whether it has a quick method is part of the <b>P versus NP problem</b>. The lock is a <b>pin tumbler lock</b>; the pin that catches first sets the <b>binding order</b>, trying pins one at a time is <b>single-pin picking</b>, and trying every key is a <b>brute-force search</b>. Learning a secret part by part from what it gives away is a <b>side-channel attack</b>, and pins shaped to hide when they give way are <b>security pins</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7a1c89">TURF analysis grew out of the planning of advertising in the middle of the twentieth century. George Nemhauser, Laurence Wolsey and Marshall Fisher proved the greedy guarantee in 1978, and Uriel Feige showed in 1998 that no quick method does better on every case unless P equals NP. Richard Karp listed the knapsack problem, which contains subset sum, among the first hard problems in 1972, after Stephen Cook’s work of 1971. The multihead weigher was first sold in Japan in the early 1970s. Pin locks were made in ancient Egypt in wood; Linus Yale Sr. patented a pin tumbler lock in 1848, and his son Linus Yale Jr. improved it in the 1860s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

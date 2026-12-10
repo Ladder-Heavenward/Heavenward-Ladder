@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·math7 · What Can Counting Squares Tell a Chess Player?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04math6.html">← 4·math6 how many ways can sweets be shared out?</a><a href="r04math8.html">next: 4·math8 what can digits alone prove? →</a></p>
+  <div class="tags"><span class="tag math">4·math7 · mathematics</span></div>
+  <h1>What Can Counting Squares Tell a Chess Player?</h1>
+  <p data-pid="ef494f">What can counting squares tell a chess player? A great deal of chess is not taste but counting: how many squares a lone king still has, how many moves a pawn needs, whether the gap between two kings is odd or even, how many pieces attack a square and how many guard it. Squares are named by a file letter, a to h from White’s left, and a rank number, 1 to 8 from White’s side; numbering the files 1 to 8 as well turns every square into a pair of numbers, as 2i’s pairs do. This page drives a lone king into a shrinking box, races a king against a pawn, settles who must give way by 4j8’s odd and even, holds draws that extra pieces cannot break, wins material from pieces in a line or with two jobs, solves composed problems and checks-only puzzles by listing every reply, and judges quiet positions and openings by counting pawns and moves.</p>
+  <p class="gesture" data-pid="b627d0">Turn the position into counts: squares in a box, steps to a square, squares between two kings, attackers against defenders, moves spent. Then, before trusting a forcing move, list every reply the other side has, as 4e8 splits a proof into cases, and make sure each one is answered.</p>
+</header>
+
+<section class="class step" data-step="4math71">
+  <h2 class="sthead"><span class="stno">4math71</span>Shrink the Box</h2>
+  <p data-pid="987997">Joy has a king and a rook; Evita has only her king, on g7. Joy’s rook on e5 holds the whole e-file and the whole fifth rank, and a king may not step onto a square a rook attacks. So Evita’s king is shut in the corner block of files f to h and ranks 6 to 8. Joy now plays only moves that make that block smaller, bringing her own king up to guard the rook whenever the rook steps closer.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a run of boxes">
+3 \cdot 3 = 9 @@ rook on e5
+2 \cdot 3 = 6 \to 2 \cdot 2 = 4 @@ the rook steps in, the king guards it
+\htmlClass{new}{1 \cdot 2 = 2 \to \text{mate}} @@ the king pinned to the edge
+  </pre>
+  <p data-pid="24e0ff">From here on, the lone king’s <i>box</i> is the set of squares it can reach without crossing a line the attacker holds. Box technique: <b>to mate a lone king, shut it in a box, count the box’s squares, and play only moves that shrink the box or keep it and bring your own king closer; a count cannot fall for ever (4h14), so the lone king is driven to the edge and mated there.</b></p>
+  <p data-pid="9bb08e">Counting also bounds the moves. Against the best defence a king and queen mate in at most 10 moves, a king and rook in at most 16, two bishops in at most 19, and a bishop and knight in at most 33, driving the king to a corner of the bishop’s colour. A single bishop or a single knight can never force mate.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math7.1.1</span><span class="ph understand">understand</span>How does counting the squares of the lone king’s box show that mate must come, and why must every move either shrink the box or bring the attacking king closer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math72">
+  <h2 class="sthead"><span class="stno">4math72</span>The Square of a Running Pawn</h2>
+  <p data-pid="8c991a">Joy’s pawn on a5 runs for a8, and nothing stands in its way. Evita’s king is on e5, and it is Evita’s move. The pawn needs three moves. A king steps one square in any direction, diagonals included, so its count of steps to a8 is the larger of its file gap, e to a, and its rank gap, 5 to 8.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pawn on a5, king on e5">
+\text{pawn: } 3 \text{ moves to a8} @@ 
+\text{king: larger of } 4 \text{ and } 3 = 4 @@ a diagonal step closes both gaps
+\htmlClass{new}{4 \le 3 + 1} @@ Evita moves first: she is in time
+  </pre>
+  <p data-pid="8d8155">Square technique: <b>a king catches a running pawn when its count of steps to the pawn’s last square, the larger of its file gap and its rank gap, is at most the pawn’s count of moves, or at most one more when the king’s side moves first.</b> Drawn on the board, that is a square of squares with one side running from the pawn to its last square: the king catches the pawn if it stands inside, or can step inside on its move.</p>
+  <p data-pid="dd806c">Two cautions. A pawn on its starting rank may step two squares at once, so draw the square from the rank ahead. And the count is a king’s count on an empty board: the defender’s own pieces may stand in the way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math7.2.1</span><span class="ph understand">understand</span>How is a king’s count of steps to a square found, and how does comparing it with the pawn’s count of moves decide the race?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math73">
+  <h2 class="sthead"><span class="stno">4math73</span>Who Must Give Way</h2>
+  <p data-pid="d2a0be">Joy has her king on e5 and a pawn on e4; Evita’s king is on e7. One square, e6, lies between the kings, and neither may step onto it, since two kings may never stand side by side. Whoever must move has to step aside. If it is Evita’s move, she steps aside, Joy’s king walks round to the sixth rank ahead of the pawn, and the pawn goes through. If it is Joy’s move, Evita answers each step by facing her again, and the game is drawn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: kings on e5 and e7">
+\text{one square between, Evita to move} @@ Joy wins
+\text{one square between, Joy to move} @@ a draw
+\htmlClass{new}{1,\ 3,\ 5 \text{ between: odd}} @@ the same, from further off
+  </pre>
+  <p data-pid="6d033a">From here on, a side <i>holds the face-off</i> when the two kings stand on one file or rank with an odd number of squares between them and it is the other side’s move. Face-off technique: <b>with the kings on one file or rank and an odd number of squares between them, the side that has just moved holds the face-off and the side to move must give way; each king step changes the count by one, so answer every step to leave it odd again (4j8).</b></p>
+  <p data-pid="d3861e">From here on, a side is <i>squeezed</i> when it must move and every move makes its position worse. When the face-off is with the wrong side, a king with room can walk a triangle of three squares while the other king, short of room, can only shuttle between two. Three is odd and two is even, so after the walk the position is the same with the other side to move. Longer endings pair the squares up: list, for each square one king may step to, the square the other king must answer with.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math7.3.1</span><span class="ph understand">understand</span>Why does an odd count of squares between the kings decide who must give way, and how does a walk round a triangle hand the move to the other side?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math74">
+  <h2 class="sthead"><span class="stno">4math74</span>A Rook That Waits on the Third Rank</h2>
+  <p data-pid="b7800e">Sarah has king, rook and pawn against Evita’s king and rook, and Evita’s king stands on the pawn’s path. Evita keeps her rook on her own third rank, the sixth rank from Sarah’s side. Sarah’s king cannot cross that rank to help the pawn. Her only way on is to push the pawn to the sixth rank. Then Evita’s rook goes to the far end of the board and checks from behind: the square that would have sheltered Sarah’s king is now taken by her own pawn, and the checks never stop.</p>
+  <p data-pid="835297">Third-rank technique: <b>to hold rook and pawn against rook with your king in front of the pawn, keep your rook on your third rank, barring the other king, until the pawn steps onto that rank; then send the rook to the far end and check from behind.</b></p>
+  <p data-pid="33b35c">A rook belongs behind a pawn that has no enemy pawn ahead of it, whether the pawn is yours or the other side’s. Count the squares the rook sees along the file: behind its own pawn the count grows with every step the pawn takes, while a rook in front of an enemy pawn sees fewer squares at each step.</p>
+  <p data-pid="7a7f5a">Against a lone pawn about to promote, a queen wins by a staircase of checks and pins that forces the king onto the square in front of its own pawn. Each time it stands there, the pawn is blocked for one move, and the attacking king takes one step closer. Against a pawn on a rook’s file or a bishop’s file, the defending king instead hides where taking the pawn would leave it no legal move, a draw, unless the attacking king is already near.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math7.4.1</span><span class="ph understand">understand</span>How does a rook kept on its own third rank hold a draw, and why must it switch to checking from behind once the pawn reaches that rank?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math75">
+  <h2 class="sthead"><span class="stno">4math75</span>A Bishop That Never Reaches the Corner</h2>
+  <p data-pid="af65a1">Claire has king, bishop and a pawn on the a-file against Randy’s lone king. Randy runs his king into the corner a8 and stays there. Claire’s bishop moves only on dark squares, and a8 is light, so the bishop can never drive the king out. The game is drawn, a whole bishop and pawn up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the colour of a square">
+\text{a1: } 1 + 1 = 2 \text{, even: dark} @@ file number plus rank number
+\text{a8: } 1 + 8 = 9 \text{, odd: light} @@ 
+\htmlClass{new}{\text{a diagonal step adds } 0 \text{ or } 2} @@ the parity never changes (4j8)
+  </pre>
+  <p data-pid="f11829">Colour technique: <b>a square’s colour is the parity of its file number plus its rank number, and a bishop keeps its parity for ever; so a pawn on an edge file with a bishop that cannot reach the pawn’s last square does not win against a king sitting in that corner.</b></p>
+  <p data-pid="064817">The same parity explains why bishops of opposite colours, one on each side, can never attack each other or fight for the same square. A pawn stopped on a square of the defender’s bishop colour can never be pushed past it, and such endings are often drawn with one or even two pawns more.</p>
+  <p data-pid="06984b">From here on, a <i>wall position</i> is one where the defender’s pieces hold every square the attacker needs to enter, so no amount of extra material breaks in. To check one, list the attacker’s ways in and show each is guarded, whatever the attacker brings.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math7.5.1</span><span class="ph understand">understand</span>Why does a bishop never change the colour of its square, and how can that turn an extra bishop and pawn into a draw?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math76">
+  <h2 class="sthead"><span class="stno">4math76</span>Pieces in One Line</h2>
+  <p data-pid="63f4e0">Jean’s bishop attacks Terry’s knight, and behind the knight, on the same diagonal, stands Terry’s queen. If the knight moves, the bishop takes the queen. The knight is stuck: it is pinned. Had the queen stood in front and the knight behind, the queen would have had to flee and the knight would fall: a skewer.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the usual counts of value">
+\text{pawn } 1,\ \text{knight } 3,\ \text{bishop } 3 @@ 
+\text{rook } 5,\ \text{queen } 9 @@ 
+\htmlClass{new}{\text{win what is behind, less what is lost}} @@ compare the counts (4h6)
+  </pre>
+  <p data-pid="47676d">Line technique: <b>when two enemy pieces stand on one line of a rook, bishop or queen, attack along it: the front piece is tied if the one behind is worth more, and must flee and give up the one behind if it is worth more itself; and moving one of your own pieces off a line opens an attack from the piece behind, two threats in one move.</b></p>
+  <p data-pid="18c27b">A discovered check, made again and again with a piece taken each time, mows down a row of pieces. Two rooks and a queen stacked on one file bring three attackers to bear on each square along it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math7.6.1</span><span class="ph understand">understand</span>How does a line through two enemy pieces win material, and why does the order of the two pieces on the line decide whether the front one is tied or must flee?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math77">
+  <h2 class="sthead"><span class="stno">4math77</span>One Defender, Two Jobs</h2>
+  <p data-pid="662d62">Mike’s rook guards both his back rank and his knight. Joy takes the knight with her bishop. If the rook takes back, it leaves the back rank, and Joy’s queen mates there, since Mike’s king is shut in by its own pawns. The rook had two jobs and could do only one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: attackers against defenders">
+\text{the rook’s jobs: back rank, knight} @@ two jobs, one rook
+\text{bishop takes the knight} @@ a capture forces the choice
+\htmlClass{new}{\text{take back: mate; or not: a piece down}} @@ either job dropped
+  </pre>
+  <p data-pid="4b794e">Two-jobs technique: <b>count, for each defending piece, the jobs it does, and for each square the attackers against the defenders; a piece with two jobs is overloaded, and a forcing move that makes it do one, a capture or a check, wins what the other job guarded.</b> Captures on one square go in turns, so when the attackers outnumber the defenders, the attacker makes the last capture, if the values allow it.</p>
+  <p data-pid="5740a2">The same count names other tricks. A sacrifice can lure a piece onto a square where it is hit, or pull a defender off the square it guards, or take away the piece that guards a defender. A knight can mate a king hemmed in by its own pieces.</p>
+  <p data-pid="fa267b">Before a forcing move, list every reply: every capture, every check, and the in-between move, a check or a threat thrown in before taking back. A forcing line may also end in endless checks that the other side cannot escape, which is a draw.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math7.7.1</span><span class="ph understand">understand</span>How does counting the jobs of each defending piece find a winning forcing move, and why must every reply to that move still be listed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math78">
+  <h2 class="sthead"><span class="stno">4math78</span>The One Key Move</h2>
+  <p data-pid="74c2ff">Sarah sets herself a problem from a book: White to play and mate in two moves, against any defence. The book promises one first move, the key, that works. Finding a first move with a pretty mate after it is not a solution: after the key, every one of Black’s replies must have its own mate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what a solution must show">
+\text{key, then replies } r_1, \cdots, r_k @@ every legal reply listed
+\text{each } r_i \text{ answered by a mate} @@ proof by cases (4e8)
+\htmlClass{new}{\text{one } r_i \text{ unanswered: the key fails}} @@ one counterexample (4e9)
+  </pre>
+  <p data-pid="de35b6">Key technique: <b>a mate in two is solved by a key move after which every reply of the defender, listed one by one, has a mating answer; a single reply left without a mate refutes the key, and a second key that also works spoils the problem.</b></p>
+  <p data-pid="389b44">Composers build problems on themes. In one, two black pieces, a rook and a bishop, both guard through the same square; whichever moves there blocks the other’s line, and White mates on the square left unguarded. Other goals change only what the cases must reach: both sides helping Black be mated, or White forcing Black to mate White.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math7.8.1</span><span class="ph understand">understand</span>What must a solution to a mate in two show about the defender’s replies, and why does one unanswered reply refute a key move?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math79">
+  <h2 class="sthead"><span class="stno">4math79</span>Every Move a Check</h2>
+  <p data-pid="fc8fa4">In shogi, Japan’s chess, a captured piece changes sides and can later be dropped back onto any empty square as a move. Terry solves a puzzle in which she must mate in three moves of her own, every one of them a check, with the defender answering in any legal way, including dropping a piece in between.</p>
+  <p data-pid="d26ad6">From here on, a <i>checks-only puzzle</i> is one where every attacking move must be a check and the mate must come in the stated number of moves, with no shorter way and no other first move that also works. By custom the defender holds every piece not on the board or in the attacker’s hand.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tree, level by level">
+\text{checks at a turn: few} @@ the rule prunes the tree
+4 \text{ checks, } 3 \text{ answers each: } 12 @@ stages multiply (4k6)
+\htmlClass{new}{\text{proved: every answer leads to mate}} @@ cases at every level
+  </pre>
+  <p data-pid="396099">Checks-only technique: <b>to solve a puzzle in which every attacking move must be a check, list the checks at each turn and every answer to each, and search the tree level by level; a line is proved when every answer leads to mate, and the shortest such depth is the answer.</b> The rule that every move checks keeps the tree narrow; drops make it wider, since a dropped piece can block almost anywhere.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math7.9.1</span><span class="ph understand">understand</span>Why does requiring every attacking move to be a check make a forced mate easier to search, and what must be shown before a line counts as proved?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math710">
+  <h2 class="sthead"><span class="stno">4math710</span>The Pawn Skeleton</h2>
+  <p data-pid="cf9ed5">Randy looks at a quiet position by its pawns alone. A pawn guards only the two squares diagonally ahead of it, and it never moves back. So a square that no pawn of one side can ever guard stays unguarded by pawns for the rest of the game, and an enemy knight placed there can never be chased away by a pawn.</p>
+  <p data-pid="7fef6f">Skeleton technique: <b>judge a quiet position by its pawns: a square can be guarded by a pawn only if some pawn of that side stands behind it on a neighbouring file; a square none can ever guard is a home for an enemy knight; and open a file, one with no pawns, where you have more rooks to use it.</b></p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>pawn or file</th><th>what to count</th></tr>
+    <tr><th>isolated pawn</th><td>no pawn of its side on either neighbouring file</td></tr>
+    <tr><th>doubled pawns</th><td>two pawns of one side on one file</td></tr>
+    <tr><th>backward pawn</th><td>its neighbours have gone ahead, none can guard it</td></tr>
+    <tr><th>open file</th><td>no pawns on it at all</td></tr>
+    <tr><th>half-open file</th><td>only the other side’s pawns on it</td></tr>
+  </table></div>
+  <p data-pid="898535">Plans follow from the counts. Two pawns can attack three on one wing to leave the other side a weak pawn behind. Pawns pushed at the enemy king open lines for an attack, and a quiet move made only to stop the other side’s plan can be worth more than a move of one’s own.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math7.10.1</span><span class="ph understand">understand</span>How does asking which pawns can ever guard a square find weak squares, and what does counting pawns on each file tell a player?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math711">
+  <h2 class="sthead"><span class="stno">4math711</span>Count the Moves of the Opening</h2>
+  <p data-pid="91bf19">Claire and Jean play a quick game. Claire, as White, plays f3 and then g4, and Jean answers e5 and then queen to h4: mate on the second move, the fastest mate there is. Claire spent two moves weakening her king and none bringing pieces out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a four-move trap">
+1.\ \text{e4 e5}\quad 2.\ \text{Qh5 Nc6} @@ the queen out early
+3.\ \text{Bc4 Nf6?} @@ it hits the queen, but leaves f7
+\htmlClass{new}{4.\ \text{Qxf7, mate}} @@ two attackers, one defender on f7
+  </pre>
+  <p data-pid="287790">Opening technique: <b>in the opening, count moves: bring each piece out once toward the centre, castle early, and spend no move twice; a pawn given away at the start must buy moves of development, and a trap is checked by listing every reply along its forced line.</b> In the trap above, a third move g6, blocking the queen’s line, or queen to e7, guarding f7, holds, and then White’s early queen is chased and loses moves.</p>
+  <p data-pid="2a9109">Openings are sorted by their first moves: games where both sides push the king’s pawn two squares, games where Black answers that push some other way, games that start with the queen’s pawn, and games that start on a wing. A book of openings is a stored table of lines already checked, reply by reply.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math7.11.1</span><span class="ph understand">understand</span>What should be counted in the opening, and how is a trap in the opening checked?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math712">
+  <h2 class="sthead"><span class="stno">4math712</span>Moves to Watch Out For</h2>
+  <p data-pid="29d517">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{king steps} = \text{file gap} + \text{rank gap}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a diagonal step closes both gaps at once, so the count is the larger gap (4math72)
+\text{two squares between: the side to move holds}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the face-off needs an odd count, and then it is the side that just moved who holds it (4math73)
+\text{check from behind before the pawn advances}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the king still has shelter in front of its pawn; wait on the third rank until the pawn steps onto it (4math74)
+\text{any bishop wins with the edge pawn}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the bishop must reach the colour of the pawn’s last square, or the corner holds (4math75)
+\text{the rook takes back on the knight}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it wins the piece back but leaves the back rank, and mate follows (4math77)
+\text{a mate after the obvious reply: solved}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every reply needs its own mate; one unanswered reply refutes the key (4math78)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math7.12.1</span><span class="ph understand">understand</span>Which move above counts a king’s steps wrongly, and how is the count of steps from one square to another found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·math7.13.1</span><span class="tagq">do</span>Set up a running pawn and a defending king, decide by counting steps whether the king catches the pawn with each side to move, and play it out to check your count.</div>
+  <div class="chq"><span class="chid">4·math7.13.2</span><span class="tagq">make</span>Make a king-and-pawn position that the stronger side wins only by walking its king round a triangle to hand the move over, and give the moves.</div>
+  <div class="chq"><span class="chid">4·math7.13.3</span><span class="tagq">converse</span>Holding the face-off often stops a king from passing. Decide whether the side that holds the face-off in a king-and-pawn ending is always at least safe from losing, and find a position where holding it does not help, or explain why none exists.</div>
+  <div class="chq"><span class="chid">4·math7.13.4</span><span class="tagq">edge</span>Say what the square of the pawn gives for a pawn still on its starting rank, which may step two squares at once, and for a defending king that stands on the pawn’s own file directly in front of it.</div>
+  <div class="chq"><span class="chid">4·math7.13.5</span><span class="tagq">open</span>Computers have settled every position with up to seven pieces by listing cases. Whether the starting position, with best play on both sides, is a win for White or a draw is not known. Say why listing cases settles small endings but not the whole game.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04math6.html">← 4·math6 · how many ways can sweets be shared out?</a><a href="r04math8.html">4·math8 · what can digits alone prove? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a25d24">Driving a lone king to the edge gives the <b>basic checkmates</b>: king and queen, king and rook, two bishops, bishop and knight; the shrinking box is the <b>box method</b>. The square of the pawn is the <b>rule of the square</b>. The face-off is the <b>opposition</b>, with <b>distant opposition</b> for three or five squares between; being squeezed is <b>zugzwang</b>; the triangle walk is <b>triangulation</b>; and paired squares are <b>corresponding squares</b>. The rook on the third rank is the <b>Philidor position</b>; the rook behind the pawn is the <b>Tarrasch rule</b>; the staircase of checks is the <b>queen versus pawn</b> ending. The bishop that never reaches the corner is the <b>wrong bishop</b>, with the <b>wrong rook pawn</b>; bishops of opposite colours give the <b>opposite-coloured bishops endgame</b>; and a wall position is a <b>fortress</b>. Pieces in one line give the <b>pin</b>, the <b>skewer</b> and the <b>discovered attack</b>; repeated discovered checks are a <b>windmill</b>, and two rooks and a queen on one file are <b>Alekhine’s gun</b>. A piece with two jobs is <b>overloaded</b>; luring is a <b>decoy</b>, pulling away a <b>deflection</b>, taking away a guard <b>undermining</b>, the in-between move a <b>zwischenzug</b>; the king shut in by its pawns suffers <b>back-rank mate</b>, the knight’s mate is <b>smothered mate</b>, and endless checks are <b>perpetual check</b>. A composed problem is a <b>chess problem</b>, with its <b>key</b> and, when a second key works, a <b>cook</b>; the blocking rook and bishop are the <b>Grimshaw</b> theme; the other goals are the <b>helpmate</b> and the <b>selfmate</b>. A checks-only puzzle is <b>tsume shogi</b>, and dropping a captured piece is a <b>drop</b>. A square no pawn can guard is a <b>hole</b>, a knight’s home there an <b>outpost</b>; the pawn types are <b>isolated</b>, <b>doubled</b> and <b>backward pawns</b>, and the files <b>open</b> and <b>half-open files</b>; two against three is the <b>minority attack</b>, pawns pushed at the king a <b>pawn storm</b>, and the quiet stopping move <b>prophylaxis</b>. The two-move mate is <b>Fool’s mate</b>, the four-move trap <b>Scholar’s mate</b>, a pawn given away a <b>gambit</b>; the families are <b>open</b>, <b>semi-open</b>, <b>closed</b> and <b>flank openings</b>, and the stored lines are the <b>opening book</b>; a computer’s table of settled endings is an <b>endgame tablebase</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="83e4e8">François-André Danican Philidor published his analysis of chess in 1749, and his rook ending is dated to 1777. Siegbert Tarrasch stated the rule for rooks and passed pawns around 1900. Walter Grimshaw’s theme is named from a problem of 1850. Itō Kanju’s collection of checks-only puzzles, <i>Shōgi Zukō</i>, dates from 1734. Ken Thompson built early endgame tables by computer in the 1970s and 1980s; tables for every position with seven pieces were finished in 2012. Alexander Alekhine’s gun is named from his game against Aron Nimzowitsch at San Remo in 1930. Scholar’s mate and Fool’s mate are old, and no first source is settled.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

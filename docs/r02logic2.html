@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2·logic2 · Is There a Faster Way Than the Whole Truth Table?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r02logic.html">← 2·logic how do you test how a mind reasons?</a><a href="r02logic3.html">next: 2·logic3 how far can the old four sentences take you? →</a></p>
+  <div class="tags"><span class="tag logic">2·logic2 · logic</span></div>
+  <h1>Is There a Faster Way Than the Whole Truth Table?</h1>
+  <p data-pid="8fc71b">Is there a faster way than the whole truth table? 1g counted the cost: every new letter doubles the rows, and every row is worked by hand. But a table is only a hunt for one bad row, and a hunt can be smarter than a walk past every door. Strike a whole sweep of rows at once; assume the bad row and see whether it can stand; cancel a letter against its denial; set what is forced and guess only when nothing is. This page strikes combinations by sweeps, splits a denied claim into 2a’s cases until each case clashes, carries the split to every and some and reads a world off what is left, cancels or-lists down to nothing, searches for a true row with guesses and backing up, and trims a set of wishes that cannot all be met to the few that clash.</p>
+  <p class="gesture" data-pid="5b0f24">Turn the question round: instead of checking that every row is good, look straight for a bad one. Write the givens and the denied conclusion, and let each line force what it can. Split only when nothing is forced, close a case at its first clash (2a7), and stop as soon as a bad row is found or every case is closed.</p>
+</header>
+
+<section class="class step" data-step="2logic21">
+  <h2 class="sthead"><span class="stno">2logic21</span>Strike by Sweeps</h2>
+  <p data-pid="c1d8cd">Jean sorts the teas in her shop by three words: herbal, free of caffeine, and on the evening menu. She knows two rules: every herbal tea is free of caffeine, and every tea free of caffeine is on the evening menu. She wants to know what follows.</p>
+  <p data-pid="5f4895">From here on, on this page, a <i>combination</i> is one way of taking each word or its denial: herbal, caffeine-free, evening is one combination; herbal, not caffeine-free, evening is another. Three words give eight, by 1e6’s doubling. A rule “every A is B” forbids every combination with A and not B, and strikes them all in one sweep.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>combination</th><th>herbal ⇒ free</th><th>free ⇒ evening</th><th></th></tr>
+    <tr><th>H F E</th><td></td><td></td><td>stands</td></tr>
+    <tr><th>H F ¬E</th><td></td><td>struck</td><td></td></tr>
+    <tr><th>H ¬F E</th><td>struck</td><td></td><td></td></tr>
+    <tr><th>H ¬F ¬E</th><td>struck</td><td></td><td></td></tr>
+    <tr><th>¬H F E</th><td></td><td></td><td>stands</td></tr>
+    <tr><th>¬H F ¬E</th><td></td><td>struck</td><td></td></tr>
+    <tr><th>¬H ¬F E</th><td></td><td></td><td>stands</td></tr>
+    <tr><th>¬H ¬F ¬E</th><td></td><td></td><td>stands</td></tr>
+  </table></div>
+  <p data-pid="cb9c78">Now read the combinations left. Every one with H has E: every herbal tea is on the evening menu. Every one without E has neither F nor H: no tea off the evening menu is herbal. Unlike 1logic2, where striking ran until one row was left to settle a puzzle, here four combinations stand, and the answer is a pattern among them, read in one glance.</p>
+  <p data-pid="7c3108">Sweep technique: <b>list every combination the terms and their denials make, strike in one sweep every combination a rule forbids, and read a conclusion as a pattern that holds in every combination left.</b> A board of slips, one slip per combination with its letters cut in, lets a single lift pull out every slip with H and not F at once.</p>
+<div class="eqline c6" data-tex="\forall x\,(H(x) \Rightarrow E(x)) \text{ from what stands}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic2.1.1</span><span class="ph understand">understand</span>How does striking combinations by whole sweeps read a conclusion off those that are left, and how does that differ from striking rows until one is left?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2logic22">
+  <h2 class="sthead"><span class="stno">2logic22</span>Assume It Fails, and Split</h2>
+  <p data-pid="d5d3cd">Mike argues: if the shop is open, the lights are on; if the lights are on, the door is unlocked; so if the shop is open, the door is unlocked. Three letters make eight rows. Instead, assume the bad row: the givens hold and the conclusion fails.</p>
+  <p data-pid="63b090">The failed conclusion ¬(O ⇒ U) gives O and ¬U (1f7). Each given if is an or, ¬O ∨ L (1e14), so it forks into two cases (2a5). A case that holds a statement and its denial is closed (2a7).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tree for Mike’s argument">
+O,\ \neg U @@ the denied conclusion (1f7)
+O \Rightarrow L:\quad \neg O \mid L @@ fork
+\neg O:\ \text{clashes with } O @@ closed
+L,\ L \Rightarrow U:\quad \neg L \mid U @@ fork again
+\neg L \text{ clashes with } L;\ U \text{ with } \neg U @@ both closed
+\htmlClass{new}{\text{every case closed: no bad row}} @@ valid (1e12)
+  </pre>
+  <p data-pid="c1e1e0">From here on, a <i>tree</i> is this layout: the givens and the denied conclusion at the top, each compound broken by its rule below, an and stacked as rows, an or forked as cases (2a9). Tree technique: <b>to test an argument, write its givens and its denied conclusion, break each compound by its rule, and close every case that holds a statement and its denial; if every case closes the argument is valid, and a case left open with every compound broken is a bad row.</b></p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>line</th><th>breaks into</th></tr>
+    <tr><th>P ∧ Q</th><td>P and Q, stacked</td></tr>
+    <tr><th>¬(P ∧ Q)</th><td>¬P | ¬Q, forked</td></tr>
+    <tr><th>P ∨ Q</th><td>P | Q, forked</td></tr>
+    <tr><th>¬(P ∨ Q)</th><td>¬P and ¬Q, stacked</td></tr>
+    <tr><th>P ⇒ Q</th><td>¬P | Q, forked</td></tr>
+    <tr><th>¬(P ⇒ Q)</th><td>P and ¬Q, stacked</td></tr>
+  </table></div>
+  <p data-pid="0980e0">Had Mike argued “the door is unlocked, so the shop is open”, the tree from U, ¬O and the two ifs leaves a case open holding ¬O, ¬L and U: the row of 1e10’s street-cleaning truck, found without writing the table.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic2.2.1</span><span class="ph understand">understand</span>How does a tree test an argument without writing every row, and what does a case left open tell you?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2logic23">
+  <h2 class="sthead"><span class="stno">2logic23</span>Trees With Every and Some</h2>
+  <p data-pid="29f49a">Jean claims: some pets in her street are cats, and some cats are lazy, so some pets in her street are lazy. Test it with a tree. The denied conclusion, “no pet is lazy”, is an every: ∀x ¬(P(x) ∧ L(x)), by 2k8.</p>
+  <p data-pid="17462c">A some gets a fresh name, one not yet on the branch, as 2c8 uses a some. An every may be used on any name already on the branch, as 2c6 uses an every, and must be used on each of them before the branch is called open.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tree for Jean’s claim">
+\exists x\,(P \land C):\ P(a),\ C(a) @@ a fresh name, a (2c8)
+\exists x\,(C \land L):\ C(b),\ L(b) @@ another fresh name, b
+\text{on } a:\ \neg P(a) \mid \neg L(a) @@ the every, used (2c6)
+\neg P(a) \text{ closes};\ \neg L(a) \text{ stays} @@ 
+\text{on } b:\ \neg P(b) \mid \neg L(b) @@ 
+\htmlClass{new}{\neg L(b) \text{ closes};\ \neg P(b) \text{ stays}} @@ one case open
+  </pre>
+  <p data-pid="e5fa2f">The open case holds P(a), C(a), ¬L(a), C(b), L(b), ¬P(b). Read it as 2c19’s world: two things, a a pet cat that is not lazy, and b a lazy cat that is no pet. Both givens are so in it and the conclusion is not, so the claim fails, and 2c20 would accept that world as the proof.</p>
+  <p data-pid="a364f6">Name technique: <b>in a tree, break each some with a fresh name and each every on every name already on the branch; close as before, and read a world off a case left open once every rule has been used.</b> With an every whose some keeps asking for new names, as in “everything has something above it”, a tree may never end; rung 41 shows why no method can always stop.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic2.3.1</span><span class="ph understand">understand</span>How does a tree handle every and some, and how is a world read off a case that stays open?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2logic24">
+  <h2 class="sthead"><span class="stno">2logic24</span>Cancel Opposites</h2>
+  <p data-pid="1554c2">Claire’s book club has three rules for Thursday: Randy or Jean comes; if Jean comes, Sarah comes; Sarah does not come. Claire wants to show that Randy comes. She denies it, adds “Randy does not come”, and looks for a clash.</p>
+  <p data-pid="b1f9fd">From here on, an <i>or-list</i> is an or of letters and denials of letters, written as a set of its options; an if becomes one, since P ⇒ Q has the column of ¬P ∨ Q (1e14). The <i>empty or-list</i> has no options at all, and an or with nothing to pick is false in every row.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cancelling Claire’s or-lists">
+\{R, J\},\ \{\neg J, S\},\ \{\neg S\},\ \{\neg R\} @@ the rules, and the denial
+\{R, J\} + \{\neg J, S\} \to \{R, S\} @@ J cancels
+\{R, S\} + \{\neg S\} \to \{R\} @@ S cancels
+\htmlClass{new}{\{R\} + \{\neg R\} \to \{\ \}} @@ empty: Randy comes
+  </pre>
+  <p data-pid="13bf3a">Why a cancel is safe: take or-lists with P in one and ¬P in the other. By cases on P (1c7), if P is true the second’s other options must hold one true, and if P is false the first’s must. So the rest of both, joined, is true in every row where both were.</p>
+  <p data-pid="2f259b">Cancel technique: <b>write the givens and the denied goal as or-lists, and keep joining two that hold a letter and its denial, dropping that pair; reaching the empty or-list shows the givens and the denial cannot stand together, so the goal follows.</b> Only one letter cancels at a time.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic2.4.1</span><span class="ph understand">understand</span>Why may two or-lists holding a letter and its denial be joined with that pair dropped, and what does the empty or-list show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2logic25">
+  <h2 class="sthead"><span class="stno">2logic25</span>Set What Is Forced, Guess When Nothing Is</h2>
+  <p data-pid="b822ac">Evita plans a dinner and has four wishes about Randy, Claire and Mike: Randy or Claire comes; if Randy comes, Mike comes; if Claire comes, Mike comes; Mike and Randy do not both come. Is there a guest list that meets all four?</p>
+  <p data-pid="df7e5b">Write them as or-lists. From here on, an or-list is <i>forcing</i> when every option but one is already false: the last one must be true. At the start nothing is forced, so guess a letter, and let the forcing run.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the search for a true row">
+\{R, C\},\ \{\neg R, M\},\ \{\neg C, M\},\ \{\neg M, \neg R\} @@ nothing forced
+\text{guess } R:\ M \text{ forced, } \neg M \text{ forced} @@ a clash
+\text{back up: } \neg R:\ C \text{ forced} @@ the other value
+C:\ M \text{ forced};\ \{\neg M, \neg R\} \text{ holds} @@ 
+\htmlClass{new}{\neg R,\ C,\ M} @@ a true row
+  </pre>
+  <p data-pid="d7e394">Evita invites Claire and Mike. Forcing technique: <b>to find a true row, set every forced letter and strike what it settles; when nothing is forced, guess a letter; at a clash, back up to the last guess and take its other value; if both values of the first guess clash, there is no true row.</b> A guess is a fork of 2logic22’s tree, split on one letter, and forcing closes most cases before they grow.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic2.5.1</span><span class="ph understand">understand</span>How does a search set forced letters and back up from a clash, and when may it conclude that there is no true row?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2logic26">
+  <h2 class="sthead"><span class="stno">2logic26</span>The Few Wishes That Clash</h2>
+  <p data-pid="41c62b">Joy has six wishes for a trip: the sea or the mountains; if the sea, by train; if the mountains, by car; no train; no car; not the sea and a car together. No trip meets them all. She wants to know which wishes to argue about.</p>
+  <p data-pid="940432">Try dropping each wish in turn. If what is left still has no true row, leave the wish out for good; if a true row appears, the wish is needed, so put it back. Each check is a search like 2logic25’s.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>drop</th><th>a true row then?</th><th></th></tr>
+    <tr><th>not sea and car</th><td>no</td><td>left out</td></tr>
+    <tr><th>sea or mountains</th><td>yes: stay home</td><td>kept</td></tr>
+    <tr><th>if sea, train</th><td>yes: the sea, no train</td><td>kept</td></tr>
+    <tr><th>if mountains, car</th><td>yes: mountains, no car</td><td>kept</td></tr>
+    <tr><th>no train</th><td>yes: sea by train</td><td>kept</td></tr>
+    <tr><th>no car</th><td>yes: mountains by car</td><td>kept</td></tr>
+  </table></div>
+  <p data-pid="051702">From here on, a <i>clashing core</i> is a set of or-lists with no true row from which no single one can be dropped without a true row appearing. Joy’s five kept wishes are one: she must give up at least one of those five, and the sixth was never the trouble.</p>
+  <p data-pid="7e5471">Core technique: <b>from a set with no true row, drop each member in turn, leaving it out when the rest still has no true row and putting it back when a true row appears; what remains is a clashing core.</b> A core found this way cannot lose a member, but another core with fewer members may hide elsewhere in a large set.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic2.6.1</span><span class="ph understand">understand</span>How is a set with no true row trimmed to a clashing core, and why might the core found not be the one with the fewest members?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2logic27">
+  <h2 class="sthead"><span class="stno">2logic27</span>Moves to Watch Out For</h2>
+  <p data-pid="b99007">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{strike until one combination is left}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; many combinations may stand; the conclusion is a pattern among them (2logic21)
+\text{a case is open, so it is valid}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an open case with every compound broken is a bad row, so the argument fails (2logic22)
+\text{break a some with } a \text{ already used}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a some needs a fresh name, or the tree proves too much (2logic23)
+\{P, Q\} + \{\neg P, \neg Q\} \to \{\ \}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only one letter cancels at a time; this gives {Q, ¬Q}, which is true in every row (2logic24)
+\text{the guess clashed, so no true row}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; back up and try the guess’s other value first (2logic25)
+\text{the core found has the fewest members}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; no member can be dropped from it, yet a smaller core may exist elsewhere (2logic26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic2.7.1</span><span class="ph understand">understand</span>Which move above cancels two letters in one join, and what does that join really give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">2·logic2.8.1</span><span class="tagq">do</span>Take an argument in letters alone from the rung before, test it with a tree, and compare the number of cases you wrote with the rows of its table.</div>
+  <div class="chq"><span class="chid">2·logic2.8.2</span><span class="tagq">make</span>Make a set of or-lists with no true row in which every or-list is needed, so that the whole set is its own clashing core.</div>
+  <div class="chq"><span class="chid">2·logic2.8.3</span><span class="tagq">converse</span>If every case of a tree closes, the argument is valid. Decide whether every valid argument in letters alone has a tree in which every case closes, and give a reason from how the rules break each line.</div>
+  <div class="chq"><span class="chid">2·logic2.8.4</span><span class="tagq">edge</span>A tree reaches an every when no name is on the branch yet. Say what name it should use, and why a world with no things in it is not allowed to rescue the argument.</div>
+  <div class="chq"><span class="chid">2·logic2.8.5</span><span class="tagq">open</span>Every method known for finding a true row of a large set of or-lists, in the worst case, takes a number of steps that grows like the table’s doubling. Whether some method always does much better is unsolved. Say what forcing and backing up save, and where they still fail.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r02logic.html">← 2·logic · how do you test how a mind reasons?</a><a href="r02logic3.html">2·logic3 · how far can the old four sentences take you? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3c4941">A combination is a term of Jevons’s <b>logical alphabet</b>; the board of slips is his <b>logical abacus</b>, and a keyed machine that does the same is his <b>logical piano</b>. A tree is an <b>analytic tableau</b>, also a <b>semantic tableau</b> or <b>truth tree</b>; a closed case is a <b>closed branch</b>, and the method is <b>refutation</b>: deny the conclusion and close every branch. The fresh name for a some is the <b>delta rule</b>, the every used on each name the <b>gamma rule</b>. An or-list is a <b>clause</b>, the empty or-list the <b>empty clause</b>, and a set of clauses is in <b>conjunctive normal form</b>; cancelling is <b>resolution</b>, and the whole method <b>resolution refutation</b>. The search with forcing and backing up is the <b>DPLL algorithm</b>, forcing is <b>unit propagation</b>, and backing up is <b>backtracking</b>; the question it answers is the <b>Boolean satisfiability problem</b>, SAT. A clashing core is a <b>minimal unsatisfiable subset</b>, a kind of <b>unsatisfiable core</b>, and dropping members in turn is the <b>deletion-based</b> method. Whether satisfiability can always be decided quickly is the <b>P versus NP problem</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0daed6">William Stanley Jevons set out the logical alphabet in <i>Pure Logic</i> (1864), made the logical abacus soon after, and showed the logical piano to the Royal Society in 1870. Evert Beth and Jaakko Hintikka gave tableaux in 1955; Raymond Smullyan put them in tree form in <i>First-Order Logic</i> (1968), and Richard Jeffrey taught them as truth trees in <i>Formal Logic</i> (1967). Martin Davis and Hilary Putnam gave a satisfiability procedure in 1960, and Davis, George Logemann and Donald Loveland the splitting search in 1962. John Alan Robinson published resolution in 1965. Stephen Cook showed in 1971 that satisfiability is as hard as any problem of its class, and Leonid Levin did the same independently. The P versus NP problem is one of the Clay Mathematics Institute’s Millennium Prize problems, named in 2000.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·comp2 · What Sells Together?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05comp.html">← 5·comp how do you shelve everything so it can be found?</a><a href="r05crypt2.html">next: 5·crypt2 can writing a message in a square hide it? →</a></p>
+  <div class="tags"><span class="tag comp">5·comp2 · computing</span></div>
+  <h1>What Sells Together?</h1>
+  <p data-pid="f0c363">What sells together? A shop’s till keeps a slip for every basket, a bookshop keeps each customer’s purchases in the order they came, a machine keeps a long record of its alarms, and an online shop keeps a log of every step taken on every order. Nobody has time to look at every set of items, every ordering or every pair of steps: with a few hundred items the sets outnumber anything a machine could count. This page counts how often items turn up together as a fraction of the records (5j), keeps only the common ones, and grows bigger sets from smaller common ones, never counting a set with a rare part. It reads rules off the counts, packs the slips into one tree, does the same for orderings and for windows of time, and turns the order of steps in a log into a map of who hands work to whom.</p>
+  <p class="gesture" data-pid="731fdb">Pick a cut-off share first. Count the single items and keep the common ones. Make the next size of candidates only from common sets, strike any candidate with a rare part, and count the rest. Stop when no candidate is left. For orderings, keep the order; for a log of steps, sort every pair of steps by which way round they ever came.</p>
+</header>
+
+<section class="class step" data-step="5comp21">
+  <h2 class="sthead"><span class="stno">5comp21</span>A Rare Part Makes a Rare Whole</h2>
+  <p data-pid="6d3b82">Claire keeps the till slips from ten baskets at her corner shop. She sells bread (B), milk (M), eggs (E), butter (U) and jam (J), and she wants to know which items go home together often enough to shelve side by side.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>slip</th><th>items</th><th>slip</th><th>items</th></tr>
+    <tr><th>1</th><td>B M E</td><th>6</th><td>B M E U</td></tr>
+    <tr><th>2</th><td>B M</td><th>7</th><td>B E</td></tr>
+    <tr><th>3</th><td>B U</td><th>8</th><td>B M E</td></tr>
+    <tr><th>4</th><td>B M U</td><th>9</th><td>M J</td></tr>
+    <tr><th>5</th><td>M E</td><th>10</th><td>B M U</td></tr>
+  </table></div>
+  <p data-pid="2e7ee2">From here on, a set of items has a <i>slip share</i>: the fraction of the slips that hold every item in the set (5j). A set is <i>common</i> when its slip share is at least a cut-off chosen in advance; Claire chooses three tenths. Every slip that holds bread, milk and eggs holds bread and milk, so a set’s slip share is never more than the slip share of any of its parts (2e9). A set with one rare part is rare, and need not be counted.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s count, cut-off three in ten">
+\text{B } 8,\ \text{M } 8,\ \text{E } 5,\ \text{U } 4,\ \text{J } 1 @@ jam is rare: no set with J
+\text{BM } 6,\ \text{BE } 4,\ \text{BU } 4 @@ pairs of common items
+\text{ME } 4,\ \text{MU } 3,\ \text{EU } 1 @@ EU is rare
+\text{BME } 3,\ \text{BMU } 3 @@ BEU and MEU have the rare part EU
+\htmlClass{new}{13 \text{ counted of } 2^5 - 1 = 31} @@ 4k10’s parts, less the empty one
+  </pre>
+  <p data-pid="f7fc75">Level technique: <b>count the single items and keep the common ones; build each next size of candidate only from common sets, strike any candidate that has a rare part, count the rest against the records, and stop when no candidate is left.</b> It is an algorithm in 4l’s sense, and it stops because the sets grow by one item each round and the items run out. The pruning is what makes it possible at all: a shop with a hundred items has more sets than any machine can count, but only a few of them are common.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·comp2.1.1</span><span class="ph understand">understand</span>Why can a set never be more common than any of its parts, and how does that let the level-by-level count skip most sets without looking at them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5comp22">
+  <h2 class="sthead"><span class="stno">5comp22</span>A Rule and How Often It Holds</h2>
+  <p data-pid="ff2282">Claire wants a rule she can act on: “a basket with butter also has bread”. Among her ten slips, four hold butter, and all four hold bread too.</p>
+  <p data-pid="198fe6">From here on, a rule “if X, then Y” about baskets has a <i>hit rate</i>: among the slips that hold X, the fraction that also hold Y. It is the slip share of X and Y together divided by the slip share of X (5c11).</p>
+  <pre class="lines" data-k="ember" data-label="this page: hit rates from footing 1’s counts">
+\text{U} \Rightarrow \text{B}:\ \tfrac{4}{4} = 100\% @@ B alone is in 80%
+\text{B} \Rightarrow \text{U}:\ \tfrac{4}{8} = 50\% @@ the turned rule is weaker
+\text{BU} \Rightarrow \text{M}:\ \tfrac{3}{4} = 75\% @@ a set as the if-part
+\htmlClass{new}{\text{B} \Rightarrow \text{M}:\ \tfrac{6}{8} = 75\%} @@ but M alone is in 80%
+  </pre>
+  <p data-pid="198f93">Rule technique: <b>make rules only from common sets; a rule’s hit rate is the share of the whole set over the share of its if-part, and it says something only when it beats the then-part’s own share.</b> Bread buyers take milk three times in four, but four in five of all baskets hold milk, so bread makes milk a little less likely, not more. Butter buyers all take bread, against four in five overall: that rule is worth a shelf. Comparing the two fractions is 5f3’s cross-multiplying.</p>
+  <p data-pid="449d72">Making rules only from common sets matters. Slip 9 alone gives “jam, then milk” a hit rate of one in one, and one slip says almost nothing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·comp2.2.1</span><span class="ph understand">understand</span>How is a rule’s hit rate found from shares, and why must it be compared with the then-part’s own share before anyone acts on it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5comp23">
+  <h2 class="sthead"><span class="stno">5comp23</span>One Pass Into a Tree of Shared Starts</h2>
+  <p data-pid="9930ee">Claire’s nephew Randy thinks counting the slips again for every size of set is slow. He reads them once, drops the rare jam, writes every slip’s items from most common to least (B, M, E, U), and merges slips that start the same way into one branch, with a count at every stop.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ten slips as one tree">
+\text{B } 8 \to \text{M } 6 \to \text{E } 3 \to \text{U } 1 @@ slips 1, 2, 4, 6, 8, 10 share B M
+\text{B } 8 \to \text{M } 6 \to \text{U } 2 @@ slips 4 and 10
+\text{B } 8 \to \text{U } 1,\quad \text{B } 8 \to \text{E } 1 @@ slips 3 and 7
+\text{M } 2 \to \text{E } 1 @@ slips 5 and 9, without the jam
+  </pre>
+  <p data-pid="e0785d">To count the sets that end in butter, collect every branch that reaches a U, with that U’s count: B M E once, B M twice, B once. In that small list bread turns up four times and milk three, which gives footing 1’s BU and MU, and bread with milk three times gives BMU, without making a single candidate.</p>
+<div class="eqline c6" data-tex="\text{U: } \{\text{BME}\}\,1,\ \{\text{BM}\}\,2,\ \{\text{B}\}\,1"></div>
+  <p data-pid="c3bf80">Tree technique: <b>read the records once, drop the rare items, write each record’s items from most to least common, and merge records that start alike into one branch with a count at each stop; the sets ending in any item are then counted from the branches that reach it.</b> Common items sit near the root, so many records share a branch: Claire’s 26 till entries become 9 stops.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·comp2.3.1</span><span class="ph understand">understand</span>Why does writing every record’s items from most to least common make the tree small, and how are the sets ending in one item counted from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5comp24">
+  <h2 class="sthead"><span class="stno">5comp24</span>Orderings That Grow One Item at a Time</h2>
+  <p data-pid="3adfa7">Evita’s bike shop keeps each customer’s purchases over a year, in the order bought: a bike (b), a lock (k), lights (l), a pump (p). She wants to know what people buy next, so the order now matters.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>customer</th><th>in order</th><th>customer</th><th>in order</th></tr>
+    <tr><th>1</th><td>b, k, l</td><th>4</th><td>b, k, l</td></tr>
+    <tr><th>2</th><td>b, l</td><th>5</th><td>l, b</td></tr>
+    <tr><th>3</th><td>k, b, l</td><th>6</th><td>b, k, l, p</td></tr>
+  </table></div>
+  <p data-pid="d8bf9b">From here on, an ordering such as “b, then l” <i>fits</i> a customer when its items appear in that customer’s list in the same order, next to each other or not. Customer 5 bought both, but the wrong way round, so “b, then l” does not fit. An ordering that fits fits again with any one item dropped, so a rare piece still makes a rare whole. Evita’s cut-off is half the customers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: orderings, cut-off three in six">
+\text{b } 6,\ \text{k } 4,\ \text{l } 6,\ \text{p } 1 @@ the pump is rare
+\text{bk } 3,\ \text{bl } 5,\ \text{kl } 4 @@ kb 1, lb 1, lk 0 are rare
+\text{bk and kl overlap in k: try bkl} @@ pieces bk, bl, kl all common
+\htmlClass{new}{\text{bkl } 3} @@ customers 1, 4, 6
+  </pre>
+  <p data-pid="d057b3">Ordering technique: <b>grow orderings one item at a time, joining two common orderings where one, less its first item, is the other, less its last; strike a candidate if dropping any one item leaves a rare ordering, and count the rest.</b> The same growth finds patterns with gaps in long strings of letters, such as the chains of a living cell, where a pattern like “A, any letter, then G” is a piece of a longer one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·comp2.4.1</span><span class="ph understand">understand</span>When order matters, what does it mean for an ordering to fit a record, and which shorter orderings must be common before a longer one is counted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5comp25">
+  <h2 class="sthead"><span class="stno">5comp25</span>Windows Sliding Along One Long Record</h2>
+  <p data-pid="8613e6">Terry looks after a packing machine that keeps one long record of alarms, minute by minute: low oil (o), too hot (t), stopped (s). There are no separate customers now, only one stream. She wants to know whether “too hot, then stopped” comes as a pair.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ten minutes of alarms">
+1\!:\text{o}\ \ 3\!:\text{t}\ \ 4\!:\text{s} @@ 
+6\!:\text{o}\ \ 7\!:\text{t}\ \ 9\!:\text{s}\ \ 10\!:\text{o} @@ minutes 2, 5, 8 are quiet
+  </pre>
+  <p data-pid="899a55">From here on, a <i>window</i> is a stretch of the record of fixed width, and windows start at every minute. A record ten minutes long holds 10 − 3 + 1 = 8 windows three minutes wide that lie wholly inside it. An ordering of alarms is common when it fits in at least the cut-off share of the windows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: windows three minutes wide">
+\text{o, then t: minutes 1 to 3, 5 to 7, 6 to 8} @@ 3 of 8
+\text{t, then s: minutes 2 to 4, 3 to 5, 7 to 9} @@ 3 of 8
+\text{o, t, s: none} @@ no three-minute window
+\htmlClass{new}{\text{width 4: minutes 1 to 4, 6 to 9}} @@ 2 of 7
+  </pre>
+  <p data-pid="054990">Window technique: <b>slide a window of fixed width along one long record a step at a time, count the windows each ordering fits in, and call it common when that count is at least a cut-off share of the windows; a window that holds an ordering holds every piece of it, so a rare piece still strikes the whole.</b> The width is a choice, and it changes the answer: oil, heat, stop never fits in three minutes but fits twice in four.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·comp2.5.1</span><span class="ph understand">understand</span>How are windows used to count orderings in one long record, and why does the choice of width change which orderings count as common?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5comp26">
+  <h2 class="sthead"><span class="stno">5comp26</span>A Map of Who Hands Work to Whom</h2>
+  <p data-pid="8636c4">Sarah runs an online plant shop, and her system logs every step of every order: receive (r), check stock (s), take payment (p), dispatch (d), cancel (c). Nobody drew the process; she wants it drawn from the log.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s log, one row per order">
+\text{r s p d},\ \ \text{r p s d} @@ stock and payment in either order
+\text{r c},\ \ \text{r s p d} @@ one cancelled
+  </pre>
+  <p data-pid="554fa7">From here on, step x is <i>followed by</i> step y when some order has y straight after x: a relation in 2i11’s sense. Sort every pair of steps by it. x <i>leads to</i> y when x is followed by y and never the other way; x and y are <i>side by side</i> when each is followed by the other; they are <i>apart</i> when neither is. Here r leads to s, p and c; s and p lead to d; s and p are side by side; every other pair is apart.</p>
+  <p data-pid="1de8d6">From here on, a <i>hand-off</i> is a pair of groups of steps: every step in the first leads to every step in the second, and the steps within each group are apart from each other, so exactly one of them runs. Keep only the largest hand-offs. A step may run once every hand-off before it holds a finished step.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>hand-off</th><th>from</th><th>to</th></tr>
+    <tr><th>start</th><td></td><td>r</td></tr>
+    <tr><th>1</th><td>r</td><td>s or c</td></tr>
+    <tr><th>2</th><td>r</td><td>p or c</td></tr>
+    <tr><th>3</th><td>s</td><td>d</td></tr>
+    <tr><th>4</th><td>p</td><td>d</td></tr>
+    <tr><th>end</th><td>d or c</td><td></td></tr>
+  </table></div>
+  <p data-pid="28ebf4">Map technique: <b>from a log, list which step is followed by which, sort each pair as leads to, side by side or apart, and draw a hand-off for every largest pair of groups where each first step leads to each second step and each group’s steps are apart.</b> After r, both hand-offs 1 and 2 hold it: s and p each take one, and d waits for both; c takes both at once, so a cancelled order never dispatches. The map allows exactly the three ways Sarah’s log shows. A step logged straight after itself fools the sorting; a later way splits the log into groups that run in turn, as a choice, side by side or round a loop, and maps each group again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·comp2.6.1</span><span class="ph understand">understand</span>How is each pair of steps in a log sorted by which way round they were ever followed, and what makes a pair of groups a hand-off?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5comp27">
+  <h2 class="sthead"><span class="stno">5comp27</span>Moves to Watch Out For</h2>
+  <p data-pid="5e45d5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{count every set of items}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but a set with a rare part is rare and need not be counted (5comp21)
+\text{all its parts are common, so it is}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a rare part makes a rare whole, but common parts promise nothing: the candidate must still be counted (5comp21)
+\text{bread} \Rightarrow \text{milk at } 75\%\text{: a lift}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; milk is in 80% of all baskets, so bread lowers its chance (5comp22)
+\text{one slip, hit rate } 100\%\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; rules are made only from common sets; one record says almost nothing (5comp22)
+\text{customer 5 fits “b, then l”}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the lights came first; an ordering fits only in its own order (5comp24)
+\text{p once after s, so s leads to p}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; s also came once after p, so the two are side by side (5comp26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·comp2.7.1</span><span class="ph understand">understand</span>Which move above treats a set whose parts are all common as common itself, and what must still be done with such a candidate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·comp2.8.1</span><span class="tagq">do</span>Make up a short list of records of a few items each, choose a cut-off, and run the level-by-level count. List the common sets and every candidate struck without counting.</div>
+  <div class="chq"><span class="chid">5·comp2.8.2</span><span class="tagq">make</span>Make up a handful of records in which a rule has a high hit rate and yet the if-part makes the then-part less likely than it is overall.</div>
+  <div class="chq"><span class="chid">5·comp2.8.3</span><span class="tagq">converse</span>A set with a rare part is rare. Decide whether a set whose every part is common must itself be common, and give a reason or a small example.</div>
+  <div class="chq"><span class="chid">5·comp2.8.4</span><span class="tagq">edge</span>A window is made as wide as the whole record. Say what counting orderings in windows then turns into, and what is lost when windows are made only one step wide.</div>
+  <div class="chq"><span class="chid">5·comp2.8.5</span><span class="tagq">open</span>A step that is logged straight after itself fools the sorting into leads to, side by side and apart. Say what extra record of a log would let a mapper tell a repeated step from two steps side by side.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05comp.html">← 5·comp · how do you shelve everything so it can be found?</a><a href="r05crypt2.html">5·crypt2 · can writing a message in a square hide it? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1c43c4">Looking for items bought together is <b>association rule learning</b> or <b>market basket analysis</b>, and a common set is a <b>frequent itemset</b>. The slip share is the <b>support</b>, the hit rate is the <b>confidence</b>, and a hit rate divided by the then-part’s own share is the <b>lift</b>. The rare-part rule is the <b>Apriori property</b> (also called downward closure), and the level-by-level count is the <b>Apriori algorithm</b>; the tree of shared starts is the <b>FP-tree</b> and its counting is <b>FP-growth</b>. Growing orderings is <b>sequential pattern mining</b>, by the <b>GSP algorithm</b> (Generalized Sequential Patterns); counting in sliding windows is <b>WINEPI</b>, and an ordering of alarms is an <b>episode</b>. Patterns with gaps in protein and gene strings are found by the <b>Teiresias algorithm</b>. Drawing a process from a log is <b>process mining</b> or <b>process discovery</b>, and the log is an <b>event log</b>. Followed by, leads to, side by side and apart are the <b>directly-follows</b>, <b>causal</b>, <b>parallel</b> and <b>unrelated</b> relations, a hand-off is a <b>place</b> in a <b>Petri net</b>, and the method is the <b>Alpha algorithm</b> (α-miner); the splitting way is the <b>Inductive Miner</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b13081">Rakesh Agrawal, Tomasz Imieliński and Arun Swami set out association rules in 1993, and Agrawal and Ramakrishnan Srikant gave the Apriori algorithm in 1994 and GSP in 1996. Jiawei Han, Jian Pei and Yiwen Yin gave FP-growth in 2000. Heikki Mannila, Hannu Toivonen and Inkeri Verkamo described episodes and WINEPI in 1995 and 1997, studying alarms in a telephone network. Isidore Rigoutsos and Aris Floratos published Teiresias in 1998. Wil van der Aalst, Ton Weijters and Laura Maruster gave the Alpha algorithm in 2004, and Sander Leemans, Dirk Fahland and van der Aalst the Inductive Miner in 2013. Carl Adam Petri described his nets in 1962.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

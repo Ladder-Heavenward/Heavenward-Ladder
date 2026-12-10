@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·stat4 · Why Does a Rule of Thumb Work?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05stat.html">← 5·stat where is the middle of a list?</a><a href="r05stat3.html">next: 5·stat3 what are the odds of a full house? →</a></p>
+  <div class="tags"><span class="tag stat">5·stat4 · statistics</span></div>
+  <h1>Why Does a Rule of Thumb Work?</h1>
+  <p data-pid="cab2af">Why does a rule of thumb work? Sailors read the evening sky, divers turn back at a third of their gas, old medicine books scaled a child’s dose by weight, and people guess the size of a market on the back of an envelope. Each rule is quick because it hides a short argument: a sum, a ratio, or a chain of factors. Write the argument out and you can see when the rule holds and when it fails. This page reads a sky-colour rule as two ifs, works a diver’s turn reading from a third of the smaller tank, compares three dose rules with 5j’s ratios, shows why a small group in a mixed one hears the square of the ratio more remarks, multiplies a chain of guesses with a low and a high end, turns survey answers into sales, and counts fish by marking some of them.</p>
+  <p class="gesture" data-pid="95b6aa">Say the rule. Then write what it assumes as a list of ifs, and the arithmetic it does as a sum, a ratio or a product. Check the rule against a case where every if holds, then find the if that breaks first: that is where the rule stops working.</p>
+</header>
+
+<section class="class step" data-step="5stat41">
+  <h2 class="sthead"><span class="stno">5stat41</span>Red Sky at Night</h2>
+  <p data-pid="a9d8d6">Mike keeps a boat on a northern coast. An old rhyme says a red sky at night is a sailor’s delight, and a red sky in the morning is a sailor’s warning. No number is in it, yet it often works. Why?</p>
+  <p data-pid="1991f1">Two facts carry it. Where Mike sails, most weather travels from west to east. And sunlight low in the sky crosses a long path of air, which scatters the blue away and lets the red through; it reaches the clouds overhead and turns them red only when the air toward the sun is fairly clear and dry.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rhyme as two ifs">
+\text{evening} \Rightarrow \text{the sun is in the west} @@ 
+\text{red} \Rightarrow \text{clear air toward the sun} @@ so clear to the west
+\text{weather comes from the west} @@ the place’s usual drift
+\htmlClass{new}{\Rightarrow \text{fair weather is coming}} @@ red at night
+  </pre>
+  <p data-pid="33f207">In the morning the sun is in the east. A red sky then says the air is clear to the east, where the fair weather has gone, while cloud overhead, lit from below, is arriving from the west: wet weather is likely on its way.</p>
+  <p data-pid="6bf995">Sky-rule technique: <b>a weather rule of thumb is a chain of ifs, about where the weather comes from and what the sky says about the air in one direction; it holds only where every if holds.</b> Near the equator, where much of the weather drifts from east to west, the rhyme turns round. Where weather comes from the north or south, it says nothing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat4.1.1</span><span class="ph understand">understand</span>What two facts make a sky-colour weather rule work, and where does such a rule turn round or fail?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5stat42">
+  <h2 class="sthead"><span class="stno">5stat42</span>A Third Out, a Third Back, a Third Kept</h2>
+  <p data-pid="0c6df4">Claire dives into an underwater cave with a tank filled to 210 bar. The rule of thirds says: use a third of the gas going in, a third coming back, and keep a third in reserve. From here on, her <i>turn reading</i> is the gauge reading at which she must turn back.</p>
+<div class="eqline c6" data-tex="210 - \tfrac13 \cdot 210 = 140 \text{ bar}"></div>
+  <p data-pid="2d7b83">Jean dives with her. Jean’s tank is smaller: 10 litres at 200 bar, against Claire’s 12 litres at 210. A tank holds about its litres times its bar of air as breathed at the surface. The kept third is there so that either diver can bring the other home if her gas fails, so it must be a third of the smaller supply.</p>
+  <pre class="lines" data-k="ember" data-label="this page: turn readings for two tanks">
+10 \cdot 200 = 2000,\ \ 12 \cdot 210 = 2520 @@ surface litres
+\tfrac13 \cdot 2000 \approx 667 \text{ litres} @@ a third of the smaller
+\text{Jean: } 667 \div 10 \approx 67,\ \ 200 - 67 = 133 @@ bar
+\htmlClass{new}{\text{Claire: } 667 \div 12 \approx 56,\ \ 210 - 56 = 154} @@ bar: she turns sooner
+  </pre>
+  <p data-pid="62dda5">Thirds technique: <b>plan to use a third of the gas going out, a third coming back and to keep a third; with two divers, take a third of the smaller supply in litres and turn it into each diver’s own reading.</b> The rule assumes the way back costs no more than the way in. A current that helps on the way in makes the way back cost more, and the third is no longer enough; then divers keep more, often half.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat4.2.1</span><span class="ph understand">understand</span>How is a diver’s turn reading worked out from the rule of thirds, and why is the third taken from the smaller of two supplies?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5stat43">
+  <h2 class="sthead"><span class="stno">5stat43</span>Three Rules for a Child’s Dose</h2>
+  <p data-pid="ca5ff0">Old medicine books gave rules for scaling an adult dose to a child. Today’s doses come from each medicine’s own tested tables, not from these rules; the rules are worth reading for the arithmetic, and for why they were dropped. Take an adult dose of 500 mg, and an adult of 70 kg.</p>
+  <p data-pid="ca3a9a">From here on, a <i>child’s fraction</i> is the share of the adult dose a rule gives. The weight rule uses the child’s weight over 70 kg. The age rule uses the age in years over the age plus 12. The infant rule uses the age in months over 150.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a six-year-old of 20 kg">
+\text{weight: } 500 \cdot \tfrac{20}{70} \approx 143 \text{ mg} @@ 
+\text{age: } 500 \cdot \tfrac{6}{6 + 12} \approx 167 \text{ mg} @@ 
+\htmlClass{new}{\text{surface: } 500 \cdot \tfrac{0.80}{1.73} \approx 231 \text{ mg}} @@ skin area in m²
+  </pre>
+  <p data-pid="a24900">The surface line scales by the area of the skin: about 1.73 m² for an adult, about 0.80 m² for this child. A small body has more skin for each kilogram than a large one, so the surface rule gives the child more. For a one-year-old of 10 kg with about 0.45 m², the weight rule gives about 71 mg, the age rule about 38 mg and the surface rule about 130 mg: the rules disagree most for the smallest children.</p>
+  <p data-pid="530b30">Dose-rule technique: <b>a dose rule multiplies the adult dose by a ratio of child to adult, by weight, by age or by skin area; the ratios agree near adult size and spread apart for the smallest children, so the measure must match the way the body handles the medicine.</b> Working out skin area from height and weight needs square roots, which wait for rung 8.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat4.3.1</span><span class="ph understand">understand</span>How do the weight, age and skin-area rules scale an adult dose, and why do they disagree most for the smallest children?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5stat44">
+  <h2 class="sthead"><span class="stno">5stat44</span>Why a Small Group Hears the Square</h2>
+  <p data-pid="40d7db">Two firms merge into one office: 80 people from the large firm and 20 from the small one, a ratio of 4 to 1. In each group the same share, 1 in 10, make unkind remarks about the other group, and each of those makes 5 a month.</p>
+  <pre class="lines" data-k="ember" data-label="this page: remarks per head, each month">
+\text{about the small group: } 8 \cdot 5 = 40 @@ senders from the large group
+40 \div 20 = 2 \text{ per head} @@ 
+\text{about the large group: } 2 \cdot 5 = 10,\ \ 10 \div 80 = \tfrac18 @@ 
+\htmlClass{new}{2 \div \tfrac18 = 16 = 4^2} @@ the square of the ratio
+  </pre>
+  <p data-pid="c01a13">Each group behaves the same, yet each member of the small group hears 16 times as many remarks. Write the groups as a and b people, a share s of each sending k remarks. The ratio cancels twice: the large group has a/b times as many senders, and the small group has a/b times fewer heads to share them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the general form">
+\tfrac{s a k}{b} \div \tfrac{s b k}{a} = \tfrac{a^2}{b^2} @@ per head, small over large
+\htmlClass{new}{= \big(\tfrac{a}{b}\big)^2} @@ s and k cancel
+  </pre>
+  <p data-pid="e094c0">Square technique: <b>when two groups mix in the ratio r and the same share of each sends the same number of remarks to the other, each member of the smaller group receives r<sup>2</sup> times as many as each member of the larger.</b> So a member of the small group can truly hear far more without the large group being any worse. The rule assumes remarks go only to the other group and are spread evenly; when some are aimed at a few people, those few hear more still.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat4.4.1</span><span class="ph understand">understand</span>Why does each member of a smaller group receive the square of the groups’ ratio more remarks, when both groups behave the same?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5stat45">
+  <h2 class="sthead"><span class="stno">5stat45</span>A Chain of Guesses With a Low and a High End</h2>
+  <p data-pid="719b38">Randy is asked at an interview how many piano tuners work in a city of 1,000,000 people. Nobody knows, yet a chain of guesses gives an answer: people per household, the share of households with a piano, how often a piano is tuned, and how many tunings a tuner does in a year.</p>
+  <p data-pid="0f1892">From here on, a <i>split guess</i> is an estimate written as a product of factors, each guessed with a low and a high end. The middle guess multiplies the middles; the low end multiplies the lows, and the high end the highs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: piano tuners, three ways">
+\text{middle: } \tfrac{1\,000\,000}{2.5} \cdot \tfrac{1}{20} \cdot 1 \div 1000 = 20 @@ households, pianos, tunings, tuners
+\text{low: } 400\,000 \cdot \tfrac{1}{50} \cdot \tfrac12 \div 1500 \approx 3 @@ 
+\htmlClass{new}{\text{high: } 400\,000 \cdot \tfrac{1}{10} \cdot 1 \div 500 = 80} @@ 
+  </pre>
+  <p data-pid="a16182">Split-guess technique: <b>split an unknown into factors you can each guess within a range; the estimate is their product, its low end the product of the lows and its high end the product of the highs.</b> The ends multiply too, so a chain with many loose factors has very wide ends; in practice some guesses run high and others low, and the middle is usually nearer the truth than either end. How far nearer waits for rung 17.</p>
+  <p data-pid="02cb53">The same move sets out the count of other worlds in the galaxy we could hear from, as seven factors: how fast stars form, the share with planets, the planets fit for life on each, the share where life starts, where it grows minds, where it sends signals, and how long it keeps sending.</p>
+<div class="eqline c6" data-tex="N = R \cdot f_p \cdot n_e \cdot f_l \cdot f_i \cdot f_c \cdot L"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat4.5.1</span><span class="ph understand">understand</span>How is an unknown count estimated as a chain of guessed factors, and how are its low and high ends found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5stat46">
+  <h2 class="sthead"><span class="stno">5stat46</span>Sales From What People Say They Will Do</h2>
+  <p data-pid="ca01b8">Sarah’s firm plans a new juice and asks 1,000 shoppers whether they would buy it: definitely, probably, might, probably not, definitely not. Not everyone who says definitely will buy. From here on, an answer’s <i>buy weight</i> is the share of people giving it who buy, taken from past launches.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>answer</th><th>share answering</th><th>buy weight</th><th>share times weight</th></tr>
+    <tr><th>definitely</th><td>10%</td><td>0.8</td><td>0.08</td></tr>
+    <tr><th>probably</th><td>20%</td><td>0.3</td><td>0.06</td></tr>
+    <tr><th>might</th><td>30%</td><td>0.1</td><td>0.03</td></tr>
+    <tr><th>probably not</th><td>20%</td><td>0.05</td><td>0.01</td></tr>
+    <tr><th>definitely not</th><td>20%</td><td>0</td><td>0</td></tr>
+  </table></div>
+  <p data-pid="641387">The weighted shares add to 0.18: 18 in 100 who know the juice and can find it would buy it, by 5stat6’s weighted mean. Only half the shoppers will hear of it in the first year, and it will be in shops that reach 60% of them. Two million households buy juice.</p>
+  <pre class="lines" data-k="ember" data-label="this page: first-year buyers">
+0.18 \cdot 0.5 \cdot 0.6 = 0.054 @@ buy, hear of it, can find it
+0.054 \cdot 2\,000\,000 = 108\,000 @@ households
+\htmlClass{new}{108\,000 \cdot 1.5 = 162\,000 \text{ cartons}} @@ cartons per buyer
+  </pre>
+  <p data-pid="5a3579">Intent technique: <b>turn stated intent into a buying share by weighting each answer by the share of such answerers who really buy, then multiply by the share who will hear of it, the share who can find it, and the size of the market.</b> The weights carry the whole forecast, so firms check them by selling first in a small test town and comparing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat4.6.1</span><span class="ph understand">understand</span>How are survey answers about buying turned into a sales forecast, and which numbers in the chain carry the most risk?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5stat47">
+  <h2 class="sthead"><span class="stno">5stat47</span>Counting Fish by Marking Some</h2>
+  <p data-pid="f2171e">Evita wants to know how many fish live in a pond. She nets 50, marks each with a small tag, and lets them go. A week later she nets 40, and 8 of them carry tags.</p>
+  <p data-pid="10ee67">If the tagged fish have mixed evenly, the share tagged in her second catch is the share tagged in the pond: two ratios declared the same, 5j2’s proportion. Solve for the pond.</p>
+  <pre class="lines" data-k="ember" data-label="this page: fish in the pond">
+\tfrac{8}{40} = \tfrac{50}{N} @@ tagged share, catch and pond
+8N = 50 \cdot 40 @@ cross-multiply (5c4)
+\htmlClass{new}{N = \tfrac{2000}{8} = 250} @@ fish
+  </pre>
+  <p data-pid="a782e2">From here on, a catch’s <i>marked share</i> is its tagged fish over all the fish in it. Marking technique: <b>the size of a group is the number marked times the size of a second catch, over the number marked in that catch, provided the marked ones mix in, keep their marks, and are as easy to catch as the rest, and nothing joins or leaves between the catches.</b></p>
+  <p data-pid="66a0b6">Each proviso breaks the rule in a known direction. Fish that learn to avoid the net after their first catch turn up less often, so the marked share is too small and the count too large. Fish born or caught by others between the two catches change N itself. With few tagged fish in the second catch, one more or one fewer moves the answer a great deal: 7 gives about 286, 9 gives about 222.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat4.7.1</span><span class="ph understand">understand</span>How is the size of a group counted by marking some and catching again, and how does each broken assumption push the count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5stat48">
+  <h2 class="sthead"><span class="stno">5stat48</span>Moves to Watch Out For</h2>
+  <p data-pid="5ba32e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{red at night means fair weather anywhere}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only where weather comes from the west; near the equator the rule turns round (5stat41)
+\text{each diver turns at a third of her own tank}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the kept third must bring the partner home: take a third of the smaller supply (5stat42)
+\text{the dose rules agree for a small child}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; they spread apart most for the smallest children (5stat43)
+\text{a group } r \text{ times smaller hears } r \text{ times more}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; more senders and fewer heads: it hears r squared times more (5stat44)
+\text{a chain’s range is its loosest factor’s range}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the ends multiply: low times low, high times high (5stat45)
+\text{fewer tagged fish caught again, so fewer fish}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the count divides by the tagged ones caught: fewer tagged gives a larger count (5stat47)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·stat4.8.1</span><span class="ph understand">understand</span>Which move above forgets that a ratio can act twice, and which footing shows the square it makes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·stat4.9.1</span><span class="tagq">do</span>Choose an unknown count in your own town, write it as a split guess of at least four factors with a low and a high end for each, and give the middle guess and both ends.</div>
+  <div class="chq"><span class="chid">5·stat4.9.2</span><span class="tagq">make</span>Make up a marking and a second catch where marked animals that learn to avoid the net make the count come out far too large, and say by how much.</div>
+  <div class="chq"><span class="chid">5·stat4.9.3</span><span class="tagq">converse</span>When the same share of each group sends remarks, the small group hears the square of the ratio more per head. Decide whether hearing the square of the ratio more per head shows that the two groups behave the same, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">5·stat4.9.4</span><span class="tagq">edge</span>Say what the rule of thirds gives when one diver’s supply is much smaller than the other’s, and what the larger tank’s diver then has left at the turn.</div>
+  <div class="chq"><span class="chid">5·stat4.9.5</span><span class="tagq">open</span>Some weather rules of thumb have been tested against records and some have not. Say how you would test a sky-colour rule against a year of records, and what result would make you trust it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05stat.html">← 5·stat · where is the middle of a list?</a><a href="r05stat3.html">5·stat3 · what are the odds of a full house? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4ee3ad">The sky rhyme is <b>red sky at morning</b>, explained by <b>Rayleigh scattering</b> and the <b>prevailing westerlies</b>. The diver’s rule is the <b>rule of thirds</b> in diving, the turn reading is the <b>turn pressure</b>, and the stricter rule is the <b>rule of halves</b>. The dose rules are <b>Clark’s rule</b> (weight in pounds over 150), <b>Young’s rule</b> (age over age plus 12) and <b>Fried’s rule</b> (age in months over 150); skin area is <b>body surface area</b>, often worked out by the <b>Mosteller formula</b>. The square of the ratio is the <b>Petrie multiplier</b>. A split guess is a <b>Fermi estimate</b> or <b>Fermi problem</b>, and the piano tuners are its classic example; job interviews call them <b>market sizing</b> or guesstimate questions; the seven-factor product is the <b>Drake equation</b>. Buy weights are <b>intent scale translation</b>, the small test town is a <b>test market</b>, and the size of the market is <b>product category volume</b>. Counting fish by marking is <b>mark and recapture</b>, and its formula is the <b>Lincoln index</b> or <b>Lincoln and Petersen estimator</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a88645">The red sky saying is very old: forms of it were written down about two thousand years ago. Lord Rayleigh explained the scattering of sunlight in 1871. Sheck Exley set out the rule of thirds for cave diving in his 1979 handbook <i>Basic Cave Diving</i>. Thomas Young published his dose rule in 1813; Cecil Clark’s weight rule dates from the 1930s. Ian Petrie described his multiplier in 2014. Enrico Fermi was known for such estimates, and Frank Drake wrote his product for a meeting in 1961. C. G. J. Petersen counted fish by marking in the 1890s, and Frederick Lincoln counted ducks by banding in 1930.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

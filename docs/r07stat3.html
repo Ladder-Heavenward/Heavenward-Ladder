@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7·stat3 · Why Does Chance Fool Our Judgement?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r07stat2.html">← 7·stat2 why do chance puzzles fool almost everyone?</a><a href="r07concl.html">next: 7·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag stat">7·stat3 · statistics</span></div>
+  <h1>Why Does Chance Fool Our Judgement?</h1>
+  <p data-pid="3bc2b7">Why does chance fool our judgement? Asked how likely things are, people give answers that cannot all be right together: an “and” judged likelier than one of its parts, parts that add up to more than their whole, a big jar chosen for its count instead of its share. 7·stat checked a doctor’s guess against a count. This page checks judged chances the same way. It tests that an and never beats its parts and that parts never outweigh their whole, compares shares instead of counts, and finds that one rare result says nothing about how many tries came before it. It shows that small groups swing further, that random runs are longer than they look, and that the toss after a streak is a trap even for careful counters. It fills all four cells before calling two things linked, works out how far evidence should move a judgement, and tests whether a stated value grows with what is valued.</p>
+  <p class="gesture" data-pid="c16fa6">Write each judged chance down, then check it against the rules a count must obey: an and is at most each of its parts, separate parts add to their whole, a share is a count over its group. Fill all four cells of a two-way table. Before believing a streak or a swing, count how often chance alone would give one.</p>
+</header>
+
+<section class="class step" data-step="7stat31">
+  <h2 class="sthead"><span class="stno">7stat31</span>An And Never Beats Its Parts</h2>
+  <p data-pid="b51149">A group is told about Terry: thirty-one, studied music, plays the piano most evenings, loves an audience. Which is more likely: Terry works in a bank; or Terry works in a bank and plays piano in a jazz band at weekends? Many people choose the second.</p>
+  <p data-pid="20ac49">Everyone who works in a bank and plays in a jazz band works in a bank. In any group, the people who do both are a part of the people who work in a bank (2e’s subsets), so there are never more of them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the and and its part">
+\{\text{bank and band}\} \subseteq \{\text{bank}\} @@ 2e
+P(A \text{ and } B) = P(B) \cdot P(A \mid B) @@ 5stat4’s chance-product
+\htmlClass{new}{P(A \text{ and } B) \le P(B)} @@ since P(A | B) is at most 1
+  </pre>
+  <p data-pid="1eb88f">And-check technique: <b>the chance of two things together is never more than the chance of either one alone; a judgement that ranks an and above one of its parts is wrong, however well the and fits the story.</b> The description makes the jazz band easy to picture, and what is easy to picture feels likely. Each added detail can only shrink the group.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat3.1.1</span><span class="ph understand">understand</span>Why can the chance of two things together never be more than the chance of one of them, and why do people judge otherwise?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat32">
+  <h2 class="sthead"><span class="stno">7stat32</span>Parts That Outweigh Their Whole</h2>
+  <p data-pid="f5928a">Asked how likely it is that a certain flight next week will be late, Evita says 3 in 10. Asked separately about each reason, she says: late because of weather, 2 in 10; because of the crew, 15 in 100; because of a fault in the plane, 15 in 100; for any other reason, 1 in 10.</p>
+  <p data-pid="f72943">Say each late flight is put down to one main reason. Then the late flights fall into four separate piles, and by 4k’s separate piles the chances of the parts add to the chance of the whole.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s parts and her whole">
+\tfrac{20}{100} + \tfrac{15}{100} + \tfrac{15}{100} + \tfrac{10}{100} = \tfrac{60}{100} @@ the parts
+\htmlClass{new}{\tfrac{60}{100} \ne \tfrac{30}{100}} @@ the whole, as judged
+  </pre>
+  <p data-pid="f5e753">Parts-and-whole technique: <b>chances judged for separate parts of an event must add to the chance judged for the whole; when they add to more, the judgements cannot all be right.</b> Naming each part brings to mind cases that the bare whole did not, so the parts are judged generously. The fix is not to keep one answer and drop the other, but to rework the parts and the whole until they agree.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat3.2.1</span><span class="ph understand">understand</span>Why must the judged chances of separate parts of an event add to the judged chance of the whole, and why do judged parts tend to add to more?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat33">
+  <h2 class="sthead"><span class="stno">7stat33</span>Nine in a Hundred Is Less Than One in Ten</h2>
+  <p data-pid="8aab84">At a fair, Randy may draw one marble blindfold from a small jar holding 1 red marble among 10, or from a large jar holding 9 red among 100. Red wins a prize. Many people choose the large jar, and some still choose it after being told the shares, saying it has more ways to win.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two jars">
+\tfrac{1}{10} \text{ against } \tfrac{9}{100} @@ 
+1 \cdot 100 = 100,\ \ 9 \cdot 10 = 90 @@ cross-multiply (5f)
+\htmlClass{new}{\tfrac{9}{100} \lt \tfrac{1}{10}} @@ the small jar is better
+  </pre>
+  <p data-pid="4882f2">Share technique: <b>compare chances as shares, a count over its group, never as counts alone; a larger count of good cases means nothing until it is divided by the size of its group.</b> The same slip shows in a study where an illness said to kill 1,286 people in 10,000 was rated more dangerous than one said to kill 24 in 100, though its share is about half as large.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat3.3.1</span><span class="ph understand">understand</span>Why must chances be compared as shares and not as counts of good cases, and how is the comparison done?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat34">
+  <h2 class="sthead"><span class="stno">7stat34</span>A Rare Roll Says Nothing About What Came Before</h2>
+  <p data-pid="1bbe22">Mike walks into a room just as Evita rolls two dice and gets a double six. He thinks, “She must have been rolling for a while to get that.”</p>
+  <p data-pid="bdbf97">Each roll is fresh. Whether it is her first roll or her fiftieth, this roll is a double six with chance 1 in 36. What Mike saw was just as likely whatever came before, so by 5stat4’s turned chance it cannot move his guess about how many rolls came before.</p>
+  <p data-pid="b64363">It is different news to hear “she rolled a double six at some point this afternoon”. At least one double six in many rolls is far likelier than in one roll, so that news does point to many rolls.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one roll, and a whole run">
+\text{this roll, any time: } \tfrac{1}{36} @@ no news about the past
+\text{none in } 50: \left(\tfrac{35}{36}\right)^{50} \approx \tfrac14 @@ 6phys’s power of a fraction
+\htmlClass{new}{\text{at least one in } 50 \approx \tfrac34} @@ news about the run
+  </pre>
+  <p data-pid="b16f26">Single-result technique: <b>a result that has the same chance on every try says nothing about how many tries came before it; only news about the whole run of tries, such as that the result happened somewhere in it, can.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat3.4.1</span><span class="ph understand">understand</span>Why does seeing one rare result tell you nothing about how many tries came before it, and what kind of news would?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat35">
+  <h2 class="sthead"><span class="stno">7stat35</span>Small Groups Swing Further</h2>
+  <p data-pid="36a707">A town has two hospitals. In the large one about 45 babies are born each day, in the small one about 15. For a year, each records the days on which more than 6 in 10 of the babies born were boys. Which records more such days? Most people say about the same. The small one records far more.</p>
+  <p data-pid="2c7dbd">A small group strays further from the true share. Count it with fair tosses, a boy or a girl being near enough a fair toss, for groups of 3, 6 and 9: the chance that two thirds or more come up heads, by 4k’s choosing table.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two thirds or more heads">
+3 \text{ tosses: } \tfrac{3 + 1}{8} = \tfrac12 @@ 2 or 3 heads
+6 \text{ tosses: } \tfrac{15 + 6 + 1}{64} = \tfrac{22}{64} \approx \tfrac13 @@ 4, 5 or 6 heads
+\htmlClass{new}{9 \text{ tosses: } \tfrac{84 + 36 + 9 + 1}{512} \approx \tfrac14} @@ 6 to 9 heads
+  </pre>
+  <p data-pid="dcd7cd">Small-group technique: <b>the share in a small group strays from the true share more often than the share in a large group, so extreme shares turn up most often in the smallest groups; compare groups of different sizes only after allowing for that.</b> The smallest schools and the least crowded counties sit at both the top and the bottom of many league tables for this reason alone. How fast the straying shrinks as groups grow needs rung 8’s square roots and is worked at 30·stat.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat3.5.1</span><span class="ph understand">understand</span>Why do extreme shares turn up more often in small groups than in large ones, and what must be allowed for before comparing groups of different sizes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat36">
+  <h2 class="sthead"><span class="stno">7stat36</span>Runs Are Longer Than They Look</h2>
+  <p data-pid="dac8a0">Joy asks one half of a class to write down 20 coin tosses as a fair coin might give them, and the other half to toss a real coin 20 times. She can usually tell which lists are which: the made-up lists seldom have five heads or five tails in a row, and the real ones often do.</p>
+  <p data-pid="66ce71">Count every equally likely list of 20 tosses, by computer or by great patience, and see how many contain a long run.</p>
+  <pre class="lines" data-k="ember" data-label="this page: runs in 20 fair tosses">
+2^{20} = 1\,048\,576 \text{ lists} @@ equally likely (4k)
+\text{a run of 4 or more alike: about } 77\% @@ 
+\htmlClass{new}{\text{a run of 5 or more: about } 46\%} @@ nearly half
+  </pre>
+  <p data-pid="126010">Run technique: <b>random sequences hold longer runs and tighter clusters than people expect; before reading a run or a cluster as a sign of a cause, count how often chance alone would give one as long somewhere in a sequence of that length.</b> The same holds on a map: dots scattered at random fall in clumps and gaps. How the longest run grows with the length of the list waits for rung 17.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat3.6.1</span><span class="ph understand">understand</span>Why should a long run in a sequence not be taken as a sign of a cause until it is counted, and what is it compared with?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat37">
+  <h2 class="sthead"><span class="stno">7stat37</span>The Toss After a Head</h2>
+  <p data-pid="3d9cf2">A coach wants to know whether a player’s shots run hot. For each training session she takes the shots that came right after a hit, finds the share of them that were hits, and averages those shares over the sessions. Try her method on a fair coin, three tosses to a session, heads for a hit.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the share of heads after a head">
+\text{HHH}: 1;\ \ \text{HHT}: \tfrac12;\ \ \text{HTH}: 0 @@ 
+\text{HTT}: 0;\ \ \text{THH}: 1;\ \ \text{THT}: 0 @@ 
+\text{TTH},\ \text{TTT}: \text{no toss after a head} @@ left out
+\htmlClass{new}{\tfrac{1 + \tfrac12 + 0 + 0 + 1 + 0}{6} = \tfrac{5}{12}} @@ under a half
+  </pre>
+  <p data-pid="0a1943">A fair coin scores 5 in 12, not a half. HHH has two tosses after a head and HTH has one, yet each session’s share counts once. Pool the tosses instead: of the 8 tosses that follow a head across the six sessions, 4 are heads, exactly a half.</p>
+  <p data-pid="3bcf72">Pooling technique: <b>an average of each session’s share of hits after a hit comes out below a half for a fair coin; before calling a streak hot, compare with what the same method gives a fair coin, or pool all the chosen tries before dividing.</b> A well-known study that found no hot hand in basketball shooting compared shares in this way, and later work argued that, once this tilt is allowed for, the same data show a small one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat3.7.1</span><span class="ph understand">understand</span>Why does averaging each session’s share of hits after a hit come out below a half for a fair coin, and how is the tilt avoided?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat38">
+  <h2 class="sthead"><span class="stno">7stat38</span>Fill All Four Cells</h2>
+  <p data-pid="ce5b67">Claire believes her tomato plants grow better when she talks to them. She remembers plenty that she talked to and that grew well. For a year she keeps a record of 90 plants.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>grew well</th><th>grew poorly</th><th>total</th></tr>
+    <tr><th>talked to</th><td>20</td><td>10</td><td>30</td></tr>
+    <tr><th>not talked to</th><td>40</td><td>20</td><td>60</td></tr>
+    <tr><th>total</th><td>60</td><td>30</td><td>90</td></tr>
+  </table></div>
+  <p data-pid="052bbf">The cell she remembers, talked to and grew well, holds 20. That number alone proves nothing. Compare the share that grew well in each row, using 4stat3’s two-way table and 5stat4’s chance given that.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one share against the other">
+\text{talked to: } \tfrac{20}{30} = \tfrac23 @@ 
+\text{not talked to: } \tfrac{40}{60} = \tfrac23 @@ 
+\htmlClass{new}{\tfrac23 - \tfrac23 = 0} @@ no link
+  </pre>
+  <p data-pid="c2823f">Four-cell technique: <b>to judge whether two things are linked, fill all four cells of the two-way table and compare the share with the outcome in one row against the share in the other; a large both-present cell alone shows nothing.</b> The cells most often left out are the ones where nothing happened, such as the plants nobody talked to. Testing only the cases where a link should show, and never the others, makes the same slip.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat3.8.1</span><span class="ph understand">understand</span>Why must all four cells of a two-way table be filled before judging a link, and what is compared?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat39">
+  <h2 class="sthead"><span class="stno">7stat39</span>Too Little Change of Mind</h2>
+  <p data-pid="34d5d5">Jean shows a class two bags. One holds 70 red chips and 30 blue; the other 30 red and 70 blue. She picks a bag by a fair toss, then draws 12 chips one at a time, putting each back: 8 red and 4 blue. How likely is it that she holds the mostly red bag? Most people say about 7 in 10.</p>
+  <p data-pid="e2418f">Use 5stat4’s turned chance. A red chip comes from the red bag with chance 7/10 and from the blue bag with chance 3/10; a blue chip the other way round. Work the chance of this exact draw from each bag.</p>
+  <pre class="lines" data-k="ember" data-label="this page: eight red and four blue">
+\text{red bag: } \left(\tfrac{7}{10}\right)^8 \left(\tfrac{3}{10}\right)^4 @@ 6phys’s power of a fraction
+\text{blue bag: } \left(\tfrac{3}{10}\right)^8 \left(\tfrac{7}{10}\right)^4 @@ 
+\text{ratio: } \tfrac{7^8 \cdot 3^4}{3^8 \cdot 7^4} = \left(\tfrac73\right)^4 = \tfrac{2401}{81} @@ 4g’s powers
+\htmlClass{new}{\tfrac{2401}{2401 + 81} \approx 97\%} @@ the red bag, from an even start
+  </pre>
+  <p data-pid="5386ec">Only the difference, four more red than blue, matters, since each red and each blue cancel. 7·stat4 reads the same sum as each chip multiplying the odds by its weight.</p>
+  <p data-pid="a06399">Revision technique: <b>work out how far evidence should move a judgement, by the turned chance, before trusting the move that feels right; people judging evidence by feel move far less than the count says, and fall further short the stronger the evidence.</b> Moving too little is as much an error as moving too far.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat3.9.1</span><span class="ph understand">understand</span>How is the right change of judgement worked out from a sample, and how does it compare with the change people report?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat310">
+  <h2 class="sthead"><span class="stno">7stat310</span>Does the Value Grow With What Is Valued?</h2>
+  <p data-pid="1ac22c">In a survey, three groups were asked how much they would pay to protect migrating birds from drowning in uncovered oil ponds. One group was told 2,000 birds would be saved, one 20,000, and one 200,000. The average answers were about 80, 78 and 88 dollars.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a hundredfold, nearly flat">
+2\,000:\ \$80;\ \ 20\,000:\ \$78;\ \ 200\,000:\ \$88 @@ the three groups
+\htmlClass{new}{\tfrac{80}{2000} = \tfrac{1}{25},\ \ \tfrac{88}{200\,000} = \tfrac{11}{25\,000}} @@ dollars for each bird
+  </pre>
+  <p data-pid="6b2d77">A judgement of value should grow with the size of what is valued, or the one judging should say why not. Length is neglected in the same way. In one study people held a hand in cold water for 60 seconds, and in another trial for 60 seconds followed by 30 more in water a little less cold. Asked which trial to repeat, most chose the longer one: more cold in all, but a milder end.</p>
+  <p data-pid="11d876">Growing-value technique: <b>test a stated value by asking about the same thing at several sizes or lengths; if the value does not grow, it is answering something else, such as how the thing feels to picture, and not how much of it there is.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat3.10.1</span><span class="ph understand">understand</span>How is a stated value tested against the size of what is valued, and what does it mean when the value does not grow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat311">
+  <h2 class="sthead"><span class="stno">7stat311</span>Judged Alone, Judged Side by Side</h2>
+  <p data-pid="d40dd7">In a study, one group was shown 7 ounces of ice cream heaped in a cup made for 5, and asked what it was worth. Another group was shown 8 ounces in a cup made for 10, which looked under-filled. The first group offered more on average, about 2.26 dollars against 1.66, though 8 ounces is more ice cream. Shown both side by side, people valued the 8 ounces more.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cup each, then both">
+\text{alone: 7 oz heaped } \$2.26;\ \ \text{8 oz } \$1.66 @@ the fuller look wins
+\htmlClass{new}{\text{side by side: the 8 oz}} @@ the larger wins
+  </pre>
+  <p data-pid="ca6ed5">From here on, an option is <i>outclassed</i> when another option is at least as good in every way and better in one.</p>
+  <p data-pid="006b63">Side-by-side technique: <b>an outclassed option can be valued higher when judged alone, because alone people lean on what is easy to judge, such as how full a cup looks, and not on what matters but is hard to judge alone, such as how much there is; compare options side by side, and check that an outclassed one never wins.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat3.11.1</span><span class="ph understand">understand</span>How can an outclassed option be valued higher when judged alone, and what check catches it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat312">
+  <h2 class="sthead"><span class="stno">7stat312</span>Moves to Watch Out For</h2>
+  <p data-pid="ce65ba">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the more detailed story is more likely}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an and never beats its parts (7stat31)
+\text{more red marbles, a better chance}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; compare shares, not counts (7stat33)
+\text{a rare roll means many rolls before}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a result with the same chance on every try says nothing about the tries before it (7stat34)
+\text{the small hospital had a strange year}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; small groups swing further by chance alone (7stat35)
+\text{20 talked-to plants grew well, so it works}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; fill all four cells and compare the rows (7stat38)
+\text{after a sample, move the guess a little}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a small move is allowed, but work out how far the evidence moves it; a little is usually too little (7stat39)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat3.12.1</span><span class="ph understand">understand</span>Which move above judges a link from one cell of a table, and which footing corrects it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">7·stat3.13.1</span><span class="tagq">do</span>Choose a short description of a person and write four statements about them, two of which are ands of the others. Ask some friends to rank all four by chance, and check every ranking against the and-check.</div>
+  <div class="chq"><span class="chid">7·stat3.13.2</span><span class="tagq">make</span>Make up a two-way table in which the both-present cell is the largest cell, and yet the outcome is less common with the supposed cause than without it.</div>
+  <div class="chq"><span class="chid">7·stat3.13.3</span><span class="tagq">converse</span>An and is never more likely than either of its parts. Decide whether a statement that is less likely than another must be an and of that one with something else, and give a reason.</div>
+  <div class="chq"><span class="chid">7·stat3.13.4</span><span class="tagq">edge</span>Say what the small-group technique gives for a group of one, and what the four-cell technique gives when one row of the table is empty.</div>
+  <div class="chq"><span class="chid">7·stat3.13.5</span><span class="tagq">open</span>Whether skilled players really have hot streaks, and how large they are, is still argued now that the tilt is known. Say what record you would keep and what comparison you would make to decide it for one player.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r07stat2.html">← 7·stat2 · why do chance puzzles fool almost everyone?</a><a href="r07concl.html">7·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9d04c1">Ranking an and above its part is the <b>conjunction fallacy</b>, shown by the <b>Linda problem</b>. Parts that outweigh their whole are <b>subadditivity</b>, explained by <b>support theory</b> and its <b>unpacking</b> effect. Preferring the big jar is <b>denominator neglect</b> or the <b>ratio bias</b>. Reading many earlier tries into one rare result is the <b>inverse gambler’s fallacy</b>; the plain <b>gambler’s fallacy</b> is held at rung 30. Overlooking that small groups swing further is <b>insensitivity to sample size</b>, shown by the <b>hospital problem</b>, and the shrinking of the swing with size is sometimes called <b>de Moivre’s equation</b>. Seeing causes in random runs and clumps is the <b>clustering illusion</b>; believing in hot streaks is the <b>hot hand</b>, and the tilt in the toss after a head is the <b>streak selection bias</b> found by Miller and Sanjurjo. Seeing a link from the both-present cell is <b>illusory correlation</b>; the table is a <b>contingency table</b>, and testing only where a link should show is <b>congruence bias</b>, a kind of <b>confirmation bias</b>. Moving too little on evidence is <b>conservatism</b> in belief revision, from the <b>bookbag-and-poker-chip</b> experiments. A value that does not grow with size is <b>scope neglect</b> or <b>extension neglect</b>, with length it is <b>duration neglect</b> and the <b>peak-end rule</b>; an outclassed option, a <b>dominated</b> one, winning alone is the <b>less-is-better effect</b>, explained by <b>evaluability</b> in <b>separate</b> and <b>joint evaluation</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7bc577">Daniel Kahneman and Amos Tversky set the hospital problem in 1972 and the Linda problem in 1983. Tversky and Derek Koehler put forward support theory in 1994. Veronika Denes-Raj and Seymour Epstein reported the jar choices in 1994, and Kimihiko Yamagishi the 1,286 in 10,000 study in 1997. Ian Hacking named the inverse gambler’s fallacy in 1987. Thomas Gilovich, Robert Vallone and Tversky studied the hot hand in 1985, and Joshua Miller and Adam Sanjurjo published the selection tilt in 2018. Loren and Jean Chapman named illusory correlation in 1967. Lawrence Phillips and Ward Edwards ran the bag experiments in 1966, and Edwards wrote up conservatism in 1968. William Desvousges and colleagues ran the bird survey in 1992. Kahneman, Barbara Fredrickson, Charles Schreiber and Donald Redelmeier ran the cold-water study in 1993. Christopher Hsee reported the ice cream study in 1998.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

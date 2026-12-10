@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·comp5 · How Do Letters Become Bytes?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04comp4.html">← 4·comp4 what can a grid of simple rules grow?</a><a href="r04comp6.html">next: 4·comp6 can bars and pulses spell a number? →</a></p>
+  <div class="tags"><span class="tag comp">4·comp5 · computing</span></div>
+  <h1>How Do Letters Become Bytes?</h1>
+  <p data-pid="3af8bc">How do letters become bytes? A machine stores no letters, only numbers, and 4i14 wrote every number in bits. A letter on a screen is a number that sender and reader have agreed to draw as that letter. This page reads the agreed tables: the seven-bit table and its row of codes that are never drawn, the top half of a byte filled with one alphabet, escapes that switch tables partway, one table for every script written in bytes that mark where each character starts, bytes squeezed through channels that carry only letters, garbled text mended by running the wrong reading backwards, words compared and sorted in levels, lines that run both ways, and a name with accents written in plain letters. Each table is designed by counting bits, 4k’s counting, and by splitting and remainders, 4i6 and 4j7.</p>
+  <p class="gesture" data-pid="b3583d">Ask how many bits each code has, and so how many codes there are (4k9). Write the code in twos and look at which bits mark what: a bit that says “control”, a bit that says “second half”, leading bits that say “more bytes follow”. To decode, read the marking bits first and the rest as a numeral. To mend or sort, turn the text back into numbers and work on those.</p>
+</header>
+
+<section class="class step" data-step="4comp51">
+  <h2 class="sthead"><span class="stno">4comp51</span>The Row That Is Never Drawn</h2>
+  <p data-pid="834360">Randy works at an old terminal with a key marked Ctrl. Holding it and pressing G makes the far machine beep. Ctrl and H moves back one place, and Ctrl and [ does what the Esc key does. Each key sends one number from an agreed table of 128 codes, seven bits each (4i14, 4k9).</p>
+  <p data-pid="59a3fa">From here on, a <i>letter table</i> is an agreed list that gives each character a number: the machine stores and sends the number, and the screen draws the character. In the seven-bit table the codes 0 to 31 are not drawn at all. From here on, they are <i>control codes</i>: each tells the far machine to do something, such as ring, step back or start a new line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Ctrl and G">
+\text{G} = 71 = 1000111_2 @@ the seven-bit table
+\text{clear the 64s bit: } 0000111_2 @@ Ctrl holds that bit at 0
+\htmlClass{new}{= 7: \text{ ring the bell}} @@ a control code
+  </pre>
+  <p data-pid="ba6e03">Control technique: <b>in the seven-bit table a control code is a drawn character’s code with its 64s bit cleared, so the key that sends it is found by setting that bit again; caret notation writes the code as ^ and that character.</b> So 7 is ^G, 8 is ^H, and 27 is ^[, since [ is 91, which is 64 + 27. Code 0, which means nothing at all, is ^@, since @ is 64. Delete, 127, is written ^?: caret notation flips the 64s bit, and ? is 63, with that bit clear.</p>
+<div class="eqline c6" data-tex="63 + 64 = 127"></div>
+  <p data-pid="205196">The table and the keyboard were laid out together. A capital and a small letter differ only in the 32s bit (A is 65, a is 97), so the shift key changed one bit. On early keyboards shift on a digit changed the 16s bit: 1 is 49 and ! is 33. A program that wants output thrown away sends it to a null device, a place that takes bytes and keeps none.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp5.1.1</span><span class="ph understand">understand</span>How is a control code made from a drawn character’s code, and why does caret notation need only one bit to say which key sends it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp52">
+  <h2 class="sthead"><span class="stno">4comp52</span>The Top Half of a Byte</h2>
+  <p data-pid="f6fd97">Jean sends the Russian word мир, “world”, through an old mail link that keeps only seven bits of every byte. It arrives as MIR, in Latin capitals, and her friend can still read it.</p>
+  <p data-pid="b0caad">A byte is eight bits, so it has 256 codes (4k9). The first 128 hold the seven-bit table, and the top bit opens 128 more. From here on, a <i>top-half table</i> is a letter table that keeps the seven-bit codes and fills the codes from 128 to 255 with one alphabet: accented Latin letters in one table, Greek in another, Cyrillic in another, lines for drawing boxes on a screen in another.</p>
+  <p data-pid="ce710b">The table Jean used was laid out with a trick: each Cyrillic letter sits at 128 plus the code of the Latin letter that sounds most like it. Lose the top bit and 128 is taken off.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the top bit lost">
+\text{м} = 205 = 11001101_2 \to 77 @@ M
+\text{и} = 201 = 11001001_2 \to 73 @@ I
+\htmlClass{new}{\text{р} = 210 = 11010010_2 \to 82} @@ R
+  </pre>
+  <p data-pid="744659">Top-half technique: <b>a top-half table spends the top bit on one alphabet; placing each letter at 128 plus the code of a similar seven-bit letter keeps text readable when the top bit is lost, at the price of an order that is not the alphabet’s.</b> Here the small Cyrillic letters land on Latin capitals, and the Cyrillic letters follow the Latin order, so a list sorted by code is not in Russian alphabetical order. Footing 7 sorts by something better than codes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp5.2.1</span><span class="ph understand">understand</span>What does a top-half table do with the top bit of a byte, and what is gained and what is lost by placing each letter beside a similar letter of the seven-bit table?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp53">
+  <h2 class="sthead"><span class="stno">4comp53</span>An Escape Switches the Table</h2>
+  <p data-pid="aa8ff8">Sarah gets an email from Japan. In the raw bytes, stretches of plain letters are broken by code 27, the ^[ of footing 1. Japanese uses thousands of characters, far more than one byte holds.</p>
+  <p data-pid="7b41ca">The Japanese table is a grid of 94 rows by 94 cells, 8836 places (4k6). Each character is two bytes: a row byte and a cell byte, each from 33 to 126, the drawn codes of the seven-bit table. Take 32 from the row byte for the row, and 32 from the cell byte for the cell.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sign あ">
+\text{row } 4,\ \text{cell } 2 @@ its place in the grid
+4 + 32 = 36,\ \ 2 + 32 = 34 @@ the two bytes
+\text{ESC \$ B},\ 36,\ 34,\ \text{ESC ( B} @@ switch in, the sign, switch back
+  </pre>
+  <p data-pid="76bd08">From here on, an <i>escape</i> is a short run of codes, starting with code 27, that changes the table in force for the bytes after it. ESC $ B switches to two bytes per character in the Japanese grid, and ESC ( B switches back to the seven-bit table. Escape technique: <b>a stream can mix tables when escapes mark every switch; each byte then means what the last escape says, so a reader must track the table in force from the start of the stream.</b></p>
+  <p data-pid="683c41">A second way needs no escapes: add 128 to both bytes of every grid character. A byte below 128 is then a seven-bit character, and a byte of 128 or more is half of a grid character, so the top bit says which. あ becomes 164, 162. The Chinese table uses the same 94 by 94 grid and the same trick.</p>
+<div class="eqline c6" data-tex="36 + 128 = 164,\ \ 34 + 128 = 162"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp5.3.1</span><span class="ph understand">understand</span>How does an escape change what the following bytes mean, and how does setting the top bit of both bytes make escapes unnecessary?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp54">
+  <h2 class="sthead"><span class="stno">4comp54</span>One Table, Bytes That Say Where They Start</h2>
+  <p data-pid="8f487f">Claire keeps notes in English and Greek, with prices in euros, all in one file. One letter table now gives every character of every script one number, from 0 up to 1114111. Its first 128 numbers are the seven-bit table again. The file must still be bytes.</p>
+  <p data-pid="bb65e0">From here on, a <i>lead byte</i> starts a character and a <i>follow byte</i> continues one. A number below 128 is one byte, starting with 0. Any other number gets a lead byte that starts with as many 1s as the character has bytes, then a 0, and follow bytes that each start with 10 and carry six bits.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>bytes</th><th>numbers below</th><th>pattern</th></tr>
+    <tr><th>1</th><td>128</td><td>0xxxxxxx</td></tr>
+    <tr><th>2</th><td>2048</td><td>110xxxxx 10xxxxxx</td></tr>
+    <tr><th>3</th><td>65536</td><td>1110xxxx 10xxxxxx 10xxxxxx</td></tr>
+    <tr><th>4</th><td>1114112</td><td>11110xxx and three follow bytes</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: the euro sign, number 8364">
+8364 = 0010\,000010\,101100_2 @@ sixteen bits, cut 4, 6, 6
+1110\,0010 \ \ 10\,000010 \ \ 10\,101100 @@ lead byte, two follow bytes
+\htmlClass{new}{226,\ 130,\ 172} @@ the three bytes
+  </pre>
+  <p data-pid="fd2287">Lead-byte technique: <b>write each number in bytes so that a lead byte says how many bytes the character has and every follow byte is marked as one; then no character’s bytes begin inside another’s, and a reader dropped anywhere in the stream finds the next character by skipping follow bytes.</b> Seven-bit text comes out unchanged.</p>
+  <p data-pid="76e45a">Tables that write each number in two-byte pieces must also say which byte of a piece comes first, and they put a mark, number 65279, at the start of a file so the reader can tell. Here every byte has its place in the order, so the question never comes up.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp5.4.1</span><span class="ph understand">understand</span>How does a lead byte say how long its character is, and why can a reader that starts in the middle of a stream find where the next character begins?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp55">
+  <h2 class="sthead"><span class="stno">4comp55</span>Bytes Through a Channel That Takes Only Letters</h2>
+  <p data-pid="250085">Terry mails a photo, but the mail link carries only letters, digits and a few signs. The photo is bytes of every value. So the bytes are lined up as bits and cut into pieces of six, and each piece, a number below 64, is sent as one of 64 safe signs: A to Z for 0 to 25, a to z for 26 to 51, 0 to 9 for 52 to 61, then + and /.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the three bytes of “Man”">
+77,\ 97,\ 110 @@ M, a, n
+01001101\ 01100001\ 01101110 @@ in twos (4i14)
+010011\ 010110\ 000101\ 101110 @@ cut in sixes
+\htmlClass{new}{19,\ 22,\ 5,\ 46 \to \text{T W F u}} @@ the four signs
+  </pre>
+  <p data-pid="b75448">Regroup technique: <b>to carry bits through a channel whose pieces have another width, line the bits up and cut them at the channel’s width; a run whose length in bits is a multiple of both widths comes out even.</b> Three bytes make four signs because 3 · 8 = 4 · 6, so the mail grows by a third.</p>
+  <p data-pid="c83c90">Text messages on phones do the reverse. Their letters are seven bits each, so eight letters pack into seven bytes, since 8 · 7 = 7 · 8. A message of 140 bytes holds 160 letters.</p>
+  <p data-pid="05b75f">Web addresses use an escape instead. A byte not allowed in an address is written as % and its value in base sixteen: 4i14’s place value with sixteen, with a to f as the digits ten to fifteen. A space, 32, is %20. The é of footing 4 is two bytes, 195 and 169, so it is written %C3%A9.</p>
+<div class="eqline c6" data-tex="195 = 12 \cdot 16 + 3,\ \ 169 = 10 \cdot 16 + 9"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp5.5.1</span><span class="ph understand">understand</span>Why does a regrouping of bits come out even, and what does the percent sign tell a reader of a web address?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp56">
+  <h2 class="sthead"><span class="stno">4comp56</span>Mending Garbled Text</h2>
+  <p data-pid="02d551">Mike’s café puts its menu on a web page, and the heading shows “cafÃ©”. The page was written in the byte scheme of footing 4, and the browser read it with the accented Latin top-half table.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how “café” went wrong">
+\text{é} = 233 \to 195,\ 169 @@ two bytes, by footing 4
+195 \to \text{Ã},\ \ 169 \to \text{©} @@ read one byte at a time
+\htmlClass{new}{\text{café} \to \text{cafÃ©}} @@ one character became two
+  </pre>
+  <p data-pid="5594e0">Undo technique: <b>to mend garbled text, turn each garbled character back into its byte with the table that misread it, then read the bytes with the right table; when the tables are not known, try likely pairs until the mended text reads.</b> Deleting the Ã by hand does not work: it is half of the é.</p>
+  <p data-pid="f61608">Bytes can also be tested before they are read. In the byte scheme of footing 4, a byte of 192 or more must be followed by follow bytes, from 128 to 191. Text in a top-half table breaks that rule almost at once: there é is the single byte 233, and a space comes next. So a reader tries the rule first; if it fails, the text is in some top-half table, and how often each top-half byte turns up points to the language and so to the table.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp5.6.1</span><span class="ph understand">understand</span>How is garbled text mended by running the wrong reading backwards, and how can the byte rule of the one-table scheme tell which kind of table a text was written in?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp57">
+  <h2 class="sthead"><span class="stno">4comp57</span>Comparing and Sorting Words</h2>
+  <p data-pid="0621a7">Evita’s address book cannot find a name she can see on the screen. The é in it was stored as one character, 233, and she searched with e, 101, followed by a separate accent character, 769, which the screen draws on top of the letter before it. The two look the same and are different numbers.</p>
+  <p data-pid="1b7300">From here on, a <i>normal form</i> of a string is the string with every letter and accent written one agreed way, for instance always as one character where the table has one. Same-form technique: <b>bring two strings to one normal form before comparing them; two strings that look the same then have the same numbers.</b></p>
+  <p data-pid="de4bdf">Sorting by numbers fails too: every capital comes before every small letter, and ô comes after z. A key in levels puts the words in the order readers expect.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>word</th><th>letters</th><th>accents</th><th>case</th></tr>
+    <tr><th>role</th><td>role</td><td>none</td><td>small</td></tr>
+    <tr><th>Role</th><td>role</td><td>none</td><td>capital first</td></tr>
+    <tr><th>rôle</th><td>role</td><td>ô</td><td>small</td></tr>
+    <tr><th>roles</th><td>roles</td><td>none</td><td>small</td></tr>
+  </table></div>
+  <p data-pid="daf903">Levels technique: <b>to sort text as readers expect, give each string a key in levels: its letters with accents and case ignored, then its accents, then its case; compare two keys level by level, going to the next level only on a tie.</b> The plain letters put roles last, the accents put rôle after role and Role, and case puts role before Role.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two orders">
+\text{by numbers: Role, role, roles, rôle} @@ capitals first, ô after z
+\htmlClass{new}{\text{by levels: role, Role, rôle, roles}} @@ letters, then accents, then case
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp5.7.1</span><span class="ph understand">understand</span>Why must two strings be brought to one normal form before they are compared, and how does a key in levels decide the order of two words?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp58">
+  <h2 class="sthead"><span class="stno">4comp58</span>Lines That Run Both Ways</h2>
+  <p data-pid="9783bc">Jean writes an English sentence that quotes a shop sign in Hebrew, with a number in it. Hebrew is read right to left. The file keeps every character in the order it is read, so the screen has to work out where each one goes. Here, as in the standard’s own examples, capitals stand for Hebrew letters.</p>
+  <p data-pid="08cd64">From here on, a character’s <i>level</i> is a number given to it before layout: 0 for left-to-right text in a left-to-right line, 1 for right-to-left letters, and 2 for digits inside right-to-left text. A space between two right-to-left pieces takes level 1; a space between pieces of different directions takes the line’s level, 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: “she wrote ABC 12 DEF.”">
+\text{she wrote: } 0,\ \text{ABC: } 1 @@ the levels
+\text{12: } 2,\ \text{DEF: } 1,\ \text{full stop: } 0 @@ 
+\text{level 2 runs reversed: } 21 @@ the digits
+\text{level 1 and up reversed: FED 12 CBA} @@ the Hebrew
+\htmlClass{new}{\text{she wrote FED 12 CBA.}} @@ what the screen shows
+  </pre>
+  <p data-pid="eed6e7">Reversal technique: <b>give each character a level, then, from the highest level down to 1, reverse every unbroken run of characters at that level or above.</b> The digits are reversed twice and read left to right; the Hebrew is reversed once and reads from the right, ABC first.</p>
+  <p data-pid="080207">A quote inside a quote of the other direction takes a deeper level, and the same rule lays it out. The full rule adds many cases for brackets, signs and quotes; the cellar names it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp5.8.1</span><span class="ph understand">understand</span>Why are digits inside right-to-left text given a higher level than the letters around them, and in what order are the runs reversed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp59">
+  <h2 class="sthead"><span class="stno">4comp59</span>A Name Written in Plain Letters</h2>
+  <p data-pid="9917b7">Randy’s friend names a bookshop site bücher, German for books. The system of web names takes only a to z, digits and the hyphen, so the name goes out as xn--bcher-kva. The xn-- says “coded name”; the rest is the coding.</p>
+  <p data-pid="31cd6a">First come the plain letters, bcher, then a hyphen. Then one count says where the ü goes. A reader counts through every code from 128 upward and, for each code, every place it could go in the word as it stands: with five letters there are six places. ü is 252, which is 124 codes past 128, and it goes at place 1, counting from 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one count for the ü">
+252 = 128 + 124 @@ codes passed
+124 \cdot 6 + 1 = 745 @@ six places a code, then place 1
+\htmlClass{new}{745 = 6 \cdot 124 + 1} @@ division with remainder gives both back (4j7)
+  </pre>
+  <p data-pid="f79600">The count is written in base 36, with a to z for 0 to 25 and 0 to 9 for 26 to 35, and no length is given. Each digit has a threshold: a digit below its threshold is the last one. Each place is worth the place before it times 36 less that place’s threshold.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reading “kva”">
+\text{k, v, a} \to 10,\ 21,\ 0 @@ the digits
+\text{thresholds } 1,\ 1,\ 26 @@ 0 is below 26: the end
+\text{places worth } 1,\ 35,\ 35 \cdot 35 @@ 36 less each threshold
+\htmlClass{new}{10 + 21 \cdot 35 + 0 = 745} @@ the count
+  </pre>
+  <p data-pid="c7fdff">Insertion technique: <b>to write a name in plain letters, list its plain letters first, then code each other letter as one count of the codes and places passed over to reach it, written in a numeral whose digits show where it ends.</b> The full rule chooses new thresholds after each insertion, by a further division; the page takes the first ones as given.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp5.9.1</span><span class="ph understand">understand</span>How does one count give back both a letter’s code and its place in the name, and how does a reader know where each count’s numeral ends?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp510">
+  <h2 class="sthead"><span class="stno">4comp510</span>Moves to Watch Out For</h2>
+  <p data-pid="b49b78">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{delete is } \text{?} \text{ with the 64s bit cleared}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; caret notation flips that bit; ? has it clear, so delete sets it: 127 (4comp51)
+\text{sort the top half by code}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the trick table keeps the Latin order, not the alphabet’s (4comp52)
+\text{read an escape stream from the middle}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; each byte means what the last escape said; track it from the start (4comp53)
+\text{the euro sign in two bytes}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two bytes carry eleven bits and 8364 needs fourteen; it takes three (4comp54)
+\text{the regrouped mail is smaller}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; four signs carry three bytes, so it grows by a third (4comp55)
+\text{mend Ã© by deleting Ã}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the two are one character’s two bytes; turn them back into bytes and reread (4comp56)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp5.10.1</span><span class="ph understand">understand</span>Which move above reads a stream of escapes from the middle, and what must a reader keep track of instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·comp5.11.1</span><span class="tagq">do</span>Choose a short word with one accented letter. Write it in the lead-byte scheme, byte by byte in twos, then garble it by reading the bytes with an accented top-half table, and mend it again.</div>
+  <div class="chq"><span class="chid">4·comp5.11.2</span><span class="tagq">make</span>Make up a top-half table for an alphabet of your own, laid out so that losing the top bit leaves text readable, and say what order it gives a list sorted by code.</div>
+  <div class="chq"><span class="chid">4·comp5.11.3</span><span class="tagq">converse</span>In the lead-byte scheme no character’s bytes begin inside another’s, and a reader dropped mid-stream can find the next start. Decide whether every set of byte patterns with the first property has the second, and give an example or a reason.</div>
+  <div class="chq"><span class="chid">4·comp5.11.4</span><span class="tagq">edge</span>Say what the level-reversal rule does to a line with no right-to-left letters at all, and to a line that is all right-to-left letters with digits inside.</div>
+  <div class="chq"><span class="chid">4·comp5.11.5</span><span class="tagq">open</span>Garbled text can sometimes be mended in more than one way that reads. Say how a program could choose among the mendings, and why no rule can be sure of the right one.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04comp4.html">← 4·comp4 · what can a grid of simple rules grow?</a><a href="r04comp6.html">4·comp6 · can bars and pulses spell a number? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a80569">A letter table is a <b>character encoding</b> or <b>character set</b>; the seven-bit table is <b>ASCII</b>. Control codes are <b>control characters</b>, written in <b>caret notation</b>; code 0 is <b>NUL</b>, code 27 is <b>escape</b> (ESC), 127 is <b>delete</b> (DEL). A keyboard laid out with the table is a <b>bit-paired keyboard</b>, and the place that keeps nothing is the <b>null device</b>. Top-half tables are <b>eight-bit code pages</b> or “extended ASCII”: <b>ISO/IEC 8859</b> (part 1, Latin-1, holds é at 233), <b>code page 437</b> with its <b>box-drawing characters</b>, <b>Mac OS Roman</b>, and <b>KOI8-R</b>, the table with the trick; older tables such as <b>Fieldata</b> and <b>EBCDIC</b> laid out the codes differently again. Escapes come from <b>ISO/IEC 2022</b>, and ESC $ B with ESC ( B is <b>ISO-2022-JP</b>; the grid is <b>JIS X 0208</b>, whose rows and cells are <b>ku</b> and <b>ten</b>, and the Chinese grid is <b>GB 2312</b>; adding 128 to both bytes is <b>Extended Unix Code</b> (EUC). The one table is <b>Unicode</b>, its numbers are <b>code points</b>, and the lead-byte scheme is <b>UTF-8</b>, a <b>self-synchronizing</b> <b>prefix code</b>; two-byte pieces are <b>UTF-16</b>, and the mark 65279 is the <b>byte order mark</b>, the question it settles being <b>endianness</b>. Six-bit regrouping is <b>Base64</b>, the phone letters are the <b>GSM 03.38</b> seven-bit alphabet, and %20 is <b>percent-encoding</b>. Garbled text is <b>mojibake</b>, and testing bytes is <b>charset detection</b>. The same-form technique is <b>Unicode equivalence</b> with its <b>normalization forms</b> (NFC composes, NFD decomposes; 769 is a <b>combining character</b>), and the key in levels is the <b>Unicode collation algorithm</b>, also <b>ISO/IEC 14651</b>, with <b>primary</b>, <b>secondary</b> and <b>tertiary</b> weights. Levels and reversal are the <b>Unicode bidirectional algorithm</b> and its <b>embedding levels</b>. The plain-letter name is <b>Punycode</b>, an instance of <b>Bootstring</b>, used for <b>internationalized domain names</b>; xn-- is the <b>ACE prefix</b>, and choosing new thresholds is <b>bias adaptation</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f10251">ASCII was published by the American Standards Association in 1963, with Bob Bemer among its designers, and small letters were added in 1967. KOI-8 was a Soviet standard of 1974, and Andrey Chernov registered KOI8-R in 1993. IBM’s code page 437 came with the first IBM PC in 1981, and ISO 8859-1 was published in 1987. ISO 2022 goes back to 1971, the Japanese grid to JIS C 6226 of 1978, and GB 2312 to 1980. Joe Becker named Unicode in a 1988 draft, and version 1.0 appeared in 1991. Ken Thompson and Rob Pike designed UTF-8 in September 1992. Base64 was set down for secure mail in 1987 and for MIME in 1992; Friedhelm Hillebrand chose 160 letters for a text message in 1985. Tim Berners-Lee set out percent-encoding for web addresses in 1994. Mark Davis led the work on Unicode collation and the bidirectional algorithm in the 1990s, and Adam Costello published Punycode in 2003.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

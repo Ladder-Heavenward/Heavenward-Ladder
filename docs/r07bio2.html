@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7·bio2 · How Sure Is a DNA Match?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r07g.html">← 7g yes or no is data</a><a href="r07bio3.html">next: 7·bio3 how different are two woods? →</a></p>
+  <div class="tags"><span class="tag bio">7·bio2 · biology</span></div>
+  <h1>How Sure Is a DNA Match?</h1>
+  <p data-pid="2f6be5">How sure is a DNA match? A stain left at a scene and a sample from a suspect show the same pair of copies at every place a laboratory reads. That sounds like proof, and it is not, quite: some strangers would match too. This page finds the chance that a stranger matches at one place and then at many, reads a match as a weight in 7·stat4’s sense, and turns the same reasoning on fatherhood. It then places two relatives on a ladder of halves by how much DNA they share, names germ strains by lists of numbers and measures how far two lists lie apart, and asks of every score built from counted points the one question that makes it mean something: how often do two different sources reach it?</p>
+  <p class="gesture" data-pid="e289e0">At each place read, a person carries two copies, one from each parent. Ask how often a stranger would carry the same pair, using the share of each copy in the population. Multiply over places that are handed down separately. Then compare two chances: of the evidence if the person is the source, and of the evidence if someone else is.</p>
+</header>
+
+<section class="class step" data-step="7bio21">
+  <h2 class="sthead"><span class="stno">7bio21</span>Two Copies at Each Place</h2>
+  <p data-pid="1a1dd5">A stain on a stolen bike’s saddle is read at one place on one chromosome, where a short stretch of letters repeats a varying number of times. The stain carries one copy with 12 repeats and one with 15. In the town, 1 in 10 copies at that place have 12 repeats and 1 in 5 have 15.</p>
+  <p data-pid="e4c90b">From here on, a person’s <i>pair</i> at a place is the two copies there, one from each parent, named by their repeat counts. A stranger’s pair is two copies picked separately from the town’s copies, as 7·stat4 picked two copies of a gene, so the chances multiply (5stat4). The 12 can come from either parent, so there are two ways.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a stranger with the pair 12 and 15">
+\tfrac{1}{10} \times \tfrac{1}{5} = \tfrac{1}{50} @@ 12 from the mother, 15 from the father
+\tfrac{1}{5} \times \tfrac{1}{10} = \tfrac{1}{50} @@ the other way round
+\htmlClass{new}{\tfrac{1}{50} + \tfrac{1}{50} = \tfrac{1}{25}} @@ separate cases add (4k5)
+  </pre>
+  <p data-pid="826fcb">Pair technique: <b>the chance that a stranger carries a stated pair at one place is the share of the first copy times the share of the second, doubled when the two copies differ.</b> A pair of two equal copies has only one way: if 1 in 4 copies have 14 repeats, the pair 14 and 14 has chance a quarter of a quarter, 1 in 16.</p>
+<div class="eqline c6" data-tex="\text{same: } p \times p, \quad \text{different: } 2 \times p \times q"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·bio2.1.1</span><span class="ph understand">understand</span>Why is the chance of a pair of two different copies doubled, and why is a pair of two equal copies not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7bio22">
+  <h2 class="sthead"><span class="stno">7bio22</span>Places Handed Down Separately Multiply</h2>
+  <p data-pid="b99736">The laboratory reads the stain at five places, each on a different chromosome. The suspect, Mike, matches at all five. The town’s shares give each pair its chance by footing 1.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>place</th><th>pair</th><th>chance for a stranger</th></tr>
+    <tr><th>first</th><td>12 and 15</td><td>1 in 25</td></tr>
+    <tr><th>second</th><td>14 and 14</td><td>1 in 16</td></tr>
+    <tr><th>third</th><td>9 and 11</td><td>1 in 20</td></tr>
+    <tr><th>fourth</th><td>7 and 8</td><td>1 in 10</td></tr>
+    <tr><th>fifth</th><td>20 and 22</td><td>1 in 8</td></tr>
+  </table></div>
+  <p data-pid="1f9ff8">From here on, a profile’s <i>stranger chance</i> is the chance that one unrelated person picked at random matches it at every place read. Copies on different chromosomes are handed down separately, so the five places are five stages, and 4k6’s stages multiply.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five places together">
+25 \times 16 \times 20 \times 10 \times 8 @@ 
+= 400 \times 200 \times 8 = 640\,000 @@ 
+\htmlClass{new}{\text{stranger chance: } 1 \text{ in } 640\,000} @@ 
+  </pre>
+  <p data-pid="be8932">Stranger-chance technique: <b>for places handed down separately, the stranger chance of a profile is the product of the pair chances; for places close together on one chromosome, or for a relative of the person, the product does not hold.</b> A brother shares both copies at a place with chance a quarter, by 5bio4’s grid, so his chance of matching all five places is at least a quarter to the fifth, 1 in 1,024, far more than a stranger’s. Real profiles read many more places than five.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·bio2.2.1</span><span class="ph understand">understand</span>When may the chances at several places be multiplied, and why does a brother match far more often than a stranger?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7bio23">
+  <h2 class="sthead"><span class="stno">7bio23</span>What a Match Says, and What It Does Not</h2>
+  <p data-pid="dfc66a">Mike matches, with stranger chance 1 in 640,000. It is tempting to say the odds are 640,000 to 1 that the stain is his. Suppose nothing else points to him, and any of the 2,000,000 people in the region could have left it.</p>
+  <p data-pid="f57260">If Mike left the stain, it matches him for sure. If someone else did, it matches him with the stranger chance. By 7·stat41 the match is a result with a weight, and its weight is the first chance over the second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a match read as a weight">
+\text{weight: } 1 \div \tfrac{1}{640\,000} = 640\,000 @@ sure, over the stranger chance
+\text{before: } 1 : 1\,999\,999 @@ one of the region
+\htmlClass{new}{\text{after: about } 1 : 3} @@ about three strangers match too
+  </pre>
+  <p data-pid="9157e4">Source technique: <b>a match’s weight is one over the stranger chance, and the odds that the person is the source are the odds from the other evidence times that weight; the stranger chance is the share of strangers who would match, not the chance that the person is not the source.</b> The same count warns about searching a store of profiles: run this stain against 500,000 stored strangers and about one of them may match by chance alone.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·bio2.3.1</span><span class="ph understand">understand</span>What is the weight of a match, and why is the stranger chance not the chance that the matching person is innocent?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7bio24">
+  <h2 class="sthead"><span class="stno">7bio24</span>Is He the Father?</h2>
+  <p data-pid="5f345c">Evita’s baby has the pair 14 and 17 at one place; Evita has 12 and 14. The baby’s 17 cannot have come from her, so it came from the father. Randy, who may be the father, has 16 and 17. In the town, 1 in 20 copies at that place have 17 repeats.</p>
+  <p data-pid="d49798">If Randy is the father, he hands the baby his 17 with chance a half, since he hands one of his two copies, either equally likely (5bio2). If some other man is, he hands a 17 with chance the share of 17 among copies.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one place, two chances">
+\text{Randy is the father: } \tfrac{1}{2} @@ one copy of two is 17
+\text{a man from the town: } \tfrac{1}{20} @@ the share of 17
+\htmlClass{new}{\tfrac{1}{2} \div \tfrac{1}{20} = 10} @@ the father index here
+  </pre>
+  <p data-pid="a4dfdc">From here on, the <i>father index</i> at a place is that ratio. Over four places handed down separately, say with indices 10, 4, 8 and 2.5, the indices multiply to 800. Starting from even odds, 1 : 1, the odds that Randy is the father become 800 : 1.</p>
+  <p data-pid="e089c0">Father technique: <b>at each place, the father index is the chance that the man would hand the child its father’s copy over the chance that a man from the population would; over places handed down separately the indices multiply, and the product is a weight on the odds.</b> A man with two copies of the father’s copy hands it for sure, and his index is one over its share. A man who lacks it at a place scores 0 there, unless the repeat count changed on the way down, which happens rarely; a lack at two or more places rules him out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·bio2.4.1</span><span class="ph understand">understand</span>How is a father index found at one place, and what happens to the combined index when the man lacks the father’s copy?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7bio25">
+  <h2 class="sthead"><span class="stno">7bio25</span>A Ladder of Halves for Relatives</h2>
+  <p data-pid="9f6e15">Sarah sends a sample to a family-history service and is told she shares a long total of DNA with a stranger named in its records. The service measures shared DNA in units of chromosome length. From here on, a <i>map unit</i> is a length of chromosome that is cut, in one handing from parent to child, about once in a hundred handings. A person’s whole set of copies from one parent is about 7,000 map units long.</p>
+  <p data-pid="4e9df1">A parent hands a child half of each of her stretches, so each handing halves the share expected to come through. Count the handings along each road from one relative up to a shared ancestor and down to the other, take a half that many times, and add the roads.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>relative</th><th>handings, roads</th><th>expected share</th><th>expected map units</th></tr>
+    <tr><th>parent</th><td>1, one</td><td>1/2</td><td>3,500</td></tr>
+    <tr><th>grandparent, uncle, half-sister</th><td>2 or 3, one or two</td><td>1/4</td><td>1,750</td></tr>
+    <tr><th>first cousin</th><td>4, two</td><td>1/8</td><td>about 875</td></tr>
+    <tr><th>second cousin</th><td>6, two</td><td>1/32</td><td>about 220</td></tr>
+  </table></div>
+  <p data-pid="903988">Shared-length technique: <b>the expected shared length of two relatives is the whole length times a half for every handing along a road, summed over the roads; a measured total is placed on that ladder of halves.</b> An uncle is three handings by two roads, an eighth twice, a quarter: the same as a grandparent, so shared length alone cannot tell them apart. Real totals scatter round each rung and the scatters overlap; how wide each scatter is waits for rung 30.</p>
+<div class="eqline c6" data-tex="\text{cousin: } 2 \times \left(\tfrac12\right)^4 = \tfrac18"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·bio2.5.1</span><span class="ph understand">understand</span>How is the expected shared length of two relatives found from a family tree, and why can two different relationships give the same expected length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7bio26">
+  <h2 class="sthead"><span class="stno">7bio26</span>A Germ Named by a List of Numbers</h2>
+  <p data-pid="5bafa9">Several people at a wedding fall ill with the same food germ, and so does Jean, who was not there. Was it one strain? Laboratories read seven set genes of each sample. Each gene comes in many slightly different versions, and a shared catalogue gives each version a number, in the order it was first seen.</p>
+  <p data-pid="1c1f3e">From here on, a sample’s <i>number list</i> is its seven version numbers in a fixed order, a list in 4i4’s sense, and its <i>strain number</i> is the catalogue’s number for that whole list. Two samples have the same strain number exactly when their lists are equal place by place (2i5).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>sample</th><th>the seven version numbers</th><th>strain</th></tr>
+    <tr><th>wedding guest</th><td>2, 1, 1, 3, 1, 1, 4</td><td>strain 21</td></tr>
+    <tr><th>second guest</th><td>2, 1, 1, 3, 1, 1, 4</td><td>strain 21</td></tr>
+    <tr><th>Jean</th><td>2, 1, 1, 3, 5, 1, 4</td><td>strain 48</td></tr>
+    <tr><th>far town</th><td>7, 6, 9, 3, 2, 8, 1</td><td>strain 90</td></tr>
+  </table></div>
+  <p data-pid="b15dd7">Number-list technique: <b>name a strain by the list of version numbers at a fixed set of genes; equal lists are one strain, and strains whose lists differ at only one gene are put in one group, since one change can turn either into the other.</b> Jean’s strain differs from the guests’ at one gene, so it joins their group: a close relative of the wedding strain, not the same one. Chaining one-gene neighbours into a family drawing, 2i18’s reached in one or more steps, is done fully at rung 42.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·bio2.6.1</span><span class="ph understand">understand</span>How is a strain named by a list of numbers, and when are two different strains put in one group?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7bio27">
+  <h2 class="sthead"><span class="stno">7bio27</span>Counting Repeats, and How Far Apart Two Lists Are</h2>
+  <p data-pid="cd5f63">A faster check reads, at five places in a germ’s DNA, how many times a short stretch repeats. Claire’s sample from a sick calf reads 3, 5, 2, 7, 4. The farm’s water reads 3, 5, 2, 7, 4; a neighbour’s feed reads 3, 6, 2, 9, 4.</p>
+  <p data-pid="b25348">From here on, the <i>gap count</i> of two such lists is the number of places where they differ. Calf and water have gap count 0; calf and feed have 2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: place by place">
+(3, 5, 2, 7, 4) \text{ and } (3, 5, 2, 7, 4) @@ gap count 0
+\htmlClass{new}{(3, 5, 2, 7, 4) \text{ and } (3, 6, 2, 9, 4)} @@ gap count 2
+  </pre>
+  <p data-pid="f09ff5">Gap-count technique: <b>compare two lists of counts place by place, and measure how far apart they are by the number of places that differ; small gap counts point to a shared source, and a gap count is only as telling as the number of places read.</b> The same idea names an animal or plant from a short standard stretch of its DNA: read the letters, compare them with a library of named kinds, and take the kind whose stretch differs in the fewest letters. Two kinds that differ in only a few letters in a hundred may be too close to tell apart this way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·bio2.7.1</span><span class="ph understand">understand</span>How is the distance between two lists of repeat counts measured, and what limits how much a small distance tells?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7bio28">
+  <h2 class="sthead"><span class="stno">7bio28</span>A Score Means Nothing Without the Strangers</h2>
+  <p data-pid="ddb9d4">A fingerprint lifted from a window is compared with Terry’s. An examiner marks places where a ridge ends or splits in two, and finds 12 such points that agree in kind and place. Is 12 enough?</p>
+  <p data-pid="93f600">Twelve agreeing points means something only once you know how often prints from two different fingers reach 12. From here on, a score’s <i>stranger rate</i> is the share of comparisons between different sources that reach it. The score’s weight is its rate between same sources over its stranger rate, exactly as for a test in 7·stat41.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one score, two rates">
+\text{same finger: } 9 \text{ in } 10 \text{ reach } 12 @@ round numbers for the page
+\text{different fingers: } 1 \text{ in } 100\,000 @@ the stranger rate
+\htmlClass{new}{\text{weight: } 90\,000} @@ 
+  </pre>
+  <p data-pid="7617cd">Score technique: <b>a match score built from counted agreeing features has a weight only when its stranger rate has been measured; a fixed count of points, chosen without that rate, is a guess.</b> Searching a store of millions of prints makes it likely that some stranger’s print scores high, so a high score found by a search weighs less than the same score found by checking one suspect. Vein patterns and other counted features face the same question.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·bio2.8.1</span><span class="ph understand">understand</span>Why does a match score built from counted features need the rate at which different sources reach it, and why does a search of a large store weaken a high score?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7bio29">
+  <h2 class="sthead"><span class="stno">7bio29</span>Moves to Watch Out For</h2>
+  <p data-pid="7d7f67">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{pair } 12, 15\text{: chance } \tfrac{1}{10} \times \tfrac{1}{5}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; either parent may give the 12, so the product is doubled (7bio21)
+\text{multiply for two places side by side}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; places close together are handed down together; only separate places multiply (7bio22)
+\text{1 in a million, so a million to one}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the stranger chance is not the chance he is not the source; multiply the other odds by the weight (7bio23)
+\text{he lacks the copy at one place: not him}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; one lack can be a rare change in repeat count; two or more rule him out (7bio24)
+\text{a quarter shared, so a grandparent}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; an uncle and a half-sister share a quarter too (7bio25)
+\text{twelve points agree, so one finger}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; first measure how often different fingers reach twelve (7bio28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·bio2.9.1</span><span class="ph understand">understand</span>Which move above reads the stranger chance as the chance that the matching person is not the source, and what should be done with it instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">7·bio2.10.1</span><span class="tagq">do</span>Choose shares for the copies at three places, a profile, and a starting odds from other evidence. Work out the stranger chance, the match’s weight and the odds after, and say how many people in a region of your choosing would be expected to match.</div>
+  <div class="chq"><span class="chid">7·bio2.10.2</span><span class="tagq">make</span>Make up a mother, a child and a man at four places such that the man lacks the father’s copy at exactly one place, and say what a careful reading concludes.</div>
+  <div class="chq"><span class="chid">7·bio2.10.3</span><span class="tagq">converse</span>A man with a high combined father index is very likely the father. Decide whether a man who is the father must have a high combined index, and say what kind of population or profile would give a true father a low one.</div>
+  <div class="chq"><span class="chid">7·bio2.10.4</span><span class="tagq">edge</span>Say what the father index becomes when the father’s copy is carried by nearly everyone in the population, and what it becomes when the child’s two copies are both also carried by the mother.</div>
+  <div class="chq"><span class="chid">7·bio2.10.5</span><span class="tagq">open</span>For many kinds of counted-feature evidence, the stranger rate has never been measured well. Say what a study would have to do to measure it, and why measuring it is harder than it sounds.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r07g.html">← 7g · yes or no is data</a><a href="r07bio3.html">7·bio3 · how different are two woods? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="13aab3">A place read is a <b>locus</b>, a version of it an <b>allele</b>, and repeats counted at a place are <b>short tandem repeats</b> (STRs) or, for longer units, <b>variable number tandem repeats</b> (VNTRs). The pair chances 2pq and p² are <b>Hardy and Weinberg</b> proportions; the stranger chance is the <b>random match probability</b>, and a match’s weight is its <b>likelihood ratio</b>. Reading the stranger chance as the chance of innocence is the <b>prosecutor’s fallacy</b>, and a match found by searching a store is a <b>database trawl</b> or <b>cold hit</b>. The father index is the <b>paternity index</b>, its product the <b>combined paternity index</b>, and the odds after from even odds the <b>probability of paternity</b>. A map unit is a <b>centimorgan</b>, and the family-history comparison is a <b>genealogical DNA test</b> reading <b>identity by descent</b>. The number list is <b>multilocus sequence typing</b> (MLST), a strain number a <b>sequence type</b>, and a one-gene neighbour a <b>single-locus variant</b> within a <b>clonal complex</b>. Repeat counts at several places are <b>multiple loci VNTR analysis</b> (MLVA), and the gap count is a <b>Hamming distance</b>; naming a kind from a standard stretch is <b>DNA barcoding</b>, and naming bacteria by the pattern of their ribosome genes is <b>ribotyping</b>. The fingerprint points are <b>minutiae</b>, read by <b>automated fingerprint identification</b>, and the stranger rate is the <b>false match rate</b>; <b>vein matching</b> is scored the same way. The same scoring question arises in forensic firearm examination and the abandoned comparative bullet-lead analysis, left off this page, and the Stenger test, a hearing check, is left off as a different matter.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1e698e">Alec Jeffreys found DNA fingerprinting at Leicester in 1984. G. H. Hardy and Wilhelm Weinberg found the pair proportions independently in 1908. Thomas Hunt Morgan’s group measured chromosome length by how often genes are parted, and the unit is named for him. Martin Maiden and colleagues introduced multilocus sequence typing in 1998, and Paul Hebert and colleagues proposed DNA barcoding in 2003. William Thompson and Edward Schumann named the prosecutor’s fallacy in 1987. Edward Henry’s classification of fingerprints was adopted in 1901, and a 2004 case in which a print from Madrid was wrongly matched to an American lawyer led to reviews of point-count reasoning.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

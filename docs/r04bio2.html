@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·bio2 · How Does a Lab Tell One Germ From Another?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04math5.html">← 4·math5 how many moves does the tower need?</a><a href="r04bio3.html">next: 4·bio3 how do you read dna letters off a machine? →</a></p>
+  <div class="tags"><span class="tag bio">4·bio2 · biology</span></div>
+  <h1>How Does a Lab Tell One Germ From Another?</h1>
+  <p data-pid="27bd18">How does a lab tell one germ from another? A doctor sends a sample, and days later a report comes back with a name on it. In between, the lab asked the germ a run of questions, each answered by something it can see: a colour, a ring, a colony or none. This page does not teach the bench work, which belongs to trained hands in a proper lab. It teaches the reading: what a lone colony shows, how a stain or a plate answers yes or no, how a key with a three-way first question sorts cases, how a strip of yes-or-no results becomes a number in eights, and how a column of mud sorts its living things into layers. Each result is a set of the possible names cut down by one answer, and a name is earned only when the answers leave one.</p>
+  <p class="gesture" data-pid="05798d">List the possible names. Read each result as a question with a fixed set of answers, and keep the names that fit every answer so far. Ask, of each result, what it shows and what it leaves open. Where answers are yes or no, count the patterns by powers of two, and write a pattern as a number when there is a table to look it up in.</p>
+</header>
+
+<section class="class step" data-step="4bio21">
+  <h2 class="sthead"><span class="stno">4bio21</span>A Lone Colony, and How the Count Was Cut</h2>
+  <p data-pid="fea3e4">Joy works in a hospital lab and is handed a plate someone else has spread. The sample was spread over four zones, each zone starting from what was left at the end of the zone before. Zone one is a solid smear. Zone four has a few round dots, each standing alone. Each dot is a <i>colony</i>: a heap of cells grown where cells landed.</p>
+  <p data-pid="343778">Say the sample held about a million cells, and each zone carried on about the count of the zone before, divided by a hundred. Three cuts by a hundred take a million down to about one, because a million is a hundred to the power three.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a million cells, cut three times">
+10^6 = 100 \cdot 100 \cdot 100 @@ powers (4g4); powers add counts (4g12)
+10^6 \to 10^4 \to 10^2 @@ divided by 100 at each zone (4j7)
+\htmlClass{new}{10^2 \to 1} @@ zone four: cells one at a time
+  </pre>
+  <p data-pid="bb2201">Thinning technique: <b>if each stage carries on about the count before it divided by d, then after k stages a count of d to the power k is down to about one, so a few stages reach single cells even from a huge count.</b> Doubling the stages squares the cut, by 4g12.</p>
+  <p data-pid="085c92">What a lone colony shows: it most likely grew from one cell, so its cells are copies of one another, and a sample taken from it is one kind. What it does not show: two cells that landed together make one colony too, so a careful lab takes a lone colony and checks it again. The spreading itself is bench work and is not taught here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·bio2.1.1</span><span class="ph understand">understand</span>Why do a few stages of cutting a count reach single cells, and what does a lone colony show and leave open?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4bio22">
+  <h2 class="sthead"><span class="stno">4bio22</span>A Stain Is a Yes-or-No Question</h2>
+  <p data-pid="d511f0">Evita reads a slide report: “purple rods” for one sample, “pink rods” for another. The stain used gives every cell one of two colours. Cells whose wall kept the first dye look purple. Cells that did not keep it show the second dye, pink.</p>
+  <p data-pid="bd4071">So the stain asks each cell one question and shows both answers. The second dye matters: without it a cell that answered no would show no colour, and no colour cannot be told from no cell. A good test makes its no visible.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>result</th><th>answer</th><th>what it tells</th></tr>
+    <tr><th>purple</th><td>yes</td><td>a thick wall that holds the first dye</td></tr>
+    <tr><th>pink</th><td>no</td><td>a thin wall, seen by the second dye</td></tr>
+    <tr><th>no colour</th><td>none</td><td>no reading: look again</td></tr>
+  </table></div>
+  <p data-pid="766b02">Two-colour technique: <b>a stain that colours every cell one of two colours is a yes-or-no question about one property, with both answers seen; it splits the possible names into two separate piles, and it names nothing on its own.</b> The piles add to the whole list, by 4k5. Another stain asks another question, such as whether a waxy wall holds a red dye; each one splits again.</p>
+  <p data-pid="ad76b6">Which parts of a cell take which dye depends on electric charge, and that chemistry comes in later chemistry annexes. The order of steps a stain is made with is bench work and is left out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·bio2.2.1</span><span class="ph understand">understand</span>Why does a two-colour stain answer a yes-or-no question, and why must its second colour be there?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4bio23">
+  <h2 class="sthead"><span class="stno">4bio23</span>Plates That Hold Back, Plates That Split</h2>
+  <p data-pid="15aef0">Sarah’s report says a gut sample was put on a plate that holds back the kinds that stain purple, and that colours pink the colonies of kinds that use milk sugar. Four kinds are on her list. The plate gives two answers: did anything grow, and if so, what colour.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>kind</th><th>stains</th><th>uses milk sugar</th><th>on the plate</th></tr>
+    <tr><th>gut rod E</th><td>pink</td><td>yes</td><td>pink colonies</td></tr>
+    <tr><th>gut rod S</th><td>pink</td><td>no</td><td>pale colonies</td></tr>
+    <tr><th>water rod P</th><td>pink</td><td>no</td><td>pale colonies</td></tr>
+    <tr><th>skin ball A</th><td>purple</td><td>no</td><td>no growth</td></tr>
+  </table></div>
+  <p data-pid="70ef82">From here on, a <i>hold-back result</i> is one that removes names: whatever could not grow is gone. A <i>splitting result</i> is one that sorts the names that remain by a colour or a mark. Pale colonies leave gut rod S and water rod P; a second plate that blackens for one of them splits the pair.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pale colonies">
+\{E, S, P, A\} \to \{E, S, P\} @@ it grew: A is held back
+\{E, S, P\} \to \{S, P\} @@ pale: not a sugar user
+\htmlClass{new}{\{S, P\} \cap \text{second plate}} @@ common members (2g8)
+  </pre>
+  <p data-pid="9dfa62">Decision-table technique: <b>write each possible name’s expected answer to each result in a table; the names still possible are the common members of the rows that match every answer seen.</b> What a plate does not show: no growth means held back or absent, and a match means only “fits”, never “is”, until one name is left.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·bio2.3.1</span><span class="ph understand">understand</span>How does a table of expected answers turn hold-back and splitting results into a short list of names, and what does no growth leave open?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4bio24">
+  <h2 class="sthead"><span class="stno">4bio24</span>A Ring Round the Colony, and a Key That Branches Three Ways</h2>
+  <p data-pid="50fdc2">Claire reads a report on a germ that grows in chains, taken from a plate made with blood. The report gives the ring round each colony. A clear ring, a green ring, or no ring: the first question has three answers, not two.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>ring</th><th>first answer</th><th>next question</th><th>yes</th><th>no</th></tr>
+    <tr><th>clear</th><td>clearing</td><td>stopped by disc B?</td><td>the throat kind</td><td>ask: arrowhead?</td></tr>
+    <tr><th>clear, no B</th><td>arrowhead?</td><td>arrowhead shape?</td><td>the arrowhead kind</td><td>none of these</td></tr>
+    <tr><th>green</th><td>greening</td><td>stopped by disc O?</td><td>the lung kind</td><td>the mouth kinds</td></tr>
+    <tr><th>none</th><td>no ring</td><td>gut kind test?</td><td>the gut kinds</td><td>none of these</td></tr>
+  </table></div>
+  <p data-pid="8dd08b">Each later question is yes or no: does a small disc of one drug stop growth round it, or does a test give an arrowhead shape. A key that asks a three-way question first and then k yes-or-no questions on every branch ends in at most three times 2 to the power k names, by stages-multiply (4k6).</p>
+  <pre class="lines" data-k="ember" data-label="this page: leaves of a key">
+3 \cdot 2^k \text{ leaves at most} @@ stages multiply (4k6)
+k = 2:\ 3 \cdot 4 = 12 @@ here: seven leaves, two of them “none”
+  </pre>
+  <p data-pid="922fe7">Ring-key technique: <b>read the first answer from the ring, then follow one yes-or-no question at a time; a key with a three-way first question and k two-way questions after it can tell apart at most three times 2 to the power k names, and a name not in the key can only land on a wrong leaf, so the key needs a leaf for “none of these”.</b> How keys work in general is in 2·bio2; what is new here is the three-way first answer.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·bio2.4.1</span><span class="ph understand">understand</span>How many names can a key with a three-way first question and a fixed number of yes-or-no questions tell apart, and why does it need a leaf for none of these?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4bio25">
+  <h2 class="sthead"><span class="stno">4bio25</span>A Strip of Answers Read as a Number</h2>
+  <p data-pid="8e0945">Randy’s lab report shows a strip of twenty-one small tests, each read as yes or no by its colour. Rather than a list of twenty-one answers, the report gives a seven-digit number. The tests are taken in threes. In each three, a yes in the first place is worth 1, in the second 2, in the third 4, and the three worths add to one digit.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one strip, read in threes">
++\,-\,+ \to 1 + 4 = 5 @@ first three
++\,-\,- \to 1;\ \ -\,-\,+ \to 4 @@ second, third
+-\,+\,+ \to 6;\ \ +\,+\,+ \to 7 @@ fourth, fifth
+-\,-\,- \to 0;\ \ -\,+\,- \to 2 @@ sixth, seventh
+\htmlClass{new}{5146702} @@ the profile number
+  </pre>
+  <p data-pid="0b2c13">Each three is a numeral in twos written with its low place first, so by 4i14 its eight patterns give the eight digits 0 to 7, each once. Seven digits then name every strip exactly once: there are 2 to the power 21 strips, and 8 to the power 7 numbers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the count matches">
+2^{21} = 2^{3 \cdot 7} @@ counted functions (4k9)
+= (2^3)^7 = 8^7 @@ power of a power (4g13)
+\htmlClass{new}{= 2097152} @@ strips, and numbers, alike
+  </pre>
+  <p data-pid="62adaf">Profile-number technique: <b>group yes-or-no results in threes, weight each three 1, 2 and 4, and add; the digits make a number in eights that names the pattern exactly once, and a book matches numbers to names.</b> The book is a function from numbers to names, not a matching: many numbers give one name, and a number missing from the book means “no good match”, not a new germ.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·bio2.5.1</span><span class="ph understand">understand</span>Why do yes-or-no results read in threes with worths of one, two and four name each pattern exactly once, and what does a number missing from the book mean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4bio26">
+  <h2 class="sthead"><span class="stno">4bio26</span>Layers in a Column of Mud</h2>
+  <p data-pid="86f104">Terry’s class is shown a tall jar of pond mud and water that has stood by a window for weeks. Bands of colour have formed: green near the top, then purple, then a deeper green, then black at the bottom. The question is why in that order.</p>
+  <p data-pid="659fb7">Two things run in opposite directions down the jar. Light and air come in at the top and fade with depth. Sulphide, a smelly product of the black bottom kinds, is strongest at the bottom and fades upward. Each kind lives only where all its needs hold at once.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>band</th><th>needs light</th><th>stands air</th><th>needs sulphide</th></tr>
+    <tr><th>green, top</th><td>yes</td><td>yes</td><td>no</td></tr>
+    <tr><th>purple</th><td>yes</td><td>little</td><td>yes, a little</td></tr>
+    <tr><th>deep green</th><td>yes, less</td><td>no</td><td>yes, more</td></tr>
+    <tr><th>black, bottom</th><td>no</td><td>no</td><td>makes it</td></tr>
+  </table></div>
+  <p data-pid="092db5">Band technique: <b>when needs vary along a line in fixed directions, each kind sits in the stretch where every one of its needs holds, and the order of the stretches follows the order of the depths where each need starts or stops.</b> Order is settled for depths as for numbers (4h7), so the bands come out in one order.</p>
+  <p data-pid="b5331a">What the column shows: kinds sort by needs, and one kind’s product feeds another. What it does not show: the bands are groups, not single names, and the setting up of such a jar is left out here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·bio2.6.1</span><span class="ph understand">understand</span>How do needs that vary in opposite directions along a column decide the order of the bands of living things in it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4bio27">
+  <h2 class="sthead"><span class="stno">4bio27</span>Moves to Watch Out For</h2>
+  <p data-pid="889682">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one colony, so one cell, certainly}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two cells landing together also make one colony; it is likely, not certain (4bio21)
+\text{no colour, so the answer is no}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; no colour is no reading; the second dye is what makes no visible (4bio22)
+\text{no growth, so the kind is absent}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a hold-back result cannot tell held back from absent (4bio23)
+\text{every key question is yes or no}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the ring has three answers, so the first branch is three-way (4bio24)
++\,+\,- \to 4 + 2 = 6\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the first place is worth 1, the third 4: the digit is 3 (4bio25)
+\text{the number is not in the book: a new kind}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a missing number means no good match, not a discovery (4bio25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·bio2.7.1</span><span class="ph understand">understand</span>Which move above treats an absent result as a no, and what kind of result would let the reader tell the two apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·bio2.8.1</span><span class="tagq">do</span>Take any row of yes-or-no results whose length is a multiple of three, write its profile number, then read the number back into the row and check that you return to the start.</div>
+  <div class="chq"><span class="chid">4·bio2.8.2</span><span class="tagq">make</span>Make a decision table for a short list of possible names and a few tests, with expected answers you choose, so that every pattern of answers leaves at most one name. Say how few tests can do it, and why.</div>
+  <div class="chq"><span class="chid">4·bio2.8.3</span><span class="tagq">converse</span>A lone colony most likely came from one cell. Decide whether a colony known to come from one cell must stand alone, and give a reason either way.</div>
+  <div class="chq"><span class="chid">4·bio2.8.4</span><span class="tagq">edge</span>Say what a key with a three-way first question gives when one of its first answers is never seen, and when a sample holds two kinds at once.</div>
+  <div class="chq"><span class="chid">4·bio2.8.5</span><span class="tagq">open</span>Any reading can be wrong now and then. Say how a lab could choose which results to repeat so that one wrong answer is caught, and why no fixed choice catches every pair of wrong answers.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04math5.html">← 4·math5 · how many moves does the tower need?</a><a href="r04bio3.html">4·bio3 · how do you read dna letters off a machine? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="01956e">A plate is an <b>agar plate</b> in a <b>Petri dish</b>; spreading in zones until colonies stand alone is <b>streaking for single colonies</b> (the <b>streak plate</b>), and a colony from one cell is a <b>pure culture</b>. The two-colour stain is the <b>Gram stain</b>: purple is <b>Gram-positive</b>, pink <b>Gram-negative</b>, and the second dye is the <b>counterstain</b>. The waxy-wall stain is the <b>Ziehl-Neelsen stain</b>, which marks <b>acid-fast</b> cells. A hold-back plate is <b>selective</b>, a splitting plate <b>differential</b>; the plate on this page is <b>MacConkey agar</b>, and the milk sugar is <b>lactose</b>. Gut rod E stands for <i>Escherichia coli</i>, gut rod S for <i>Salmonella</i>, water rod P for <i>Pseudomonas</i>, skin ball A for <i>Staphylococcus aureus</i>. The rings are <b>haemolysis</b> on <b>blood agar</b>: clearing is <b>beta</b>, greening <b>alpha</b>, no ring <b>gamma</b>. Disc B is <b>bacitracin</b>, disc O <b>optochin</b>, the arrowhead test the <b>CAMP test</b>. The throat kind is <i>Streptococcus pyogenes</i> (<b>Lancefield group A</b>), the arrowhead kind <i>Streptococcus agalactiae</i> (group B), the lung kind <i>Streptococcus pneumoniae</i>, the mouth kinds the <b>viridans streptococci</b>, the gut kinds the <b>enterococci</b>. The strip is an <b>API test strip</b> and its number the <b>analytical profile index</b> number. The jar is a <b>Winogradsky column</b>; its bands hold <b>cyanobacteria</b> and algae, <b>purple sulphur bacteria</b>, <b>green sulphur bacteria</b> and <b>sulphate-reducing bacteria</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="639c25">Fanny Hesse suggested agar for growing germs in Robert Koch’s laboratory around 1881, and Julius Petri described his dish in 1887. Hans Christian Gram published his stain in 1884; Franz Ziehl and Friedrich Neelsen gave the acid-fast stain in 1882 and 1883. Alfred MacConkey described his plate in 1900 and 1905. Hugo Schottmüller saw the rings on blood plates in 1903, and J. H. Brown named alpha, beta and gamma in 1919. Rebecca Lancefield sorted streptococci into lettered groups from 1933. Christie, Atkins and Munch-Petersen reported the arrowhead test in 1944. Test strips read as profile numbers came into use in the early 1970s. Sergei Winogradsky used mud columns in the 1880s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

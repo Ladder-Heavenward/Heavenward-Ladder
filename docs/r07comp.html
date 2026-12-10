@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7·comp · How Do You Search Every Possibility Without Trying Them All?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r07chem3.html">← 7·chem3 what does a current make at each electrode?</a><a href="r07crypt2.html">next: 7·crypt2 where is the weakest way in? →</a></p>
+  <div class="tags"><span class="tag comp">7·comp · computing</span></div>
+  <h1>How Do You Search Every Possibility Without Trying Them All?</h1>
+  <p data-pid="4d1a3e">How do you search every possibility without trying them all? Four queens on a small chessboard, none able to take another; club meetings to fit into evenings with clashes; a picture puzzle given only by counts along its rows; a rota where every task is done exactly once; every largest group of friends who all know each other. Each has a finite list of possible answers, so 7c3’s finite search settles it in principle. But the list is far too long to walk. This page builds answers one choice at a time and backs up at the first broken rule, crosses out values ahead of a choice, fills what every arrangement of a line agrees on, takes the need with the fewest options first, jumps back to the choice that caused a dead end, lists every group of friends nobody can join, and repairs a full answer instead of building one.</p>
+  <p class="gesture" data-pid="c8a820">Make choices one at a time and check the rules after each, so that one broken rule crosses out every answer that would have started that way. Before choosing, cross out what can no longer fit; choose where the options are fewest; when stuck, back up to the choice that caused it. The search still accounts for every case, but whole branches at a glance.</p>
+</header>
+
+<section class="class step" data-step="7comp1">
+  <h2 class="sthead"><span class="stno">7comp1</span>Build, Check, Back Up</h2>
+  <p data-pid="7c4117">Joy wants four queens on a board of four squares by four, none able to take another: no two in a row, a column or a diagonal. One queen goes in each row. Blind, there are 4 · 4 · 4 · 4 = 256 boards (4k6), or 4! = 24 if the columns are kept different too (4k11). Joy instead places row by row, writing the column of each queen, and checks the rules after every queen.</p>
+  <pre class="lines" data-k="ember" data-label="this page: columns, row by row">
+1,\ 3 @@ row 3 has no safe column: dead end
+1,\ 4,\ 2 @@ row 4 has no safe column: dead end
+1 @@ rows 2 and 3 have nothing else: back up
+2,\ 4,\ 1 @@ safe so far
+\htmlClass{new}{2,\ 4,\ 1,\ 3} @@ four queens, eight part-boards tried
+  </pre>
+  <p data-pid="a84fe5">From here on, a <i>part-answer</i> is the list of choices made so far, and a <i>dead end</i> is a part-answer that already breaks a rule. Backtracking technique: <b>build an answer one choice at a time in a fixed order, check the rules after each choice, and at a dead end undo the last choice and take its next option; when a choice has no options left, undo the one before it.</b></p>
+  <p data-pid="6b4853">It still settles the question as 7c3 does. Every full answer that starts with a dead end breaks the same rule, by 2c’s every, so the dead end crosses all of them out at once: queens in columns 1 and 3 cross out every board that begins that way. Each full answer is either reached or crossed out by a dead end that begins it, and so none is missed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·comp.1.1</span><span class="ph understand">understand</span>Why does undoing the last choice at a dead end still settle the whole question, and what does one dead end cross out at once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7comp2">
+  <h2 class="sthead"><span class="stno">7comp2</span>Cross Out Before You Choose</h2>
+  <p data-pid="b024ab">Randy fits four club meetings, art, band, chess and drama, into three evenings, Monday, Tuesday and Wednesday. Pairs that share members cannot meet on the same evening: art and band, art and chess, band and chess, band and drama, chess and drama. From here on, a meeting’s <i>still-open list</i> is the evenings not yet ruled out for it. Each starts with all three.</p>
+  <pre class="lines" data-k="ember" data-label="this page: crossing out after each choice">
+\text{art: Monday} @@ cross Monday off band and chess
+\text{band: Tuesday} @@ cross Tuesday off chess and drama
+\text{chess: only Wednesday left} @@ cross Wednesday off drama
+\htmlClass{new}{\text{drama: only Monday left}} @@ done, with no backing up
+  </pre>
+  <p data-pid="c69555">Plain backtracking would have found the clashes only on reaching each meeting. Crossing out finds them early: a still-open list that empties is a dead end seen before anyone chooses into it. And a list with one evening left is no choice at all.</p>
+  <p data-pid="44668b">Cross-out technique: <b>keep a still-open list for each blank; after each choice, cross out every value of a neighbour that clashes with it; then, again and again, cross out any value that no value left to a neighbour can live with, until a pass changes nothing; a blank whose list empties is a dead end found early.</b> The passes stop, because each one that goes on shrinks some list, and the lists are finite: 3comp4’s shrinking work. Colouring maps and networks this way in general is rung 36’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·comp.2.1</span><span class="ph understand">understand</span>What does crossing out values ahead of a choice gain over checking after it, and why is the crossing out repeated until a pass changes nothing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7comp3">
+  <h2 class="sthead"><span class="stno">7comp3</span>Fill What Every Arrangement Agrees On</h2>
+  <p data-pid="ef6711">Evita solves a picture puzzle on squared paper. Beside each row and each column stand the lengths of its runs of black cells, in order, with at least one white cell between runs. One row of five cells has the clue 1, 2: a run of one, then a run of two. It can be laid out in three ways.</p>
+  <pre class="lines" data-k="ember" data-label="this page: clue 1, 2 on five cells">
+\blacksquare\,\square\,\blacksquare\,\blacksquare\,\square @@ runs start at 1 and 3
+\blacksquare\,\square\,\square\,\blacksquare\,\blacksquare @@ at 1 and 4
+\square\,\blacksquare\,\square\,\blacksquare\,\blacksquare @@ at 2 and 4
+\htmlClass{new}{\text{cell 4 is black in all three}} @@ fill it
+  </pre>
+  <p data-pid="d15522">Line technique: <b>list every arrangement of a line that fits its clue and the cells already known; a cell black in every one is black, and a cell white in every one is white; pass over the rows and columns again and again, and guess only when a full pass changes nothing.</b> An every over a finite list is decidable (7c4), so each cell’s question is settled by looking. Each filled cell shrinks the arrangements of the column through it, and that column may then fill a cell of another row.</p>
+  <p data-pid="48635a">When a pass changes nothing, Evita guesses a cell and goes on, and footing 1’s backing up takes over if the guess leads to a dead end. Rung 41 shows that puzzles of this kind can be built to carry any yes-or-no puzzle at all, by making clues act as gates.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·comp.3.1</span><span class="ph understand">understand</span>When may a cell of a line puzzle be filled without guessing, and when does the solver have to guess?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7comp4">
+  <h2 class="sthead"><span class="stno">7comp4</span>Take the Need With the Fewest Options</h2>
+  <p data-pid="d6fcbd">Sarah needs four jobs done this weekend: cook, wash, shop, and walk Gomez and Finn. Each friend offers a fixed bundle. She wants every job done exactly once, by bundles that share no job.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>friend</th><th>offers</th></tr>
+    <tr><th>Joy</th><td>cook, shop</td></tr>
+    <tr><th>Evita</th><td>wash, walk</td></tr>
+    <tr><th>Claire</th><td>cook, wash</td></tr>
+    <tr><th>Randy</th><td>shop</td></tr>
+    <tr><th>Jean</th><td>walk</td></tr>
+    <tr><th>Terry</th><td>shop, walk</td></tr>
+  </table></div>
+  <p data-pid="276bd1">Cook has two offers, wash two, shop three, walk three. Sarah starts with a job of fewest offers, cook, and tries each. Taking Joy crosses out every bundle sharing a job with hers: Claire, Randy, Terry. Wash then has one offer, Evita, so there is no choice; taking her crosses out Jean, and every job is done. Taking Claire instead crosses out Joy and Evita, and leaves two ways: Randy and Jean, or Terry.</p>
+  <pre class="lines" data-k="ember" data-label="this page: every rota">
+\text{Joy, Evita} @@ 
+\text{Claire, Randy, Jean} @@ 
+\htmlClass{new}{\text{Claire, Terry}} @@ three rotas, no others
+  </pre>
+  <p data-pid="1ecd4d">Exact-cover technique: <b>when every need must be met exactly once, choose a need with the fewest offers left, try each of its offers in turn, and cross out every other offer that shares a need with the one taken; a need with no offers left is a dead end.</b> Choices in stages multiply (4k6), so a narrow stage near the start keeps the whole search small; a need with one offer does not branch at all. A number puzzle with each digit once in every row, column and box is a search of this shape.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·comp.4.1</span><span class="ph understand">understand</span>Why does choosing the need with the fewest options left keep a search small, and what must be crossed out when an option is taken?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7comp5">
+  <h2 class="sthead"><span class="stno">7comp5</span>Jump Back to the Cause</h2>
+  <p data-pid="5abc61">Mike fits five exams, A to E, into Monday, Tuesday and Wednesday, choosing in that order. A clashes with B, and E clashes with A and with B; the hall is booked on Wednesday for E. C and D clash with nothing. Mike gives A Monday and B Tuesday, then C and D any evening. Now E is stuck: Monday clashes with A, Tuesday with B.</p>
+  <p data-pid="e84aea">Plain backing up undoes D and tries its other evenings, then C’s, reaching E and failing each time for the same reason. From here on, a dead end’s <i>cause list</i> is the earlier choices that ruled out its options. E’s cause list is A and B; C and D are not on it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five exams, three evenings">
+\text{E: Monday? A has it. Tuesday? B has it.} @@ cause list: A, B
+3 \cdot 3 = 9 @@ evenings for C and D, all dead (4k6)
+\text{jump to B: Wednesday} @@ skip C and D
+\htmlClass{new}{\text{E: Tuesday}} @@ no clash
+  </pre>
+  <p data-pid="c09f57">Jump-back technique: <b>at a dead end, note for each crossed-out option the earlier choice that ruled it out; jump back to the latest choice on that cause list, past the choices in between; and keep the results of checks against choices that have not changed, so they are not run again.</b> Jumping is safe: the choices in between ruled out nothing, so every way of changing them meets the same dead end, by 2c’s every. Keeping results is the second saving: “E on Monday clashes with A” stays true until A moves.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·comp.5.1</span><span class="ph understand">understand</span>At a dead end, why is it safe to jump back past choices that played no part in it, and what does keeping the results of past checks save?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7comp6">
+  <h2 class="sthead"><span class="stno">7comp6</span>Every Group Nobody Can Join</h2>
+  <p data-pid="5e6b10">Terry lists who knows whom among six friends: Joy, Evita and Sarah all know each other; so do Sarah, Claire and Randy; and Claire knows Mike. He wants every group in which everyone knows everyone and nobody else could join. By 6e2, such a group is maximal: nothing above it. The largest groups are maximal, but a maximal group need not be largest.</p>
+  <p data-pid="8b1c3d">He grows a group one person at a time and keeps two lists. From here on, the <i>candidates</i> are people not in the group who know everyone in it, and the <i>already tried</i> are such people whose groups have all been listed. After trying a candidate, he moves that person to the already tried.</p>
+  <pre class="lines" data-k="ember" data-label="this page: growing groups">
+\{\text{Joy, Evita, Sarah}\} @@ no candidates, none tried: report
+\{\text{Evita, Sarah}\} @@ Joy already tried could join: back up
+\{\text{Sarah, Claire, Randy}\} @@ report
+\htmlClass{new}{\{\text{Claire, Mike}\}} @@ report: maximal, not largest
+  </pre>
+  <p data-pid="304fb4">Group-listing technique: <b>grow a group one person at a time, keeping the candidates and the already tried who know everyone in it; report the group when both lists are empty, back up when the candidates are empty but the already tried are not, and after trying a candidate move that person to the already tried.</b> The already tried list stops the search from listing a part of a group it has listed before, such as Evita and Sarah without Joy.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·comp.6.1</span><span class="ph understand">understand</span>Why does the search keep a list of those already tried, and when is a group reported as one that nobody can join?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7comp7">
+  <h2 class="sthead"><span class="stno">7comp7</span>Repair a Full Answer</h2>
+  <p data-pid="ca8137">Jean has a full draft timetable for four exams, P, Q, R and S, on two days, and every one is on Monday. Clashing pairs are P and Q, Q and R, R and S, S and P, so the draft has four clashes. She does not start again. She picks an exam caught in a clash and moves it to the day where it clashes with the fewest others.</p>
+  <pre class="lines" data-k="ember" data-label="this page: repairing the draft">
+\text{all Monday} @@ four clashes
+\text{P to Tuesday} @@ Monday 2, Tuesday 0; two clashes left
+\text{R to Tuesday} @@ Monday 2, Tuesday 0
+\htmlClass{new}{\text{P, R Tuesday; Q, S Monday}} @@ no clashes
+  </pre>
+  <p data-pid="55879e">Repair technique: <b>start from a full answer that breaks rules, pick a blank caught in a clash, give it the value that clashes with the fewest others, and repeat until no clash is left.</b> On very large problems it often finishes far faster than building. But it can circle forever or stall with clashes left, and stalling proves nothing.</p>
+  <p data-pid="869b50">That is the price. A building search that crosses out every case settles “no answer exists” (7c3); repair never can, since it looks at only some full answers. It is 3comp’s loop with no work that must shrink: whether it stops is not promised.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·comp.7.1</span><span class="ph understand">understand</span>How does repairing a full answer differ from building one choice at a time, and what can repairing never show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7comp8">
+  <h2 class="sthead"><span class="stno">7comp8</span>Moves to Watch Out For</h2>
+  <p data-pid="ab1856">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{check the rules only at the end}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it settles the question, but a rule broken early crosses out every completion at once (7comp1)
+\text{guess while a line still forces a cell}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; fill what every arrangement agrees on first; guess only when a full pass changes nothing (7comp3)
+\text{start with the need with most offers}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a wide stage near the start multiplies every stage after it; take the fewest first (7comp4)
+\text{jump back past the latest cause}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the latest choice on the cause list may fix the dead end; jump only as far as it (7comp5)
+\text{report a group once no candidates are left}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; if the already tried list is not empty, someone could still join it (7comp6)
+\text{repair stalled, so no answer exists}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; repair never proves there is none; only a search that crosses out every case does (7comp7)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·comp.8.1</span><span class="ph understand">understand</span>Which move above gives up on a search that has not crossed out every case, and what kind of search can show that no answer exists?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">7·comp.9.1</span><span class="tagq">do</span>Choose a small board puzzle with a rule on every pair of pieces, solve it by building, checking and backing up, and count the part-answers you placed against the full answers a blind search would try.</div>
+  <div class="chq"><span class="chid">7·comp.9.2</span><span class="tagq">make</span>Make up a line puzzle in which one line forces no cell on its own, but a pass over the lines that cross it lets it force one.</div>
+  <div class="chq"><span class="chid">7·comp.9.3</span><span class="tagq">converse</span>A dead end found early crosses out many full answers at once. Decide whether checking every rule as early as possible always makes a search take fewer steps, and give an example or a reason.</div>
+  <div class="chq"><span class="chid">7·comp.9.4</span><span class="tagq">edge</span>A need has exactly one offer left, or none. Say what the exact-cover search does in each case, and why neither branches.</div>
+  <div class="chq"><span class="chid">7·comp.9.5</span><span class="tagq">open</span>Nobody knows a way to settle every puzzle of these kinds much faster than searching, and nobody has shown that there is none. Say what a much faster way would have to do for line puzzles of every size, and why crossing out alone does not do it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r07chem3.html">← 7·chem3 · what does a current make at each electrode?</a><a href="r07crypt2.html">7·crypt2 · where is the weakest way in? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e88676">Building, checking and backing up is <b>backtracking</b>; a part-answer is a <b>partial candidate</b>, and the search is a <b>depth-first search</b> of the tree of part-answers. Footing 1’s puzzle is the <b>n queens puzzle</b>, best known as the <b>eight queens puzzle</b>; other classic cases are <b>sudoku</b> and the <b>subset sum problem</b>. A meeting and its evenings are a <b>variable</b> and its <b>domain</b> in a <b>constraint satisfaction problem</b>; crossing out after each choice is <b>forward checking</b>, crossing out until nothing changes is <b>arc consistency</b>, enforced by the <b>AC-3 algorithm</b>, and all of it is <b>constraint propagation</b>; Randy’s problem is <b>graph colouring</b>. The picture puzzle is a <b>nonogram</b>, also sold as Paint by Numbers, Griddlers and Hanjie; filling what every arrangement agrees on is <b>line solving</b>. Related puzzles are <b>Kakuro</b>, <b>Slitherlink</b>, <b>Nurikabe</b> and the <b>Minesweeper consistency problem</b>, and showing they carry any yes-or-no puzzle is showing them <b>NP-complete</b>. Footing 4’s problem is <b>exact cover</b>, solved by <b>Algorithm X</b>, usually run with <b>dancing links</b>; choosing the fewest options is the <b>minimum remaining values</b> or <b>fail-first</b> rule. Jumping back is <b>backjumping</b>, with the cause list as the <b>conflict set</b>, and keeping check results is <b>backmarking</b>. A group where everyone knows everyone is a <b>clique</b>, one nobody can join a <b>maximal clique</b>, and a largest one a <b>maximum clique</b>; footing 6’s search is the <b>Bron-Kerbosch algorithm</b>, its lists usually called R, P and X. Repair is the <b>min-conflicts</b> rule of <b>local search</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="34f41c">Max Bezzel posed the eight queens puzzle in 1848, and Franz Nauck published its solutions in 1850. Derrick Henry Lehmer named backtracking in the 1950s, Robert Walker described it in 1960, and Solomon Golomb and Leonard Baumert set it out in 1965. John Gaschnig described backjumping and backmarking in 1977 to 1979, Alan Mackworth published AC-3 in 1977, and Robert Haralick and Gordon Elliott studied forward checking in 1980. Coen Bron and Joep Kerbosch published their algorithm in 1973. Non Ishida and Tetsuya Nishio each devised nonograms in Japan in 1987 to 1988; Nobuhisa Ueda and Tadaaki Nagao showed in 1996 that solving them is NP-complete, and Richard Kaye showed the same of Minesweeper’s consistency in 2000. Donald Knuth named Algorithm X and dancing links in 2000. Steven Minton and coworkers reported in 1990 that min-conflicts places a million queens quickly.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

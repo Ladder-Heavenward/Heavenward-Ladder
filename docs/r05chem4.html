@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·chem4 · How Do You Read a Chain You Cannot See?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05chem3.html">← 5·chem3 can a table predict what a substance will do?</a><a href="r05chem5.html">next: 5·chem5 how many molecules can a few choices make? →</a></p>
+  <div class="tags"><span class="tag chem">5·chem4 · chemistry</span></div>
+  <h1>How Do You Read a Chain You Cannot See?</h1>
+  <p data-pid="755ae4">How do you read a chain you cannot see? A protein is a chain of 4bio’s amino acids, far too small to look at, and its order is what makes it work. A fat holds a long carbon chain with a double bond somewhere along it, and where it sits changes how the fat behaves. Nobody reads either chain by eye. Chemists cut it, name or weigh the pieces, and fit the pieces back together. This page reads a chain one unit at a time from its front end, orders the pieces of two different cuts by their overlaps, weighs the pieces of one broken chain and reads the units from the gaps between them, fills a missing gap from the other end, and rebuilds a fat’s chain from the pieces a cut at its double bonds leaves.</p>
+  <p class="gesture" data-pid="1fbefa">Cut the chain at a known kind of place, so each piece tells you where it was cut. Name each piece, or weigh it. Then fit the pieces back by overlap, by subtraction of masses, and by ruling out every order that would give different pieces.</p>
+</header>
+
+<section class="class step" data-step="5chem41">
+  <h2 class="sthead"><span class="stno">5chem41</span>Reading From One End</h2>
+  <p data-pid="a8e8a5">Mike has a few drops of a short protein chain and wants to know its order. A cell builds such a chain from 4bio’s twenty amino acids, each joined to the next, and every join gives off one water. So the chain has two different ends: a front end that still carries a free amine, and a back end that still carries a free acid (2chem24).</p>
+  <p data-pid="b4583d">From here on, a <i>unit</i> is one amino acid as it sits in a chain, one water lighter than the free amino acid. Chemists write each kind of unit with one capital letter: G for glycine, A for alanine, L for leucine, and so on.</p>
+<div class="eqline c6" data-tex="\text{unit} = \text{amino acid} - \mathrm{H_2O}"></div>
+  <p data-pid="629853">Mike’s reagent joins only to the free amine at the front end. A mild acid then snaps off the front unit, reagent and all, and leaves the rest of the chain whole and one unit shorter. He names the snapped-off unit by matching it against known ones, and runs the round again on what is left.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rounds on one chain">
+\text{round 1: G off} @@ the chain now starts at its second unit
+\text{round 2: L off} @@ 
+\text{round 3: A off} @@ 
+\htmlClass{new}{\mathrm{GLA}\ldots} @@ read in order, front first
+  </pre>
+  <p data-pid="9e6942">Each round works on about 98 of every 100 chains. A chain that misses a round falls one unit behind, and its units turn up a round late, mixed into every later reading. Shares in step multiply round by round, as yields did in 5chem8.</p>
+  <pre class="lines" data-k="ember" data-label="this page: chains still in step">
+1 \text{ round: } 98\% @@ 
+2 \text{ rounds: } 98\% \cdot 98\% \approx 96\% @@ shares multiply
+30 \text{ rounds: about } 55\% @@ 
+\htmlClass{new}{50 \text{ rounds: about } 36\%} @@ the late ones blur each reading
+  </pre>
+  <p data-pid="5037cf">An older way names the front unit only. A coloured tag is fixed to the free amine at the front, and the whole chain is boiled in acid until every join breaks. Of all the free units, only the front one carries the colour. One-end technique: <b>a reagent that acts only at one end of a chain names that end’s unit; if it also cuts that unit off and leaves the rest whole, repeating it reads the chain in order, until the losses, which multiply round by round, blur the readings</b>. So a long chain must first be cut into pieces short enough to read.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chem4.1.1</span><span class="ph understand">understand</span>What does a reagent that acts only at one end of a chain tell you, and why does reading one unit per round stop working on long chains?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chem42">
+  <h2 class="sthead"><span class="stno">5chem42</span>Two Cuts, Ordered by Overlap</h2>
+  <p data-pid="c9ee6a">Joy’s chain is too long to read in one go, so she cuts it. An enzyme from the gut cuts a chain just after every K or R, and she reads each piece from its front, as in footing 1. She gets three pieces, but the cut has jumbled them, and three pieces can stand in 3! = 6 orders (4k11).</p>
+  <p data-pid="39c382">So she cuts a second sample with another enzyme, which cuts just after every F or Y, and reads those pieces too. From here on, an <i>overlap piece</i> is a piece of one cut that holds a place where the other cut broke the chain. Each overlap piece says which piece of the first cut comes next.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two cuts of one chain">
+\text{after K, R: GFSR, VYTE, ALK} @@ order unknown
+\text{after F, Y: SRVY, TE, ALKGF} @@ the overlap pieces
+\text{ALK first} @@ the front unit is A (5chem41)
+\text{ALK}\,|\,\text{GF} \to \text{GFSR next} @@ GF must start the next piece
+\text{GFSR}\,|\,\text{VY} \to \text{VYTE next} @@ from SRVY
+\htmlClass{new}{\text{ALKGFSRVYTE}} @@ TE confirms the back end
+  </pre>
+  <p data-pid="7a664c">A second check: every piece of the first cut ends in K or R, except the one that was the back end of the whole chain. VYTE ends in E, so it must come last, and it does.</p>
+  <p data-pid="ed0f8b">Overlap technique: <b>cut copies of one chain at two different kinds of place, read every piece, and order the pieces of one cut so that each piece of the other cut, read across a join, matches; every join of one cut must lie inside some piece of the other</b>. If both cuts break the chain at the same place, no overlap piece holds that join and the order there is left open, so a third cut is needed. A short run that turns up twice can let two orders fit; a longer overlap rules one out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chem4.2.1</span><span class="ph understand">understand</span>Why must the second cut break a chain at a different kind of place from the first, and how do its pieces fix the order of the first cut’s pieces?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chem43">
+  <h2 class="sthead"><span class="stno">5chem43</span>Weigh the Pieces, Read the Gaps</h2>
+  <p data-pid="43b011">Sarah has a protein cut into many short chains, and a mass spectrometer: a balance that weighs molecules one at a time, in daltons (5chem4), after giving each an electric charge so it can be steered. From here on, an <i>ion</i> is a molecule carrying an electric charge. The machine is a given here, since the ladder cannot run a lab.</p>
+  <p data-pid="12e698">Her first weighing lists many ions. She picks one, at 579 Da, lets only that one through, and knocks it against a gas so that each molecule breaks at one join. A break leaves a front piece and a back piece. A front piece weighs its units and 1 more, for the hydrogen that carries the charge; a back piece weighs its units, the chain’s end water of 18, and 1. Each unit’s mass is its formula’s mass by 5chem4’s whole numbers.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>letter</th><th>unit</th><th>Da</th></tr>
+    <tr><th>G</th><td>glycine</td><td>57</td></tr>
+    <tr><th>A</th><td>alanine</td><td>71</td></tr>
+    <tr><th>S</th><td>serine</td><td>87</td></tr>
+    <tr><th>V</th><td>valine</td><td>99</td></tr>
+    <tr><th>T</th><td>threonine</td><td>101</td></tr>
+    <tr><th>L, I</th><td>leucine, isoleucine</td><td>113</td></tr>
+    <tr><th>N</th><td>asparagine</td><td>114</td></tr>
+    <tr><th>K, Q</th><td>lysine, glutamine</td><td>128</td></tr>
+    <tr><th>E</th><td>glutamate</td><td>129</td></tr>
+    <tr><th>F</th><td>phenylalanine</td><td>147</td></tr>
+    <tr><th>R</th><td>arginine</td><td>156</td></tr>
+    <tr><th>Y</th><td>tyrosine</td><td>163</td></tr>
+  </table></div>
+  <p data-pid="22ccc5">Her front pieces weigh 72, 159, 306 and 405. Each is one unit longer than the one before, so each gap is one unit’s mass. The first piece is one unit and the charge’s 1. The last unit is what the whole ion has beyond the longest front piece, less the end water.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the front pieces’ ladder">
+72 - 1 = 71 @@ A
+159 - 72 = 87 @@ S
+306 - 159 = 147 @@ F
+405 - 306 = 99 @@ V
+579 - 405 - 18 = 156 @@ R
+\htmlClass{new}{\text{ASFVR}} @@ read front to back
+  </pre>
+  <p data-pid="b9675f">Ladder technique: <b>choose one ion, break each of its molecules at one join, and weigh the pieces; pieces from the same end form a ladder whose neighbouring steps differ by exactly one unit, so each gap, looked up in the table of unit masses, names a unit, in order</b>. Gas knocks break the join at one bond. Giving the ion an extra electron breaks it at a neighbouring bond, and spares fragile parts that ride on some units; the pieces then weigh a little differently, but the gaps are read the same way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chem4.3.1</span><span class="ph understand">understand</span>Why does the gap between neighbouring pieces of a ladder name one unit, and how is the last unit found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chem44">
+  <h2 class="sthead"><span class="stno">5chem44</span>Both Ladders, and a Short Sure Run</h2>
+  <p data-pid="c556d8">Terry breaks another ion, of 531 Da, and some steps of the front ladder never show. Terry sees front pieces at 114, 228 and 357 and back pieces at 175, 304, 361 and 418. The gap from 114 to 228 is 114 Da: one N, or two G’s, which weigh 57 + 57. The front ladder alone cannot say which.</p>
+  <p data-pid="3d309a">From here on, two pieces are <i>partners</i> when they come from the same break. Together they hold every unit once, the end water, and two charge-carrying hydrogens of 1 each, so a front piece and its partner always weigh the whole ion and 1 more. Each back piece therefore names the front piece it was broken from, seen or not.</p>
+<div class="eqline c6" data-tex="\text{front} + \text{partner} = \text{whole ion} + 1"></div>
+  <pre class="lines" data-k="ember" data-label="this page: filling the missing step">
+531 + 1 - 361 = 171 @@ the partner of the back piece 361
+171 - 114 = 57,\ \ 228 - 171 = 57 @@ G, then G, not N
+357 - 228 = 129,\ \ 531 - 357 - 18 = 156 @@ E, then R
+114 - 1 = 113 @@ L or I: the masses cannot say
+\htmlClass{new}{(\text{L or I})\,\text{GGER}} @@ the back ladder agrees: R, E, G, G
+  </pre>
+  <p data-pid="e0da34">Some doubts no ladder settles. L and I are the same atoms in another arrangement, so they weigh the same (5chem10). K and Q differ by a few hundredths of a dalton, which only a finer balance can see. So Terry keeps both readings and settles them another way: Terry takes a short run she is sure of, GGE, with the masses before and after it, and searches a list of every known protein, cut as her enzyme would cut it, for a piece that fits.</p>
+  <p data-pid="dc57e6">Gap-filling technique: <b>read both ladders, pair each front piece with its partner, since together they weigh the whole ion and 1 more, and let each ladder fill the other’s missing steps; where the masses still allow two readings, keep both, and match a short sure run, with the masses on either side, against a list of known proteins</b>. Choosing the reading that uses the most pieces is a search for the best path through a graph of masses, which 42·chem carries. Labs cut a whole mixture of proteins at once and read every ion this way, or break a whole protein without cutting it first.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chem4.4.1</span><span class="ph understand">understand</span>How do partner pieces fill a step missing from a ladder, and what does a search against known proteins add when the masses allow two readings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chem45">
+  <h2 class="sthead"><span class="stno">5chem45</span>Cut at the Double Bonds, Rebuild the Chain</h2>
+  <p data-pid="7efa6d">Claire wants to know where the double bond sits in the acid of olive oil. Its formula is C₁₈H₃₄O₂: a chain of eighteen carbons with an acid at one end and one double bond somewhere (2chem4). She treats it with ozone, a form of oxygen, which cuts every carbon to carbon double bond and leaves each of its two carbons holding an oxygen by a double bond.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cut, two pieces">
+\mathrm{CH_3(CH_2)_7CHO} @@ nine carbons, an al (2chem24)
+\mathrm{OHC(CH_2)_7COOH} @@ nine carbons, an al and an acid
+\text{C: } 9 + 9 = 18 @@ every carbon is in a piece
+  </pre>
+  <p data-pid="2f4a5e">From here on, a <i>cut mark</i> is the oxygen a cut leaves on a carbon by a double bond. Rebuild by removing the two cut marks and joining their carbons with a double bond. Count from the acid end, as 4chem3 counts from the end that gives the lower place: the acid carbon is 1, the cut mark in the acid piece sits on carbon 9, and the other piece’s cut carbon becomes 10.</p>
+<div class="eqline c6" data-tex="\mathrm{CH_3(CH_2)_7CH{=}CH(CH_2)_7COOH}"></div>
+  <p data-pid="053892">Sunflower oil’s main acid has two double bonds, and the cut leaves three pieces: a six-carbon al, a three-carbon piece OHCCH₂CHO with a cut mark at each end, and the same nine-carbon acid piece. A piece with two cut marks must sit between two others. So the chain runs acid piece, middle piece, six-carbon piece, with double bonds at carbons 9 and 12.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three pieces">
+9 + 3 + 6 = 18 @@ carbons
+\htmlClass{new}{\text{double bonds at 9 and 12}} @@ the middle piece spans 10 to 12
+  </pre>
+  <p data-pid="874fb8">Rebuild technique: <b>cut an unknown at one known kind of bond, name every piece, and put the bond back wherever the cut left its mark, joining the pieces so that a piece with two marks sits between two others; the structure is the one that gives exactly those pieces and no others</b>. Other reagents cut other bonds: one cuts between two neighbouring carbons that each hold an OH, marking each carbon the same way. Older methods shortened an acid chain one carbon at a time from its end, as footing 1 does with units, or took nitrogen out of a ring in steps.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chem4.5.1</span><span class="ph understand">understand</span>When a cut leaves a mark on each carbon it separates, how are the pieces put back together, and where must a piece with two marks go?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5chem46">
+  <h2 class="sthead"><span class="stno">5chem46</span>Moves to Watch Out For</h2>
+  <p data-pid="4eddad">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{read a long chain from one end, to the last unit}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; every round loses some chains, and the losses multiply; cut it into short pieces first (5chem41)
+\text{cut a second sample at the same kind of place}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it breaks the same joins, so no overlap piece holds them (5chem42)
+\text{a gap} = \text{the free amino acid’s mass}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a unit in a chain is one water lighter than the free amino acid (5chem41)
+\text{last unit} = \text{whole ion} - \text{last front piece}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the back end also keeps the end water, so take away 18 too (5chem43)
+\text{a gap of one unit’s mass is always one unit}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; two light units can weigh what one heavier unit weighs; find the partner piece (5chem44)
+\text{a piece with two cut marks at an end}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; two marks mean two joins, so the piece sits between two others (5chem45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·chem4.6.1</span><span class="ph understand">understand</span>Which move above forgets that two different runs of units can weigh the same, and what settles which one is there?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·chem4.7.1</span><span class="tagq">do</span>Choose a short chain of units, write the masses of all its front pieces and back pieces, then hide two of them and read the chain back from the rest.</div>
+  <div class="chq"><span class="chid">5·chem4.7.2</span><span class="tagq">make</span>Make a chain and two cuts at different kinds of place whose pieces fit together in two orders. Then change one cut so that only one order fits.</div>
+  <div class="chq"><span class="chid">5·chem4.7.3</span><span class="tagq">converse</span>Every chain gives one set of pieces when it is cut at its double bonds. Decide whether every set of pieces comes from exactly one structure, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">5·chem4.7.4</span><span class="tagq">edge</span>A ladder of masses shows every other step and no more. Say what the masses can still tell you about the chain, and what they cannot.</div>
+  <div class="chq"><span class="chid">5·chem4.7.5</span><span class="tagq">open</span>Reading every protein in a cell from one mixture is not yet done in full. Say what makes it hard, and which of this page’s techniques you would lean on first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05chem3.html">← 5·chem3 · can a table predict what a substance will do?</a><a href="r05chem5.html">5·chem5 · how many molecules can a few choices make? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1ce013">A unit is an <b>amino acid residue</b>, a short chain of them is a <b>peptide</b>, and the front and back ends are the <b>N-terminus</b> and <b>C-terminus</b>. Reading one unit per round is <b>Edman degradation</b>, with phenyl isothiocyanate as the reagent; the coloured tag on the front unit is <b>Sanger’s reagent</b>, 1-fluoro-2,4-dinitrobenzene, and naming the front unit this way is <b>end-group analysis</b>. The enzyme that cuts after K or R is <b>trypsin</b>, the one that cuts after F, Y or W is <b>chymotrypsin</b>, and ordering pieces by overlap pieces is sequencing by <b>overlapping peptides</b>. Choosing one ion and breaking it is <b>tandem mass spectrometry</b> (MS/MS); breaking by gas knocks is <b>collision-induced dissociation</b>, and the gentler breaks by an extra electron are <b>electron-capture dissociation</b> and <b>electron-transfer dissociation</b>. Front pieces are <b>b ions</b>, back pieces <b>y ions</b>, and partners are <b>complementary ions</b>. Reading units from the gaps is <b>de novo peptide sequencing</b>, a short sure run is a <b>peptide sequence tag</b>, and matching against a list is a <b>database search</b>. Cutting proteins first is <b>bottom-up proteomics</b>, cutting a whole mixture at once is <b>shotgun proteomics</b>, breaking whole proteins is <b>top-down proteomics</b>, and cutting a protein while it sits in a slab of gel is <b>in-gel digestion</b>. Cutting at double bonds with ozone is <b>ozonolysis</b>, the cut mark is a <b>carbonyl group</b>, olive oil’s acid is <b>oleic acid</b> and sunflower oil’s is <b>linoleic acid</b>. Cutting between two carbons that hold OH groups is <b>periodate glycol cleavage</b> (the Malaprade reaction); shortening an acid one carbon at a time is the <b>Barbier-Wieland degradation</b>, and taking nitrogen out of a ring in steps is <b>Hofmann exhaustive methylation</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2e5eb1">Frederick Sanger read the order of insulin’s two chains between 1951 and 1955 with end-labelling and overlapping pieces, and was given the Nobel Prize in 1958. Pehr Edman published the one-unit-per-round method in 1950, and with Geoffrey Begg built a machine that ran it automatically in 1967. Christian Schönbein found ozone in 1840, and Carl Harries made ozonolysis a tool for finding double bonds in the early 1900s. Léon Malaprade reported periodate cleavage in 1928, and August Wilhelm von Hofmann the stepwise removal of nitrogen in 1851. Peter Roepstorff and Jens Fohlman named the fragment ladders in 1984. Donald Hunt and colleagues read peptides by tandem mass spectrometry in 1986. Matthias Mann and Matthias Wilm introduced sequence tags in 1994, the year Jimmy Eng, Ashley McCormack and John Yates published database matching. Roman Zubarev, Neil Kelleher and Fred McLafferty described electron-capture dissociation in 1998, and John Syka, Donald Hunt and colleagues electron-transfer dissociation in 2004.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

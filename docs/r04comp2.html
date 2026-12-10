@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·comp2 · When Does a Counter Run Out of Bits?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04bio4.html">← 4·bio4 how often does a short word turn up in dna?</a><a href="r04comp3.html">next: 4·comp3 can marbles, dominoes and water compute? →</a></p>
+  <div class="tags"><span class="tag comp">4·comp2 · computing</span></div>
+  <h1>When Does a Counter Run Out of Bits?</h1>
+  <p data-pid="672420">When does a counter run out of bits? A computer keeps the time as one number, a disk names each block by a few numbers, a website names each message by one long number, and a file keeps nine yes-or-no answers about who may use it. Each of these is a row of bits of fixed length, and 4i14 counted what a row of fixed length can hold: k bits name the numbers below 2ᵏ, and no more. This page turns a moment into one count and back, finds the second at which a common clock runs out, names disk blocks by places of mixed sizes, packs three fields into one identifier that sorts by time, reads permission bits in eights, codes a choice among a number of values that is not a power of two, and schedules backup tapes by the counter of 4math54.</p>
+  <p class="gesture" data-pid="def66e">Ask how many bits each field has and multiply out: k bits hold 2ᵏ values, and fields side by side hold the product. To pack, multiply by the next field’s size and add, as 4i read a numeral; to unpack, split by each size in turn, as 4j7 divides with a remainder. Then ask what happens one step past the largest value: the carry has nowhere to go, and the count starts again at 0.</p>
+</header>
+
+<section class="class step" data-step="4comp21">
+  <h2 class="sthead"><span class="stno">4comp21</span>A Clock That Is One Count of Seconds</h2>
+  <p data-pid="aa7538">Mike’s laptop does not store the date as a day, a month and a year. It stores one number: the seconds that have passed since the first moment of 1 January 1970, the clock’s fixed start, counted in the time kept at Greenwich. At 12:25:30 on 10 December 2026 that count is 1796905530. Splitting it by the 86400 seconds in a day, by 4j7’s division with a remainder, gives the day and the second within it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one count, back to a moment">
+1796905530 = 86400 \cdot 20797 + 44730 @@ days, and seconds left over
+44730 = 3600 \cdot 12 + 1530 @@ hours
+1530 = 60 \cdot 25 + 30 @@ minutes and seconds
+20797 = 56 \cdot 365 + 14 + 343 @@ years, their leap days, days left
+\htmlClass{new}{\text{day } 343 \text{ after 1 January 2026}} @@ 10 December, 12:25:30
+  </pre>
+  <p data-pid="920a0a">The laptop keeps the count in 32 bits, but the first of them is kept to mark moments before the start; rung 5’s numbers below zero explain how. So the forward count has 31 bits, and the largest it can hold is the numeral of 31 ones, one less than 2³¹. One second later, adding one carries out of every place, as 4comp6’s last carry did, and there is no place left to carry into.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the last second of a 31-bit count">
+2^{31} = 86400 \cdot 24855 + 11648 @@ days, and seconds left over
+11648 = 3600 \cdot 3 + 60 \cdot 14 + 8 @@ 3 hours, 14 minutes, 8 seconds
+24855 = 68 \cdot 365 + 17 + 18 @@ 1970 to 2038, 17 leap days, 18 days
+\htmlClass{new}{\text{19 January 2038, 03:14:08}} @@ the count would need a 32nd bit
+  </pre>
+  <p data-pid="b3db22">Rollover technique: <b>a count held in k bits names only the numbers below 2ᵏ; one step past the largest, a numeral of k ones, every place carries and the count shows 0, so a clock that counts in k bits runs out 2ᵏ ticks after its start.</b> A laptop that has not been changed will read the next second as a moment far from 2038. Counting in 64 bits moves the end so far off that no one alive will meet it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp2.1.1</span><span class="ph understand">understand</span>Why does a count held in a fixed number of bits run out, and how is the moment it runs out found from the size of its tick and its start?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp22">
+  <h2 class="sthead"><span class="stno">4comp22</span>Places of Mixed Sizes: Naming a Disk Block</h2>
+  <p data-pid="b6b200">An old disk is a stack of spinning plates, read by heads that move in and out together. A <i>cylinder</i> is one position of the heads; at each cylinder each head reads one ring, cut into sectors of 512 bytes. Jean’s old computer named a sector by three numbers: cylinder, head and sector. Her disk had 16 heads and 63 sectors to a ring, and the sectors were numbered from 1, so a sector’s place along the ring is one less than its number.</p>
+  <p data-pid="bb7780">To turn cylinder 2, head 3, sector number 4 into one block count, read the three numbers as a numeral whose places have different sizes: the head place is worth 63 blocks, the cylinder place 16 · 63. To go back, split by 63, then by 16.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cylinder 2, head 3, sector place 3">
+(2 \cdot 16 + 3) \cdot 63 + 3 @@ read as 4i read 406
+= 35 \cdot 63 + 3 = \htmlClass{new}{2208} @@ the block count
+2208 = 63 \cdot 35 + 3 @@ split by the sectors: place 3
+35 = 16 \cdot 2 + 3 @@ split by the heads: head 3, cylinder 2
+  </pre>
+  <p data-pid="00566a">From here on, on this page, a <i>mixed numeral</i> is a row of digits, each below its own base. Mixed-places technique: <b>a mixed numeral names exactly one number below the product of its bases; read it by multiplying by each next base and adding the next digit, and recover it by splitting by the last base, then the one before, and on; so fields of widths a, b and c bits name 2ᵃ · 2ᵇ · 2ᶜ things.</b> The proof is 4i10’s, with 4i7’s one split used once for each base. The seconds of 4comp21 were a mixed numeral with bases 24, 60 and 60.</p>
+  <p data-pid="a6f14b">The start-up call of those computers gave 10 bits to the cylinder, 8 to the head and 6 to the sector. Sector 0 was never used, and most systems used 255 head numbers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the old naming ran out">
+2^{10} = 1024 \text{ cylinders} @@ a boot program had to sit below it
+1024 \cdot 255 \cdot 63 = 16450560 @@ blocks the three fields name
+16450560 \cdot 512 = \htmlClass{new}{8422686720} @@ bytes: the largest disk named
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp2.2.1</span><span class="ph understand">understand</span>How is a row of digits with different bases read as one number and split back, and how do the widths of the fields fix the largest thing they can name?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp23">
+  <h2 class="sthead"><span class="stno">4comp23</span>Three Fields in One Number That Sorts by Time</h2>
+  <p data-pid="8f5911">A large website names every message with one 64-bit number, made on whichever of its many machines takes the message, without asking any other machine. The first bit is 0. The next 41 bits hold the time, in ticks of a clock that ticks a thousand times a second, counted from the site’s own start; then 10 bits hold the machine’s number, and the last 12 bits count messages made on that machine in the same tick.</p>
+  <p data-pid="273371">Sarah’s message is the third one machine 3 makes in tick T, so its count is 2. The id is a mixed numeral whose bases are powers of two, so the fields simply sit side by side in the bits.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one id from three fields">
+(T \cdot 2^{10} + 3) \cdot 2^{12} + 2 @@ time, machine, count
+= T \cdot 2^{22} + 3 \cdot 2^{12} + 2 @@ spread (4g8); powers add (4g12)
+= T \cdot 2^{22} + \htmlClass{new}{12290} @@ the low 22 bits
+  </pre>
+  <p data-pid="e49ab1">Packed-fields technique: <b>fields of widths a, b and c bits written one after another make one number, the first field times 2ᵇ⁺ᶜ, plus the second times 2ᶜ, plus the third; two such numbers compare as their first fields do, and only when those agree does the next field decide.</b> The lower 22 bits together are at most a numeral of 22 ones, less than one step of the time field, so a later tick always gives a larger id, by 4i10’s place value and 4h9.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the widths allow">
+2^{12} = 4096 @@ ids per machine per tick
+2^{10} = 1024 @@ machines, with no two ids alike
+2^{41} = 86400000 \cdot 25451 + \cdots @@ ticks: 25451 days, about 69 years
+  </pre>
+  <p data-pid="84af50">No two machines can make the same id, because their machine fields differ, and one machine never repeats within a tick, because its count goes up. A machine that needs a 4097th id in one tick waits for the next tick.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp2.3.1</span><span class="ph understand">understand</span>How are several fields packed into one number, and why does putting the time in the highest places make the numbers sort by time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp24">
+  <h2 class="sthead"><span class="stno">4comp24</span>Permission Bits Read in Eights</h2>
+  <p data-pid="eb279a">Claire’s file of lab results shows rwxr-x--- beside its name. The nine letters are nine bits in three groups: what Claire, the owner, may do; what members of the file’s group may do; and what everyone else may do. In each group r is read, w is write and x is run, and a dash is a 0.</p>
+  <p data-pid="5b42c1">Three bits in twos make one digit below 8, since 8 = 2³, so the nine bits are a numeral in eights with three digits, a mixed numeral whose bases are all 8 (4comp22). Read is worth 4, write 2 and run 1.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rwxr-x--- in eights">
+\text{rwx} = 111_2 = 4 + 2 + 1 = 7 @@ the owner
+\text{r-x} = 101_2 = 4 + 1 = 5 @@ the group
+\text{- - -} = 000_2 = 0 @@ everyone else
+\htmlClass{new}{750} @@ the mode, three digits in eights
+  </pre>
+  <p data-pid="81ad4f">Randy is in the file’s group and wants to change it. The system picks exactly one digit: the owner’s if he owns the file, else the group’s if he is in the group, else everyone else’s. He gets the group’s 5, its write bit is 0, and he is refused. A superuser skips these checks; only a superuser may give a file to a new owner. A fourth digit in front can set three more bits: 4 runs a program with its owner’s rights, 2 with its group’s, and 1 lets only a file’s owner remove it from a shared folder.</p>
+  <p data-pid="5b07ba">Permission technique: <b>nine permission bits are three digits in eights, one for the owner, one for the group and one for everyone else, with read worth 4, write 2 and run 1; a request is checked against the one digit that fits the user, owner first, and a mask clears every bit where the mask has a 1.</b> Masking is 4comp3’s AND with a NOT, run bit by bit, so it can be done digit by digit in eights.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a new file, start 666, mask 022">
+6 = 110_2,\ \ 0 = 000_2 @@ owner: nothing cleared, 6
+6 = 110_2,\ \ 2 = 010_2 @@ group: write cleared, 100₂ = 4
+\htmlClass{new}{644} @@ owner reads and writes, others read
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp2.4.1</span><span class="ph understand">understand</span>How do nine permission bits become three digits in eights, which digit is checked for a given user, and what does a mask do to each bit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp25">
+  <h2 class="sthead"><span class="stno">4comp25</span>A Code for a Count That Is Not a Power of Two</h2>
+  <p data-pid="1df2ef">Terry records each throw of a die as bits. There are six faces; number them 0 to 5. Two bits name only 4 faces and three bits name 8, so three bits for every face wastes two codes. Instead give two faces two-bit codes and four faces three-bit codes, chosen so that no code is the start of another.</p>
+  <pre class="lines" data-k="ember" data-label="this page: six faces, two lengths">
+0 \to 00,\ \ 1 \to 01 @@ two bits
+2 \to 100,\ \ 3 \to 101 @@ three bits: face + 2
+4 \to 110,\ \ 5 \to 111 @@ three bits: face + 2
+\htmlClass{new}{2 \cdot 2 + 4 \cdot 3 = 16} @@ bits for all six, not 18
+  </pre>
+  <p data-pid="168635">From here on, on this page, a code is <i>start-free</i> when no code word is the start of another, so a run of code words can be read off without marks between them. For n values with 2ᵏ ≤ n &lt; 2ᵏ⁺¹, let u be the number with n + u = 2ᵏ⁺¹ (4h3); for the die k = 2 and u = 2.</p>
+  <p data-pid="2cb774">Short-and-long technique: <b>to code one of n values, with 2ᵏ ≤ n &lt; 2ᵏ⁺¹ and n + u = 2ᵏ⁺¹, give each value x below u the k-bit numeral of x, and each other value the (k + 1)-bit numeral of x + u; the code is start-free and uses every pattern of k + 1 bits.</b> To read it, take k bits; if they name a number below u the value is found, and if not, take one bit more.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why no short code starts a long one">
+x \ge u \;\Rightarrow\; x + u \ge 2 \cdot u @@ adding keeps order (4h9)
+x + u = 2 \cdot q + r,\ \ r \lt 2 @@ split by 2 (4i6)
+q \text{ is the first } k \text{ bits} @@ the last bit is r
+\htmlClass{new}{q \ge u} @@ so q is never a short code
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp2.5.1</span><span class="ph understand">understand</span>How does a code for a number of values that is not a power of two choose which values get the shorter codes, and why is no short code the start of a long one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp26">
+  <h2 class="sthead"><span class="stno">4comp26</span>Which Tape Goes Out Tonight</h2>
+  <p data-pid="518771">Evita copies her shop’s records onto tape every night and owns five tapes, numbered 0 to 4. On night i she uses the tape whose number is the place of the rightmost 1 of i in twos, as 4math54 chose the disc to move; tape 4 also takes every place above 4.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>night</th><th>in twos</th><th>tape</th></tr>
+    <tr><th>40</th><td>101000</td><td>3</td></tr>
+    <tr><th>44</th><td>101100</td><td>2</td></tr>
+    <tr><th>46</th><td>101110</td><td>1</td></tr>
+    <tr><th>47</th><td>101111</td><td>0</td></tr>
+    <tr><th>48</th><td>110000</td><td>4</td></tr>
+  </table></div>
+  <p data-pid="421342">After night 47 the five tapes hold copies made on nights 47, 46, 44, 40 and 32: none old, one night old, three, seven and fifteen. One copy sits in each doubling of the past.</p>
+  <p data-pid="5335f8">Rightmost-one technique: <b>with tapes numbered 0 to k, on night i use the tape whose number is the place of the rightmost 1 of i, tape k taking every higher place too; tape j comes round every 2ʲ⁺¹ nights and the last two tapes every 2ᵏ, so the copies reach back nearly 2ᵏ nights with one copy in each doubling.</b> Tape j is used on the nights that are an odd number times 2ʲ, and these come 2ʲ⁺¹ apart.</p>
+  <p data-pid="16b090">The common alternative keeps day tapes reused each week, week tapes reused each month, and month tapes reused each year. It follows the calendar where the doubling plan follows a counter; both keep many recent copies and a few old ones.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp2.6.1</span><span class="ph understand">understand</span>How does the rightmost one of the night’s number choose a tape, and how far back do the copies reach with a given number of tapes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp27">
+  <h2 class="sthead"><span class="stno">4comp27</span>How Many Tapes a Restore Needs</h2>
+  <p data-pid="f6d1ba">On Sunday Evita makes a full copy. From Monday to Friday she can copy, each night, either what changed since the last copy of any kind, or what changed since Sunday’s full copy. From here on, on this page, the first is a <i>since-last</i> copy and the second a <i>since-full</i> copy.</p>
+  <p data-pid="1eea99">On Saturday the computer fails. With since-last copies she needs Sunday’s and every one from Monday to Friday, in order: six tapes. With since-full copies she needs Sunday’s and Friday’s: two.</p>
+  <p data-pid="e66c7b">If one day’s changes fill one tape’s worth, a since-last copy is always that size, but the since-full copy on night j holds j days of changes. Over n nights the since-full copies hold a sum 4k8 doubled.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what each kind stores over n nights">
+\text{since-last: } n \text{ days of changes} @@ one day each night
+\text{since-full: } 1 + 2 + \cdots + n @@ night j holds j days
+2 \cdot (1 + \cdots + n) = n \cdot (n + 1) @@ doubled sum (4k8)
+  </pre>
+  <p data-pid="379ef2">Restore technique: <b>after a full copy and n nightly copies, a restore from since-last copies needs the full copy and all n of them, and a restore from since-full copies needs the full copy and the latest one; in exchange the since-full copies grow night by night: twice their total is n · (n + 1) days of changes, where the since-last copies hold n days in all.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp2.7.1</span><span class="ph understand">understand</span>How many copies does a restore need under each kind of nightly copy, and what does the kind that needs fewer cost in storage?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4comp28">
+  <h2 class="sthead"><span class="stno">4comp28</span>Moves to Watch Out For</h2>
+  <p data-pid="980343">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+2^{32} \text{ seconds, so the clock lasts to 2106}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one of the 32 bits marks moments before the start, so the forward count has 31 (4comp21)
+\text{block} = (c \cdot 16 + h) \cdot 63 + s\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; sectors are numbered from 1; the sector’s place, one less, is the last digit (4comp22)
+\text{put the count field first}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the ids would then sort by count, not by time; the time must take the highest places (4comp23)
+666 \text{ with mask } 033 \to 633\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a mask clears bits, it does not take away: 6 with 011₂ cleared is 100₂ = 4, giving 644 (4comp24)
+\text{six faces: three two-bit codes}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; three short codes leave only 11 to start long ones, room for two: five faces, not six (4comp25)
+\text{since-last: restore from the last copy}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each since-last copy holds one night’s changes; the restore needs every one since the full copy (4comp27)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp2.8.1</span><span class="ph understand">understand</span>Which move above forgets a bit kept for another job, and how long does a forward count of seconds last once that bit is set aside?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·comp2.9.1</span><span class="tagq">do</span>Choose a moment, turn it into one count of seconds from the clock’s fixed start, and turn the count back into a date and time by splitting, checking that you return to the moment you chose.</div>
+  <div class="chq"><span class="chid">4·comp2.9.2</span><span class="tagq">make</span>Design a packed identifier of your own: choose widths for a time field, a machine field and a count field, and say how many identifiers each machine can make per tick, how many machines it allows, and when it runs out.</div>
+  <div class="chq"><span class="chid">4·comp2.9.3</span><span class="tagq">converse</span>The short-and-long code is start-free and leaves no pattern unused. Decide whether every start-free code that uses only two lengths, differing by one, and leaves no pattern unused gives the shorter length to exactly as many values as the short-and-long code does, and prove it or give a counterexample.</div>
+  <div class="chq"><span class="chid">4·comp2.9.4</span><span class="tagq">edge</span>Say what the short-and-long code does when the number of values is exactly a power of two, and when it is one more than a power of two, and how many bits it saves in each case over giving every value the longer length.</div>
+  <div class="chq"><span class="chid">4·comp2.9.5</span><span class="tagq">open</span>Old programs that keep time in a short count will fail when it rolls over, and no one knows how many there are. Say how you would search a large body of programs for them, and what any such search cannot promise to find.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04bio4.html">← 4·bio4 · how often does a short word turn up in dna?</a><a href="r04comp3.html">4·comp3 · can marbles, dominoes and water compute? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f6e48a">One count of seconds from 1 January 1970 is <b>Unix time</b>, its start is the <b>Unix epoch</b>, and the 31-bit rollover is the <b>year 2038 problem</b>. Naming a sector by cylinder, head and sector is <b>CHS addressing</b>; the one count that replaced it is <b>logical block addressing</b> (LBA), and the boot limit is the <b>1024-cylinder limit</b>, its byte total the <b>8 GB barrier</b>. A mixed numeral is a numeral in a <b>mixed radix</b>. The 64-bit message names are <b>Snowflake IDs</b>. The nine bits are <b>file-system permissions</b>, set by the command <b>chmod</b> and written in <b>octal</b>; <b>chown</b> changes the owner, the superuser is <b>root</b>, a mask is a <b>umask</b>, and the three extra bits are <b>setuid</b>, <b>setgid</b> and the <b>sticky bit</b>. A start-free code is a <b>prefix code</b>, and the short-and-long code is <b>truncated binary encoding</b>. Choosing tapes by the rightmost 1 is the <b>Tower of Hanoi rotation</b>, and the calendar plan is <b>grandfather-father-son</b>, both <b>backup rotation schemes</b>; since-last copies are <b>incremental backups</b> and since-full copies <b>differential backups</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4a0aaf">Unix was written at Bell Labs by Ken Thompson and Dennis Ritchie from 1969; its clock at first counted sixtieths of a second from 1971, and the start was moved to 1 January 1970, counted in seconds, in the early 1970s. Ritchie filed a patent on the set-user bit in 1973, granted in 1979. The cylinder, head and sector call belongs to the start-up program of the IBM PC of 1981. Twitter announced its Snowflake scheme in 2010. Solomon Golomb’s run-length code of 1966 uses the short-and-long code for its remainder. The Tower of Hanoi itself is Édouard Lucas’s puzzle of 1883 (4math5).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

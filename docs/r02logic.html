@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2·logic · How Do You Test How a Mind Reasons?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r02logi.html">← 2·logi how do two questions sort a pile?</a><a href="r02logic2.html">next: 2·logic2 is there a faster way than the whole truth table? →</a></p>
+  <div class="tags"><span class="tag logic">2·logic · logic</span></div>
+  <h1>How Do You Test How a Mind Reasons?</h1>
+  <p data-pid="6b3508">How do you test how a mind reasons? Ask a question whose right answer is fixed by 1e’s tables or by a plain rule of the world, and watch what people answer instead. The wrong answers are not scattered: most people make the same one, and it shows which case the mind skipped. With a child or an animal that cannot answer in words, build a test that only the step in question can pass, and a second arm that catches every cheaper way to pass. This page turns the cards that can break an if, works a hidden choice by cases, tests a guess where it could fail, counts the nots in a sentence, counts the worlds an argument allows, reads a wrong water line, builds a control that rules out the cheap cue, tests a belief about a belief, and breeds two lines apart.</p>
+  <p class="gesture" data-pid="89f78e">First fix the right answer with the logic you have: the bad row of an if, the cases of an or, the worlds of 2c19. Then find the common wrong answer, and ask which row, case or world it left out. For a test without words, ask what else could make the subject pass, and add an arm where that cheaper thing is present and the step is not.</p>
+</header>
+
+<section class="class step" data-step="2logic1">
+  <h2 class="sthead"><span class="stno">2logic1</span>Turn the Cards That Can Break the Rule</h2>
+  <p data-pid="34eba1">Sarah lays four cards on a table at games night. Each card has a shape on one side and a colour on the other. Face up she shows: a circle, a square, red, and blue. She says: “If a card has a circle on one side, it is red on the other.” Which cards must be turned to check her rule?</p>
+  <p data-pid="dc4d3f">Most people turn the circle and red. Write C for “a circle on one side” and R for “red on the other”: the rule is C ⇒ R, and an if is broken only by its bad row, C true and R false (1e3). So turn every card that could be in that row, and no other.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>card shows</th><th>could it hide the bad row?</th><th>turn it?</th></tr>
+    <tr><th>circle</th><td>yes, if blue is under it</td><td>turn</td></tr>
+    <tr><th>square</th><td>no: the if says nothing of squares</td><td>leave</td></tr>
+    <tr><th>red</th><td>no: red is never the bad row</td><td>leave</td></tr>
+    <tr><th>blue</th><td>yes, if a circle is under it</td><td>turn</td></tr>
+  </table></div>
+  <p data-pid="e5a6ba">Turning red tests the converse, R ⇒ C, which is not the rule (1f9). Turning blue is testing the contrapositive, ¬R ⇒ ¬C, which is the rule in another dress. Bad-card technique: <b>to test a rule “if P then Q” on cards, turn exactly the cards that could hold its bad row: the one showing P and the one showing not-Q.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: which cards can break C ⇒ R">
+C \Rightarrow R \text{ fails only at } C \land \neg R @@ the bad row (1e3)
+C \Rightarrow R \;=\; \neg R \Rightarrow \neg C @@ turn-and-deny (1f9)
+\htmlClass{new}{\text{turn: } C \text{ and } \neg R} @@ the circle and blue
+  </pre>
+  <p data-pid="5eb1c4">Dressed as a rule about who may do what, such as “if a child takes a pudding, the child has eaten the greens”, most people turn the right cards at once, though the table is the same. The mind finds the bad row easily when the bad row is a rule broken by someone.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic.1.1</span><span class="ph understand">understand</span>Which two-sided items must be checked to test a rule of the form “if P then Q”, and which wrong choice tests its converse instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2logic2">
+  <h2 class="sthead"><span class="stno">2logic2</span>One Feature, but Not Both</h2>
+  <p data-pid="8389fe">Mike draws four designs: a black diamond, a white diamond, a black circle and a white circle. He has written down one colour and one shape, and hides the paper. From here on, on this page, a design is a <i>pick</i> when it has the colour he wrote or the shape he wrote, but not both. He says: the black diamond is a pick. Which other designs are picks?</p>
+  <p data-pid="7677ef">Most people name the white diamond and the black circle, since each shares one feature with the black diamond. Work the hidden paper by cases instead (2a5). The black diamond has exactly one of the written features (1c11), so either black is written and the shape is not diamond, or diamond is written and the colour is not black.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>paper says</th><th>white diamond</th><th>black circle</th><th>white circle</th></tr>
+    <tr><th>black, circle</th><td>neither: no</td><td>both: no</td><td>one: pick</td></tr>
+    <tr><th>white, diamond</th><td>both: no</td><td>neither: no</td><td>one: pick</td></tr>
+  </table></div>
+  <p data-pid="cd5fdd">In both cases the white circle is a pick, and the other two are not. Hidden-choice technique: <b>when a fact about one item is given and the rule hides a choice, list every choice the fact allows as a case, work each item in every case, and keep only what holds in all of them.</b> The common answer reasons from the features of the given item, not from the hidden choice, and so never sets in the cases.</p>
+<div class="eqline c6" data-tex="\text{pick} \iff \text{colour} \oplus \text{shape}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic.2.1</span><span class="ph understand">understand</span>How do cases on a hidden choice settle which items fit an or-but-not-both rule, and why does reasoning from a given item’s features go wrong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2logic3">
+  <h2 class="sthead"><span class="stno">2logic3</span>Try a Case That Could Prove You Wrong</h2>
+  <p data-pid="41a8cd">Claire thinks of a rule for lists of three things and says that “sparrow, robin, crow” fits it. Jean may offer lists, and Claire answers “fits” or “does not fit”. Jean guesses “three birds”. She offers “eagle, gull, wren”: fits. “Owl, hen, duck”: fits. Sure now, she says the rule is three birds. It is not: Claire’s rule is “three things that fly”.</p>
+  <p data-pid="93e8df">Every list Jean offered fit her own guess. Write g for the set of lists her guess allows and r for the set the hidden rule allows. Here g ⊆ r (2e9): every list in g is in r, so every test inside g says “fits”, and none can tell g from r.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where a test can tell">
+g \subseteq r @@ the guess sits inside the rule
+x \in g \Rightarrow x \in r @@ every test inside g fits
+\htmlClass{new}{x \notin g,\ x \in r} @@ only here do they part
+  </pre>
+  <p data-pid="3343aa">Had Jean offered “bee, bat, swallow”, which her guess says will fail, the answer “fits” would have broken her guess at once. Breaking-test technique: <b>to find a hidden rule, offer cases your guess says will not fit; a case that fits both your guess and the rule teaches nothing that tells them apart.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic.3.1</span><span class="ph understand">understand</span>Why can tests that fit a guess never show it is too narrow, and what kind of case should a tester offer instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2logic4">
+  <h2 class="sthead"><span class="stno">2logic4</span>Count the Nots</h2>
+  <p data-pid="572d7e">Terry reads a sign in a clinic: “No head injury is too trivial to be ignored.” Everyone who reads it takes it to mean: treat every head injury. Read it slowly against a sentence of the same shape: “No hill is too steep to be climbed” says every hill can be climbed.</p>
+  <p data-pid="c14f96">So the sign says every head injury can be ignored. Count its nots: “no”; “too trivial to be ignored”, which means “so trivial that it cannot be ignored”; and “ignore”, which means “not attend to”. Three nots, and every reader drops one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the sign in marks">
+\neg \exists x\,(H(x) \land \neg G(x)) @@ no injury that cannot be ignored
+= \forall x\,(H(x) \Rightarrow G(x)) @@ a not through a some (2k8)
+\htmlClass{new}{\forall x\,(H(x) \Rightarrow \neg G(x))} @@ what readers take: one not more
+  </pre>
+  <p data-pid="c69aba">Here H(x) is “x is a head injury” and G(x) is “x can be ignored”. The meant sentence and the written one differ by a single not, and with three nots in play no reader keeps count. Not-count technique: <b>count every not in a sentence, those hidden in words like “too … to”, “ignore”, “fail” and “deny” as well as the plain ones; write it in marks and push each not through (2k8), and set the result beside a sentence of the same shape whose meaning is plain.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic.4.1</span><span class="ph understand">understand</span>How do you find what a sentence with several nots really says, and where do nots hide besides the word “not”?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2logic5">
+  <h2 class="sthead"><span class="stno">2logic5</span>Count the Worlds</h2>
+  <p data-pid="0b906e">Evita is given two puzzles. The first: every painter in the club is a singer, and some cooks are painters. Nearly everyone concludes that some cooks are singers, and they are right. The second: no artist is a beekeeper, and every beekeeper is a chemist. Most say “no artist is a chemist”; it does not follow.</p>
+  <p data-pid="67fdf0">Draw small worlds that make the premises so (2c19), as 2k mended Darapti by adding that there is a beekeeper. For the first puzzle every such world has a cook who is a painter and so a singer: one picture. For the second, the premises leave open whether artists are chemists, so the worlds differ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: worlds for the second puzzle">
+\text{world 1: a beekeeper-chemist; an artist} @@ no artist is a chemist
+\text{world 2: add an artist who is a chemist} @@ now some artist is
+\text{world 3: every chemist a beekeeper} @@ no chemist is an artist
+\htmlClass{new}{\text{every world: some chemist is no artist}} @@ the beekeeper
+  </pre>
+  <p data-pid="1a1ada">“No artist is a chemist” fails in world 2; “some artist is a chemist” fails in world 1. Only “some chemist is not an artist” holds in every world, and few people find it. World-count technique: <b>draw every small world the premises allow that differ in what they leave open; a conclusion follows when it holds in every world, and an argument is harder the more worlds it needs, because the mind stops at the first world it draws.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic.5.1</span><span class="ph understand">understand</span>Why do some valid arguments feel easy and others hard, and how does drawing every world the premises allow find the conclusion that follows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2logic6">
+  <h2 class="sthead"><span class="stno">2logic6</span>Which Way Is Level?</h2>
+  <p data-pid="14ce15">A teacher shows children a bottle half full of water, standing upright, and then outline drawings of the same bottle tilted to one side. Each child draws the water’s surface. Many draw it straight across the bottle, as it was when the bottle stood, so that it tilts with the bottle; some grown-ups do the same.</p>
+  <p data-pid="b99d99">The rule of the world is plain: the surface stays level with the ground, whatever the bottle does. The wrong line keeps to another rule: the surface lies square to the bottle’s sides. Both rules give the same line when the bottle stands upright, so no upright bottle can tell which rule a child holds; only a tilted one can, as 2logic3 tested outside the guess.</p>
+<div class="eqline c6" data-tex="\text{upright: both rules agree; tilted: they part}"></div>
+  <p data-pid="86a509">Frame technique: <b>give a task whose right answer is fixed by a plain rule of the world, pick the cases where that rule and the likely wrong rules part, and read each wrong answer for the frame it used: here the bottle, where the ground was meant.</b> Sorting the answers right and wrong within each band of ages is a sift (2f5); comparing the shares that pass from band to band is rung 30’s work.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic.6.1</span><span class="ph understand">understand</span>How does a task with a fixed right answer reveal the frame a mind used, and which cases of the task can tell two rules apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2logic7">
+  <h2 class="sthead"><span class="stno">2logic7</span>A Control Rules Out the Cheap Cue</h2>
+  <p data-pid="49528f">A chimpanzee that has lived with a mirror is put into a short sleep, and a spot of red dye is painted above one eye, where it can be seen only in a mirror. Awake, it is watched first with no mirror, then with one. If it touches the spot only when it sees the mirror, it is using the mirror to look at itself.</p>
+  <p data-pid="de85f3">From here on, a <i>cheap cue</i> is anything other than the step under test that could make a subject pass, and a <i>control</i> is a second arm of the test, the same in every way except the step. Feeling the dye is a cheap cue, so the watch with no mirror is the control: the dye is there, and only the sight of it is missing. A spot of clear paint on the other brow catches the feel of paint as well.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>test</th><th>the step</th><th>the cheap cue</th><th>the control</th></tr>
+    <tr><th>mirror</th><td>knowing the reflection is itself</td><td>feeling the spot</td><td>no mirror; a clear spot</td></tr>
+    <tr><th>drop under glass</th><td>seeing a drop</td><td>feeling the edge</td><td>glass over both sides; a shallow side</td></tr>
+    <tr><th>same as the sample</th><td>choosing by sameness</td><td>going to one place</td><td>places shuffled; new things</td></tr>
+  </table></div>
+  <p data-pid="25ffe3">The second row is a table topped with strong glass: on one side a cloth lies just under it, on the other the same cloth lies on the floor far below. A crawling baby will not cross the deep side to a parent, yet crosses the shallow side, so the glass feels the same and only sight differs. In the third row an animal must choose, of two things, the one that matches a thing shown first; shuffling the sides and offering things never seen stop it from passing by place or by learned pairs.</p>
+  <p data-pid="73f2d1">Control technique: <b>build the test so that a pass needs the step, list every cheap cue that could pass it, and add a control arm that keeps each cue and drops the step; the step is shown only by a pass on the test and a fail on the control.</b></p>
+<div class="eqline c6" data-tex="\text{pass on test} \land \text{fail on control}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic.7.1</span><span class="ph understand">understand</span>What is a control arm of a test for a mind without words, and why must the subject fail the control as well as pass the test?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2logic8">
+  <h2 class="sthead"><span class="stno">2logic8</span>A Belief About a Belief</h2>
+  <p data-pid="09ab25">Joy acts a play for a child with two dolls. Sally puts her marble in her basket and goes out. Anne moves the marble into her own box. Sally comes back. Joy asks: “Where will Sally look for her marble first?” Younger children point to the box; older children point to the basket.</p>
+  <p data-pid="5ea82c">The world says the marble is in the box. Sally’s belief says the basket. “Sally thinks that ( )” is a statement with a gap that takes a whole statement (2d1), so the two can be written apart.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the world and the belief">
+\neg\,\text{basket},\ \text{box} @@ what is so
+\text{Thinks}(\text{Sally},\ \text{basket}) @@ a gap holding a statement (2d2)
+\htmlClass{new}{\text{Thinks}(\text{Anne}, \text{Thinks}(\text{Sally}, \ldots))} @@ one layer more (2d3)
+  </pre>
+  <p data-pid="b93c3d">Two control questions go with it: “Where is the marble really?” and “Where did Sally put it first?” A child who fails those has failed sight or memory, not belief, so only children who pass them are scored. False-belief technique: <b>to test whether a mind tracks another’s belief, make that belief false, so that the belief and the world point different ways; ask where the other will act, and check the world and the memory with control questions.</b> A true belief would prove nothing, since the world alone gives the same answer.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic.8.1</span><span class="ph understand">understand</span>Why must a test of tracking another’s belief use a false belief, and what do its control questions rule out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2logic9">
+  <h2 class="sthead"><span class="stno">2logic9</span>Two Lines Bred Apart</h2>
+  <p data-pid="d6d7cf">A breeder runs rats through a maze and notes each rat’s wrong turns. The rats with the fewest are bred with one another, and the rats with the most with one another, generation after generation, all raised the same way. In time the two lines barely overlap: nearly every rat of the first line beats nearly every rat of the second.</p>
+  <p data-pid="b67362">If skill in the maze came only from rearing, choosing the parents would change nothing, since every pup is raised alike. The lines drew apart, so something passed from parent to pup helps in the maze. The same rearing for both lines is the control, as in 2logic7.</p>
+<div class="eqline c6" data-tex="\text{same rearing} \land \text{lines apart} \Rightarrow \text{passed down}"></div>
+  <p data-pid="4837da">But later tests found the first line no better at other tasks, and in some worse: what was bred was a skill at that maze, not cleverness. Two-line technique: <b>to ask whether the skill a test measures is passed down, breed from the two ends of the test, rear both lines alike, and see whether they draw apart; then test the lines on other tasks before naming what was bred.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic.9.1</span><span class="ph understand">understand</span>How does breeding from the two ends of a test show that a skill is passed down, and why must the bred lines be tested on other tasks?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2logic10">
+  <h2 class="sthead"><span class="stno">2logic10</span>Moves to Watch Out For</h2>
+  <p data-pid="c455a7">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{turn the card showing the then-part}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; that tests the converse; the bad row needs the if-part and the denied then-part (2logic1)
+\text{it shares a feature, so it fits}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; work the hidden choice by cases; sharing one feature with the given item can mean both or neither (2logic2)
+\text{every test fit, so the guess is right}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; tests inside the guess cannot tell it from a wider rule (2logic3)
+\text{the first world fits, so it follows}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a conclusion follows only if it holds in every world the premises allow (2logic5)
+\text{it passed, so it has the step}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a pass counts only beside a fail on the control that keeps the cheap cue (2logic7)
+\text{the bright line is cleverer}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it was bred on one test; other tasks must be tried before naming what was bred (2logic9)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·logic.10.1</span><span class="ph understand">understand</span>Which move above checks an item that cannot break an if, and which item should be checked in its place?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">2·logic.11.1</span><span class="tagq">do</span>Write a rule of the form “if P then Q” about a set of two-sided cards, deal four cards that show P, not-P, Q and not-Q, and say which to turn and what each could show.</div>
+  <div class="chq"><span class="chid">2·logic.11.2</span><span class="tagq">make</span>Make a sentence with three hidden nots whose plain reading and literal meaning differ, and write both in marks.</div>
+  <div class="chq"><span class="chid">2·logic.11.3</span><span class="tagq">converse</span>Turning the P card and the not-Q card tests “if P then Q”. Decide whether the cards a tester wrongly turns for an if are exactly the right cards for its converse, and give a reason from the bad rows.</div>
+  <div class="chq"><span class="chid">2·logic.11.4</span><span class="tagq">edge</span>A subject might pass the false-belief test by the rule “people look where they last saw a thing”, without tracking any belief. Say whether the test as built can tell that rule from tracking belief, and design a case where the two part.</div>
+  <div class="chq"><span class="chid">2·logic.11.5</span><span class="tagq">open</span>Whether any animal other than humans tracks another’s false belief is still argued. Say what test you would trust, which cheap cues it must rule out, and what a pass would and would not show.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r02logi.html">← 2·logi · how do two questions sort a pile?</a><a href="r02logic2.html">2·logic2 · is there a faster way than the whole truth table? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="52f00a">The four cards are the <b>Wason selection task</b> or <b>four-card problem</b>; the version about who may do what is the <b>social contract</b> or <b>drinking-age</b> version. Offering only cases that fit a guess is <b>confirmation bias</b>, shown by the <b>2-4-6 task</b> or <b>rule discovery task</b>, which uses triples of numbers where this page used lists of things. A pick is a <b>THOG</b>, from the <b>THOG problem</b>. A sentence whose nots defeat its readers is a <b>depth-charge sentence</b>, and the clinic sign is the <b>Wason verbal illusion</b>. Counting the worlds is the <b>mental model theory of reasoning</b>, and the second puzzle is a syllogism of the kind it predicts most people miss. The bottle is the <b>water-level task</b>. The dye spot is the <b>mirror test</b>, also the <b>mark test</b> or <b>rouge test</b>; the glass table is the <b>visual cliff</b>; choosing the thing that matches is <b>matching to sample</b>. A cheap cue is a <b>confound</b>, and a control arm a <b>control condition</b>. Sally and Anne are the <b>Sally-Anne test</b>, a <b>false-belief task</b> of <b>theory of mind</b>; a belief about a belief is <b>second-order false belief</b>. The two lines are <b>Tryon’s rat experiment</b>, with its <b>maze-bright</b> and <b>maze-dull</b> rats, an example of <b>selective breeding</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0c3511">Peter Wason set the 2-4-6 task in 1960, the selection task in 1966, the THOG problem in 1977, and, with Shuli Reich, the verbal illusion in 1979. Richard Griggs and James Cox showed the drinking-age version in 1982, and Leda Cosmides argued for the social-contract reading in 1989. Philip Johnson-Laird set out mental models in <i>Mental Models</i> (1983). Jean Piaget and Bärbel Inhelder described the water-level task in 1948. Eleanor Gibson and Richard Walk built the visual cliff in 1960. Gordon Gallup published the mirror test on chimpanzees in 1970. Nadia Ladygina-Kohts used matching to sample with a chimpanzee in the 1910s. Heinz Wimmer and Josef Perner designed the first false-belief task in 1983; Simon Baron-Cohen, Alan Leslie and Uta Frith gave the Sally-Anne form in 1985. Robert Tryon bred his maze-bright and maze-dull lines from the 1920s and reported in 1940; Lloyd Searle found in 1949 that the lines differed little on other tasks.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

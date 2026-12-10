@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·comp · How Do You Shelve Everything So It Can Be Found?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05chem8.html">← 5·chem8 how much of what goes in ends up in the product?</a><a href="r05comp2.html">next: 5·comp2 what sells together? →</a></p>
+  <div class="tags"><span class="tag comp">5·comp · computing</span></div>
+  <h1>How Do You Shelve Everything So It Can Be Found?</h1>
+  <p data-pid="9704f9">How do you shelve everything so it can be found? A village library takes in boxes of donated books. A shelf can hold a book in one place only, so every book needs exactly one place, and books a reader wants together should sit together. A filing scheme is a way of sorting a collection into pieces, which is 2i17’s partition, and then putting the pieces in an order. This page checks a scheme for overlaps and gaps and repairs it with a fixed order of questions, gives books decimal shelf numbers that keep every class together, builds shelf marks from several independent choices joined in a fixed order, and reads every natural grouping out of a table of things and their features.</p>
+  <p class="gesture" data-pid="c14106">Ask of every scheme: does each thing land in exactly one piece? Where it lands in two, put the questions in a fixed order and take the first; where it lands in none, add a last piece for everything else. Then give each piece a code whose order on the shelf keeps related pieces side by side.</p>
+</header>
+
+<section class="class step" data-step="5comp1">
+  <h2 class="sthead"><span class="stno">5comp1</span>Every Book on Exactly One Shelf</h2>
+  <p data-pid="92a5fa">Jean sorts donated books onto four shelves: children’s, novels, cookery and travel. The first box breaks it twice. A children’s novel fits two shelves, and a dictionary fits none.</p>
+  <p data-pid="4acf6b">4logic3’s split tree asked that the branches of a question not overlap and leave nothing out. A shelf scheme asks the same of a pile of things. The shelves are sets of books, and the check is two statements about sets: any two shelves have no common members (2g8), and the merge of all the shelves is the whole pile (2g5). Together they say the shelves are a partition (2i17).</p>
+  <p data-pid="397655">Jean’s labels are conditions, and conditions overlap. So she puts them in a fixed order, and a book goes on the first shelf in the list whose condition it meets. The last shelf takes everything else. Write C, N, K and T for the four conditions; each shelf’s rule is built with 1c’s ands and nots.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shelves as ordered rules">
+\text{children’s: } C @@ asked first
+\text{novels: } N \land \lnot C @@ only if not children’s
+\text{cookery: } K \land \lnot C \land \lnot N @@ 
+\text{travel: } T \land \lnot C \land \lnot N \land \lnot K @@ 
+\htmlClass{new}{\text{other: } \lnot C \land \lnot N \land \lnot K \land \lnot T} @@ the dictionary
+  </pre>
+  <p data-pid="6103fa">First-fit technique: <b>to turn overlapping labels into a partition, put their conditions in a fixed order and send each thing to the first condition it meets, with a last piece for whatever meets none; then no thing lands twice, since only the first counts, and none is left out, since the last piece catches the rest</b>. The order is a choice. Asking novels first would send the children’s novel to the novels. And the last piece needs watching: if it swells, the scheme is missing a shelf.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·comp.1.1</span><span class="ph understand">understand</span>Why does sending each thing to the first condition it meets, in a fixed order with a last piece for the rest, always give a partition, and what does the order still decide?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5comp2">
+  <h2 class="sthead"><span class="stno">5comp2</span>Shelf Numbers That Keep Every Class Together</h2>
+  <p data-pid="d703aa">Jean’s library grows past what five shelves can hold, so she adopts a decimal scheme. Ten classes take the hundreds: 500 is science, 600 technology, 800 literature, 900 history and geography. Each further digit splits the class before it into up to ten. After three digits a decimal point lets the splitting go on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one book’s number, digit by digit">
+600 @@ technology
+630 @@ farming
+636 @@ keeping animals
+\htmlClass{new}{636.7} @@ dogs; 636.8 is cats
+  </pre>
+  <p data-pid="8053a9">Shelf numbers are decimals, fractions over a power of ten (5h8), and they are sorted as decimals, not as strings of whole numbers. To compare two, give them the same number of places with zeros and compare the digits from the left; that is scaling both by one power of ten (5c6).</p>
+  <pre class="lines" data-k="ember" data-label="this page: sorting three numbers">
+636.7,\ \ 636.72,\ \ 636.8 @@ a finer class within dogs sits in the middle
+636.700 < 636.720 < 636.800 @@ the same places
+\htmlClass{new}{0.72 < 0.8} @@ seventy-two hundredths is less than eight tenths
+  </pre>
+  <p data-pid="3b1174">Every number that begins 636.7 is at least 636.7 and less than 636.8. So a class is a stretch of the decimals with nothing from outside it in between, and sorting by number puts each class, at every depth, side by side on the shelf. Two books with one number are told apart by the first letters of the author’s name, sorted as words. Decimal-shelf technique: <b>build a shelf number by refining a three-digit class one digit at a time, after a decimal point once three digits are used, and sort books by the numbers as decimals; each class is then a stretch of the shelf, with its finer classes inside it</b>.</p>
+  <p data-pid="618243">A second scheme, used by many large libraries, starts with letters, as QA for mathematics, and follows them with a whole number, not a decimal: QA 9 comes before QA 76. Reading a scheme’s numbers the wrong way scatters its classes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·comp.2.1</span><span class="ph understand">understand</span>Why does sorting shelf numbers as decimals keep every class, at every depth, side by side on the shelf, and how are two shelf numbers compared?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5comp3">
+  <h2 class="sthead"><span class="stno">5comp3</span>A Shelf Mark Built From Independent Choices</h2>
+  <p data-pid="f3462f">Claire files her recipe cards. Every recipe has a course (starter, main or pudding), a main food (fish, meat, beans or vegetables) and a method (bake, fry or boil), and none of these settles another. She gives each value a code and joins one code from each in a fixed order, with colons: course, then food, then method.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>facet</th><th>values and codes</th></tr>
+    <tr><th>course</th><td>starter S, main M, pudding P</td></tr>
+    <tr><th>food</th><td>fish f, meat m, beans b, vegetables v</td></tr>
+    <tr><th>method</th><td>bake 1, fry 2, boil 3</td></tr>
+  </table></div>
+  <p data-pid="c4a4ef">From here on, a <i>facet</i> is one independent question about every thing in a collection, whose answers split it into pieces. Each facet alone is a partition, as in footing 1, and a shelf mark names one piece of each at once: the common members of three pieces (2g8). The marks are the members of a product of three sets (2i8), so 4k6’s stages multiply.</p>
+<div class="eqline c6" data-tex="3 \cdot 4 \cdot 3 = 36\text{ marks}"></div>
+  <p data-pid="61c3fe">Sorting the marks sorts by the first facet, then within it by the second, as words are sorted letter by letter. So the order of the facets decides what sits together.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four cards in two orders">
+\text{M:b:3, M:f:1, M:f:2, S:f:2} @@ course first: the mains together
+\text{f:M:1, f:M:2, f:S:2, b:M:3} @@ food first: the fish together
+\htmlClass{new}{\text{same cards, different neighbours}} @@ 
+  </pre>
+  <p data-pid="4de79a">Facet technique: <b>split a collection by several independent facets, give each value a code, and build each thing’s mark by joining one code from every facet in a fixed order; there is a mark for every combination, as many as the product of the facets’ sizes, and the first facet in the order decides what sits side by side</b>. A scheme like footing 2’s lists its classes ahead of time, and a combination nobody listed has no number. Facets build the mark for any combination, listed or not. A thing with no answer on some facet gets a code for “none”, so each facet stays a partition.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·comp.3.1</span><span class="ph understand">understand</span>How are shelf marks built from independent facets, how many marks can such a scheme give, and what does the order of the facets decide?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5comp4">
+  <h2 class="sthead"><span class="stno">5comp4</span>Every Natural Grouping in a Table</h2>
+  <p data-pid="3c9f65">Terry has a table of five animals and five features, with a dot where the animal has the feature. She wants every grouping the table itself suggests, not one she imposes.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>fur</th><th>lays eggs</th><th>four legs</th><th>lives in water</th><th>flies</th></tr>
+    <tr><th>cat</th><td>•</td><td></td><td>•</td><td></td><td></td></tr>
+    <tr><th>dog</th><td>•</td><td></td><td>•</td><td></td><td></td></tr>
+    <tr><th>owl</th><td></td><td>•</td><td></td><td></td><td>•</td></tr>
+    <tr><th>frog</th><td></td><td>•</td><td>•</td><td>•</td><td></td></tr>
+    <tr><th>trout</th><td></td><td>•</td><td></td><td>•</td><td></td></tr>
+  </table></div>
+  <p data-pid="52751d">From here on, a <i>tight group</i> is a set of things paired with a set of features, where the features are exactly those all the things share, and the things are exactly those with all the features. The trout alone is not one: it lays eggs and lives in water, and so does the frog. Tighten it, and the frog and the trout together, with those two features, are a tight group.</p>
+  <p data-pid="0e2acb">To find them all, take each feature’s column as the set of animals with a dot in it. The things of every tight group are the whole collection or the common members of some columns; for each, read off the features they share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the eight tight groups, top to bottom">
+\text{all five} @@ no feature shared
+\{\text{cat, dog, frog}\},\ \{\text{owl, frog, trout}\} @@ four legs; lays eggs
+\{\text{cat, dog}\},\ \{\text{frog, trout}\},\ \{\text{owl}\} @@ fur, legs; eggs, water; eggs, flies
+\{\text{frog}\} @@ eggs, legs, water
+\htmlClass{new}{\varnothing} @@ every feature, and no animal has them all
+  </pre>
+  <p data-pid="da7bd5">Drawn with each group just below the groups whose things include its things (2e9), the eight make a diagram: going down, the things shrink and the features grow. Any two groups have one largest group below both, whose things are their common members: the legged group and the egg-laying group meet at the frog. Tight-group technique: <b>from a table of things against features, the things of every tight group are the whole collection or the common members of some features’ columns, and its features are exactly what those things share; ordered by inclusion of things, the groups make a diagram in which features grow as things shrink</b>.</p>
+  <p data-pid="67c117">The frog sits in two groups that are not one inside the other. A table’s natural groupings overlap, so a shelf cannot hold them all. They are the candidates; footing 1’s fixed order or footing 3’s facets turn some of them into a partition.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·comp.4.1</span><span class="ph understand">understand</span>What makes a set of things and a set of features a tight group, how can every tight group be found from a table, and why can a shelf not hold all of them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5comp5">
+  <h2 class="sthead"><span class="stno">5comp5</span>Moves to Watch Out For</h2>
+  <p data-pid="75f24a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{every book has a shelf, since all are named}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; labels can overlap and leave gaps; check both, or use a fixed order with a last shelf (5comp1)
+\text{novels: } N \text{, after children’s: } C\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the second rule must say “and not C”, or the children’s novel lands twice (5comp1)
+636.72 \text{ after } 636.8\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; decimals compare place by place: 0.72 is less than 0.8 (5comp2)
+\text{QA 76 before QA 9}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; that scheme’s numbers after the letters are whole numbers, not decimals (5comp2)
+\text{facets in any order, same shelf}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the first facet decides which things sit side by side (5comp3)
+\{\text{trout}\} \text{ with its features}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the frog has all of them too; tighten to the things that share them all (5comp4)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·comp.5.1</span><span class="ph understand">understand</span>Which move above reads the digits after a decimal point as a whole number, and how should two shelf numbers be compared instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·comp.6.1</span><span class="tagq">do</span>Take a collection of your own things and a list of shelf labels for it. Find one thing that fits two labels and one that fits none, and repair the scheme with a fixed order and a last shelf for everything else.</div>
+  <div class="chq"><span class="chid">5·comp.6.2</span><span class="tagq">make</span>Make up three facets for a collection, with their values and codes, and show how changing the order in which the codes are joined changes which things sit side by side.</div>
+  <div class="chq"><span class="chid">5·comp.6.3</span><span class="tagq">converse</span>A fixed-order list of conditions ending in a shelf for everything else always gives a partition. Decide whether every partition of a collection can be got from such a list, and say how or why not.</div>
+  <div class="chq"><span class="chid">5·comp.6.4</span><span class="tagq">edge</span>In one table every thing has every feature; in another no thing has any. Say what tight groups each table has, and draw their diagrams.</div>
+  <div class="chq"><span class="chid">5·comp.6.5</span><span class="tagq">open</span>Many books are about two subjects at once. Say what a shelf, which holds a book in one place only, must give up, and what a catalogue, which is not a shelf, could do instead.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05chem8.html">← 5·chem8 · how much of what goes in ends up in the product?</a><a href="r05comp2.html">5·comp2 · what sells together? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3ba771">Pieces that do not overlap and leave nothing out are <b>mutually exclusive and collectively exhaustive</b>, the <b>MECE principle</b>; the last shelf is a <b>residual category</b>, often labelled “other”. The decimal scheme is the <b>Dewey Decimal Classification</b>: its hundreds are <b>classes</b>, its tens <b>divisions</b> and its units <b>sections</b>, and the author letters are a <b>Cutter number</b>. The letters-then-whole-number scheme is the <b>Library of Congress Classification</b>. A scheme that lists all its classes ahead of time is <b>enumerative</b>. A facet scheme is a <b>faceted classification</b>, and its most famous form, with codes joined by colons, is <b>colon classification</b>, whose five fundamental facets are personality, matter, energy, space and time; the fixed order of facets is the <b>citation order</b>. A scheme that builds its marks from facets is <b>analytico-synthetic</b>. Finding tight groups is <b>formal concept analysis</b>: the table is a <b>formal context</b>, a tight group a <b>formal concept</b>, its things its <b>extent</b> and its features its <b>intent</b>, tightening is taking the <b>closure</b>, and the diagram is the <b>concept lattice</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="30e151">Barbara Minto set out the MECE rule at the consulting firm McKinsey in the 1960s. Melvil Dewey published his decimal scheme in 1876, and Charles Ammi Cutter devised author tables soon after. The Library of Congress built its scheme from 1897, under Herbert Putnam, with James Hanson and Charles Martel. S. R. Ranganathan published colon classification in 1933. Rudolf Wille founded formal concept analysis in 1982, building on Garrett Birkhoff’s work on lattices, and Bernhard Ganter and Wille gave it its standard textbook in 1999.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

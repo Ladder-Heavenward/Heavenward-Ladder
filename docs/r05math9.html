@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·math9 · Why Does a Self-Working Trick Always Work?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05math8.html">← 5·math8 where did the missing dollar go?</a><a href="r05mech.html">next: 5·mech how can gears add, subtract and divide? →</a></p>
+  <div class="tags"><span class="tag math">5·math9 · mathematics</span></div>
+  <h1>Why Does a Self-Working Trick Always Work?</h1>
+  <p data-pid="7b6241">Why does a self-working trick always work? The magician never peeks, the spectator shuffles, cuts, deals and turns as freely as she likes, and still the right card turns up. Nothing is hidden up a sleeve. Something about the cards or coins is kept by every move the spectator is allowed to make: a count, an even-or-odd, a place written in threes, a spot on a clock of thirteen. This page splits coins in the dark, turns cups two at a time, lets ants bounce, deals three piles three times, cuts a deck that names its own next card, riffles red against black, cuts and turns two cards at a time, sends a hidden card through the order of four others, and follows two walkers down a row of cards until they land together.</p>
+  <p class="gesture" data-pid="2bb635">List the moves the spectator may make. For each, ask what it cannot change: a count, an even-or-odd (4j8), a remainder (5·cb2), the order of things that never pass. Then read the trick’s ending off what was kept, not off what was done.</p>
+</header>
+
+<section class="class step" data-step="5math91">
+  <h2 class="sthead"><span class="stno">5math91</span>Ten Heads in the Dark</h2>
+  <p data-pid="a4affd">Mike is blindfolded at a table of 100 coins. Jean tells him that exactly 10 lie heads up, and nothing more. He must split the coins into two piles with the same number of heads, and he cannot feel which side of a coin is up. He pushes any 10 coins aside and turns every one of them over.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ten coins pushed aside, then turned">
+h \text{ heads among the } 10 \text{ taken} @@ Mike never learns h
+10 - h \text{ tails among them} @@ the rest of the 10
+\text{turned: } 10 - h \text{ heads} @@ every tail is now a head
+\text{the other } 90\text{: } 10 - h \text{ heads} @@ all 10 heads, less the h taken (5b15)
+\htmlClass{new}{10 - h = 10 - h} @@ the piles match
+  </pre>
+  <p data-pid="467a8b">Turn technique: <b>when the number of coins you take equals the number of heads in all, turning every coin you took leaves your pile with as many heads as the rest, whichever coins you took.</b> The heads you took away from the big pile are the tails you could not take, and turning makes those tails into heads. The count Mike cannot see, h, appears on both sides and never has to be known.</p>
+  <p data-pid="83b394">The same count works for any total. Take as many coins as there are heads in all, k of them, and let h be the heads among them: the rest hold k − h heads, and the taken pile, turned, holds k − h too.</p>
+<div class="eqline c6" data-tex="k - h \;=\; k - h \quad\text{for every } h"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math9.1.1</span><span class="ph understand">understand</span>Why does turning every coin of a pile taken blind leave it with as many heads as the rest, and what must the size of the pile be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math92">
+  <h2 class="sthead"><span class="stno">5math92</span>Turning Two Cups at a Time</h2>
+  <p data-pid="f15b2a">Terry sets three cups in a row: down, up, down. She turns two cups at once, the two that are down, and all three stand up. Then she sets them up, down, up, and tells Randy to do the same, turning exactly two cups at every move. He tries for an hour and never gets there.</p>
+  <p data-pid="5d3ce4">From here on, a <i>kept quantity</i> of a trick is a count, or an even-or-odd, that every allowed move leaves as it was. It is 4l3’s kept statement with a number in it. Here the kept quantity is whether the number of cups standing down is even or odd.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what one move does to the cups down">
+\text{both down, turned}: -2 @@ two fewer down
+\text{both up, turned}: +2 @@ two more down
+\text{one of each, turned}: 0 @@ one up, one down: no change
+\htmlClass{new}{\text{down: odd stays odd}} @@ adding −2, 0 or 2 keeps even-or-odd (4j8)
+  </pre>
+  <p data-pid="73302d">Kept-quantity technique: <b>if a kept quantity differs between the start and a goal, no run of allowed moves reaches the goal.</b> Terry’s own start had two cups down, an even number, like the goal’s none. Randy’s start has one cup down, an odd number, and the goal has none, so every one of his moves leaves him one even-or-odd away from it.</p>
+  <p data-pid="30f0ca">The kept quantity says only what can never happen. That the even starts can all be finished needs a recipe as well: turn the two cups that are down, or, with two up and one down, turn one up cup and the down cup to make two down, then turn those two.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math9.2.1</span><span class="ph understand">understand</span>What is a kept quantity, and how does it show that a goal can never be reached from some starts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math93">
+  <h2 class="sthead"><span class="stno">5math93</span>Ants That Pass Through</h2>
+  <p data-pid="133e61">Joy lays a ruler 60 cm long on the table and sets five ants on it, each walking 1 cm a second, at 10 cm walking right, 25 cm walking left, 40 cm walking right, 45 cm walking left and 55 cm walking left. When two ants meet, both turn round. An ant that reaches an end falls off. When does the last ant fall?</p>
+  <p data-pid="92615b">Following the bounces is hard. But Joy cannot tell one ant from another, and a bounce looks exactly like two ants passing through each other and swapping names. So let each ant walk straight on as if alone: the places taken on the ruler at every moment are the same as for the real ants.</p>
+  <pre class="lines" data-k="ember" data-label="this page: each ant walking straight on">
+10 \to\text{: } 60 - 10 = 50\text{ s} @@ right, to the 60 cm end
+25 \gets\text{: } 25\text{ s} @@ left, to the 0 end
+40 \to\text{: } 20\text{ s} \qquad 45 \gets\text{: } 45\text{ s} @@ 
+\htmlClass{new}{55 \gets\text{: } 55\text{ s}} @@ the longest walk
+  </pre>
+  <p data-pid="ef8578">Pass-through technique: <b>when the things that meet are alike, a bounce is a pass with the names swapped; the places taken are the same at every moment, so questions of when are answered by letting each walk straight through, and because the real walkers never pass one another, their order says which one is which.</b></p>
+  <p data-pid="c4a996">So the last ant falls after 55 seconds. Which ant is it? The straight walks reach the 0 end three times, after 25, 45 and 55 seconds, and the ants never pass, so the three leftmost ants, from 10, 25 and 40 cm, fall off on the left in that order. The last to fall is the ant that started at 40 cm walking right.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math9.3.1</span><span class="ph understand">understand</span>Why can bounces between alike walkers be treated as passes, and how does their order tell which walker falls when?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math94">
+  <h2 class="sthead"><span class="stno">5math94</span>Three Piles, Three Deals</h2>
+  <p data-pid="5ea867">Sarah deals 21 cards, one at a time from left to right, into three piles of seven, keeping each pile in the order dealt. Claire thinks of a card and says which pile holds it. Sarah gathers the piles with that pile in the middle, and does all of it twice more. Claire’s card is now the 11th from the top.</p>
+  <p data-pid="1ce9da">Count places from 0 at the top, and on this page write quo(p, 3) for the quotient of p by 3 (4j7). A card at place p goes to the pile its remainder by 3 names, at place quo(p, 3) in that pile. Gathering with its pile in the middle puts 7 cards above it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s card after each deal">
+0 \le p \le 20 @@ anywhere at first
+7 + \mathrm{quo}(p, 3)\text{: } 7 \text{ to } 13 @@ after the first deal
+7 + \mathrm{quo}(7 \text{ to } 13,\, 3)\text{: } 9 \text{ to } 11 @@ after the second
+\htmlClass{new}{7 + 3 = 10} @@ after the third: the 11th card
+  </pre>
+  <p data-pid="709cfc">Evita uses 27 cards in piles of nine, and lets Claire name the place she wants the card to end at: 14. Evita writes 14 in threes, 14 = 1 · 9 + 1 · 3 + 2, and reads the digits from the units up: 2, 1, 1. At the first gather she puts the chosen pile in place 2, at the bottom; at the second in place 1, the middle; at the third in place 1 again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: piles placed d₁, d₂, d₃ (0 top, 2 bottom)">
+q_1 = 9d_1 + \mathrm{quo}(p, 3) @@ first deal and gather
+q_2 = 9d_2 + 3d_1 + \mathrm{quo}(p, 9) @@ second
+q_3 = 9d_3 + 3d_2 + d_1 + \mathrm{quo}(p, 27) @@ third
+\htmlClass{new}{9 + 3 + 2 = 14} @@ p is below 27, so its quotient is 0
+  </pre>
+  <p data-pid="27c314">Three-pile technique: <b>each deal into three piles keeps a card’s quotient by three as its place in its pile, and each gather puts a digit in threes in front of it, the chosen pile’s place; after enough deals the quotient is 0 and the card’s place is the number those digits write (4i8).</b> Sarah’s 21-card trick always chooses the middle, digit 1 with piles of seven, so the place is 7 · 1 + 3 = 10 whatever Claire picked.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math9.4.1</span><span class="ph understand">understand</span>How does dealing into three piles and gathering them work as writing a number in threes, and why does the card’s first place stop mattering?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math95">
+  <h2 class="sthead"><span class="stno">5math95</span>One Card Names the Next</h2>
+  <p data-pid="833a66">Randy’s deck looks shuffled but is not. Each card’s value is three more than the card above it, counting on past the king to the ace (ace 1, jack 11, queen 12, king 13), and the suits come round in the order clubs, hearts, spades, diamonds. Terry cuts it as often as she likes and peeks at the bottom card, the six of spades. Randy names the top card: the nine of diamonds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the start of the deck">
+1♣\ 4♥\ 7♠\ 10♦\ 13♣\ 3♥\ 6♠\ 9♦ @@ values step by 3, suits step by 1
+[13] + [3] = [16] = [3] \text{ in } \mathbb{N}/\!\sim_{13} @@ past the king, round the clock (5·cb2)
+  </pre>
+  <p data-pid="f8734b">From here on, a <i>step stack</i> is a deck in which each card is the card above it moved on by a fixed step, round a clock of values and a clock of suits. A cut moves a run of cards from the top to the bottom. Read as a ring, with the bottom card followed by the top, the deck is the same after any cut: only the place where reading starts has moved. So the card after the bottom one is the top one, three more in value and one suit on.</p>
+  <p data-pid="632561">Does the stack hold each card once? The values are 1 plus 3k for k from 0 to 12, and the remainders of 3k by 13 are all different, by 5h1’s factor-that-shares-nothing, so all thirteen values turn up. The values come round every 13 cards and the suits every 4, so both first come back in step after lcm(13, 4) = 52 cards (5nav3). Before that no card repeats.</p>
+<div class="eqline c6" data-tex="\operatorname{lcm}(13, 4) = 52 \text{: each card once}"></div>
+  <p data-pid="bd89bd">Step-stack technique: <b>a step stack read as a ring is unchanged by any number of cuts, so any one card seen names the cards beside it; it holds every card exactly once when the step shares no divisor with the number of values and the two clocks first come back in step at the size of the deck.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math9.5.1</span><span class="ph understand">understand</span>Why does cutting a step stack leave every card’s neighbours unchanged, and what makes such a stack hold every card exactly once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math96">
+  <h2 class="sthead"><span class="stno">5math96</span>A Riffle Keeps Every Pair Mixed</h2>
+  <p data-pid="245b81">Jean sets a deck red, black, red, black from top to bottom. Mike deals about half of it onto the table one card at a time, which turns that half upside down in order, and riffles the two halves together once, as untidily as he likes. Jean takes the cards off the top two at a time: every pair is one red and one black.</p>
+  <p data-pid="4818dd">After the deal, the top of the dealt pile is the last card dealt and the top of the other pile is the card that came after it, so the two tops differ in colour. Each pile still alternates. A riffle, however done, builds the deck by taking cards from the tops of the two piles in some order.</p>
+  <pre class="lines" data-k="ember" data-label="this page: eight cards, three dealt">
+\text{dealt: } R\,B\,R \quad \text{other: } B\,R\,B\,R\,B @@ tops differ
+\text{take } R, B \text{ (dealt, other)} @@ tops now B and R
+\text{take } R, B \text{ (other, dealt)} @@ tops now R and B
+\htmlClass{new}{RB\ \ RB\ \ RB\ \ RB} @@ any order of taking gives pairs
+  </pre>
+  <p data-pid="e9dd46">Why each pair mixes: say the first card of a pair is red. Its pile’s new top is black, and the other pile’s top was black already, since the tops differed. So the second card is black whichever pile gives it, and after it the tops differ again. That is a kept statement (4l3), checked at every second card; once one pile is empty the other simply alternates.</p>
+  <p data-pid="69c526">Riffle technique: <b>an alternating deck cut into two piles whose top cards differ in colour, then riffled once in any way, gives a deck whose cards taken two at a time from the top each hold one card of each colour.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math9.6.1</span><span class="ph understand">understand</span>Why does a single riffle of an alternating deck leave every pair from the top holding one card of each colour, and what must be true of the two piles before it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math97">
+  <h2 class="sthead"><span class="stno">5math97</span>Cut and Turn Two</h2>
+  <p data-pid="34f6f1">Claire holds six cards face down, numbered 1 to 6 from the top. Evita may, as often as she likes, cut the packet and then turn the top two cards over together, which swaps them and turns both face up or face down. At the end Claire turns over every second card. Every card that began in an even place now faces one way and every card from an odd place the other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ↓ face down, ↑ face up">
+1{\downarrow}\,2{\downarrow}\,3{\downarrow}\,4{\downarrow}\,5{\downarrow}\,6{\downarrow} @@ the start
+4{\uparrow}\,3{\uparrow}\,5{\downarrow}\,6{\downarrow}\,1{\downarrow}\,2{\downarrow} @@ cut two, turn two
+1{\uparrow}\,6{\uparrow}\,2{\downarrow}\,4{\uparrow}\,3{\uparrow}\,5{\downarrow} @@ cut three, turn two
+2{\uparrow}\,6{\downarrow}\,4{\uparrow}\,3{\uparrow}\,5{\downarrow}\,1{\uparrow} @@ cut one, turn two
+\htmlClass{new}{2{\uparrow}\,6{\uparrow}\,4{\uparrow}\,3{\downarrow}\,5{\downarrow}\,1{\downarrow}} @@ every second card turned
+  </pre>
+  <p data-pid="434d4b">From here on, a card’s <i>face-place bit</i> is 1 when it faces up or sits in an even place, but not both: the XOR (4comp3) of its face bit and its place bit. Turning the top two moves each of them one place, from odd to even or back, and turns each over, so each bit changes twice and comes back. A cut moves every card the same number of places round the packet read as a ring; because the number of cards is even, even and odd places stay well defined round the ring (5·cb2), so an odd cut flips every card’s place bit at once.</p>
+  <p data-pid="3c8d28">Cut-and-turn technique: <b>in a packet with an even number of cards, cutting and turning the top two keep which cards share a face-place bit; so cards that began in places of one evenness, all facing one way, end with one bit and the rest with the other, and turning every second card shows the split.</b></p>
+  <p data-pid="58f4d4">Such tricks often end with a down-under deal: the top card to the table, the next to the bottom, and on. That is 4math56’s circle with the first card out at once, and the last card left is at place twice l, where the number of cards is a power of two plus l, less than that power; when l is 0 it is the bottom card.</p>
+<div class="eqline c6" data-tex="10 = 8 + 2 \text{: the 4th card is left}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math9.7.1</span><span class="ph understand">understand</span>What does cutting and turning two cards together keep, and why must the packet have an even number of cards?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math98">
+  <h2 class="sthead"><span class="stno">5math98</span>Four Cards Name the Fifth</h2>
+  <p data-pid="c47b84">Terry draws five cards from a deck. Mike looks at them, hides one, and lays the other four in a row. Jean, who saw nothing else, names the hidden card. Terry drew the three and nine of hearts, the five of spades, the seven of diamonds and the king of clubs.</p>
+  <p data-pid="07f1de">Two of the five share a suit: with four suits and at most one card in each there would be at most four cards (4k5). Mike hides one of the pair and shows the other first, which gives the suit. Put the values on a clock of 13 (5·cb2). Going forward from one value to the other, and forward from the other back to the first, the two gaps add to 13, so one gap is 6 or less. Mike shows the card from which the hidden one is at most 6 forward.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three and nine of hearts">
+9 - 3 = 6 \qquad 3 + 13 - 9 = 7 @@ the two gaps add to 13
+\text{show } 3♥ \text{, hide } 9♥ @@ hidden card is 6 forward
+  </pre>
+  <p data-pid="23dd76">The other three cards say the gap. Rank them low, middle and high by value, ties broken by suit in a fixed order. Three cards have 3! = 6 orders (4k11), one for each gap from 1 to 6. Here the three are the five of spades (low), the seven of diamonds (middle) and the king of clubs (high), and the order for 6 is high, middle, low.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>order</th><th>gap</th></tr>
+    <tr><th>low, middle, high</th><td>1</td></tr>
+    <tr><th>low, high, middle</th><td>2</td></tr>
+    <tr><th>middle, low, high</th><td>3</td></tr>
+    <tr><th>middle, high, low</th><td>4</td></tr>
+    <tr><th>high, low, middle</th><td>5</td></tr>
+    <tr><th>high, middle, low</th><td>6</td></tr>
+  </table></div>
+  <p data-pid="9d696f">Mike lays down three of hearts, king of clubs, seven of diamonds, five of spades. Jean reads hearts, then 3 + 6 = 9: the nine of hearts. Signal technique: <b>to send a hidden thing through the order of the things shown, spend each free choice to shrink what is left to guess, and make sure the orders of what is shown are at least as many as the guesses left.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math9.8.1</span><span class="ph understand">understand</span>How do the choice of which card to hide and the order of the cards shown together name the hidden card, and why is a gap of at most half the clock enough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math99">
+  <h2 class="sthead"><span class="stno">5math99</span>Two Walkers Land Together</h2>
+  <p data-pid="324090">Randy lays thirty cards face up in a row. Aces count 1, number cards count their value, and jacks, queens and kings count 5. Claire secretly picks a number from 1 to 10 and counts to that card, reads its value, counts that many cards on, and so on until a count would run past the end. Her last card is her key card. Randy does the same from his own start, and names her key card.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>places</th><th>values</th></tr>
+    <tr><th>1 to 10</th><td>7 2 6 4 10 8 10 9 2 10</td></tr>
+    <tr><th>11 to 20</th><td>5 5 3 5 8 5 5 5 9 9</td></tr>
+    <tr><th>21 to 30</th><td>3 7 8 1 7 5 2 5 8 1</td></tr>
+  </table></div>
+  <p data-pid="a1588b">From here on, a walker’s <i>count path</i> is the list of places the walker lands on. Claire started at place 2 and Randy at place 7.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two count paths">
+\text{Claire: } 2,\ 4,\ 8,\ 17,\ 22,\ 29 @@ values 2, 4, 9, 5, 7
+\text{Randy: } 7,\ 17,\ 22,\ 29 @@ values 10, 5, 7
+\htmlClass{new}{\text{both at } 17 \text{, so both end at } 29} @@ one path from then on
+  </pre>
+  <p data-pid="a4c8cc">Meeting technique: <b>two count paths that once land on the same card agree from then on, because each next place depends only on the card landed on; and every landing is a fresh chance to meet, so on a long row the paths usually join well before the end.</b> Randy never needs Claire’s start: from any start of his own, he is likely to fall into her path. How likely, worked out exactly, needs rung 30’s chance that steps.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math9.9.1</span><span class="ph understand">understand</span>Why do two count paths that land on the same card stay together, and why are two such paths on a long row likely to meet?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5math910">
+  <h2 class="sthead"><span class="stno">5math910</span>Moves to Watch Out For</h2>
+  <p data-pid="afa203">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{take any } 12 \text{ coins and turn them}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the pile taken must hold as many coins as there are heads in all, here 10 (5math91)
+\text{turning two cups, every start ends all up}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each move keeps whether the cups down are even or odd, so an odd start never reaches none (5math92)
+\text{bouncing ants take longer to fall}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a bounce is a pass with names swapped; the times are those of straight walks (5math93)
+\text{in the middle once, so the card is 11th}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; after one deal it is only somewhere from place 7 to 13; three deals bring it to 10 (5math94)
+\text{a step stack with a step of } 13\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; on the clock of values 13 is 0, so every card would have one value; the step must share no divisor with 13 (5math95)
+\text{show either card of the shared suit first}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the card shown first must be the one from which the hidden card is at most 6 forward (5math98)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·math9.10.1</span><span class="ph understand">understand</span>Which move above forgets what every allowed move keeps, and what does that kept quantity rule out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·math9.11.1</span><span class="tagq">do</span>Lay out a row of cards with values, choose two starts, and follow both count paths until they meet or run off the end. Then change one card so that the two paths never meet.</div>
+  <div class="chq"><span class="chid">5·math9.11.2</span><span class="tagq">make</span>Make a version of the pile-dealing trick with a different number of piles, and say how many cards and how many deals it needs to bring any card to any place the spectator names.</div>
+  <div class="chq"><span class="chid">5·math9.11.3</span><span class="tagq">converse</span>If a kept quantity differs between the start and a goal, no run of moves reaches the goal. Decide whether the converse holds: if every kept quantity you can find agrees, must the goal be reachable? Give an example or a reason.</div>
+  <div class="chq"><span class="chid">5·math9.11.4</span><span class="tagq">edge</span>In the cut-and-turn trick the packet has an odd number of cards. Say what goes wrong with the place bit after a cut, and whether any version of the trick survives.</div>
+  <div class="chq"><span class="chid">5·math9.11.5</span><span class="tagq">open</span>For count paths on a row of cards, say what rule for the cards’ values would make two paths meet as often as possible, and how you would test a rule that you cannot prove best.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05math8.html">← 5·math8 · where did the missing dollar go?</a><a href="r05mech.html">5·mech · how can gears add, subtract and divide? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="70c823">A kept quantity is an <b>invariant</b>, and an even-or-odd one is a <b>parity invariant</b>. The coin split is the <b>blindfolded coin puzzle</b>, the cups are the <b>three cups problem</b>, and the ants are <b>ants on a log</b> (or ants on a stick). The three-pile trick is the <b>Twenty-One Card Trick</b>, and the version that brings a card to a named place is <b>Gergonne’s three-pile trick</b>, a use of <b>ternary</b> numerals. A step stack is the <b>Si Stebbins stack</b>, one of the <b>memorized</b> or <b>cyclic stacks</b>; other self-working tricks built on a set-up deck include <b>Out of This World</b> and <b>The Four Burglars</b>. The riffle fact is the <b>Gilbreath principle</b> (its first form) and the riffle a <b>Gilbreath shuffle</b>. Cutting and turning two is <b>CATO</b>, from Bob Hummer’s tricks, and the down-under deal is a case of the <b>Josephus problem</b>. The two walkers are the <b>Kruskal count</b>, and the hidden fifth card is <b>Fitch Cheney’s five-card trick</b>; its first step is the <b>pigeonhole principle</b>, which rung 42 names.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="143271">A twenty-one card trick appears in Claude-Gaspard Bachet’s <i>Problèmes plaisans et délectables</i> of 1612, and Joseph Diaz Gergonne set out the general three-pile analysis in 1813 to 1814. The Si Stebbins stack is named for William Henry Coffrin, who performed as Si Stebbins and published it in 1898. Paul Curry published Out of This World in 1942. Bob Hummer, an American magician, sold small booklets of tricks built on cutting and turning in the 1940s and 1950s. Norman Gilbreath published the riffle principle in 1958. William Fitch Cheney Jr., a mathematician, devised the five-card trick, which Wallace Lee printed in <i>Math Miracles</i> in 1950. Martin Kruskal, a physicist, devised the count in the 1970s, and Martin Gardner wrote about it in 1978. No first source is settled for the blindfolded coins, the three cups or the ants.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

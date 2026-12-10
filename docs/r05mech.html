@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·mech · How Can Gears Add, Subtract and Divide?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05math9.html">← 5·math9 why does a self-working trick always work?</a><a href="r05mech2.html">next: 5·mech2 how much can a farm machine cover and pull? →</a></p>
+  <div class="tags"><span class="tag mech">5·mech · mechanical engineering</span></div>
+  <h1>How Can Gears Add, Subtract and Divide?</h1>
+  <p data-pid="01f81c">How can gears add, subtract and divide? A bicycle’s gears are compared by one number that goes back to bicycles with a huge front wheel. A gear set that rides around a central gear gives three different ratios from the same teeth. A car’s back axle lets one wheel turn faster than the other on a bend, and an old chariot used the same trick to keep a pointer facing one way. A worm, a flexing ring or a wobbling disc gives a reduction of a hundred to one in a hand’s width. Two screw threads that nearly match move a nut by a hair. A machinist divides a circle into fifty-one equal parts, and a cutting machine makes gear teeth by rolling. Each is 5eng1’s count of teeth, but now gears add their turns, take one turn from another, and divide a turn by a fraction. This page works each one with 5c’s fractions and 5g’s equations.</p>
+  <p class="gesture" data-pid="918679">Count teeth, threads and holes, and write every turn as a fraction with a sign. Where a gear rides on a moving arm, hold the arm still first, then add the same turn to every part. Where two motions nearly cancel, subtract them: a small difference of two counts makes a large reduction. Check every answer by what must stay still.</p>
+</header>
+
+<section class="class step" data-step="5mech1">
+  <h2 class="sthead"><span class="stno">5mech1</span>Gear Inches, Steps and the Chain’s Pulse</h2>
+  <p data-pid="5e7182">Randy’s bicycle has a chainring of 50 or 34 teeth, cogs from 11 to 32 teeth, and a wheel 27 inches across. Before chains, bicycles had the pedals fixed on a huge front wheel, so one pedal turn rolled one turn of that wheel. Riders still compare gears by the diameter of the big wheel that would roll as far: the wheel’s diameter times the chainring over the cog (5eng5).</p>
+  <p data-pid="00be07">From here on, a gear’s <i>big-wheel size</i> is the wheel’s diameter times the chainring’s teeth over the cog’s teeth: the diameter of a wheel that would go as far for one pedal turn with the pedals fixed on it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: big-wheel sizes, 27 inch wheel">
+27 \cdot \tfrac{50}{11} = \tfrac{1350}{11} \approx 122.7 @@ top gear, in inches
+27 \cdot \tfrac{34}{32} \approx 28.7 @@ bottom gear
+\tfrac{11}{12}:\ \text{a drop of } \tfrac{1}{12} \approx 8\% @@ from cog 11 to cog 12 (5h10)
+\tfrac{28}{32} = \tfrac78:\ \text{a drop of } 12.5\% @@ from cog 28 to cog 32
+\htmlClass{new}{90 \cdot \tfrac{12}{11} \approx 98 \text{ pedal turns a minute}} @@ same speed after the shift (5j3)
+  </pre>
+  <p data-pid="a7277e">Gear-size technique: <b>a gear’s big-wheel size is the wheel’s diameter times the chainring’s teeth over the cog’s; a shift multiplies it by the old cog over the new cog, and to keep the same speed the pedal rate changes in inverse proportion.</b> No front wheel could be 122 inches across; the chain is what made a small wheel ride like one.</p>
+  <p data-pid="d55124">The chain does not wrap a circle. It lies on the cog as on a figure with one straight side per tooth, so the distance from the cog’s centre to where the chain pulls swings a little, once per tooth, and the chain’s speed pulses with it. The fewer the teeth, the bigger the swing: an 11 pulses more than a 32. How big the swing is needs rung 21’s measure of angles.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·mech.1.1</span><span class="ph understand">understand</span>How is a bicycle gear’s big-wheel size found, how does a shift change it, and why does the chain’s speed pulse more on a small cog?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5mech2">
+  <h2 class="sthead"><span class="stno">5mech2</span>Gears That Ride Around a Gear</h2>
+  <p data-pid="988fdd">Inside Joy’s hand drill is a gear set of four parts. A sun gear of 24 teeth sits in the middle. Planet gears of 24 teeth mesh with it and ride on an arm, the carrier, that can turn about the same centre. Around them is a ring of 72 teeth cut on its inside. The tooth sizes fit: 24 + 24 + 24 = 72 across (5eng7).</p>
+  <p data-pid="bf1214">A ring’s inside teeth turn the same way as the gear meshing them, and the count of teeth is the same as in 5eng1. Hold the carrier still and every gear is in a plain row. Then turn the whole set together, carrier and all, through some turn x: that adds x to every part and changes no meshing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ring held still">
+\text{carrier held, sun } {+1} @@ start
+\text{planet } {-1},\ \text{ring } {-}\tfrac{24}{72} = {-}\tfrac13 @@ meshing; inside teeth keep the way
+\text{add } x \text{ to all: ring } {-}\tfrac13 + x = 0 @@ make the held part read 0
+x = \tfrac13:\ \text{sun } \tfrac43,\ \text{carrier } \tfrac13 @@ 
+\htmlClass{new}{\text{carrier} = \tfrac14 \text{ of the sun’s turns}} @@ sun over sun plus ring: 24/96
+  </pre>
+  <p data-pid="d05706">Ride-along technique: <b>to find the turns of a gear set whose gears ride on a carrier, hold the carrier still and find every part’s turns by meshing; then add one turn x to every part, carrier included, and choose x so the part that is really held reads 0.</b> The same table gives the set’s other uses. Hold the sun and turn the ring: the carrier makes three quarters of the ring’s turns. Hold the carrier: the ring makes a third of a turn the other way. One set, three ratios, chosen by which part is held.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·mech.2.1</span><span class="ph understand">understand</span>For a gear set whose gears ride on a turning carrier, why can you hold the carrier first and then add one turn to every part?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5mech3">
+  <h2 class="sthead"><span class="stno">5mech3</span>The Differential Averages</h2>
+  <p data-pid="430a61">On a bend, the outer wheel of Mike’s car rolls farther than the inner one, so the two must turn at different rates while the engine drives both. Between them sits a differential: each wheel’s shaft ends in a bevel gear, the two of the same size, and small pinions on a carrier mesh with both. The engine turns the carrier.</p>
+  <pre class="lines" data-k="ember" data-label="this page: footing 2’s table again">
+\text{carrier held: left } {+1},\ \text{right } {-1} @@ equal gears, through the pinion
+\text{add } x:\ \text{left } 1 + x,\ \text{right } {-1} + x @@ carrier x
+\tfrac{(1 + x) + (-1 + x)}{2} = x @@ the mean of the two
+\htmlClass{new}{\text{carrier} = \tfrac{\text{left} + \text{right}}{2}} @@ whatever x is
+  </pre>
+  <p data-pid="fcc5da">Averaging technique: <b>in a differential with two equal side gears, the carrier turns the mean of the two side shafts’ turns, so any two of the three fix the third; the gears add the two turns and halve them.</b> With the carrier at 10 turns, the wheels can turn 10 and 10 on the straight, or 11 and 9 on a bend. With one wheel on ice and the other gripping still, the free wheel spins at 20, twice the carrier, which is why such a car can stand with one wheel spinning.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·mech.3.1</span><span class="ph understand">understand</span>Why does the carrier of a differential turn the mean of its two side shafts, and what follows when one shaft is held still?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5mech4">
+  <h2 class="sthead"><span class="stno">5mech4</span>A Pointer That Keeps Its Heading</h2>
+  <p data-pid="66a9ff">A chariot carries a figure whose arm points one way, south, however the chariot turns. Each road wheel drives one side of a differential, the left side through an extra gear so it is reversed; by footing 3 the carrier then turns half of right turns less left turns. The pointer is geared to the carrier to turn that much, the other way from the chariot’s turning.</p>
+  <p data-pid="bdf215">Why half? Let the wheels be as wide across as they are apart. When the chariot goes once round a bend, each wheel rolls round a circle, and the right wheel’s circle is wider than the left’s by twice the gap between the wheels. The way round a circle is in proportion to its width, as rung 21 shows, so the right wheel rolls farther by the way round two wheels.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one full turn of the chariot">
+\text{widths: } 2r + \text{gap},\ 2r - \text{gap} @@ outer and inner circles
+\text{difference of widths: } 2 \cdot \text{gap} @@ whatever r is
+\text{right turns} - \text{left turns} = 2 @@ one wheel turn rolls the way round one gap
+\htmlClass{new}{\text{pointer: } \tfrac12 \cdot 2 = 1 \text{ turn back}} @@ cancels the chariot’s one turn
+  </pre>
+  <p data-pid="8399b0">Heading technique: <b>gear a differential so its carrier turns by half the difference of the two road wheels’ turns, and set the pointer to turn by that against the chariot; with wheels as wide as they are apart, the pointer turns back exactly as much as the chariot turns, so it keeps its heading.</b></p>
+  <p data-pid="8d0c8a">The rule is exact only if the wheels are exact. Make the right wheel 1% wider and drive straight for 1000 turns of the left: the right makes about 990, the difference reads 10, and the pointer swings round 5 times on a straight road. Every slip of a wheel adds its own error, and nothing ever takes it away.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·mech.4.1</span><span class="ph understand">understand</span>How does a differential make a pointer keep its heading when the vehicle turns, and why does a small difference in wheel size spoil it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5mech5">
+  <h2 class="sthead"><span class="stno">5mech5</span>A Hundred to One in a Hand’s Width</h2>
+  <p data-pid="679da0">Claire’s robot arm needs its joint to turn a hundredth as fast as its motor, in a space the size of a hand. Three drives do it. A worm is a screw with one thread meshing a wheel; one turn of the worm moves the wheel on by one tooth, so a 40-tooth wheel turns a fortieth.</p>
+  <p data-pid="862dfb">A flexing drive has a thin ring with 200 outside teeth inside a fixed ring with 202 inside teeth, and an oval cam, turned by the motor, pushes the thin ring into mesh at two places. A wobbling-disc drive has a disc with 9 lobes rolling inside a fixed ring of 10 pins. Each is footing 2’s table, with the cam or the wobble as the carrier.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the flexing drive, outer ring held">
+\text{cam held, outer ring } {+1} @@ start
+\text{thin ring } {+}\tfrac{202}{200} @@ inside teeth keep the way
+\text{add } {-1}:\ \tfrac{202}{200} - 1 = \tfrac{2}{200} @@ outer ring now reads 0; cam −1
+\htmlClass{new}{\text{thin ring} = -\tfrac{1}{100} \text{ per cam turn}} @@ the other way
+\text{wobbling disc: } -\tfrac{10 - 9}{9} = -\tfrac19 @@ the same table
+  </pre>
+  <p data-pid="7c4128">Near-match technique: <b>when two meshing parts differ by one or two teeth and one is held, each turn of the cam or wobble moves the other on by that difference, so the output turns the difference over its own teeth, the other way; a worm moves its wheel on by its number of threads for each turn.</b> A small difference of two counts divides the turn by a large number.</p>
+  <p data-pid="381b64">A worm with one fine thread often cannot be turned backwards by its wheel: push on the joint and the worm stays put. Whether a given worm holds depends on how steep its thread is and how hard its surfaces grip, and that test waits for rung 21.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·mech.5.1</span><span class="ph understand">understand</span>How do two meshing parts that differ by one or two teeth give a very large reduction, and how is the reduction read off the counts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5mech6">
+  <h2 class="sthead"><span class="stno">5mech6</span>Two Threads That Nearly Match</h2>
+  <p data-pid="bb689d">Terry’s telescope mirror tilts on a screw that must move it by a hair. The screw’s spindle carries two threads. The upper thread runs in the frame and moves the spindle 1.0 mm for each turn. The lower thread runs in a nut that holds the mirror and cannot turn; it moves the nut 0.9 mm along the spindle for each turn, back the way the spindle went.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one turn of the knob">
+\text{spindle in the frame: } {+}1.0 \text{ mm} @@ the upper thread
+\text{nut on the spindle: } {-}0.9 \text{ mm} @@ the lower thread, the same hand
+1.0 - 0.9 = 0.1 \text{ mm} @@ the nut, against the frame
+\htmlClass{new}{\tfrac{0.1}{50} = 0.002 \text{ mm a mark}} @@ a knob with 50 marks
+  </pre>
+  <p data-pid="2ac911">Two-thread technique: <b>two threads of the same hand on one spindle, one in the frame and one in a nut that cannot turn, move the nut by the difference of their advances for each turn; threads of opposite hands move it by the sum.</b> Neither thread need be fine. Two coarse, strong threads that nearly match give a motion finer than any thread that could be cut, and with opposite hands the same parts make a quick pull.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·mech.6.1</span><span class="ph understand">understand</span>How do two screw threads on one spindle give a motion much finer than either thread, and what changes when the threads are of opposite hands?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5mech7">
+  <h2 class="sthead"><span class="stno">5mech7</span>Dividing a Circle by Holes</h2>
+  <p data-pid="39ed57">Mike must cut a gear of 52 teeth, so he must turn the blank by exactly a fifty-second of a turn between cuts. His dividing head turns the blank by a worm and wheel of 40 to 1: forty turns of the crank make one turn of the blank. The crank has a pin that drops into holes on a plate, and the plates have circles of 15 to 20, of 21, 23, 27, 29, 31 and 33, and of 37, 39, 41, 43, 47 and 49 holes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: crank turns for one division">
+52:\ \tfrac{40}{52} = \tfrac{10}{13} = \tfrac{30}{39} @@ 30 holes on the 39 circle
+6:\ \tfrac{40}{6} = 6\tfrac23 = 6\tfrac{12}{18} @@ 6 turns and 12 holes on the 18
+17:\ \tfrac{40}{17} = 2\tfrac{6}{17} @@ 2 turns and 6 holes on the 17
+\htmlClass{new}{51:\ \tfrac{40}{51},\ \text{no circle of } 51k} @@ no plate will do
+  </pre>
+  <p data-pid="5b35f8">Hole-circle technique: <b>to divide a circle into N equal parts with a 40 to 1 worm, turn the crank 40 over N turns; write the part of a turn in lowest terms and scale it to a hole circle whose count is a multiple of its bottom (5h1); when no circle is such a multiple, plain dividing cannot do it.</b> Two arms on the plate are set to span the holes, so a tired hand does not miscount.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·mech.7.1</span><span class="ph understand">understand</span>How is the crank’s turn found for dividing a circle into equal parts with a worm and hole plate, and which counts of parts can no plate give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5mech8">
+  <h2 class="sthead"><span class="stno">5mech8</span>When No Circle Fits</h2>
+  <p data-pid="f644e9">Mike now needs 51 teeth, which no plate gives. He picks a nearby count that one does, 48, and sets the crank for it: 40 over 48 is five sixths, 15 holes on the 18 circle. Then he gears the plate to the blank’s spindle, so the plate itself creeps round while he cranks and makes up the difference. Let s be the spindle’s turns and k the plate’s turns for each spindle turn.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 51 parts, set for 48">
+\text{crank, against the frame: } 40s @@ the worm
+\text{crank, against the plate: } (40 - k)s @@ the plate has turned ks
+(40 - k) \cdot \tfrac{1}{51} = \tfrac{40}{48} @@ one division, one fifty-first
+40 - k = \tfrac{40 \cdot 51}{48} = 42\tfrac12 @@ 5g
+\htmlClass{new}{k = -2\tfrac12:\ \text{gears } 40 \text{ to } 16} @@ the plate turns the other way
+  </pre>
+  <p data-pid="0a2226">Creeping-plate technique: <b>to divide into N parts when no hole circle fits, set the crank for a nearby count M that one does, and gear the plate to the spindle so it turns 40 times (M − N) over M for each spindle turn; the plate’s creep adds or takes away exactly the difference.</b> Here M − N is −3, so the plate turns against the crank, set by an extra gear in the train.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·mech.8.1</span><span class="ph understand">understand</span>When no hole circle gives the count of parts needed, how does gearing the plate to the spindle make up the difference, and how is the plate’s ratio found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5mech9">
+  <h2 class="sthead"><span class="stno">5mech9</span>Cutting Teeth by Rolling</h2>
+  <p data-pid="20950d">A gear factory cuts Claire’s 40-tooth gears on a hobbing machine. The cutter, the hob, is a worm whose thread is notched into cutting edges; seen from the side, its edges look like a straight-sided toothed bar. As the hob turns, the blank turns with it, as if a toothed bar were rolling the blank along, and the edges carve teeth of the right curved shape with no template.</p>
+  <p data-pid="a35288">Like footing 5’s worm, a hob with one thread moves the blank on by one tooth for each turn. This machine’s fixed gears turn the blank a twenty-fourth of a turn for each hob turn, times a fraction set by two change gears.</p>
+  <pre class="lines" data-k="ember" data-label="this page: change gears, one-thread hob">
+\text{blank: } \tfrac{1}{40} \text{ turn per hob turn} @@ one tooth of 40
+\tfrac{1}{24} \cdot g = \tfrac{1}{40},\ \ g = \tfrac{24}{40} = \tfrac35 @@ the change-gear fraction
+\tfrac35 = \tfrac{36}{60}:\ 36 \text{ drives } 60 @@ two gears from the set
+\htmlClass{new}{52 \text{ teeth: } \tfrac{24}{52} = \tfrac{6}{13} = \tfrac{30}{65}} @@ 30 drives 65
+  </pre>
+  <p data-pid="354691">Rolling-cut technique: <b>a cutter shaped like a straight-sided toothed bar, rolled against the blank, cuts teeth of the right shape for any count; the blank must turn on by the hob’s number of threads in teeth for each hob turn, and the change gears are that fraction divided by the machine’s fixed fraction.</b> A two-thread hob doubles the fraction. A gear shaper does the same with a cutter shaped like a gear, rolled with the blank in the ratio of their teeth.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·mech.9.1</span><span class="ph understand">understand</span>How does a rolling cutter make teeth of the right shape for any count, and how are the change gears found for a given count of teeth?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5mech10">
+  <h2 class="sthead"><span class="stno">5mech10</span>Moves to Watch Out For</h2>
+  <p data-pid="c03108">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{shift to a bigger cog, same pedal rate, same speed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the big-wheel size drops by old cog over new, and so does the speed at one pedal rate (5mech1)
+\text{planetary: ring over sun, as a plain pair}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; hold the carrier, then add one turn to every part, so the held part reads 0 (5mech2)
+\text{differential: carrier is the sum}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the carrier turns the mean of the two sides, half the sum (5mech3)
+\text{a } 202 \text{ ring over } 200:\ \text{ratio } \tfrac{200}{202}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; with the outer ring held, the output turns the difference over its teeth: a hundredth (5mech5)
+\text{two threads add their advances}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; threads of the same hand subtract; only opposite hands add (5mech6)
+\text{no hole circle of } 51,\ \text{so } 51 \text{ is impossible}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; gear the plate to creep, with a count a circle does give (5mech8)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·mech.10.1</span><span class="ph understand">understand</span>Which move above forgets that a carrier can turn, and what table puts it right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·mech.11.1</span><span class="tagq">do</span>Choose a sun, planet and ring that fit together, and find all three ratios the set gives by holding each part in turn. Check one by turning the whole set together.</div>
+  <div class="chq"><span class="chid">5·mech.11.2</span><span class="tagq">make</span>Make up a count of parts that no hole circle of this page gives, and work out a creeping-plate setting for it, with the crank setting and the change gears.</div>
+  <div class="chq"><span class="chid">5·mech.11.3</span><span class="tagq">converse</span>Every differential with equal side gears averages its two shafts. Decide whether every gear set in which one part turns the mean of two others must be a differential with equal side gears, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">5·mech.11.4</span><span class="tagq">edge</span>A two-thread spindle has both threads of exactly the same advance and the same hand. Say what the nut does, and what a designer would use such a spindle for, if anything.</div>
+  <div class="chq"><span class="chid">5·mech.11.5</span><span class="tagq">open</span>Old accounts describe a chariot that kept its pointer facing one way, but how the first ones were geared is not known. Say what a builder of the time could have done instead of a differential, and how you would test which a surviving account describes.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05math9.html">← 5·math9 · why does a self-working trick always work?</a><a href="r05mech2.html">5·mech2 · how much can a farm machine cover and pull? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b19b6c">The big-wheel size is <b>gear inches</b>, and the distance for a pedal turn is the <b>development</b>; the high-wheeled bicycle is the <b>penny-farthing</b> or <b>high wheeler</b>, and the chain’s pulse is the <b>polygon effect</b> or <b>chordal action</b>. A gear set that rides around a gear is an <b>epicyclic</b> or <b>planetary gear train</b>, with <b>sun</b>, <b>planet</b>, <b>carrier</b> and <b>ring</b> (or <b>annulus</b>) gears; holding the carrier and then adding a turn is the <b>tabular method</b>, and the rule it gives is <b>Willis’s formula</b>. The car’s averaging gear is the <b>differential</b>, and the chariot is the <b>south-pointing chariot</b>. The worm drive is a <b>worm gear</b>, the flexing drive a <b>strain wave gear</b> or <b>harmonic drive</b>, with its <b>wave generator</b>, <b>flexspline</b> and <b>circular spline</b>, and the wobbling-disc drive a <b>cycloidal drive</b>; a worm that cannot be driven backwards is <b>self-locking</b>. Two threads that nearly match make a <b>differential screw</b>. The dividing head is an <b>indexing head</b>; plain dividing is <b>simple indexing</b> and the creeping plate is <b>differential indexing</b>. Cutting by rolling is <b>gear generation</b>: by a <b>hob</b> it is <b>hobbing</b>, by a gear-shaped cutter <b>gear shaping</b>, and the curve the straight-sided bar carves is the <b>involute</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="89c53d">Accounts from China credit Ma Jun with building a south-pointing chariot in the third century; George Lanchester showed in 1947 how a differential could work it. Onésiphore Pecqueur patented a differential for road vehicles in 1827. Robert Willis set out the tabular way of finding epicyclic speeds in <i>Principles of Mechanism</i>, 1841. C. Walton Musser invented the strain wave gear in the 1950s, and Lorenz Braren patented the cycloidal drive in the 1920s. Joseph Brown of Brown and Sharpe made the universal dividing head in the 1860s, with hole plates much like this page’s. Christian Schiele patented a hob in 1856, Hermann Pfauter built a hobbing machine in 1897, and Edwin Fellows the gear shaper in 1896. Gear inches date from the high wheelers of the 1870s and 1880s, when a rider’s gear was the size of the front wheel.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

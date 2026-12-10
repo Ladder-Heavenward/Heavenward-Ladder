@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6·econ6 · How Do You Choose When You Cannot Know the Odds?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r06econ5.html">← 6·econ5 how can a committee mirror its voters?</a><a href="r06eng.html">next: 6·eng which design should you choose? →</a></p>
+  <div class="tags"><span class="tag econ">6·econ6 · economics</span></div>
+  <h1>How Do You Choose When You Cannot Know the Odds?</h1>
+  <p data-pid="b21283">How do you choose when you cannot know the odds? A stall holder orders stock a week before the fair with no forecast to go on. A buyer faces four bicycles that each win on something. A household must pick a chore rota that gives each person a different amount of free time. In each case there is a table: one row for each thing you can do, one column for each way things may turn out, or for each person affected. No chances are known, so nothing tells you how much each column counts. This page first throws out the rows that are outclassed, then compares the rest by their worst cell, their best cell, a blend of the two, their total, and their largest shortfall from the best, and finds the rules pick differently. It then chooses by single tests taken in a fixed order, stops at the first option that is good enough, and ranks the rows of a table of people by their sum, by their worst-off person and by their product.</p>
+  <p class="gesture" data-pid="f5fc68">Lay the choice out as a table, rows for what you can do and columns for what may happen. Throw out any row another row beats or matches in every column. Then say which rule you are using and why: look only at the worst cell, only at the best, at a blend, at the total, at the shortfalls, or at one column at a time in a fixed order. Different rules pick different rows; the table cannot choose the rule for you.</p>
+</header>
+
+<section class="class step" data-step="6econ61">
+  <h2 class="sthead"><span class="stno">6econ61</span>Outclassed Rows, the Worst Cell and the Best</h2>
+  <p data-pid="0c4440">Jean runs a stall at a summer fair and must order her stock a week ahead. The day may be sunny, cloudy or wet, and she has no forecast. She can stock ice cream, soup, umbrellas, tea, or half ice cream and half soup. Her profit, in coins, for each stock and each weather is in the table.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>stock</th><th>sun</th><th>cloud</th><th>rain</th></tr>
+    <tr><th>ice cream</th><td>100</td><td>20</td><td>10</td></tr>
+    <tr><th>soup</th><td>10</td><td>20</td><td>90</td></tr>
+    <tr><th>umbrellas</th><td>0</td><td>10</td><td>80</td></tr>
+    <tr><th>tea</th><td>40</td><td>20</td><td>30</td></tr>
+    <tr><th>half and half</th><td>70</td><td>18</td><td>60</td></tr>
+  </table></div>
+  <p data-pid="1c3570">From here on, a <i>choice table</i> has one row for each thing you can do and one column for each way things may turn out, and each cell says what that row gets in that column. A row is <i>outclassed</i> when another row is at least as good in every column and better in at least one.</p>
+  <p data-pid="0de6a2">Soup beats umbrellas in every column, so umbrellas are outclassed and no sensible rule picks them. “At least as good in every column” is a partial order on the rows (6e1), and the rows worth keeping are its maximal members (6e2). Here four are left, and none of them is outclassed by another.</p>
+  <pre class="lines" data-k="ember" data-label="this page: soup against umbrellas">
+10 > 0,\quad 20 > 10,\quad 90 > 80 @@ better in every column
+\htmlClass{new}{\text{drop umbrellas}} @@ outclassed
+  </pre>
+  <p data-pid="4e97e1">A cautious Jean looks only at each row’s worst cell and takes the row whose worst is best. A hopeful Jean looks only at each row’s best cell and takes the row whose best is best. From here on, these are the <i>worst-case rule</i> and the <i>best-case rule</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: worst and best cells">
+\text{worst: } 10,\ 10,\ 20,\ 18 @@ ice cream, soup, tea, half
+\htmlClass{new}{\text{worst-case rule: tea}} @@ 20 is the best worst
+\text{best: } 100,\ 90,\ 40,\ 70 @@ the same order
+\htmlClass{new}{\text{best-case rule: ice cream}} @@ 100 is the best best
+  </pre>
+  <p data-pid="f4d212">Worst-case technique: <b>with no chances known, first drop every outclassed row; the worst-case rule then takes the row whose worst cell is largest, and the best-case rule the row whose best cell is largest.</b> Each rule reads one cell per row and ignores the others, which is why they can disagree as sharply as here.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·econ6.1.1</span><span class="ph understand">understand</span>What makes a row outclassed, and which single cell of each row do the worst-case and best-case rules read?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6econ62">
+  <h2 class="sthead"><span class="stno">6econ62</span>A Blend of Worst and Best</h2>
+  <p data-pid="bace05">Jean is neither wholly cautious nor wholly hopeful. She decides to count each row’s best cell at some weight w, a fraction from 0 to 1, and its worst cell at the rest, 1 − w, and to add (5c, 5d).</p>
+<div class="eqline c6" data-tex="\text{score} = w \cdot \text{best} + (1 - w) \cdot \text{worst}"></div>
+  <p data-pid="741a9b">From here on, this is the <i>blend rule</i>, and w is its <i>hope weight</i>. At w = 0 it is the worst-case rule and at w = 1 the best-case rule. Jean tries a weight of one half, then one tenth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: blend scores">
+w = \tfrac12:\ 55,\ 50,\ 30,\ 44 @@ ice cream, soup, tea, half
+\htmlClass{new}{\text{ice cream}} @@ 
+w = \tfrac1{10}:\ 19,\ 18,\ 22,\ 23.2 @@ the same order
+\htmlClass{new}{\text{half and half}} @@ 7 + 16.2 = 23.2
+  </pre>
+  <p data-pid="37ed82">Where does half and half hand over to ice cream? Set their scores equal and solve for w with 5g’s moves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the hand-over weight">
+w \cdot 70 + (1 - w) \cdot 18 = w \cdot 100 + (1 - w) \cdot 10 @@ 
+18 + 52w = 10 + 90w @@ spread and collect (5d)
+8 = 38w @@ take 10 and 52w from both sides
+\htmlClass{new}{w = \tfrac{4}{19}} @@ divide both sides by 38
+  </pre>
+  <p data-pid="7d942e">Blend technique: <b>the blend rule scores each row as its best cell times a hope weight plus its worst cell times the rest, and as the weight runs from 0 to 1 its pick moves from the worst-case rule’s row to the best-case rule’s row.</b> Soup is never picked at any weight: its worst equals ice cream’s and its best is lower. The blend still reads only two cells per row; the cloudy column’s middle cells never count.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·econ6.2.1</span><span class="ph understand">understand</span>How does the blend rule score a row, and what happens to its pick as the hope weight moves from one end to the other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6econ63">
+  <h2 class="sthead"><span class="stno">6econ63</span>Every Column Alike, and the Largest Shortfall</h2>
+  <p data-pid="3ff18a">Jean tries two rules that read every cell. The first: with nothing to say one weather is likelier, count every column the same and add along the row. Since every row has three cells, the largest total is also the largest average.</p>
+  <pre class="lines" data-k="ember" data-label="this page: row totals">
+100 + 20 + 10 = 130 @@ ice cream
+10 + 20 + 90 = 120,\quad 40 + 20 + 30 = 90 @@ soup, tea
+\htmlClass{new}{70 + 18 + 60 = 148} @@ half and half
+  </pre>
+  <p data-pid="0e0993">The second: Jean asks how much she would wish she had chosen otherwise. In each column, find the best cell; a cell’s shortfall is that best minus the cell. From here on, a cell’s <i>shortfall</i> is its column’s best cell minus the cell, and the <i>least-shortfall rule</i> takes the row whose largest shortfall is smallest.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>shortfall</th><th>sun (best 100)</th><th>cloud (best 20)</th><th>rain (best 90)</th><th>largest</th></tr>
+    <tr><th>ice cream</th><td>0</td><td>0</td><td>80</td><td>80</td></tr>
+    <tr><th>soup</th><td>90</td><td>0</td><td>0</td><td>90</td></tr>
+    <tr><th>tea</th><td>60</td><td>0</td><td>60</td><td>60</td></tr>
+    <tr><th>half and half</th><td>30</td><td>2</td><td>30</td><td>30</td></tr>
+  </table></div>
+  <p data-pid="a0d90e">Least-shortfall technique: <b>to use the least-shortfall rule, take each column’s best cell, subtract every cell in that column from it, find each row’s largest shortfall, and pick the row where that is smallest; to use the every-column-alike rule, pick the row with the largest total.</b> Both pick half and half here, but for different reasons: the total rewards a big sum, the shortfall rewards never being far behind the best choice in any weather. Tea, the cautious pick, loses on shortfall because in sun and in rain it trails the leader by 60.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>rule</th><th>what it reads</th><th>pick</th></tr>
+    <tr><th>worst-case</th><td>the worst cell of each row</td><td>tea</td></tr>
+    <tr><th>best-case</th><td>the best cell of each row</td><td>ice cream</td></tr>
+    <tr><th>blend, one half</th><td>best and worst, weighted</td><td>ice cream</td></tr>
+    <tr><th>every column alike</th><td>the row’s total</td><td>half and half</td></tr>
+    <tr><th>least shortfall</th><td>the largest shortfall</td><td>half and half</td></tr>
+  </table></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·econ6.3.1</span><span class="ph understand">understand</span>How is a shortfall table built from a choice table, and how does the least-shortfall rule pick from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6econ64">
+  <h2 class="sthead"><span class="stno">6econ64</span>Single Tests in a Fixed Order</h2>
+  <p data-pid="c27efe">Sarah is choosing a bicycle from four. She cares most about price, then weight, then gears. She has given each bike marks out of 10 on each, higher being better.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>bike</th><th>price</th><th>weight</th><th>gears</th></tr>
+    <tr><th>A</th><td>9</td><td>3</td><td>2</td></tr>
+    <tr><th>B</th><td>9</td><td>4</td><td>5</td></tr>
+    <tr><th>C</th><td>7</td><td>8</td><td>5</td></tr>
+    <tr><th>D</th><td>3</td><td>9</td><td>10</td></tr>
+  </table></div>
+  <p data-pid="fb4b53">A weighted sum trades marks: Sarah counts price 3 times, weight twice and gears once, and adds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: weights 3, 2, 1">
+A:\ 27 + 6 + 2 = 35 @@ 
+B:\ 27 + 8 + 5 = 40 @@ 
+C:\ 21 + 16 + 5 = 42 @@ 
+D:\ 9 + 18 + 10 = 37 @@ 
+\htmlClass{new}{\text{weighted sum: C}} @@ 
+  </pre>
+  <p data-pid="084e25">Sarah’s quicker way: look at price only. A and B tie at 9, so look at weight only between those two, and B wins. From here on, a <i>fixed-order rule</i> ranks the criteria and decides on the first criterion where the options differ, using the next only to break a tie. Comparing two options at a time this way, by the first test that tells them apart, is the same rule seen pairwise.</p>
+  <p data-pid="1830ae">A second quick way removes options rather than ranking them. Sarah sets a cut on one criterion at a time, in her order, and drops every bike that fails it: price at least 7 drops D, then weight at least 5 drops A and B. C is left. From here on, this is <i>cutting by criteria</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three rules, three answers">
+\text{fixed order: } B @@ price ties, weight decides
+\text{cutting: } C @@ D, then A and B dropped
+\htmlClass{new}{\text{weighted sum: } C} @@ C leads by trading
+  </pre>
+  <p data-pid="044b0a">Fixed-order technique: <b>a fixed-order rule decides on the first criterion where the options differ and never trades, so a lead on an earlier criterion, however small, beats any lead on a later one; cutting by criteria drops every option that fails each cut in turn, and both can disagree with a weighted sum.</b> B beat C on price by 2 marks and lost by 4 on weight, yet the fixed order never looked at weight between them. The quick rules are cheaper: they read fewer cells, and need no weights.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·econ6.4.1</span><span class="ph understand">understand</span>How does a fixed-order rule decide between options, and why can it disagree with a weighted sum of the same marks?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6econ65">
+  <h2 class="sthead"><span class="stno">6econ65</span>Good Enough, Then Stop</h2>
+  <p data-pid="70e8ed">Mike is looking for a flat to rent. Flats come up one at a time, and a good one is gone within a day, so he cannot line them all up and compare. He sets two levels before he starts: rent at most 600 coins a month, and a walk to work of at most 20 minutes. He takes the first flat that meets both.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>flat, in the order seen</th><th>rent</th><th>walk (minutes)</th><th>meets both?</th></tr>
+    <tr><th>first</th><td>550</td><td>35</td><td>no</td></tr>
+    <tr><th>second</th><td>650</td><td>10</td><td>no</td></tr>
+    <tr><th>third</th><td>580</td><td>15</td><td>yes: take it</td></tr>
+    <tr><th>fourth</th><td>500</td><td>5</td><td>never seen</td></tr>
+  </table></div>
+  <p data-pid="d30d52">From here on, a <i>good-enough level</i> is a level set on each criterion before the search, and the <i>good-enough rule</i> takes the first option that meets every level and stops looking.</p>
+  <p data-pid="90d55b">Mike never sees the fourth flat, which is cheaper and nearer. Shown the flats in another order he would have taken a different one. If a long run of flats meets no level, he relaxes a level a little and goes on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one test per flat">
+\text{rent} \le 600 \;\land\; \text{walk} \le 20 @@ both levels (5a)
+\text{third: } 580 \le 600 \land 15 \le 20 @@ true
+\htmlClass{new}{\text{stop at the third}} @@ 
+  </pre>
+  <p data-pid="81dd97">Good-enough technique: <b>when options arrive one at a time and looking costs, set a good-enough level on each criterion, take the first option that meets every level, and lower a level if nothing meets them; the pick depends on the order the options arrive in and need not be the best of all.</b> The rule trades the best answer for a short search, which is a fair trade when waiting loses the options you are waiting to compare.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·econ6.5.1</span><span class="ph understand">understand</span>How does the good-enough rule choose, and why can its pick change when the options arrive in another order?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6econ66">
+  <h2 class="sthead"><span class="stno">6econ66</span>Sum of Gains or the Worst-Off Person</h2>
+  <p data-pid="b63799">Joy, Terry and Claire share a house and must choose a chore rota. Each rota leaves each of them some free hours a week. The table has the same shape as Jean’s, but its columns are people, not weathers.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>rota</th><th>Joy</th><th>Terry</th><th>Claire</th></tr>
+    <tr><th>P</th><td>12</td><td>11</td><td>1</td></tr>
+    <tr><th>Q</th><td>6</td><td>6</td><td>6</td></tr>
+    <tr><th>R</th><td>10</td><td>8</td><td>4</td></tr>
+    <tr><th>S</th><td>6</td><td>7</td><td>6</td></tr>
+  </table></div>
+  <p data-pid="1945f8">The sum rule adds each row: the most hours in all. The worst-off rule takes the row whose least-served person does best, footing 1’s worst-case rule turned on people.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sums and worst-off">
+\text{sums: } 24,\ 18,\ 22,\ 19 @@ P, Q, R, S
+\htmlClass{new}{\text{sum rule: } P} @@ Claire gets 1 hour
+\text{worst-off: } 1,\ 6,\ 4,\ 6 @@ the same order
+\text{worst-off rule: } Q \text{ and } S \text{ tie} @@ 
+  </pre>
+  <p data-pid="429c8e">Q and S tie at 6, yet S is better for Terry and worse for no one: Q is outclassed (footing 1). To break such ties, sort each row from least to most and compare the least; if they tie, compare the next; and so on. From here on, this is the <i>worst-off-first rule</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Q against S, sorted">
+Q:\ 6,\ 6,\ 6 \qquad S:\ 6,\ 6,\ 7 @@ least to most
+6 = 6,\quad 6 = 6,\quad 6 < 7 @@ first two tie
+\htmlClass{new}{\text{worst-off-first rule: } S} @@ 
+  </pre>
+  <p data-pid="40ba69">Worst-off technique: <b>to rank shares among people, the sum rule takes the row with the largest total and does not care who gets it; the worst-off rule takes the row whose least-served person gets most; the worst-off-first rule sorts each row from least to most and decides at the first place the sorted rows differ.</b> The worst-off-first rule never picks an outclassed row, which the plain worst-off rule can tie with a better one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·econ6.6.1</span><span class="ph understand">understand</span>How do the sum rule and the worst-off rule rank the same table differently, and how does the worst-off-first rule break the worst-off rule’s ties?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6econ67">
+  <h2 class="sthead"><span class="stno">6econ67</span>Multiply the Gains</h2>
+  <p data-pid="4d8427">Back in Joy, Terry and Claire’s house, a third rule multiplies each row’s hours instead of adding them. A row with one tiny share has a small product however large the others, so the product leans toward balance; but unlike the worst-off rule it still rewards more hours for anyone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: products of the hours">
+P:\ 12 \cdot 11 \cdot 1 = 132 @@ 
+Q:\ 6 \cdot 6 \cdot 6 = 216 @@ 
+S:\ 6 \cdot 7 \cdot 6 = 252 @@ 
+\htmlClass{new}{R:\ 10 \cdot 8 \cdot 4 = 320} @@ the product rule: R
+  </pre>
+  <p data-pid="3d3d6b">From here on, the <i>product rule</i> takes the row whose product of gains is largest. The gains are counted above what each person has if the house agrees on nothing, here no free hours at all; with another starting point, subtract it first.</p>
+  <p data-pid="166451">Now suppose Claire counts her free time in half hours, so her column doubles: 2, 12, 8, 12. The sum rule changes its pick, but every product just doubles, so the product rule does not.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire in half hours">
+\text{sums: } 25,\ 24,\ 26,\ 25 @@ P, Q, R, S
+\text{sum rule: now } R @@ it was P
+\text{products: } 264,\ 432,\ 640,\ 504 @@ each doubled
+\htmlClass{new}{\text{product rule: still } R} @@ 
+  </pre>
+  <p data-pid="af3277">Product technique: <b>the product rule multiplies each person’s gain above the no-agreement point and takes the largest product; it leans toward balance yet rewards any gain, and multiplying one person’s column by a positive number cannot change its pick.</b> Multiplying one factor by a number multiplies every row’s product by that number, so the order of the products stays (4h, 5f2). The sum rule has no such guard, so it needs everyone’s gains in one agreed unit.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>rule</th><th>pick</th></tr>
+    <tr><th>sum</th><td>P</td></tr>
+    <tr><th>worst-off</th><td>Q or S</td></tr>
+    <tr><th>worst-off-first</th><td>S</td></tr>
+    <tr><th>product</th><td>R</td></tr>
+  </table></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·econ6.7.1</span><span class="ph understand">understand</span>Why does the product rule lean toward balanced shares, and why does changing one person’s unit leave its pick unchanged when the sum rule’s can change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6econ68">
+  <h2 class="sthead"><span class="stno">6econ68</span>Moves to Watch Out For</h2>
+  <p data-pid="767ade">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{cautious: take the largest cell}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the cautious rule reads each row’s worst cell, not its best (6econ61)
+\text{shortfall} = \text{row best} - \text{cell}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a shortfall is measured from the best cell of the column, the best choice for that weather (6econ63)
+\text{blend at one half is the total}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the blend reads only the best and worst cells; the total reads every cell (6econ62)
+\text{fixed order agrees with the weighted sum}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the fixed order never trades, so a small early lead beats a large later one (6econ64)
+\text{see every flat, then choose}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it finds the best seen, but the search the good-enough rule saves is spent and early flats are gone (6econ65)
+\text{halve one column: the sum’s pick stays}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; rescaling one person can change the sum’s pick; only the product rule is safe from it (6econ67)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·econ6.8.1</span><span class="ph understand">understand</span>Which move above measures a shortfall from the wrong best cell, and which best should it use?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">6·econ6.9.1</span><span class="tagq">do</span>Make a choice table with three rows and three columns, throw out any outclassed row, and find the picks of the worst-case, best-case, every-column-alike and least-shortfall rules.</div>
+  <div class="chq"><span class="chid">6·econ6.9.2</span><span class="tagq">make</span>Make up a choice table where the worst-case rule and the least-shortfall rule pick different rows, and say what makes them part.</div>
+  <div class="chq"><span class="chid">6·econ6.9.3</span><span class="tagq">converse</span>The rules of the first three footings never prefer an outclassed row to the row that outclasses it. Decide whether a row that none of those rules picks, at any hope weight, must be outclassed, and give a reason or a table.</div>
+  <div class="chq"><span class="chid">6·econ6.9.4</span><span class="tagq">edge</span>A new row is added to a choice table, and the least-shortfall rule does not pick it. Say whether it can still change which of the old rows that rule picks, and build a small table that shows your answer.</div>
+  <div class="chq"><span class="chid">6·econ6.9.5</span><span class="tagq">open</span>Which rule should a person use when no chances are known is still argued over. Say what you would want a rule to do in every table, and test whether any rule of this page does all of it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r06econ5.html">← 6·econ5 · how can a committee mirror its voters?</a><a href="r06eng.html">6·eng · which design should you choose? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="04d745">Choosing with no chances known is <b>decision making under ignorance</b> or under <b>uncertainty</b>, as against <b>risk</b>, where chances are known. A choice table is a <b>payoff table</b> or <b>payoff matrix</b>, its columns are <b>states of nature</b>, and an outclassed row is a <b>dominated</b> option. The worst-case rule is the <b>maximin</b> or <b>Wald criterion</b>, the best-case rule is <b>maximax</b>, the blend rule is the <b>Hurwicz criterion</b> and its hope weight the <b>coefficient of optimism</b>. Counting every column alike is the <b>Laplace criterion</b>, from the <b>principle of insufficient reason</b>. A shortfall is a <b>regret</b> or <b>opportunity loss</b>, the shortfall table is the <b>regret table</b>, and the least-shortfall rule is <b>minimax regret</b> or the <b>Savage criterion</b>. Rules that never trade one criterion against another are <b>non-compensatory</b>; the fixed-order rule is the <b>lexicographic rule</b>, comparing two options by the first cue that differs is <b>take-the-best</b>, cutting by criteria is <b>elimination by aspects</b>, and the good-enough rule is <b>satisficing</b>, with an <b>aspiration level</b>. Ranking whole tables of people is done by a <b>social welfare function</b>: the sum rule is <b>utilitarian</b>, the worst-off rule is <b>egalitarian</b> or <b>Rawlsian maximin</b>, the worst-off-first rule is <b>leximin</b>, and the product rule is the <b>Nash social welfare function</b> or <b>Nash product</b>, measured from the <b>disagreement point</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="010ab0">Frank Knight separated risk from uncertainty in <i>Risk, Uncertainty and Profit</i> in 1921. Abraham Wald set out the maximin rule for statistical decisions in 1939 and in <i>Statistical Decision Functions</i> in 1950. Leonid Hurwicz proposed the blend in 1951, and Leonard Savage the regret rule in 1951. The principle of insufficient reason goes back to Jacob Bernoulli and Pierre-Simon Laplace. John Milnor compared these rules against a list of wished-for properties in “Games against nature” in 1954 and showed no rule has them all. Herbert Simon introduced satisficing in 1955 and 1956, Amos Tversky elimination by aspects in 1972, and Gerd Gigerenzer and Daniel Goldstein take-the-best in 1996. Jeremy Bentham argued for the greatest total in 1789, John Rawls for the worst-off in <i>A Theory of Justice</i> in 1971, and Amartya Sen set out leximin around 1970. John Nash gave the product rule as the answer to his bargaining problem in 1950.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

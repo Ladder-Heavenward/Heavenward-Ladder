@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6·stat3 · How Do You Pick at Random When Nobody Trusts Anybody?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r06stat2.html">← 6·stat2 how long until every card turns up?</a><a href="r06stat4.html">next: 6·stat4 how lucky would you have to be? →</a></p>
+  <div class="tags"><span class="tag stat">6·stat3 · statistics</span></div>
+  <h1>How Do You Pick at Random When Nobody Trusts Anybody?</h1>
+  <p data-pid="21d8ea">How do you pick at random when nobody trusts anybody? 6·stat called a pick fair when every member has the same chance. Saying so is easy; making sure of it, when the coin may be bent, the person drawing may peek, or the interviewer may prefer a friendly face, takes a method. This page gets a fair toss from a bent coin and a fair die from coins, shows that the order of drawing straws changes nobody’s chance, picks one of a circle by counting fingers, builds dice that make every turn order equally likely, takes the edge off moving first, picks one adult in a home from a table printed in advance, takes every so many names from a list, shuffles a pack fairly, and keeps a fair sample from a line of arrivals whose length nobody knows.</p>
+  <p class="gesture" data-pid="e4000c">List the equally likely runs of the method, by 4k6’s stages. Count the runs that give each member, or each order, and check the counts are the same. Then ask who could steer the result: if one honest coin, die or player is enough to keep the counts equal, nobody else can tilt it.</p>
+</header>
+
+<section class="class step" data-step="6stat31">
+  <h2 class="sthead"><span class="stno">6stat31</span>A Fair Toss From a Bent Coin</h2>
+  <p data-pid="45d7f5">Randy and Claire want to settle who washes up with a toss, but the only coin is bent: it lands heads more often than tails, and nobody knows by how much. Randy tosses it twice. Head then tail, Claire washes up; tail then head, Randy does; two the same, he tosses twice again.</p>
+  <p data-pid="e3234b">If the coin lands heads with chance p, each toss whatever the last one did, the two orders have the same chance, since multiplying does not care about order (5stat4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a pair of tosses of a bent coin">
+P(HT) = p\,(1 - p) @@ 
+P(TH) = (1 - p)\,p @@ the same
+\htmlClass{new}{\text{keep a pair: } 2p(1 - p)} @@ otherwise toss again
+  </pre>
+  <p data-pid="7cbc77">From here on, a <i>throw-again rule</i> keeps only outcomes that come in equal-chance groups, one group for each result, and starts over on any other outcome. Throw-again technique: <b>to get equally likely results from a source that is not, group its outcomes into sets of equal chance, one set for each result, and throw again on every outcome left over.</b></p>
+  <p data-pid="eda1c6">The same rule makes a die from a fair coin. Three tosses, read as a number in twos with H for 1 and T for 0 (4i14), give 0 to 7, each with chance one eighth. Keep 1 to 6; on 0 or 7, toss three more. A round is kept with chance six eighths, so on average it takes 8 over 6 rounds, four tosses in all.</p>
+<div class="eqline c6" data-tex="HTH \to 101_2 = 5"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat3.1.1</span><span class="ph understand">understand</span>How does a throw-again rule turn a source with unknown or uneven chances into equally likely results, and what does it cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6stat32">
+  <h2 class="sthead"><span class="stno">6stat32</span>Drawing Straws in Any Order</h2>
+  <p data-pid="50fbaf">Joy holds four straws in her fist with the ends level; one is short. Sarah, Mike, Jean and Terry draw one each, in that order, and the short straw takes out the bins. Mike complains that Sarah had first pick, and Terry that she has to draw last.</p>
+  <p data-pid="75369f">Mike gets the short straw if Sarah misses it and he then finds it among the three left (5stat4). Terry gets it if the first three all miss.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chance of the short straw">
+\text{Sarah: } \tfrac14 @@ 
+\text{Mike: } \tfrac34 \cdot \tfrac13 = \tfrac14 @@ Sarah misses, then he finds it
+\htmlClass{new}{\text{Terry: } \tfrac34 \cdot \tfrac23 \cdot \tfrac12 = \tfrac14} @@ three miss
+  </pre>
+  <p data-pid="060408">Straws technique: <b>when lots are drawn one by one without putting any back, every drawer has the same chance of every lot, whatever the order of drawing, as long as nobody sees a draw before making their own.</b> Counted another way, the 4 × 3 × 2 × 1 ways of handing out the straws (4k11) are equally likely, and each person holds the short one in 3 × 2 × 1 of them.</p>
+  <p data-pid="d2a893">A machine can draw for many at once. Put each name on a token in one slot of a board, row by row, and let coloured balls drawn from a tube say which rows serve. Every row has the same chance however the balls are dropped in, by the same count.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat3.2.1</span><span class="ph understand">understand</span>Why does the order of drawing lots not change anyone’s chance, and what must be true about seeing the draws?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6stat33">
+  <h2 class="sthead"><span class="stno">6stat33</span>Counting Fingers Round a Circle</h2>
+  <p data-pid="8017c3">Evita, Terry and Randy must pick one of themselves to go first. All three call out together and show a hand of 0 to 5 fingers. They add the fingers and count round the circle from Evita: Evita 1, Terry 2, Randy 3, Evita 4, and so on, and whoever the count stops on is picked.</p>
+  <p data-pid="930314">Only the remainder of the total by 3 matters (4j7). Say Evita shows each of 0 to 5 fingers with the same chance, and the other two show whatever they like, even by agreement. Their fingers add some fixed amount t.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita honest, the others add t">
+t + 0,\ t + 1,\ \ldots,\ t + 5 @@ six equally likely totals
+\text{remainders by 3: each one twice} @@ six in a row
+\htmlClass{new}{\text{each player: } \tfrac{2}{6} = \tfrac13} @@ whatever t is
+  </pre>
+  <p data-pid="e7b447">Finger technique: <b>when each player shows a number and the total is counted round a circle of n players, the pick is fair as long as one player chooses evenly among a run of numbers whose length is a multiple of n, however the others choose.</b> Any run of n numbers in a row holds each remainder by n once.</p>
+  <p data-pid="8a954b">Two players with 0 to 5 fingers is odds and evens, and three is fine, but four players with 0 to 5 is not quite fair, since six is no multiple of four. Why sums of remainders behave so well is rung 43’s clock arithmetic.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat3.3.1</span><span class="ph understand">understand</span>Why does counting the total of the numbers shown round a circle give a fair pick as long as one player is honest, and when does it fail?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6stat34">
+  <h2 class="sthead"><span class="stno">6stat34</span>Dice That Make Every Turn Order Fair</h2>
+  <p data-pid="234867">Mike, Claire and Jean start a board game and want a fair order of turns: who goes first, second and third. Ordinary dice can tie. Instead they roll three six-sided dice, one each, whose eighteen faces carry the numbers 1 to 18, no number twice, and the highest roll goes first.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>die</th><th>faces</th></tr>
+    <tr><th>Mike</th><td>1, 6, 9, 10, 14, 17</td></tr>
+    <tr><th>Claire</th><td>2, 5, 8, 11, 13, 18</td></tr>
+    <tr><th>Jean</th><td>3, 4, 7, 12, 15, 16</td></tr>
+  </table></div>
+  <p data-pid="fafb46">Three dice fall in 6 × 6 × 6 = 216 equally likely ways (4k6), and three players can be ordered in 3 × 2 × 1 = 6 ways (4k11). For fairness each order must come up in 216 ÷ 6 = 36 of them. Counting all 216 shows that it does.</p>
+<div class="eqline c6" data-tex="216 \div 6 = 36 \text{ rolls for each order}"></div>
+  <p data-pid="ec7dfc">From here on, a set of <i>fair-order dice</i> is a set with no number on two faces in which every order of the players is equally likely. Fair-order technique: <b>to make every turn order fair, choose faces so that, of all the equally likely rolls, each order of the players comes up in the same number; the number of rolls must then be a multiple of the number of orders.</b> So three players need dice whose sides multiply to a multiple of 6; four players need a multiple of 24.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat3.4.1</span><span class="ph understand">understand</span>What must be true of a set of dice for every turn order to be equally likely, and what does that say about how many sides they need?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6stat35">
+  <h2 class="sthead"><span class="stno">6stat35</span>Swap Sides After the First Move</h2>
+  <p data-pid="ef873a">In many board games the first player has an edge: in Hex, a game of joining two sides of a board of six-sided cells, the player who moves first can always win with perfect play. Sarah and Mike play it, and choosing who goes first by a toss only hands the edge to the luckier one.</p>
+  <p data-pid="421969">So Sarah makes the first move, and then Mike chooses: keep his own side, or swap and take that first move as his. From here on, the <i>swap-after rule</i> is this right of the second player to take over the first move.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s first move, Mike’s choice">
+\text{too strong: Mike swaps} @@ Sarah loses it
+\text{too weak: Mike keeps his side} @@ Sarah is stuck with it
+\htmlClass{new}{\text{best: as even as she can judge}} @@ 
+  </pre>
+  <p data-pid="974024">Swap-after technique: <b>to cancel the edge of moving first, let one player make the first move and the other choose whether to take it; the first player’s best move is then the one she judges leaves the game even.</b> It is 6·econ3’s divide and choose applied to a move instead of a cake: one player makes the cut, the other picks a side of it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat3.5.1</span><span class="ph understand">understand</span>How does letting the second player take over the first move cancel the edge of moving first, and what move should the first player make?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6stat36">
+  <h2 class="sthead"><span class="stno">6stat36</span>A Table Printed Before the Visit</h2>
+  <p data-pid="3e41c8">Jean knocks on doors for a survey that must talk to one adult in each home, picked fairly. Whoever answers the door is no fair pick: some people are home more, and some answer more. Jean’s form tells her what to do.</p>
+  <p data-pid="e225dd">She lists the adults in a fixed order, oldest first, and counts them. Her form has a table printed on it before the visit: for each size of household, which place on the list to interview. The survey prints twelve versions of the form and hands them out at random.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>adults</th><th>place to interview, over the twelve versions</th></tr>
+    <tr><th>1</th><td>1 on all twelve</td></tr>
+    <tr><th>2</th><td>1 on six, 2 on six</td></tr>
+    <tr><th>3</th><td>1, 2 and 3 on four each</td></tr>
+    <tr><th>4</th><td>1, 2, 3 and 4 on three each</td></tr>
+  </table></div>
+  <p data-pid="3990b0">Twelve is the least common multiple of 1, 2, 3 and 4 (5h), so every size splits evenly. From here on, a <i>pick table</i> is a table printed in advance that names the place on a fixed list to choose. Pick-table technique: <b>list the eligible members in an order the interviewer cannot bend, and read the one to choose from a pick table fixed before the visit, with the tables spread over the forms so that each place in each size of household is chosen equally often.</b></p>
+  <p data-pid="36e0db">The rule leaves Jean nothing to decide. Her only freedom, the order of the list, is fixed by age, and the table was printed before she saw the home.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat3.6.1</span><span class="ph understand">understand</span>How does a pick table printed in advance take the choice of person away from the interviewer, and why are many versions of the table needed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6stat37">
+  <h2 class="sthead"><span class="stno">6stat37</span>Every So Many Names on a List</h2>
+  <p data-pid="8816a1">Randy has a list of 1,000 club members and wants a sample of 50. Fifty fair draws from a hat is slow. Instead he picks a start at random from 1 to 20, say 7, and takes members 7, 27, 47, and so on, every 20th, up to 987.</p>
+  <p data-pid="65c61b">From here on, a <i>step pick</i> takes a random start and then every k-th member, where k is the list’s length over the sample’s. Each member is in with chance 1 in 20, which is 50 in 1,000, as in 6·stat’s footing 2. The sample is the members whose place has the start’s remainder by 20 (4j7).</p>
+<div class="eqline c6" data-tex="\{7, 27, 47, \ldots, 987\}:\ \text{remainder } 7 \text{ by } 20"></div>
+  <p data-pid="e2aa78">But only 20 samples can ever come out, of all the sets of 50. If the list repeats itself every 20 names, the sample sees one part of the pattern only. Randy’s next list is of homes on streets laid out in blocks of 20, the corner home always 20th: start at 20 and the sample is all corner homes, bigger than the rest.</p>
+  <p data-pid="908192">Step-pick technique: <b>a random start and every k-th member after it gives each member the same chance, 1 in k; it is cheap, but it can only produce k samples, and it goes badly wrong when the list repeats with a period that shares a factor with k.</b> Shuffling the list first, or checking it for a repeat, removes the danger.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat3.7.1</span><span class="ph understand">understand</span>What chance does a step pick give each member, and what kind of list makes it go badly wrong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6stat38">
+  <h2 class="sthead"><span class="stno">6stat38</span>Shuffling a Pack Fairly</h2>
+  <p data-pid="2ac371">Claire writes a card game app and must shuffle a pack so that every order is equally likely. Her first try goes through the cards and swaps each with a card in any position, all positions alike. Her second try fills the places from the last back to the second: for each place, she picks one of the cards not yet placed, all alike, and swaps it into that place.</p>
+  <p data-pid="f4f405">Count the equally likely runs for three cards. The first try makes 3 picks of 3, the second makes a pick of 3 and then a pick of 2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three cards, six orders">
+\text{first try: } 3 \times 3 \times 3 = 27 \text{ runs} @@ 27 is no multiple of 6
+\htmlClass{new}{\text{second try: } 3 \times 2 = 6 \text{ runs}} @@ one run for each order
+  </pre>
+  <p data-pid="c26a23">With 27 equally likely runs and 6 orders, some order must come from more runs than another, so the first try is not fair. The second has one run for each of the 3 × 2 × 1 orders: each run gives a different order, since the cards already placed are never touched again.</p>
+  <p data-pid="3198a9">Shuffle technique: <b>to put n things in a random order, fill the places one at a time, each time choosing evenly among the things not yet placed; the n × (n − 1) × ... × 1 runs are equally likely and give each order once.</b> Any method whose count of equally likely runs is not a multiple of n factorial (4k11) cannot be fair.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat3.8.1</span><span class="ph understand">understand</span>Why does choosing only among the things not yet placed give a fair shuffle, and how does counting runs show that another method cannot be fair?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6stat39">
+  <h2 class="sthead"><span class="stno">6stat39</span>A Fair Sample From a Line of Arrivals</h2>
+  <p data-pid="7f17b2">Terry runs a phone-in quiz. She wants to give a prize to one caller, picked fairly, but she does not know how many will call, and she cannot keep them all on the line. She keeps one caller. When the n-th caller rings, she switches to the new one with chance 1 in n.</p>
+  <p data-pid="922698">After three callers, each has the same chance of being the one kept. The first is kept and survives the second and the third; the third is taken with chance one third.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three callers, keep one">
+\text{first: } 1 \cdot \tfrac12 \cdot \tfrac23 = \tfrac13 @@ survives two switches
+\text{second: } \tfrac12 \cdot \tfrac23 = \tfrac13 @@ 
+\htmlClass{new}{\text{third: } \tfrac13} @@ 
+  </pre>
+  <p data-pid="bf1ba8">From here on, the <i>kept sample</i> is the k arrivals held at any moment. Running-sample technique: <b>to keep a fair sample of k from arrivals whose number is not known, keep the first k; when the n-th arrives, take it with chance k over n, putting out one of the kept k chosen evenly.</b></p>
+  <p data-pid="2b5667">By induction on n (4c): if after n − 1 arrivals each is kept with chance k over n − 1, then a kept one survives the n-th step unless the newcomer is taken and it is the one put out, which has chance k over n times 1 over k.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the step of the induction">
+\tfrac{k}{n - 1}\left(1 - \tfrac{k}{n} \cdot \tfrac1k\right) @@ kept, then survives
+\htmlClass{new}{= \tfrac{k}{n - 1} \cdot \tfrac{n - 1}{n} = \tfrac{k}{n}} @@ the newcomer too
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat3.9.1</span><span class="ph understand">understand</span>How can a fair sample be kept from arrivals whose number nobody knows in advance, and how does induction show each is kept with the same chance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6stat310">
+  <h2 class="sthead"><span class="stno">6stat310</span>Moves to Watch Out For</h2>
+  <p data-pid="ae5740">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a bent coin can never be fair}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; head-tail and tail-head have the same chance; throw again on a match (6stat31)
+\text{drawing first gives a better chance}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; unseen draws give every drawer the same chance in every order (6stat32)
+\text{each must count fairly for a fair pick}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one player choosing evenly over a full run is enough (6stat33)
+\text{every k-th name is always as good as a hat}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a list that repeats with the step gives a lopsided sample (6stat37)
+\text{swap each card with any place: fair}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; n to the n runs is no multiple of n factorial, so some orders are likelier (6stat38)
+\text{count the arrivals first, then draw}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; keeping the n-th with chance k over n needs no count in advance (6stat39)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat3.10.1</span><span class="ph understand">understand</span>Which move above treats a method as fair without counting its equally likely runs, and what does the count show instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">6·stat3.11.1</span><span class="tagq">do</span>Get a fair choice among three people from a bent coin of unknown bias by a throw-again rule, and work out the average number of tosses it takes when the coin is fair.</div>
+  <div class="chq"><span class="chid">6·stat3.11.2</span><span class="tagq">make</span>Make a pair of dice, with no number on two faces, for two players that make each of them equally likely to roll higher, and say how few faces will do.</div>
+  <div class="chq"><span class="chid">6·stat3.11.3</span><span class="tagq">converse</span>Drawing lots in any order gives every drawer the same chance. Decide whether every drawer having the same chance in a method means that the order of drawing cannot matter to anyone, and give a reason or a method that shows otherwise.</div>
+  <div class="chq"><span class="chid">6·stat3.11.4</span><span class="tagq">edge</span>Say what a step pick does when the step is one, what a running sample does when the number to keep equals the number of arrivals, and what the finger count does with one player.</div>
+  <div class="chq"><span class="chid">6·stat3.11.5</span><span class="tagq">open</span>Fair-order dice exist for small numbers of players. Say how you would search for a set for five players, what the number of rolls must be a multiple of, and why the search is hard. People still look for small sets for larger groups.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r06stat2.html">← 6·stat2 · how long until every card turns up?</a><a href="r06stat4.html">6·stat4 · how lucky would you have to be? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ddb30c">Tossing twice and keeping head-tail or tail-head is the <b>von Neumann extractor</b> for a <b>fair coin</b> from a biased one; a throw-again rule is <b>rejection sampling</b>. Drawing straws is <b>drawing lots</b>; the slotted board is the <b>kleroterion</b>, and choosing officials by lot is <b>sortition</b>. Counting fingers round a circle is <b>horsengoggle</b>, and its two-player form is <b>odds and evens</b>. Fair-order dice are <b>Go First Dice</b>. The swap-after rule is the <b>pie rule</b> (also the swap rule). The pick table is the <b>Kish grid</b> (Kish selection table). A step pick is <b>systematic sampling</b>, and its trouble with repeating lists is <b>periodicity</b>. The fair shuffle is the <b>Fisher and Yates shuffle</b>, in its computer form <b>Durstenfeld’s</b> or <b>Knuth’s shuffle</b>. The running sample is <b>reservoir sampling</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="690e77">John von Neumann gave the two-toss trick in 1951. The kleroterion was used in Athens in the fourth century BC. Ronald Fisher and Frank Yates printed their shuffle in 1938, and Richard Durstenfeld gave the computer form in 1964, which Donald Knuth spread. Leslie Kish published his selection table in 1949. Eric Harshbarger and Robert Ford made Go First Dice for up to four players in 2010 and after. Reservoir sampling was described by Alan Waterman and analysed by Jeffrey Vitter in 1985. The pie rule was used in Hex by the 1950s, after Piet Hein and John Nash invented the game in the 1940s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

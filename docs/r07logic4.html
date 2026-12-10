@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7·logic4 · Can Evidence Ever Prove a Rule?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r07logic3.html">← 7·logic3 when does assuming the opposite pay?</a><a href="r07math.html">next: 7·math can a knight visit every square just once? →</a></p>
+  <div class="tags"><span class="tag logic">7·logic4 · logic</span></div>
+  <h1>Can Evidence Ever Prove a Rule?</h1>
+  <p data-pid="e725ae">Can evidence ever prove a rule? Rung 7 settled that every statement is true or false. It did not say how you find out which, when the statement is a rule about endlessly many cases and you have seen only some. One counterexample refutes an every (2c16); no pile of examples proves one. This page tests how far examples can go. It finds a rule that sorts two sets of pictures, hunts a hidden rule in a card game, counts how much a single sighting backs a rule, builds a word that fits all the evidence and forecasts the opposite, checks the path a surprising figure came by, says what a theory claims about what can be seen, and follows a chain of reasons back to where it must end.</p>
+  <p class="gesture" data-pid="23c1eb">Write the rule as an every. List the rival rules that fit the same evidence. Ask what each new case would look like under each rival, and look for the case where they part. A case that every rival allows teaches nothing; a case one rival forbids can refute it. What is left is backed, never proved.</p>
+</header>
+
+<section class="class step" data-step="7logic41">
+  <h2 class="sthead"><span class="stno">7logic41</span>Six Pictures on Each Side</h2>
+  <p data-pid="0c3f5c">Claire draws twelve small pictures, six on the left and six on the right, and asks Evita for the rule that sorts them. On the left: a dot inside a circle, a dot inside a triangle, a dot inside a wavy loop, and three more, each with a dot inside an outline. On the right: a dot just outside a circle, a dot outside a triangle, a dot on the line of a square, and three more, each with the dot not inside.</p>
+  <p data-pid="51e5be">Evita first guesses “round shapes on the left”. The triangle on the left breaks it. She guesses “the dot is near the outline”. The dot just outside the circle, on the right, breaks that. Then “the dot is inside the outline”: every left picture has it, no right picture does.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what a sorting rule must do">
+\forall x \in \text{left}\ R(x) @@ holds on every left picture
+\forall x \in \text{right}\ \neg R(x) @@ fails on every right picture
+\htmlClass{new}{\text{one picture each way breaks it}} @@ a counterexample (2c16)
+  </pre>
+  <p data-pid="c861d6">From here on, on this page, a <i>near miss</i> is a picture on one side that differs from a picture on the other side in one feature only. The dot just outside the circle is a near miss for the dot inside it. Sorting-rule technique: <b>a rule sorts two sets of pictures when it holds for every picture on one side and fails for every picture on the other; near misses rule out the rules closest to the true one, and a rule that sorts every picture given is still only a rule that fits.</b></p>
+  <p data-pid="4eb4af">Twelve pictures are finitely many, so whether a stated rule sorts them is settled by looking at each (7c4). Whether it is the rule meant is not: a thirteenth picture could break it. The near misses are what make one rule stand out from its neighbours.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·logic4.1.1</span><span class="ph understand">understand</span>What must a rule do to sort two sets of pictures, how do near misses narrow the choice, and why does a rule that sorts every picture given still fall short of proof?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7logic42">
+  <h2 class="sthead"><span class="stno">7logic42</span>Play Where Two Rules Part</h2>
+  <p data-pid="8773b4">Terry deals cards and writes down a secret rule for which card may follow the last one played. Mike and Joy take turns playing a card on the line. If the rule allows it, Terry leaves it on the line; if not, she lays it below, in a row of refused cards, and that card counts too.</p>
+  <p data-pid="b84a77">After a few turns the line runs red, black, red, black, and every refused card was the same colour as the card before it. Mike keeps two rules alive: “the colours take turns”, and “after a red card, play a black one; after a black one, any card”. Each fits every card on the line and every card below it.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>card played after black</th><th>colours take turns</th><th>after red, black; after black, any</th></tr>
+    <tr><th>black</th><td>refused</td><td>allowed</td></tr>
+    <tr><th>red</th><td>allowed</td><td>allowed</td></tr>
+  </table></div>
+  <p data-pid="858b83">A red card after a black one teaches Mike nothing: both rules allow it, so whatever Terry says, both stay alive. A black card after a black one splits them. Probe technique: <b>keep every rule that fits all the allowed and refused cases, and test a case on which the live rules disagree; a case that every live rule allows, however often it is allowed, leaves them all standing.</b></p>
+  <p data-pid="5b97df">The game also scores the rule-maker. Terry scores most when some players find her rule and not all: a rule nobody finds, or everybody finds at once, scores little. So the game rewards a rule that evidence can reach, which is the kind a tester can hope to find.</p>
+<div class="eqline c6" data-tex="\text{test where live rules part}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·logic4.2.1</span><span class="ph understand">understand</span>When several rules fit everything seen so far, which case should a tester try next, and why does a case that all of them allow teach nothing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7logic43">
+  <h2 class="sthead"><span class="stno">7logic43</span>What a Green Apple Says About Ravens</h2>
+  <p data-pid="666e22">Randy is checking the rule “every raven is black”. By 3a15’s turn-and-deny, that is the same as “every thing that is not black is not a raven”. Then a green apple, which is not black and not a raven, fits the second form. Does seeing it back the rule about ravens?</p>
+  <p data-pid="c9a60d">Count. Say Randy’s park has 10 ravens and 1,000 things that are not black. Set the rule against a rival: one of the ravens is white. Randy picks a raven at random and sees that it is black. Then he picks a thing that is not black, at random, and sees that it is an apple.</p>
+  <p data-pid="ef3b9e">From here on, on this page, the <i>tilt</i> of a sighting is the share of picks that would give it if the rule held, over the share that would give it if the rival held. A tilt above 1 backs the rule; a tilt near 1 barely moves the balance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two sightings, two tilts">
+\text{black raven: } 1 \text{ against } \tfrac{9}{10} @@ one raven in 10 is white
+\text{tilt} = 1 \div \tfrac{9}{10} = \tfrac{10}{9} @@ 
+\text{apple: } 1 \text{ against } \tfrac{1000}{1001} @@ the white raven joins the 1,000
+\htmlClass{new}{\text{tilt} = \tfrac{1001}{1000}} @@ backs the rule, barely
+  </pre>
+  <p data-pid="7fb8d2">Tilt technique: <b>a sighting backs a rule by its tilt, how much more often it would turn up if the rule held than if a rival held; “every A is B” and “every non-B is a non-A” are one rule, but a sighting picked from a huge class has a tilt very near 1.</b> So the apple does back the rule, by a hair, and a black raven backs it more. How many tilts combine into a verdict is rung 30’s work.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·logic4.3.1</span><span class="ph understand">understand</span>How much does a single sighting back a rule, and why do the two equivalent forms of a rule draw sightings of very different weight?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7logic44">
+  <h2 class="sthead"><span class="stno">7logic44</span>A Word That Flips at New Year</h2>
+  <p data-pid="fcc001">Sarah sells gems. Every emerald she has ever checked was green. She expects the next one, checked next year, to be green too. Now define a new word by cases, as 7e8 allows: a stone is <i>grue</i> when it is green and first checked before New Year, or blue and first checked after.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two rules, one record">
+\text{every emerald checked: green} @@ the record
+\text{every emerald checked: grue} @@ the same record
+\text{“all green”: next one green} @@ 
+\htmlClass{new}{\text{“all grue”: next one blue}} @@ checked after New Year
+  </pre>
+  <p data-pid="edbee3">Every sighting that backs “all emeralds are green” backs “all emeralds are grue” with the same tilt, since under both rules every stone checked so far had to look exactly as it did. Yet the two forecast opposite colours.</p>
+  <p data-pid="bf0b19">Flip-word technique: <b>for any record of cases and any rule it fits, a word can be defined by cases that fits the same record and forecasts the opposite for the cases not yet seen; counting sightings cannot choose between them, so a rule for forecasting must say which words may carry a forecast.</b> Grue looks odd only from where Sarah stands. Define <i>bleen</i> as blue before New Year, green after; then green is “grue before New Year, bleen after”, a word by cases too.</p>
+<div class="eqline c6" data-tex="\text{green} = \text{grue before, bleen after}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·logic4.4.1</span><span class="ph understand">understand</span>How can a word be built that fits every case seen so far and forecasts the opposite, and why can counting sightings never decide between it and the plain word?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7logic45">
+  <h2 class="sthead"><span class="stno">7logic45</span>Check the Path Before the Story</h2>
+  <p data-pid="589275">Joy runs the sales report for a small shop that sells online. One Tuesday the report shows five times the usual orders. Mike is ready to credit a new advert. Joy first checks how the number was made: the orders were counted from a file that, that day, was loaded twice.</p>
+  <p data-pid="22a02a">Why check first? Count. Suppose a real fivefold day comes about once in a thousand days, and some fault on the path, a file loaded twice, a clock moved, a test order left in, about once in a hundred. Then among days that show fivefold, faults outnumber real days by about ten to one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what a fivefold day usually is">
+\text{real: } \tfrac{1}{1000} \text{ of days} @@ rare
+\text{fault: } \tfrac{1}{100} \text{ of days} @@ ten times as common
+\htmlClass{new}{\tfrac{1}{100} \div \tfrac{1}{1000} = 10} @@ faults, ten to one
+  </pre>
+  <p data-pid="32a5be">Path-first technique: <b>treat any figure that looks surprising as probably made wrong, and check each step of the path from the event to the figure before explaining it; the rarer the real change would be, the likelier the path is at fault.</b> The check is a list: where the data came from, how it was joined, what was counted, in which units, over which hours. A figure that survives the list has earned a story.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·logic4.5.1</span><span class="ph understand">understand</span>Why is a surprising figure more often a fault in how it was made than a real change, and what should be checked before any story is told about it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7logic46">
+  <h2 class="sthead"><span class="stno">7logic46</span>Put “There Is” in Front</h2>
+  <p data-pid="550a00">Evita has a theory of Murphy the cat. Inside him is a hunger that rises between meals; when it is high, he cries at his bowl; a meal brings it down. Nobody sees the hunger. What anyone sees is the clock, the crying, the bowl and the meals.</p>
+  <p data-pid="b72295">Write the whole theory as T(hunger): one statement in which the unseen word appears. Replace that word by a letter h, and put “there is” in front.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the theory, with its unseen word made a gap">
+T(\text{hunger}) @@ the theory
+\htmlClass{new}{\exists h\ T(h)} @@ something plays the part
+T(\text{hunger}) \Rightarrow \exists h\ T(h) @@ show an example (2c7)
+\exists h\ T(h),\ \text{call one } h_0 @@ use a some (2c8)
+  </pre>
+  <p data-pid="8e03d0">Now take any forecast S that speaks only of seen things, such as “he cries before dinner if lunch was early”. If the theory gives S, the same column, with h₀ in place of hunger, gives S from T(h₀); nothing in it needed the word’s meaning. So the “there is” form gives every forecast of seen things that the theory gives, and the theory gives everything the form does.</p>
+  <p data-pid="41684f">From here on, on this page, the <i>there-is form</i> of a theory is the statement made by replacing each word for an unseen thing by a letter, and putting “there is” in front for each letter. There-is technique: <b>the there-is form of a theory forecasts exactly what the theory forecasts about seen things, and says of the unseen things only that something plays their part.</b> So a theory’s unseen words carry no forecast of their own; whether the hunger is really there is a further question that sightings cannot settle.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·logic4.6.1</span><span class="ph understand">understand</span>What is left of a theory when each word for an unseen thing is replaced by a letter with “there is” in front, and why does it forecast exactly what the theory forecasts about what can be seen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7logic47">
+  <h2 class="sthead"><span class="stno">7logic47</span>Where a Chain of Reasons Ends</h2>
+  <p data-pid="cf49f8">Jean asks Randy why the footbridge is safe. Because it was inspected. Why trust the inspection? Because the inspector followed the method. Why trust the method? Because bridges inspected by it have stood. Why trust that record? Each answer is a new claim, and each new claim can be asked about in turn.</p>
+  <p data-pid="6ee67f">Lay the answers out as a list, each claim backed by the next. Split on whether the list stops (7e7). If it stops, its last claim is taken without a reason. If it never stops, split again: some claim comes back, or none does.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the three ends">
+\text{stops: the last claim is assumed} @@ taken without reason
+\text{never stops, a claim comes back} @@ a circle
+\htmlClass{new}{\text{never stops, none comes back}} @@ on for ever
+  </pre>
+  <p data-pid="26c199">End-of-reasons technique: <b>every chain of reasons, followed back, stops at a claim taken without reason, comes back round to a claim already in it, or goes on for ever; there is no fourth end, so an honest argument says where it stops.</b> The split used either-way twice, on statements about a list that may never end, which is fair on rung 7.</p>
+  <p data-pid="e95fdb">The ladder takes the first end and says so. Its chains stop at axioms: infinity on rung 3, choice on rung 6, each laid down by name, with a world where it fails to show what it costs. That is the answer to this page’s question. Proof runs from assumptions; evidence backs a rule by tilts, refutes it by a single counterexample, and never proves it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·logic4.7.1</span><span class="ph understand">understand</span>What are the only ways a chain of reasons can end, why are there no others, and which end does a careful proof choose?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7logic48">
+  <h2 class="sthead"><span class="stno">7logic48</span>Moves to Watch Out For</h2>
+  <p data-pid="31c3cf">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{every allowed card fits my rule: found}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; other live rules may fit them too; test where they part (7logic42)
+\text{the sorting rule fits all, so it is proved}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it fits the pictures given; the next picture could break it (7logic41)
+\text{a green apple proves the raven rule}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it backs it, with a tilt a hair above 1 (7logic43)
+\text{grue is a trick word: ignore it}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; from grue’s side, green is the word by cases; the record cannot tell (7logic44)
+\text{a surprising figure: tell its story}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; check the path the figure came by first (7logic45)
+\text{a chain of reasons with no assumption}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; then it circles or goes on for ever (7logic47)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·logic4.8.1</span><span class="ph understand">understand</span>Which move above treats evidence that fits a rule as a proof of it, and what does such evidence actually do for a rule?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">7·logic4.9.1</span><span class="tagq">do</span>Choose a rule that sorts pictures and describe a set for each side, with near misses, so that the two rules closest to yours are both ruled out. Say which picture rules out each.</div>
+  <div class="chq"><span class="chid">7·logic4.9.2</span><span class="tagq">make</span>Make up a word, defined by cases at some future date, for a rule you believe, and show that the record so far backs your rule and the made-up one with the same tilt.</div>
+  <div class="chq"><span class="chid">7·logic4.9.3</span><span class="tagq">converse</span>A sighting with a large tilt backs a rule. Decide whether a rule backed by many sightings with large tilts can still be false, and say what kind of case could ever settle it.</div>
+  <div class="chq"><span class="chid">7·logic4.9.4</span><span class="tagq">edge</span>When the things that lack a property are no more numerous than the things a rule is about, compare the tilt of a sighting drawn from each class, and say what becomes of the gap between the two forms of the rule.</div>
+  <div class="chq"><span class="chid">7·logic4.9.5</span><span class="tagq">open</span>No agreed rule says which words may carry a forecast. Say what such a rule would have to rule out, and why counting the past successes of a word cannot by itself be that rule.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r07logic3.html">← 7·logic3 · when does assuming the opposite pay?</a><a href="r07math.html">7·math · can a knight visit every square just once? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4e3149">Six pictures each side are <b>Bongard problems</b>. The card game is <b>Eleusis</b>, a model of <b>inductive reasoning</b> and of <b>falsification</b>; a later short version is <b>Eleusis Express</b>. The green apple is the <b>raven paradox</b>, also called <b>Hempel’s paradox</b> or the <b>paradox of confirmation</b>; counting tilts is its <b>Bayesian</b> answer, and a tilt is a <b>likelihood ratio</b> or <b>Bayes factor</b>. The flip word is <b>grue</b>, with its partner <b>bleen</b>, from the <b>new riddle of induction</b>; words that have carried forecasts before are <b>entrenched</b> or <b>projectible</b> predicates. Path first is <b>Twyman’s law</b>. The there-is form is the <b>Ramsey sentence</b> of a theory, and its unseen words are <b>theoretical terms</b>. The three ends are the <b>Münchhausen trilemma</b>, also called <b>Agrippa’s trilemma</b>: <b>infinite regress</b>, <b>circular reasoning</b> and the <b>dogmatic</b> stop, or <b>foundationalism</b> when the stop is chosen openly.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9e1329">Mikhail Bongard set his pictures in a book on pattern recognition in 1967, and Douglas Hofstadter spread them in 1979. Robert Abbott invented Eleusis in 1956, and Martin Gardner described it in <i>Scientific American</i> in 1959. Carl Hempel posed the ravens in 1945, and I. J. Good and others gave the counting answer. Nelson Goodman built grue in <i>Fact, Fiction, and Forecast</i> (1955). Frank Ramsey wrote the there-is form in a paper of 1929, published in 1931, and Rudolf Carnap took it up in the 1950s. Tony Twyman, a media researcher, gave the law its name in practice, and Ronny Kohavi spread it among online testers. Hans Albert named the trilemma in 1968 after the baron who pulled himself out of a swamp by his own hair; Sextus Empiricus set out Agrippa’s older form.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

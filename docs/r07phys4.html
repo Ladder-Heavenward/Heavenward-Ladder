@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7·phys4 · How Do You Measure a Resistance Exactly?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r07phys3.html">← 7·phys3 how do you pile up charge by hand?</a><a href="r07stat2.html">next: 7·stat2 why do chance puzzles fool almost everyone? →</a></p>
+  <div class="tags"><span class="tag phys">7·phys4 · physics</span></div>
+  <h1>How Do You Measure a Resistance Exactly?</h1>
+  <p data-pid="ccc32a">How do you measure a resistance exactly? 7phys9 put a current meter in the loop and a voltage meter across the part, and divided one reading by the other. But each meter has a resistance of its own and a scale that may be off, the leads have resistance, and a battery hides a resistance inside it. This page widens a meter’s range with a resistor beside it or in a row with it, finds a battery’s hidden resistance, and switches ranges without ever leaving the meter unprotected. It then balances two dividers until a meter reads nothing, compares voltages along a wire while drawing no current, divides a voltage into tenths and hundredths, takes the leads out of a reading with a second pair of wires, stops leaks with a guard held at the right voltage, and finds a fault in a buried cable from a balance.</p>
+  <p class="gesture" data-pid="8061bd">Where a meter’s own faults would spoil a reading, arrange for it to read zero. A meter that reads nothing carries no current and has no voltage across it, so its resistance and its scale drop out, and what is left is a ratio of known parts. Where a reading cannot be zero, make the current through every part you do not trust too small to matter.</p>
+</header>
+
+<section class="class step" data-step="7phys41">
+  <h2 class="sthead"><span class="stno">7phys41</span>A Resistor Beside the Meter, and One in a Row</h2>
+  <p data-pid="ddcdbd">Terry’s bench meter swings fully across its scale at 1 mA, and the coil inside it has a resistance of 50 Ω. She wants it to read currents up to 1 A. She joins a small resistor side by side with it, so that the current divides between two roads (7phys26) and only a thousandth goes through the coil.</p>
+  <p data-pid="d0a7dd">From here on, a meter’s <i>bypass</i> is a resistor joined side by side with it that carries all of the current except the meter’s share. At full scale the coil has 1 mA times 50 Ω across it, and the bypass has the same voltage while it carries the other 999 mA.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a bypass for 1 A">
+V = 0.001 \cdot 50 = 0.05\ \text{V} @@ across the coil at full scale
+1 - 0.001 = 0.999\ \text{A} @@ the bypass’s share
+\htmlClass{new}{R = \tfrac{0.05}{0.999} \approx 0.05005\ \Omega} @@ the proportion law (7phys3)
+  </pre>
+  <p data-pid="b239d3">To read voltages up to 10 V instead, she joins a resistor in a row with the coil. At full scale 1 mA flows, so the whole row must be 10 V over 0.001 A, which is 10,000 Ω, and the added resistor is 9,950 Ω. From here on, a <i>top-up resistor</i> is a resistor in a row with a meter that takes all of the voltage except the meter’s share.</p>
+  <p data-pid="9cd2ba">Range technique: <b>to read a current n times the meter’s full-scale current, join beside it a bypass of the meter’s resistance over n − 1; to read voltages up to V, join in a row with it a top-up resistor that makes the whole row V over the full-scale current.</b> A voltage meter made this way still draws 1 mA at full scale, and 7phys9 asked a voltage meter to draw almost nothing: the larger the row’s resistance for each volt, the less it disturbs what it reads.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·phys4.1.1</span><span class="ph understand">understand</span>How is a resistor chosen to widen a meter’s current range, and how is one chosen to turn it into a voltage meter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7phys42">
+  <h2 class="sthead"><span class="stno">7phys42</span>The Battery’s Hidden Resistance</h2>
+  <p data-pid="a598b6">Jean’s torch cell reads 1.50 V on a voltage meter with nothing else joined to it. With a 10 Ω resistor joined across it, the meter reads 1.25 V. The cell did not change. Part of its push is now spent inside it.</p>
+  <p data-pid="513414">From here on, a battery’s <i>hidden resistance</i> is the resistance inside it, in a row with its push, that every current through the battery must cross. With no current it takes nothing, and the meter reads the full push. With a current, it takes that current times its resistance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cell, two readings">
+I = \tfrac{1.25}{10} = 0.125\ \text{A} @@ the proportion law on the resistor
+1.50 - 1.25 = 0.25\ \text{V} @@ spent inside
+\htmlClass{new}{r = \tfrac{0.25}{0.125} = 2\ \Omega} @@ the hidden resistance
+  </pre>
+  <p data-pid="4ad4e6">Hidden-resistance technique: <b>a battery’s hidden resistance is the fall in the voltage across its ends under load, divided by the current it then gives.</b> It is why a car’s lamps dim while the starter turns, and why a cell that reads well alone can fail under load. The first reading is honest only if the meter draws almost no current; footing 5 gives a way to draw none.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·phys4.2.1</span><span class="ph understand">understand</span>How is a battery’s hidden resistance found from two readings, and why does the voltage across its ends fall when it gives current?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7phys43">
+  <h2 class="sthead"><span class="stno">7phys43</span>One Ring for Every Range</h2>
+  <p data-pid="6f5f2d">Switching between separate bypasses has two faults. While the switch moves, the meter can be left for a moment with no bypass, and the whole current goes through the coil. And each bypass leaves a different resistance beside the coil, which changes how quickly the needle settles.</p>
+  <p data-pid="b8ea47">Claire’s meter has a 1 mA coil of 100 Ω. A ring of resistors totalling 900 Ω is joined across the coil all the time, so coil and ring make one loop of 1,000 Ω. The current to be measured comes in at one end of the coil and leaves at a tap on the ring. The part of the ring between that end and the tap, r, is the bypass; the rest of the ring is in a row with the coil.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tap sets the range">
+0.001\,(1000 - r) = (I - 0.001)\, r @@ the two roads share a voltage
+0.001 \cdot 1000 = I\, r @@ spread and collect (5g)
+r = 100\ \Omega:\ 10\ \text{mA};\ \ r = 10\ \Omega:\ 100\ \text{mA} @@ 
+\htmlClass{new}{r = 1\ \Omega:\ 1\ \text{A}} @@ the range goes as 1 over r
+  </pre>
+  <p data-pid="11d0ca">Tapped-ring technique: <b>a ring of resistors kept across a meter, with the current taken out at a tap, gives a full-scale current equal to the meter’s full-scale current times the whole loop’s resistance, over the part of the ring between the entry and the tap.</b> The coil always sees the same ring beside it, so it settles the same way on every range, and a switch moving between taps never leaves it without a bypass.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·phys4.3.1</span><span class="ph understand">understand</span>Why does a tapped ring kept across a meter protect it during switching, and how does the tap set the range?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7phys44">
+  <h2 class="sthead"><span class="stno">7phys44</span>The Balance Bridge</h2>
+  <p data-pid="3828e5">Randy has an unknown resistor, some known resistors, a battery, and a meter that only needs to show whether a current flows and which way. He joins two rows side by side across the battery: one of 100 Ω then 1,000 Ω, the other of a known resistor he can adjust then the unknown. The meter joins the middle points of the two rows.</p>
+  <p data-pid="9d2c38">Each row is a divider (7phys4): its middle sits at a share of the battery’s voltage set by the ratio of its two resistors. When the two ratios are equal, the two middles are at one voltage, no current flows through the meter, and its needle rests at zero. He adjusts the known resistor until it does, at 472 Ω.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reading the balance">
+\tfrac{100}{1000} = \tfrac{472}{R_x} @@ equal ratios, equal middles
+R_x = 472 \cdot \tfrac{1000}{100} @@ 5g
+\htmlClass{new}{R_x = 4720\ \Omega} @@ from known parts only
+  </pre>
+  <p data-pid="1a5fe5">From here on, a <i>balance point</i> is a setting at which a meter between two points reads zero because the two points are at one voltage.</p>
+  <p data-pid="baa3c2">Bridge technique: <b>join two dividers across one supply and a meter between their middles; at the balance point one divider’s ratio equals the other’s, so the unknown is a known resistor times a ratio of known resistors, whatever the meter’s resistance or scale.</b> The meter only has to see zero. The battery’s voltage drops out too, since both rows share it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·phys4.4.1</span><span class="ph understand">understand</span>Why does a bridge give an unknown resistance from known parts alone, and why do the meter’s faults not matter at the balance point?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7phys45">
+  <h2 class="sthead"><span class="stno">7phys45</span>A Voltage Read With No Current</h2>
+  <p data-pid="761b2b">A school laboratory has a metre of even resistance wire stretched along a ruler, with a steady battery across its ends. A sliding contact can touch the wire anywhere. Mike joins a cell to be tested, through a sensitive meter, between one end of the wire and the slider, its plus side toward the battery’s plus.</p>
+  <p data-pid="c0593d">Along an even wire the voltage falls in proportion to length, since each piece obeys 7phys3’s law with the same current. Mike slides until the meter reads zero. The wire’s voltage up to the slider then matches the cell’s push exactly, no current flows through the cell, and its hidden resistance takes nothing away. He repeats with a standard cell, made to give a known voltage.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two balance lengths">
+\text{standard } 1.018\ \text{V: balance at } 50.9\ \text{cm} @@ 
+\text{test cell: balance at } 75.0\ \text{cm} @@ 
+\htmlClass{new}{E = 1.018 \cdot \tfrac{75.0}{50.9} = 1.50\ \text{V}} @@ voltages as lengths (5j)
+  </pre>
+  <p data-pid="e7aeb2">Slide-wire technique: <b>balance an unknown voltage against a share of a steady voltage along an even wire; at the balance point no current flows through the unknown, and two unknowns stand in the ratio of their balance lengths.</b> Since nothing flows, the reading is the cell’s full push, as footing 2 needed. Balance the cell alone, then with a known resistor across it, and footing 2’s rule gives its hidden resistance.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·phys4.5.1</span><span class="ph understand">understand</span>Why does a slide-wire balance read a cell’s full push, and how does it compare two voltages?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7phys46">
+  <h2 class="sthead"><span class="stno">7phys46</span>Tenths, Then Hundredths</h2>
+  <p data-pid="d304b9">A metre of wire can be read to a millimetre at best. For finer steps, a calibration laboratory uses rows of resistors. The first row has eleven equal resistors of 10,000 Ω, with a switch that picks any two neighbours. Across the two picked, a second row of ten resistors of 2,000 Ω is joined, 20,000 Ω in all.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the first row reads in tenths">
+\tfrac{20\,000 \cdot 20\,000}{20\,000 + 20\,000} = 10\,000\ \Omega @@ the pair beside the second row (7phys4)
+9 \cdot 10\,000 + 10\,000 = 100\,000\ \Omega @@ ten equal steps in all
+\htmlClass{new}{\text{each second-row step: } \tfrac{1}{10} \cdot \tfrac{1}{10} = \tfrac{1}{100}} @@ a tenth of a tenth
+  </pre>
+  <p data-pid="7f9599">The picked pair and the second row together act as one 10,000 Ω resistor, so the first row is ten equal steps, and the pair carries one tenth of the whole voltage. The second row splits that tenth into ten steps of its own. Set the first switch to its third step and the second to its seventh, and the output is 0.37 of the whole voltage, read as 5h’s decimal digits.</p>
+  <p data-pid="72965d">Tenths technique: <b>a row of eleven equal resistors, with a second row worth twice one of them joined across any two neighbours, divides a voltage into tenths, and the second row divides the chosen tenth into tenths again; each further row adds a decimal place.</b> The second row must be worth exactly two of the first, so that the picked pair counts as one step.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·phys4.6.1</span><span class="ph understand">understand</span>How do two rows of resistors divide a voltage into tenths and then hundredths, and why must the second row be worth twice one resistor of the first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7phys47">
+  <h2 class="sthead"><span class="stno">7phys47</span>Four Wires, Not Two</h2>
+  <p data-pid="989255">Sarah must check a short copper bar meant to be 0.01 Ω. Her meter’s two leads are 0.1 Ω each, and each clip touches the bar through a small resistance of its own. A reading through the two leads gives about 0.21 Ω: the leads, twenty times the bar.</p>
+  <p data-pid="8df590">She uses four wires instead. Two outer wires carry a steady 1 A through the bar. Two inner wires, clipped just inside the outer ones, go to a voltage meter that draws almost no current. The current crosses the outer leads and their clips, but the meter does not see that drop; the inner wires carry almost nothing, so they drop almost nothing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one bar, two ways">
+\text{two wires: } 0.1 + 0.01 + 0.1 = 0.21\ \Omega @@ the leads in the reading
+\text{four wires: } V = 1 \cdot 0.01 = 0.01\ \text{V} @@ the inner pair sees the bar only
+\htmlClass{new}{R = \tfrac{0.01}{1} = 0.01\ \Omega} @@ 
+  </pre>
+  <p data-pid="abf55c">From here on, a <i>sense pair</i> is a pair of wires that only reads a voltage, and a <i>drive pair</i> is a pair that carries the current.</p>
+  <p data-pid="64b329">Four-wire technique: <b>carry the current through the part on a drive pair and read the voltage on a sense pair that carries almost no current; the resistance of leads and contacts then drops out, and the part’s resistance is the reading over the current.</b> The sense pair must touch inside the drive pair, at the two points between which the resistance is wanted.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·phys4.7.1</span><span class="ph understand">understand</span>How does using separate pairs of wires for current and voltage take the leads out of a resistance measurement?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7phys48">
+  <h2 class="sthead"><span class="stno">7phys48</span>A Guard at the Same Voltage</h2>
+  <p data-pid="13f632">Evita is measuring how well a plastic insulates. With 100 V across a sample, the current through it is about a millionth of a millionth of an ampere. But the surface of the circuit board under her wires is slightly damp, and a leak along it, from the 100 V wire to her meter’s input, carries more current than the sample does.</p>
+  <p data-pid="64e1e1">She surrounds the input with a ring of copper on the board and holds the ring at the input’s own voltage, from a supply that does not pass through her meter. The leak from the 100 V wire now ends on the ring. Between the ring and the input there is no voltage, so by the proportion law there is no current, whatever the resistance of the damp surface between them.</p>
+<div class="eqline c6" data-tex="I = \tfrac{V}{R} = \tfrac{0}{R} = 0"></div>
+  <p data-pid="f2f1a4">From here on, a <i>guard</i> is a conductor around a sensitive point, held at that point’s voltage, so that every leak path to the point ends with a step that has no voltage across it.</p>
+  <p data-pid="61f0f8">Guard technique: <b>surround a sensitive point with a conductor held at the point’s own voltage and fed from elsewhere; leaks then end on the guard, and none reaches the point, because the last step has no voltage across it.</b> A guard joined to ground instead would leave the full voltage of the point across that step. A screen kept at the inner wire’s voltage does the same job along a long cable carrying a faint signal.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·phys4.8.1</span><span class="ph understand">understand</span>Why can no leakage current reach a point surrounded by a conductor held at its own voltage, and where does the leak go instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7phys49">
+  <h2 class="sthead"><span class="stno">7phys49</span>Finding the Fault in a Buried Cable</h2>
+  <p data-pid="f4bbf5">A cable 2 km long runs under a field between two villages, with two cores of the same copper. Somewhere along it one core’s insulation has failed, and that core touches the wet ground. Digging up the whole cable is out of the question. At the far end, a worker joins the faulty core to the sound one, making a loop 4 km long that starts and ends at the near end.</p>
+  <p data-pid="d3c91f">At the near end Joy joins two adjustable known resistors, a and b, to the two ends of the loop, and the meeting point of a and b to one side of a battery whose other side goes to ground. The current returns through the ground and enters the core at the fault. A meter joins the two ends of the loop. The fault splits the loop into x km on the faulty core and 4 − x km round the rest, and the four parts make a bridge.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the distance to the fault">
+\tfrac{a}{b} = \tfrac{x}{4 - x} @@ resistance goes as length (7phys3)
+a : b = 1 : 3 @@ at the balance point
+3x = 4 - x @@ 5g
+\htmlClass{new}{x = 1\ \text{km}} @@ dig there
+  </pre>
+  <p data-pid="24443c">Loop technique: <b>join a faulty core to a sound one at the far end and balance a bridge whose ratio arms meet the two near ends; the distance to the fault is the loop’s length times the first arm, over the sum of the arms.</b> It works because an even core’s resistance is in proportion to its length. The fault’s own resistance to ground sits in the battery’s path, where at balance it drops out, as the battery did in footing 4. A second form keeps the arms fixed and balances with an adjustable resistor in the loop.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·phys4.9.1</span><span class="ph understand">understand</span>How does a bridge read the distance to a fault along a cable, and why does the fault’s own resistance not spoil the reading?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7phys410">
+  <h2 class="sthead"><span class="stno">7phys410</span>Moves to Watch Out For</h2>
+  <p data-pid="0eb504">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{bypass} = \text{meter’s resistance} \div n\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the bypass carries all but the meter’s share, so it is the meter’s resistance over n − 1 (7phys41)
+\text{the cell gives a lamp its open reading}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; under load the hidden resistance takes its share of the push (7phys42)
+\text{a better meter makes a better bridge}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; at the balance point the meter only has to see zero; a more sensitive one finds the zero more finely, but its scale drops out (7phys44)
+\text{sense clips outside the drive clips}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the sense pair must touch inside the drive pair, or the contacts are read too (7phys47)
+\text{join the guard to ground}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a guard at ground leaves the point’s full voltage across the last step; it must be at the point’s voltage (7phys48)
+x = \tfrac{a}{a + b} \cdot \text{cable length}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the loop goes out and back, so use the loop’s length, twice the cable’s (7phys49)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·phys4.10.1</span><span class="ph understand">understand</span>Which move above treats a better meter as what makes a balance exact, and what does a balance ask of the meter instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">7·phys4.11.1</span><span class="tagq">do</span>Choose a meter’s full-scale current and coil resistance, design a bypass for a wider current range and a top-up resistor for a voltage range, and say how much current the voltage meter draws at full scale.</div>
+  <div class="chq"><span class="chid">7·phys4.11.2</span><span class="tagq">make</span>Make up a bridge of one unknown and three known resistors that balances; then change one known resistor slightly and say which way current flows through the meter, and why.</div>
+  <div class="chq"><span class="chid">7·phys4.11.3</span><span class="tagq">converse</span>At a bridge’s balance point no current flows through the meter. Decide whether no current through a meter joined between two points always means the points are at one voltage, and give a reason.</div>
+  <div class="chq"><span class="chid">7·phys4.11.4</span><span class="tagq">edge</span>Say what the tapped-ring technique gives when the tap is at the far end of the ring, and what the loop technique gives when the fault is at the near end of the cable and when it is at the far end.</div>
+  <div class="chq"><span class="chid">7·phys4.11.5</span><span class="tagq">open</span>No method measures a resistance with no uncertainty at all. Say which fault you think limits a well-made bridge most, the known resistors, warming by the current, or small stray voltages where different metals join, and how you would test your answer.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r07phys3.html">← 7·phys3 · how do you pile up charge by hand?</a><a href="r07stat2.html">7·stat2 · why do chance puzzles fool almost everyone? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="022dab">A bypass is an <b>ammeter shunt</b>, and a top-up resistor a <b>multiplier</b> or series resistor; a voltage meter’s resistance for each volt of range is its <b>ohms per volt</b> rating. The hidden resistance is the battery’s <b>internal resistance</b>, its full push is its <b>electromotive force</b> (emf), and the voltage across its ends is its <b>terminal voltage</b>. The tapped ring is the <b>Ayrton shunt</b> or <b>universal shunt</b>. The balance bridge is the <b>Wheatstone bridge</b>, and measuring at a zero reading is a <b>null method</b>; the sensitive meter is a <b>galvanometer</b>. The slide wire is a <b>potentiometer</b> in its original sense, a measuring instrument, often called a <b>metre bridge</b> or slide-wire potentiometer, and the standard cell is a <b>Weston cell</b>. Tenths then hundredths is the <b>Kelvin-Varley divider</b>. Four wires is <b>four-terminal sensing</b> or <b>Kelvin sensing</b>, with <b>force</b> and <b>sense</b> leads for the drive and sense pairs; for very small resistances it is built into the <b>Kelvin bridge</b>. A guard is a <b>guard ring</b>, and a guard fed to follow the point is a <b>driven guard</b>. Finding the fault is <b>cable fault location</b>, by the <b>Murray loop test</b> and the <b>Varley loop test</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4ac0a2">Georg Simon Ohm’s law of 1827 already carried a resistance inside the source. Samuel Hunter Christie described the bridge in 1833, and Charles Wheatstone made it widely known in 1843. Johann Christian Poggendorff introduced measuring a voltage against a balancing voltage, with no current drawn, in 1841. William Thomson, later Lord Kelvin, described the double bridge with separate current and voltage connections in 1861, and Cromwell Fleetwood Varley improved Kelvin’s divider into the form named for them both in the 1860s. William Edward Ayrton and Thomas Mather described the universal shunt in 1894. Edward Weston patented his standard cell in 1893. The loop tests are named for Murray and for Varley and date from the telegraph cables of the later nineteenth century; no first source for the guard ring is settled here.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

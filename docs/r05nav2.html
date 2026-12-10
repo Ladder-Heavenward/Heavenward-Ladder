@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·nav2 · How Do You Pack a Message Into Fixed Places?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05mech2.html">← 5·mech2 how much can a farm machine cover and pull?</a><a href="r05nav3.html">next: 5·nav3 how many days lie between two dates? →</a></p>
+  <div class="tags"><span class="tag nav">5·nav2 · navigation</span></div>
+  <h1>How Do You Pack a Message Into Fixed Places?</h1>
+  <p data-pid="ca1c57">How do you pack a message into fixed places? A weather report sent round the world is a line of five-figure groups with no words in it. A forecast for ships reads its fields in the same order every time. A tower on a hill once passed a word along with the angle of its arms, a radio clock sets itself from a minute of short and long pulses, and a boat’s receiver sends its position as a line of fields between commas. In each, a message is split into fixed fields, each drawn from a small alphabet, so the number of possible messages is a product (4k6), and a check added at the end catches a slip. This page decodes weather groups and a forecast, counts the signs of an arm telegraph and a flag hoist, reads time from radio pulses and from a tape frame, checks a receiver’s line by XOR, and shows why scrambling a phone’s address does not hide it.</p>
+  <p class="gesture" data-pid="6be0c2">Find the fields and their order. For each field, write its alphabet and its width, and read it by its place, not by any label. Multiply the choices to count the messages, and find the check: a parity bit, an XOR, a fixed word that marks the frame. Then ask what a slip would do to the check.</p>
+</header>
+
+<section class="class step" data-step="5nav21">
+  <h2 class="sthead"><span class="stno">5nav21</span>Five Figures in Fixed Places</h2>
+  <p data-pid="e214e4">Joy reads three groups from the middle of a weather station’s report: 62315 10086 40132. There is not a word in it. Every station in the world sends its groups in the same order, and inside each group every figure has a fixed job.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three groups decoded by place">
+6\ 23\ 15 @@ cloud 6 eighths; wind from 230°; 15 knots
+1\ 0\ 086 @@ temperature group; 0 is plus; 8.6 °C
+4\ 0132 @@ pressure group; 1013.2 hPa, thousands dropped
+\htmlClass{new}{10 \cdot 10 \cdot 10 \cdot 10 \cdot 10} @@ figures a group can take (4k6)
+  </pre>
+  <p data-pid="eca3b5">The first figure of the second and third groups names the group, so a reader who loses one group can still find the next. The wind direction is given in tens of degrees, two figures, and the speed in two more. The pressure drops its leading 1 or 0, since sea-level pressure always lies between about 900 and 1100 hPa.</p>
+  <p data-pid="77cdec">Encoding is the same table read the other way. Sarah sees three eighths of cloud, wind from 310° at 8 knots, −2.4 °C and 998.7 hPa. She writes 33108 11024 49987: the 1 after the group’s own 1 says minus.</p>
+  <p data-pid="6b07f5">Fixed-place technique: <b>in a fixed-place code each field’s place in the line says what it means and its width bounds what it can hold; a reader decodes by place with a table for each field, and the number of possible messages is the product of the choices in each field.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·nav2.1.1</span><span class="ph understand">understand</span>How does a fixed-place code tell a reader what each figure means without any labels, and how many messages can it carry?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5nav22">
+  <h2 class="sthead"><span class="stno">5nav22</span>Fields in a Fixed Order, Words With Fixed Edges</h2>
+  <p data-pid="8b8303">Evita, sailing at night, hears a forecast for the sea area Dover, issued at 05:00: “Southwest 5 to 7, veering west 6 later. Moderate or rough. Rain then showers. Good, occasionally poor.” No field is named. The order says it: wind, then the state of the sea, then the weather, then how far you can see.</p>
+  <p data-pid="e1f15c">Each field is a word from a short list, and each word names a band between fixed edges. The wind is a force on a scale of 0 to 12, each force a band of speeds. Visibility has four words. The timing words count from the time of issue.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>word</th><th>band</th></tr>
+    <tr><th>good</th><td>more than 5 sea miles</td></tr>
+    <tr><th>moderate</th><td>2 to 5 sea miles</td></tr>
+    <tr><th>poor</th><td>1000 m to 2 sea miles</td></tr>
+    <tr><th>very poor</th><td>less than 1000 m</td></tr>
+    <tr><th>imminent</th><td>within 6 hours</td></tr>
+    <tr><th>soon</th><td>6 to 12 hours</td></tr>
+    <tr><th>later</th><td>more than 12 hours</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s forecast read off the tables">
+\text{force } 5 \text{ to } 7\text{: } 17 \text{ to } 33 \text{ knots} @@ force 5 starts at 17, force 7 ends at 33
+\text{later: after } 05{:}00 + 12\text{ h} = 17{:}00 @@ the veer to the west
+\htmlClass{new}{\text{good: over } 5 \text{ sea miles}} @@ poor at times: under 2
+  </pre>
+  <p data-pid="79bee6">Fixed-order technique: <b>a bulletin whose fields always come in the same order needs no labels, and a field whose words each name a band between fixed edges is read by looking the word up; timing words are read from the time of issue, not the time of hearing.</b> Harbour warning signals work the same way, with a number for a band: in Hong Kong signal 8 means sustained wind of 63 to 117 km/h.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·nav2.2.1</span><span class="ph understand">understand</span>How does a bulletin with fields in a fixed order and words with fixed edges get read, and from what moment are its timing words counted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5nav23">
+  <h2 class="sthead"><span class="stno">5nav23</span>A Frame of Arms Names a Page and a Line</h2>
+  <p data-pid="fc7206">Before the electric telegraph, a line of towers carried messages across France. On each tower stood a long beam with a short arm at each end. The beam stood level or upright; each arm could point in seven useful directions, at steps of an eighth of a turn, the eighth being hidden behind the beam.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting the signs of one tower">
+7 \cdot 7 \cdot 2 = 98 @@ two arms and the beam (4k6)
+92 \text{ signs for words} @@ the rest kept for control
+\htmlClass{new}{92 \cdot 92 = 8464} @@ two signs: page, then line
+  </pre>
+  <p data-pid="e46cb4">A sign alone names only 92 things. So the codebook had 92 pages of 92 lines, and a word took two signs: the first chose the page, the second the line. Two stages multiply (4k6), as 5crypt33 counted the signs of two flags.</p>
+  <p data-pid="ce7a72">How fast does a message travel? Suppose 15 towers, each taking 30 seconds to see a sign and copy it. The first sign reaches the end after 15 · 30 s = 7.5 minutes. But a tower can pass a new sign as soon as it has passed the last, so after that the signs arrive one every 30 seconds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a message of 20 signs along 15 towers">
+(15 + 19) \cdot 30 \text{ s} @@ the first sign, then 19 more
+\htmlClass{new}{= 1020 \text{ s} = 17 \text{ min}} @@ not 20 · 7.5 = 150 min
+  </pre>
+  <p data-pid="297c24">Relay technique: <b>count a frame’s signs by multiplying the choices of its parts, stretch a small set of signs into a big codebook by sending two or more signs per entry, and along a line of relays find the time as the line’s delay for the first sign plus one sign’s time for each sign after it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·nav2.3.1</span><span class="ph understand">understand</span>How does a codebook stretch a small set of signs into many words, and why does a long message along a line of relays take far less than its length times the line’s delay?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5nav24">
+  <h2 class="sthead"><span class="stno">5nav24</span>One Hoist, One Sentence</h2>
+  <p data-pid="49f38f">Claire, at the wheel of a yacht, sees a ship ahead fly a single flag, split corner to corner into red and yellow: the letter O. Alone, it means “Man overboard.” A ship flying N above C says “I am in distress and require immediate assistance.” Every ship carries one flag for each letter, and the same book of meanings in many languages.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how many hoists the letter flags make">
+26 @@ one flag
+26 \cdot 26 = 676 @@ two flags, top one first
+\htmlClass{new}{26 \cdot 26 \cdot 26 = 17\,576} @@ three flags (4k6)
+  </pre>
+  <p data-pid="c31f53">The one-flag signals are kept for the most urgent messages, the two-flag ones for the general book, and the three-flag ones for longer lists, such as medical messages. As 5crypt38’s short signs went to the commonest letters, the shortest hoists go to the messages that cannot wait. A hoist that has no entry in the book is spelt out, flag by flag, as Morse by lamp (5crypt38) and arm signs (5crypt33) spell. Spoken by radio, each letter becomes a word chosen so that no two sound alike in a poor signal: Alfa, Bravo, Charlie, and on, as 5crypt37 judged names by their slips.</p>
+  <p data-pid="9be6db">Hoist technique: <b>each place added to a signal multiplies the messages by the size of the alphabet, so give the shortest signals to the messages that must get through fastest, and keep a way to spell out anything the book does not hold.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·nav2.4.1</span><span class="ph understand">understand</span>Why does each place added to a flag signal multiply what it can say, and which messages should get the shortest signals?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5nav25">
+  <h2 class="sthead"><span class="stno">5nav25</span>Pulses That Spell the Time</h2>
+  <p data-pid="267d92">Terry’s bedside clock sets itself by radio. A transmitter near Frankfurt dips its signal at the start of every second: a dip of a tenth of a second means 0, a dip of two tenths means 1. In the last second of each minute there is no dip, so the next dip marks the start of a new minute. Each second carries one bit, and a minute carries the time of the minute about to begin.</p>
+  <p data-pid="3d0636">From here on, a <i>digit in bits</i> is one decimal digit written in twos (4i14) in its own little field: the units of the minutes take four bits worth 1, 2, 4 and 8, and the tens take three bits worth 10, 20 and 40, since the tens of minutes never pass 5. Seconds 21 to 27 carry the minutes, and second 28 is a parity bit.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the minutes of 14:29">
+9 = 1 + 8\text{: } 1\,0\,0\,1 @@ units, worth 1, 2, 4, 8
+2 = 20\text{: } 0\,1\,0 @@ tens, worth 10, 20, 40
+1\,0\,0\,1\,0\,1\,0 \text{ has three 1s} @@ odd
+\htmlClass{new}{\text{parity bit } 1} @@ makes the count of 1s even (4j8)
+  </pre>
+  <p data-pid="76f5ca">The hours follow in seconds 29 to 34 with their own parity bit, and the date, weekday, month and year in seconds 36 to 57 with one more. If a crackle turns one bit, its field has an odd count of 1s, and the clock throws that minute away and waits for the next.</p>
+  <p data-pid="b91b10">Digit-in-bits technique: <b>write each decimal digit of the time in its own field of bits wide enough for its largest value, end each field with a parity bit that makes its count of 1s even, and mark the frame’s start by a gap no bit can make; a field whose 1s come out odd has a slip in it.</b> 4comp67 guarded a card number the same way, half by half.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·nav2.5.1</span><span class="ph understand">understand</span>How does a time signal write each digit of the time in bits, and what does a parity bit at the end of a field catch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5nav26">
+  <h2 class="sthead"><span class="stno">5nav26</span>A Frame of Eighty Bits</h2>
+  <p data-pid="abaab3">Jean edits film. Every frame of her tape carries its own time, read as hours, minutes, seconds and frames: 01:23:45:12, at 25 frames a second. The time is written in 80 bits laid along the tape beside the picture, the same 80 places on every frame.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>field</th><th>bits</th><th>largest digit</th></tr>
+    <tr><th>frames, units and tens</th><td>4 and 2</td><td>9 and 2</td></tr>
+    <tr><th>seconds, units and tens</th><td>4 and 3</td><td>9 and 5</td></tr>
+    <tr><th>minutes, units and tens</th><td>4 and 3</td><td>9 and 5</td></tr>
+    <tr><th>hours, units and tens</th><td>4 and 2</td><td>9 and 2</td></tr>
+    <tr><th>spare bits for the user</th><td>32</td><td></td></tr>
+    <tr><th>marker word</th><td>16</td><td>fixed</td></tr>
+  </table></div>
+  <p data-pid="d1412c">Each field is a digit in bits, just wide enough: tens of seconds go up to 5, and three bits hold up to 7. The last 16 bits of each frame are always the same marker word, 0011111111111101. A reader finds each frame by looking for it. Read backwards it is 1011111111111100, a different word, so the reader also knows when the tape runs in reverse.</p>
+<div class="eqline c6" data-tex="80 \cdot 25 = 2000 \text{ bits a second}"></div>
+  <p data-pid="4509a7">Music gear sends the same time down a narrow cable in pieces. Each small message carries 4 bits of the time and a number from 0 to 7 saying which piece it is; four go by in each frame, so the whole time takes 8 pieces, which is two frames. The receiver puts the pieces back by their numbers and adds the two frames it has fallen behind.</p>
+  <p data-pid="3f7f37">Frame technique: <b>give each field of a time a fixed run of bits wide enough for its largest digit, and mark every frame with a fixed word that reads differently backwards; when the channel is too narrow, send the fields as numbered pieces and put them back by number, adding the delay that sending in pieces costs.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·nav2.6.1</span><span class="ph understand">understand</span>How does a frame of bits carry a time, how does a reader find where each frame starts and which way it runs, and what does sending the time in pieces cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5nav27">
+  <h2 class="sthead"><span class="stno">5nav27</span>Comma Fields and an XOR Check</h2>
+  <p data-pid="2e86da">Mike’s boat has a position receiver that sends lines to the chart screen, one every second. One reads: $GPGLL,4916.45,N,12311.12,W,225444,A*31. The commas split it into fields in a fixed order: latitude 49° 16.45′ north, longitude 123° 11.12′ west, time 22:54:44, and A for “this fix is good”. After the star come two digits in base sixteen, with A to F for ten to fifteen, so each digit holds four bits (4i6).</p>
+  <p data-pid="c9390f">Those two digits are a check. Take every character between the $ and the star, turn each into its code in the letter table (4comp5), and XOR them all, bit by bit (4comp3). Each bit of the answer says whether that column holds an odd or even count of 1s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first characters, XORed in turn">
+\text{G: } 01000111 @@ 
+\oplus\ \text{P: } 01010000 = 00010111 @@ 
+\oplus\ \text{G: } 01000111 = 01010000 @@ 
+\oplus\ \text{L: } 01001100 = 00011100 @@ 
+\htmlClass{new}{\text{all of it: } 0011\ 0001 = 31} @@ two digits in base sixteen
+  </pre>
+  <p data-pid="4ee5f0">XOR check technique: <b>a check that is the XOR of every byte of a line catches any slip that changes an odd number of bits in some column; two changes in the same column cancel, and the line passes.</b> So one wrong character always shows, since it changes at least one bit. Two characters swapped do not, since XOR does not care about order.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·nav2.7.1</span><span class="ph understand">understand</span>What does a check made by XORing every byte of a line catch, and which slips get through it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5nav28">
+  <h2 class="sthead"><span class="stno">5nav28</span>A Scrambled Address Is Not Hidden</h2>
+  <p data-pid="0f405a">Randy’s shop counts the phones that pass by. Each phone looking for a network calls out its address, 48 bits long: the first 24 bits name the maker’s block and the last 24 the phone. To keep the log anonymous, the shop stores each address only after scrambling it.</p>
+  <p data-pid="594ce9">From here on, a <i>scramble</i> is a fixed recipe that turns any input into a short output, the same input always giving the same output, with no quicker way back known than trying inputs. Trying inputs is the trouble. Suppose the makers hold 30 000 blocks between them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how many addresses there are to try">
+2^{24} = 16\,777\,216 @@ phones in one block (4g4)
+30\,000 \cdot 2^{24} \approx 5 \cdot 10^{11} @@ every address (5chem5’s powers)
+\htmlClass{new}{\approx 500 \text{ s}} @@ at a billion scrambles a second
+  </pre>
+  <p data-pid="df42bf">In under nine minutes a fast computer scrambles every possible address and keeps a table from scramble back to address, so the stored log reads like a list of phones. One fix keeps only a few bits of each scramble, so that many phones share each kept value. The crowd that hides a phone is the number of phones that actually pass, divided by the number of kept values.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 20 000 phones in a day">
+2^{16} = 65\,536 \text{ kept values} @@ 20 000 ÷ 65 536: most phones alone
+\htmlClass{new}{2^{8} = 256 \text{ kept values}} @@ about 78 phones in each crowd
+  </pre>
+  <p data-pid="bf786c">Scramble technique: <b>a scramble hides an input only when the inputs are too many to try: count them as a product of each field’s choices, divide by the speed of scrambling, and if the time is short, either keep so few bits that each kept value is shared by a crowd of real passers-by, or mix in a secret that changes each day and is then thrown away.</b> How likely a phone is to be alone in its crowd is a question of chance that rung 30 carries.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·nav2.8.1</span><span class="ph understand">understand</span>When does scrambling a fixed-field address fail to hide it, and how do keeping fewer bits or mixing in a changing secret help?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5nav29">
+  <h2 class="sthead"><span class="stno">5nav29</span>Moves to Watch Out For</h2>
+  <p data-pid="ae9d6c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+40132 \text{ is } 4013.2 \text{ hPa}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the first 4 names the group and the leading 1 is dropped: 1013.2 hPa (5nav21)
+\text{“later” means in an hour or two}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; “later” means more than 12 hours after the time of issue (5nav22)
+98 \text{ signs, so } 98 \text{ words}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; two signs, page then line, name 92 · 92 entries (5nav23)
+\text{the parity bit catches two flips}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; two flipped bits leave the count of 1s even or odd as it was (5nav25)
+\text{the XOR check catches a swap}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; XOR does not care about order, so two characters swapped give the same check (5nav27)
+\text{a scrambled address is anonymous}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the addresses are few enough to try them all and build a table back (5nav28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·nav2.9.1</span><span class="ph understand">understand</span>Which move above trusts a check to catch a slip that leaves its count of ones even or odd as it was, and what kind of slip gets through?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·nav2.10.1</span><span class="tagq">do</span>Write the weather where you are as fixed-place groups of figures for cloud and wind, temperature and pressure, then decode a line written by someone else.</div>
+  <div class="chq"><span class="chid">5·nav2.10.2</span><span class="tagq">make</span>Make a fixed-field code for a message of your choice, give each field its alphabet and width, count the possible messages as a product, and add a check that catches any single slip.</div>
+  <div class="chq"><span class="chid">5·nav2.10.3</span><span class="tagq">converse</span>A parity bit catches every single flipped bit. Decide whether a check that catches every single flipped bit must also be able to say which bit flipped, and give an example or a reason.</div>
+  <div class="chq"><span class="chid">5·nav2.10.4</span><span class="tagq">edge</span>A field can be left empty between two separators. Say what a reader must assume about an empty field, and give a case where an empty field changes what the line means.</div>
+  <div class="chq"><span class="chid">5·nav2.10.5</span><span class="tagq">open</span>Say how few bits of a scrambled address a counter may keep before its counts of passers-by become too rough to use, and how you would decide it for a real street without knowing who passed.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05mech2.html">← 5·mech2 · how much can a farm machine cover and pull?</a><a href="r05nav3.html">5·nav3 · how many days lie between two dates? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f9b0a1">The five-figure weather code is <b>SYNOP</b> (and <b>SHIP</b> for reports from sea); its relatives include <b>CLIMAT</b>, <b>MAFOR</b>, <b>GAFOR</b>, <b>ROFOR</b>, <b>SIGWX</b> and the military <b>colour state</b>. The ships’ forecast is the <b>Shipping Forecast</b>, the scale of forces the <b>Beaufort scale</b>, and the warnings for aircraft are <b>SIGMET</b> and <b>AIRMET</b>; the harbour numbers are the <b>Hong Kong tropical cyclone warning signals</b>. The arm towers are the <b>Chappe telegraph</b>, an <b>optical telegraph</b> or <b>semaphore line</b>; others were the <b>hydraulic telegraph</b>, the <b>Popham panel</b> and the <b>ground-to-air emergency code</b>. The flag book is the <b>International Code of Signals</b>, and the spoken letters are the <b>spelling alphabet</b> (the ICAO or NATO phonetic alphabet). A clock set by radio is a <b>radio clock</b>, and the German signal is <b>DCF77</b>; a digit in bits is <b>binary-coded decimal</b> (BCD), and a parity bit that makes the 1s even is <b>even parity</b>. The tape’s frame is <b>linear timecode</b> under the <b>SMPTE timecode</b> standard, its marker the <b>sync word</b>, and the pieces are <b>MIDI timecode quarter-frame</b> messages; relatives are <b>vertical interval timecode</b>, <b>IRIG timecode</b> and <b>burnt-in timecode</b>. The receiver’s line is an <b>NMEA 0183</b> sentence, and base sixteen is <b>hexadecimal</b>. A phone’s address is a <b>MAC address</b>, its maker’s block an <b>organizationally unique identifier</b> (OUI); a scramble is a <b>hash function</b>, keeping a few bits is <b>truncation</b>, a mixed-in secret is a <b>salt</b>, and the whole question is <b>MAC address anonymization</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="6cc940">Claude Chappe and his brothers built the first arm-telegraph line, from Paris to Lille, which carried its first messages in 1794; its codebook of 92 pages of 92 lines dates from 1795. Francis Beaufort drew up his wind scale in 1805. The British Board of Trade published the first commercial code of signals in 1857, and the international code was revised in 1931 and 1965. The present spelling alphabet was adopted by the International Civil Aviation Organization in 1956. The BBC has broadcast the Shipping Forecast since 1924. DCF77 has sent its time code since 1973. The National Marine Electronics Association published NMEA 0183 in 1983.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

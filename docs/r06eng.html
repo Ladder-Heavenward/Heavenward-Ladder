@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6·eng · Which Design Should You Choose?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r06econ6.html">← 6·econ6 how do you choose when you cannot know the odds?</a><a href="r06eng2.html">next: 6·eng2 how do you invent a better design? →</a></p>
+  <div class="tags"><span class="tag eng">6·eng · engineering</span></div>
+  <h1>Which Design Should You Choose?</h1>
+  <p data-pid="0204f1">Which design should you choose? A workshop setting out to make a better camping kettle hears campers say it should be fast, light and safe, and must turn those words into lines a test can check. It has more ideas than days, a dozen ways to build the thing, and a current kettle to beat. A café owner must decide which dishes to keep, and a library must find why people get stuck at its new self-checkout. This page writes wants as testable lines and ranks them, sorts features by how customers feel when they are there and when they are missing, links wants to measures, builds every design from one option per function, scores rivals against a chosen design, sorts a menu four ways, and finds a design’s faults by watching users, by fixing between sessions and by a checklist.</p>
+  <p class="gesture" data-pid="df74f0">Start from what users say and turn each want into a line a test can make true or false. Rank the lines, and learn which ones users only notice when they are missing. Build designs from one option per function, score each against a chosen design on the ranked lines, and pick. Then put the thing in front of real users, watch where they stop, fix, and watch again.</p>
+</header>
+
+<section class="class step" data-step="6eng1">
+  <h2 class="sthead"><span class="stno">6eng1</span>Wants Written as Tests, Then Ranked</h2>
+  <p data-pid="7f038c">Terry’s workshop asks campers about their kettles. They say: “It takes forever to boil”, “I burnt my hand on the handle”, “It’s heavy in my pack”. None of these can be checked as it stands: “forever” and “heavy” have no measure.</p>
+  <p data-pid="6102e7">From here on, a <i>testable line</i> is a requirement written as a statement that one stated test makes true or false (rung 1), with the want it came from written beside it. A market paper lists the wants and who has them; a product paper lists the testable lines.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>what campers said</th><th>testable line</th></tr>
+    <tr><th>“takes forever to boil”</th><td>boils 1 litre on a standard burner in at most 5 minutes</td></tr>
+    <tr><th>“burnt my hand”</th><td>handle stays below 45 °C while boiling</td></tr>
+    <tr><th>“heavy in my pack”</th><td>mass at most 300 g, empty</td></tr>
+  </table></div>
+  <p data-pid="b8b2c5">The workshop has more feature ideas than days. It first marks each idea must, should, could or won’t-this-time; the musts go in whatever they cost. The cool handle is a must. For the rest, each idea gets value points from the campers and a cost in days, and they are ranked by value over cost, a ratio (5j). Ten days are left.</p>
+  <pre class="lines" data-k="ember" data-label="this page: value over cost, 10 days">
+\text{lid strainer: } 4 \div 1 = 4 @@ 
+\text{level marks: } 3 \div 1 = 3 @@ 
+\text{folding handle: } 8 \div 4 = 2 @@ 
+\text{heat-shield base: } 9 \div 6 = 1.5 @@ 
+\text{built-in lighter: } 5 \div 8 = 0.625 @@ 
+\htmlClass{new}{1 + 1 + 4 = 6 \text{ days, } 15 \text{ points}} @@ the shield no longer fits
+  </pre>
+  <p data-pid="882b63">Ranking technique: <b>write every want as a line a stated test makes true or false, traced to the user who wanted it; put in the musts first, then rank the rest by value over cost and take them in that order while the budget lasts, checking at the end whether a different set that fits gives more value.</b> Here the check pays: the folding handle and the shield together fill the 10 days with 17 points, more than the ratio order’s 15.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·eng.1.1</span><span class="ph understand">understand</span>What makes a requirement testable, and how is a list of wanted features ranked against a budget?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6eng2">
+  <h2 class="sthead"><span class="stno">6eng2</span>How Users Feel When It Is There, and When It Is Missing</h2>
+  <p data-pid="bfcc7b">The workshop asks each camper two questions about every feature: “How would you feel if the kettle had it?” and “How would you feel if it did not?” Each answer is like, don’t mind or dislike. The pair of answers sorts the feature.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>if present ↓, if missing →</th><th>like</th><th>don’t mind</th><th>dislike</th></tr>
+    <tr><th>like</th><td>contradictory</td><td>delighter</td><td>more-is-better</td></tr>
+    <tr><th>don’t mind</th><td>unwanted</td><td>no matter</td><td>must-have</td></tr>
+    <tr><th>dislike</th><td>unwanted</td><td>unwanted</td><td>contradictory</td></tr>
+  </table></div>
+  <p data-pid="f5f193">From here on, a <i>must-have</i> is a feature users do not praise when it is there but dislike when it is missing; a <i>more-is-better</i> feature pleases more the more of it there is; a <i>delighter</i> pleases when it is there and is not missed when it is not. Each feature takes the class most campers’ answers give it.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>feature</th><th>most common pair</th><th>class</th></tr>
+    <tr><th>cool handle</th><td>don’t mind, dislike</td><td>must-have</td></tr>
+    <tr><th>boiling time</th><td>like, dislike</td><td>more-is-better</td></tr>
+    <tr><th>a whistle</th><td>like, don’t mind</td><td>delighter</td></tr>
+    <tr><th>a colour choice</th><td>don’t mind, don’t mind</td><td>no matter</td></tr>
+  </table></div>
+  <p data-pid="75e432">Feeling technique: <b>ask every feature as a pair, present and missing, read each answer pair off the grid, and give the feature the class most users give it; must-haves earn nothing when present and cost dearly when missing, so they come first, and delighters cannot make up for a missing must-have.</b> A cool handle wins no praise, so asking “what do you like?” never finds it; only the missing question does. Delighters drift toward must-haves over the years, as users come to expect them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·eng.2.1</span><span class="ph understand">understand</span>What two questions sort a feature, and why must a must-have come before any delighter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6eng3">
+  <h2 class="sthead"><span class="stno">6eng3</span>Linking Wants to Measures</h2>
+  <p data-pid="92297e">Campers speak in wants; engineers change measures: the base area, the wall thickness, the handle length. Terry’s team builds a grid, wants down the side with an importance from the ranking, measures along the top, and in each cell how strongly that measure moves that want: 9 strong, 3 some, 1 weak, blank none.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>want (importance)</th><th>base area</th><th>wall thickness</th><th>handle length</th></tr>
+    <tr><th>boils fast (5)</th><td>9</td><td>3</td><td></td></tr>
+    <tr><th>light to carry (4)</th><td>3</td><td>9</td><td>1</td></tr>
+    <tr><th>cool handle (3)</th><td></td><td>1</td><td>9</td></tr>
+  </table></div>
+  <p data-pid="bd3672">From here on, a <i>want grid</i> is that grid, and a measure’s <i>pull</i> is the sum, over the wants, of importance times strength.</p>
+  <pre class="lines" data-k="ember" data-label="this page: each measure’s pull">
+\text{base: } 5 \cdot 9 + 4 \cdot 3 = 57 @@ 
+\text{wall: } 5 \cdot 3 + 4 \cdot 9 + 3 \cdot 1 = 54 @@ 
+\text{handle: } 4 \cdot 1 + 3 \cdot 9 = 31 @@ 
+\htmlClass{new}{\text{work on the base first}} @@ the largest pull
+  </pre>
+  <p data-pid="94d289">Want-grid technique: <b>list wants with their importance down the side and measures along the top, write in each cell how strongly the measure moves the want, and rank the measures by the sum of importance times strength.</b> A full grid also has a roof, a triangle that marks which measures fight each other: a thinner wall makes the kettle lighter and the walls weaker. Each measure then gets a target value, which becomes a testable line.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·eng.3.1</span><span class="ph understand">understand</span>How does a want grid turn the importance of customer wants into a ranking of the measures an engineer can change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6eng4">
+  <h2 class="sthead"><span class="stno">6eng4</span>One Option for Every Function</h2>
+  <p data-pid="b0887b">To find designs, Terry lists what the kettle must do and, for each job, the ways it could be done.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>function</th><th>options</th></tr>
+    <tr><th>heat the water</th><td>gas, wood, fuel tablet</td></tr>
+    <tr><th>hold the water</th><td>steel, aluminium, titanium</td></tr>
+    <tr><th>carry it</th><td>folding handle, wire hoop, cloth sleeve</td></tr>
+  </table></div>
+  <p data-pid="1c5375">From here on, a <i>function chart</i> lists a design’s functions, one row each, with the options for each row. A design is one option from every row, which is a choosing function in 6b4’s sense for the collection of rows, so 6c5’s counting-pickings technique counts them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how many designs">
+3 \cdot 3 \cdot 3 = 27 @@ a factor for each row (6c5)
+\text{wood with a cloth sleeve} @@ the sleeve chars: cross out 3
+\htmlClass{new}{27 - 3 = 24 \text{ to look at}} @@ wood, sleeve, any metal
+  </pre>
+  <p data-pid="898c61">Function-chart technique: <b>list the functions a design must perform, list options for each, and form designs by picking one option from every row; the number of designs is the product of the row sizes, and pairs of options that cannot go together are crossed out before scoring.</b> Most of the 24 are poor, but the chart turns up mixes nobody had thought of, and a short list of a few goes on to scoring.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·eng.4.1</span><span class="ph understand">understand</span>How does a function chart produce designs, and how many does it produce?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6eng5">
+  <h2 class="sthead"><span class="stno">6eng5</span>Better, Worse or Same as a Chosen Design</h2>
+  <p data-pid="6e0312">Terry’s short list is three designs, A, B and C, and the kettle the workshop sells now, which he takes as the design to beat. On each testable line he marks each new design + if better than it, − if worse, S if the same.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>line (weight)</th><th>A</th><th>B</th><th>C</th></tr>
+    <tr><th>boil time (5)</th><td>+</td><td>+</td><td>S</td></tr>
+    <tr><th>mass (4)</th><td>−</td><td>+</td><td>+</td></tr>
+    <tr><th>cool handle (3)</th><td>+</td><td>−</td><td>+</td></tr>
+    <tr><th>cost (2)</th><td>−</td><td>−</td><td>+</td></tr>
+  </table></div>
+  <p data-pid="3ff836">From here on, the <i>yardstick design</i> is the one every other is compared with. Count the pluses and the minuses; then, with the lines’ weights, add the weights of the pluses and take away the weights of the minuses (5b’s integers).</p>
+  <pre class="lines" data-k="ember" data-label="this page: counts and weighted net">
+A:\ 2+,\ 2- \quad 5 + 3 - 4 - 2 = 2 @@ 
+B:\ 2+,\ 2- \quad 5 + 4 - 3 - 2 = 4 @@ 
+C:\ 3+,\ 0- \quad 4 + 3 + 2 = 9 @@ 
+\htmlClass{new}{C \text{ leads}} @@ both ways
+  </pre>
+  <p data-pid="f2d7bc">Yardstick technique: <b>pick one design as the yardstick, mark every rival better, worse or the same on each requirement, and total the marks, weighted by the requirements’ importance; then improve the leader’s minuses, often by borrowing from a rival’s pluses, take the leader as the new yardstick, and score again.</b> A and B tie on counts but part when weighted. C is never worse, but it is only the same on boil time: a C with B’s faster burner would be a new design to score in the next round.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·eng.5.1</span><span class="ph understand">understand</span>How are rival designs scored against a yardstick design, and what is done with the result before scoring again?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6eng6">
+  <h2 class="sthead"><span class="stno">6eng6</span>Sorting a Menu Four Ways</h2>
+  <p data-pid="e94063">Evita runs a café with five dishes. For a month she counts how many of each she sold and how much each sale earns over its food cost.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>dish</th><th>sold</th><th>earned per sale</th><th>earned in all</th></tr>
+    <tr><th>soup</th><td>110</td><td>3</td><td>330</td></tr>
+    <tr><th>pie</th><td>200</td><td>2</td><td>400</td></tr>
+    <tr><th>fish</th><td>80</td><td>6</td><td>480</td></tr>
+    <tr><th>curry</th><td>160</td><td>5</td><td>800</td></tr>
+    <tr><th>salad</th><td>50</td><td>1.8</td><td>90</td></tr>
+  </table></div>
+  <p data-pid="e2aea5">Two lines split the dishes. The average sold is all sales over the number of dishes. The menu’s earning per sale is all earnings over all sales (5j).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two lines">
+600 \div 5 = 120 \text{ sold} @@ the sales line
+2100 \div 600 = 3.5 \text{ per sale} @@ the earnings line
+  </pre>
+  <p data-pid="66ce93">From here on, a dish above both lines is a <i>keeper</i>; above in sales and below in earnings, a <i>reprice</i> dish; below in sales and above in earnings, a <i>push</i> dish; below both, a <i>drop</i> dish.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>dish</th><th>sales above 120?</th><th>earning above 3.5?</th><th>class</th></tr>
+    <tr><th>curry</th><td>yes</td><td>yes</td><td>keeper</td></tr>
+    <tr><th>pie</th><td>yes</td><td>no</td><td>reprice</td></tr>
+    <tr><th>fish</th><td>no</td><td>yes</td><td>push</td></tr>
+    <tr><th>soup, salad</th><td>no</td><td>no</td><td>drop</td></tr>
+  </table></div>
+  <p data-pid="6ef116">Menu technique: <b>split the dishes by two tests, sold above the average and earning per sale above the menu’s, and act by class: keep the keepers, raise the price or cut the cost of the reprice dishes, move the push dishes to where the eye lands first, and drop or replace the drop dishes.</b> The pie sells most and should not be dropped; it should earn more. Drawn as points with sales across and earnings up, the two lines cut the page into four boxes; rung 8 draws it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·eng.6.1</span><span class="ph understand">understand</span>What two tests sort a menu into four classes, and what does each class tell the owner to do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6eng7">
+  <h2 class="sthead"><span class="stno">6eng7</span>Users Speak Their Thoughts</h2>
+  <p data-pid="234183">Randy’s library has a new self-checkout. He writes three short stories of a visit, each with a goal: borrow two books, renew one, pay a fine. He asks five visitors, one at a time, to do the three tasks and to say aloud whatever they are thinking. He does not help; he notes every stop, every wrong press and every “where is...?”.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>fault seen</th><th>visitors who hit it</th></tr>
+    <tr><th>“renew” hidden under “my account”</th><td>4 of 5</td></tr>
+    <tr><th>card must be held, not tapped</th><td>3 of 5</td></tr>
+    <tr><th>fine screen gives no total</th><td>1 of 5</td></tr>
+  </table></div>
+  <p data-pid="840433">From here on, a <i>speak-aloud session</i> is one user doing set tasks while saying their thoughts, watched and not helped. The tasks come from stories of real visits, step by step from arriving to leaving, so the session tests what people actually come to do.</p>
+  <p data-pid="9761ef">Speak-aloud technique: <b>write set tasks from stories of real use, watch a few users do them one at a time while they say their thoughts, do not help, and list each fault with how many users hit it.</b> A fault most users hit shows up in the first few sessions, which is why five is a usual number. How many users it takes to see a fault that only some hit is a question of chance, which rung 30 settles.</p>
+<div class="eqline c6" data-tex="\text{fault list, each with a count of users}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·eng.7.1</span><span class="ph understand">understand</span>How is a speak-aloud session run, and why are its tasks drawn from stories of real use?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6eng8">
+  <h2 class="sthead"><span class="stno">6eng8</span>Fix After Every Session</h2>
+  <p data-pid="7cb16f">Randy’s team does not wait for all five. After each session they fix what they can by the next morning, and the next visitor tests the fixed screen. They stop when three sessions in a row find no new fault.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>session</th><th>new faults</th><th>fixed before the next?</th></tr>
+    <tr><th>1</th><td>renew hidden; card held</td><td>both</td></tr>
+    <tr><th>2</th><td>fine has no total</td><td>yes</td></tr>
+    <tr><th>3</th><td>none</td><td></td></tr>
+    <tr><th>4</th><td>receipt button too small</td><td>yes</td></tr>
+    <tr><th>5, 6, 7</th><td>none</td><td>stop</td></tr>
+  </table></div>
+  <p data-pid="5d231b">From here on, <i>fix-as-you-go testing</i> fixes each fault before the next user and stops after a set run of clean sessions. A fix can bring a new fault, as in session 4, which only the next sessions can catch.</p>
+  <p data-pid="3025da">Each visitor also rates the screen on the same fixed questions, 0 to 9, such as “easy to learn” and “the words are clear”. A question’s score is its total over the number of visitors.</p>
+  <pre class="lines" data-k="ember" data-label="this page: “the words are clear”">
+\text{before: } (3 + 4 + 2) \div 3 = 3 @@ sessions 1 to 3
+\htmlClass{new}{\text{after: } (7 + 8 + 6 + 7) \div 4 = 7} @@ sessions 4 to 7
+  </pre>
+  <p data-pid="30c826">Fix-as-you-go technique: <b>test with one user, fix every fault found before the next, and stop after a set run of sessions with no new fault; score satisfaction with the same fixed questions every time, so scores from before and after a change can be compared.</b> How much two such averages may differ by chance alone waits for rung 30.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·eng.8.1</span><span class="ph understand">understand</span>How does fix-as-you-go testing decide when to stop, and why must satisfaction be scored on the same fixed questions each time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6eng9">
+  <h2 class="sthead"><span class="stno">6eng9</span>A Checklist for a Notation</h2>
+  <p data-pid="f0335e">Evita keeps her prices in a spreadsheet: each dish’s price is worked out from its food cost and a markup. Without watching anyone, a helper looks over it with a fixed list of questions about how the sheet is written.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>question</th><th>Evita’s sheet</th></tr>
+    <tr><th>how hard is one change? (stiffness)</th><td>the markup is typed into 40 cells: high</td></tr>
+    <tr><th>what depends on what, unseen? (hidden links)</th><td>a cell feeds prices on another tab: high</td></tr>
+    <tr><th>must you decide early? (early commitment)</th><td>columns fixed before dishes are known: some</td></tr>
+    <tr><th>how easy to slip? (slip-proneness)</th><td>prices typed over formulas: high</td></tr>
+  </table></div>
+  <p data-pid="c63817">From here on, a <i>notation checklist</i> is a fixed list of questions asked of a way of writing things down, such as a sheet, a diagram or a set of rules, each answered low, some or high.</p>
+  <p data-pid="02b689">Checklist technique: <b>score a notation on a fixed list of questions, among them how hard one change is and what depends on what out of sight, and fix the high scores first; no user is needed.</b> Here one fix answers two questions: type the markup into a single cell and point every price at it, and a change of markup becomes one edit with every link in view.</p>
+<div class="eqline c6" data-tex="40 \text{ edits} \to 1 \text{ edit}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·eng.9.1</span><span class="ph understand">understand</span>What does a notation checklist ask about a way of writing things down, and what can it find that watching users might miss?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6eng10">
+  <h2 class="sthead"><span class="stno">6eng10</span>Moves to Watch Out For</h2>
+  <p data-pid="ff8669">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{requirement: “boils fast”}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; no test makes it true or false; it needs a measure and a limit (6eng1)
+\text{add a delighter, skip a must-have}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a missing must-have costs dearly and no delighter makes up for it (6eng2)
+3 + 3 + 3 = 9 \text{ designs}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; one option from every row multiplies: the count is the product of the row sizes (6eng4)
+\text{most pluses wins}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; minuses count too, and weights can reorder designs that tie on counts (6eng5)
+\text{drop the best seller that earns little}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; above the sales line and below the earnings line is a reprice dish, not a drop (6eng6)
+\text{test fifty users, then fix}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but most faults show in the first few sessions and fixes go untested (6eng8)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·eng.10.1</span><span class="ph understand">understand</span>Which move above adds the options of a function chart instead of multiplying them, and what is the right count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">6·eng.11.1</span><span class="tagq">do</span>Take an everyday object, list a few of its functions with a few options each, count the designs, cross out the pairs that cannot go together, and score two survivors against the object itself.</div>
+  <div class="chq"><span class="chid">6·eng.11.2</span><span class="tagq">make</span>Make up a set of features, values and costs where taking features in order of value over cost fills a budget worse than some other set that fits.</div>
+  <div class="chq"><span class="chid">6·eng.11.3</span><span class="tagq">converse</span>Must-haves win no praise when present. Decide whether every feature that wins no praise when present is a must-have, and say what the paired questions show.</div>
+  <div class="chq"><span class="chid">6·eng.11.4</span><span class="tagq">edge</span>A dish sits exactly on the sales line. Say what the four-way sort does with it, and what an owner should decide before sorting.</div>
+  <div class="chq"><span class="chid">6·eng.11.5</span><span class="tagq">open</span>How many users are enough to find most faults in a design is still argued over. Say what you would record across many tests to judge it for yourself.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r06econ6.html">← 6·econ6 · how do you choose when you cannot know the odds?</a><a href="r06eng2.html">6·eng2 · how do you invent a better design? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="7ea26e">A want in the user’s words is the <b>voice of the customer</b>; the market paper is a <b>market requirements document</b> and the product paper a <b>product requirements document</b>; ranking features is <b>requirement prioritization</b>, and must, should, could, won’t is the <b>MoSCoW method</b>. The paired questions and the grid are the <b>Kano model</b>: a must-have is a <b>must-be</b> or <b>basic</b> quality, more-is-better is a <b>one-dimensional</b> or <b>performance</b> quality, a delighter an <b>attractive</b> quality, no matter <b>indifferent</b>, unwanted <b>reverse</b>, and contradictory <b>questionable</b>. The want grid is the <b>house of quality</b>, the first chart of <b>quality function deployment</b> (QFD), with its <b>relationship matrix</b> and <b>correlation roof</b>. The function chart is a <b>morphological chart</b>, from <b>morphological analysis</b>. Scoring against a yardstick is the <b>Pugh matrix</b> or <b>decision-matrix method</b>, and the yardstick is the <b>datum</b>. Sorting a menu is <b>menu engineering</b>; its classes are usually named <b>stars</b>, <b>plowhorses</b>, <b>puzzles</b> and <b>dogs</b>, and earnings per sale are the <b>contribution margin</b>. A speak-aloud session is the <b>think-aloud protocol</b>, the stories are <b>scenarios</b> and a <b>user journey</b>, and the whole practice is <b>usability engineering</b>. Fix-as-you-go testing is the <b>RITE method</b> (rapid iterative testing and evaluation), and the fixed questions here are like the <b>Questionnaire for User Interaction Satisfaction</b> (QUIS). The notation checklist is the <b>cognitive dimensions of notations</b> framework; stiffness is <b>viscosity</b>, hidden links are <b>hidden dependencies</b>, early commitment is <b>premature commitment</b> and slip-proneness is <b>error-proneness</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b121e8">Fritz Zwicky developed morphological analysis in the 1940s. Yoji Akao set out quality function deployment in Japan from 1966, and the house of quality grew from charts drawn at the Mitsubishi shipyard in Kobe around 1972; John Hauser and Don Clausing brought it to wide notice in 1988. Stuart Pugh published his method of concept selection in 1981 and in <i>Total Design</i> in 1991. Noriaki Kano and colleagues published the paired questions in 1984. Dai Clegg devised MoSCoW at Oracle in 1994. Michael Kasavana and Donald Smith published menu engineering in 1982. Clayton Lewis introduced think-aloud testing at IBM in 1982, after K. Anders Ericsson and Herbert Simon’s work on verbal reports. Jakob Nielsen and Thomas Landauer argued for small rounds of about five users in 1993. Thomas Green proposed the cognitive dimensions in 1989. John Chin, Virginia Diehl and Kent Norman published QUIS in 1988, and Michael Medlock and colleagues at Microsoft described the RITE method in 2002.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
