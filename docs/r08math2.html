@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8·math2 · How Do You Measure Without Marks?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r08comp.html">← 8·comp why is 0.1 + 0.2 not 0.3 on a computer?</a><a href="r08concl.html">next: 8·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag math">8·math2 · mathematics</span></div>
+  <h1>How Do You Measure Without Marks?</h1>
+  <p data-pid="c75892">How do you measure without marks? A rope fuse that burns for an hour, a sand glass that runs for four minutes, a jug that holds three litres, a pan balance with no dial: none of them has marks along the way. Each one measures a single amount, whole, and nothing in between. Yet by halving, adding, taking away and splitting three ways, a few of them measure amounts none of them shows. This page halves time with fuses, adds and takes away time with sand glasses and water with jugs, reads 4j’s gcd and 5h’s lcm off a bouncing ball, finds which sums two coins can pay and which mixes give two totals, and weighs with three outcomes, with one reading, and with weights on both pans. Under every puzzle sits one question of whole numbers: which mixes of the few amounts you have can be reached.</p>
+  <p class="gesture" data-pid="2ffc33">List what one tool can do whole: burn, run, fill, tip. Then list the moves that combine them: light a second end, turn a glass, pour one jug into another, put a weight on either pan. Every amount you reach is a mix of the tool’s amounts, so ask what every move keeps, which shows what can never be reached, and look for a recipe that reaches the rest.</p>
+</header>
+
+<section class="class step" data-step="8math21">
+  <h2 class="sthead"><span class="stno">8math21</span>Halving Time With a Fuse</h2>
+  <p data-pid="a4102b">Joy has two rope fuses. Each burns out in exactly one hour, but unevenly: half its length might burn in ten minutes and the other half in fifty. She wants to time 45 minutes. She lights fuse A at both ends and fuse B at one end. When A goes out, she lights B’s other end. When B goes out, 45 minutes have passed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two fuses, three quarters of an hour">
+\text{A, both ends: out at } \tfrac12 \text{ hour} @@ two flames share one hour
+\text{B at } \tfrac12\text{: } \tfrac12 \text{ hour left in it} @@ one flame has used half
+\text{B, both ends: } \tfrac12 \cdot \tfrac12 = \tfrac14 @@ half of what is left (5f1)
+\htmlClass{new}{\tfrac12 + \tfrac14 = \tfrac34 \text{ hour}} @@ 45 minutes
+  </pre>
+  <p data-pid="1114bb">Halving technique: <b>a fuse lit at both ends burns out in half the time it had left, however unevenly it burns.</b> Each flame uses up one minute of the fuse’s burning time every minute, wherever it is. Two flames use it up twice as fast, and they meet when it is all used, so how the burning time is spread along the cord never matters.</p>
+  <p data-pid="f1d63b">The same count gives a rule for lighting the ends at different moments. Measure in fuse lengths, so a whole fuse burns for 1. Light one end at time a and the other at time b, with b no later than a + 1. By time b one flame has used b − a, and the two flames halve the rest, 1 − (b − a). Joy’s fuse B is the case a = 0, b = ½.</p>
+<div class="eqline c6" data-tex="\text{out at } b + \tfrac{1 - (b - a)}{2} = \tfrac{a + b + 1}{2}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·math2.1.1</span><span class="ph understand">understand</span>Why does a fuse lit at both ends burn out in half the time it had left even when it burns unevenly, and when does a fuse go out if its two ends are lit at different moments?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8math22">
+  <h2 class="sthead"><span class="stno">8math22</span>Turning a Sand Glass Hands Back Time</h2>
+  <p data-pid="1eff4b">Evita wants to boil an egg for 9 minutes. She has a 4-minute glass and a 7-minute glass. She starts both. When the 4 runs out she turns it; when the 7 runs out she turns it. When the 4 runs out again, at 8 minutes, the 7 has run for one minute since its turn, so she turns it once more. It hands back that one minute and runs out at 9.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a 4 glass and a 7 glass, 9 minutes">
+0:\ \text{start both} @@ 
+4:\ \text{the 4 is out; turn it} @@ 
+7:\ \text{the 7 is out; turn it} @@ 
+8:\ \text{the 4 is out; turn the 7} @@ it has run 8 − 7 = 1
+\htmlClass{new}{9 = 4 \cdot 4 - 7} @@ the 7 is out
+  </pre>
+  <p data-pid="44476f">Turning technique: <b>turning a glass that has run for some time makes it run for exactly that time again, so every moment a glass runs out is a whole-number mix of the glass times, some added and some taken away.</b> The integers of 5b carry the taking away.</p>
+  <p data-pid="0193ba">Which times can two glasses measure? If both glass times are multiples of a number g, then at every run-out moment the time so far and the sand in each bulb are multiples of g, and every turn keeps it so: by 4l3’s kept-statement technique, no other time is ever marked. When g = 1, 4j13’s plus-only combination gives a mix one minute apart, 4 · 2 = 7 · 1 + 1, and that is the gap from 7 to 8 that Evita used. Which totals counted from the start can be reached is a question of remainders that rung 43’s clock arithmetic settles in general.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·math2.2.1</span><span class="ph understand">understand</span>What does turning a sand glass partway through its run do, and which amounts of time can two glasses ever mark?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8math23">
+  <h2 class="sthead"><span class="stno">8math23</span>Pouring Between Two Jugs</h2>
+  <p data-pid="d42937">Sarah is at a tap with a 3-litre jug and a 5-litre jug, neither marked, and needs exactly 4 litres. She may fill a jug, empty a jug, or pour one into the other until the first is empty or the second is full. She fills the small jug and pours it into the big one, again and again, emptying the big one whenever it is full.</p>
+  <pre class="lines" data-k="ember" data-label="this page: (small jug, big jug), in litres">
+(3, 0) \to (0, 3) \to (3, 3) \to (1, 5) @@ the big jug fills; 1 is left
+(1, 0) \to (0, 1) \to (3, 1) @@ empty the big one; pour the 1 in
+\htmlClass{new}{(0, 4)} @@ 3 · 3 − 5 = 4
+  </pre>
+  <p data-pid="61f479">From here on, an amount is <i>reachable</i> with two jugs when some list of fills, empties and pours leaves exactly that amount in one jug. Jug technique: <b>two unmarked jugs reach exactly the multiples of their gcd, up to the bigger jug, and filling the small jug and pouring it into the big one, emptying the big one whenever it fills, reaches every one.</b></p>
+  <p data-pid="e7abb4">Only multiples: each jug holds a multiple of the gcd at the start, and every move keeps that, since a fill gives a jug’s size and a pour moves a jug’s contents or the other’s room, both multiples (4l3). Every one: once k small jugfuls have all been poured in, with the big jug emptied whenever it filled, it holds the remainder of k times the small jug by the big jug (4j7). When the gcd is 1, the remainders of 0, 3, 6, 9 and 12 by 5 are all different, by 5h1’s factor-that-shares-nothing, so all five amounts turn up.</p>
+<div class="eqline c6" data-tex="3k \text{ by } 5:\ 0,\ 3,\ 1,\ 4,\ 2"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·math2.3.1</span><span class="ph understand">understand</span>Why can two unmarked jugs reach only multiples of their greatest common divisor, and what recipe reaches every such amount?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8math24">
+  <h2 class="sthead"><span class="stno">8math24</span>A Bouncing Ball Reads the gcd and the lcm</h2>
+  <p data-pid="3f8a52">Randy rolls a ball on a game board of 6 squares by 4. It starts in a corner and crosses one square, corner to corner, at every step, turning back at each edge, until it reaches a corner. Keep two counts: how far across, which goes 0 to 6 and back, and how far up, which goes 0 to 4 and back. The across count is at an edge after a multiple of 6 steps, the up count after a multiple of 4.</p>
+  <pre class="lines" data-k="ember" data-label="this page: (across, up) after each count of steps">
+0:\ (0, 0) \quad 4:\ (4, 4) @@ the top edge
+6:\ (6, 2) \quad 8:\ (4, 0) @@ the right edge; the bottom edge
+\htmlClass{new}{12:\ (0, 4)} @@ a corner: lcm(6, 4) = 12 (5h3)
+  </pre>
+  <p data-pid="a03e3a">Billiard technique: <b>a ball started from a corner of an a by b board of squares, crossing one square at each step, first reaches a corner after lcm(a, b) steps, and gcd(a, b) is a times b over that count.</b> The ball is at a corner exactly when both counts are at an edge at once, and the first such step is the least common multiple. The gcd follows because, prime by prime, the fewer and the more of two prime lists together make both lists (4j17).</p>
+<div class="eqline c6" data-tex="\gcd(6, 4) = \tfrac{6 \cdot 4}{12} = 2"></div>
+  <p data-pid="22332d">Which corner it reaches is read off too: 12 steps are 2 trips across, an even count, so it is back on the starting side, and 3 trips up, an odd count, so it is at the far edge. Drawn on squared paper the run is a zigzag, and on a slanted grid the same zigzag spells out the moves of the jug recipe; reading it as a line in the plane waits for rung 18.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·math2.4.1</span><span class="ph understand">understand</span>How does a ball bouncing across a board of squares read off the least common multiple and the greatest common divisor of the board’s sides, and how do you tell which corner it reaches?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8math25">
+  <h2 class="sthead"><span class="stno">8math25</span>The Largest Sum Two Coins Cannot Pay</h2>
+  <p data-pid="41cc3f">Claire’s ticket machine takes only 3-coin and 5-coin pieces and gives no change. She cannot pay 1, 2, 4 or 7. She can pay 8 = 3 + 5, 9 = 3 + 3 + 3 and 10 = 5 + 5, and from there every amount, by adding 3 to one of those three.</p>
+  <p data-pid="733d46">From here on, an amount is <i>payable</i> when it is a sum of the coins, nothing taken away. Glasses and jugs could take back; coins cannot. Last-unpayable technique: <b>with coins of two values a and b that share no divisor, every amount above ab − a − b is payable, and that amount is not.</b></p>
+  <p data-pid="f72580">Sort the amounts by their remainder by a (4j7). The multiples 0, b, 2b, up to (a − 1)b have different remainders, by 5h1’s factor-that-shares-nothing, so each remainder belongs to exactly one of them. An amount is payable exactly when it is at least the multiple of b with its remainder: add a’s to that multiple. The last multiple to arrive is (a − 1)b, and the amount a below it is the largest left out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the largest unpayable amount">
+(a - 1)b - a = ab - a - b @@ the last multiple, less one a
+\text{coins } 3, 5:\ 0,\ 5,\ 10 @@ remainders by 3: 0, 2, 1
+\htmlClass{new}{3 \cdot 5 - 3 - 5 = 7} @@ Claire’s largest
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·math2.5.1</span><span class="ph understand">understand</span>With two coin values that share no divisor, which amounts can be paid, and why is the largest unpayable amount the one the formula gives?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8math26">
+  <h2 class="sthead"><span class="stno">8math26</span>Whole Answers From Totals</h2>
+  <p data-pid="ad78af">Jean counts 35 heads and 94 legs among the hens and rabbits in a yard. If all were hens there would be 70 legs. Each rabbit in place of a hen adds 2 legs, and 24 legs are missing, so there are 12 rabbits and 23 hens.</p>
+  <pre class="lines" data-k="ember" data-label="this page: heads and legs">
+2 \cdot 35 = 70 @@ all hens
+94 - 70 = 24 = 2 \cdot 12 @@ each rabbit adds 2
+\htmlClass{new}{12 \text{ rabbits},\ 23 \text{ hens}} @@ 12 · 4 + 23 · 2 = 94
+  </pre>
+  <p data-pid="b23701">At the market Jean is told to buy 100 birds for 100 coins: a cock costs 5, a hen 3, and three chicks cost 1. Now there are three counts and only two totals. Write x, y, z for cocks, hens and chicks, and use 5g8’s moves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 100 birds, 100 coins">
+x + y + z = 100 @@ birds
+15x + 9y + z = 300 @@ coins, times 3
+7x + 4y = 100 @@ take away, then halve
+\htmlClass{new}{x = 4t,\ y = 25 - 7t} @@ 4 ∣ 7x, so 4 ∣ x (5h1)
+  </pre>
+  <p data-pid="33fa50">Stepping technique: <b>when whole-number counts must meet fewer totals than there are counts, find one answer and the step that keeps every total; every answer is the first plus a whole number of steps, and “no count below 0” leaves a short list.</b> Here the step is four more cocks, seven fewer hens and three more chicks. The general recipe for whole answers to one total in two counts comes back at rung 43.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>t</th><th>cocks</th><th>hens</th><th>chicks</th></tr>
+    <tr><th>0</th><td>0</td><td>25</td><td>75</td></tr>
+    <tr><th>1</th><td>4</td><td>18</td><td>78</td></tr>
+    <tr><th>2</th><td>8</td><td>11</td><td>81</td></tr>
+    <tr><th>3</th><td>12</td><td>4</td><td>84</td></tr>
+  </table></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·math2.6.1</span><span class="ph understand">understand</span>When there are more unknown counts than totals, how do you find every whole-number answer, and what cuts the list down to a few?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8math27">
+  <h2 class="sthead"><span class="stno">8math27</span>Three Outcomes for Every Weighing</h2>
+  <p data-pid="c72b16">Terry has 9 coins that look alike; one is lighter than the rest. With a pan balance and two weighings she finds it. She weighs three against three. If a pan rises, the light coin is among its three; if they balance, it is among the three left off. Then she weighs one of those three against another, and reads the answer the same way.</p>
+  <p data-pid="5269a6">Three-way technique: <b>a weighing has three outcomes, left down, right down or level, so k weighings tell apart at most 3<sup>k</sup> cases; a good plan splits the cases still open into three parts as near equal as it can.</b> The count is 4k6’s stages-multiply: three outcomes at each of k stages.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cases against outcomes">
+9 \text{ coins, one light: } 9 \text{ cases} @@ 
+3^2 = 9 \ge 9 @@ two weighings may do; they do
+12 \text{ coins, light or heavy: } 24 @@ each coin, two ways
+\htmlClass{new}{3^2 = 9 \lt 24 \le 27 = 3^3} @@ two cannot; three may
+  </pre>
+  <p data-pid="c71147">The count only says what no plan can beat. For 12 coins, any one of which may be lighter or heavier, two weighings are ruled out, and a plan with three exists; finding it is the hard part, and each weighing must leave no more open cases than the weighings still to come can split.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·math2.7.1</span><span class="ph understand">understand</span>Why does each weighing on a pan balance multiply the cases a plan can tell apart by three, and how does counting cases give the fewest weighings any plan can need?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8math28">
+  <h2 class="sthead"><span class="stno">8math28</span>One Reading Names the Stack</h2>
+  <p data-pid="15a0d5">Mike has ten stacks of coins. Every true coin weighs 10 grams; one whole stack is false, at 9 grams a coin. His scale shows grams, and he may use it once. He takes 1 coin from stack 1, 2 from stack 2, and so on up to 10 from stack 10, and weighs them all together.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one weighing of 55 coins">
+1 + 2 + \cdots + 10 = \tfrac{10 \cdot 11}{2} = 55 @@ 4k8’s doubled sum
+55 \cdot 10 = 550 \text{ grams} @@ if every coin were true
+\htmlClass{new}{550 - \text{reading} = \text{stack}} @@ one gram short per false coin
+  </pre>
+  <p data-pid="d1cda1">Label technique: <b>to name one case out of many with a single reading, make each case change the reading by a different amount: take a different count from each stack, and the shortfall is the count, which names the stack.</b> A pan balance gives three outcomes; a scale with a dial gives as many as there are amounts, and the plan spends that on one weighing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·math2.8.1</span><span class="ph understand">understand</span>How can a single reading of a scale name which of many stacks is false, and what must be true of the counts taken from the stacks?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8math29">
+  <h2 class="sthead"><span class="stno">8math29</span>Weights on Both Pans</h2>
+  <p data-pid="6f5f00">Sarah sells flour from a pan balance with four weights: 1, 3, 9 and 27 kilograms. She can weigh any whole amount up to 40 kilograms, because a weight on the flour’s pan counts as taken away. For 25 she puts 27 and 1 on one pan and 3 beside the flour: 25 = 27 − 3 + 1.</p>
+  <p data-pid="69f886">From here on, a <i>both-pans numeral</i> is a numeral in base three whose digits are −1, 0 and 1. Split by three (4i6): a remainder 0 or 1 is the digit; a remainder 2 is written −1 and one more is carried to the next place.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 25 as a both-pans numeral">
+25 = 3 \cdot 8 + 1 @@ digit 1
+8 = 3 \cdot 3 - 1 @@ remainder 2: digit −1, carry
+3 = 3 \cdot 1 + 0, \quad 1 = 3 \cdot 0 + 1 @@ digits 0, 1
+\htmlClass{new}{25 = 27 + 0 \cdot 9 - 3 + 1} @@ 1, 0, −1, 1
+  </pre>
+  <p data-pid="37c4ca">Both-pans technique: <b>weights of 1 and of every power of three up to some power, each placed on either pan or left off, weigh every whole amount up to their sum, and the both-pans numeral of an amount says where each weight goes.</b> Each weight has three places, so four weights have 3<sup>4</sup> = 81 placings: one weighs nothing and the other 80 pair off as an amount and its mirror on the other pan, so the 40 amounts are reached once each.</p>
+  <p data-pid="1abd68">With weights on one pan only, 4i14’s numerals in twos do the same job with 1, 2, 4 and 8, and reach only 15.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·math2.9.1</span><span class="ph understand">understand</span>Why do weights that are powers of three, placed on both pans, weigh every whole amount up to their sum, and how is an amount turned into a choice of pans?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="8math210">
+  <h2 class="sthead"><span class="stno">8math210</span>Moves to Watch Out For</h2>
+  <p data-pid="8c145c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{half its length burns in half an hour}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an uneven fuse burns equal lengths in unequal times; only lighting both ends halves the time (8math21)
+\text{jugs of 4 and 6 litres reach 5}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every fill and pour keeps both jugs at a multiple of the gcd, 2 (8math23)
+\text{coins 4 and 6: last unpayable } 14\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the formula needs values that share no divisor; with 4 and 6 no odd amount is ever payable (8math25)
+\text{a weighing has two outcomes}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the pans can also balance, so each weighing splits the cases three ways (8math27)
+\text{take 10 coins from every stack}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; every false stack then gives the same shortfall, and the reading names none (8math28)
+\text{weights } 1, 2, 4, 8 \text{ on both pans}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; they work, but four powers of three reach 40 where these reach 15 (8math29)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">8·math2.10.1</span><span class="ph understand">understand</span>Which move above forgets what every fill and pour keeps, and which amounts can such jugs never reach?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">8·math2.11.1</span><span class="tagq">do</span>Choose two unmarked jugs whose sizes share no divisor and an amount less than the bigger jug, and write out the full list of fills, empties and pours that reaches it. Then find a shorter list by pouring the other way.</div>
+  <div class="chq"><span class="chid">8·math2.11.2</span><span class="tagq">make</span>Make up a set of sand glasses and a time, such that the time can be measured from the start only by turning a glass partway through its run, and give the turns.</div>
+  <div class="chq"><span class="chid">8·math2.11.3</span><span class="tagq">converse</span>Counting outcomes gives the fewest weighings any plan can need. Decide whether that many weighings always suffice, and find a set of coins where the count allows a plan and none exists, or give a reason there is none.</div>
+  <div class="chq"><span class="chid">8·math2.11.4</span><span class="tagq">edge</span>A fuse’s second end is lit at the very moment the first flame reaches it, or later. Say what the rule for two ends gives in each case, and what the fuse actually does.</div>
+  <div class="chq"><span class="chid">8·math2.11.5</span><span class="tagq">open</span>With three or more coin values that share no divisor, no simple formula for the largest unpayable amount is known. Say why the remainder argument for two coins does not carry over, and what you would try first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r08comp.html">← 8·comp · why is 0.1 + 0.2 not 0.3 on a computer?</a><a href="r08concl.html">8·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="732229">The fuse puzzles are <b>rope-burning puzzles</b>, and the times that fuses alone can mark, built from 0 by the rule for two ends, are the <b>fusible numbers</b>. The glass puzzles are <b>hourglass</b> or <b>sand-glass puzzles</b>, and the jug puzzles are <b>water pouring puzzles</b> or <b>jug problems</b>. The bouncing ball is <b>arithmetic billiards</b>. The largest unpayable amount is the <b>Frobenius number</b>, the question is the <b>coin problem</b> or <b>Frobenius coin problem</b>, and the formula ab − a − b is <b>Sylvester’s formula</b>; 4j13’s plus-only combination is <b>Bézout’s identity</b>. Heads and legs is the <b>chickens and rabbits problem</b>, and the birds are the <b>hundred fowls problem</b>, an example of a <b>Diophantine equation</b>. The weighing puzzles are <b>balance puzzles</b>, among them the <b>counterfeit coin problem</b> and the <b>twelve-coin problem</b>; counting outcomes is the <b>information-theoretic lower bound</b>. The four weights are <b>Bachet’s weight problem</b>, and a both-pans numeral is a numeral in <b>balanced ternary</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3f57cf">The weights 1, 3, 9 and 27 appear in Fibonacci’s <i>Liber Abaci</i> of 1202 and in Claude-Gaspard Bachet’s <i>Problèmes plaisans et délectables</i> of 1612. Niccolò Tartaglia set a jug-pouring puzzle in his <i>General trattato</i> of 1556. The chickens and rabbits, with 35 heads and 94 legs, are in the Chinese <i>Sunzi Suanjing</i>, written between the third and fifth centuries, and the hundred fowls in the <i>Zhang Qiujian Suanjing</i> of the fifth century. James Joseph Sylvester posed the two-coin formula in the <i>Educational Times</i> in 1884, and Ferdinand Georg Frobenius raised the coin problem in his lectures. The twelve-coin problem spread widely from 1945. Jeff Erickson defined the fusible numbers, and with Gabriel Nivasch and Junyan Xu showed in 2021 that some true statements about them cannot be proved by induction on the numbers alone. No first source is settled for the sand-glass puzzle, the ten stacks or arithmetic billiards.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

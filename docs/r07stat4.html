@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7·stat4 · What Does a Test Result Really Tell You?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r07stat.html">← 7·stat can a positive test be probably wrong?</a><a href="r07bio.html">next: 7·bio how many fish are in the lake? →</a></p>
+  <div class="tags"><span class="tag stat">7·stat4 · statistics</span></div>
+  <h1>What Does a Test Result Really Tell You?</h1>
+  <p data-pid="23692d">What does a test result really tell you? 7·stat counted ten thousand people through a test and found that a positive for a rare illness is mostly false. This page finds the one number a result carries with it, its weight, and shows that the same weight moves a low starting chance and a high one to very different places. It then reads skin tests, screening before birth, witness line-ups and gene tests by that weight, undoes the mixing in a survey’s count of positives, catches studies that flatter a test, and finds that when two groups start at different chances, no imperfect test can treat them alike on every count.</p>
+  <p class="gesture" data-pid="c8d56b">Write the starting chance as odds, the count for to the count against, as 5j wrote ratios. Find the result’s weight: the share of the sick who give it over the share of the well who give it. Multiply the odds by the weight. Check the answer by counting a large group through the test, as 7·stat did.</p>
+</header>
+
+<section class="class step" data-step="7stat41">
+  <h2 class="sthead"><span class="stno">7stat41</span>The Weight of a Result</h2>
+  <p data-pid="4cb031">A throat swab catches 9 in 10 people who have a throat infection, and says yes to 1 in 10 who do not. At a clinic, 1 in 4 people with a sore throat have the infection. At a school screening of children with no sore throat, 1 in 100 do. Both get the same swab.</p>
+  <p data-pid="74d2ce">From here on, the <i>odds</i> of a thing are the count for it to the count against it, a ratio in 5j’s sense. At the clinic the odds of infection are 1 : 3, which is 1 in 4. From here on, a result’s <i>weight</i> is the share of the sick who give it over the share of the well who give it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the swab’s weights">
+\text{positive: } \tfrac{9}{10} \div \tfrac{1}{10} = 9 @@ catches over false yeses
+\text{negative: } \tfrac{1}{10} \div \tfrac{9}{10} = \tfrac{1}{9} @@ misses over clears
+  </pre>
+  <p data-pid="f3d3fb">Weight technique: <b>the odds after a result are the odds before it times the result’s weight.</b> It is 5stat4’s rule counted twice: the sick who test positive are the sick times the catch share, the well who test positive are the well times the false-yes share, and the odds after are the first over the second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one positive, two places">
+\text{clinic: } (1 : 3) \times 9 = 9 : 3 = 3 : 1 @@ about 75%
+\text{count 400: } 90 \text{ sick to } 30 \text{ well} @@ the same 3 : 1
+\text{school: } (1 : 99) \times 9 = 9 : 99 @@ about 1 in 12
+\htmlClass{new}{\text{count 1000: } 9 \text{ sick to } 99 \text{ well}} @@ the same 9 : 99
+  </pre>
+  <p data-pid="fccf06">The swab did the same thing in both places: it multiplied the odds by 9. What it left behind depends on where the odds started. A negative at the clinic multiplies 1 : 3 by a ninth, to 1 : 27.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat4.1.1</span><span class="ph understand">understand</span>What is a result’s weight, and why can the same positive leave very different chances in two places?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat42">
+  <h2 class="sthead"><span class="stno">7stat42</span>A Cut-off That Moves With the Starting Chance</h2>
+  <p data-pid="e610ce">A skin test for a past lung infection injects a drop under the skin of the forearm. Two or three days later a nurse measures the raised lump across the arm in millimetres. A bigger lump is more common in people who carry the infection, but some who do not carry it also raise one.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>lump at least</th><th>carriers</th><th>non-carriers</th><th>weight</th></tr>
+    <tr><th>5 mm</th><td>49 in 50</td><td>3 in 10</td><td>about 3.3</td></tr>
+    <tr><th>10 mm</th><td>9 in 10</td><td>1 in 10</td><td>9</td></tr>
+    <tr><th>15 mm</th><td>3 in 5</td><td>1 in 50</td><td>30</td></tr>
+  </table></div>
+  <p data-pid="36ad3a">The counts are round numbers for the page. Take two people with a 6 mm lump. Jean lives with someone who has the infection: her starting odds are about 1 : 3. Randy has no known contact: his are about 1 : 99. Read at the 5 mm line, the result multiplies each by about 3.3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the 5 mm line, two people">
+\text{Jean: } (1 : 3) \times 3.3 \approx 1.1 : 1 @@ a little over half
+\text{Randy: } (1 : 99) \times 3.3 \approx 1 : 30 @@ mostly false yeses
+\htmlClass{new}{\text{Randy at 15 mm: } 30 : 99} @@ about 1 in 4
+  </pre>
+  <p data-pid="029c3d">Sliding cut-off technique: <b>the lower the starting chance, the higher the cut-off must be for a positive to mean much; the higher the starting chance, the more a missed case costs, and the lower the cut-off can go.</b> That is why the usual rule reads a lump of 5 mm as positive for close contacts, 10 mm for people with some risk, and 15 mm for people with none. Choosing the exact cut-off by weighing the cost of a miss against the cost of a false yes waits for 30·bio.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat4.2.1</span><span class="ph understand">understand</span>Why should a skin test’s cut-off depend on how likely infection was before the test?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat43">
+  <h2 class="sthead"><span class="stno">7stat43</span>Screening Before Birth: Age First, Then Markers</h2>
+  <p data-pid="34b899">Evita is twelve weeks pregnant. The chance that a baby has a certain extra-chromosome condition rises with the mother’s age; for her age, take it as 1 in 500. A scan measures a fluid space at the back of the baby’s neck, which is usually thin and grows with the week.</p>
+  <p data-pid="4ee87b">From here on, a reading’s <i>size for the week</i> is the reading over the middle reading for babies of that week. Evita’s scan reads 3 mm where the middle is 1.5 mm, a size for the week of 2. In round numbers, 7 in 10 affected babies have a size for the week of at least 2, and 1 in 20 unaffected babies do.</p>
+  <pre class="lines" data-k="ember" data-label="this page: age, then the scan">
+\text{starting odds: } 1 : 499 @@ 1 in 500
+\text{weight: } \tfrac{7}{10} \div \tfrac{1}{20} = 14 @@ the scan reading
+\htmlClass{new}{(1 : 499) \times 14 = 14 : 499} @@ about 1 in 37
+  </pre>
+  <p data-pid="ac7705">Count to check: of 10,000 pregnancies at 1 in 500, 20 are affected and 9,980 not; 14 and 499 have a size for the week of at least 2. A blood test adds its own weight, multiplied in the same way, as long as its errors do not follow the scan’s. Screening programmes call a result “higher chance” above a fixed line, often 1 in 150, and offer a test that looks at the chromosomes directly.</p>
+  <p data-pid="0ef387">Screening technique: <b>start from the odds for the mother’s age, turn each marker into its size for the week, read each marker’s weight, and multiply them in.</b> Reading a weight straight off two overlapping bell-shaped spreads, and scoring a blood DNA test by how far a count lies from its usual value, wait for 30·stat.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat4.3.1</span><span class="ph understand">understand</span>How does a screening before birth combine a starting chance with marker readings, and why is each reading divided by a middle value first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat44">
+  <h2 class="sthead"><span class="stno">7stat44</span>A Line-up Read as a Test</h2>
+  <p data-pid="b0e691">Claire saw a bike taken from a rack. Later she is shown a line-up of six faces: one is the person the police suspect, five are fillers known to be innocent. Studies of line-ups stage the same thing many times, sometimes with the real taker in the line-up and sometimes without.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>in 100 line-ups</th><th>taker present: suspect picked</th><th>taker absent: suspect picked</th><th>weight</th></tr>
+    <tr><th>all six at once</th><td>50</td><td>10</td><td>5</td></tr>
+    <tr><th>one face at a time</th><td>40</td><td>4</td><td>10</td></tr>
+    <tr><th>at once, sure at first</th><td>30</td><td>2</td><td>15</td></tr>
+    <tr><th>at once, unsure at first</th><td>20</td><td>8</td><td>2.5</td></tr>
+  </table></div>
+  <p data-pid="81f534">The counts are round numbers for the page. A pick of the suspect is a positive. Its weight is the share of taker-present line-ups that give it over the share of taker-absent line-ups that give it. Showing faces one at a time picks the taker less often, but a pick weighs more.</p>
+  <p data-pid="ace8b9">Line-up technique: <b>score an identification as a test: its weight is how often it happens when the suspect is guilty over how often it happens when the suspect is innocent, and the odds from the other evidence are multiplied by it.</b> Confidence counts only when stated at the first pick, before anyone reacts; studies of fair line-ups find that a sure first pick weighs far more than an unsure one.</p>
+<div class="eqline c6" data-tex="(1 : 4) \times 15 = 15 : 4 \quad \text{sure first pick}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat4.4.1</span><span class="ph understand">understand</span>How is an eyewitness identification scored as a test, and why does the way the faces are shown change its weight?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat45">
+  <h2 class="sthead"><span class="stno">7stat45</span>From a Gene Copy to a Risk</h2>
+  <p data-pid="72df28">Every person carries two copies of each gene, one from each parent. Take a clotting gene with a variant found on 1 in 20 copies. Each copy is the variant or not, so 4k6’s stages give 20 × 20 = 400 equally likely pairs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pairs of copies, of 400">
+\text{no variant: } 19 \times 19 = 361 @@ 
+\text{one: } 19 + 19 = 38 @@ either copy
+\htmlClass{new}{\text{two: } 1 \times 1 = 1} @@ the three add to 400
+  </pre>
+  <p data-pid="873fcf">Studies report the whole population’s chance of a clot in a year and say each variant copy multiplies it by 5. Take the population’s chance as 576 in 800,000. Let r be the chance with no variant; one copy gives 5r and two copies 25r. Weighted by the shares, the three must average back to the population’s chance, by 5stat6.</p>
+  <pre class="lines" data-k="ember" data-label="this page: undo the average">
+\tfrac{361 + 38 \times 5 + 1 \times 25}{400}\, r @@ weights add to 1
+= \tfrac{576}{400}\, r = \tfrac{576}{800\,000} @@ the population
+\htmlClass{new}{r = \tfrac{1}{2000},\ \ 5r = \tfrac{1}{400},\ \ 25r = \tfrac{1}{80}} @@ none, one, two
+  </pre>
+  <p data-pid="b48233">Gene-risk technique: <b>from the variant’s share of copies find the share of people with none, one and two; then choose the no-variant risk so that the three risks, weighted by those shares, average back to the population’s risk.</b> Multiplying 5 by the population’s chance instead would overstate the risk of one copy, because the population already includes the carriers. Adding many small effects from many genes into one score, and reading where a person falls among others, waits for 30·bio.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat4.5.1</span><span class="ph understand">understand</span>How is each gene type’s risk found from a population risk and a ratio per copy, and why must the risks average back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat46">
+  <h2 class="sthead"><span class="stno">7stat46</span>Undoing the Mix: The True Share From the Seen Share</h2>
+  <p data-pid="1e786c">A town tests 1,000 people’s blood for a past infection. The test catches 9 in 10 who had it and says yes to 1 in 10 who did not. 180 test positive. It is tempting to say 18 in 100 had it. But the positives are a mix of true ones and false ones.</p>
+  <p data-pid="1877d8">Let T be the number who had it. The positives are the catches among the T plus the false yeses among the rest. Solve by 5g.</p>
+  <pre class="lines" data-k="ember" data-label="this page: unmixing 180 positives">
+\tfrac{9}{10}T + \tfrac{1}{10}(1000 - T) = 180 @@ catches plus false yeses
+100 + \tfrac{4}{5}T = 180 @@ spread and collect
+\htmlClass{new}{T = 100} @@ 1 in 10, not 18 in 100
+  </pre>
+  <p data-pid="2cf731">Unmixing technique: <b>the true share is the seen share less the false-yes share, over the catch share less the false-yes share.</b> If the test says no to a share s of the well, the false-yes share is 1 − s, which gives the form usually quoted.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the general form">
+\text{true} = \dfrac{\text{seen} - f}{c - f} @@ c catches, f false yeses
+\htmlClass{new}{= \dfrac{\text{seen} + s - 1}{c + s - 1}} @@ with f = 1 − s
+  </pre>
+  <p data-pid="98920e">A seen share below f gives a true share below zero: the positives are no more than the false yeses chance would bring. When c equals f the test sorts nothing, and the form divides by zero.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat4.6.1</span><span class="ph understand">understand</span>How is the true share of a group found from the share that tested positive, and when does the method fail?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat47">
+  <h2 class="sthead"><span class="stno">7stat47</span>A Study That Flatters Its Test</h2>
+  <p data-pid="9eae46">A new test is tried on 100 people very ill in hospital and 100 healthy volunteers. It catches 19 in 20 of the ill and gives a false yes to 1 in 50 of the volunteers. At a family clinic the sick are mildly sick and the well have other illnesses that look alike: there it catches 7 in 10 and gives a false yes to 1 in 10.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same test, two groups">
+\text{study: } \tfrac{19}{20} \div \tfrac{1}{50} = 47.5 @@ clear-cut people
+\htmlClass{new}{\text{clinic: } \tfrac{7}{10} \div \tfrac{1}{10} = 7} @@ the people who will be tested
+  </pre>
+  <p data-pid="4c83a3">A second study at the clinic checks everyone who tests positive with a sure but costly reference test, and only 1 in 10 of those who test negative. Of 1,000 people, 100 are truly sick; the test gives 80 true and 90 false positives, and 20 sick and 810 well negatives. The checked negatives are 2 sick and 81 well.</p>
+  <pre class="lines" data-k="ember" data-label="this page: checking only some negatives">
+\text{naive catch: } \tfrac{80}{80 + 2} \approx 98\% @@ the true catch is 80%
+\text{naive false yes: } \tfrac{90}{90 + 81} \approx 53\% @@ the true is 10%
+\htmlClass{new}{\text{scale checked negatives by } 10} @@ 20 sick, 810 well
+  </pre>
+  <p data-pid="650459">Fair-study technique: <b>a test’s shares belong to the people it was measured on, so measure them on people like those it will be used on, and when only some results were checked, scale each checked group up by how much of it was checked.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat4.7.1</span><span class="ph understand">understand</span>How can a study make a test look better than it will be in use, and how is a study that checked only some negatives corrected?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat48">
+  <h2 class="sthead"><span class="stno">7stat48</span>One Number for a Test</h2>
+  <p data-pid="bd3d7c">The clinic test of footing 7 catches 8 in 10 and gives a false yes to 1 in 10. A positive has weight 8, and a negative has weight 2 in 9. A doctor comparing two tests wants one number.</p>
+  <p data-pid="eff9b8">From here on, a test’s <i>sorting number</i> is the weight of a positive over the weight of a negative. From the four counts of the table, it is the two right counts multiplied, over the two wrong counts multiplied.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the clinic test’s sorting number">
+8 \div \tfrac{2}{9} = 36 @@ the two weights
+\htmlClass{new}{\tfrac{80 \times 810}{90 \times 20} = 36} @@ the four counts
+  </pre>
+  <p data-pid="fee50c">Sorting-number technique: <b>the sorting number is the right counts multiplied over the wrong counts multiplied; it is the same at any starting chance, and it is 1 for a test that sorts nothing.</b> It hides the trade: a test that catches 9 in 10 and gives a false yes to 1 in 5 also has sorting number 36, yet misses fewer and says yes falsely more.</p>
+<div class="eqline c6" data-tex="\tfrac{9}{10} \div \tfrac{1}{5} = 4.5,\ \ 4.5 \div \tfrac{1}{8} = 36"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat4.8.1</span><span class="ph understand">understand</span>What does a test’s sorting number measure, and what does it hide that the two weights show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat49">
+  <h2 class="sthead"><span class="stno">7stat49</span>Selection Rates and the Four-Fifths Line</h2>
+  <p data-pid="b15b80">A firm sets a written test for a job. Of 120 applicants from one group, 60 pass. Of 80 applicants from another group, 28 pass. From here on, a group’s <i>pass share</i> is the number who pass over the number who applied.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two pass shares">
+\tfrac{60}{120} = \tfrac{1}{2}, \qquad \tfrac{28}{80} = \tfrac{7}{20} @@ the two groups
+\htmlClass{new}{\tfrac{7}{20} \div \tfrac{1}{2} = \tfrac{7}{10}} @@ under four fifths
+  </pre>
+  <p data-pid="79fa5c">Four-fifths technique: <b>divide the lower pass share by the higher; under four fifths, the procedure is flagged for a closer look at whether it measures what the job needs.</b> The flag is a rule of thumb, not a verdict.</p>
+  <p data-pid="982581">With small groups one applicant can move the ratio across the line, so a flag is usually followed by asking whether a gap that size could come from chance alone. That test of two shares waits for 30·stat.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat4.9.1</span><span class="ph understand">understand</span>How is the four-fifths line applied to two groups, and why is crossing it a flag and not a verdict?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat410">
+  <h2 class="sthead"><span class="stno">7stat410</span>Equal Errors, Unequal Meaning</h2>
+  <p data-pid="1de805">A reading screen is used at two schools. It catches 4 in 5 children with a reading difficulty and flags 1 in 10 without one, the same at both. At one school 1 in 5 children have the difficulty; at the other, 1 in 20. Count 1,000 children at each.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>school</th><th>flagged, with</th><th>flagged, without</th><th>flagged who have it</th></tr>
+    <tr><th>1 in 5</th><td>160</td><td>80</td><td>2 in 3</td></tr>
+    <tr><th>1 in 20</th><td>40</td><td>95</td><td>about 3 in 10</td></tr>
+  </table></div>
+  <p data-pid="b6644a">The screen is fair in one sense: it catches the same share and falsely flags the same share in both schools. It is unfair in another: a flag means much more at the first school. Footing 1 says why: the weight is 8 in both, and the starting odds differ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one weight, two starts">
+(1 : 4) \times 8 = 2 : 1 @@ first school
+\htmlClass{new}{(1 : 19) \times 8 = 8 : 19} @@ second school
+  </pre>
+  <p data-pid="78ac47">Fair-rates technique: <b>when two groups start at different chances, a test that is not perfect cannot give them equal catch shares, equal false-yes shares and equal shares right among positives all at once.</b> Equal catch and false-yes shares give equal weights, and equal weights times unequal odds give unequal odds after. To make the flags mean the same, one school’s cut-off must move, and then its error shares change. Someone has to choose which equality to keep.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat4.10.1</span><span class="ph understand">understand</span>Why can a test with the same error rates in two groups still give flags that mean different things, and what does that force a user to choose?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7stat411">
+  <h2 class="sthead"><span class="stno">7stat411</span>Moves to Watch Out For</h2>
+  <p data-pid="99eb47">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{same test, same positive, same meaning}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the weight is the same, but the odds it multiplies are not (7stat41)
+\text{odds } 1 : 3 \text{ means a chance of } \tfrac{1}{3}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; odds are for to against: 1 : 3 is 1 in 4 (7stat41)
+\text{one lump size for everyone}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; at a low starting chance the 5 mm line gives mostly false yeses (7stat42)
+\text{18 in 100 tested positive, so 18 in 100 had it}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; unmix the false yeses first: 1 in 10 had it (7stat46)
+\text{catch share from the checked people only}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the unchecked negatives were left out; scale them back in (7stat47)
+\text{one copy: } 5 \times \text{the population risk}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; find the no-variant risk first, so the three average back (7stat45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·stat4.11.1</span><span class="ph understand">understand</span>Which move above treats a result as meaning the same thing wherever it is used, and which footing corrects it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">7·stat4.12.1</span><span class="tagq">do</span>Choose a test, a group with a high starting chance and one with a low starting chance. Work the odds after a positive and after a negative in each, using weights, and check each answer by counting a large group through the test.</div>
+  <div class="chq"><span class="chid">7·stat4.12.2</span><span class="tagq">make</span>Make up a survey and a test for which the unmixed true share comes out below zero, and say in words what the survey has really found.</div>
+  <div class="chq"><span class="chid">7·stat4.12.3</span><span class="tagq">converse</span>Equal weights and unequal starting odds gave unequal odds after. Decide whether a test that makes positives equally right in two groups with different starting chances must have different weights in the two groups, and give a reason.</div>
+  <div class="chq"><span class="chid">7·stat4.12.4</span><span class="tagq">edge</span>Say what a positive’s weight is when a test never gives a false yes, and what the odds after become; then say what happens to the weight, and to the unmixing of a survey, when the catch share equals the false-yes share.</div>
+  <div class="chq"><span class="chid">7·stat4.12.5</span><span class="tagq">open</span>No imperfect test can keep every rate equal between groups that start at different chances. Say which equality you would keep for a screen that sends people to a free second check, and which for one that turns people away, and why. People who study this still disagree.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r07stat.html">← 7·stat · can a positive test be probably wrong?</a><a href="r07bio.html">7·bio · how many fish are in the lake? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="0dfac6">The catch share is the <b>sensitivity</b> or true positive rate; one less the false-yes share is the <b>specificity</b>. A result’s weight is its <b>likelihood ratio</b> (positive and negative), and the weight technique is the <b>odds form of Bayes’ rule</b>; the share right among positives is the <b>positive predictive value</b>. The skin test is the <b>Mantoux</b> or <b>tuberculin skin test</b>, read by <b>induration</b> at 5, 10 and 15 mm; related tests are the Heaf and Tine tests and the <b>interferon gamma release assay</b>, and a carrier with no illness has <b>latent tuberculosis</b>. The neck reading is <b>nuchal translucency</b>, the size for the week is the <b>multiple of the median</b> (MoM), and scan plus blood markers is the <b>combined test</b>; the DNA test is <b>noninvasive prenatal testing</b>. Scoring line-ups is <b>eyewitness identification</b> research, comparing <b>simultaneous</b> and <b>sequential line-ups</b>. The clotting variant is modelled on <b>Factor V Leiden</b>; the pair counts are <b>Hardy and Weinberg</b> proportions, and many-site scores are <b>polygenic risk scores</b>. Unmixing is the <b>Rogan and Gladen estimator</b> of true prevalence from apparent prevalence. The flattering study shows <b>spectrum bias</b> and <b>verification bias</b> (also partial verification or work-up bias). The sorting number is the <b>diagnostic odds ratio</b>. The four-fifths line is the <b>four-fifths rule</b> for <b>adverse</b> or <b>disparate impact</b>. Equal catch and false-yes shares across groups is <b>equalized odds</b>, equal shares right among positives is <b>predictive parity</b>, and footing 10’s result is an <b>impossibility result for fairness criteria</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ce4b25">Thomas Bayes’s rule was published in 1763; I. J. Good and Alan Turing used the odds form, with weights of evidence, in wartime code work, and Good wrote it up in 1950. Charles Mantoux described the skin test in 1908, after Clemens von Pirquet’s scratch test of 1907. Kypros Nicolaides and colleagues introduced nuchal translucency screening in 1992. Gary Wells and Rod Lindsay proposed the one-at-a-time line-up in 1985. G. H. Hardy and Wilhelm Weinberg found the pair proportions independently in 1908; Rogier Bertina and colleagues in Leiden described the clotting variant in 1994. Walter Rogan and Beth Gladen published their estimator in 1978, the same year David Ransohoff and Alvan Feinstein described spectrum bias; Colin Begg and Robert Greenes gave the correction for partial checking in 1983. Afina Glas and colleagues argued for the diagnostic odds ratio in 2003. The four-fifths rule appears in the United States Uniform Guidelines on Employee Selection Procedures of 1978. Jon Kleinberg, Sendhil Mullainathan and Manish Raghavan, and separately Alexandra Chouldechova, proved the fairness impossibility in 2016 and 2017.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

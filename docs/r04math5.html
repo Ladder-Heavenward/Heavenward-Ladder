@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4·math5 · How Many Moves Does the Tower Need?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r04m.html">← 4m processes without things</a><a href="r04concl.html">next: 4·∎ counting is an object, so induction works →</a></p>
+  <div class="tags"><span class="tag math">4·math5 · mathematics</span></div>
+  <h1>How Many Moves Does the Tower Need?</h1>
+  <p data-pid="678345">How many moves does the tower need? A toy has three pegs and a stack of discs on the first, each smaller than the one below it. One disc moves at a time, from the top of a peg to the top of another, and a disc never sits on a smaller one. The whole stack must end on the third peg. This page counts the moves the way 4d defines a function: solve the stack of n discs by first solving the stack of fewer, then prove the count by 4c’s induction. The same habit, solve the smaller case or work back from the end, then lists every word of bits, every ordering of a set, the survivor of a counting-out circle, the toothpicks in a growing pattern and a pile of nuts shared at night.</p>
+  <p class="gesture" data-pid="d4fe25">Ask what the last move of the big case must look like, and see the smaller case inside it. Write that as a start and a step, as 4d did. Work out the first few counts, guess a closed count, and prove it by induction. Where the problem runs forward through many steps, start at the end and work back one step at a time.</p>
+</header>
+
+<section class="class step" data-step="4math51">
+  <h2 class="sthead"><span class="stno">4math51</span>Solve the Smaller Tower First</h2>
+  <p data-pid="92e597">Joy has the toy with three discs. The biggest disc must get to the third peg, and it can only move when the two discs above it are out of the way, both on the middle peg. So she moves the top two to the middle, moves the biggest across, then moves the two back on top of it. Moving two discs is the same puzzle, smaller: move the top one aside, move the second, put the top one back. That is three moves, so three discs take three, then one, then three: seven moves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three discs, by the smaller tower">
+\text{one disc: } 1 \text{ move} @@ move it
+\text{two discs: } 1 + 1 + 1 = 3 @@ top aside, bottom, top back
+\htmlClass{new}{\text{three discs: } 3 + 1 + 3 = 7} @@ two aside, biggest, two back
+  </pre>
+  <p data-pid="e86866">From here on, on this page, T(n) is the number of moves this way of solving takes for n discs. It is fixed by 4d’s recursion technique: no discs need no moves, and n + 1 discs need the n-disc tower moved twice and the biggest disc once.</p>
+<div class="eqline c6" data-tex="T(0) = 0,\quad T(n + 1) = 2 \cdot T(n) + 1"></div>
+  <p data-pid="fdd5b0">Smaller-tower technique: <b>to move a tower of n + 1 discs, move the top n to the spare peg, move the biggest disc, and move the n back on top; the count is twice the smaller count, plus one, and one more than the count is 2ⁿ.</b> The closed count comes by induction on n.</p>
+  <pre class="lines" data-k="ember" data-label="this page: T(n) + 1 = 2ⁿ, by induction">
+T(0) + 1 = 0 + 1 = 1 = 2^0 @@ the base; power-zero (4g)
+\text{assume } T(n) + 1 = 2^n @@ the hypothesis
+T(n + 1) + 1 = 2 \cdot T(n) + 1 + 1 @@ the step of T
+= 2 \cdot (T(n) + 1) = 2 \cdot 2^n @@ times spreads over plus (4g8)
+\htmlClass{new}{= 2^{n + 1}} \quad \blacksquare @@ power-of-a-next (4g); induction (4c)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math5.1.1</span><span class="ph understand">understand</span>How does the solution for a tower of one more disc use the solution for the smaller tower, and what closed count does induction give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math52">
+  <h2 class="sthead"><span class="stno">4math52</span>No Fewer Moves Will Do</h2>
+  <p data-pid="7ff6da">Evita tries to beat seven moves with three discs and cannot. Watch the biggest disc. It has to move at least once. At its first move, nothing may sit on it and nothing smaller may sit on the peg it goes to, so the two smaller discs are all on the third peg. Getting them there is a two-disc tower moved: at least three moves.</p>
+  <p data-pid="288ee8">At its last move the same holds, and afterwards the two smaller discs must come from one peg onto it: three more moves at least. So any way takes at least three, plus one, plus three.</p>
+  <p data-pid="73b28b">From here on, on this page, L(n) is the least number of moves that moves n discs, which exists by 4h14’s least-member, since T(n) moves already do it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the least count, by induction">
+L(n + 1) \ge L(n) + 1 + L(n) @@ clear the big disc; move it; cover it
+\text{assume } L(n) \ge T(n) @@ the hypothesis
+L(n + 1) \ge 2 \cdot T(n) + 1 = T(n + 1) @@ adding keeps order (4h9)
+\htmlClass{new}{L(n) = T(n)} @@ T(n) moves do it, so neither is less
+  </pre>
+  <p data-pid="a44960">Least-count technique: <b>to show a count is least, find what every solution must contain, show each part needs at least a smaller case’s least count, and finish by induction.</b> Here every solution clears the biggest disc, moves it, and covers it again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math5.2.1</span><span class="ph understand">understand</span>Why must every solution of the tower clear the biggest disc twice, and how does that give a least count by induction?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math53">
+  <h2 class="sthead"><span class="stno">4math53</span>Four Pegs: Park Some Discs First</h2>
+  <p data-pid="2a9769">Claire’s toy has a fourth peg. Now the top discs can be parked out of the way while the rest move. Park the top k discs on one spare peg, using all four pegs. Move the j discs left with only three pegs, since one peg is now taken. Then bring the k back on top, using all four again.</p>
+  <p data-pid="f9c725">From here on, on this page, F(n) is the count of this way at its best, with the split chosen to give the fewest moves. Parking k and moving j costs twice the parking, plus the three-peg count for j.</p>
+<div class="eqline c6" data-tex="F(k + j) \le 2 \cdot F(k) + T(j)"></div>
+  <p data-pid="d71fd5">Park-first technique: <b>with four pegs, park the top k discs using all four, move the rest with three, and bring the k back; try every split and keep the cheapest.</b> Each F(n) needs only the F of fewer discs, so 4h12’s strong induction makes the table.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>discs</th><th>three pegs, T</th><th>best k</th><th>four pegs, F</th></tr>
+    <tr><th>1</th><td>1</td><td>0</td><td>1</td></tr>
+    <tr><th>2</th><td>3</td><td>1</td><td>3</td></tr>
+    <tr><th>3</th><td>7</td><td>1</td><td>5</td></tr>
+    <tr><th>4</th><td>15</td><td>1 or 2</td><td>9</td></tr>
+    <tr><th>5</th><td>31</td><td>2 or 3</td><td>13</td></tr>
+    <tr><th>6</th><td>63</td><td>3</td><td>17</td></tr>
+    <tr><th>7</th><td>127</td><td>3 or 4</td><td>25</td></tr>
+    <tr><th>8</th><td>255</td><td>4 or 5</td><td>33</td></tr>
+  </table></div>
+  <p data-pid="177998">For four pegs this rule is known to give the least count; the proof is long and the page uses the result. For five or more pegs the same rule is the best anyone has found, and whether it is least is not known.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math5.3.1</span><span class="ph understand">understand</span>How does the four-peg rule build its count from smaller counts, and why must every split be tried?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math54">
+  <h2 class="sthead"><span class="stno">4math54</span>Reading the Moves off a Counter</h2>
+  <p data-pid="c67d9d">Randy solves the three-disc tower with his phone counting the moves in twos, as 4i14 wrote numbers. He numbers the discs from the smallest, starting at 0, the way the places of a numeral are numbered from the right.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>move</th><th>in twos</th><th>lowest 1 at place</th><th>disc moved</th></tr>
+    <tr><th>1</th><td>001</td><td>0</td><td>smallest</td></tr>
+    <tr><th>2</th><td>010</td><td>1</td><td>middle</td></tr>
+    <tr><th>3</th><td>011</td><td>0</td><td>smallest</td></tr>
+    <tr><th>4</th><td>100</td><td>2</td><td>biggest</td></tr>
+    <tr><th>5</th><td>101</td><td>0</td><td>smallest</td></tr>
+    <tr><th>6</th><td>110</td><td>1</td><td>middle</td></tr>
+    <tr><th>7</th><td>111</td><td>0</td><td>smallest</td></tr>
+  </table></div>
+  <p data-pid="313128">The disc moved at each step is the place of the rightmost 1 in the move’s number. Counter technique: <b>in the smaller-tower solution, move number i moves the disc whose place is the place of the rightmost 1 of i written in twos.</b></p>
+  <p data-pid="e25348">Plan: induct on the discs. The moves numbered below 2ⁿ are the smaller tower, which is the hypothesis. Move 2ⁿ, a 1 followed by n zeros, moves the biggest disc, at place n. The moves after it are the smaller tower again, and their numbers are 2ⁿ plus the old numbers, which leaves the rightmost 1 where it was.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the second half repeats">
+i \lt 2^n:\ \ 2^n + i \text{ in twos} @@ 
+= 1 \text{ then } i\text{’s } n \text{ bits} @@ place value in twos (4i14)
+\htmlClass{new}{\text{same rightmost } 1 \text{ as } i} @@ the high 1 is left of all of them
+  </pre>
+  <p data-pid="1e56ed">Which peg each disc goes to also follows a pattern: the smallest disc always steps around the pegs in the same direction. Rung 39 builds a counter out of switches and carries the reading further.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math5.4.1</span><span class="ph understand">understand</span>How does the place of the rightmost one in a move’s number tell which disc moves, and why does the second half of the solution repeat the first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math55">
+  <h2 class="sthead"><span class="stno">4math55</span>Rings on a Bar, Words of Bits</h2>
+  <p data-pid="9d7fd0">Sarah has an old puzzle: rings on a long loop of wire, each ring held by a post. Ring 1, at the end, comes on or off the loop at any time. Any other ring comes on or off only when the ring just before it is on and every ring before that is off. She wants all the rings off.</p>
+  <p data-pid="b2dc60">Write the rings as a word of bits, ring 1 on the right, 1 for on and 0 for off. Every move changes one bit. From any word there are at most two moves: change the right bit, or change the bit just left of the rightmost 1. So the words lie in one line, each next to at most two others.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three rings, all off in five moves">
+111 \to 110 @@ ring 1 off
+110 \to 010 @@ ring 3: ring 2 on, ring 1 off
+010 \to 011 \to 001 @@ ring 1 on; ring 2 off
+\htmlClass{new}{001 \to 000} @@ ring 1 off: done
+  </pre>
+  <p data-pid="4a35c7">From here on, on this page, a <i>one-bit list</i> of length n is a list of all the words of n bits, each word once, each differing from the one before in one bit. One way makes it for every n: write the list for n bits, then the same list backwards, put 0 before each word of the first half and 1 before each word of the second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reflect and put a bit in front">
+n = 1:\ 0,\ 1 @@ 
+n = 2:\ 00,\ 01,\ 11,\ 10 @@ 1 then 0, backwards
+n = 3:\ 000,\ 001,\ 011,\ 010, @@ 
+\qquad 110,\ 111,\ 101,\ 100 @@ the list for 2, backwards
+  </pre>
+  <p data-pid="f94edc">Reflect technique: <b>the list for n bits, followed by itself backwards, with 0 put in front of the first half and 1 in front of the second, is a one-bit list for n + 1 bits.</b> By induction: inside each half the old list changes one bit at a time; at the seam the two words are the same word with 0 and 1 in front; and the halves hold 2ⁿ words each, all different. The rings walk exactly this list, and the bit it changes at step i is the rightmost 1 of i: the disc of the counter. One list solves both puzzles.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math5.5.1</span><span class="ph understand">understand</span>How is a one-bit list for one more bit made from the list for fewer, and why does each step change only one bit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math56">
+  <h2 class="sthead"><span class="stno">4math56</span>Who Is Left in the Circle</h2>
+  <p data-pid="230020">Thirteen children stand in a circle to choose who picks the game. Starting from place 1, every second child sits down: place 2, then 4, and on round the circle, skipping those already sitting, until one is left. Claire wants to know where to stand.</p>
+  <p data-pid="dbd059">Start with a circle whose size is a power of two. One trip round seats every second child and leaves half as many, with place 1 about to count again. By induction on the power, the child at place 1 is the last one standing.</p>
+  <p data-pid="6376f0">Any size n splits as a power of two plus a part l less than it, by 4i’s place value in twos. Once l children have sat down, at places 2, 4, up to twice l, a power of two are left, and the child about to count is at place twice l, plus one. That child is the last one standing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: thirteen children">
+13 = 8 + 5 @@ a power of two, plus less than it
+\text{after } 5 \text{ sit: } 8 \text{ left} @@ places 2, 4, 6, 8, 10
+\htmlClass{new}{2 \cdot 5 + 1 = 11} @@ about to count, so last
+  </pre>
+  <p data-pid="d9cbcf">Survivor technique: <b>with every second person out, write the count as a power of two plus l, less than that power; the last one standing is at place twice l, plus one. In twos, that is the count’s leading 1 moved to the right end.</b></p>
+<div class="eqline c6" data-tex="13 = 1101_2 \;\to\; 1011_2 = 11"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math5.6.1</span><span class="ph understand">understand</span>Why does the first place survive when the circle is a power of two, and how does that give the survivor for any size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math57">
+  <h2 class="sthead"><span class="stno">4math57</span>A Pattern That Grows at Its Ends</h2>
+  <p data-pid="17bd71">Terry lays one toothpick upright on the table. At every stage, each free end of the newest toothpicks gets a new toothpick laid across it, centred on that end. An end is free when it touches no other toothpick; where two new toothpicks would meet at one point, neither is laid.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>stage</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
+    <tr><th>toothpicks</th><td>1</td><td>3</td><td>7</td><td>11</td><td>15</td><td>23</td><td>35</td><td>43</td></tr>
+  </table></div>
+  <p data-pid="e7b980">The counts look ragged, but at the stages 1, 2, 4, 8, 16 they follow a rule: one more than the count is four times the count at the stage before.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the doubling stages">
+3 + 1 = 4 \cdot 1 @@ stage 2 from stage 1
+11 + 1 = 4 \cdot 3 @@ stage 4 from stage 2
+43 + 1 = 4 \cdot 11 @@ stage 8 from stage 4
+171 + 1 = 4 \cdot 43 @@ stage 16 from stage 8
+  </pre>
+  <p data-pid="f83c69">Doubling-stage technique: <b>when a pattern’s count at each doubling stage follows a rule from the count at the stage before, guess a closed count from the first few and prove it by induction on the doublings.</b> The rule is checked here from the drawing, stage by stage; why it holds at every doubling comes from how the corners of the pattern grow copies of the whole, and rung 39 carries that argument. Writing P(k) for the count at stage 2ᵏ, the guess is three times P(k) equals 2 · 4ᵏ, plus one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 3 · P(k) = 2 · 4ᵏ + 1">
+3 \cdot P(0) = 3 = 2 \cdot 4^0 + 1 @@ the base
+3 \cdot P(k + 1) + 3 = 12 \cdot P(k) @@ the rule, times 3
+= 4 \cdot (2 \cdot 4^k + 1) @@ the hypothesis
+= (2 \cdot 4^{k + 1} + 1) + 3 @@ spread; power-of-a-next
+\htmlClass{new}{3 \cdot P(k + 1) = 2 \cdot 4^{k + 1} + 1} @@ cancel for plus (4f10)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math5.7.1</span><span class="ph understand">understand</span>How can a closed count for a growing pattern be proved by induction on the doubling stages, once a rule links each doubling stage to the one before?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math58">
+  <h2 class="sthead"><span class="stno">4math58</span>Every Ordering, One Neighbour Swap at a Time</h2>
+  <p data-pid="677bd3">Jean and two friends ring three bells, each person one bell, in a row of strikes. To ring every ordering of the bells once, with no ordering twice, the ringers change the order by swapping two neighbours at a time, because a bell cannot jump far between rows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three bells, one swap a row">
+12\,\mathbf 3 \to 1\mathbf 3 2 \to \mathbf 3 12 @@ bell 3 walks left through 12
+\mathbf 3 21 @@ swap 1 and 2
+\to 2\mathbf 3 1 \to 21\mathbf 3 @@ bell 3 walks right through 21
+  </pre>
+  <p data-pid="29cdbf">From here on, on this page, a <i>neighbour-swap list</i> is a list of all the arrangements of a set (4k11), each once, each differing from the one before by swapping two neighbours.</p>
+  <p data-pid="160e4f">Plain-changes technique: <b>from a neighbour-swap list for n things, walk a new thing through each arrangement in turn, right to left, then left to right, alternately; the result is a neighbour-swap list for n + 1 things.</b> Within a walk each step swaps the new thing with a neighbour. Between walks the new thing stays at an end while the old list makes its own neighbour swap. Each old arrangement gives n + 1 new ones, all different, so the list holds (n + 1) · n! arrangements, which is every one by 4k11.</p>
+<div class="eqline c6" data-tex="(n + 1) \cdot n! = (n + 1)!"></div>
+  <p data-pid="fea2b1">If any two things may be swapped, not only neighbours, a different rule builds the list from the smaller one, also by recursion; the cellar names it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math5.8.1</span><span class="ph understand">understand</span>How is a list of every arrangement, changing by one neighbour swap at a time, built from the list for one fewer thing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math59">
+  <h2 class="sthead"><span class="stno">4math59</span>Numbering the Orderings</h2>
+  <p data-pid="c971bd">Sarah photographs her pets in a line: Finn, Gomez, Murphy and Serena can stand in 4! = 24 orders. She wants to number the orders 0 to 23 so that the number tells the order. Take the names in the order of the alphabet. For each pet in the line, count the pets after it that come earlier in the alphabet.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Gomez, Serena, Finn, Murphy">
+\text{Gomez: Finn after} \to 1 @@ place worth 3! = 6
+\text{Serena: Finn, Murphy} \to 2 @@ place worth 2! = 2
+\text{Finn} \to 0,\ \ \text{Murphy} \to 0 @@ places worth 1! and 0!
+\htmlClass{new}{1 \cdot 6 + 2 \cdot 2 + 0 + 0 = 10} @@ order number 10
+  </pre>
+  <p data-pid="abdf69">From here on, on this page, the <i>factorial places</i> are places worth 1, 2, 6, 24 and on, the factorials of 4k11, where the digit at the place worth k! is at most k. Going back, 4j7’s division with remainder splits 10 by 6, then the rest by 2, and the digits pick the pets in turn.</p>
+  <p data-pid="41cdc2">Factorial-places technique: <b>every number less than n! has exactly one numeral in the factorial places with n digits, and counting later and smaller things matches these numerals with the arrangements of n things, one to one.</b> The biggest numeral plays the part 1111₂ played in 4i14: one more than it is the next place.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the biggest numeral, plus one">
+\textstyle\sum_{k \lt n} k \cdot k! + 1 = n! @@ claim; true for n = 0
+n! + n \cdot n! = (n + 1) \cdot n! @@ the hypothesis, plus n · n!
+\htmlClass{new}{= (n + 1)!} \quad \blacksquare @@ factorial’s step; induction
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math5.9.1</span><span class="ph understand">understand</span>How do the factorial places number the arrangements of a set, and why does each number below the factorial get exactly one numeral?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math510">
+  <h2 class="sthead"><span class="stno">4math510</span>Work Back From the Morning</h2>
+  <p data-pid="f536ad">Joy, Evita, Sarah, Claire and Randy gather a pile of nuts and leave the sharing for the morning. In the night Joy wakes, splits the pile into five equal shares with one nut over, gives that nut to Gomez the dog, hides her share and heaps up the rest. Each of the others in turn does the same. In the morning the pile splits into five with none over. What is the least the pile can have been?</p>
+  <p data-pid="062514">Each night step takes a pile p, which is five times some q, plus one (4j7), and leaves four times q. Working back from the morning means trying a morning pile and undoing the steps, which needs a division by four to come out at each step. That is slow. There is a quicker way.</p>
+  <p data-pid="65b71d">Lend the pile four nuts. If p plus four is five times something, the nut over is gone: p + 4 = 5 · (q + 1). And what is left, plus four, is four times q + 1. So the borrowed four turn each night step into a plain split by five and keep four of the shares.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lent four">
+p = 5 \cdot q + 1 @@ one nut over
+p + 4 = 5 \cdot (q + 1) @@ with four lent
+4 \cdot q + 4 = 4 \cdot (q + 1) @@ what is left, plus four
+  </pre>
+  <p data-pid="4554ed">Shift technique: <b>when each step of a chain gives a fixed amount away and then keeps a share, add the amount that makes every split exact; the shifted pile is then just multiplied at each step, and the whole chain becomes one power.</b> Five night steps need the pile plus four to split by five five times over: a multiple of 5⁵ = 3125. The least such pile is 3121, since 3121 + 4 = 3125, and the morning pile then splits too.</p>
+  <pre class="lines" data-k="ember" data-label="this page: forward from 3121">
+3121 = 5 \cdot 624 + 1 \to 2496 @@ Joy
+2496 = 5 \cdot 499 + 1 \to 1996 @@ Evita
+1996 = 5 \cdot 399 + 1 \to 1596 @@ Sarah
+1596 = 5 \cdot 319 + 1 \to 1276 @@ Claire
+1276 = 5 \cdot 255 + 1 \to 1020 @@ Randy
+\htmlClass{new}{1020 = 5 \cdot 204} @@ the morning, none over
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math5.10.1</span><span class="ph understand">understand</span>How does adding a fixed amount turn a chain of splits with one over into a single power, and why does that find the least starting pile?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="4math511">
+  <h2 class="sthead"><span class="stno">4math511</span>Moves to Watch Out For</h2>
+  <p data-pid="a3670f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+T(n + 1) = T(n) + 2\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the whole smaller tower moves twice, not one disc: twice T(n), plus one (4math51)
+\text{it worked, so no way is shorter}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a solution only bounds the count from above; least needs the argument about the biggest disc (4math52)
+\text{four pegs: always park half}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it gives a solution, but not always the fewest moves; try every split (4math53)
+\text{second half not reversed}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; without the reversal the seam changes many bits at once (4math55)
+\text{a power of two: the last place stays}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each trip halves the circle and place one counts again, so place one stays (4math56)
+\text{split first, then the dog’s nut}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the nut over comes off before the split; the order changes the chain (4math510)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·math5.11.1</span><span class="ph understand">understand</span>Which move above treats a whole smaller tower as if it were one disc, and what count does the smaller-tower recursion give instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">4·math5.12.1</span><span class="tagq">do</span>Find the last one standing in a counting-out circle of a size you choose, every second person out, once by sitting people down one by one and once by moving the leading bit, and check that the two agree.</div>
+  <div class="chq"><span class="chid">4·math5.12.2</span><span class="tagq">make</span>Make up a tower puzzle in which a disc may move only to a neighbouring peg, never straight from the first to the third. Find its recursion from the smaller tower and prove its closed count by induction.</div>
+  <div class="chq"><span class="chid">4·math5.12.3</span><span class="tagq">converse</span>The reflect rule gives a one-bit list for every length. Decide whether every one-bit list must be the reflect rule’s list, and show one that is not, or prove none exists.</div>
+  <div class="chq"><span class="chid">4·math5.12.4</span><span class="tagq">edge</span>Say what the counting-out rule gives when the circle is exactly a power of two, and when it is one short of a power of two, and check each against the sit-down count.</div>
+  <div class="chq"><span class="chid">4·math5.12.5</span><span class="tagq">open</span>With four pegs the park-first rule is known to give the least count. Say what a proof would have to rule out to show the same for five pegs, and why the step from four is not easy.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r04m.html">← 4m · processes without things</a><a href="r04concl.html">4·∎ · counting is an object, so induction works →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f87004">The puzzle is the <b>Tower of Hanoi</b>, and the smaller-tower technique is its <b>recursive solution</b>; a start and a step such as T(n + 1) = 2 · T(n) + 1 is a <b>recurrence relation</b>, and its closed count, 2ⁿ less one, is the count of a <b>Mersenne number</b>. The four-peg puzzle is <b>Reve’s puzzle</b>, and park-first is the <b>Frame-Stewart algorithm</b>. The list of discs read off the counter is the <b>ruler sequence</b>. A one-bit list is a <b>Gray code</b>, and the reflect rule gives the <b>binary reflected Gray code</b>; the rings puzzle is the <b>Chinese rings</b> or <b>baguenaudier</b>. A neighbour-swap list built by walking the new thing is the <b>Steinhaus-Johnson-Trotter algorithm</b>, or <b>plain changes</b> in <b>change ringing</b>; the rule that allows any swap is <b>Heap’s algorithm</b>. The factorial places are the <b>factorial number system</b> (factoradic), and the count of later, smaller things is the <b>Lehmer code</b>. The counting-out circle is the <b>Josephus problem</b>; the growing pattern is the <b>toothpick sequence</b>; the nuts are <b>the monkey and the coconuts</b>, a chain of remainders of the kind called a <b>Diophantine equation</b>, and the lent four are often called <b>blue coconuts</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="fc0170">Édouard Lucas sold the tower as a toy in 1883 under the name “N. Claus de Siam”, an anagram of “Lucas d’Amiens”, with a story of a tower of sixty-four discs. Henry Dudeney set the four-peg puzzle in <i>The Canterbury Puzzles</i> in 1907; J. S. Frame and B. M. Stewart gave the park-first rule in the <i>American Mathematical Monthly</i> in 1941, and Thierry Bousch proved it least for four pegs in 2014. The rings puzzle was described by Gerolamo Cardano in 1550, and Louis Gros solved it with binary in 1872. Émile Baudot used a one-bit list in telegraph code in the 1870s, and Frank Gray of Bell Labs patented it for signals, filed in 1947 and granted in 1953. English bell ringers rang plain changes in the seventeenth century, set out in Fabian Stedman’s <i>Tintinnalogia</i> (1668, with Richard Duckworth) and <i>Campanalogia</i> (1677); Hugo Steinhaus posed it as a puzzle in 1958, and Selmer Johnson and Hale Trotter gave it as a method in 1963 and 1962. B. R. Heap published his rule in 1963. Charles-Ange Laisant described the factorial places in 1888, and D. H. Lehmer the code in 1960. The counting-out circle is named for Flavius Josephus, a historian of the first century; the leading-bit answer is set out in Graham, Knuth and Patashnik’s <i>Concrete Mathematics</i> (1989). The toothpick pattern was studied by Omar Pol and N. J. A. Sloane, with David Applegate, in 2010. Ben Ames Williams told the nut story in the <i>Saturday Evening Post</i> in 1926, and Martin Gardner wrote it up in <i>Scientific American</i> in 1958.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
