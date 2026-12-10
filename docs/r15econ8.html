@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15·econ8 · When Is Later Worth Waiting For?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r15econ7.html">← 15·econ7 what is a promise to pay until you die worth?</a><a href="r15econ9.html">next: 15·econ9 how well did the fund really do? →</a></p>
+  <div class="tags"><span class="tag econ">15·econ8 · economics</span></div>
+  <h1>When Is Later Worth Waiting For?</h1>
+  <p data-pid="1c39c3">When is later worth waiting for? 15econ2 counted a later payment now by dividing by one plus the rate once for each year of waiting. With one steady rate, a choice between a sooner and a later payment comes out the same however far off both are. People are not so steady: offered money now or a little more next week, many take it now, yet offered the same pair a year off, they choose to wait. This page finds which ways of counting later money change their minds as a date draws near, values the tax put off by selling at a loss, prices a product against the buyer’s next-best choice, and meets two ways of making one thing whose order of cheapness flips twice as the rate rises.</p>
+  <p class="gesture" data-pid="4681c9">Write the worth now of a payment t periods off as the payment times a factor that shrinks with t. Compare two payments by the ratio of their factors. For tax put off and value over a life, count each payment now and add. For two ways of making a thing, write each cost with interest as a polynomial in one plus the rate, and find where they are equal.</p>
+</header>
+
+<section class="class step" data-step="15econ81">
+  <h2 class="sthead"><span class="stno">15econ81</span>Same Gap, Same Choice?</h2>
+  <p data-pid="ef87a8">Joy is offered $100 on some day, or $120 a week after it. With a steady rate, a payment t weeks off is worth it times a factor d to the power t, d below 1. The choice turns on whether 120d is more than 100, and the day itself cancels out.</p>
+<div class="eqline c6" data-tex="\tfrac{120\,d^{t+1}}{100\,d^{t}} = \tfrac{120\,d}{100} \text{ for every } t"></div>
+  <p data-pid="790a2e">Now suppose Joy counts a payment t weeks off as worth it over 1 + kt, with k = 0.5 a week. Offered the pair today, and offered it a year off:</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s choice, counted as 1/(1 + kt)">
+\text{today: } 100 \text{ against } \tfrac{120}{1.5} = 80 @@ she takes the 100
+\text{a year off: } \tfrac{100}{27} \approx 3.70 \text{ against } \tfrac{120}{27.5} \approx 4.36 @@ she plans to wait
+\tfrac{1 + kt}{1 + k(t+1)} \text{ rises toward } 1 @@ a week costs less, the further off it is
+\htmlClass{new}{\text{the plan flips as the day nears}} @@ 
+  </pre>
+  <p data-pid="ac2676">Steady-rate technique: <b>under a steady rate the ratio of the factors for two dates depends only on the gap between them, so a choice between a sooner and a later payment never changes as both draw near; under a factor of one over one plus a constant times the wait, the ratio for a fixed gap climbs toward 1 with distance, so a chooser who plans to wait for the later payment switches to the sooner one when it arrives.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ8.1.1</span><span class="ph understand">understand</span>Why does a steady rate never change a choice between two dated payments as they draw near, while a factor that falls as one over one plus a constant times the wait does?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ82">
+  <h2 class="sthead"><span class="stno">15econ82</span>Now Against Every Later</h2>
+  <p data-pid="2151ca">Another way to count gives anything not now one extra cut. Take the factor for t weeks off as b times d to the power t for every t from 1 on, and 1 for now, with b = 0.7 and d = 0.99. Offer Joy the same pair.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one extra cut for anything later">
+\text{today: } 100 \text{ against } 120 \times 0.7 \times 0.99 \approx 83 @@ she takes the 100
+\text{a year off: both carry } 0.7 @@ the cut cancels
+\htmlClass{new}{100 \text{ against } 120 \times 0.99 = 118.8} @@ she plans to wait
+  </pre>
+  <p data-pid="1c7e5c">Present-cut technique: <b>a chooser who cuts everything later by one extra factor, and otherwise discounts steadily, makes the planner’s choice for any pair of later dates but favours now over any later date; so the plan made in advance is undone when one of the dates becomes now.</b></p>
+  <p data-pid="dd4efa">A chooser who knows this about herself can bind her later self. Joy signs up today to have part of each future pay put into savings she cannot touch for a year. Each future choice is then made now, when both dates are later and she still chooses as a planner.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ8.2.1</span><span class="ph understand">understand</span>How does a chooser who cuts everything later by one extra factor change her plans, and how can she keep them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ83">
+  <h2 class="sthead"><span class="stno">15econ83</span>Selling at a Loss to Pay Tax Later</h2>
+  <p data-pid="c3acc3">Claire bought shares in a fund for $10,000, and they are now worth $7,000. She has gains of $3,000 elsewhere this year, taxed at 20%. If she sells the fund, its $3,000 loss cancels those gains and saves her $600 of tax now. She buys a similar fund with the $7,000.</p>
+  <p data-pid="5960c6">Her new holding cost $7,000, not $10,000, so when she sells it, in 10 years say, her gain will be $3,000 larger and her tax $600 more. The $600 is not saved but put off: a loan from the tax office, free of interest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s tax, put off 10 years, at 5%">
+600 - \tfrac{600}{1.05^{10}} @@ saved now, less paid later counted now (15econ2)
+= 600 - 368 @@ 
+\htmlClass{new}{\approx 232} @@ the worth of selling at the loss
+  </pre>
+  <p data-pid="d69bc9">Loss-selling technique: <b>selling a holding below its cost lowers tax now and raises it by the same amount when the replacement is sold; the gain is the tax put off less its worth now when it falls due, which grows with the rate and the years.</b> In the United States, a loss does not count if the same holding, or one nearly the same, is bought within 30 days before or after the sale. The loss is then added to the new holding’s cost, the tax saving moves to the later sale, and the free loan is gone.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ8.3.1</span><span class="ph understand">understand</span>What does selling a holding at a loss gain when the tax is only put off, and what does a rule against buying the same holding back soon after take away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ84">
+  <h2 class="sthead"><span class="stno">15econ84</span>Pricing Against the Next-Best Choice</h2>
+  <p data-pid="9cd089">Sarah’s bakery needs a new oven. The oven she would otherwise buy costs $8,000. A new kind lasts as long, 10 years, but saves $500 a year on gas and $300 a year in loaves not burnt, and needs $100 a year more servicing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the new oven is worth to Sarah, at 6%">
+500 + 300 - 100 = 700 @@ net gain each year
+700\,\tfrac{1 - 1.06^{-10}}{0.06} \approx 5{,}152 @@ ten years, counted now (15econ3)
+\htmlClass{new}{8{,}000 + 5{,}152 = 13{,}152} @@ the most it is worth to her
+  </pre>
+  <p data-pid="86796d">From here on, a product’s <i>worth to the buyer</i> is the price of the buyer’s next-best choice, plus the worth now of each way the product is better, less the worth now of each way it is worse, over the product’s life. Worth-to-buyer technique: <b>add to the next-best choice’s price the worth now of every gain and take away the worth now of every loss; a price between the next-best price and that total leaves both seller and buyer better off, and where in between it falls decides how they share the gain.</b></p>
+  <p data-pid="43feff">At $13,152 Sarah gains nothing from switching; at $8,000 the maker gives all the gain away. A maker who prices at $11,000 leaves her about $2,152 better off and keeps the rest.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ8.4.1</span><span class="ph understand">understand</span>How is a new product’s worth to a buyer built from the next-best choice, and what range of prices leaves both sides better off?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ85">
+  <h2 class="sthead"><span class="stno">15econ85</span>Two Ways to Make a Thing, and Two Switch Points</h2>
+  <p data-pid="a1df06">Randy can make a cask of cordial two ways. Way A takes 7 days of work two years before the cask is sold. Way B takes 2 days of work three years before and 6 days one year before. A day of work costs w, paid when the work is done and borrowed at the rate r until the cask is sold. Write x for 1 + r.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the costs, with interest, when the cask is sold">
+A:\ 7w\,x^2 @@ two years of interest
+B:\ 2w\,x^3 + 6w\,x @@ three years, and one
+2x^3 - 7x^2 + 6x = x(2x - 3)(x - 2) @@ B less A, over w (5i)
+\htmlClass{new}{x = 1.5 \text{ or } 2:\ r = 50\% \text{ or } 100\%} @@ the switch points
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>rate r</th><th>0</th><th>75%</th><th>150%</th></tr>
+    <tr><th>A</th><td>7</td><td>21.44</td><td>43.75</td></tr>
+    <tr><th>B</th><td>8</td><td>21.22</td><td>46.25</td></tr>
+    <tr><th>cheaper</th><td>A</td><td>B</td><td>A</td></tr>
+  </table></div>
+  <p data-pid="01119f">A is cheaper at low rates, B between 50% and 100%, and A again above. The sizes of the rates come from small numbers chosen to keep the arithmetic short; the shape does not depend on them.</p>
+  <p data-pid="481e87">Switch-point technique: <b>write each way’s cost with interest as a polynomial in one plus the rate, and the rates where the costs are equal are the positive roots above one of their difference; a difference with two such roots makes the cheaper way switch and switch back as the rate rises.</b> So no way of making a thing can be called the one that uses more waiting once for all rates: it is 15econ6’s two rates for one stream, met again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ8.5.1</span><span class="ph understand">understand</span>Why can the cheaper of two ways of making a thing switch and then switch back as the rate rises?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ86">
+  <h2 class="sthead"><span class="stno">15econ86</span>The Same Tools, a Different Worth</h2>
+  <p data-pid="3ba1d4">Take Way A alone. A year after its 7 days of work, a half-made cask sits in Randy’s cellar. What is it worth as part of his stock? Its cost so far, with a year’s interest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the half-made cask, valued at its cost so far">
+7w\,(1 + r) @@ a year’s interest on 7 days’ work
+r = 0:\ 7w @@ 
+\htmlClass{new}{r = 50\%:\ 10.5w} @@ the same cask, half again as much
+  </pre>
+  <p data-pid="dcca0c">Stock-worth technique: <b>goods partly made, valued at their cost with interest, are worth more at a higher rate though nothing about them has changed; so the amount of a stock of tools and goods in progress cannot be measured apart from the rate, and cannot be used to explain the rate.</b> When the rate also changes which way is used, as in footing 5, the stock changes in kind as well as in worth.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ8.6.1</span><span class="ph understand">understand</span>Why does the worth of the same partly made goods change with the rate, and what does that mean for measuring a stock of tools apart from the rate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ87">
+  <h2 class="sthead"><span class="stno">15econ87</span>Moves to Watch Out For</h2>
+  <p data-pid="21563b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{waits when both are far off, so waits now}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only a steady rate keeps a choice fixed as the dates draw near (15econ81)
+\text{the extra cut for later cancels in every choice}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it cancels between two later dates, not between now and later (15econ82)
+\text{selling at a loss saves the whole tax}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the tax is put off; the gain is its worth now less what falls due later (15econ83)
+\text{price at the product’s worth to the buyer}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; at that price the buyer gains nothing from switching; a price below it shares the gain (15econ84)
+\text{cheaper at one low rate, so at all lower}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; two roots of the cost difference make the cheaper way switch back (15econ85)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ8.7.1</span><span class="ph understand">understand</span>Which move above trusts that a plan to wait, made far ahead, survives until the day, and which way of counting later money makes that safe?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">15·econ8.8.1</span><span class="tagq">do</span>For a chooser who counts a wait as one over one plus a constant times the wait, find how far ahead a sooner and a later payment must both lie for the chooser to prefer waiting.</div>
+  <div class="chq"><span class="chid">15·econ8.8.2</span><span class="tagq">make</span>Make up two ways of making one thing, with work at different dates, whose costs with interest are equal at exactly one rate above zero, and say which is cheaper on each side.</div>
+  <div class="chq"><span class="chid">15·econ8.8.3</span><span class="tagq">converse</span>A steady rate never makes a chooser change a plan as the dates draw near. Decide whether a way of counting that never makes a chooser change a plan must be a steady rate, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">15·econ8.8.4</span><span class="tagq">edge</span>A holding is sold at a loss and the tax rate later is lower than the rate now. Say what selling at the loss gains then, besides the free loan.</div>
+  <div class="chq"><span class="chid">15·econ8.8.5</span><span class="tagq">open</span>People seem to count waits unsteadily, but how unsteadily is argued over. Say what offers you would make to a group of people, and what you would record, to tell one extra cut for now from a factor that falls as one over one plus a constant times the wait.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r15econ7.html">← 15·econ7 · what is a promise to pay until you die worth?</a><a href="r15econ9.html">15·econ9 · how well did the fund really do? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="84aa07">Counting a wait as one over one plus a constant times it is <b>hyperbolic discounting</b>; the steady rate is <b>exponential discounting</b>; a plan undone as the day nears is <b>time inconsistency</b> or a <b>preference reversal</b>. One extra cut for anything later is <b>quasi-hyperbolic</b> or <b>beta-delta discounting</b>, the favouring of now is <b>present bias</b>, and binding one’s later self is a <b>commitment device</b>. Selling at a loss to put tax off is <b>tax-loss harvesting</b>, the holding’s cost for tax is its <b>cost basis</b>, and the 30-day rule is the <b>wash sale rule</b>, for a holding <b>substantially identical</b>. A product’s worth to the buyer is its <b>economic value to the customer</b> (EVC): the next-best price is the <b>reference value</b> and the gains and losses the <b>differentiation value</b>. A way of making switching back is <b>reswitching</b>, and the dispute it settled is the <b>Cambridge capital controversy</b>; a stock’s worth changing with the rate is a <b>Wicksell effect</b> (a <b>price Wicksell effect</b>, and a <b>real Wicksell effect</b> when the way of making changes too).</p>
+  <h3>Who said it first</h3>
+  <p data-pid="86c9c0">Robert Strotz described plans undone as the day nears in 1956, and Edmund Phelps and Robert Pollak wrote down the one-extra-cut form in 1968; George Ainslie gathered the evidence for hyperbolic counting in 1975, and David Laibson used the beta-delta form in 1997. The United States has had a wash sale rule since the Revenue Act of 1921. John Forbis and Nitin Mehta set out economic value to the customer in 1981. Piero Sraffa showed reswitching in <i>Production of Commodities by Means of Commodities</i> (1960); Paul Samuelson granted the point in “A Summing Up” (1966), with an example of 7 days against 2 and 6. Knut Wicksell found the effect named after him in his <i>Lectures on Political Economy</i> (1901).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

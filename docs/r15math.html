@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15·math · Which Way Does an Inequality Bend?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r15econ9.html">← 15·econ9 how well did the fund really do?</a><a href="r15meas.html">next: 15·meas how does a pressure difference tell you the flow? →</a></p>
+  <div class="tags"><span class="tag math">15·math · mathematics</span></div>
+  <h1>Which Way Does an Inequality Bend?</h1>
+  <p data-pid="cfbec8">Which way does an inequality bend? Two sums, two averages or two powers often sit close together, and a table of values cannot say which is larger for every input. Three tools decide most such questions. Sorting: a sum of products depends on how the two lists are lined up. Slopes: a function that starts no lower and climbs no slower stays ahead, by 14d. And the bend of 14g: a function that bends up lies below its chords, so its value at an average is at most the average of its values. This page uses the three to line up two lists, race two functions, trap the average height of a curve between two of 15f’s numbers, compare lists that spread differently, prove symmetric inequalities in three letters, and settle which of two powers with swapped numbers is larger.</p>
+  <p class="gesture" data-pid="30851f">Ask first what kind of comparison it is. Two lists multiplied in pairs: sort them. Two functions from a common start: compare their slopes. A function at an average against the average of the function: read its bend. Then write the difference so its sign can be read: a product of two factors of one sign, a sum of squares, or a gap that never shrinks.</p>
+</header>
+
+<section class="class step" data-step="15math1">
+  <h2 class="sthead"><span class="stno">15math1</span>Sorted Together, Largest Sum</h2>
+  <p data-pid="32376d">Mike sells three jams at $2, $3 and $5 a jar from three shelf slots that sell 10, 20 and 40 jars a week, whatever jam is in them. Putting the dearest jam in the busiest slot earns most; putting it in the quietest earns least.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three jams, three slots">
+2(10) + 3(20) + 5(40) = 280 @@ sorted the same way
+2(40) + 3(20) + 5(10) = 190 @@ sorted opposite ways
+a_i b_j + a_j b_i - a_i b_i - a_j b_j @@ what one swap adds
+= (a_j - a_i)(b_i - b_j) \gt 0 @@ when the pair was out of order
+  </pre>
+  <p data-pid="4e7a21">Any pairing with two lists out of order can be improved by swapping that pair, and each swap puts one more pair in order, so the swaps end at both lists sorted the same way. Sorting technique: <b>for two lists of reals, the sum of products of paired entries is largest when both are sorted the same way and least when they are sorted opposite ways, whatever the pairing in between.</b></p>
+  <p data-pid="312958">Averaged over every shift of one list against the other, the same idea gives a comparison of averages. When both lists are sorted the same way, each pair of places gives a product of two factors of one sign.</p>
+  <pre class="lines" data-k="ember" data-label="this page: average of products">
+\textstyle\sum_{i,j} (a_i - a_j)(b_i - b_j) \ge 0 @@ each term, both sorted alike
+= 2n\textstyle\sum a_i b_i - 2\sum a_i \sum b_i @@ sums-are-linear (15g1)
+\htmlClass{new}{n\textstyle\sum a_i b_i \ge \sum a_i \sum b_i} @@ 3(280) = 840 ≥ 10 × 70
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·math.1.1</span><span class="ph understand">understand</span>For which pairing of two lists is the sum of products largest, and why does swapping an out-of-order pair never lower it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15math2">
+  <h2 class="sthead"><span class="stno">15math2</span>Level at the Start, Faster After</h2>
+  <p data-pid="79a44b">Claire and Terry start a race from the same line at the same moment. At every moment after, Claire runs at least as fast as Terry. Then Claire is never behind: the gap between them starts at zero and never shrinks.</p>
+  <p data-pid="0e615f">Write f and g for the distances run by time x, and h = f − g for the gap. The gap’s slope is f′ − g′, never negative, so by 14d the gap never falls.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gap">
+h = f - g,\ \ h(a) \ge 0 @@ no lower at the start
+h'(x) = f'(x) - g'(x) \ge 0 @@ no slower after
+h(x) \ge h(a) \ge 0 @@ slope-sign-order (14d2)
+\htmlClass{new}{f(x) \ge g(x) \text{ on } [a, b]} @@ 
+  </pre>
+  <p data-pid="a94a1d">From here on, the <i>race test</i> is this argument. Race technique: <b>if f and g are continuous on [a, b], have slopes inside it, f(a) ≥ g(a), and f′(x) ≥ g′(x) for every x inside, then f(x) ≥ g(x) for every x in [a, b].</b> It turns an inequality between two functions into one at a single point and one between their slopes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 15i’s power-of-one-plus, for a fraction power">
+f = (1 + x)^r,\ \ g = 1 + rx,\ \ r \ge 1 @@ both 1 at x = 0
+f' = r(1 + x)^{r - 1} \ge r = g' @@ x ≥ 0, root-slope (13h)
+\htmlClass{new}{(1 + x)^r \ge 1 + rx} @@ race technique
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·math.2.1</span><span class="ph understand">understand</span>What two facts does the race technique need about two functions, and why does the gap between them never fall?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15math3">
+  <h2 class="sthead"><span class="stno">15math3</span>The Value at an Average</h2>
+  <p data-pid="655af8">Randy tiles two square floors, one 2 metres a side and one 4 metres. They take 4 + 16 = 20 square metres of tiles. Two floors with the average side, 3 metres, would take only 18. Averaging the sides first loses area, because the square of a side bends up.</p>
+  <p data-pid="d874cf">14g1 said f bends up when the graph lies below each chord. A point between s and t is a weighted average of them, and the chord’s height there is the same weighted average of the values.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two points, then any number">
+f(\lambda s + (1 - \lambda)t) \le \lambda f(s) + (1 - \lambda) f(t) @@ below the chord (14g1)
+\textstyle\sum \lambda_i x_i = \lambda_1 x_1 + (1 - \lambda_1)\, y @@ y: the rest, reweighted
+f(\textstyle\sum \lambda_i x_i) \le \lambda_1 f(x_1) + (1 - \lambda_1) f(y) @@ two points
+\htmlClass{new}{\le \textstyle\sum \lambda_i f(x_i)} @@ induction on the count (4c)
+  </pre>
+  <p data-pid="9d9b54">Here the weights λᵢ are at least 0 and add to 1, and y is the weighted average of the other points with weights λᵢ/(1 − λ₁). Average technique: <b>if f bends up on an interval, then for any points of it and any weights at least 0 adding to 1, f of the weighted average is at most the weighted average of the values of f; for a function that bends down the order turns about.</b> With equal weights: the value at the mean is at most the mean of the values.</p>
+<div class="eqline c6" data-tex="f\big(\tfrac{x_1 + \cdots + x_n}{n}\big) \le \tfrac{f(x_1) + \cdots + f(x_n)}{n}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·math.3.1</span><span class="ph understand">understand</span>For a function that bends up, how does its value at a weighted average compare with the weighted average of its values, and how does the chord show it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15math4">
+  <h2 class="sthead"><span class="stno">15math4</span>The Average Height, Trapped</h2>
+  <p data-pid="847ba5">Sarah reads the water level in a tank draining through a hole at its foot. Over the hour it falls from 4 metres to 1, along h(t) = 4 − 4t + t², with t in hours: fast at first, then slower. Its slope of the slope is 2, so the curve bends up (14g1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tank’s average level">
+h(\tfrac12) = 2.25 @@ the level at half time
+\textstyle\int_0^1 (4 - 4t + t^2)\,dt = 4 - 2 + \tfrac13 @@ add and scale (15e), 15d, 15h3
+\tfrac{h(0) + h(1)}{2} = 2.5 @@ the mean of the ends
+\htmlClass{new}{2.25 \le \tfrac73 \le 2.5} @@ the average height (15f3)
+  </pre>
+  <p data-pid="31bac8">Why it must be so: the chord from the start to the end lies above the curve, and the tangent line at the middle lies below it (14g1). A line’s average over an interval is its value at the middle, so the chord averages to the mean of the ends and the tangent averages to the value at the middle. Smaller-function-smaller-area (15e4) does the rest.</p>
+  <p data-pid="e0c76a">Trap technique: <b>if f bends up on [u, v] and has a slope at the middle m, its average height over [u, v] lies between f(m) and the mean of f(u) and f(v).</b> So for a curve that bends up, 15h’s strip sums tagged at the middles come out low and the sums of trapezoids come out high.</p>
+<div class="eqline c6" data-tex="f(m) \le \tfrac{1}{v - u}\textstyle\int_u^v f \le \tfrac{f(u) + f(v)}{2}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·math.4.1</span><span class="ph understand">understand</span>Between which two numbers does the average height of a curve that bends up lie, and which two lines trap it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15math5">
+  <h2 class="sthead"><span class="stno">15math5</span>Lists That Spread More</h2>
+  <p data-pid="f3472f">Jean, Claire and Mike share 12 hours of extra work. Their tiredness grows faster than their hours, roughly as the square. Split as 8, 2, 2 the squares add to 72; as 6, 4, 2 to 56; as 4, 4, 4 to 48. Each split has the same total and spreads less than the one before.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>split, largest first</th><th>first</th><th>first two</th><th>all three</th><th>squares</th></tr>
+    <tr><th>8, 2, 2</th><td>8</td><td>10</td><td>12</td><td>72</td></tr>
+    <tr><th>6, 4, 2</th><td>6</td><td>10</td><td>12</td><td>56</td></tr>
+    <tr><th>4, 4, 4</th><td>4</td><td>8</td><td>12</td><td>48</td></tr>
+  </table></div>
+  <p data-pid="500de7">From here on, with both lists sorted largest first, a list <i>spreads more</i> than another of the same length when their totals are equal and each of its running totals is at least the other’s. Spread technique: <b>if one list spreads more than another and f bends up, then the sum of f over the list that spreads more is at least the sum over the other.</b></p>
+  <p data-pid="e79937">One move shows why. Moving 2 hours from the 8 to a 2 gives 6 and 4, both inside [2, 8], with the same sum. The average technique (15math3), with weights read off where 6 and 4 sit between 2 and 8, puts f(6) + f(4) at most f(8) + f(2). Every list that a list spreads more than can be reached from it by such moves, each shifting some amount from a larger entry to a smaller without passing it; the proof of that step is longer than this page.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one move">
+6 = \tfrac23 \cdot 8 + \tfrac13 \cdot 2,\ \ 4 = \tfrac13 \cdot 8 + \tfrac23 \cdot 2 @@ weights from the places
+f(6) + f(4) \le f(8) + f(2) @@ average technique, added
+\htmlClass{new}{36 + 16 \le 64 + 4} @@ for the square
+  </pre>
+  <p data-pid="0d86ea">The same running-total check, on six numbers built from three, gives a comparison of each number and the mean against the averages of pairs: for f that bends up, f(x) + f(y) + f(z) + 3f of their mean is at least twice the sum of f at the three pair averages.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·math.5.1</span><span class="ph understand">understand</span>What does it mean for one list to spread more than another, and what does that say about the sums of a function that bends up over the two?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15math6">
+  <h2 class="sthead"><span class="stno">15math6</span>Symmetric Inequalities in Three Letters</h2>
+  <p data-pid="878608">Evita can build a wall from three square panels with sides a, b and c, or three oblong panels a by b, b by c and c by a. The squares always cover at least as much. Write the difference as a sum of squares and its sign can be read.</p>
+  <pre class="lines" data-k="ember" data-label="this page: squares against oblongs">
+a^2 + b^2 + c^2 - ab - bc - ca @@ the difference
+= \tfrac12\big[(a - b)^2 + (b - c)^2 + (c - a)^2\big] @@ expand to check (5i)
+\htmlClass{new}{\ge 0} @@ square-never-negative (8g7)
+  </pre>
+  <p data-pid="22191b">Name each sum by its exponents: a² + b² + c² is the list 2, 0, 0, and ab + bc + ca is 1, 1, 0. The list 2, 0, 0 spreads more than 1, 1, 0 (15math5), and the sum for the list that spreads more is the larger. The same holds for every pair of exponent lists, one spreading more, summed over every order of the letters at least 0; its proof moves exponents together a step at a time.</p>
+  <p data-pid="c8ddfb">For a fixed total a + b + c, the oblongs cover most when the sides are equal. Replace a and b by their mean: ab grows, since ((a + b)/2)² − ab is ((a − b)/2)², and c(a + b) is unchanged. Pushing two letters together, keeping their sum, settles many symmetric questions in a few steps.</p>
+  <p data-pid="980834">Some symmetric sums need sorting instead. Name the letters so that a ≥ b ≥ c ≥ 0 and group the terms so each group is a product of factors whose signs are known. Symmetric technique: <b>to prove a symmetric inequality, write the difference as a sum of squares, or compare exponent lists by running totals, or push two letters together keeping their sum, or sort the letters and group the terms into products of known sign.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: a sum that needs sorting, a ≥ b ≥ c ≥ 0">
+a(a - b)(a - c) + b(b - a)(b - c) @@ the first two terms
+= (a - b)\big[a(a - c) - b(b - c)\big] \ge 0 @@ a ≥ b and a − c ≥ b − c ≥ 0
+c(c - a)(c - b) \ge 0 @@ two factors at most 0
+\htmlClass{new}{\text{the three terms add to at least } 0} @@ 
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·math.6.1</span><span class="ph understand">understand</span>Name four ways of proving a symmetric inequality in three letters, and say what each one looks for.</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15math7">
+  <h2 class="sthead"><span class="stno">15math7</span>Swapping the Base and the Power</h2>
+  <p data-pid="0b4e89">A code lock can have 4 dials of 3 symbols each, or 3 dials of 4 symbols. The first gives 3⁴ = 81 codes, the second 4³ = 64. With 2 and 3 it goes the other way: 2³ = 8 against 3² = 9. Which wins for larger numbers?</p>
+  <pre class="lines" data-k="ember" data-label="this page: one more dial, n ≥ 3">
+\big(1 + \tfrac1n\big)^n = \textstyle\sum_k \binom{n}{k} n^{-k} @@ a sum raised to a power (4k)
+\binom{n}{k} n^{-k} \le \tfrac{1}{k!} \le \tfrac{1}{2^{k - 1}} @@ each factor at most 1, k ≥ 1
+\big(1 + \tfrac1n\big)^n \lt 1 + 2 = 3 \le n @@ endless-ratio-sum (15i3)
+\htmlClass{new}{(n + 1)^n \lt n^{n + 1}} @@ times nⁿ
+  </pre>
+  <p data-pid="fec216">Raise both sides to the power 1/(n(n + 1)): the n-th root of n falls from 3 on, so for whole numbers 3 ≤ x < y the root of x beats the root of y, and xʸ > yˣ. Swap technique: <b>for fractions x, y > 0, xʸ against yˣ is the x-th root of x against the y-th root of y, each raised to the power xy; for whole numbers from 3 up, the smaller base with the larger power wins.</b> So among whole numbers only 2 and 4 come out equal: with 2 as the smaller, the 4th root of 4 is the square root of 2, the cube root of 3 is larger, and every root from 5 on is smaller.</p>
+  <p data-pid="024186">Equal pairs of fractions come in a family. Put y = tx with t > 1 and solve.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pairs that come out equal">
+x^{tx} = (tx)^x \iff x^t = tx @@ take x-th roots (8f)
+x^{t - 1} = t,\ \ t = 1 + \tfrac1n @@ choose t
+\htmlClass{new}{x = (1 + \tfrac1n)^n,\ \ y = (1 + \tfrac1n)^{n + 1}} @@ n = 1: 2 and 4
+n = 2:\ \ x = \tfrac94,\ \ y = \tfrac{27}{8} @@ the next pair
+  </pre>
+  <p data-pid="f61014">Powers to an exponent that is not a fraction, and the curve that shows every equal pair at once with its turning point at the number that (1 + 1/n)ⁿ heads to, wait for rung 17’s logarithms.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·math.7.1</span><span class="ph understand">understand</span>How does comparing roots decide which of two powers with base and exponent swapped is larger, and what family gives the pairs that come out equal?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15math8">
+  <h2 class="sthead"><span class="stno">15math8</span>Moves to Watch Out For</h2>
+  <p data-pid="7d838d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one list up, one down, for the most}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the sum of products is largest with both lists sorted the same way (15math1)
+f(a) \ge g(a),\ \text{so } f \ge g \text{ after}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the slopes must compare too, at every input after the start (15math2)
+\text{bends up, so } f(\text{mean}) \ge \text{mean of } f\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; below the chord: the value at the mean is at most the mean of the values (15math3)
+\text{equal totals, so equal sums of } f\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the list that spreads more gives the larger sum for f that bends up (15math5)
+\text{middle tags overestimate}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; for a curve that bends up, middle tags come out low and trapezoids high (15math4)
+\text{the larger base always wins}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; from three up the smaller base with the larger power wins (15math7)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·math.8.1</span><span class="ph understand">understand</span>Which move above forgets which way a function bends below its chords, and which footing puts the value at an average in its place?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">15·math.9.1</span><span class="tagq">do</span>Prove by the race technique that the square root of one plus a non-negative input is at most one plus half the input, and say where each of the two facts it needs comes from.</div>
+  <div class="chq"><span class="chid">15·math.9.2</span><span class="tagq">make</span>Make two lists with the same total, neither spreading more than the other, and a function that bends up for which each list gives the larger sum in turn as you change the function.</div>
+  <div class="chq"><span class="chid">15·math.9.3</span><span class="tagq">converse</span>The spread technique says that spreading more gives a larger sum for every function that bends up. Decide whether a list that gives a larger sum for every function that bends up must spread more, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">15·math.9.4</span><span class="tagq">edge</span>Say what the trap technique gives when the function is a straight line, and what the average technique gives when every point is the same.</div>
+  <div class="chq"><span class="chid">15·math.9.5</span><span class="tagq">open</span>Some symmetric inequalities hold for all non-negative letters yet cannot be written as a sum of squares of polynomials. Say what you would try first on such an inequality, and why a sum of squares is the first thing tried.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r15econ9.html">← 15·econ9 · how well did the fund really do?</a><a href="r15meas.html">15·meas · how does a pressure difference tell you the flow? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="5f9a3a">The sorting technique is the <b>rearrangement inequality</b>, and the comparison of averages is <b>Chebyshev’s sum inequality</b>. The race technique is the <b>racetrack principle</b>. The average technique is <b>Jensen’s inequality</b>, and the trap technique is the <b>Hermite-Hadamard inequality</b>. Spreading more is <b>majorization</b>, the spread technique is <b>Karamata’s inequality</b>, a function of a list that respects it is <b>Schur-convex</b>, and the six-number comparison is <b>Popoviciu’s inequality</b>. Comparing exponent lists is <b>Muirhead’s inequality</b>, the sum that needs sorting is <b>Schur’s inequality</b>, writing the difference as squares is the <b>sum of squares</b> (SOS) method, and pushing two letters together is <b>smoothing</b> or mixing variables. Equal swapped powers are the <b>equation xʸ = yˣ</b>, and the number (1 + 1/n)ⁿ heads to is <b>e</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5322c0">Pafnuty Chebyshev published his sum inequality in 1882. Charles Hermite stated the trap in 1883 and Jacques Hadamard found it again in 1893. Robert Muirhead compared exponent lists in 1902. Johan Jensen published his inequality in 1906. Issai Schur studied functions that respect spreading in 1923. G. H. Hardy, J. E. Littlewood and George Pólya set out majorization in 1929 and the rearrangement inequality in their book <i>Inequalities</i> in 1934. Jovan Karamata proved his inequality in 1932, and Tiberiu Popoviciu his in 1965. Daniel Bernoulli wrote to Christian Goldbach about xʸ = yˣ in 1728, and Leonhard Euler found its family of solutions.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

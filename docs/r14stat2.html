@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·stat2 · How Should You Spend a Limited Number of Tests?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14phys5.html">← 14·phys5 how much work can a small temperature difference give?</a><a href="r14concl.html">next: 14·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag stat">14·stat2 · statistics</span></div>
+  <h1>How Should You Spend a Limited Number of Tests?</h1>
+  <p data-pid="fab5eb">How should you spend a limited number of tests? A blood bank must screen every donation for a rare infection, and each test costs money. An inspector can open one lorry a day. A county can afford to visit a hundred farms out of a thousand. In each case the number of tests is fixed or costly, and how they are spread decides how much they find. This page mixes samples into pools and finds the best pool size with 14h’s equal parts, finds how often to check each place when the checks must be drawn at random, shrinks the spread of a sample that is a real share of the whole, and splits a fixed sample among groups by size and spread, the last two with 8stat’s dot-bound.</p>
+  <p class="gesture" data-pid="e28c57">Write the expected number of tests, or the spread of the answer, as a function of the choice. Where it has one part that falls and one that rises, 14h’s equal parts finds the best. Where many shares must add to a whole, 8stat’s dot-bound finds the best split in one line, and the split it gives is always the square root of something.</p>
+</header>
+
+<section class="class step" data-step="14stat21">
+  <h2 class="sthead"><span class="stno">14stat21</span>Pool the Samples, Retest the Positive Pools</h2>
+  <p data-pid="69d2cc">A blood bank screens donations for an infection carried by about one donation in a hundred. Testing each donation alone takes one test each. Instead, put a drop from each of k donations into one tube and test the mix. If the mix is clear, all k are clear after one test. If not, test each of the k alone: k + 1 tests for that pool.</p>
+  <p data-pid="53c5ce">Per donation, a pool costs one test shared k ways, plus one more test whenever the pool is positive. The donations are separate, so the chance that all k are clear is the chance of one clear donation multiplied k times, as 7bio22’s separate places multiplied.</p>
+  <pre class="lines" data-k="ember" data-label="this page: tests per donation, pools of k">
+T(k) = \tfrac1k + 1 - (1 - p)^k @@ the price of the gamble (5stat3)
+1 - (1 - p)^k \approx kp @@ k chances added, when kp is small
+T(k) \approx \tfrac1k + pk @@ one part falls, one rises
+\htmlClass{new}{k = \tfrac{1}{\sqrt p},\ \ T \approx 2\sqrt p} @@ equal parts (14h2)
+  </pre>
+  <p data-pid="d857b1">With p one in a hundred, the rule says pools of 10, and about a fifth of a test per donation. The exact sums agree:</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>pool size</th><th>tests per donation</th></tr>
+    <tr><th>1 (no pools)</th><td>1</td></tr>
+    <tr><th>5</th><td>0.249</td></tr>
+    <tr><th>10</th><td>0.196</td></tr>
+    <tr><th>11</th><td>0.196</td></tr>
+    <tr><th>20</th><td>0.232</td></tr>
+  </table></div>
+  <p data-pid="9f6588">Pooling technique: <b>to screen for something carried with a small chance p, test pools of about one over the square root of p and retest each member of every positive pool; the tests per person fall to about twice the square root of p.</b> Bigger pools save shared tests but turn positive more often, and then every member is tested again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·stat2.1.1</span><span class="ph understand">understand</span>How does pooling cut the number of tests for something rare, and what pool size makes the expected tests per person least?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14stat22">
+  <h2 class="sthead"><span class="stno">14stat22</span>Checks in Proportion to the Square Root</h2>
+  <p data-pid="ae3262">Four farms each send a lorry across a bridge every day, and one farm’s lorries carry a beetle pest. Nobody knows which farm. From past records the chances are 0.81, 0.09, 0.09 and 0.01. An inspector opens one lorry a day, and so that nobody can guess which, she draws it fresh each morning by a fixed rule: farm i with chance q<sub>i</sub>.</p>
+  <p data-pid="db7573">If the pest is on farm i, she opens one of its lorries on each day with chance q<sub>i</sub>, so her expected wait is 1 over q<sub>i</sub> days (6stat21). Over the four farms, the expected wait is each wait times its chance, added (5stat3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: three rules for the four farms">
+W = \tfrac{p_1}{q_1} + \tfrac{p_2}{q_2} + \tfrac{p_3}{q_3} + \tfrac{p_4}{q_4} @@ expected days
+q_i = \tfrac14:\ W = 4 @@ every farm alike
+q_i = p_i:\ W = 1 + 1 + 1 + 1 = 4 @@ in proportion to the chance
+q_i \propto \sqrt{p_i}:\ \tfrac{0.9}{1.6},\ \tfrac{0.3}{1.6},\ \tfrac{0.3}{1.6},\ \tfrac{0.1}{1.6} @@ the roots, scaled to add to 1
+\htmlClass{new}{W = 1.44 + 0.96 + 0.16 = 2.56} @@ a third fewer days
+  </pre>
+  <p data-pid="76bc14">With two farms, W = a/q + b/(1 − q), and its slope −a/q² + b/(1 − q)² is zero where (1 − q)/q is the square root of b/a. For any number of farms, 8stat’s dot-bound does it at once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the dot-bound, with u = √(p/q), v = √q">
+\big(\textstyle\sum \sqrt{p_i}\big)^2 = \big(\textstyle\sum u_i v_i\big)^2 @@ each u times v is √p
+\le \textstyle\sum \tfrac{p_i}{q_i} \cdot \textstyle\sum q_i @@ dot-bound for lists (8stat4)
+= W \cdot 1 @@ the chances add to 1
+\htmlClass{new}{\text{equal when } q_i \propto \sqrt{p_i}} @@ when u is a multiple of v
+  </pre>
+  <p data-pid="066c93">Square-root technique: <b>when each check is drawn fresh by a fixed rule, the expected number of checks to find a single hidden target is least when each place is checked with a chance in proportion to the square root of its prior chance; that least is the square of the sum of the square roots.</b> Checking in proportion to the prior chance does no better than checking every place alike, and checking only the likeliest place may never find the target at all.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·stat2.2.1</span><span class="ph understand">understand</span>When checks are drawn at random by a fixed rule, how should the chance of checking each place depend on its prior chance, and why does checking in proportion to the prior chance waste checks?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14stat23">
+  <h2 class="sthead"><span class="stno">14stat23</span>When the Sample Is a Real Share of the Whole</h2>
+  <p data-pid="dc3e3d">10stat1’s baker asked two of six households, a fair pick of two different households, and listed all 15 samples: the spread squared of the sample’s mean came to 58/15. Now let the baker put each household back before the second pick, so the same household can be asked twice. There are 36 ordered picks, all equally likely.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the six households, both ways">
+\text{misses from } 6:\ -4, -3, -2, 2, 3, 4 @@ the six households
+\sigma^2 = \tfrac{58}{6} @@ 8stat’s variance of the six
+\text{put back: } \tfrac{174}{36} = \tfrac{58}{12} = \tfrac{\sigma^2}{2} @@ all 36 ordered picks
+\text{not put back: } \tfrac{58}{15} = \tfrac{\sigma^2}{2} \times \tfrac45 @@ 10stat1’s 15 samples
+\htmlClass{new}{\tfrac45 = \tfrac{6 - 2}{6 - 1}} @@ the whole less the sample, over the whole less one
+  </pre>
+  <p data-pid="6657a0">A pick that cannot repeat a household has seen a third of the town after two picks, and what is left to learn is less. Finite-share technique: <b>the spread squared of the mean of n picks put back from a whole of N is σ² over n; drawn without putting back, it is that times (N − n) over (N − 1).</b> The six households check one case; rung 30 proves the rule for every N and n (30q).</p>
+<div class="eqline c6" data-tex="\tfrac{\sigma^2}{n} \cdot \tfrac{N - n}{N - 1}"></div>
+  <p data-pid="196a12">For a poll of a thousand from a million the factor is 0.999, and nobody need use it. When the sample is a real share of the whole it matters, and when the sample is the whole it is 0: ask every household and the mean has no spread at all.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·stat2.3.1</span><span class="ph understand">understand</span>What factor shrinks the spread of a sample’s mean when the sample is drawn without putting back, and when does it matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14stat24">
+  <h2 class="sthead"><span class="stno">14stat24</span>More Picks Where the Spread Is Wide</h2>
+  <p data-pid="139821">A county wants the total number of sheep on its 1,000 farms and can visit 100. There are 100 large farms, whose flocks spread about 400 sheep from their mean, and 900 small farms, whose flocks spread about 30. It sorts first and picks from each group (10stat2), and adds each group’s mean times its number of farms (10stat3).</p>
+  <p data-pid="5cabce">The spread squared of a group’s part is its number of farms squared times its spread squared, over its picks, by footing 3’s rule with picks put back. The spreads squared of two separate parts add; rung 30 proves it (30g).</p>
+  <pre class="lines" data-k="ember" data-label="this page: two ways to split 100 visits">
+S^2 = \tfrac{N_1^2\sigma_1^2}{n_1} + \tfrac{N_2^2\sigma_2^2}{n_2} @@ the two parts
+\text{by size, } 10 \text{ and } 90:\ S \approx 12{,}970 @@ sheep, either way of the total
+N_1\sigma_1 = 40{,}000,\ N_2\sigma_2 = 27{,}000 @@ size times spread
+\text{split } 40 : 27,\ 60 \text{ and } 40:\ S \approx 6{,}700 @@ the spread nearly halves
+\htmlClass{new}{n_h \propto N_h\sigma_h} @@ more picks where the spread is wide
+  </pre>
+  <p data-pid="993df7">The sum has footing 2’s shape, A/n<sub>1</sub> + B/n<sub>2</sub> with the picks adding to a fixed n, and the same dot-bound finds the best split: picks in proportion to the square roots of A and B, which are N<sub>1</sub>σ<sub>1</sub> and N<sub>2</sub>σ<sub>2</sub>. Split technique: <b>to split a fixed sample among groups, give each group picks in proportion to its size times its spread; the spread of the estimated total is then the least any split can give.</b></p>
+  <p data-pid="7906a3">The best split visits 60 of the 100 large farms, a real share of that group, so footing 3’s factor shrinks the large farms’ part by about 40 over 99, and the small farms’ part a little. The spread falls further, to about 5,300 sheep. A surveyor who knows the groups’ spreads only roughly, from last year, still gains most of the benefit by splitting on last year’s figures.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·stat2.4.1</span><span class="ph understand">understand</span>How should a fixed sample be split among groups of different sizes and spreads, and why does the best split put more picks where the spread is wide?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14stat25">
+  <h2 class="sthead"><span class="stno">14stat25</span>Moves to Watch Out For</h2>
+  <p data-pid="aa2645">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the bigger the pool, the fewer tests}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; big pools turn positive often, and then every member is tested again (14stat21)
+\text{check each farm as often as its chance}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; that does no better than checking all alike; use the square roots (14stat22)
+\text{check only the likeliest farm}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a farm never checked is never caught, and the expected wait has no bound (14stat22)
+\text{spread squared } \sigma^2/n \text{ for any share}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; drawn without putting back, multiply by N − n over N − 1 (14stat23)
+\text{picks in proportion to size}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; right on average, but size times spread gives the least spread (14stat24)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·stat2.5.1</span><span class="ph understand">understand</span>Which move above checks each place as often as its prior chance, and what rule finds the target sooner?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·stat2.6.1</span><span class="tagq">do</span>For a rare condition, find the pool size the approximate rule gives, then work the exact tests per person for that size and its two neighbours, and say which is best.</div>
+  <div class="chq"><span class="chid">14·stat2.6.2</span><span class="tagq">make</span>Make up three places with prior chances for which the square-root rule needs far fewer expected checks than checking every place alike, and three for which the two rules need the same.</div>
+  <div class="chq"><span class="chid">14·stat2.6.3</span><span class="tagq">converse</span>The square-root rule gives the least expected checks. Decide whether every rule that gives that least must be the square-root rule, using when the dot-bound is an equality.</div>
+  <div class="chq"><span class="chid">14·stat2.6.4</span><span class="tagq">edge</span>Find how common a condition must be before pooling, at its best pool size, stops beating testing everyone alone, and say what the approximate rule wrongly promises there.</div>
+  <div class="chq"><span class="chid">14·stat2.6.5</span><span class="tagq">open</span>Pools can be retested in pools, in many stages, or each sample can go into two crossing pools. Which scheme is best for each chance of a positive is still being worked out for many settings. Say how you would compare a two-stage scheme with this page’s on equal terms.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14phys5.html">← 14·phys5 · how much work can a small temperature difference give?</a><a href="r14concl.html">14·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a0d022">Testing mixed samples is <b>group testing</b>, and the scheme of footing 1 is <b>Dorfman pooling</b>. Checks drawn with chances in proportion to the square roots of the prior chances are <b>square root biased sampling</b>. Picking with and without putting back is sampling <b>with replacement</b> and <b>without replacement</b>; the factor (N − n)/(N − 1) is the <b>finite population correction</b>. Sorting first and picking from each group is <b>stratified sampling</b>, and picks in proportion to size times spread are <b>Neyman allocation</b>, or <b>optimal allocation</b>. The dot-bound is the <b>Cauchy-Schwarz inequality</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0972a3">Robert Dorfman proposed pooled blood tests in 1943, to screen for syphilis. Alexander Chuprov found the best split of a sample among groups in 1923, and Jerzy Neyman found it again in 1934, in the paper that set out how to sample by groups. William H. Press showed in 2009 that checks drawn in proportion to the square root of the prior chance beat checks in proportion to the chance itself.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·phys2 · What Can Units Alone Tell You?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13nav2.html">← 13·nav2 what goes in and what comes out of a lake?</a><a href="r13phys3.html">next: 13·phys3 how long does it take to fall or roll? →</a></p>
+  <div class="tags"><span class="tag phys">13·phys2 · physics</span></div>
+  <h1>What Can Units Alone Tell You?</h1>
+  <p data-pid="3c0936">What can units alone tell you? 13n2’s unit check says that both sides of a correct line carry the same units. Run it the other way: list what a quantity can depend on, and ask which combination of those has the quantity’s units. Often only one does. Then the law is that combination times a pure number, found without solving anything. This page finds a swing’s beat, the years of the planets, the time to boil an egg, the size of an exploding star’s shell, the smallest swirl in a stirred cup, why a tiny swimmer cannot row, the pull between two close mirrors and the warmth of a black hole, and ends with a unit that anyone, anywhere, could find for themselves.</p>
+  <p class="gesture" data-pid="210632">Write the quantity as a pure number times each cause raised to an unknown power. Count the kilograms, metres and seconds on both sides; each kind of unit gives one equation for the powers (5g8). Solve them, and the law is fixed up to the pure number. Units never give the pure number, and never warn you of a cause left off the list.</p>
+</header>
+
+<section class="class step" data-step="13phys21">
+  <h2 class="sthead"><span class="stno">13phys21</span>Units Choose the Formula</h2>
+  <p data-pid="397011">Evita hangs a stone on a string 1 m long and lets it swing in small arcs. It beats about once every 2 seconds. How long would a 4 m swing take? The time can depend on the string’s length L in metres, the earth’s pull g in metres per second per second (13phys1), and the stone’s mass m in kilograms.</p>
+  <p data-pid="4df01c">From here on, a <i>pure number</i> is a number with no unit. Write the time as a pure number C times L, g and m, each to an unknown power, and match the units on the two sides (13n2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a swing’s beat">
+T = C\,L^{a}\,g^{b}\,m^{e} @@ C a pure number
+\text{kg: } 0 = e @@ nothing else carries kg
+\text{s: } 1 = -2b, \ \ b = -\tfrac12 @@ g carries per second squared
+\text{m: } 0 = a + b, \ \ a = \tfrac12 @@ 
+\htmlClass{new}{T = C\,\sqrt{L/g}} @@ the only way
+  </pre>
+  <p data-pid="026937">Four times the length gives √4, twice the time: 4 seconds. The mass drops out, because no other cause carries kilograms to cancel them. Unit-matching technique: <b>if a quantity depends only on a listed set of causes, write it as a pure number times each cause to an unknown power, and match the kilograms, metres and seconds on both sides; when the equations have one answer, the law is fixed up to the pure number.</b> The pure number here comes from the arcs of rung 21; units cannot see it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·phys2.1.1</span><span class="ph understand">understand</span>How does matching units fix the law for a quantity, and what can the matching never tell you?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13phys22">
+  <h2 class="sthead"><span class="stno">13phys22</span>Stretch the Path, Stretch the Clock</h2>
+  <p data-pid="fc95e7">Earth goes round the Sun in a year. Mars goes round 1.52 times as far out. How long is its year? The Sun’s pull on a body weakens as the square of the distance. Suppose a body’s path round the Sun is possible, and draw it again with every distance stretched by a factor λ. Can the stretched path be followed, if every time is stretched by some factor τ?</p>
+  <p data-pid="052d35">From here on, two motions are <i>stretched copies</i> when every distance of one is λ times the other’s at the matching instant, and every time τ times. An acceleration is a second slope, distance over time squared (13n1), so the stretched copy’s accelerations are λ over τ squared times the first’s. The pull at the stretched places is one over λ squared times as strong. They must agree.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pull as one over distance squared">
+\tfrac{\lambda}{\tau^2} = \tfrac{1}{\lambda^2} @@ acceleration matches the pull
+\tau^2 = \lambda^3, \ \ \tau = \lambda^{3/2} @@ every fraction (13h3)
+\htmlClass{new}{1.52^{3/2} \approx 1.87 \ \text{years}} @@ the year of Mars
+  </pre>
+  <p data-pid="502fb4">The square of the year grows as the cube of the distance, for every planet at once. The same matching works for any pull that grows as a power of the distance. If the pull grows in proportion to the distance, as a stretched spring’s does, τ is 1: big and small swings take the same time. If the pull is the same everywhere, as near the ground, τ is the square root of λ: 9phys7’s fall time grows as the square root of the height.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pull as distance to the power k">
+\tfrac{\lambda}{\tau^2} = \lambda^{k} @@ 
+\htmlClass{new}{\tau = \lambda^{(1 - k)/2}} @@ times from sizes alone
+  </pre>
+  <p data-pid="f852a4">Stretched-copy technique: <b>when the pull grows as the distance to a power k, stretching every distance of a possible motion by λ gives another possible motion, with every time stretched by λ to the power one minus k, halved.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·phys2.2.1</span><span class="ph understand">understand</span>How does stretching every distance of a motion fix how its times must stretch, and what does this say about orbits round a pull that weakens as the square of the distance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13phys23">
+  <h2 class="sthead"><span class="stno">13phys23</span>How Long to Cook It</h2>
+  <p data-pid="55ab21">Joy hard-boils a hen’s egg about 4.5 cm wide in 10 minutes. An ostrich egg is about 15 cm wide. How long should it boil? Heat creeps into the egg from its shell. The time to set the middle can depend on the egg’s size L in metres and on how fast heat spreads through egg, a figure κ in square metres per second.</p>
+  <p data-pid="b022ca">From here on, a material’s <i>heat-spread figure</i> κ is the one that sets how fast warmth creeps through it: about 1.4 × 10⁻⁷ m²/s for water and egg. Only κ carries seconds, so the time is L squared over κ, times a pure number. Read backwards, heat soaks a depth that grows as the square root of κ times the time (8f3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a time from L and κ alone">
+t = C\,\tfrac{L^2}{\kappa} @@ m² over m²/s is seconds
+\big(\tfrac{15}{4.5}\big)^2 \approx 11.1 @@ the ratio of the times
+\htmlClass{new}{10 \times 11.1 \approx 110 \ \text{minutes}} @@ for the ostrich egg
+  </pre>
+  <p data-pid="c7895c">Soak-time technique: <b>heat soaks into a body a depth that grows as the square root of its heat-spread figure times the time, so the time to warm its middle grows as the square of its size over that figure; for bodies of one shape, as their weight to the power two thirds.</b> Twice the weight of the same shape takes 2 to the two thirds, about 1.6 times as long, not twice. The pure number depends on the shape and on how done the middle must be.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·phys2.3.1</span><span class="ph understand">understand</span>Why does the time to warm the middle of a body grow as the square of its size, and what does that make the time grow as by weight?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13phys24">
+  <h2 class="sthead"><span class="stno">13phys24</span>The Shell of an Exploding Star</h2>
+  <p data-pid="abbfae">When a heavy star explodes it throws out about 10⁴⁴ joules. After a few hundred years the shell has swept up more of the thin gas between the stars than the star threw off, and from then its radius can depend only on the energy E, the gas’s density ρ, and the time t since the blast.</p>
+  <pre class="lines" data-k="ember" data-label="this page: matching the units for R">
+R = C\,E^{a}\,\rho^{b}\,t^{c} @@ E in kg m²/s², ρ in kg/m³
+\text{kg: } a + b = 0 @@ 
+\text{m: } 2a - 3b = 1, \ \ a = \tfrac15 @@ put b = −a
+\text{s: } -2a + c = 0, \ \ c = \tfrac25 @@ 
+\htmlClass{new}{R = C\,\big(E t^2/\rho\big)^{1/5}} @@ roots of every order (8f4)
+  </pre>
+  <p data-pid="765a82">Take the gas as one hydrogen atom in each cubic centimetre, 1.7 × 10⁻²¹ kg/m³, and the time as a thousand years, 3.2 × 10¹⁰ s. Write the numbers in powers of ten (8phys2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a thousand years on">
+\tfrac{10^{44} \times 10^{21}}{1.7 \times 10^{-21}} \approx 6 \times 10^{85} @@ m⁵
+R \approx 1.43 \times 10^{17}\ \text{m} @@ 1.43⁵ ≈ 6
+R'(t) = \tfrac25\,\tfrac{R}{t} \approx 1800 \ \text{km/s} @@ the shell’s speed (13h)
+  </pre>
+  <p data-pid="6af077">The radius is about 15 light years. From here on, such a growth is <i>shape-keeping</i>: at every age the shell looks the same, only bigger. Shape-keeping technique: <b>when a spreading front depends only on an energy, a density and the time, its radius is a pure number times the energy times the time squared over the density, to the power one fifth; it grows as the time to the two fifths, and slows as it grows.</b> Run backwards, a shell’s size and age give the energy. Reading the power off a graph of many timed sizes needs rung 17’s logarithms.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·phys2.4.1</span><span class="ph understand">understand</span>How do the energy, the density and the time alone fix how a blast front’s radius grows, and why does its speed fall?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13phys25">
+  <h2 class="sthead"><span class="stno">13phys25</span>The Smallest Swirl in a Stirred Cup</h2>
+  <p data-pid="e708c7">Jean stirs a cup of water hard. Big swirls break into smaller ones, which break into smaller still, until the water’s stickiness stops them and the motion turns to warmth. How small is the smallest swirl? Once the stirring is steady, it can depend only on two figures.</p>
+  <p data-pid="dc6723">From here on, the <i>stirring rate</i> ε is the energy stirred into each kilogram each second, in watts per kilogram, m²/s³; and the <i>stickiness figure</i> ν is how fast the liquid smears out a difference of speed, in m²/s: about 10⁻⁶ for water. Jean stirs in about 0.01 W/kg.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the smallest swirl">
+\eta = C\,\nu^{a}\,\varepsilon^{b} @@ 
+\text{m: } 2a + 2b = 1, \ \ \text{s: } -a - 3b = 0 @@ 
+b = -\tfrac14, \ \ a = \tfrac34 @@ 
+\htmlClass{new}{\eta = C\,(\nu^3/\varepsilon)^{1/4}} @@ 
+(10^{-18}/10^{-2})^{1/4} = 10^{-4}\ \text{m} @@ a tenth of a millimetre
+  </pre>
+  <p data-pid="e1832f">Stir sixteen times harder and the smallest swirl halves, since the fourth root of 16 is 2. Between the biggest and smallest, a swirl of size ℓ cannot feel the stickiness at all, and its speed can depend only on ε and ℓ: the cube root of ε times ℓ. Swirl technique: <b>in steady stirred flow the smallest swirls have size the fourth root of the stickiness figure cubed over the stirring rate, and a swirl of size ℓ well above that has speed the cube root of the stirring rate times ℓ.</b> How the energy is shared over all sizes at once, the five-thirds law, needs rung 32’s sums of turnings.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·phys2.5.1</span><span class="ph understand">understand</span>From which two figures alone does the size of the smallest swirl in stirred liquid follow, and how does it change when the stirring is made harder?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13phys26">
+  <h2 class="sthead"><span class="stno">13phys26</span>A Swimmer That Cannot Coast</h2>
+  <p data-pid="c88056">Mike builds a toy with two flaps on a hinge, 5 cm long, that opens slowly and snaps shut. In a tank of water each snap pushes it forward and it coasts. In a jar of honey it rocks back and forth and gets nowhere, however hard it snaps.</p>
+  <p data-pid="37efb7">From here on, a body’s <i>coasting number</i> is its speed times its size over the liquid’s stickiness figure: a pure number, since m/s times m over m²/s has no unit. Large, the body coasts on what it has; small, the liquid stops it the instant it stops pushing. Honey’s stickiness figure is about 0.007 m²/s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the toy at 5 mm/s">
+\tfrac{0.005 \times 0.05}{10^{-6}} = 250 @@ in water: it coasts
+\htmlClass{new}{\tfrac{0.005 \times 0.05}{0.007} \approx 0.04} @@ in honey: it cannot
+  </pre>
+  <p data-pid="0a64d3">At a small coasting number the liquid’s push depends only on how the body is moving now, not on how it moved a moment ago. Run a stroke backwards and the body runs back over the same path. Speed does not matter, only the order of shapes: opening slowly undoes snapping fast exactly.</p>
+  <p data-pid="24457d">Reversed-stroke technique: <b>at a small coasting number a swimmer’s progress depends only on the order of shapes it passes through, not on how fast; a stroke that passes back through the same shapes in reverse undoes itself, so a swimmer must use a stroke that is not its own reverse, such as a turning corkscrew or a travelling wave.</b> A living cell a thousandth of a millimetre long, in water, has a coasting number far below 1.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·phys2.6.1</span><span class="ph understand">understand</span>Why can a swimmer with a small coasting number not move by a stroke that is its own reverse, however fast one half of it is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13phys27">
+  <h2 class="sthead"><span class="stno">13phys27</span>Two Mirrors in Empty Space</h2>
+  <p data-pid="27ba09">Two flat, polished metal plates, parallel and a gap d apart in empty space, with no charge on them, are pushed together. The push comes from light waves that cannot fit between them. If the plates are perfect mirrors, the push on each square metre can depend only on the gap, on 13n4’s constant h, which sets the energy of light’s lumps, and on the speed of light c.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a pressure from h, c and d">
+P = C\,h^{a}\,c^{b}\,d^{e} @@ P in kg/(m s²), h in kg m²/s
+\text{kg: } a = 1, \ \ \text{s: } -a - b = -2 @@ so b = 1
+\text{m: } 2a + b + e = -1 @@ so e = −4
+\htmlClass{new}{P = C\,\tfrac{h\,c}{d^4}} @@ 
+  </pre>
+  <p data-pid="4cc0b0">Halve the gap and the push grows sixteen times. Measured, it is about 1.3 thousandths of a pascal at a gap of a thousandth of a millimetre. At a gap a hundred times smaller it is 100⁴, a hundred million times larger: about the push of the air.</p>
+  <p data-pid="78d0ed">From here on, this push is the <i>mirror pull</i>. Mirror-pull technique: <b>two perfect mirrors a gap d apart in empty space are pushed together with a pressure that is a pure number times h c over d to the fourth.</b> The pure number comes from counting the light waves the plates allow, a sum that waits for rung 38.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·phys2.7.1</span><span class="ph understand">understand</span>Why must the push between two perfect mirrors grow as the inverse fourth power of the gap, and what part of the answer do units leave unknown?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13phys28">
+  <h2 class="sthead"><span class="stno">13phys28</span>How Warm Is a Black Hole?</h2>
+  <p data-pid="b98e3b">A black hole of mass M has a size set by G, the constant of the earth’s and Sun’s pull, by M and by c alone: the only length they make is G M over c squared. It gives off a faint glow whose light waves are about as long as the hole is wide. A light lump of wavelength λ carries h c over λ (8phys5), and a temperature T stands for an energy k T (13n5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a temperature by estimate">
+\text{size} \approx \tfrac{G M}{c^2} @@ m³/(kg s²) · kg/(m²/s²) = m
+k T \approx \tfrac{h c}{\text{size}} = \tfrac{h c^3}{G M} @@ one lump’s worth
+\htmlClass{new}{T \approx \tfrac{h c^3}{G M k}} @@ heavier is colder
+  </pre>
+  <p data-pid="0ef59e">For a hole of the Sun’s mass the estimate gives about 10⁻⁵ K; the full working gives 6 × 10⁻⁸ K. The pure number is about one in 160: units fix how T scales, not how big the pure number is. From here on, the hole’s <i>glow</i> is this faint light. By 13mech23, glow per square metre grows as T to the fourth, and the hole’s area as M squared, so its power falls as one over M squared, and its energy, M c squared, lasts a time that grows as M cubed. Twice the mass, eight times the life.</p>
+  <p data-pid="b3a098">Black-hole-glow technique: <b>a black hole’s size is G M over c squared, its temperature about h c cubed over G M k, falling as one over its mass, and the time it takes to glow away grows as the cube of its mass.</b> Its hidden-information count grows as its area, as M squared; what that count is waits for 17crypt.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·phys2.8.1</span><span class="ph understand">understand</span>How do a black hole’s size and the energy of a light lump give an estimate of its temperature, and how do its temperature and lifetime change with its mass?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13phys29">
+  <h2 class="sthead"><span class="stno">13phys29</span>A Unit Anyone Can Find</h2>
+  <p data-pid="9f27fb">A small gold-coated aluminium plate rides on a spacecraft now leaving the Sun’s neighbourhood, drawn for anyone who might find it. They will share no metre and no second with us. So the plate is drawn in a unit they can make themselves: a hydrogen atom’s electron, flipping over, gives off radio waves about 21 cm long, 1 420 405 752 of them each second. The plate draws two hydrogen atoms and the flip, marked 1.</p>
+  <p data-pid="a33362">From here on, a <i>found unit</i> is one fixed by something every reader can make, as 13n4’s units are fixed by constants. The plate’s length unit is 21 cm and its time unit the time of one wave. Beside the drawing of a woman it writes 8, in twos (4i14): 8 times 21 cm.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reading the plate">
+1000_{\text{twos}} = 8 @@ in twos (4i14)
+8 \times 21 \ \text{cm} = 168 \ \text{cm} @@ her height
+\tfrac{1}{1\,420\,405\,752} \ \text{s} \approx 0.7 \ \text{ns} @@ one tick
+\htmlClass{new}{0.089 \ \text{s} \approx 1.26 \times 10^{8} \ \text{ticks}} @@ a pulsar’s beat
+  </pre>
+  <p data-pid="739801">Fourteen lines run out from the Sun, each to a pulsar, a spinning star that beats like a clock, each marked with its beat in ticks, written in twos. A pulsar’s beat lengthens at a steady slope (13a). One that lengthens 1.25 × 10⁻¹³ s every second has lengthened 4 thousandths of a second after a thousand years. A reader who measures the beats now, takes the plate’s beats from them and divides by each slope gets how long ago the plate was made; the pulsars’ directions and distances give where.</p>
+  <p data-pid="52349a">Found-unit technique: <b>a unit fixed by something every reader can make can be sent without a shared ruler; numbers written as counts of it carry sizes and times, and clocks whose rate changes at a known slope carry how long ago, as the change in rate over the slope.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·phys2.9.1</span><span class="ph understand">understand</span>How can a size and a time be sent to a reader who shares none of our units, and how can a clock that slows at a known slope tell how long ago a message was made?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13phys210">
+  <h2 class="sthead"><span class="stno">13phys210</span>Moves to Watch Out For</h2>
+  <p data-pid="d85e4d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+T \text{ depends on the bob’s mass}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; no other cause carries kilograms to cancel it (13phys21)
+\text{units give the pure number too}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; units fix the powers only; for a black hole the pure number is one in 160 (13phys28)
+\text{twice the size, twice the cooking}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the time grows as the square of the size (13phys23)
+\text{the shell keeps a steady speed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; R grows as t to the two fifths, so its slope falls (13phys24)
+\text{snap faster to swim in honey}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; at a small coasting number only the order of shapes counts (13phys26)
+\text{a heavier black hole is hotter}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; T falls as one over the mass (13phys28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·phys2.10.1</span><span class="ph understand">understand</span>Which move above expects units to give the pure number as well as the powers, and what do units actually fix?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·phys2.11.1</span><span class="tagq">do</span>Choose a quantity and the list of causes it depends on, match the units, and find how it must scale with each cause.</div>
+  <div class="chq"><span class="chid">13·phys2.11.2</span><span class="tagq">make</span>Make up a list of causes from which two different pure numbers can be formed, and show why units alone then cannot fix the law.</div>
+  <div class="chq"><span class="chid">13·phys2.11.3</span><span class="tagq">converse</span>Matching units gives a law once the list of causes is right. Decide whether a law that passes every unit check must come from the right list, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">13·phys2.11.4</span><span class="tagq">edge</span>Say what units alone give when two causes on the list carry exactly the same units.</div>
+  <div class="chq"><span class="chid">13·phys2.11.5</span><span class="tagq">open</span>Laws guessed from units have often had pure numbers near one, but not always. Say how you might judge, before measuring, whether the pure number in a new law will be near one or far from it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13nav2.html">← 13·nav2 · what goes in and what comes out of a lake?</a><a href="r13phys3.html">13·phys3 · how long does it take to fall or roll? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f1fa73">Matching units is <b>dimensional analysis</b>, and a law fixed this way is a <b>scaling law</b>. Stretched copies of a motion are <b>mechanical similarity</b>, usually stated through the degree of the potential energy as a <b>homogeneous function</b>; for planets it gives <b>Kepler’s third law</b>, and for small swings the <b>pendulum period</b> 2π√(L/g). The heat-spread figure is the <b>thermal diffusivity</b>; cooking charts built on it are <b>Heisler charts</b>, and L²/κ sets the <b>Fourier number</b>. The exploding star’s shell is the <b>Taylor, von Neumann and Sedov blast wave</b> in its <b>Sedov phase</b>, a <b>self-similar solution</b>. The stirring rate is the <b>energy dissipation rate</b>, the stickiness figure the <b>kinematic viscosity</b>, the smallest swirl the <b>Kolmogorov length</b> among the <b>Kolmogorov microscales</b>, and the five-thirds law the <b>Kolmogorov spectrum</b>. The coasting number is the <b>Reynolds number</b>, and the reversed-stroke result is <b>Purcell’s scallop result</b>, for <b>life at low Reynolds number</b>. The mirror pull is the <b>Casimir effect</b>. A black hole’s glow is <b>Hawking radiation</b>, its temperature the <b>Hawking temperature</b>, its hidden-information count the <b>Bekenstein and Hawking entropy</b>, and its glowing away <b>black hole evaporation</b>. The plate is the <b>Pioneer plaque</b>; the hydrogen flip is the <b>hydrogen line</b> or <b>21 cm line</b>, a <b>spin-flip transition</b>, and the slow lengthening of a pulsar’s beat is its <b>spin-down</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1b26c7">Johannes Kepler published his third law in 1619. Lord Rayleigh urged the matching of units on physicists in 1915, and Lev Landau and Evgeny Lifshitz made mechanical similarity a standard tool in their <i>Mechanics</i>. Geoffrey Taylor, John von Neumann and Leonid Sedov each worked out the shape-keeping blast front in the 1940s. Andrey Kolmogorov gave the smallest swirl and the five-thirds law in 1941. Edward Purcell gave the scallop argument in his 1976 talk “Life at Low Reynolds Number”, printed in 1977. Hendrik Casimir predicted the mirror pull in 1948, and Steve Lamoreaux measured it well in 1997. Jacob Bekenstein argued that a black hole has an entropy proportional to its area in 1972, and Stephen Hawking found its temperature in 1974. Frank Drake and Carl Sagan designed the plaque, drawn by Linda Salzman Sagan; it flew on Pioneer 10 in 1972 and Pioneer 11 in 1973. Hendrik van de Hulst predicted the hydrogen line in 1944, and Harold Ewen and Edward Purcell detected it in 1951.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12·mech2 · How Strong Must a Bolt or Pin Be?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r12math.html">← 12·math can a moving knife always find a fair cut?</a><a href="r12mech3.html">next: 12·mech3 why does a car tip, grip or slide? →</a></p>
+  <div class="tags"><span class="tag mech">12·mech2 · mechanical engineering</span></div>
+  <h1>How Strong Must a Bolt or Pin Be?</h1>
+  <p data-pid="538303">How strong must a bolt or pin be? A pin holds a snow blower’s auger to its shaft, a row of bolts holds a bracket to a post, a single bolt holds a cap on an engine, and an anchor holds a post base down on a slab. Each is small next to what it holds, and each must hold for years under loads that come and go. This page sizes them with one ratio, force over the area that would give way, checked at every face and edge where it could give way. It then finds that a tightened bolt is a stretched spring sharing the load with the parts it clamps, that grip can carry a load before the bolts ever touch it, and that a lock that holds by shape beats one that holds by friction. Margins come from 12strc6, turning effects from 12phys3, and grip from 5mech35.</p>
+  <p class="gesture" data-pid="dcaead">Find every face that would be cut, crushed or torn, divide the force on it by its area, and compare with what the material takes, keeping 12strc6’s margin. Where several parts share a load, share it by how far each must move: bolts in a row by their distance from its centre, a bolt and its clamped parts by their stiffnesses. Count the work round a thread to size a screw.</p>
+</header>
+
+<section class="class step" data-step="12mech21">
+  <h2 class="sthead"><span class="stno">12mech21</span>Force Over the Area That Shears</h2>
+  <p data-pid="ce7b54">Mike’s snow blower drives its auger through a pin 6 mm across, pushed through a hole across the 25 mm shaft. If the auger jams on ice, the pin must break before the gearbox does. The pin would be cut at two faces, where it leaves the shaft on either side.</p>
+  <p data-pid="425290">From here on, on this page, the <i>shear</i> on a face is the force sliding one side of it past the other, over the face’s area, in N/mm², as 9strc22’s grip along a skin was. A part gives way in shear when the shear reaches its material’s <i>shear strength</i>. Mike’s pin metal has a shear strength of 300 N/mm².</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s shear pin">
+\tfrac{\pi \times 6^2}{4} \approx 28.3 \text{ mm}^2 @@ one face
+300 \times 28.3 \approx 8500 \text{ N} @@ one face gives way
+2 \times 8500 \times 0.0125 \approx 212 \text{ N m} @@ two faces, each 12.5 mm out
+\htmlClass{new}{\text{pin breaks at about } 212 \text{ N m}} @@ set below what the gearbox takes
+  </pre>
+  <p data-pid="c5f1cc">Shear technique: <b>a pin, key or rivet gives way when the force across a face, over that face’s area, reaches its shear strength; count every face the load would have to cut, and a part cut at two faces carries twice what it carries at one.</b> A key, a bar set in slots in a shaft and its hub, is cut along its length, so its area is its width times its length. A row of rivets shares a load among its rivets, each cut at one face or two. A shear pin is the one part sized to give way first, so the costly parts behind it never see the jam.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·mech2.1.1</span><span class="ph understand">understand</span>How is a pin or key sized against shear, and why does a part cut at two faces carry twice the load?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12mech22">
+  <h2 class="sthead"><span class="stno">12mech22</span>Crushing and Tearing at the Hole</h2>
+  <p data-pid="ce3c02">Claire bolts a steel strap 6 mm thick to a post with one bolt 12 mm across. The hole’s centre is 20 mm from the strap’s end, and the strap is pulled towards that end with 15 000 N. Three things could give way at the hole.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s strap, 15 000 N">
+\tfrac{15\,000}{113} \approx 133 \text{ N/mm}^2 @@ the bolt, one face of 113 mm²
+\tfrac{15\,000}{12 \times 6} \approx 208 \text{ N/mm}^2 @@ crushing behind the bolt
+2 \times (20 - 6) \times 6 = 168 \text{ mm}^2 @@ two lines out to the end
+\htmlClass{new}{\tfrac{15\,000}{168} \approx 89 \text{ N/mm}^2} @@ tearing out
+  </pre>
+  <p data-pid="f95b85">From here on, <i>crushing</i> is the strap’s metal behind the bolt squeezed out of shape, and its area is the bolt’s width times the strap’s thickness. <i>Tearing out</i> is the block of strap between the hole and the end sliding out along two lines, each from the hole’s edge to the end.</p>
+  <p data-pid="918615">Hole technique: <b>at a bolt hole check three ways to give way: the bolt in shear, the plate crushed behind it, over the bolt’s width times the plate’s thickness, and the plate torn out to its edge, over twice the clear distance to the edge times the thickness; each against its own strength with 12strc6’s margin, and the weakest decides.</b> A bigger bolt helps the first two; only moving the hole back from the edge helps the third.</p>
+<div class="eqline c6" data-tex="\text{weakest of: shear, crushing, tearing out}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·mech2.2.1</span><span class="ph understand">understand</span>What are the three ways a bolted plate can give way at one hole, and which change helps each?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12mech23">
+  <h2 class="sthead"><span class="stno">12mech23</span>A Load Off to One Side of a Bolt Row</h2>
+  <p data-pid="3c5629">Randy bolts a steel plate flat against the side of a post with four bolts in a level row, 150 mm and 50 mm either side of the row’s centre. A pulley hangs from the plate 300 mm to one side of that centre, pulling down with 4000 N. Each bolt is cut across the plate’s face.</p>
+  <p data-pid="b68114">The load pulls the plate down and also turns it about the row’s centre, with a turning effect of 4000 times 300. The plate is stiff, so as it turns each bolt is pushed sideways in proportion to its distance from the centre, as a lever moves; its force is in proportion too. And the bolts’ turning effects must add up to the load’s (12phys3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s row, distances in mm">
+4000 \div 4 = 1000 \text{ N} @@ even share, down
+4000 \times 300 = 1\,200\,000 \text{ N mm} @@ turning effect
+2 \times (150^2 + 50^2) = 50\,000 @@ sum of squared distances
+\tfrac{1\,200\,000 \times 150}{50\,000} = 3600 \text{ N} @@ outer bolts; 1200 N inner
+\htmlClass{new}{1000 + 3600 = 4600 \text{ N}} @@ outer bolt on the load’s side
+  </pre>
+  <p data-pid="5908f6">Bolt-row technique: <b>a row of bolts carrying a load off to one side gives each bolt an equal share of the load plus a share of its turning effect, in proportion to the bolt’s distance from the row’s centre, over the sum of the squared distances; the outer bolt on the load’s side carries the most.</b> Here it carries 4600 N, over four times its even share, and it alone sizes the bolts. For bolts not in a line, the two shares point different ways and add as forces at an angle, which needs rung 18’s pairs of numbers.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·mech2.3.1</span><span class="ph understand">understand</span>How does a load off to one side share itself among a row of bolts, and which bolt carries the most?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12mech24">
+  <h2 class="sthead"><span class="stno">12mech24</span>A Tight Bolt Shares the Pull</h2>
+  <p data-pid="1f4bf4">Evita tightens a 10 mm bolt holding a cap on a machine until it pulls with 25 000 N, squeezing cap and base together with the same 25 000 N. From here on, the <i>pull it was tightened to</i> is the bolt’s <i>preload</i>, and a part’s <i>stiffness</i> is the force per millimetre it takes to stretch or squeeze it. Her bolt has stiffness 500 000 N/mm; the cap and base, squeezed, 1 500 000 N/mm.</p>
+  <p data-pid="faf670">Now the machine pulls the cap away with 8000 N. The bolt stretches a little more and the parts unsqueeze by the same little amount, since both lie between the bolt’s head and its nut. The bolt gains its stiffness times that amount, the parts lose theirs, and gain plus loss is the 8000 N.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s cap, 8000 N pull">
+\tfrac{500\,000}{500\,000 + 1\,500\,000} = \tfrac14 @@ the bolt’s share
+25\,000 + \tfrac14 \times 8000 = 27\,000 \text{ N} @@ in the bolt
+25\,000 - \tfrac34 \times 8000 = 19\,000 \text{ N} @@ still clamping
+\htmlClass{new}{25\,000 \times \tfrac{2\,000\,000}{1\,500\,000} \approx 33\,300 \text{ N}} @@ pull that opens the joint
+  </pre>
+  <p data-pid="a67ed7">Preload technique: <b>a pull on a tightened joint is shared between the bolt and the clamped parts in proportion to their stiffnesses: the bolt gains its stiffness over the sum, the clamp loses the rest, and the joint opens only when the clamp has fallen to nothing.</b> A pull that comes and goes changes Evita’s bolt by only a quarter of itself, so the crack growth of 12eng6 is slowed. Once the joint opens, the bolt carries the whole pull.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·mech2.4.1</span><span class="ph understand">understand</span>How is a pull on a tightened joint shared between the bolt and the parts, and when does the joint open?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12mech25">
+  <h2 class="sthead"><span class="stno">12mech25</span>Tightening by Torque, or by Turns</h2>
+  <p data-pid="b14c77">Evita sets her preload with a torque wrench: a wrench that shows the turning effect it applies. Shop tables give the turning effect as a number near 0.2, times the bolt’s width, times the preload wanted.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s 10 mm bolt">
+0.2 \times 0.010 \times 25\,000 = 50 \text{ N m} @@ turning effect to set
+\tfrac{50}{0.25 \times 0.010} = 20\,000 \text{ N} @@ dry threads, number 0.25
+\htmlClass{new}{\tfrac{50}{0.15 \times 0.010} \approx 33\,300 \text{ N}} @@ oiled threads, number 0.15
+  </pre>
+  <p data-pid="5b85f7">Most of the turning effect goes into rubbing under the nut and in the threads, and only about a tenth stretches the bolt, so oil or rust moves the preload a long way. Builders of steel frames count turns instead. A nut moves along its bolt by one <i>pitch</i>, the gap between threads, each turn. Snugged up first, then turned a set share of a turn further, it moves a set distance, which the bolt’s stretch and the parts’ squeeze must take up between them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a frame bolt, pitch 2.5 mm, one third of a turn">
+2.5 \times \tfrac13 \approx 0.83 \text{ mm} @@ the nut’s travel past snug
+\tfrac{1}{250\,000} + \tfrac{1}{750\,000} = \tfrac{1}{187\,500} @@ stretch plus squeeze per newton
+\htmlClass{new}{0.83 \times 187\,500 \approx 156\,000 \text{ N}} @@ preload
+  </pre>
+  <p data-pid="b8f41d">Tightening technique: <b>torque sets preload only through rubbing that varies, so the same torque gives preloads far apart; turning the nut a set share of a turn past snug sets the travel, which the bolt’s stretch and the parts’ squeeze share, so the preload depends on stiffness and pitch alone.</b> A third of a turn takes a frame bolt just past the point where its pull stops climbing, so small errors in the turn barely change the preload.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·mech2.5.1</span><span class="ph understand">understand</span>Why does a set torque give a scattered preload, and why does turning a set share of a turn past snug give a steadier one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12mech26">
+  <h2 class="sthead"><span class="stno">12mech26</span>A Thread Is a Ramp Wound Round</h2>
+  <p data-pid="076eaf">Jean lifts a corner of a shed with a screw jack. Each turn of its handle raises the load one pitch, 5 mm. She pushes the handle’s end, 300 mm from the screw, round a circle. Work is force times distance (7phys2), and 12phys12’s efficiency is work out over work in.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s jack, 10 000 N">
+2\pi \times 300 \approx 1885 \text{ mm} @@ her hand’s path each turn
+10\,000 \times 5 = 50\,000 \text{ N mm} @@ work out each turn
+50\,000 \div 1885 \approx 26.5 \text{ N} @@ push with no rubbing
+\htmlClass{new}{26.5 \div 0.3 \approx 88 \text{ N}} @@ at efficiency 0.3
+  </pre>
+  <p data-pid="64a50a">Will the load run back down when she lets go? Take the work lost to rubbing in a turn as about the same whichever way the screw turns. Going down by itself, the load would give out its work, one pitch times its weight, and must pay the rubbing from that. It moves only if its work is more than the rubbing, which is when the efficiency going up is above ½.</p>
+<div class="eqline c6" data-tex="\text{holds} \iff \text{rubbing} \ge \text{work out} \iff \text{efficiency} \le \tfrac12"></div>
+  <p data-pid="8011d5">Screw technique: <b>a screw’s push at the handle is the load times the pitch over the handle’s circle, divided by the efficiency; and a screw holds its load with the handle let go when its efficiency is below about one half.</b> Jean’s jack, at 0.3, holds. A screw that rolls on balls, at efficiency near 0.9, runs back, so it needs a brake. The exact rule, with the slope of the thread, needs rung 21’s angles.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·mech2.6.1</span><span class="ph understand">understand</span>How is the push needed on a screw found from work, and why does a screw with efficiency below one half hold its load?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12mech27">
+  <h2 class="sthead"><span class="stno">12mech27</span>Joints That Hold by Grip</h2>
+  <p data-pid="e55fd4">Terry’s steel bridge joins two beams end to end with a plate on each side, held by four strong bolts each preloaded to 150 000 N. The faces where plate meets beam are painted with a coat whose grip share, 5mech35’s ratio of drag to the push across it, is 0.3. There are two such faces, one each side.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s joint">
+0.3 \times 150\,000 = 45\,000 \text{ N} @@ grip of one bolt at one face
+\htmlClass{new}{45\,000 \times 2 \times 4 = 360\,000 \text{ N}} @@ two faces, four bolts
+  </pre>
+  <p data-pid="f064fc">Grip technique: <b>a joint of preloaded bolts holds a sliding load by grip up to the grip share times the preload times the number of faces times the number of bolts; design so it never slips in service, then check footings 1 and 2 as if it had slipped onto the bolts at the strength limit.</b> A joint that never slips never rubs to and fro, so its holes do not wear or crack.</p>
+  <p data-pid="4df925">Huge bolts are hard to preload: a bolt 100 mm across needing 1 000 000 N would take 0.2 × 0.1 × 1 000 000 = 20 000 N m on one nut. A nut with a ring of 16 small push screws through it shares that out: each screw pushes 62 500 N and, at 16 mm across, needs 200 N m, a job for a hand wrench. Bolts that tie a column’s foot down into concrete are called hold-downs; footing 9 sizes the concrete round them.</p>
+<div class="eqline c6" data-tex="0.2 \times 0.016 \times 62\,500 = 200 \text{ N m}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·mech2.7.1</span><span class="ph understand">understand</span>How much sliding load can a joint of preloaded bolts carry by grip, and why is it checked again as if it had slipped?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12mech28">
+  <h2 class="sthead"><span class="stno">12mech28</span>Locks That Cannot Shake Loose</h2>
+  <p data-pid="e64d10">The bolts on Claire’s small plane engine are tied together with stainless wire. Shaking makes nuts turn themselves loose, a little at a time. A spring washer or a nut with a plastic ring holds by friction, and friction can be shaken past. A wire twisted between two bolt heads, pulling each the way it tightens, holds by shape: to loosen, a bolt would have to stretch the wire.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>lock</th><th>how it holds</th></tr>
+    <tr><th>wire between heads</th><td>loosening would stretch the wire</td></tr>
+    <tr><th>split pin through a slotted nut</th><td>the nut cannot turn past the pin</td></tr>
+    <tr><th>spring ring in a groove</th><td>the ring stands in the part’s way</td></tr>
+    <tr><th>bent clip through a pin</th><td>the pin cannot slide out</td></tr>
+    <tr><th>tapered pin in a tapered hole</th><td>driven in, it wedges itself</td></tr>
+  </table></div>
+  <p data-pid="54b12c">Shape can also make a lock easy to undo. A parachute’s straps hang from three rings, each a little lever looped through the next, the last held by a loop of cord and a pin on a cable. Each ring divides the pull; the divisions multiply, as 12phys9’s gear ratios did. If each divides it by about 6, a pull of 2000 N leaves under 10 N on the cord, so a small tug on the cable frees the straps.</p>
+<div class="eqline c6" data-tex="\tfrac{2000}{6 \times 6 \times 6} \approx 9 \text{ N}"></div>
+  <p data-pid="ff84d1">Lock technique: <b>a lock that holds by friction can be shaken loose, while one that holds by shape must be broken or stretched to let go, so shape is used where loosening matters; levers in series divide a pull by the product of their ratios, so a small force can hold, or release, a large one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·mech2.8.1</span><span class="ph understand">understand</span>Why does a lock that holds by shape beat one that holds by friction, and how do levers in series let a small force release a large one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12mech29">
+  <h2 class="sthead"><span class="stno">12mech29</span>An Anchor Pulled From Concrete</h2>
+  <p data-pid="33211c">Mike fixes a post base to a concrete slab with an anchor drilled 100 mm deep. Pulled hard, an anchor in plain concrete lifts out a cone of concrete with it, about three depths wide at the surface. The cone’s strength grows with the root of the concrete’s strength and with the depth to the power 1½: depth times its root (8f).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s anchor, concrete 25 N/mm²">
+N = 7 \times \sqrt{25} \times 100\sqrt{100} @@ about 7 for a drilled anchor
+= 7 \times 5 \times 1000 = 35\,000 \text{ N} @@ before any margin
+\htmlClass{new}{200\sqrt{200} \div 1000 \approx 2.8} @@ twice as deep: 2.8 times
+  </pre>
+  <p data-pid="cdc4e8">An edge or a neighbour cuts the cone short. Picture the cone’s footprint at the surface as a square 3 depths wide, here 300 mm. The anchor is 100 mm from the slab’s edge, so its footprint stops there: 250 by 300 mm. A second anchor 150 mm away shares footprint with the first.</p>
+  <pre class="lines" data-k="ember" data-label="this page: footprints, in mm²">
+300 \times 300 = 90\,000 @@ a lone anchor
+\tfrac{250 \times 300}{90\,000} \approx 0.83 @@ near the edge
+\htmlClass{new}{\tfrac{450 \times 300}{2 \times 90\,000} = 0.75} @@ a pair 150 mm apart
+  </pre>
+  <p data-pid="aebdd8">Cone technique: <b>an anchor pulled from concrete holds about a number times the root of the concrete’s strength times its depth to the power 1½, and an edge or a neighbour cuts that by the share of the cone’s footprint left to it, the footprint taken as a square three depths wide.</b> Going deeper pays more than going wider apart; codes add further factors for edges and cracks.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·mech2.9.1</span><span class="ph understand">understand</span>How does an anchor’s pull-out strength grow with depth, and how do an edge or a neighbour reduce it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12mech210">
+  <h2 class="sthead"><span class="stno">12mech210</span>Moves to Watch Out For</h2>
+  <p data-pid="88564d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one face for a pin across a shaft}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the pin is cut at two faces, so it carries twice that (12mech21)
+\text{a bigger bolt stops tearing out}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; tearing out depends on the distance to the edge; move the hole back (12mech22)
+\text{each bolt carries the load over the count}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an off-centre load adds a twisting share, largest at the outer bolt (12mech23)
+\text{the whole outside pull adds to the bolt}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the bolt gains only its share of the stiffness; the clamp loses the rest (12mech24)
+\text{same torque, same preload}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; rubbing takes most of the torque and varies with oil and rust (12mech25)
+\text{the easiest screw to turn is best}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; above efficiency one half it runs back when let go, and needs a brake (12mech26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·mech2.10.1</span><span class="ph understand">understand</span>Which move above trusts a torque wrench to set a bolt’s pull, and what does counting turns past snug set instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">12·mech2.11.1</span><span class="tagq">do</span>Choose a bolted strap and a pull, check its bolt in shear, the strap in crushing and the strap tearing out, and say which way it gives way first and what change would help.</div>
+  <div class="chq"><span class="chid">12·mech2.11.2</span><span class="tagq">make</span>Make up a row of bolts and an off-centre load where the bolt farthest from the load carries no force at all.</div>
+  <div class="chq"><span class="chid">12·mech2.11.3</span><span class="tagq">converse</span>Stiffer clamped parts give the bolt a smaller share of an outside pull. Decide whether a softer bolt does the same, and what it costs.</div>
+  <div class="chq"><span class="chid">12·mech2.11.4</span><span class="tagq">edge</span>Say what happens to a tightened joint once the outside pull has opened it, and how the bolt’s share of further pull changes.</div>
+  <div class="chq"><span class="chid">12·mech2.11.5</span><span class="tagq">open</span>Bolts are tightened by torque because it is quick, though it scatters the preload. Say what you would measure on a finished joint to know its preload without taking it apart.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r12math.html">← 12·math · can a moving knife always find a fair cut?</a><a href="r12mech3.html">12·mech3 · why does a car tip, grip or slide? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="280e05">A pin sized to give way first is a <b>shear pin</b>; a part cut at one face is in <b>single shear</b>, at two in <b>double shear</b>, and force over area across a face is <b>shear stress</b>. A key sits in a <b>keyway</b>. Crushing is <b>bearing failure</b> and tearing out is <b>shear-out</b> (part of <b>block shear</b>). The bolt-row sharing is the <b>elastic method</b> for an <b>eccentrically loaded bolt group</b>. Preload is also <b>clamp load</b>; the sharing of footing 4 is the <b>joint diagram</b>, and the bolt’s share is the <b>joint constant</b> or load factor. The number near 0.2 is the <b>nut factor</b> K in the <b>torque-tension relation</b> T ≈ KdF; counting turns is the <b>turn-of-nut method</b>. A screw jack is a <b>power screw</b>; one that holds when let go is <b>self-locking</b>, and the screw on balls is a <b>ball screw</b>. A joint holding by grip is a <b>slip-critical joint</b>, its faces the <b>faying surfaces</b>, its grip share the <b>slip coefficient</b>; the nut with push screws is a <b>multi-jackbolt tensioner</b>; column bolts are <b>hold-downs</b> or <b>anchor bolts</b>, and a pinned link hung from a beam is a <b>pin and hanger assembly</b>. Locks that hold by shape are <b>positive locking devices</b>: <b>safety wire</b> (lockwire), the <b>split pin</b> (cotter pin) in a <b>castellated nut</b>, the <b>circlip</b>, the <b>R-clip</b> and the <b>taper pin</b>; the parachute rings are the <b>3-ring release system</b>. The cone is <b>concrete cone failure</b>, and its sizing the <b>concrete capacity design</b> method.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="eb89de">High-strength bolts began to replace hot rivets in steel frames in the early 1950s, and the turn-of-nut method came into American bolting rules in that decade. Bill Booth invented the 3-ring release in the 1970s. Rolf Steinbock developed the multi-jackbolt tensioner in the 1980s. Werner Fuchs, Rolf Eligehausen and John Breen set out the concrete capacity design method in 1995.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

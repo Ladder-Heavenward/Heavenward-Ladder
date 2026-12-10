@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15·phys3 · What Does a Running Total Remember?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r15meas.html">← 15·meas how does a pressure difference tell you the flow?</a><a href="r15stat2.html">next: 15·stat2 is the lab machine still right? →</a></p>
+  <div class="tags"><span class="tag phys">15·phys3 · physics</span></div>
+  <h1>What Does a Running Total Remember?</h1>
+  <p data-pid="ee3cfb">What does a running total remember? A gauge shows a reading now: the clock’s seconds left, the height on a map, the vapour in a workshop, the speed of blood, the wind in a storm. What matters is often not the reading but what it has added up to: the time a game can last, the climb in a day’s walk, the dose taken in over a shift, the blood moved in one beat, the energy a storm spent. This page keeps six such running totals. Some are sums of steps, as 15g summed; the rest are areas under a curve, as 15d4 found a distance under a speed, and each is read off by 15h4’s strip sums when the curve is only measured.</p>
+  <p class="gesture" data-pid="882918">Decide what one step, or one thin strip of time, adds to the total. Add the steps, or the strips’ heights times their widths. Then say what the total is for: compare it with a limit, divide it by a time for an average, or multiply it by an area or a rate to turn it into the thing that matters.</p>
+</header>
+
+<section class="class step" data-step="15phys31">
+  <h2 class="sthead"><span class="stno">15phys31</span>Time Left on a Game Clock</h2>
+  <p data-pid="9c2f19">Mike and Terry play a quick game of chess on a clock that gives each of them 5 minutes, and adds 3 seconds to a player’s clock after each of his moves. Mike’s first four moves take 10, 4, 2 and 25 seconds. His clock is a running total: take off the time used, add the 3 seconds back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s clock, 300 s plus 3 s a move">
+300 - 10 + 3 = 293 @@ after move 1
+293 - 4 + 3 = 292 @@ after move 2
+292 - 2 + 3 = 293 @@ a quick move banks time
+\htmlClass{new}{293 - 25 + 3 = 271} @@ after move 4
+  </pre>
+  <p data-pid="977eba">From here on, an <i>increment</i> is time added after each move, and a <i>delay</i> is time at the start of each move that the clock does not count. Under a 3-second delay, Mike’s quick 2-second move costs nothing but banks nothing either; his clock can never climb above 5 minutes.</p>
+  <pre class="lines" data-k="ember" data-label="any start T, n moves, times t₁ to tₙ">
+\text{left} = T + n\,i - \textstyle\sum_{k=1}^{n} t_k @@ increment i: sums are linear (15g1)
+\textstyle\sum_{k=1}^{n} t_k \le T + (n - 1)\,i @@ the nth move must fit in what is left
+\textstyle\sum_{k=1}^{n} \max(0,\ t_k - d) \le T @@ delay d: only time past d is spent
+\htmlClass{new}{\textstyle\sum_{k=1}^{n} t_k \le T + n\,d} @@ since t ≤ d + max(0, t − d)
+  </pre>
+  <p data-pid="b11970">Clock technique: <b>under an increment, the time left after n moves is the start plus n increments less the time used, so n moves can take at most the start plus n − 1 increments; under a delay, each move spends only its time beyond the delay, so n moves take at most the start plus n delays, and the clock never climbs above its start.</b> For the whole game, double it: 40 moves each at 5 minutes plus 3 seconds can last at most 2(300 + 117) seconds, just under 14 minutes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·phys3.1.1</span><span class="ph understand">understand</span>How does the time left on a game clock change under an increment and under a delay, and what is the longest a game of a given number of moves can last under each?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15phys32">
+  <h2 class="sthead"><span class="stno">15phys32</span>A Climb Counted Only Upward</h2>
+  <p data-pid="5754b6">Claire walks a hill track with a device that records her height at seven points along the way: 210, 250, 240, 290, 285, 320 and 300 metres. Her climb is not the height she ends at less the height she started; the dips must be climbed back.</p>
+  <p data-pid="f749f0">From here on, the <i>climb</i> of a track is the sum of its upward steps only, and the <i>descent</i> the sum of its downward steps. All the steps together collapse to the net change, by 15g2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s steps">
++40,\ -10,\ +50,\ -5,\ +35,\ -20 @@ the steps between readings
+\text{climb} = 40 + 50 + 35 = 125 @@ upward steps only
+\text{descent} = 10 + 5 + 20 = 35 @@ downward steps
+\htmlClass{new}{125 - 35 = 300 - 210 = 90} @@ the collapse (15g2)
+  </pre>
+  <p data-pid="2d3d17">Now record more often. A reading of 255 between 250 and 240 turns the step −10 into +5 and −15, and the climb grows by 5. One more reading never lowers the climb, as one more point never lowered a lower sum in 15b2.</p>
+  <pre class="lines" data-k="ember" data-label="one step split in two, a + b">
+a + b \le \max(0, a) + \max(0, b) @@ each part at most its upward part
+\max(0, a + b) \le \max(0, a) + \max(0, b) @@ and 0 is at most the right side
+\htmlClass{new}{\text{finer readings: climb never falls}} @@ step by step
+  </pre>
+  <p data-pid="7578f0">Climb technique: <b>the climb of a track is the sum of its upward steps; climb less descent is the net change, every extra reading can only raise the climb, so a climb means something only with its sampling, or a threshold that a rise must pass before it counts, stated beside it.</b> A device whose heights wobble by a few metres adds a false climb on flat ground with every wobble, unless rises smaller than its threshold are ignored.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·phys3.2.1</span><span class="ph understand">understand</span>Why does the climb of a track differ from its net change, and why must the sampling or a threshold be stated with it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15phys33">
+  <h2 class="sthead"><span class="stno">15phys33</span>A Dose Is an Area: The Shift Average</h2>
+  <p data-pid="1b2533">Randy works an eight-hour shift in a print shop that uses a cleaning solvent. A badge he wears measures the vapour he breathes: 2 hours at 150 parts per million, 3 hours at 60, 1 hour at 0 over lunch, and 2 hours at 90. The solvent’s eight-hour limit is 100 parts per million.</p>
+  <p data-pid="3dfa29">The readings make a stepped curve, and the dose is the area under it: boxes of height a concentration and width a time (15a1). From here on, the <i>shift average</i> is that area divided by eight hours, the mean value of 15f3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s shift">
+150 \cdot 2 + 60 \cdot 3 + 0 \cdot 1 + 90 \cdot 2 @@ boxes under the steps
+= 660 \text{ ppm h} @@ the area
+\htmlClass{new}{660 / 8 = 82.5 \text{ ppm} \lt 100} @@ under the limit
+  </pre>
+  <p data-pid="f140f1">The shop also uses a second solvent that acts on the body the same way, with a limit of 50, and Randy’s average for it is 30. Each passes alone, but together they act as one dose. Count each average as a share of its own limit and add.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the mixture">
+\tfrac{82.5}{100} + \tfrac{30}{50} = 0.825 + 0.6 @@ shares of each limit
+\htmlClass{new}{= 1.425 \gt 1} @@ the mix is over
+  </pre>
+  <p data-pid="363767">Shift-average technique: <b>add each concentration times the time spent in it, divide by eight hours, and compare with the eight-hour limit; for substances that act alike, add each average as a share of its own limit, and the mix passes only if the shares add to at most one.</b> The two hours at 150 were above the limit, and still the average passed: brief peaks have their own short-time limits, which the average cannot see.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·phys3.3.1</span><span class="ph understand">understand</span>How is a shift average found from a stepped record, and how is a mixture of substances that act alike judged against their limits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15phys34">
+  <h2 class="sthead"><span class="stno">15phys34</span>Blood Moved in One Beat</h2>
+  <p data-pid="a81033">A scan of Jean’s heart measures, by the pitch of reflected sound, the speed of the blood leaving it through the outlet valve. Over one beat the speed rises from 0 to 120 centimetres a second in a tenth of a second, and falls back to 0 by a third of a second.</p>
+  <p data-pid="c5d170">Distance is the area under speed (15d4). From here on, the <i>stroke distance</i> is the area under the blood’s speed over one beat: how far the column of blood in the outlet moves each beat. Jean’s trace is close to a triangle, so the area is half its base times its height.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s beat">
+\tfrac12 \cdot 0.33 \text{ s} \cdot 120 \text{ cm/s} \approx 19.8 \text{ cm} @@ stroke distance
+19.8 \text{ cm} \cdot 3.1 \text{ cm}^2 \approx 61 \text{ cm}^3 @@ times the outlet’s area
+\htmlClass{new}{61 \text{ mL} \cdot 70 \text{ a minute} \approx 4.3 \text{ L}} @@ times the heart rate
+  </pre>
+  <p data-pid="c873e0">The outlet’s cross-section, 3.1 square centimetres, is measured on the scan; how it follows from the outlet’s width waits for rung 21’s circles. A real trace is not a triangle, so the machine outlines it and adds thin strips, as 15h4 added readings.</p>
+  <p data-pid="f524ab">Stroke technique: <b>the area under the blood’s speed over one beat is the distance the blood moves in that beat; times the outlet’s cross-section it is the volume per beat, and times the beats per minute it is the flow per minute.</b> The peak speed alone cannot give the flow: a tall, narrow trace and a low, wide one can have the same area.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·phys3.4.1</span><span class="ph understand">understand</span>How does the area under a speed trace over one beat give the blood moved per beat and per minute, and why is the peak speed alone not enough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15phys35">
+  <h2 class="sthead"><span class="stno">15phys35</span>Below Position: The Area Under Displacement</h2>
+  <p data-pid="7737d7">Sarah fills a trough through a valve worked by a lever. The farther she pushes the lever from closed, the faster the water runs: a push of x centimetres lets through 0.05x litres a second. She holds it at 2 centimetres for 10 seconds, then at 4 centimetres for 5 seconds.</p>
+  <p data-pid="c106cd">Each second, the water passed is 0.05 times the push, so the water passed in all is 0.05 times the area under the push against time. From here on, the <i>displacement total</i> is that area: displacement times time, in metre-seconds or centimetre-seconds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s lever">
+2 \cdot 10 + 4 \cdot 5 = 40 \text{ cm s} @@ displacement total
+\htmlClass{new}{0.05 \cdot 40 = 2 \text{ litres}} @@ water passed
+4 \cdot 10 = 40 \text{ cm s} @@ 4 cm for 10 s: the same water
+  </pre>
+  <p data-pid="291018">The displacement total extends a ladder downward. Velocity is the slope of displacement, acceleration the slope of velocity (13phys), and jerk the slope of acceleration (15mech3); going the other way, each is the area under the next one down. The displacement total is one more rung below displacement.</p>
+<div class="eqline c6" data-tex="\text{total} \to \text{displacement} \to \text{velocity} \to \text{acceleration}"></div>
+  <p data-pid="66d3a2">Displacement-total technique: <b>when a flow, a fill or a drift runs at a rate proportional to how far something is pushed from rest, what has passed is proportional to the area under the push against time, its displacement total; how long and how far trade against each other in that area.</b> That the slope of a running area gives back the height it is the area under is rung 16’s work (16b).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·phys3.5.1</span><span class="ph understand">understand</span>What is the area under a displacement against time, where does it sit on the ladder of displacement, velocity and acceleration, and why does it govern what passes through a valve opened in proportion to a push?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15phys36">
+  <h2 class="sthead"><span class="stno">15phys36</span>A Storm’s Tally: The Squares of Its Wind</h2>
+  <p data-pid="af12d8">A weather office logs a tropical storm’s top wind every six hours while it is at least of storm strength, 35 knots. One storm logs 40, 50, 65, 80, 90, 85, 70, 50 and 35 knots, over two days.</p>
+  <p data-pid="cd9497">The energy of moving air goes as the square of its speed (14phys5’s kinetic energy). From here on, a storm’s <i>tally</i> is the sum of the squares of its six-hourly top winds, in knots, divided by ten thousand to keep the numbers small; a season’s tally is the sum over its storms.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two storms">
+40^2 + 50^2 + 65^2 + \dots + 35^2 = 38{,}675 @@ nine readings, squared
+\text{tally} \approx 3.87 @@ over ten thousand
+24 \cdot 40^2 = 38{,}400 \to 3.84 @@ a weak storm for six days
+\htmlClass{new}{\text{short and strong} \approx \text{long and weak}} @@ the two tallies
+  </pre>
+  <p data-pid="16fa6c">Squaring is what makes the tally fair to energy: a wind twice as strong for the same time counts four times. A count of storms would score both storms above as one each, and miss that the season’s energy may sit in one or two of them.</p>
+  <p data-pid="a23cda">Storm-tally technique: <b>square each six-hourly top wind while the storm holds storm strength, add the squares over its life, and add the storms for a season; the squares weight strong winds as kinetic energy weights speed, so length and strength trade in the tally.</b> The tally is a sum of steps, a strip sum with strips six hours wide, of the square of the wind.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·phys3.6.1</span><span class="ph understand">understand</span>How is a storm’s tally built from its winds, why are the winds squared, and how can a long weak storm match a short strong one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15phys37">
+  <h2 class="sthead"><span class="stno">15phys37</span>Fuel in the Warm Layer</h2>
+  <p data-pid="35beef">A storm draws its energy from sea water warmer than about 26 °C. A float measures the sea under a storm’s path: 29 °C at the surface, falling evenly to 26 °C at 60 metres down.</p>
+  <p data-pid="f030a0">The heat that could be drawn out of each degree above 26, in each metre of depth, makes a strip; the fuel is the area between the temperature and 26 °C, from the surface down to where the water reaches 26 °C, times the heat a cubic metre of sea water takes per degree, about 4.1 million joules. From here on, that is the <i>warm-layer fuel</i>, per square metre of sea.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the float">
+\tfrac12 \cdot 60 \text{ m} \cdot 3\,^\circ\text{C} = 90\ ^\circ\text{C m} @@ a triangle of area
+90 \cdot 4.1 \times 10^{6} \approx 3.7 \times 10^{8} \text{ J/m}^2 @@ times heat per degree
+\htmlClass{new}{\approx 37 \text{ kJ per cm}^2} @@ a square metre is ten thousand cm²
+  </pre>
+  <p data-pid="e38a97">A second spot has the same 29 °C at the surface but reaches 26 °C only at 120 metres. Its fuel is twice as large, and a storm stirring the top of the sea brings up cool water there much more slowly. The surface reading alone tells the two spots apart not at all.</p>
+  <p data-pid="167da4">Warm-layer technique: <b>the fuel under a square metre of sea is the area between the temperature and 26 °C, from the surface down to the depth where the water reaches 26 °C, times the heat a cubic metre of sea water takes per degree.</b> Real profiles are not straight, so the area is a strip sum of the float’s readings (15h4).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·phys3.7.1</span><span class="ph understand">understand</span>How is the fuel a storm can draw from the sea found from a temperature profile, and why can two places with the same surface temperature hold different fuel?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15phys38">
+  <h2 class="sthead"><span class="stno">15phys38</span>Moves to Watch Out For</h2>
+  <p data-pid="7cce57">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{climb} = \text{end height} - \text{start height}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the dips are climbed back; the climb is the upward steps only (15phys32)
+\text{more readings, a truer climb, no threshold needed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every extra reading can only raise the climb, and a wobbling height adds false climb (15phys32)
+\text{every reading under the limit, so the shift passes}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the limit is on the area over eight hours; and for a mix the shares of each limit add (15phys33)
+\text{flow per beat} = \text{peak speed} \times \text{area}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the stroke distance is the area under the speed over the beat, not its peak (15phys34)
+\text{increment and delay give the same clock}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an increment banks unused time; a delay never lets the clock climb above its start (15phys31)
+\text{storm tally} = \text{sum of the winds}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the winds are squared, as kinetic energy goes with the square of speed (15phys36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·phys3.8.1</span><span class="ph understand">understand</span>Which move above trusts more frequent readings to give a truer climb, and what does splitting one step into two show instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">15·phys3.9.1</span><span class="tagq">do</span>Take a track recorded at fine spacing, then keep only every second reading, then every fourth, and work out the climb each time; say how it changes and why.</div>
+  <div class="chq"><span class="chid">15·phys3.9.2</span><span class="tagq">make</span>Make a stepped exposure record over a shift in which every reading but one is under the limit and the shift average is over it, and another in which one reading is far over and the average passes.</div>
+  <div class="chq"><span class="chid">15·phys3.9.3</span><span class="tagq">converse</span>An area under a speed gives a distance. Decide whether a distance per beat, with the beat’s length, fixes the peak speed, and give a reason or two traces that show it does not.</div>
+  <div class="chq"><span class="chid">15·phys3.9.4</span><span class="tagq">edge</span>Say what the longest game is under an increment of zero and under a delay of zero, and what happens to the clock technique when a move takes exactly the delay.</div>
+  <div class="chq"><span class="chid">15·phys3.9.5</span><span class="tagq">open</span>A running total of a reading is chosen because it tracks harm, energy or flow. Say how you would test whether a sum of squares, a plain sum or some other running total best tracks the damage a season of storms does.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r15meas.html">← 15·meas · how does a pressure difference tell you the flow?</a><a href="r15stat2.html">15·stat2 · is the lab machine still right? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3e59b8">The increment is a <b>Fischer increment</b> and the delay a <b>simple delay</b>; a delay that hands back the time used up to its length is a <b>Bronstein delay</b>, and together they are <b>time controls</b> of a <b>chess clock</b>. The climb is <b>cumulative elevation gain</b> (total ascent). The shift average is the <b>eight-hour time-weighted average</b> (TWA), the limit an <b>occupational exposure limit</b> or <b>threshold limit value</b>, the mixture rule the <b>additive mixture formula</b>, and the short-time limit the <b>short-term exposure limit</b>. The stroke distance is the <b>velocity time integral</b> (VTI) of the <b>left ventricular outflow tract</b>, measured by <b>Doppler echocardiography</b>, and the flow per minute is the <b>cardiac output</b>. The displacement total is <b>absement</b>. The storm tally is <b>accumulated cyclone energy</b> (ACE), and the warm-layer fuel is <b>tropical cyclone heat potential</b> (ocean heat content above the 26 °C isotherm).</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b732b1">Bobby Fischer applied for a patent on the increment clock in 1988, and David Bronstein proposed the delay that bears his name in the 1970s. The additive mixture formula for exposure is in the American Conference of Governmental Industrial Hygienists’ threshold limit values, used since the 1960s. Doppler measurement of blood speed in the heart was developed in the 1970s, with stroke volume from the outflow tract in use by the early 1980s. Steve Mann named absement in the 2010s, from his work on water-played instruments. William Gray and colleagues used an earlier sum of squared winds, and Gerald Bell and colleagues named accumulated cyclone energy in 2000. Gordon Leipper and Dansford Volgenau defined hurricane heat potential in 1972.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

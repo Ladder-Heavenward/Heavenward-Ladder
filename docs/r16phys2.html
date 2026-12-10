@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·phys2 · How Big a Ball Can Gravity Hold Together?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16nav2.html">← 16·nav2 what does the area under a measured curve add up to?</a><a href="r16strc2.html">next: 16·strc2 how far will a beam sag? →</a></p>
+  <div class="tags"><span class="tag phys">16·phys2 · physics</span></div>
+  <h1>How Big a Ball Can Gravity Hold Together?</h1>
+  <p data-pid="8762e4">How big a ball can gravity hold together? 16phys5 found the work that carries one stone from the Earth out to forever. A whole ball can be taken apart the same way, one thin shell at a time, and the work adds up to an area, as 16k added slices into a volume. That one number, the work to scatter a ball, is gravity’s grip on it. Set it against the heat of a gas, and it says which clouds fall in to make stars. Divide it by a star’s light, and it says how long the star could shine by shrinking. Set gravity’s pull against the push of light, and it caps how bright a star can be. Then a hot star lights a bubble of gas round itself, and the bubble’s size, and its glow, tell how many photons the star sends out and how hot it is.</p>
+  <p class="gesture" data-pid="2ad8e4">Cut the ball into thin shells. Carry each shell to forever against the pull of the mass still inside it, and add the works: three fifths of GM²/R. Then put that grip on one side of a balance and the thing that fights it on the other: heat energy for a cloud, light per second for a star’s lifetime, the push of light for its brightness, rejoinings per second for a lit bubble.</p>
+</header>
+
+<section class="class step" data-step="16phys21">
+  <h2 class="sthead"><span class="stno">16phys21</span>The Work to Scatter a Ball</h2>
+  <p data-pid="20fc6e">How much energy would it take to scatter the Earth? Take it apart from the outside in. Lift its outermost thin shell out to forever, then the next, and so on to the middle. Each shell is pulled only by the mass still inside it, and a ball pulls on things outside it as if all its mass sat at its centre. That last fact is used here as measured; a later rung proves it, as 28·phys does for charge. So 16phys5’s work, GMm/r, prices each shell.</p>
+  <p data-pid="8f7560">From here on, a body’s <i>scatter energy</i> is the work needed to carry all its parts apart to forever. For a ball of radius R and even density ρ, the ball inside radius r has mass (4/3)πr³ρ (14bio), and a thin shell of thickness Δr there has mass about its skin times its thickness, 4πr²ρΔr (8phys4); rung 21 proves both.</p>
+  <pre class="lines" data-k="ember" data-label="any ball of even density ρ, radius R, mass M">
+m(r) = \tfrac43 \pi r^3 \rho @@ the mass inside radius r
+\text{shell: } 4\pi r^2 \rho\,\Delta r @@ skin times thickness
+\text{its work} \approx \tfrac{G\,m(r)\,4\pi r^2 \rho\,\Delta r}{r} @@ 16phys5, with the mass inside
+U = \textstyle\int_0^R \tfrac{16}{3}\pi^2 G \rho^2 r^4\,dr @@ strip sums of the shells (15h)
+= \tfrac{16}{15}\pi^2 G \rho^2 R^5 @@ the table (16f)
+\htmlClass{new}{U = \tfrac35 \tfrac{GM^2}{R}} @@ since M² = (16/9)π²ρ²R⁶
+  </pre>
+  <p data-pid="d7a4f3">For the Earth, M is 5.97 × 10²⁴ kg and R is 6.37 × 10⁶ m. A body as heavy as Mars, 6.4 × 10²³ kg, hitting at twenty kilometres a second, brings ½mv² of motion energy (14phys).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the Earth, and a blow">
+\tfrac{GM^2}{R} \approx 3.7 \times 10^{32} \text{ J} @@ G from 16phys5
+U \approx 2.2 \times 10^{32} \text{ J} @@ three fifths of it
+\tfrac12 \cdot 6.4 \times 10^{23} \cdot (2 \times 10^4)^2 @@ the blow’s motion energy
+\htmlClass{new}{\approx 1.3 \times 10^{32} \text{ J} \lt U} @@ the Earth stays one body
+  </pre>
+  <p data-pid="646b5a">Scatter technique: <b>the work to scatter a ball of even density is the sum over its shells of G times the mass inside, times the shell’s mass, over the shell’s radius, which comes to three fifths of GM²/R; a blow or a burst that brings less energy than that cannot scatter the body.</b> A ball denser at its middle is held tighter: the Earth’s iron core lifts its true scatter energy about a tenth above the even-ball figure.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·phys2.1.1</span><span class="ph understand">understand</span>How is the work to scatter a ball found shell by shell, and how is it used to judge whether a blow can break a body apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16phys22">
+  <h2 class="sthead"><span class="stno">16phys22</span>When a Cold Cloud Falls In</h2>
+  <p data-pid="930c52">Between the stars lie dark clouds of gas, mostly hydrogen molecules, as cold as 10 kelvin and with about ten thousand molecules in each cubic centimetre. Gravity pulls each cloud inward. The motion of its molecules, its heat, pushes outward. A measured law sets the heat: a gas particle at temperature T carries, on average, a motion energy of (3/2)kT, with k the constant of 13n.</p>
+  <p data-pid="9b6c4d">From here on, a cloud’s <i>heat energy</i> is its number of particles times (3/2)kT. A cloud of particles of mass m falls in on itself, roughly, when its scatter energy beats its heat energy. A careful balance on a later rung sets twice the heat against the gravity; that moves the answer up by less than three times.</p>
+  <pre class="lines" data-k="ember" data-label="any cloud: mass M, radius R, density ρ">
+\tfrac35 \tfrac{GM^2}{R} \ge \tfrac32 \tfrac{M}{m} kT @@ gravity beats heat
+\tfrac{M}{R} \ge \tfrac{5kT}{2Gm} @@ cancel one M
+\tfrac43 \pi R^2 \rho \ge \tfrac{5kT}{2Gm} @@ M = (4/3)πR³ρ
+\htmlClass{new}{R \ge \sqrt{\tfrac{15kT}{8\pi G m \rho}}} @@ a least size that falls in
+  </pre>
+  <p data-pid="cccb52">With hydrogen molecules, m is 3.35 × 10⁻²⁷ kg, and the cloud’s density is 3.4 × 10⁻¹⁷ kg/m³. The least radius comes out near 3.3 × 10¹⁵ m, a third of a light year, holding about 5 × 10³⁰ kg, a few times the Sun. How long does the fall take? The edge starts with pull GM/R². If it kept that pull all the way in, it would fall R in a time t with R = ½at², as 16phys1 found for a steady push.</p>
+  <pre class="lines" data-k="ember" data-label="the time to fall in">
+a = \tfrac{GM}{R^2} = \tfrac43 \pi G \rho R @@ the pull at the edge
+R = \tfrac12 a t^2 @@ a steady pull (16phys1)
+\htmlClass{new}{t^2 = \tfrac{3}{2\pi G \rho}} @@ R cancels: only ρ is left
+t \approx 1.5 \times 10^{13} \text{ s} \approx 460\,000 \text{ yr} @@ this page’s cloud
+  </pre>
+  <p data-pid="d8bb00">Fall-in technique: <b>a cloud falls in on itself when its scatter energy beats its heat energy, which for a given temperature and density fixes a least size and mass; the time it takes depends on its density alone, about one over the square root of G times the density.</b> The pull grows as the cloud shrinks, so the true time is shorter, about four fifths of this; rung 21’s arcs give the exact figure.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·phys2.2.1</span><span class="ph understand">understand</span>When does a cloud of gas fall in on itself, what sets its least size, and why does the time to fall in depend on density alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16phys23">
+  <h2 class="sthead"><span class="stno">16phys23</span>How Long Could the Sun Shine by Shrinking?</h2>
+  <p data-pid="c98215">The Sun sends out 3.8 × 10²⁶ joules of light every second. Before anyone knew of energy inside atoms, the only store big enough seemed to be gravity. As a ball shrinks, its scatter energy grows, and the energy it gives up comes out as heat and light. How long could the Sun have shone that way?</p>
+  <p data-pid="6fec68">From here on, a star’s <i>shrinking time</i> is the energy it gave up shrinking to its present size, about GM²/R, over its light per second. The three fifths, and the share of the energy that heats the gas in place of shining, change the factor in front, not the tens of millions.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the Sun, M = 2.0 × 10³⁰ kg, R = 7.0 × 10⁸ m">
+\tfrac{GM^2}{R} \approx 3.8 \times 10^{41} \text{ J} @@ the energy given up
+\tfrac{3.8 \times 10^{41}}{3.8 \times 10^{26}} \approx 10^{15} \text{ s} @@ over the light per second
+\htmlClass{new}{\approx 3 \times 10^{7} \text{ yr}} @@ a year is 3.16 × 10⁷ s
+  </pre>
+  <p data-pid="88d8a4">Thirty million years. But rocks and fossils need far longer, and the Earth’s age, read from the decay of atoms in its oldest rocks and in meteorites, is about 4.5 billion years: some hundred and fifty times the shrinking time. So shrinking cannot be the Sun’s main store. A wrong answer by a factor of a hundred and fifty is a clue, not a slip: there is a store gravity does not reach, the mass lost when nuclei join, which 29·phys weighs.</p>
+  <p data-pid="661297">Shrinking technique: <b>a star’s shrinking time, about GM²/R over its light per second, is how long gravity alone could keep it shining at its present rate; a star or planet older than that must draw on another store.</b> Shrinking does power a young star before its middle is hot enough to burn, and it warms a giant planet from inside today.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·phys2.3.1</span><span class="ph understand">understand</span>What is a star’s shrinking time, how is it found, and what did comparing it with the age of the Earth show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16phys24">
+  <h2 class="sthead"><span class="stno">16phys24</span>How Bright Can a Star Be?</h2>
+  <p data-pid="cdcf05">The brightest stars are the heaviest. Can a star of a given mass shine as brightly as it likes? Light pushes: a measured law says light carrying energy E carries momentum E/c, so a beam of power P pushes with P/c on anything that turns all of it aside. Inside a star the gas is torn into electrons and protons, and each electron turns aside the light falling on a fixed catching area, σ_T, about 6.65 × 10⁻²⁹ m².</p>
+  <p data-pid="c483cc">At distance r from the middle of a star of output L, the light through each square metre is L/(4πr²) (8phys4). The push on one electron is its catching area times that, over c. The electron drags its proton along by their charges (16phys6), and gravity pulls the proton, which outweighs the electron nearly two thousand times. From here on, a star’s <i>light limit</i> is the output at which the push equals the pull.</p>
+  <pre class="lines" data-k="ember" data-label="any star of mass M and output L">
+\text{push} = \tfrac{\sigma_T L}{4\pi r^2 c} @@ light’s push on one electron
+\text{pull} = \tfrac{G M m_p}{r^2} @@ gravity on its proton
+\htmlClass{new}{L = \tfrac{4\pi G M m_p c}{\sigma_T}} @@ equal; r² cancels
+\text{the Sun’s mass: } \approx 1.3 \times 10^{31} \text{ W} @@ about 33 000 Suns’ output
+  </pre>
+  <p data-pid="013260">The r² cancels: push and pull both fall as the square of the distance, so if light wins at one depth it wins at every depth. A star above its limit blows its outer layers away. The Sun shines tens of thousands of times below its limit; the heaviest stars come close, and shed mass in fierce winds.</p>
+  <p data-pid="5294ee">Light-limit technique: <b>a body of mass M can shine no brighter than 4πGMm_p c/σ_T, the output at which light’s push on the electrons of its torn gas matches gravity’s pull on their protons; the limit grows in proportion to the mass and is the same at every distance from the middle.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·phys2.4.1</span><span class="ph understand">understand</span>What sets the brightest a star of a given mass can shine, and why does the answer not depend on the distance from its middle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16phys25">
+  <h2 class="sthead"><span class="stno">16phys25</span>A Lit Bubble Round a Hot Star</h2>
+  <p data-pid="de3f9a">The Orion Nebula glows red round a knot of very hot stars. Such a star sends out Q photons each second energetic enough to tear the electron off a hydrogen atom. Inside the bubble round it, electrons and protons keep meeting and rejoining, and each rejoined atom soon uses up one more of the star’s photons. The bubble stops growing when the rejoinings inside it each second match Q.</p>
+  <p data-pid="b7ae6f">Each electron meets protons at a rate in proportion to the protons per cubic metre, n, and there are n electrons in each cubic metre too, so the rejoinings per cubic metre each second are αn², with α a measured rate, 2.6 × 10⁻¹⁹ m³/s for gas at 10 000 kelvin. From here on, a star’s <i>lit bubble</i> is the ball of torn gas whose rejoinings use up all its tearing photons.</p>
+  <pre class="lines" data-k="ember" data-label="any star: Q tearing photons each second, gas of n per m³">
+\text{rejoinings per s} = \tfrac43 \pi R^3 \cdot \alpha n^2 @@ rate per volume times volume
+\tfrac43 \pi R^3 \alpha n^2 = Q @@ the balance
+\htmlClass{new}{R = \sqrt[3]{\tfrac{3Q}{4\pi \alpha n^2}}} @@ a cube root (9f)
+  </pre>
+  <p data-pid="9f0662">A hot star of the Orion kind sends out about 10⁴⁹ tearing photons each second, into gas of about a hundred atoms in each cubic centimetre, 10⁸ per cubic metre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one hot star">
+R^3 = \tfrac{3 \times 10^{49}}{4\pi \cdot 2.6 \times 10^{-19} \cdot 10^{16}} @@ n² = 10¹⁶
+R^3 \approx 9.2 \times 10^{50} \text{ m}^3 @@ 
+\htmlClass{new}{R \approx 9.7 \times 10^{16} \text{ m}} @@ about ten light years
+  </pre>
+  <p data-pid="36b512">Bubble technique: <b>a hot star’s lit bubble grows until the rejoinings inside it each second, its volume times α times the square of the density, match the tearing photons the star sends out; its radius is the cube root of 3Q over 4παn².</b> Twice the photons give a bubble only a quarter wider, and twice the density shrinks it to under two thirds.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·phys2.5.1</span><span class="ph understand">understand</span>What balance fixes the size of the lit bubble round a hot star, and how does that size change with the star’s photons and with the gas density?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16phys26">
+  <h2 class="sthead"><span class="stno">16phys26</span>Counting a Hidden Star’s Light by Its Bubble’s Glow</h2>
+  <p data-pid="18d3d9">A dying star can blow off a shell of gas and leave its hot core lit up inside it. The core is so hot that most of its photons are tearing photons, and none of those reach a telescope on Earth: the gas eats them. Its temperature cannot be read from the light that does get out, which is only the faint tail of its glow.</p>
+  <p data-pid="be6d9f">But the gas keeps the count. If the shell is thick enough to catch every tearing photon, the bubble balance of 16phys25 makes the rejoinings each second equal to the star’s tearing photons each second. And a fixed share of rejoinings each send out one photon of hydrogen’s blue-green line. From here on, a nebula’s <i>tally</i> is its count of line photons each second, divided by that share.</p>
+  <pre class="lines" data-k="ember" data-label="any nebula that catches all its star’s tearing light">
+\text{line photons per s} = \text{share} \times \text{rejoinings} @@ measured share
+\text{rejoinings per s} = Q @@ the bubble balance (16phys25)
+\htmlClass{new}{Q = \text{tally}} @@ the hidden photons, counted
+  </pre>
+  <p data-pid="5fb9ef">Now compare Q with the photons the star sends out in visible light, which do reach us. A hotter glow puts a larger share of its photons beyond the tearing edge, so the ratio fixes the temperature. Turning the ratio into a temperature uses 17·phys’s glow curve and the area of its tail, worked on a later rung; here it is read from a table.</p>
+  <p data-pid="7676fe">Tally technique: <b>if a nebula catches all its star’s tearing light, the photons of its rejoining glow count the star’s tearing photons, and that count over the star’s visible photons fixes the star’s temperature.</b> If the shell is thin and lets some tearing light out, the tally is too low, and the temperature found is a least value.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·phys2.6.1</span><span class="ph understand">understand</span>How does the glow of a nebula count photons that never reach a telescope, and why does a thin shell give only a least temperature?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16phys27">
+  <h2 class="sthead"><span class="stno">16phys27</span>Moves to Watch Out For</h2>
+  <p data-pid="e426eb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+U = \tfrac{GM^2}{R}\ \text{exactly}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each shell is pulled only by the mass inside it, which brings in three fifths (16phys21)
+\text{cold enough, so any cloud falls in}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; below a least size and mass, heat still beats gravity (16phys22)
+\text{a bigger cloud takes longer to fall in}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; R cancels: the time depends on density alone (16phys22)
+\text{the Sun has shone by shrinking all along}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the shrinking time is tens of millions of years, far short of the Earth’s age (16phys23)
+\text{nearer the middle, light wins sooner}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; push and pull both fall as r², so the balance is the same at every depth (16phys24)
+\text{twice the photons, twice the bubble}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the radius goes as the cube root of the photons (16phys25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·phys2.7.1</span><span class="ph understand">understand</span>Which move above lets a bigger cloud take longer to fall in, and what does the fall-time working show instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·phys2.8.1</span><span class="tagq">do</span>Find the scatter energy of a ball whose inner half, by radius, is twice as dense as its outer half, and compare it with an even ball of the same mass and size.</div>
+  <div class="chq"><span class="chid">16·phys2.8.2</span><span class="tagq">make</span>Make up a star with a mass, a size and an output of your own, and find its shrinking time and how far below its light limit it shines.</div>
+  <div class="chq"><span class="chid">16·phys2.8.3</span><span class="tagq">converse</span>The bubble balance gives a radius from a star’s photons and the gas density. Decide whether a measured radius and density fix the star’s photons, and say what could make the figure too low.</div>
+  <div class="chq"><span class="chid">16·phys2.8.4</span><span class="tagq">edge</span>Say what becomes of the light limit in gas whose electrons are still held in atoms, and why the limit uses the proton’s mass and not the electron’s.</div>
+  <div class="chq"><span class="chid">16·phys2.8.5</span><span class="tagq">open</span>Some of the heaviest stars known shine near or above the light limit for their mass. Say what you would measure to learn how a star could stay above it for a while.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16nav2.html">← 16·nav2 · what does the area under a measured curve add up to?</a><a href="r16strc2.html">16·strc2 · how far will a beam sag? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="41ebf1">The scatter energy is the <b>gravitational binding energy</b>, and 3GM²/5R is its value for a <b>uniform sphere</b>; that a ball pulls as if its mass sat at its centre is <b>Newton’s shell result</b>. The fall-in rule is the <b>Jeans instability</b>, its least mass the <b>Jeans mass</b> and its least size the <b>Jeans length</b>; the fall time is the <b>free-fall time</b>, exactly √(3π/32Gρ); the careful balance with twice the heat is the <b>virial relation</b> of mechanics. The shrinking time is the <b>Kelvin-Helmholtz timescale</b>, and shining by shrinking the <b>Kelvin-Helmholtz mechanism</b>. The light limit is the <b>Eddington luminosity</b> or <b>Eddington limit</b>, and the electron’s catching area the <b>Thomson cross-section</b>. The lit bubble is an <b>H II region</b> or <b>emission nebula</b>, its ideal ball the <b>Strömgren sphere</b>, its radius the <b>Strömgren radius</b>, α the <b>case B recombination coefficient</b>, and the tearing photons <b>ionising</b> or <b>Lyman continuum</b> photons. The blue-green line is <b>H-beta</b>, a dying star’s shell a <b>planetary nebula</b>, and the tally of its glow the <b>Zanstra method</b>, giving the <b>Zanstra temperature</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b79b39">Hermann von Helmholtz proposed in 1854 that the Sun shines by shrinking, and William Thomson, later Lord Kelvin, worked out its timescale in “On the Age of the Sun’s Heat” (1862), finding tens of millions of years; Charles Darwin had estimated about 300 million years for the wearing down of the Weald in On the Origin of Species (1859). Clair Patterson measured the Earth’s age as about 4.55 billion years from meteorites in 1956. James Jeans gave the fall-in rule in 1902. J. J. Thomson found the electron’s catching area in the early 1900s, and Arthur Eddington set out the light limit in the 1920s, in The Internal Constitution of the Stars (1926). Herman Zanstra published his method in 1927, and Bengt Strömgren the theory of the lit bubble in 1939.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

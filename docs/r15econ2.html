@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15·econ2 · What Is a Bond Worth, and What Rate Does It Pay?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r15chem2.html">← 15·chem2 what does the area under a lab curve measure?</a><a href="r15econ3.html">next: 15·econ3 why would two borrowers swap their payments? →</a></p>
+  <div class="tags"><span class="tag econ">15·econ2 · economics</span></div>
+  <h1>What Is a Bond Worth, and What Rate Does It Pay?</h1>
+  <p data-pid="8f5212">What is a bond worth, and what rate does it pay? A bond is a promise: so much each year, and the face amount back at the end. It is bought and sold every day, at prices that move, so the rate a buyer earns is not the rate printed on it. 15econ2 priced one payment due later, and 15econ3 priced a run of equal ones. This page prices a bond as that sum, runs it backwards with 12e’s halving to find the rate a price pays, reads prices as they are quoted, strips a rate for each date out of a ladder of bond prices, builds odd bonds out of plain ones, compares taxed and untaxed rates and a coupon that follows the economy, buys bonds to meet a schedule of payments, and borrows against a bond for a few days.</p>
+  <p class="gesture" data-pid="94b5b6">Write the bond as a row of dated payments, bring each to today, and add. To find the rate in a price, trap it by halving. For a rate for each date, start with the shortest bond and work outward, one date at a time. For an odd bond, write its row as plain rows added and taken away, and price each. To meet a schedule, start at the last date and work back.</p>
+</header>
+
+<section class="class step" data-step="15econ21">
+  <h2 class="sthead"><span class="stno">15econ21</span>A Bond Is a Row of Payments</h2>
+  <p data-pid="c9b0d5">Joy buys a bond from her town. It has a face of $1,000 and a coupon of 5%: it pays $50 at the end of each of three years, and the $1,000 back with the last one. Money elsewhere earns 4% a year.</p>
+  <p data-pid="e1ffc5">Each payment is brought to today by 15econ2, and present values on one day add. The coupons are a run of equal payments, priced by 15econ3’s sum; the face is one payment more.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s bond at three rates">
+P = 50 \cdot \tfrac{1 - 1.04^{-3}}{0.04} + \tfrac{1000}{1.04^{3}} @@ coupons (15econ3), face (15econ2)
+= 138.75 + 889.00 = 1027.75 @@ at 4%
+\text{at } 5\%:\ 1000.00 @@ coupon rate equals market rate
+\htmlClass{new}{\text{at } 6\%:\ 973.27} @@ higher rate, lower price
+  </pre>
+  <p data-pid="16e393">Bond-price technique: <b>a bond’s price is the sum of the present values of its coupons and its face; it sells at its face exactly when its coupon rate equals the market rate, above face when the market rate is lower, and below when it is higher.</b> Every term falls as the rate rises (15econ4’s powers-keep-order), so a rising market rate always lowers a bond’s price.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ2.1.1</span><span class="ph understand">understand</span>How is a bond priced, and why does its price fall when the market rate rises?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ22">
+  <h2 class="sthead"><span class="stno">15econ22</span>The Rate Hidden in a Price</h2>
+  <p data-pid="477421">A week later Joy sees the same kind of bond offered at $960. What yearly rate does a buyer at that price earn, if the bond is held to the end? It is the rate i at which the bond’s payments are worth $960: 15econ4’s true rate, for a bond.</p>
+  <pre class="lines" data-k="ember" data-label="this page: trapping the rate">
+P(6\%) = 973.27 > 960,\ \ P(7\%) = 947.51 < 960 @@ in-between-value (12a)
+P(6.5\%) = 960.27 > 960 @@ the trap is [6.5%, 7%] (12e)
+\text{ten more halvings} @@ P falls as i rises: one rate only
+\htmlClass{new}{i \approx 6.51\%} @@ the rate paid at $960
+  </pre>
+  <p data-pid="6bde25">From here on, a bond’s <i>rate to the end</i> is the one yearly rate at which its payments, brought to today, add to its price.</p>
+  <p data-pid="4e737a">Rate-to-end technique: <b>to find the rate a bond pays at a given price, trap the rate at which its payments are worth that price by halving; since the price falls as the rate rises, there is exactly one.</b> It assumes every coupon can be put to work at that same rate until the end, which the market need not allow.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ2.2.1</span><span class="ph understand">understand</span>How is the rate a bond pays at a given price found, and why is there only one such rate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ23">
+  <h2 class="sthead"><span class="stno">15econ23</span>Prices as They Are Quoted</h2>
+  <p data-pid="4b5dad">Evita buys a bond between coupon dates. It pays $50 each 1 March, and she buys on 15 July. The seller has held it for part of a year and is owed that part of the next coupon, which Evita will collect in full.</p>
+  <p data-pid="abdb92">From here on, the <i>interest so far</i> is the coupon times the share of the period that has passed. The screen quotes the price without it; Evita pays the price with it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two ways to count days">
+\text{months of 30, years of 360: } \tfrac{134}{360} @@ 4 months and 14 days
+50 \times \tfrac{134}{360} = 18.61 @@ interest so far
+\text{real days: } 50 \times \tfrac{136}{365} = 18.63 @@ another market’s rule
+\htmlClass{new}{985.00 + 18.61 = 1003.61} @@ quoted price plus interest so far
+  </pre>
+  <p data-pid="ecad85">A short government bill pays no coupon. It is sold below its face and quoted by its discount, figured on the face over a year of 360 days. That understates the true rate, which is the gain over the price paid, scaled to a year of 365.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a 91-day bill of $10,000 quoted at 4.00%">
+10\,000\,\big(1 - 0.04 \times \tfrac{91}{360}\big) = 9898.89 @@ the price
+\tfrac{101.11}{9898.89} \times \tfrac{365}{91} @@ gain over price, scaled to a year
+\htmlClass{new}{\approx 4.10\%} @@ the true rate, above the quote
+  </pre>
+  <p data-pid="dd7463">Quote technique: <b>add the interest so far, the coupon times the share of the period passed under the market’s day count, to the quoted price to get the price paid; turn a bill’s discount into a true rate by taking the gain over the price paid, not over the face, and scaling by the real days in a year.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ2.3.1</span><span class="ph understand">understand</span>What is added to a quoted bond price to get the price paid, and why does a bill’s quoted discount understate its true rate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ24">
+  <h2 class="sthead"><span class="stno">15econ24</span>A Rate for Each Date</h2>
+  <p data-pid="827b85">Sarah sees three bonds, each of face 100 with yearly coupons. A one-year bond paying 3% sells at 100.00; a two-year bond paying 4% at 100.50; a three-year bond paying 5% at 101.80. Money due in one year and money due in three need not be priced at the same rate.</p>
+  <p data-pid="42fb3e">From here on, the <i>rate for a date</i> is the yearly rate at which one payment due on that date alone is brought to today. Start with the shortest bond, which has only one payment, and work outward: each bond has just one payment not yet priced.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one date at a time">
+\tfrac{103}{1 + s_1} = 100 \Rightarrow s_1 = 3.00\% @@ one payment
+\tfrac{4}{1.03} + \tfrac{104}{(1 + s_2)^2} = 100.50 @@ first coupon already priced
+(1 + s_2)^2 = \tfrac{104}{96.62} \Rightarrow s_2 \approx 3.75\% @@ square root (8i)
+\tfrac{5}{1.03} + \tfrac{5}{1.0375^2} + \tfrac{105}{(1 + s_3)^3} = 101.80 @@ 
+\htmlClass{new}{(1 + s_3)^3 = \tfrac{105}{92.30} \Rightarrow s_3 \approx 4.39\%} @@ cube root (8i)
+  </pre>
+  <p data-pid="f9bbd6">The rates also say what the market expects to be paid for lending later. Money that grows at s₂ for two years has grown at s₁ in the first, so the second year’s rate is what is left over.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rates for the years ahead">
+\tfrac{(1 + s_2)^2}{1 + s_1} - 1 \approx 4.51\% @@ the second year
+\htmlClass{new}{\tfrac{(1 + s_3)^3}{(1 + s_2)^2} - 1 \approx 5.68\%} @@ the third year
+  </pre>
+  <p data-pid="a15658">Rate-for-a-date technique: <b>from a ladder of bond prices, find the rate for each date one at a time, starting with the shortest: price every earlier payment at the rates already found, and solve for the one rate the last payment needs; the rate for a later year is the growth to its end over the growth to its start, less one.</b> With interest added without pause, the same work uses rung 17’s continuous rates.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ2.4.1</span><span class="ph understand">understand</span>How are the rates for each date stripped out of a ladder of bond prices, one at a time, and how is a rate for a later year read from them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ25">
+  <h2 class="sthead"><span class="stno">15econ25</span>Odd Bonds as Sums of Plain Ones</h2>
+  <p data-pid="193559">Randy holds a floating bond of face 100: at the start of each year the coupon is reset to the one-year rate of that day, and paid at the end of the year. On a reset date, what is it worth? Work back from the last year: whatever the rate r then is, the last payment 100 + 100r, brought back one year at r, is 100.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the floating bond, from the end back">
+\tfrac{100(1 + r)}{1 + r} = 100 @@ the last year, at its reset
+\tfrac{100r + 100}{1 + r} = 100 @@ the year before: coupon plus the 100 just found
+\htmlClass{new}{\text{worth } 100 \text{ at every reset}} @@ induction backwards (4c)
+  </pre>
+  <p data-pid="b31176">Now an upside-down bond whose coupon is 8% less the one-year rate. Its row of payments is two plain bonds of 4% coupon less one floating bond: the coupons give 2 × 4% less the rate, and the faces give 200 less 100. Price each and combine.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three years, all rates 4.5%">
+\text{plain } 4\% \text{ bond: } 98.63 @@ Bond-price technique (15econ21)
+\text{floating bond: } 100 @@ at a reset, from above
+\htmlClass{new}{2 \times 98.63 - 100 = 97.25} @@ the upside-down bond
+  </pre>
+  <p data-pid="3b655b">Take-apart technique: <b>price an odd bond by writing its row of payments as plain rows added and taken away, and pricing each: a floating bond is worth its face at every reset; an upside-down bond is two fixed bonds less a floating one; bonds that come due in a series are a sum of single bonds; a bond that never comes due is 15econ3’s coupon over the rate.</b> If the upside-down coupon cannot fall below zero, it holds a promise like 9econ4’s option as well, and is worth more.</p>
+  <p data-pid="606197">A bond whose payments grow with prices pays a rate after rising prices. Set its rate beside a plain bond’s: the rise in prices that would leave the two equal is the market’s guess at the rise to come. With plain 4.5% and price-linked 2.0%, it is 1.045 over 1.02, less one, about 2.45% a year.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ2.5.1</span><span class="ph understand">understand</span>How is an odd bond priced by writing it as plain bonds added and taken away, and why is a floating bond worth its face at each reset?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ26">
+  <h2 class="sthead"><span class="stno">15econ26</span>A Tax-Free Rate, Set Beside a Taxed One</h2>
+  <p data-pid="d2eb9e">Claire pays tax of 35% on the interest from most bonds, but none on a bond from her city. The city bond pays 3.0%; a company bond of the same length and safety pays 4.5%. Which leaves her more?</p>
+  <pre class="lines" data-k="ember" data-label="this page: what a taxed bond must pay to match">
+r_{\text{taxed}}(1 - 0.35) = 3.0\% @@ what is left after tax
+r_{\text{taxed}} = \tfrac{3.0\%}{0.65} @@ 
+\htmlClass{new}{\approx 4.62\% > 4.5\%} @@ the city bond leaves her more
+  </pre>
+  <p data-pid="d8884a">Tax-match technique: <b>to compare a tax-free rate with a taxed one, divide the tax-free rate by one less the tax rate; that is the taxed rate that would leave as much after tax.</b> The answer depends on the buyer: at a tax of 20%, the city bond matches only 3.75%, and the company bond wins.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ2.6.1</span><span class="ph understand">understand</span>How is a tax-free rate compared with a taxed one, and why does the answer depend on the buyer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ27">
+  <h2 class="sthead"><span class="stno">15econ27</span>A Coupon That Follows the Economy</h2>
+  <p data-pid="b18da5">A country offers a one-year bond of face 100 whose coupon is 2 points plus the growth of the country’s total output over the year. Mike guesses three cases: output falls by 1% with chance one in four, grows 2% with chance one half, or grows 4% with chance one in four.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bond priced by cases">
+\text{coupons: } 1,\ 4,\ 6 @@ one case each
+0.25 \times 1 + 0.5 \times 4 + 0.25 \times 6 = 3.75 @@ the price of a gamble (5stat3)
+\htmlClass{new}{\tfrac{100 + 3.75}{1.04} \approx 99.76} @@ brought to today at 4%
+  </pre>
+  <p data-pid="e6f116">Output-linked technique: <b>price a bond whose payments follow a measured quantity by listing cases with their chances, finding each payment, taking the chance-weighted payment for each date, and bringing it to today.</b> Such a bond pays least when times are hard, which is when buyers least like to be paid little, so they ask a higher rate than 4% for it; how much higher is a judgement the cases alone do not give.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ2.7.1</span><span class="ph understand">understand</span>How is a bond whose coupon follows the economy priced by cases, and why might buyers ask a higher rate for it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ28">
+  <h2 class="sthead"><span class="stno">15econ28</span>Meeting a Schedule of Payments</h2>
+  <p data-pid="efa0a9">Jean runs a small fund that must pay out $10,000 at the end of each of the next three years. She wants bonds whose coupons and faces meet those payments exactly. Three bonds of face 100 are on offer: one year at 4%, two years at 5%, three years at 6%.</p>
+  <p data-pid="497fab">Only the three-year bond pays in year three, so start there. Then the year-two payment, less what the three-year bonds already pay that year, sets the two-year bonds; then year one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from the last date back">
+\text{year } 3:\ \tfrac{10\,000}{106} \approx 94.34 @@ three-year bonds
+\text{year } 2:\ \tfrac{10\,000 - 6 \times 94.34}{105} \approx 89.85 @@ two-year bonds
+\text{year } 1:\ \tfrac{10\,000 - 566.04 - 449.24}{104} \approx 86.39 @@ one-year bonds
+\htmlClass{new}{\text{every year’s payment met}} @@ whatever rates do
+  </pre>
+  <p data-pid="92fac7">Schedule-match technique: <b>to meet a schedule of payments with bonds, start at the last date, buy the longest bond to cover it, take its coupons off every earlier payment, and repeat date by date toward today.</b> Once bought, the bonds meet the schedule whatever rates do later. With many bonds to choose from, finding the cheapest set is a problem of rung 27. A plain run of bonds coming due one per year, each reinvested at the far end as it pays, is the same idea with no fixed schedule.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ2.8.1</span><span class="ph understand">understand</span>How is a set of bonds chosen to meet a schedule of payments, and why is the work done from the last date back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ29">
+  <h2 class="sthead"><span class="stno">15econ29</span>Borrowing Against a Bond</h2>
+  <p data-pid="248a83">Terry owns a bond worth $10,000 and needs cash for a month. A bank buys it from him for $9,800 today and agrees to sell it back in 30 days for $9,816.33. It is a loan, with the bond held by the bank as a pledge.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rate and the pledge">
+\tfrac{9816.33 - 9800}{9800} \times \tfrac{360}{30} \approx 2.0\% @@ the rate on the sale and buy-back
+\tfrac{10\,000 - 9800}{10\,000} = 2\% @@ the share the bank holds back
+  </pre>
+  <p data-pid="07b5a8">From here on, the <i>hold-back</i> is the share of a pledged bond’s worth the lender does not lend. It caps how much bond each dollar of one’s own can carry: buy a bond, pledge it, buy more with what is lent, pledge that too.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one dollar of one’s own, a 2% hold-back">
+1 + 0.98 + 0.98^2 + \dots @@ bond bought at each round
+\htmlClass{new}{= \tfrac{1}{1 - 0.98} = 50} @@ endless-ratio-sum (15i)
+  </pre>
+  <p data-pid="673bea">Pledge technique: <b>read a sale and buy-back as a loan whose interest is the gap between the two prices over the first, scaled to a year; one’s own money can carry at most one over the hold-back in bonds.</b> A month’s swap of one bond for a cheaper one bought back later works the same way: the drop in price, set against the coupon given up, is the rate it lends at. Fifty to one is the most a 2% hold-back allows, and a small fall in the bond’s price then takes all of one’s own money.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ2.9.1</span><span class="ph understand">understand</span>How is the rate on a sale and buy-back found, and how does the share held back cap how much a dollar of one’s own can carry?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ210">
+  <h2 class="sthead"><span class="stno">15econ210</span>Moves to Watch Out For</h2>
+  <p data-pid="25d4b4">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the coupon rate is the rate the buyer earns}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only at a price equal to the face; at $960 the rate to the end is about 6.51% (15econ22)
+\text{higher market rates, higher bond prices}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; every payment is divided by a bigger factor, so the price falls (15econ21)
+\text{pay only the quoted price}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; add the interest so far owed to the seller (15econ23)
+\text{one rate for every date}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; strip a rate for each date from the shortest bond outward (15econ24)
+\text{compare } 3.0\% \text{ tax-free with } 4.5\% \text{ taxed as they stand}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; divide the tax-free rate by one less the tax rate first (15econ26)
+\text{start the schedule at year one}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the longest bond pays in every year: start at the last date (15econ28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ2.10.1</span><span class="ph understand">understand</span>Which move above forgets that a bond’s rate depends on the price paid for it, and what does the price change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">15·econ2.11.1</span><span class="tagq">do</span>Price a four-year bond with a yearly coupon at three market rates, and find by halving the rate it pays at a price below its face.</div>
+  <div class="chq"><span class="chid">15·econ2.11.2</span><span class="tagq">make</span>Make up a ladder of three bond prices whose rates for each date fall as the date gets later, and find the rate for each later year.</div>
+  <div class="chq"><span class="chid">15·econ2.11.3</span><span class="tagq">converse</span>A bond sells at its face when its coupon rate equals the market rate. Decide whether a bond that sells at its face must have a coupon rate equal to its rate to the end, and give a reason.</div>
+  <div class="chq"><span class="chid">15·econ2.11.4</span><span class="tagq">edge</span>Say what happens to the most a dollar of one’s own can carry as the hold-back shrinks toward nothing, and what that means for the lender.</div>
+  <div class="chq"><span class="chid">15·econ2.11.5</span><span class="tagq">open</span>Rates for later years read from bond prices are sometimes taken as forecasts of rates to come. Say what you would compare, over many years, to test how good a forecast they are.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r15chem2.html">← 15·chem2 · what does the area under a lab curve measure?</a><a href="r15econ3.html">15·econ3 · why would two borrowers swap their payments? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1d2d1f">Pricing a bond by its payments is <b>bond valuation</b>; the coupon rate and face are the <b>coupon</b> and <b>par value</b>; a bond above face sells at a <b>premium</b>, below at a <b>discount</b>. The rate to the end is the <b>yield to maturity</b>. The interest so far is <b>accrued interest</b>, the quoted price the <b>clean price</b> and the price paid the <b>dirty price</b> (full price); the ways of counting days are <b>day count conventions</b> (30/360, actual/actual, actual/360). A bill quoted on its face uses the <b>bank discount yield</b>, and the true rate is the <b>bond-equivalent yield</b>. The rate for a date is the <b>spot rate</b>, a rate for a later year the <b>forward rate</b>, finding them one at a time <b>bootstrapping</b>, and the rates drawn against the date the <b>yield curve</b>. The floating bond is a <b>floating-rate note</b>; the upside-down bond an <b>inverse floater</b>; bonds due in a series are <b>serial bonds</b>; a bond never due is a <b>perpetual bond</b> (perpetuity); a bond whose payments follow prices is an <b>inflation-indexed bond</b>, and the rise in prices that equalises the two is <b>breakeven inflation</b>. The city bond is a <b>municipal bond</b>, and the matching taxed rate its <b>tax-equivalent yield</b>; the bond that follows output is a <b>GDP-linked bond</b>. Meeting a schedule is a <b>dedicated portfolio</b> (cash-flow matching), and a run of bonds due one per year is a <b>bond ladder</b>. The sale and buy-back is a <b>repurchase agreement</b> (repo), its rate the <b>repo rate</b>, the hold-back the <b>haircut</b>, borrowing to hold more <b>leverage</b>, and the month’s swap of pooled home-loan bonds a <b>dollar roll</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c76601">Venice and other Italian cities sold shares in their public loans in the twelfth century, and their prices moved with the city’s fortunes. Britain consolidated its loans into perpetual bonds, the consols, in 1751. Irving Fisher set out in 1896 how a rate before rising prices and a rate after them are tied by the expected rise. Frederick Macaulay studied the rates on bonds of many dates in 1938. Britain began selling index-linked bonds in 1981 and the United States in 1997. The United States exempted city and state bond interest from the federal income tax from its start in 1913. Robert Shiller argued for bonds tied to national output in 1993. The Federal Reserve began lending by repurchase agreement in 1917.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

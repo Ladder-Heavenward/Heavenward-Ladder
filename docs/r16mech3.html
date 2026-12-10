@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·mech3 · How Is a Spring Chosen for the Job?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16mech2.html">← 16·mech2 how are goods moved by rail, pipe and crane?</a><a href="r16mech4.html">next: 16·mech4 how hard a jolt can a body or a parcel take? →</a></p>
+  <div class="tags"><span class="tag mech">16·mech3 · mechanical engineering</span></div>
+  <h1>How Is a Spring Chosen for the Job?</h1>
+  <p data-pid="14f8dd">How is a spring chosen for the job? A car’s coil spring, the catch on a battery cover, the spring over a garage door and a steel tube on a sign post all give way a little under load and spring back. Each is chosen for two numbers: how stiff it must be, and how hard its metal or plastic may be worked before it stops springing back. This page builds both numbers from 16phys4’s spring law and 16strc4’s stretch law with the integrals of rung 16: a coil spring as a twisted wire, the spring’s own mass, a plastic hook bent by its tip, a spring wound to match a door’s weight, and a tube that twists stiffly closed and softly slit.</p>
+  <p class="gesture" data-pid="ec2418">Cut the part in thought, find how the stress spreads across the cut, and add it up with an integral to get the load. Find how far the part gives by adding up its small twists or bends along its length. Stiffness is load over give; the stress at the worst point must stay under the material’s limit.</p>
+</header>
+
+<section class="class step" data-step="16mech31">
+  <h2 class="sthead"><span class="stno">16mech31</span>A Coil Spring Is a Twisted Wire</h2>
+  <p data-pid="622910">Jean’s car rests on four coil springs. Each is steel wire 12 mm thick, wound into coils 100 mm across, with 8 coils that work. Press the top down and the wire does not bend so much as twist: each bit of it turns a little about its own centre line.</p>
+  <p data-pid="2799ca">From here on, the <i>twist size</i> of a wire’s end is the arc that a point one unit from the centre line is carried through, so a point at distance r moves r times it (rung 21 names this measure of a turn). A <i>sideways stress</i> is a push per unit of area along a cut, not across it. The <i>sideways stiffness</i> G of a material is the sideways stress over the slant it makes, the sideways shift over the length; for steel G is about 79 000 MPa.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a round wire of thickness d and length ℓ, twisted by φ">
+\text{slant at radius } r = \tfrac{r\varphi}{\ell} @@ shift rφ over the length ℓ
+\text{stress at } r = G\,\tfrac{r\varphi}{\ell} @@ stress over slant is G
+T = \textstyle\int_0^{d/2} G\tfrac{r\varphi}{\ell}\, r \cdot 2\pi r\, dr @@ a ring of area 2πr dr at arm r
+\htmlClass{new}{T = \tfrac{G\varphi}{\ell}\cdot\tfrac{\pi d^4}{32}} @@ the table: 2π(d/2)⁴/4 (16c)
+  </pre>
+  <p data-pid="efee79">In a coil, the load F pulls at arm D/2, half the coil’s width, so the wire carries the twisting T = FD/2. The wire is πDn long for n coils, and the load end drops by D/2 times the twist size.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rate and stress of a coil spring">
+\delta = \tfrac D2 \varphi = \tfrac{8FD^3 n}{G d^4} @@ φ from the line above
+\htmlClass{new}{k = \tfrac{F}{\delta} = \tfrac{G d^4}{8 D^3 n}} @@ the spring’s rate
+\htmlClass{new}{\tau = \tfrac{8FD}{\pi d^3}} @@ stress at the wire’s skin, r = d/2
+k = \tfrac{79\,000 \cdot 12^4}{8 \cdot 100^3 \cdot 8} \approx 25.6 @@ Jean’s spring, in N per mm
+  </pre>
+  <p data-pid="2c778e">Coil-rate technique: <b>a coil spring’s rate is G d⁴/(8D³n) and the stress at its wire’s skin is 8FD/(πd³), because the coils carry the load as a twisted wire.</b> The thickness of the wire counts by its fourth power, the width of the coil by its cube, and the number of coils only by itself.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·mech3.1.1</span><span class="ph understand">understand</span>Why does the thickness of the wire count so much more than the number of coils in a coil spring’s rate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16mech32">
+  <h2 class="sthead"><span class="stno">16mech32</span>Choosing Wire and Coils, and Springs Together</h2>
+  <p data-pid="6c2d3f">Footing 1’s stress is too small on the inside of each coil. There the wire is curved tighter, and the load’s straight sideways push adds to the twist instead of cancelling it. Makers multiply by a correction that depends only on the coil’s width over the wire’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the inside of the coil, Jean’s spring">
+C = \tfrac Dd = \tfrac{100}{12} \approx 8.3 @@ from here on, the coil ratio
+K = \tfrac{4C - 1}{4C - 4} + \tfrac{0.615}{C} \approx 1.18 @@ a measured fit
+\tau = K\,\tfrac{8FD}{\pi d^3} @@ the true worst stress
+F = 4000\text{ N}:\ \tau \approx 1.18 \times 590 \approx 690 @@ MPa, under the steel’s limit
+  </pre>
+  <p data-pid="7e7ee5">Choosing technique: <b>pick a coil ratio between about 4 and 12, find the wire thickness that keeps K times 8FD/(πd³) under the material’s limit at the largest load, then choose the number of coils that gives the wanted rate.</b> Below 4 the wire is too hard to wind; above 12 the spring buckles and tangles.</p>
+  <p data-pid="9136bd">When one spring will not fit, two are used. Springs side by side both give the same distance, so their forces add; springs end to end both carry the same force, so their gives add. A spring of n coils is n one-coil springs end to end, which is why the rate has n underneath.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two springs of rates a and b">
+\text{side by side: } k = a + b @@ the forces add
+\text{end to end: } \tfrac1k = \tfrac1a + \tfrac1b @@ the gives add
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·mech3.2.1</span><span class="ph understand">understand</span>How is a coil spring’s wire thickness chosen, and how do the rates of two springs combine side by side and end to end?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16mech33">
+  <h2 class="sthead"><span class="stno">16mech33</span>The Spring’s Own Mass</h2>
+  <p data-pid="44bd5e">Claire hangs a 0.5 kg weight on a long spring of rate 200 N per metre, pulls it 0.1 m down and lets go. The spring itself has a mass of 0.3 kg, and its coils move too: those near the hook barely, those near the weight nearly as fast as the weight.</p>
+  <p data-pid="f1492a">If the spring stretches evenly, a coil a share u of the way from the fixed end moves at u times the weight’s speed v. A slice of the spring between u and u + du has a share du of its mass m.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spring’s energy of motion">
+\textstyle\int_0^1 \tfrac12 (m\,du)(uv)^2 @@ add the slices (15h)
+= \tfrac12 m v^2 \textstyle\int_0^1 u^2\,du @@ areas-scale (15e)
+\htmlClass{new}{= \tfrac12 \cdot \tfrac m3 \cdot v^2} @@ the table: 1/3
+  </pre>
+  <p data-pid="19204a">Spring-mass technique: <b>a spring moving with its load carries the energy of motion of one third of its own mass moving at the load’s speed, so add a third of the spring’s mass to the load.</b> 16phys4’s top speed A√(k/M) then uses M = 0.5 + 0.1 kg.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s top speed">
+\text{without: } 0.1\sqrt{200/0.5} = 2.0 @@ m/s
+\text{with: } 0.1\sqrt{200/0.6} \approx 1.83 @@ m/s, about a tenth less
+  </pre>
+  <p data-pid="3ef58f">The time of one bounce needs the sine and cosine of rung 21; the third of the spring’s mass is added there in just the same way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·mech3.3.1</span><span class="ph understand">understand</span>Why is a third of a spring’s mass added to its load, and what must be true of the spring’s stretch for that share to hold?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16mech34">
+  <h2 class="sthead"><span class="stno">16mech34</span>A Plastic Hook Bent by Its Tip</h2>
+  <p data-pid="2171df">The battery cover of Terry’s remote is held by a plastic hook: an arm 12 mm long, 1.5 mm thick and 6 mm wide, which must bend 1 mm at its tip to slip over a ledge. Bend it too far and the plastic stays bent, or cracks at the root.</p>
+  <p data-pid="244972">From here on, the <i>stretch share</i> is a length’s stretch over the length itself, and the <i>stretch stiffness</i> E is stress over stretch share. Under 16strc4’s stretch law a gentle bend makes the stretch share at depth y equal to y times the second slope of the arm’s line, so the bending carried is E times that second slope times the integral 16strc4 found, bt³/12. From here on, that integral is the arm’s <i>bend size</i> I.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the arm’s line w(x), root at x = 0, load F at the tip x = L">
+w^{\prime\prime} = \tfrac{F(L - x)}{EI} @@ bending is F times the arm to the tip
+w^{\prime} = \tfrac{F}{EI}\big(Lx - \tfrac{x^2}2\big) @@ level at the root (16f2)
+w = \tfrac{F}{EI}\big(\tfrac{Lx^2}2 - \tfrac{x^3}6\big) @@ no drop at the root
+\htmlClass{new}{y = w(L) = \tfrac{FL^3}{3EI}} @@ the tip’s give
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: the stretch share at the root">
+\sigma = \tfrac{6FL}{bt^2} @@ deep-beam (16strc4), bending FL
+\varepsilon = \tfrac{\sigma}{E},\ \ F = \tfrac{3EIy}{L^3} = \tfrac{Ebt^3 y}{4L^3} @@ from the give
+\htmlClass{new}{\varepsilon = \tfrac{3ty}{2L^2}} @@ b and E cancel
+\tfrac{3 \cdot 1.5 \cdot 1}{2 \cdot 144} \approx 0.016 @@ Terry’s hook: 1.6 per cent
+  </pre>
+  <p data-pid="c3172c">Hook technique: <b>a hook arm bent by y at its tip has the stretch share 3ty/(2L²) at its root, which must stay under what the plastic takes and still springs back; lengthen the arm or thin it to lower it.</b> The push to drive the hook over its ramp depends on the ramp’s slant, and adding forces at a slant waits for rung 21. Had Terry’s cover been moulded to fold open on a thin strip instead, the strip, folded right over, would have the stretch share at its face of half its thickness over the fold’s radius, so such a fold must be very thin.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·mech3.4.1</span><span class="ph understand">understand</span>How does the stretch share at a hook’s root change if the arm is made longer, or thicker, for the same tip bend?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16mech35">
+  <h2 class="sthead"><span class="stno">16mech35</span>A Spring Wound to Match a Door</h2>
+  <p data-pid="b1df98">Randy’s garage door is 2.1 m tall and weighs 785 N. As it rolls up, its panels move onto the overhead track one by one, so the weight still hanging falls in step with the height raised. Cables run from the door’s foot to drums of radius 0.05 m on a shaft, and a spring wound round the shaft turns the drums.</p>
+  <p data-pid="1b68f3">Raised by s, the door hangs with weight W(1 − s/h). The spring, wound by θ₀ at the bottom, has unwound by s/r when the door is up s, and its turning force is κ times the twist left. For a light hand at every height, spring and door must match all the way up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the match, for every s">
+\kappa\big(\theta_0 - \tfrac sr\big) = rW\big(1 - \tfrac sh\big) @@ turning force on the drum
+\kappa\theta_0 = rW,\quad \tfrac{\kappa}{r} = \tfrac{rW}{h} @@ the s-free parts, then the s parts
+\htmlClass{new}{\theta_0 = \tfrac hr,\quad \kappa = \tfrac{r^2 W}{h}} @@ wind and rate
+\tfrac{h}{2\pi r} = \tfrac{2.1}{0.314} \approx 6.7 @@ turns wound, Randy’s door
+  </pre>
+  <p data-pid="9625f9">Counterbalance technique: <b>a door whose hanging weight falls in step with its rise is balanced by a spring wound h/r at the bottom, with rate r²W/h, so the spring’s turning force falls in step with the weight.</b> Installers add about a turn more so the door stays up at the top. The areas agree: the work to lift the door, the area under W(1 − s/h), is ½Wh, and so is ½κθ₀².</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spring itself, wire d, coils D, n coils">
+\text{the wire bends, it does not twist} @@ a spring wound round a shaft
+\text{turn} = \tfrac{M\ell}{EI},\ \ I = \tfrac{\pi d^4}{64} @@ footing 4’s w″ once; half footing 1’s integral
+\htmlClass{new}{\kappa = \tfrac{E d^4}{64 D n}} @@ with ℓ = πDn
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·mech3.5.1</span><span class="ph understand">understand</span>How must a counterbalance spring’s turning force change as a door rises, and what two quantities does matching it at every height fix?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16mech36">
+  <h2 class="sthead"><span class="stno">16mech36</span>A Closed Tube Carries Twist Round Its Wall</h2>
+  <p data-pid="bca0d2">Mike’s shop sign hangs to one side of a square steel post 100 mm across with a 3 mm wall, and the wind on it twists the post with a turning force of 1000 N m. A thin wall cannot carry much stress across its thickness, so the twist must travel round the wall.</p>
+  <p data-pid="b94911">From here on, the <i>wall flow</i> q is the sideways force carried along the tube per unit length of wall, the sideways stress times the thickness. Cut a piece of wall out with two cuts along the tube: nothing else pushes it lengthways, so the flow is the same at both cuts, and so all round.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the wall flow carries the twist">
+dT = q\,ds \cdot a @@ a bit ds of wall at arm a from the axis
+a\,ds = 2 \times \text{a thin triangle’s area} @@ base ds, height a
+\htmlClass{new}{T = 2qA} @@ the triangles fill the area A inside the wall’s middle
+q = \tfrac{1000}{2 \times 0.0094} \approx 53\,000 @@ N per m; stress q/t ≈ 18 MPa
+  </pre>
+  <p data-pid="6fd15c">For the twist size, use energy. A small cube slanted by sideways stress τ stores ½τ²/G per unit volume, as 16phys4’s spring stores ½kx². Set the energy in the wall equal to the work of the turning force over a unit length of tube.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the twist per length, θ′">
+\tfrac12 T\theta^{\prime} = \textstyle\oint \tfrac{(q/t)^2}{2G}\, t\, ds @@ work in equals energy stored
+\htmlClass{new}{\theta^{\prime} = \tfrac{T}{4A^2 G}\textstyle\oint \tfrac{ds}{t}} @@ with q = T/(2A)
+  </pre>
+  <p data-pid="9ddfc5">Closed-tube technique: <b>a closed thin tube carries a turning force T as a wall flow T/(2A), where A is the area inside the middle of its wall, and twists by T∮ds/t over 4A²G per unit length.</b> The area counts by its square: for its weight, a closed tube is the stiffest shape against twist.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·mech3.6.1</span><span class="ph understand">understand</span>Why is the wall flow the same all round a closed thin tube, and why does the area inside the wall count by its square in the tube’s stiffness?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16mech37">
+  <h2 class="sthead"><span class="stno">16mech37</span>Slit It and It Goes Soft: the Soap-Film Picture</h2>
+  <p data-pid="94c46a">Evita twists the cardboard tube from a roll of kitchen paper, 40 mm across with a 1 mm wall: it is stiff. She slits it along its length with a knife and twists again: it turns like a sheet of paper. Nothing was taken away but a cut a hair wide.</p>
+  <p data-pid="9e630e">From here on, the <i>soap-film picture</i> is this: stretch a film over a hole the shape of the cross section and blow it up a little. Its slope at each point is in proportion to the sideways stress there, and twice the volume under it is in proportion to the turning force. Where the section has a closed hole, the film over the hole is a flat lid, free to rise.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a thin strip of width b and thickness t, then the tube">
+z = c\big(\tfrac{t^2}4 - y^2\big) @@ a low arch across the strip
+2b\textstyle\int_{-t/2}^{t/2} z\,dy = \tfrac{c\,b t^3}{3} @@ odd-and-even (16d); the table
+\text{slit tube: } b = 2\pi R @@ the strip bent round
+\text{closed: a lid of area } \pi R^2 \text{ at height } q @@ twice its volume: 2qA again
+  </pre>
+  <p data-pid="c00eb9">Slit technique: <b>a slit thin section resists twist only as a strip, by bt³/3, while the same section closed resists by 4A²t over its perimeter, so slitting divides its stiffness by about three times its radius over its thickness, squared.</b> For Evita’s tube, 3 × 20²/1² is 1200.</p>
+<div class="eqline c6" data-tex="\tfrac{\text{closed}}{\text{slit}} = \tfrac{2\pi R^3 t}{\frac13 2\pi R\,t^3} = \tfrac{3R^2}{t^2}"></div>
+  <p data-pid="2a9699">When a section is twisted so far that every point has reached the sideways limit k, the film becomes a heap of dry sand poured on the section, every slope at the steepest sand will stand. For a round bar the heap is a cone, a third of base times height by 16k3’s pyramid technique, and twice its volume is ⅔πR³k: a third more than the πR³k/2 at which footing 1’s skin first reached k.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·mech3.7.1</span><span class="ph understand">understand</span>What does the soap-film picture make of a slit section and of a closed one, and why does a hair-wide cut change the stiffness so much?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16mech38">
+  <h2 class="sthead"><span class="stno">16mech38</span>Moves to Watch Out For</h2>
+  <p data-pid="fe751f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{twice the wire, twice the rate}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the rate grows with the wire’s thickness to the fourth power (16mech31)
+\text{end to end: } k = a + b\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; end to end the gives add, so the reciprocals of the rates add (16mech32)
+\tau = \tfrac{8FD}{\pi d^3} \text{ is the worst stress}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the inside of the coil works harder, by the factor K (16mech32)
+\text{leave out the spring’s mass}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; allowed when the spring is light beside its load; otherwise add a third of it (16mech33)
+\text{a longer hook arm strains more}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; for the same tip bend the root strain falls as the length squared (16mech34)
+\text{a slit tube is nearly as stiff}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; slit, it twists as a strip, softer by about 3R²/t² (16mech37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·mech3.8.1</span><span class="ph understand">understand</span>Which move above treats a slit tube as if it were still closed, and what does the soap-film picture show instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·mech3.9.1</span><span class="tagq">do</span>Choose a wire thickness, coil width and number of coils for a coil spring with a given rate and a given largest load, and check its worst stress with the inside-of-the-coil correction.</div>
+  <div class="chq"><span class="chid">16·mech3.9.2</span><span class="tagq">make</span>Make a counterbalance for a door that rolls onto a drum, where the hanging weight falls as the door rises, and find the spring’s wind and rate.</div>
+  <div class="chq"><span class="chid">16·mech3.9.3</span><span class="tagq">converse</span>A spring’s rate fixes its stiffness. Decide whether two coil springs with the same rate must have the same worst stress at the same load, and give a reason or a pair that shows otherwise.</div>
+  <div class="chq"><span class="chid">16·mech3.9.4</span><span class="tagq">edge</span>Say what happens to the third-of-the-mass rule when the load is much lighter than the spring, and why the even-stretch assumption breaks.</div>
+  <div class="chq"><span class="chid">16·mech3.9.5</span><span class="tagq">open</span>The soap-film picture gives the stiffness of any cross section. Say how you would estimate the stiffness of a section with two closed holes, and what extra rule the films over the two lids must obey.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16mech2.html">← 16·mech2 · how are goods moved by rail, pipe and crane?</a><a href="r16mech4.html">16·mech4 · how hard a jolt can a body or a parcel take? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="60aaf8">The sideways stress and stiffness are <b>shear stress</b> and the <b>shear modulus</b> (modulus of rigidity); the stretch share and stretch stiffness are <b>strain</b> and <b>Young’s modulus</b>. The twist size is the angle in <b>radians</b>. The integral πd⁴/32 is the <b>polar moment of inertia</b> and the bend size is the <b>second moment of area</b>. A coil spring’s rate is its <b>spring rate</b>, the coil ratio is the <b>spring index</b> and K is the <b>Wahl correction factor</b>; springs side by side and end to end are springs <b>in parallel</b> and <b>in series</b>. The added third is the spring’s <b>effective mass</b>. The plastic hook is a <b>cantilever snap-fit</b>, and the thin moulded fold a <b>living hinge</b>. The door spring is a <b>torsion spring</b> in a <b>garage door</b> counterbalance; roller shutters are balanced the same way. The wall flow is <b>shear flow</b>, footing 6’s technique is <b>Bredt’s formula</b>, and the stiffness 4A²t over the perimeter or bt³/3 is the <b>torsion constant</b>. The soap film is the <b>membrane analogy</b> and the sand heap the <b>sand-heap analogy</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7d1b88">Charles-Augustin de Coulomb measured the twisting of wires in 1784, and Adhémar Barré de Saint-Venant solved the twisting of bars of any section in 1855. Lord Rayleigh added a third of a spring’s mass in <i>The Theory of Sound</i>, 1877. Rudolf Bredt gave the closed-tube formula in 1896, Ludwig Prandtl the soap-film picture in 1903, and Árpád Nádai the sand heap in 1923. A. M. Wahl published his correction for coil springs in the late 1920s and collected it in <i>Mechanical Springs</i>, 1944.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

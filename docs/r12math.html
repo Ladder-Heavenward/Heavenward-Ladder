@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12·math · Can a Moving Knife Always Find a Fair Cut?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r12eng.html">← 12·eng how do you track down a fault?</a><a href="r12mech2.html">next: 12·mech2 how strong must a bolt or pin be? →</a></p>
+  <div class="tags"><span class="tag math">12·math · mathematics</span></div>
+  <h1>Can a Moving Knife Always Find a Fair Cut?</h1>
+  <p data-pid="cba292">Can a moving knife always find a fair cut? Two people share a cake whose toppings are spread unevenly, and each prizes different parts of it. Cutting it into two pieces of equal size is easy; cutting it so that both agree each piece is worth exactly half seems to need a referee who can read minds. It does not. Slide a cut steadily across. A share that starts too small and ends too big has, by 12a’s intermediate value technique, a place where it is exactly fair. This page uses that one fact on cakes, tarts, fields, pancakes, strings of beads, two climbers on a mountain and a shared flat’s rent, and then, for tastes that are constant on pieces, works the fair cuts out by hand.</p>
+  <p class="gesture" data-pid="600c77">Find a quantity that moves without jumps as the knife moves, starts below the target and ends above it. Often the trick is to run the knife until the pieces have swapped, so the quantity at the end is the whole less the quantity at the start: one of the two is at most half, the other at least half. Then 12a gives a place where it is exactly half. When the steps are whole beads or whole prices, a count that moves by at most one each step does the same job.</p>
+</header>
+
+<section class="class step" data-step="12math1">
+  <h2 class="sthead"><span class="stno">12math1</span>Two Knives, Exactly Half for Both</h2>
+  <p data-pid="4d56bc">Joy and Evita share a long cake bar: nuts at one end, cherries in the middle, cream at the other. From here on, on this page, a person’s <i>worth</i> of a piece is the share of the whole cake she thinks the piece is worth, a real from 0 to 1. We take it that a person’s worth of the piece between two knives changes without jumps as the knives slide.</p>
+  <p data-pid="ebf6c7">Joy slides one knife in from the left. Her worth of the piece to its left starts at 0 and ends at 1, so by 12a it is exactly ½ at some place a. Now she holds two knives, at the left end and at a, and slides them both to the right, moving the right knife so that the piece between always has worth ½ to her. She stops when the left knife reaches a; the right knife is then at the far end.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s worth of the piece between">
+\text{start: piece } [0, a],\ \text{worth } e @@ 
+\text{end: piece } [a, 1],\ \text{worth } 1 - e @@ the rest of the cake
+g = \text{Evita’s worth} - \tfrac{1}{2} @@ from e − ½ to ½ − e
+\htmlClass{new}{g = 0 \text{ somewhere}} @@ opposite signs, or 0 already (12a)
+  </pre>
+  <p data-pid="926255">Evita calls “stop” at that moment. The piece between the knives is worth exactly ½ to Joy, because she kept it so, and exactly ½ to Evita, because she called it. Two-knife technique: <b>one person slides two knives keeping the piece between worth exactly half to herself, until the piece has become the rest of the cake; the other’s worth of it then runs from some value to one less that value, so at some moment it is exactly half for both.</b></p>
+<div class="eqline c6" data-tex="e - \tfrac12 \ \text{ and } \ \tfrac12 - e \text{ have opposite signs}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·math.1.1</span><span class="ph understand">understand</span>How does sliding two knives together give a piece both people value at exactly half, and where does the intermediate value technique enter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12math2">
+  <h2 class="sthead"><span class="stno">12math2</span>A Round Cake Cut From the Centre</h2>
+  <p data-pid="c63d86">Claire and Sarah share a round fruit tart with the fruit piled more on one side. They will cut it with two cuts from the centre to the rim, so each gets a slice shaped like a wedge, and angles are counted in 12phys1’s turns.</p>
+  <p data-pid="91407f">Claire places the two cuts so that the wedge between them, going round one way, has worth ½ to her. She turns both cuts slowly round the centre, moving the second so that her wedge keeps worth ½. When the first cut reaches where the second began, her wedge is exactly the other half of the tart.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s worth of Claire’s wedge">
+\text{start: } s @@ 
+\text{end: } 1 - s @@ the wedges have swapped
+\htmlClass{new}{\text{exactly } \tfrac12 \text{ at some turn}} @@ 12a, as in footing 1
+  </pre>
+  <p data-pid="b5dc0f">Wedge technique: <b>two cuts from the centre, turned together while one person keeps the wedge between them worth half to herself, reach a place where the wedge is worth exactly half to the other as well.</b> It is footing 1 bent into a circle. With three or more people the circle shows its own face: a split by cuts from the centre in which nobody prefers another’s wedge, and which cannot be bettered for one person without worsening another, need not exist.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·math.2.1</span><span class="ph understand">understand</span>How do two cuts from the centre, turned together, give a wedge that both people value at exactly half?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12math3">
+  <h2 class="sthead"><span class="stno">12math3</span>Land That Touches Its Own Fence</h2>
+  <p data-pid="8da0ac">Two farms lie on either side of a field that is to be shared between them. Each farm wants its share to be in one piece and to touch its own fence, and each values the field’s parts differently: one prizes the pond, the other the flat ground.</p>
+  <p data-pid="1e82ee">A straight line across the field, parallel to the fences, can fail. If both farms prize the same pond, close to one fence, the farm on the far side can be left with less than half by its own reckoning wherever the line goes. Curving the line, so that a narrow arm of one share reaches round to the pond, can mend it.</p>
+  <p data-pid="c10a51">Fence technique: <b>a field between neighbours can always be shared so that each share is in one piece, touches its owner’s fence, and is worth at least an equal share to its owner by its own reckoning.</b> The proof, for any number of neighbours and fields of any shape, needs rung 34’s ideas of being in one piece; this page states it and uses the straight line only where the straight line works.</p>
+<div class="eqline c6" data-tex="\text{each share: one piece, own fence, worth} \ge \tfrac{1}{n}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·math.3.1</span><span class="ph understand">understand</span>What three things does the fence technique promise each neighbour, and why can a straight line across the field fail to give them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12math4">
+  <h2 class="sthead"><span class="stno">12math4</span>One Straight Cut Halves Two Pancakes</h2>
+  <p data-pid="8a80e3">Terry has two pancakes of odd shapes on one plate and wants one straight cut that halves both, by area. Each pancake is one piece with no holes.</p>
+  <p data-pid="595327">Fix a direction for the cut. Slide a line in that direction across the plate: the area of the first pancake on its left runs from none to all, so by 12a one place halves it, and since the pancake is in one piece there is only one such place. Call it the halving line for that direction. Turn the direction through half a turn and the halving line is the same line with its left and right swapped.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the second pancake, by direction">
+d = \text{its area on the left} - \tfrac12 \text{ of it} @@ for each direction
+d \text{ after half a turn} = -d @@ left and right swap
+\htmlClass{new}{d = 0 \text{ in some direction}} @@ 12a, on the turns
+  </pre>
+  <p data-pid="4d6999">Pancake technique: <b>for two shapes in a plane, each in one piece, some single straight line halves both: for every direction take the line that halves the first, and turn the direction half a turn; the second shape’s excess on the left changes sign, so in some direction it is 0.</b> That the halving line moves without jumps as the direction turns is taken as true here.</p>
+  <p data-pid="cb9aaa">Three solids in space, two slices of bread and the ham between them, can always be halved by one flat cut. The proof turns the direction of the cut over every direction in space at once, and needs rung 34.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·math.4.1</span><span class="ph understand">understand</span>Why does turning a direction through half a turn guarantee one straight line that halves two shapes at once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12math5">
+  <h2 class="sthead"><span class="stno">12math5</span>Two Sisters and a String of Beads</h2>
+  <p data-pid="875845">Randy’s two daughters share a string of 12 beads, 6 red and 6 blue, opened at its clasp. They want each to get 3 red and 3 blue, with as few cuts as they can manage. The string reads, from one end: R R R B R R B B R B B B.</p>
+  <p data-pid="a9a25f">From here on, on this page, the <i>window</i> is a run of 6 beads next to each other, half the string. Its two ends are two cuts: one sister takes the window, the other the two bits outside it. Slide the window one bead at a time from the start of the string to its end, and count the reds in it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reds in the window of 6">
+\text{beads } 1 \text{ to } 6:\ 5 \text{ red} @@ too many
+\text{beads } 2 \text{ to } 7:\ 4 \text{ red} @@ one bead out, one in
+\text{beads } 3 \text{ to } 8:\ 3 \text{ red} @@ exactly half the reds
+\htmlClass{new}{\text{and } 6 - 3 = 3 \text{ blue}} @@ half of all beads, so half the blues
+  </pre>
+  <p data-pid="03d6b2">Each slide drops one bead and takes one in, so the red count changes by at most one. At the last place, beads 7 to 12, the window is the other half of the string, with 6 − 5 = 1 red. A count that starts at 5 and ends at 1 in steps of at most one cannot skip 3. Bead technique: <b>with two kinds of bead, each in even number, a window of half the string slid along it reaches a place holding half of each kind, so two cuts share the string fairly; a whole count that moves by at most one each step and passes from below a target to above it takes the target exactly.</b></p>
+  <p data-pid="4c7240">With more kinds of bead, as many cuts as there are kinds always suffice, and no fewer can always do it. That proof needs rung 34, the same turning over every direction as the bread and ham.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·math.5.1</span><span class="ph understand">understand</span>How does sliding a window of half the string guarantee a fair share of two kinds of bead with two cuts, and why can the count not skip the target?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12math6">
+  <h2 class="sthead"><span class="stno">12math6</span>Two Climbers at One Height</h2>
+  <p data-pid="813a3f">Mike and Jean stand at sea level at the two ends of a ridge walk that rises and falls over peaks and valleys. They want to walk towards each other and meet, keeping always at exactly the same height. Each may walk forward or back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a ridge, heights in hundreds of metres">
+\text{Mike’s end } 0,\ \text{peak } 4,\ \text{valley } 1,\ \text{peak } 3,\ \text{Jean’s end } 0 @@ the turning points
+\text{both climb to } 3 @@ Jean on the peak of 3
+\text{Jean descends to } 1;\ \text{Mike walks back down to } 1 @@ Mike must go backwards
+\htmlClass{new}{\text{both climb to } 4} @@ they meet on the peak of 4
+  </pre>
+  <p data-pid="009738">From here on, on this page, a <i>state</i> is a pair of places, one for each climber, at the same height. Where neither is on a turning point, they can move together up or together down: two ways. Where one stands on a peak and the other on a slope, the one on the peak must come down, either side, and the other down too: two ways again. At the two starting ends there is only one way, up.</p>
+  <p data-pid="24c2e3">Ridge technique: <b>on a ridge with finitely many peaks and valleys, two climbers starting at its two ends at the same height can always move so that they keep the same height and meet; following the moves from the start never leaves a state with no way on, and once they have swapped sides they must have met, since their gap has changed sign (12a).</b> That following the moves can never trap them is a count of the ends of routes, every join counted from both its ends, which rung 42 makes a general tool. With endlessly many wiggles the walk can fail.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·math.6.1</span><span class="ph understand">understand</span>What is a state of the two climbers, and why must climbers who have swapped sides have met?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12math7">
+  <h2 class="sthead"><span class="stno">12math7</span>Sharing the Rent So Nobody Envies</h2>
+  <p data-pid="b753ef">Jean and Terry rent a flat with a big room and a small one for 1000 a month together. They must agree who takes which room and how to split the rent, so that neither would rather have the other’s room at the other’s price. From here on, a division is <i>envy-free</i> when nobody would rather have another’s share. Each would always take a free room over one that costs money.</p>
+  <p data-pid="f03b67">Write p for the big room’s rent; the small room costs 1000 − p. Mark p every 100 from 0 to 1000, and give the marks to Jean and Terry in turn. At each mark its owner says which room she would take at that split.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>big room’s rent</th><th>owner</th><th>would take</th></tr>
+    <tr><th>0 to 400</th><td>in turn, Jean first</td><td>big (at 0 it is free)</td></tr>
+    <tr><th>500</th><td>Terry</td><td>big</td></tr>
+    <tr><th>600</th><td>Jean</td><td>small</td></tr>
+    <tr><th>700 to 1000</th><td>in turn</td><td>small (at 1000 it is free)</td></tr>
+  </table></div>
+  <p data-pid="07f105">The answers start “big” and end “small”, so somewhere two neighbouring marks change, and since the owners take turns the two marks belong to different people: Terry says big at 500, Jean says small at 600. Give Terry the big room at a rent between: each is within one gap of a split where she is content. Halve the gap and repeat, and the splits close on one where neither envies the other, by rung 10’s limits.</p>
+  <p data-pid="cda95b">Rent technique: <b>lay the splits of the rent in a line of marks owned in turn; the answers at the two ends differ, so two neighbouring marks of different owners name different rooms, and a fine enough line puts each person within one gap of being content with her own room.</b> For three people the splits form a triangle, and a walk through the small triangles finds one whose three corners, of three owners, name three different rooms; the count that guarantees the walk ends is rung 42’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·math.7.1</span><span class="ph understand">understand</span>Why must two neighbouring marks of different owners name different rooms, and how does making the marks closer approach a split nobody envies?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12math8">
+  <h2 class="sthead"><span class="stno">12math8</span>Working the Cut Out by Hand</h2>
+  <p data-pid="f361df">Mike and Randy share a cake bar, chocolate on the left half and vanilla on the right. Mike likes chocolate three times as much as vanilla; Randy likes them the same. From here on, on this page, a person’s <i>rate</i> on a part is his worth of each unit of its length, with the whole bar of length 1. Here the rates are constant on each half: on the chocolate Mike 3/2 and Randy 1, on the vanilla Mike ½ and Randy 1. The cut is at x, with Mike to the left.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike left of x, x at most ½">
+\text{Mike’s worth} = \tfrac{3}{2} x @@ rate 3/2 on the chocolate
+\text{Randy’s worth} = 1 - x @@ rate 1 everywhere
+\tfrac{3}{2} x = 1 - x \Rightarrow x = \tfrac{2}{5} @@ equal worths
+\htmlClass{new}{\text{each gets } \tfrac{3}{5}} @@ the equal cut
+  </pre>
+  <p data-pid="51418f">Three aims give three cuts. The <i>equal cut</i> gives both the same worth: x = 2/5, ⅗ each. The <i>most-total cut</i> gives each part to whoever rates it higher: chocolate to Mike, vanilla to Randy, x = ½, worths ¾ and ½, total 1¼ against 1⅕. The <i>best-for-the-worse-off cut</i> makes the smaller worth as large as it can be; with one cut and two people it is the equal cut, since moving the knife from it lowers one of the two worths.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>cut</th><th>Mike</th><th>Randy</th><th>total</th><th>smaller</th></tr>
+    <tr><th>equal, x = 2/5</th><td>3/5</td><td>3/5</td><td>6/5</td><td>3/5</td></tr>
+    <tr><th>most total, x = 1/2</th><td>3/4</td><td>1/2</td><td>5/4</td><td>1/2</td></tr>
+  </table></div>
+  <p data-pid="026f9f">Piecewise technique: <b>when each person’s rate is constant on each part, a share’s worth is a sum of lengths times rates, a line in the cut place on each part, so the cut for any of these aims is found by solving on each part in turn and comparing.</b> Both cuts here are envy-free: at the equal cut each values the other’s piece at ⅖, under half. In general, some division is always both envy-free and such that no other division is better for one and worse for nobody; the proof needs rung 34. And a division where each values every other piece at under an equal share exists exactly when the people’s tastes are not all the same.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·math.8.1</span><span class="ph understand">understand</span>When rates are constant on parts, how is the cut that equalises worths found, and how do the equal and most-total aims differ?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12math9">
+  <h2 class="sthead"><span class="stno">12math9</span>Moves to Watch Out For</h2>
+  <p data-pid="8df929">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one knife where one person sees half}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; that is half for one person only; the other’s worth of it can be anything (12math1)
+\text{the first pancake’s halving line halves both}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only in some direction, found by turning half a turn (12math4)
+\text{two kinds of bead need many cuts}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a window of half the string, slid along, needs only two (12math5)
+\text{the climbers need only ever climb}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; sometimes one must walk back down to keep the heights equal (12math6)
+\text{split the rent by room size}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; nothing makes that envy-free; the marks owned in turn find a split that is (12math7)
+\text{the most-total cut is the fairest}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it can leave one person with less than the equal cut gives (12math8)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·math.9.1</span><span class="ph understand">understand</span>Which move above trusts a single knife placed by one person, and what does the second knife add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">12·math.10.1</span><span class="tagq">do</span>Choose two people’s rates, constant on three parts of a bar, and find the equal cut, the most-total cut and the best-for-the-worse-off cut.</div>
+  <div class="chq"><span class="chid">12·math.10.2</span><span class="tagq">make</span>Make up a string of beads of two kinds, each in even number, where the window of half the string reaches half of each kind only at its very last place, or show none exists.</div>
+  <div class="chq"><span class="chid">12·math.10.3</span><span class="tagq">converse</span>An envy-free division of a cake between two people gives each at least half by her own reckoning. Decide whether a division giving each at least half must be envy-free, for two people and for three.</div>
+  <div class="chq"><span class="chid">12·math.10.4</span><span class="tagq">edge</span>Two people have exactly the same tastes. Say which of this page’s cuts coincide, and what becomes of a division where each values the other’s piece at under half.</div>
+  <div class="chq"><span class="chid">12·math.10.5</span><span class="tagq">open</span>Envy-free sharing of a cake among many people by finitely many cuts is known to be possible, but the best known plans use enormously many cuts. Say what you would measure to compare two such plans.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r12eng.html">← 12·eng · how do you track down a fault?</a><a href="r12mech2.html">12·mech2 · how strong must a bolt or pin be? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="396b11">Sliding a knife is a <b>moving-knife procedure</b>; a piece worth exactly half to both is an <b>exact division</b> or <b>consensus halving</b>, and footing 1 is <b>Austin’s moving-knife procedure</b>. Footing 2 is <b>fair pie-cutting</b>, footing 3 the <b>Hill and Beck land division problem</b>. Footing 4 is the <b>pancake problem</b>, the flat case of the <b>ham sandwich result</b>; footing 5 is <b>necklace splitting</b>, and footing 6 the <b>mountain climbing problem</b>. Footing 7 is <b>rental harmony</b>, and its walk through small triangles is <b>Sperner’s labelling result</b>. In footing 8 the rates make <b>piecewise-constant valuations</b>; the equal cut is <b>equitable</b>, the most-total cut <b>utilitarian</b>, the best-for-the-worse-off cut <b>egalitarian</b>; a division no other beats for one without hurting another is <b>Pareto efficient</b>, the existence of one that is also envy-free is <b>Weller’s result</b>, and each valuing every other piece under an equal share is <b>super envy-freeness</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="94f080">Hugo Steinhaus posed the ham sandwich question in 1938, Stefan Banach answered it, and Arthur Stone and John Tukey proved the general form in 1942. Steinhaus also opened the study of fair division in the 1940s. Lester Dubins and Edwin Spanier described moving knives in 1961; A. K. Austin gave the two-knife procedure in 1982. Theodore Hill posed the land problem in 1983 and Anatole Beck solved it in 1987. Charles Goldberg and Douglas West, and Noga Alon and West, proved necklace splitting in the 1980s. Tatsuo Homma treated the climbers in 1952, and J. V. Whittaker and J. P. Huneke in the 1960s. Emanuel Sperner gave his labelling result in 1928; Francis Su applied it to rent in 1999, after an idea of Forest Simmons. Dietrich Weller proved his result in 1985, and Julius Barbanel settled super envy-freeness in 1996.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

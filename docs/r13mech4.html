@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·mech4 · How Do You Stop Something Moving Fast?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13mech3.html">← 13·mech3 how big a heater does a building need?</a><a href="r13nav2.html">next: 13·nav2 what goes in and what comes out of a lake? →</a></p>
+  <div class="tags"><span class="tag mech">13·mech4 · mechanical engineering</span></div>
+  <h1>How Do You Stop Something Moving Fast?</h1>
+  <p data-pid="dcc944">How do you stop something moving fast? A cyclist squeezes a lever with two fingers and stops a rider ten times heavier than the squeeze. A car stops in a few car lengths without skidding. A lorry coming down a mountain pass must not let its brakes grow hot enough to fail, and an airliner on the runway must lose two hundred kilometres an hour before the tarmac ends. Every stop takes the energy of motion, and sometimes the energy of height, and turns it into heat or into climbing; and every stop is limited by how hard tyres grip the road. This page multiplies a bicycle brake’s levers, reads a tyre’s grip against its slip and finds where 13k’s slope sign says the peak is, finds the energy of motion and puts it into the brakes as heat, holds a lorry’s speed on a long descent by 13mech’s power run in reverse, sizes an escape ramp, and adds up what stops a landed airliner.</p>
+  <p class="gesture" data-pid="8d0356">Follow the force from hand to ground through each lever, then multiply by the grip share for the friction. A steady deceleration stops a thing in its speed squared over twice the deceleration. The energy of motion is half the mass times the speed squared; with the energy of height, it must all go somewhere: into the brakes’ heat, into a climb, into gravel, or into the air. On a long descent compare the power to be shed with what the engine can absorb.</p>
+</header>
+
+<section class="class step" data-step="13mech41">
+  <h2 class="sthead"><span class="stno">13mech41</span>A Bicycle Brake Is Two Levers and a Grip</h2>
+  <p data-pid="8037ef">Claire squeezes her brake lever with 50 newtons. The lever turns about a pivot, her fingers 80 mm from it and the cable 20 mm from it, so the cable pulls four times as hard (12phys2). At the wheel the cable closes two long arms, each pressing its pad on the rim with twice the cable’s pull.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s front brake">
+50 \times \tfrac{80}{20} = 200 \text{ N} @@ cable pull, the hand lever
+200 \times 2 = 400 \text{ N} @@ each pad, the arm lever
+2 \times 0.6 \times 400 = 480 \text{ N} @@ grip share 0.6, two pads
+\htmlClass{new}{\tfrac{480 \times 0.31}{0.34} \approx 440 \text{ N}} @@ at the tyre: rim over wheel radius
+  </pre>
+  <p data-pid="062194">Lever technique: <b>a brake’s stopping force is the hand’s force times each lever ratio in turn, times the grip share of the pads, times the number of pads, scaled by the radius where the pads work over the radius of the wheel.</b> Claire and her bike weigh 90 kg, so 440 N slows them by about 4.9 m/s each second (13phys5).</p>
+  <p data-pid="8e6dc2">Squeeze harder and a new limit comes: the back wheel lifts. Take turning effects (12phys3) about the front tyre’s contact. Her weight, 0.65 m behind it, holds the back down; the slowing, acting at her centre 1.1 m up, tips her forward. They balance at a slowing of g times 0.65 over 1.1.</p>
+<div class="eqline c6" data-tex="9.8 \times \tfrac{0.65}{1.1} \approx 5.8 \text{ m/s}^2"></div>
+  <p data-pid="0db4c7">Older bikes pressed a pad on top of the tyre, and many still brake by pedalling backwards, which spreads shoes inside the back hub. That brake works only on the back wheel, which carries less weight the harder the bike slows, so it can never stop as fast as a good front brake.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·mech4.1.1</span><span class="ph understand">understand</span>How is a bicycle brake’s stopping force found from its levers and grip, and what limits how hard the front brake can be used?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13mech42">
+  <h2 class="sthead"><span class="stno">13mech42</span>Grip Peaks Before the Wheel Locks</h2>
+  <p data-pid="e8c757">Jean’s car brakes on a dry road. A braked wheel turns a little slower than the road passes under it. From here on, a wheel’s <i>slip</i> is how much slower it turns, as a share of the car’s speed: 0 for a free wheel, 1 for a locked one. Its <i>grip share</i> is the braking force over the weight on it.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>slip</th><th>0</th><th>0.05</th><th>0.10</th><th>0.15</th><th>0.20</th><th>0.40</th><th>1</th></tr>
+    <tr><th>grip share</th><td>0</td><td>0.60</td><td>0.85</td><td>0.90</td><td>0.88</td><td>0.80</td><td>0.70</td></tr>
+  </table></div>
+  <p data-pid="a8f47d">Left of the peak the grip curve’s slope is positive: more slip, more grip, and the wheel steadies itself. Right of it the slope is negative (13k’s slope sign): more slip gives less grip, the wheel slows further, and it runs away to lock. A locked tyre also loses almost all its sideways grip, so the car cannot steer.</p>
+  <p data-pid="e7db59">A steady deceleration a stops a car from speed v in time v over a, and in that time it goes v squared over twice a (13phys5’s braking car, 9phys4’s falling distance run as a slowing).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s car from 25 m/s">
+\tfrac{25^2}{2 \times 0.70 \times 9.8} \approx 46 \text{ m} @@ locked
+\htmlClass{new}{\tfrac{25^2}{2 \times 0.85 \times 9.8} \approx 38 \text{ m}} @@ held near the peak
+  </pre>
+  <p data-pid="ab0e32">Jean’s car holds the wheels near the peak by a loop: a sensor reads each wheel’s speed; when a wheel slows faster than the car could, it is past the peak, so the valve lets the pressure off; when the wheel speeds up again the pressure goes back on, many times a second. Anti-lock technique: <b>grip rises with slip to a peak and falls after it; braking is held near the peak by releasing a wheel’s pressure when it slows faster than the vehicle can and reapplying when it recovers, which stops shorter than a locked wheel and keeps the steering.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·mech4.2.1</span><span class="ph understand">understand</span>Why does a wheel past the peak of its grip curve run away to lock, and how does an anti-lock loop keep it near the peak?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13mech43">
+  <h2 class="sthead"><span class="stno">13mech43</span>The Energy of Motion Goes Into the Brakes</h2>
+  <p data-pid="9f57db">Randy drives a 1,500 kg car down a mountain road. Each stop from 25 m/s, at a steady deceleration a, needs a braking force of 1,500 times a over the stopping distance of footing 2. Work is force times distance (12phys), and a cancels.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one stop from speed v, mass m">
+m a \times \tfrac{v^2}{2a} = \tfrac{1}{2} m v^2 @@ force times distance
+\tfrac{1}{2} \times 1500 \times 25^2 \approx 469 \text{ kJ} @@ Randy, from 25 m/s
+\htmlClass{new}{(\tfrac{1}{2} m v^2)' = m v v' = F v} @@ chain technique (13e): power, 13mech2
+  </pre>
+  <p data-pid="361e92">From here on, a thing’s <i>energy of motion</i> is half its mass times its speed squared. The last line says its slope is the braking power at every instant, steady force or not; that a function whose slope is 0 at every instant never changes is rung 14’s, and with it the brakes take exactly the fall of the energy of motion.</p>
+  <p data-pid="5981ee">The heat lands in the discs: about 32 kg of iron, which warms by 0.45 joules per gram per degree (11chem). Coming down 1,000 m of height at a steady speed, the brakes must take the energy of height as well, m g times the drop (13mech3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s discs, 32 kg of iron">
+\tfrac{469\,000}{32\,000 \times 0.45} \approx 33 \text{ degrees} @@ one stop
+\tfrac{1500 \times 9.8 \times 1000}{14\,400} \approx 1000 \text{ degrees} @@ the whole descent, if kept
+\htmlClass{new}{\text{the air carries most away, or the pads fade}} @@ use a low gear
+  </pre>
+  <p data-pid="8d073b">Fade technique: <b>the heat a stop puts in the brakes is the fall of the energy of motion, half the mass times the speed squared, plus the mass times g times any drop in height; over the discs’ mass times their heat per gram per degree it gives their temperature rise, and pads lose grip once that rise is more than the air can carry away.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·mech4.3.1</span><span class="ph understand">understand</span>What is the energy of motion, how is it shown to be what a stop puts into the brakes, and why do brakes fade on a long descent?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13mech44">
+  <h2 class="sthead"><span class="stno">13mech44</span>Holding Speed on a Long Descent</h2>
+  <p data-pid="fceb35">Terry drives a 36,000 kg lorry down a grade that drops 6 m for every 100 m of road. 13mech3 priced a climb at m g r v. Going down at a steady speed the same power must be shed, less what rolling and the air take (13mech4’s two laws, which here help him slow).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry at 20 m/s, r = 0.06">
+36\,000 \times 9.8 \times 0.06 \times 20 \approx 423 \text{ kW} @@ height given up
+42 + 29 = 71 \text{ kW} @@ rolling and air take
+\htmlClass{new}{423 - 71 = 352 \text{ kW}} @@ power to shed
+  </pre>
+  <p data-pid="084360">Terry’s engine brake, which makes the engine squeeze air and throw it away, can take about 300 kW in a low gear at high engine speed; a fluid brake on the driveshaft can take more. The power to shed falls as he slows, since its slope in v is positive here, so there is a highest speed his engine brake can hold alone: near 16.6 m/s, about 60 km/h, by 13m’s tangent steps.</p>
+<div class="eqline c6" data-tex="P(v) = mg(r - c)\,v - k v^3"></div>
+  <p data-pid="213d02">Descent technique: <b>on a long descent at steady speed the power to shed is the mass times g times the grade times the speed, less the rolling and air drag’s power; choose a gear and a speed at which that power is no more than the engine brake or driveshaft brake can take for as long as the hill lasts, and keep the wheel brakes cool for stopping.</b> Road signs give the grade measured on the level; for grades like this the two differ by a tiny share, held in trust until rung 18.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·mech4.4.1</span><span class="ph understand">understand</span>How is the power a vehicle must shed on a steady descent found, and how does it choose the gear and speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13mech45">
+  <h2 class="sthead"><span class="stno">13mech45</span>A Ramp of Gravel Stops a Runaway</h2>
+  <p data-pid="299b74">Mike drives the pass where Terry’s brakes might fail. At the bottom of the steep part, a lane leaves the road and climbs up into a deep bed of loose gravel. A lorry that enters it at speed v gives its energy of motion to two things: height, as it climbs, and the gravel, which drags on the wheels as they sink.</p>
+  <p data-pid="45d36f">Over a ramp length L with rise r per metre, the climb takes m g r L; the gravel drags with a share c of the weight, taking c m g L (12phys’s work). Set their sum equal to the energy of motion and the mass cancels.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a lorry at 36 m/s">
+\tfrac{1}{2} m v^2 = m g (r + c) L @@ energy in, height and drag out
+L = \tfrac{v^2}{2 g (r + c)} @@ mass cancels
+\tfrac{36^2}{2 \times 9.8 \times (0.10 + 0.25)} \approx 189 \text{ m} @@ climbing ramp
+\htmlClass{new}{\tfrac{36^2}{2 \times 9.8 \times 0.25} \approx 264 \text{ m}} @@ a level bed
+  </pre>
+  <p data-pid="c125ba">Ramp technique: <b>an escape ramp stops a vehicle in its speed squared over twice g times the sum of the ramp’s rise per metre and the bed’s drag share; the vehicle’s mass does not matter, and a steeper ramp or a deeper bed is shorter.</b> Where the land will not give a long ramp, a short steep one with deep gravel does the job.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·mech4.5.1</span><span class="ph understand">understand</span>How long must an escape ramp be, and why does the vehicle’s mass not matter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13mech46">
+  <h2 class="sthead"><span class="stno">13mech46</span>Stopping a Landed Airliner</h2>
+  <p data-pid="410514">Evita’s airliner touches down at 70 m/s. Three things slow it: the wheel brakes; the air’s drag, helped by panels that rise from the wings, spoil the lift and press the weight onto the wheels; and the engines, whose blast is turned forward by doors behind them. Treat each as a steady deceleration and add them (13phys5: forces add, so decelerations add).</p>
+  <pre class="lines" data-k="ember" data-label="this page: ground roll from 70 m/s">
+\tfrac{70^2}{2 \times (3.0 + 0.5 + 1.2)} \approx 520 \text{ m} @@ brakes, drag, turned blast
+\tfrac{70^2}{2 \times (3.0 + 0.5)} = 700 \text{ m} @@ no turned blast
+\htmlClass{new}{\tfrac{70^2}{2 \times (1.5 + 0.5 + 1.2)} \approx 770 \text{ m}} @@ wet runway, brakes halved
+  </pre>
+  <p data-pid="976d24">Drag and turned blast both grow with speed, so they are biggest at touchdown; a steady figure is an average over the roll, and following them as they change is rung 16’s work. On a wet runway the brakes lose grip but the blast does not, so it saves the most where it is needed most.</p>
+  <p data-pid="8ef394">Most airliners also have a brake setting that holds a chosen total deceleration. Then the brakes give only what the drag and blast leave over, so turning the blast forward no longer shortens the roll: it saves heat in the brakes instead (footing 3). Landing technique: <b>the decelerations of brakes, drag and turned blast add into one, and the ground roll is the touchdown speed squared over twice that sum; each device saves the difference it makes to that roll, unless the brakes are set to hold a chosen total, when it saves brake heat instead.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·mech4.6.1</span><span class="ph understand">understand</span>How do the brakes, drag and turned engine blast combine into a landing roll, and what does turning the blast forward save when the brakes hold a set deceleration?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13mech47">
+  <h2 class="sthead"><span class="stno">13mech47</span>Moves to Watch Out For</h2>
+  <p data-pid="d34d5a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{lock the wheels for the shortest stop}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; grip falls past the peak; a locked wheel stops longer and cannot steer (13mech42)
+\text{twice the speed, twice the distance}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; stopping distance grows with the speed squared: four times (13mech42)
+\text{ride the wheel brakes all the way down}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the height’s energy heats the discs until the pads fade (13mech43)
+\text{a heavier lorry needs a longer ramp}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the mass cancels; only speed, rise and drag share count (13mech45)
+\text{turned blast always shortens the roll}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; with the brakes holding a set total it saves brake heat instead (13mech46)
+\text{squeeze the front brake as hard as you can}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; past g times reach over height the back wheel lifts (13mech41)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·mech4.7.1</span><span class="ph understand">understand</span>Which move above trusts that a locked wheel stops shortest, and what does the grip curve show instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·mech4.8.1</span><span class="tagq">do</span>Measure the lever lengths on a bicycle brake you can reach, and work out the stopping force at the tyre for a firm squeeze, then the slowing at which the back wheel would lift.</div>
+  <div class="chq"><span class="chid">13·mech4.8.2</span><span class="tagq">make</span>Make up a vehicle, a hill and an engine brake such that the speed the engine brake can hold alone is about half the road’s speed limit.</div>
+  <div class="chq"><span class="chid">13·mech4.8.3</span><span class="tagq">converse</span>A vehicle whose energy of motion is shared between height and drag stops on the ramp. Decide whether a ramp that only climbs, with no drag at all, can stop a vehicle for good, and say what happens next.</div>
+  <div class="chq"><span class="chid">13·mech4.8.4</span><span class="tagq">edge</span>Let the grade of a descent equal the rolling drag share. Say what power must be shed at any speed, and what the vehicle does with no brakes at all.</div>
+  <div class="chq"><span class="chid">13·mech4.8.5</span><span class="tagq">open</span>Tyre makers measure grip curves on test roads, and the curve changes with rain, ice and rubber. Say how an anti-lock loop could find the peak of a curve it has never seen, using only wheel and vehicle speeds.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13mech3.html">← 13·mech3 · how big a heater does a building need?</a><a href="r13nav2.html">13·nav2 · what goes in and what comes out of a lake? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="dcba3d">The long-armed rim brake is the <b>V brake</b> (linear-pull brake); the pad on the tyre top is the <b>spoon brake</b>; braking by pedalling backwards is the <b>coaster brake</b>. The grip share is the <b>coefficient of friction</b>, the back wheel lifting is a <b>stoppie</b> or going over the handlebars, and the slip is the <b>wheel slip ratio</b>. The loop is the <b>anti-lock braking system</b> (ABS); the first, for aircraft, was the <b>Maxaret</b>. A system that applies full force when the pedal is pushed fast is <b>emergency brake assist</b>; brakes worked through signals are <b>electronically controlled brakes</b>, and the motorcycle kind that also works when leaning is <b>motorcycle stability control</b> (cornering ABS). The energy of motion is <b>kinetic energy</b>, ½mv², and the energy of height <b>potential energy</b>, mgh; grip lost to heat is <b>brake fade</b>. The engine brake is a <b>compression release engine brake</b>; others are the <b>exhaust brake</b>, the <b>transmission brake</b> and the driveshaft <b>retarder</b>. The escape lane is a <b>runaway truck ramp</b> with an <b>arrester bed</b>. The wing panels are <b>spoilers</b> or lift dumpers (with <b>air brakes</b>), the turned blast <b>thrust reversal</b> (the door kind is a <b>target-type reverser</b>), and the set deceleration is <b>autobrake</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="fd8255">Dunlop’s Maxaret anti-skid unit came into service on aircraft in the early 1950s. Bosch and Mercedes-Benz offered electronic ABS on a production car in 1978. Clessie Cummins patented the compression release engine brake, sold as the Jake Brake from about 1961. Escape ramps with gravel beds spread on mountain highways in the United States from the 1970s. Thrust reversers came into service on jet airliners in the late 1950s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12·comp2 · Can Every Small Machine Be Written as a Pattern?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r12chem4.html">← 12·chem4 how is a metal cleaned up after it leaves the rock?</a><a href="r12cvl.html">next: 12·cvl how is ground cut, bored and anchored? →</a></p>
+  <div class="tags"><span class="tag comp">12·comp2 · computing</span></div>
+  <h1>Can Every Small Machine Be Written as a Pattern?</h1>
+  <p data-pid="f35ea3">Can every small machine be written as a pattern? 12comp10 wrote a postcode check as a pattern, and said a machine with no memory checks it. This page runs that the other way: it takes 12comp5’s machine and boils it down, one state at a time, to a single pattern. Then it puts patterns to work. It matches file names with two wildcards, finds a short pattern that takes a matcher longer than a lifetime, repairs a word filter that blocks innocent words, builds a chatbot from a few dozen patterns, steers a game character with a tree of ands and ors, and gives a machine clocks without losing the finite count of states that made 12comp9’s questions answerable.</p>
+  <p class="gesture" data-pid="4030d1">A machine and a pattern are two ways of writing the same check. Remove a machine’s states one by one, writing on each link the pattern of what can be read along it, and a pattern is left. Everywhere a pattern is used, ask two things: which strings does it really match, and how many steps does the matcher take to say so?</p>
+</header>
+
+<section class="class step" data-step="12comp21">
+  <h2 class="sthead"><span class="stno">12comp21</span>From a Machine Back to a Pattern</h2>
+  <p data-pid="fda343">A hallway light has one switch. A log writes t for each flip of the switch and n for each minute with no flip. The light starts off. A machine with no memory checks the logs that leave it off: two states, off and on, start and accept at off, and t moves from each to the other while n stays put (12comp5).</p>
+  <p data-pid="b2b3fc">Patterns need two marks beyond 12comp10’s. From here on, on this page, a bar | in a pattern means or, and a star after a part means that part any number of times in a row, none included; a plus means one or more times. So n* matches ε, n, nn and so on.</p>
+  <pre class="lines" data-k="ember" data-label="this page: removing the state on">
+\text{fresh start} \xrightarrow{\varepsilon} \text{off} \xrightarrow{\varepsilon} \text{fresh end} @@ two new states, empty links
+\text{off} \xrightarrow{t} \text{on},\ \ \text{on loops } n,\ \ \text{on} \xrightarrow{t} \text{off} @@ the way through on
+\text{off loops } \texttt{n|tn*t} @@ in, loop starred, out; joined by |
+\htmlClass{new}{\texttt{(n|tn*t)*}} @@ remove off: the pattern
+  </pre>
+  <p data-pid="3b4dba">Machine-to-pattern technique: <b>give the machine one fresh start and one fresh end, joined by empty links, then remove its other states one at a time; for every way in through a removed state and out again, write the link in, the state’s own loop starred and the link out, and join it with | to any link already there; when only the fresh start and end are left, the label between them is the pattern.</b> The cost is length: each removal can multiply the labels, so the pattern may be far longer than the machine.</p>
+  <p data-pid="b5b544">The same answer comes by substitution. Write, for each state, the pattern of everything that leads from it to an accept. A line of the shape X = A X | B, where A cannot match ε, has the one answer X = A*B: read A as often as you like, then B. Use it on on, put the result into off, and use it again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same pattern by substitution">
+\text{On} = n\,\text{On} \mid t\,\text{Off} @@ from on: n stays, t goes
+\text{On} = n^{*}t\,\text{Off} @@ X = AX | B gives X = A*B
+\text{Off} = (n \mid tn^{*}t)\,\text{Off} \mid \varepsilon @@ substituted into off’s line
+\htmlClass{new}{\text{Off} = (n \mid tn^{*}t)^{*}} @@ once more
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·comp2.1.1</span><span class="ph understand">understand</span>How is a machine with no memory turned into a pattern by removing states, and what does a line of the shape X equals A X or B give by substitution?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12comp22">
+  <h2 class="sthead"><span class="stno">12comp22</span>Two Wildcards for File Names</h2>
+  <p data-pid="e1a16c">Claire keeps thousands of photos and wants every file whose name ends in a given way. Her computer takes a pattern with two wildcards: a question mark stands for any one character, and a star for any run of characters, none included. So <i>*coa</i> asks for names ending “coa”.</p>
+  <p data-pid="0ba07c">A matcher walks along the name and the pattern together. A letter must equal its letter, and a question mark takes one character. At a star it notes where the star is and where in the name it began, swallowing nothing yet. On a mismatch it returns to the last star noted, lets it swallow one more character, and walks on from there.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>step</th><th>name read</th><th>pattern</th><th>what happens</th></tr>
+    <tr><th>1</th><td>·cocoa</td><td>*·coa</td><td>star noted, swallows nothing</td></tr>
+    <tr><th>2</th><td>co·coa</td><td>*co·a</td><td>c and o match; c against a fails</td></tr>
+    <tr><th>3</th><td>c·ocoa</td><td>*·coa</td><td>star swallows c; o against c fails</td></tr>
+    <tr><th>4</th><td>co·coa</td><td>*·coa</td><td>star swallows co</td></tr>
+    <tr><th>5</th><td>cocoa·</td><td>*coa·</td><td>c, o, a match: both ends reached</td></tr>
+  </table></div>
+  <p data-pid="77aeaf">Wildcard technique: <b>walk the name and the pattern together, letting a question mark take any one character; at a star, note it and let it swallow nothing; on a mismatch go back to the last star noted and let it swallow one more character; the name matches when both reach their ends together, any stars left at the end swallowing nothing.</b> Only the last star is ever revisited. The fixed text between two stars can always be matched at its leftmost place, and anything an earlier star could have taken, a later star can take instead.</p>
+<div class="eqline c6" data-tex="\text{steps} \le \text{name length} \times \text{pattern length}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·comp2.2.1</span><span class="ph understand">understand</span>How does a wildcard matcher handle a star when it meets a mismatch, and why does it never need to go back past the last star?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12comp23">
+  <h2 class="sthead"><span class="stno">12comp23</span>A Pattern That Takes a Lifetime</h2>
+  <p data-pid="7156af">Mike’s form checks a field with a pattern of the shape <i>(a+)+b</i>: runs of a, then b. Someone types thirty a’s and no b. The form stops answering. His matcher is the backtracking kind of 7comp1: it tries one way to match, and at a dead end undoes its last choice and takes the next.</p>
+  <p data-pid="f7f409">The inner a+ takes a run, and the outer plus repeats it, so every way to cut the a’s into runs is a way to match them. Between n letters there are n − 1 gaps, each cut or not, and 4g’s powers count the choices. Every one fails at the end, for want of a b, so the matcher tries them all before it says no.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ways to cut n letters into runs">
+n - 1 \text{ gaps, each cut or not} @@ two choices per gap
+2^{\,n-1} \text{ ways, each tried} @@ all fail without a b
+n = 30:\ 2^{29} \approx 537{,}000{,}000 @@ one more letter doubles it
+\htmlClass{new}{\texttt{a+b}:\ \text{one way to match}} @@ the same strings
+  </pre>
+  <p data-pid="80cc34">Blow-up technique: <b>a repeat inside a repeat, whose inner part can match the same text in more than one way, makes a backtracking matcher try a number of splits that doubles with each added letter; rewrite the pattern so each string has one way to match, or use a matcher built from the machine, which reads each letter once.</b> Footing 1 says every pattern has a machine; 12comp5’s machine takes one step per letter, whatever the pattern.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·comp2.3.1</span><span class="ph understand">understand</span>What shape of pattern makes a backtracking matcher slow, why does each added letter double its work, and what are the two ways to repair it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12comp24">
+  <h2 class="sthead"><span class="stno">12comp24</span>A Filter That Blocks Innocent Words</h2>
+  <p data-pid="f61217">Sarah runs a chat for a school club and blocks any message containing the rude sense of “ass”. Within a day, members cannot write class, glass or passenger. Her filter checks for the letters anywhere, the pattern <i>.*ass.*</i>, where a dot stands for any one character.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>word</th><th>holds the letters</th><th>meant to block</th></tr>
+    <tr><th>class</th><td>yes</td><td>no</td></tr>
+    <tr><th>grass</th><td>yes</td><td>no</td></tr>
+    <tr><th>assess</th><td>yes</td><td>no</td></tr>
+    <tr><th>embassy</th><td>yes</td><td>no</td></tr>
+    <tr><th>passenger</th><td>yes</td><td>no</td></tr>
+    <tr><th>ass</th><td>yes</td><td>yes</td></tr>
+  </table></div>
+  <p data-pid="da17d3">Of six words blocked, five were innocent. She counts the same way over a list of ordinary words, then repairs the pattern so the letters must stand alone: a space, a stop or the end of the message on each side. Class and glass now pass. A short allow list keeps the few phrases she still wants, and a short block list catches the joined-up forms the repair now misses.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two filters, one word list">
+\texttt{.*ass.*}:\ \text{6 blocked, 5 innocent} @@ letters anywhere
+\text{letters alone}:\ \text{1 blocked, 0 innocent} @@ a non-letter each side
+\htmlClass{new}{\text{misses: joined or spaced-out spellings}} @@ the price of the repair
+  </pre>
+  <p data-pid="623188">Whole-word technique: <b>a filter that blocks every text containing a string also blocks every innocent word that contains it; count its false blocks on a list of ordinary words, then match the string only as a whole word, and keep short allow and block lists for the cases that rule gets wrong.</b> Every repair trades false blocks for misses; the word list shows how many of each.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·comp2.4.1</span><span class="ph understand">understand</span>Why does a filter that looks for a string anywhere block innocent words, and what does matching whole words gain and lose?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12comp25">
+  <h2 class="sthead"><span class="stno">12comp25</span>A Chatbot From a Few Dozen Patterns</h2>
+  <p data-pid="232301">Jean types to a chatbot: “I am worried about my exam.” It answers: “How long have you been worried about your exam?” It understands nothing. It found a keyword, matched a pattern, swapped some words and filled a template.</p>
+  <p data-pid="08efc2">From here on, on this page, a <i>keyword rule</i> has a keyword with a rank, a taking-apart pattern written with footing 2’s stars, and a putting-together template that names the pieces the stars took. The bot picks the input’s highest-ranked keyword, matches its pattern, swaps I for you and my for your in the pieces, and fills the template.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one reply, step by step">
+\text{keywords found: “I am”, “my”} @@ “I am” ranks higher
+\texttt{* I am *}:\ \text{piece 2} = \text{worried about my exam} @@ the taking-apart pattern
+\text{swap: my} \to \text{your} @@ pronouns turned round
+\htmlClass{new}{\text{How long have you been (2)?}} @@ the template, filled
+  </pre>
+  <p data-pid="7aae63">The rule for “my” also saves a reply on a stack: “Earlier you said your exam worried you.” Later, when Jean types something no keyword matches, the bot takes the top reply off the stack, and only when the stack is empty does it say “Please go on.”</p>
+  <p data-pid="36d8cf">Keyword-rule technique: <b>to reply, find the input’s highest-ranked keyword, match that keyword’s taking-apart pattern, turn the pronouns round in the pieces and put them into its template; some rules also push a reply onto a stack, and when no keyword fires the bot pops that stack before falling back on a stock reply.</b> A few dozen rules give a conversation that feels attentive, which is why people trusted it more than its makers expected.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·comp2.5.1</span><span class="ph understand">understand</span>What are the parts of a keyword rule, and what does a keyword chatbot do when no keyword in the input matches?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12comp26">
+  <h2 class="sthead"><span class="stno">12comp26</span>A Tree of Ands and Ors for a Game Character</h2>
+  <p data-pid="c23405">In Terry’s game, Serena the cat must do something sensible every frame: eat if she is hungry and her bowl is full, chase a toy if she sees one, and otherwise nap. Terry writes it as a tree.</p>
+  <p data-pid="a2175b">From here on, on this page, an <i>in-turn node</i> runs its children left to right and fails at the first child that fails, as 1c’s and is F once one part is F; a <i>first-that-works node</i> runs its children left to right and succeeds at the first that succeeds, as 1c’s or. A leaf is a check or an action, and an action can also answer “still running”.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Serena’s tree, one frame">
+\text{first-that-works: (eat, chase, nap)} @@ the root
+\text{eat} = \text{in turn: hungry?, bowl full?, walk, eat} @@ hungry? fails: eat fails
+\text{chase} = \text{in turn: sees toy?, run at toy} @@ sees a toy; running
+\htmlClass{new}{\text{answer: running; nap not tried}} @@ the root stops there
+  </pre>
+  <p data-pid="e22e39">Choice-tree technique: <b>choose an agent’s next action by walking a tree from its root each frame: an in-turn node runs its children until one fails, a first-that-works node until one succeeds, and an action still under way answers running, which stops the walk there.</b> Order is priority: the leftmost branch that can work wins. A state machine for the same cat needs a link from each state to every other, and every new behaviour adds links to all of them; the tree adds one branch.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·comp2.6.1</span><span class="ph understand">understand</span>How do the two kinds of inner node in a choice tree decide success or failure, and why is adding a behaviour easier in a tree than in a state machine?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12comp27">
+  <h2 class="sthead"><span class="stno">12comp27</span>A Machine With Clocks</h2>
+  <p data-pid="ac7e57">Evita checks the plan for a crossing light. After the button, the walk light must come on no sooner than 5 seconds and no later than 30; then it stays on for exactly 10. A machine with states idle, waiting and walk can say the order, but not the times. So she adds a clock.</p>
+  <p data-pid="b2b8b3">From here on, on this page, a <i>clock</i> is a real number that grows at one second per second in every state; a link may be <i>guarded</i> by an inequality comparing a clock with a whole number (8g), and may set a clock back to 0. A state may also have a limit the clock must keep while the machine stays there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the crossing, one clock x">
+\text{idle} \xrightarrow{\text{button},\ x := 0} \text{waiting} @@ start timing
+\text{waiting} \xrightarrow{x \ge 5,\ x := 0} \text{walk} @@ no sooner than five
+\text{stay in waiting while } x \le 30 @@ no later than thirty
+\text{walk} \xrightarrow{x = 10} \text{idle} @@ exactly ten seconds
+x:\ \{0\},\,(0,1),\,\{1\},\,\cdots,\,\{30\},\,x > 30 @@ 62 regions, by 11f’s floor
+  </pre>
+  <p data-pid="ae6b35">A clock takes endlessly many values, so a search of 4math31’s kind seems hopeless. But a guard only compares the clock with whole numbers up to the largest one used, 30. Two values with the same floor, both whole or both not, pass the same guards now and after every wait. With more clocks, the order of their parts after the point counts too.</p>
+  <p data-pid="29af43">Clock-region technique: <b>add clocks to a state machine, guard each move by comparing clocks with whole numbers, and decide whether a state can be reached by grouping clock values into finitely many regions: the same floor up to the largest number used, whether each value is whole, and the order of the clocks’ parts after the point; then search the regions as 4math31 searched states.</b> Evita asks whether walk can come on within 5 seconds of the button: no region where x is below 5 passes the guard, so it cannot.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·comp2.7.1</span><span class="ph understand">understand</span>Why can a machine whose clocks take endlessly many values still be searched to the end, and what decides which region a clock value is in?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12comp28">
+  <h2 class="sthead"><span class="stno">12comp28</span>Moves to Watch Out For</h2>
+  <p data-pid="2de333">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{remove a state, drop its loop}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the loop is read any number of times between in and out: it goes in starred (12comp21)
+\text{on a mismatch, try every earlier star}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it still finds the right answer, but only the last star ever needs revisiting (12comp22)
+\texttt{(a+)+b} \text{ is fine: the strings are simple}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the strings are simple; the ways to match them double with each letter (12comp23)
+\text{the filter blocked it, so it was rude}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a string inside a word is not the word; count the false blocks (12comp24)
+\text{the chatbot answered well, so it understood}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it matched a pattern and filled a template (12comp25)
+\text{in-turn node: run every child, then decide}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it stops at the first failure, as an and does (12comp26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·comp2.8.1</span><span class="ph understand">understand</span>Which move above judges a pattern by the strings it matches instead of the ways it can match them, and what does that cost a backtracking matcher?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">12·comp2.9.1</span><span class="tagq">do</span>Take the remainder machine of the core rung page, remove its states in two different orders, and check that the two patterns you get match the same strings.</div>
+  <div class="chq"><span class="chid">12·comp2.9.2</span><span class="tagq">make</span>Make a choice tree for a game character of your own with at least three branches, and say what it does in a frame where every check but the last fails.</div>
+  <div class="chq"><span class="chid">12·comp2.9.3</span><span class="tagq">converse</span>Every machine with no memory gives a pattern by state removal. Decide whether every pattern built from letters, bars, stars and brackets is checked by some machine with no memory, and give the construction or a pattern that fails.</div>
+  <div class="chq"><span class="chid">12·comp2.9.4</span><span class="tagq">edge</span>Say what a wildcard matcher does with a pattern that is a single star, and with an empty name against a pattern of stars only.</div>
+  <div class="chq"><span class="chid">12·comp2.9.5</span><span class="tagq">open</span>A chatbot of keyword rules can hold a short conversation. Say what you would test to decide whether a program understands what it is told, and whether any test of replies alone could settle it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r12chem4.html">← 12·chem4 · how is a metal cleaned up after it leaves the rock?</a><a href="r12cvl.html">12·cvl · how is ground cut, bored and anchored? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="478275">A pattern with bar, star and brackets is a <b>regular expression</b>; the star is the <b>Kleene star</b>. Removing states is <b>state elimination</b> (the machine with labels on its links is a <b>generalised nondeterministic finite automaton</b>), the substitution rule X = AX | B gives X = A*B is <b>Arden’s rule</b>, and a cousin built on a table is <b>Kleene’s algorithm</b>; that patterns and memoryless machines check the same languages is <b>Kleene’s</b> result. Footing 2 is <b>wildcard matching</b>, or <b>glob</b> matching; the walk with one remembered star is <b>Krauss’s wildcard-matching algorithm</b>, and <b>wildmat</b> is an older matcher of the same kind. Footing 3 is <b>catastrophic backtracking</b>, and its use against a server is <b>ReDoS</b>, regular-expression denial of service. Footing 4 is the <b>Scunthorpe problem</b>. Footing 5 is <b>ELIZA</b>, whose best-known script is <b>DOCTOR</b>; its parts are <b>keywords</b>, <b>decomposition rules</b>, <b>reassembly rules</b> and a <b>memory</b> stack. Footing 6 is a <b>behaviour tree</b>, with <b>sequence</b> and <b>selector</b> (fallback) nodes; footing 7 is a <b>timed automaton</b>, its guards are <b>clock constraints</b>, its state limits <b>invariants</b>, and its finite grouping the <b>region construction</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7f325e">Stephen Kleene showed in 1951, published 1956, that his regular events are exactly what finite nets check. Dean Arden gave his rule in 1961, and Janusz Brzozowski and Edward McCluskey set out state elimination in 1963. Wildcards for file names go back to the first versions of Unix around 1971; Rich Salz wrote wildmat in 1986, and Kirk Krauss published his algorithm in 2008. James Davis and others traced how backtracking blow-ups took real services offline, among them a widely used programmers’ question site in 2016 and a large web network in 2019. The Scunthorpe problem is named for the English town whose people could not sign up to an online service in 1996 because its name holds a rude word. Joseph Weizenbaum wrote ELIZA at MIT and described it in 1966. Damian Isla described behaviour trees for game characters in 2005. Rajeev Alur and David Dill introduced timed automata in 1990 and gave the region construction in 1994.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12·econ2 · What Price Clears the Order Book?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r12cvl.html">← 12·cvl how is ground cut, bored and anchored?</a><a href="r12eng.html">next: 12·eng how do you track down a fault? →</a></p>
+  <div class="tags"><span class="tag econ">12·econ2 · economics</span></div>
+  <h1>What Price Clears the Order Book?</h1>
+  <p data-pid="ec91c1">What price clears the order book? Before a market opens, buyers leave orders saying how many shares they want and the most they will pay, and sellers leave orders saying how many they offer and the least they will take. At the open, one price must be chosen for everyone. 12econ proved that a matching price exists when buying and selling change smoothly with the price; a book of orders changes in steps, and steps can jump past each other. This page sorts the book with rung 2’s sort, finds the price that trades the most, fills orders by price and then by time, spreads a big order over several markets, fixes a lending rate that one false quote can barely move, and prices trades in a pool that keeps the product of its two holdings fixed.</p>
+  <p class="gesture" data-pid="dd4e88">Sort the bids from highest down and the offers from lowest up. At each price, add up how much would be bought and how much would be sold; the smaller of the two is what can trade. Choose the price where that is greatest, then hand out the fills down each queue: best price first, earliest order first among equals.</p>
+</header>
+
+<section class="class step" data-step="12econ21">
+  <h2 class="sthead"><span class="stno">12econ21</span>Bids Down, Offers Up</h2>
+  <p data-pid="2c8fd8">Shares in a ferry company open for trading at nine. By then Randy’s book holds four bids, orders to buy, and four offers, orders to sell. Each says an amount and a price limit.</p>
+  <p data-pid="91e816">From here on, on this page, the <i>bid queue</i> is the bids sorted from the highest price down, and the <i>offer queue</i> is the offers sorted from the lowest price up, each by rung 2’s sort. Among orders at one price, the earlier comes first.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>bid queue</th><th>amount</th><th>at most</th><th></th><th>offer queue</th><th>amount</th><th>at least</th></tr>
+    <tr><th>Joy</th><td>10</td><td>$5.10</td><td></td><th>Randy</th><td>10</td><td>$4.95</td></tr>
+    <tr><th>Evita</th><td>20</td><td>$5.05</td><td></td><th>Jean</th><td>15</td><td>$5.00</td></tr>
+    <tr><th>Sarah</th><td>15</td><td>$5.00</td><td></td><th>Terry</th><td>20</td><td>$5.05</td></tr>
+    <tr><th>Claire</th><td>10</td><td>$4.95</td><td></td><th>Mike</th><td>10</td><td>$5.10</td></tr>
+  </table></div>
+  <p data-pid="48039a">Book technique: <b>sort the bids by price from the highest down and the offers from the lowest up, breaking ties by time; the top of each queue is the best bid and the best offer, and trade is possible exactly when the best bid is at least the best offer.</b> Here Joy’s $5.10 is above Randy’s $4.95, so trades are waiting.</p>
+<div class="eqline c6" data-tex="\text{trade possible} \iff \text{best bid} \ge \text{best offer}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·econ2.1.1</span><span class="ph understand">understand</span>How are the two queues of an order book sorted, and what tells you at a glance whether any trade is possible?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12econ22">
+  <h2 class="sthead"><span class="stno">12econ22</span>Where the Staircases Cross</h2>
+  <p data-pid="e118df">At each price p, the buyers are everyone whose limit is at least p, and the sellers everyone whose limit is at most p. Add their amounts. The smaller sum is what can trade at p, because each share needs one buyer and one seller.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s book at each price">
+\$4.95:\ \text{buy } 55,\ \text{sell } 10 \to 10 @@ shortage
+\$5.00:\ \text{buy } 45,\ \text{sell } 25 \to 25 @@ shortage
+\$5.05:\ \text{buy } 30,\ \text{sell } 45 \to \htmlClass{new}{30} @@ surplus, and the most
+\$5.10:\ \text{buy } 10,\ \text{sell } 55 \to 10 @@ surplus
+  </pre>
+  <p data-pid="130699">Drawn against price, the amount bought falls in steps and the amount sold rises in steps: two staircases. Between $5.00 and $5.05 the gap turns from shortage to surplus, yet no price has the two equal. 12econ’s in-between price needed continuous gaps; a staircase has 11f’s breaks, and jumps over the matching value.</p>
+  <p data-pid="ddf128">Clearing technique: <b>for each price in the book, take the smaller of the amount bid at or above it and the amount offered at or below it; clear at the price where that is greatest, and break a tie by the smaller leftover.</b> Randy clears at $5.05, and 30 shares trade.</p>
+<div class="eqline c6" data-tex="\text{traded}(p) = \min\big(\text{bid at} \ge p,\ \text{offered at} \le p\big)"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·econ2.2.1</span><span class="ph understand">understand</span>How is the clearing price of a book found when the two staircases never meet at an equal amount, and why need they not meet?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12econ23">
+  <h2 class="sthead"><span class="stno">12econ23</span>Fills Follow the Queue</h2>
+  <p data-pid="e8ea1e">At $5.05, Joy and Evita want 30 and get all of it. Randy, Jean and Terry offer 45, but only 30 sell. Randy and Jean asked less, so they go first and sell all they offered: 25. Terry, last in the offer queue, sells only 5, and his other 15 wait in the book.</p>
+  <p data-pid="9b5e55">After the open, orders arrive one at a time. At 9:31 Evita offers 10 more at $5.05, behind Terry’s 15 at the same price, which came first. Then Joy bids for 20 at up to $5.10. Her bid crosses the book and eats down the offer queue.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s bid for 20 after the open">
+\text{Terry, } \$5.05,\ \text{since nine}:\ 15 @@ same price, earlier
+\text{Evita, } \$5.05,\ \text{since 9:31}:\ 5 @@ the rest of Joy’s 20
+\htmlClass{new}{\text{Evita’s other } 5 \text{ wait at the top}} @@ the new best offer
+  </pre>
+  <p data-pid="692fd4">Queue technique: <b>an order that crosses the book fills against the other side best price first, and among orders at one price, earliest first; what it cannot fill within its limit waits in its own queue.</b> Every trade is at the price of the order already waiting, so Joy pays $5.05, not her limit.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·econ2.3.1</span><span class="ph understand">understand</span>In what order does an arriving order fill against the book, and at whose price is each trade made?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12econ24">
+  <h2 class="sthead"><span class="stno">12econ24</span>One Order, Several Books</h2>
+  <p data-pid="d8ec1c">Mike must buy 3,000 shares, and the same shares trade in three markets, each with its own book and its own fee per share. The cheapest-looking market is not always the cheapest once its fee is added.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>market</th><th>offered</th><th>price</th><th>fee</th><th>cost a share</th></tr>
+    <tr><th>A</th><td>1,000</td><td>$5.05</td><td>$0.003</td><td>$5.053</td></tr>
+    <tr><th>B</th><td>800</td><td>$5.04</td><td>$0.008</td><td>$5.048</td></tr>
+    <tr><th>B</th><td>1,500</td><td>$5.07</td><td>$0.008</td><td>$5.078</td></tr>
+    <tr><th>C</th><td>1,200</td><td>$5.05</td><td>$0.000</td><td>$5.050</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s 3,000, cheapest cost first">
+800 \times 5.048 = 4{,}038.40 @@ market B
+1{,}200 \times 5.050 = 6{,}060.00 @@ market C
+1{,}000 \times 5.053 = 5{,}053.00 @@ market A
+\htmlClass{new}{15{,}151.40 \div 3{,}000 \approx 5.0505} @@ the average cost
+  </pre>
+  <p data-pid="bf8481">Routing technique: <b>to fill a large order across several books, add each market’s fee to every offer, pool all the offers in one queue by that cost, and take from the top until the order is filled.</b> Each share is bought separately, so the cheapest set of shares is the cheapest share, then the next cheapest, and so on. A real router must also be quick, because the books move while it works.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·econ2.4.1</span><span class="ph understand">understand</span>How should a large order be split across several books with different fees, and why does taking the cheapest share first give the lowest total?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12econ25">
+  <h2 class="sthead"><span class="stno">12econ25</span>A Rate One Liar Can Barely Move</h2>
+  <p data-pid="9ccb27">Each morning eight banks tell a panel the rate at which they could borrow, and the panel publishes one rate that loans across the city follow. A bank that gains from a higher rate might be tempted to quote high. So the panel does not take the plain mean.</p>
+  <p data-pid="fd46a0">It sorts the quotes, drops the top quarter and the bottom quarter, and averages the middle half. From here on, on this page, that is a <i>trimmed fixing</i>. In the lines below, one bank turns its true 3.15% into 3.60%.</p>
+  <pre class="lines" data-k="ember" data-label="this page: eight quotes, in %">
+3.10,\ 3.12,\ \underline{3.12,\ 3.13,\ 3.14,\ 3.15},\ 3.15,\ 3.19 @@ sorted; keep the middle four
+\text{trimmed: } 12.54 \div 4 = 3.135 @@ plain mean: 3.1375
+\text{one } 3.15 \to 3.60:\ \text{trimmed still } 3.135 @@ dropped at the top
+\htmlClass{new}{\text{plain mean: } 25.55 \div 8 \approx 3.194} @@ moved by more than 0.05
+  </pre>
+  <p data-pid="c03801">A wild quote falls off the end. A sly one stays inside. Changing one quote moves each sorted place by at most one place, so the kept quotes can rise at most to the next quotes up: the sum of the kept four rises by at most 3.15 − 3.12, the reach from the lowest kept quote to the first dropped quote above.</p>
+  <p data-pid="920486">Trimmed-fixing technique: <b>sort the panel’s quotes, drop the same number from each end, and average the rest; one false quote, however wild, can then move the fixing up by at most the reach from the lowest kept quote to the first dropped quote above, over the number kept, and down likewise.</b> Here that is 0.03 over 4, under a hundredth of a percent.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·econ2.5.1</span><span class="ph understand">understand</span>How is a trimmed fixing made, and what limits how far one false quote can move it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12econ26">
+  <h2 class="sthead"><span class="stno">12econ26</span>A Pool That Keeps a Product Fixed</h2>
+  <p data-pid="16879b">Terry’s exchange has no book at all. It keeps a pool of 100 gold tokens and $200,000, and it trades with anyone by one rule: after the trade, the tokens times the dollars must still be 20,000,000. Buying tokens takes them out; dollars must go in until the product is back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: buying 10 tokens">
+xy = 100 \times 200{,}000 = 20{,}000{,}000 @@ the fixed product
+x = 90:\ y = 20{,}000{,}000 \div 90 \approx 222{,}222 @@ dollars after
+\text{paid} \approx 22{,}222:\ 2{,}222 \text{ a token} @@ the average price
+\htmlClass{new}{y \div x = 2{,}000 \text{ before}} @@ the small-trade price
+  </pre>
+  <p data-pid="f7e0b6">From here on, on this page, a <i>fixed-product pool</i> holds x of one thing and y of another and allows a trade only if xy is the same after it. Its points lie on 9g’s curve y = k/x. Taking a out costs y·a/(x − a), so the average price a unit is y/(x − a), and as a shrinks to 0 that heads to y/x (rung 10). The price of a slope at one point is rung 13’s.</p>
+<div class="eqline c6" data-tex="\text{paid for } a = \dfrac{y\,a}{x - a}"></div>
+  <p data-pid="ddf786">Pool technique: <b>a fixed-product pool quotes any trade from the rule that the product of its two holdings stays the same; the average price of taking a units out of x is y/(x − a), above the small-trade price y/x by the share a/(x − a), so the bigger the trade against the pool, the worse its price.</b> Buying 10 of 100 tokens paid 10/90, about 11%, over the small-trade price.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·econ2.6.1</span><span class="ph understand">understand</span>How does a fixed-product pool price a trade, and why does a larger trade get a worse average price?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12econ27">
+  <h2 class="sthead"><span class="stno">12econ27</span>What a Pool’s Owner Gives Up</h2>
+  <p data-pid="758f8c">Sarah put 10 tokens and $20,000 into a pool of her own when a token was worth $2,000. Outside, the price climbs to $8,000. Traders buy her cheap tokens until the pool’s small-trade price y/x is $8,000 too.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s pool after the price climbs">
+xy = 200{,}000,\ \ y \div x = 8{,}000 @@ both must hold
+x = \sqrt{200{,}000 \div 8{,}000} = 5,\ \ y = 40{,}000 @@ 8i’s roots
+\text{pool: } 5 \times 8{,}000 + 40{,}000 = 80{,}000 @@ 
+\htmlClass{new}{\text{kept outside: } 10 \times 8{,}000 + 20{,}000 = 100{,}000} @@ holding beats the pool
+  </pre>
+  <p data-pid="b6ee22">In general, let the price change by the factor r. The pool ends with 2√r over 1 + r of what holding would have been worth. Since (√r − 1)² ≥ 0, 1 + r ≥ 2√r, so the share is never above 1, and equals 1 only when r = 1. Here r = 4 and the share is 4/5.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pool against holding, any change">
+\text{pool} : \text{held} = 2\sqrt{r} : (1 + r) @@ r is the price factor
+(\sqrt{r} - 1)^2 \ge 0 \Rightarrow 1 + r \ge 2\sqrt{r} @@ 8g, squares
+\htmlClass{new}{\text{pool} \le \text{held, equal only at } r = 1} @@ the owner’s loss
+  </pre>
+  <p data-pid="f70092">Owner’s-loss technique: <b>when the outside price moves by a factor r, a fixed-product pool ends worth 2√r over 1 + r of what simply holding its starting amounts would be; the fees it charges traders must cover that gap, which closes again if the price comes back.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·econ2.7.1</span><span class="ph understand">understand</span>What share of holding’s value does a fixed-product pool keep when the outside price changes, and why can that share never exceed one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12econ28">
+  <h2 class="sthead"><span class="stno">12econ28</span>Moves to Watch Out For</h2>
+  <p data-pid="d5a758">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{clear where bought equals sold}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; staircases jump, and often no price has them equal; take the most traded (12econ22)
+\text{fill the biggest order first}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; fills go by price, then by time, never by size (12econ23)
+\text{the bid pays its own limit}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each trade is at the price of the order already waiting (12econ23)
+\text{send it all to the lowest quote}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a fee can make the lowest quote the dearer fill (12econ24)
+\text{trimmed, so a liar cannot move it}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a quote inside the kept band still moves it, by a bounded amount (12econ25)
+\text{a big pool trade pays } y/x \text{ each}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only small trades do; taking a out pays y/(x − a) each (12econ26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·econ2.8.1</span><span class="ph understand">understand</span>Which move above expects the bought and sold staircases to meet at an equal amount, and what does the clearing technique do instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">12·econ2.9.1</span><span class="tagq">do</span>Add one bid and one offer of your own to an order book, find the new clearing price and amount, and list which orders fill and which wait.</div>
+  <div class="chq"><span class="chid">12·econ2.9.2</span><span class="tagq">make</span>Make a book whose two staircases do meet at a price with equal amounts, and say what clearing technique and tie rule give there.</div>
+  <div class="chq"><span class="chid">12·econ2.9.3</span><span class="tagq">converse</span>Taking the most traded amount picks the clearing price. Decide whether a price that trades the most must lie between the best offer and the best bid, and give a reason or a book that shows otherwise.</div>
+  <div class="chq"><span class="chid">12·econ2.9.4</span><span class="tagq">edge</span>Several panel banks agree to quote high together. Say how far they can move a trimmed fixing, and how the number of quotes dropped changes it.</div>
+  <div class="chq"><span class="chid">12·econ2.9.5</span><span class="tagq">open</span>A fixed-product pool never runs out of either holding, however large the trade. Say what you would measure to decide whether such pools give traders better prices than an order book, and for which sizes of trade.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r12cvl.html">← 12·cvl · how is ground cut, bored and anchored?</a><a href="r12eng.html">12·eng · how do you track down a fault? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9b5b9d">The book of footing 1 is a <b>limit order book</b>, with its <b>best bid</b>, <b>best ask</b> and the <b>bid-ask spread</b> between them; clearing the book at one price is a <b>call auction</b> or <b>call market</b>, an opening one is the <b>opening auction</b>, and a market of many buyers and sellers bidding at once is a <b>double auction</b>. Filling by price then time is <b>price-time priority</b>. Footing 4 is <b>smart order routing</b>. Footing 5 is a <b>trimmed mean</b>; rates fixed this way include <b>HIBOR</b> and, formerly, <b>LIBOR</b>. A fixed-product pool is a <b>constant-product market maker</b>, one kind of <b>constant function market maker</b>, and the owner’s loss of footing 7 is called <b>impermanent loss</b> or <b>divergence loss</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d4ef5f">Vernon Smith ran classroom double auctions from 1956 and reported in 1962 that they found the matching price quickly; he shared a Nobel Prize in 2002. HIBOR has been fixed by the Hong Kong Association of Banks since the 1980s, trimming the highest and lowest quotes. Smart order routing spread after rules in the United States (2005) and Europe (2007) let the same shares trade on many venues. Vitalik Buterin suggested a pool keeping a product fixed in 2016, and Hayden Adams launched one, Uniswap, in 2018.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

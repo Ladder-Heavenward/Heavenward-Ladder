@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·logi3 · What Speed Moves the Most?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14logi2.html">← 14·logi2 what batch size costs least?</a><a href="r14math.html">next: 14·math what can signs and slopes tell about roots? →</a></p>
+  <div class="tags"><span class="tag logi">14·logi3 · logistics</span></div>
+  <h1>What Speed Moves the Most?</h1>
+  <p data-pid="0ff839">What speed moves the most? Faster seems better, but every moving stream pays for speed. A crowd that walks fast needs room, a driver who goes fast must leave a long gap, a train that goes fast needs a long way to stop, and a ship that goes fast burns fuel as the cube of its speed. So the most people, cars, trains or earnings often come at a middling speed. This page writes each flow as a function of speed or crowding and finds its top with 14a’s zero slope and 14h2’s equal-parts. It also asks whether a ripple of braking grows down a line of cars, and how to time a row of lights so a driver meets green at each.</p>
+  <p class="gesture" data-pid="fd44f3">Flow is crowding times speed, and crowding is one over the gap each mover needs. When the gap is a fixed length plus a part that grows with speed, the time between movers has a part that falls with speed and a part that rises, and equal-parts finds the speed that carries most. When the cost a day grows as a power of speed, earnings a day have a top where their slope is zero.</p>
+</header>
+
+<section class="class step" data-step="14logi31">
+  <h2 class="sthead"><span class="stno">14logi31</span>Flow Is Crowding Times Speed, on Foot</h2>
+  <p data-pid="28e187">Jean manages the corridor out of a concert hall, 4 metres wide. People walk at about 84 metres a minute when it is empty, and stand still when it is packed at 5 people to each square metre. In between, they slow as it fills; take the slowing as a straight line.</p>
+  <p data-pid="5f1e81">From here on, the <i>crowding</i> of a walkway is the people on a square metre of it, and its <i>flow</i> is the people crossing a metre of its width in a minute. Flow is crowding times speed, as 14cvl1 found for cars, and its top is where the slope is zero.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the corridor">
+v = 84\,(1 - k/5) @@ metres a minute
+q = k\,v = 84k - 16.8k^2 @@ flow per metre of width
+q' = 84 - 33.6k = 0,\ \ k = 2.5 @@ flat-top (14a1)
+q = 2.5 \times 42 = 105 @@ q″ < 0, a top (14f2)
+\htmlClass{new}{4 \times 105 = 420 \text{ a minute}} @@ the most the corridor passes
+  </pre>
+  <p data-pid="f3191d">Past 2.5 people a square metre, more crowding means fewer people out each minute, so staff hold the crowd back at the hall’s doors to keep the corridor below the top. Where a slow queue meets an arriving crowd, its tail moves at the change in flow over the change in crowding, 14cvl3’s chord: from crowding 1 to a packed 5, that is (0 − 67.2) over 4, so the tail grows back 16.8 metres each minute.</p>
+  <p data-pid="60b059">Stream technique: <b>for any stream of movers, flow is crowding times speed; when speed falls in a line with crowding, the most flow comes at half the packed crowding and half the free speed, and the tail of a queue moves at the change in flow over the change in crowding.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·logi3.1.1</span><span class="ph understand">understand</span>For a stream of movers whose speed falls as they crowd, at what crowding is the flow greatest, and why does holding a crowd back raise the flow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14logi32">
+  <h2 class="sthead"><span class="stno">14logi32</span>The Gap Each Driver Keeps</h2>
+  <p data-pid="cc74a5">Randy drives in a lane where every car keeps the same gap. A car with its standing room takes 7.5 metres. A careful driver leaves room to react, 1 second at his speed, and room to stop if the car ahead stopped dead, braking at 5 metres a second each second, which needs speed squared over twice the braking (14e3).</p>
+  <p data-pid="33efe1">From here on, the <i>spacing</i> is the road one car takes, front to front, and the <i>headway</i> is the time between cars passing a point: the spacing over the speed. Cars per hour per lane are 3,600 over the headway in seconds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the careful lane">
+\text{spacing} = 7.5 + v + \tfrac{v^2}{10} @@ car, react, stop
+\text{headway} = \tfrac{7.5}{v} + 1 + \tfrac{v}{10} @@ spacing over speed
+v = \sqrt{75} \approx 8.7 \text{ m/s} @@ equal-parts (14h2)
+0.87 + 1 + 0.87 \approx 2.7 \text{ s} @@ the least headway
+\htmlClass{new}{3600 / 2.7 \approx 1300 \text{ an hour}} @@ at about 31 km/h
+  </pre>
+  <p data-pid="f42625">Drivers who trust the car ahead to brake no harder than they can keep only the car’s length and the reaction gap. Then the headway is 7.5/v + 1, which only falls as speed rises, toward 1 second: at 25 metres a second it is 1.3 seconds, about 2,770 cars an hour. Real lanes carry about 2,000, between the two.</p>
+  <p data-pid="25e4ba">Gap technique: <b>a lane’s headway is the spacing over the speed; a fixed length gives a part that falls with speed, a stopping room gives a part that rises with it, and the speed that carries most is where the two are equal, the square root of twice the braking times the fixed length.</b> With only a reaction gap the headway never falls below the reaction time, so the lane can never carry more than one car per reaction time.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·logi3.2.1</span><span class="ph understand">understand</span>How is a lane’s headway built from the gap drivers keep, and why does a stopping room in the gap give a speed at which the lane carries most?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14logi33">
+  <h2 class="sthead"><span class="stno">14logi33</span>Does a Braking Ripple Grow?</h2>
+  <p data-pid="0c82a4">Claire is the tenth car in a line on a busy motorway. The first driver brakes lightly and loses 10 km/h for a moment. The second notices late and brakes a little harder, losing 12.5. Each driver, reacting late, brakes a quarter harder than the one ahead.</p>
+  <p data-pid="cd1fca">From here on, the <i>ripple factor</i> is the dip in speed of one car over the dip of the car ahead. A dip passed on by a fixed factor is 10logi32’s shrink: it grows without bound when the factor is above one and dies out when it is below.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the dip down the line">
+10 \times 1.25^{\,n} @@ the dip at car n + 1
+10 \times 1.25^{9} \approx 75 @@ at Claire’s car
+\htmlClass{new}{10 \times 0.8^{9} \approx 1.3} @@ with factor 0.8 instead
+  </pre>
+  <p data-pid="5fced5">With factor 1.25 the ripple brings cars further back to a stop: a jam with no cause anyone can see. Drivers who react sooner, or answer the car ahead more gently, keep the factor below one. For the plainest rule, where each driver’s braking follows the difference in speed after a reaction time, slow ripples die exactly when the reaction time times the strength of the response is less than one half; finding that needs growth and turning together, which rung 26 carries.</p>
+<div class="eqline c6" data-tex="\text{reaction} \times \text{response} \lt \tfrac12"></div>
+  <p data-pid="b0d9d4">Ripple technique: <b>a dip in speed passed down a line of followers grows when each follower’s dip is larger than the one ahead’s, and dies when it is smaller; short reactions and gentle responses keep the ripple factor below one.</b> A line can be steady car by car and still grow a jam down its length, so the test is the factor, not one pair.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·logi3.3.1</span><span class="ph understand">understand</span>When does a dip in speed grow as it passes down a line of followers, and what in the drivers decides it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14logi34">
+  <h2 class="sthead"><span class="stno">14logi34</span>Trains in Fixed and Moving Blocks</h2>
+  <p data-pid="8eebf8">A railway keeps trains apart by signals. Terry studies one line: trains 400 metres long, braking at 0.5 metres a second each second, with 100 metres kept as a margin. A following train must be able to stop short of the one ahead.</p>
+  <p data-pid="20e8b4">From here on, a <i>moving block</i> keeps each train its own braking distance plus the train ahead’s length and the margin behind it; a <i>fixed block</i> cuts the line into lengths with a signal at each, and lets one train into a length at a time. The moving block’s headway has footing 2’s shape.</p>
+  <pre class="lines" data-k="ember" data-label="this page: moving block">
+\text{headway} = \tfrac{v^2/(2b) + 500}{v} = v + \tfrac{500}{v} @@ b = 0.5
+v = \sqrt{500} \approx 22 \text{ m/s} @@ equal-parts (14h2)
+\htmlClass{new}{22 + 22 \approx 45 \text{ s}} @@ about 80 trains an hour
+  </pre>
+  <p data-pid="3f24cf">Most lines run near line speed, not at the best speed. Say 50 metres a second, where a train needs 2,500 metres to stop. A fixed block line has blocks that long, and a train must be two whole blocks behind, one to brake in and one to be clear: 5,400 metres with its length. A moving block needs only 2,500 plus 500.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>at 50 m/s</th><th>gap</th><th>headway</th><th>trains an hour</th></tr>
+    <tr><th>fixed block</th><td>5,400 m</td><td>108 s</td><td>about 33</td></tr>
+    <tr><th>moving block</th><td>3,000 m</td><td>60 s</td><td>60</td></tr>
+  </table></div>
+  <p data-pid="293623">Block technique: <b>a train’s headway is the gap it must keep over its speed; with a moving block the gap is its braking distance plus the train ahead and a margin, and the most trains pass at the square root of twice the braking times that fixed length; a fixed block adds whole blocks to the gap and so lowers the line’s capacity.</b> Stops at stations add their dwell to every headway, and on a busy line they usually decide it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·logi3.4.1</span><span class="ph understand">understand</span>How is a train’s headway found from its braking distance and length, and why does a moving block carry more trains than a fixed block?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14logi35">
+  <h2 class="sthead"><span class="stno">14logi35</span>The Green Wave</h2>
+  <p data-pid="cda185">An avenue has lights every 300 metres, each with the same cycle of 60 seconds, green and red shared by 14cvl5’s rule. Mike drives it at 15 metres a second, so he takes 20 seconds from one light to the next. If every light turned green at once, he would meet red at most of them.</p>
+  <p data-pid="af73fc">From here on, a light’s <i>offset</i> is how long after the first light it turns green. Give each light an offset of its distance from the first over the chosen speed, less whole cycles; then a car at that speed that starts on a green meets green all the way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: offsets at 15 m/s">
+\text{light 2: } 300/15 = 20 \text{ s} @@ 
+\text{light 3: } 40 \text{ s} @@ 
+\text{light 4: } 60 - 60 = 0 \text{ s} @@ less one whole cycle
+\htmlClass{new}{\text{light 5: } 80 - 60 = 20 \text{ s}} @@ the pattern repeats
+  </pre>
+  <p data-pid="88648a">Traffic coming the other way needs the offsets with the signs turned round. Both waves fit only when the trip between lights is a whole number of half cycles: with a 40 second cycle, 20 seconds apart, each light is green when its neighbours turn red, and the wave runs both ways.</p>
+  <p data-pid="d14001">Wave technique: <b>offset each light by its distance from the first over the chosen speed, less whole cycles; a wave both ways needs the trip between neighbouring lights to be a whole number of half cycles.</b> Reading offsets by what is left after whole cycles is arithmetic on a clock, which rung 43 carries in full.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·logi3.5.1</span><span class="ph understand">understand</span>How is each light’s offset chosen so that cars at a set speed meet green all the way, and what must hold for a wave to run both ways?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14logi36">
+  <h2 class="sthead"><span class="stno">14logi36</span>The Speed That Earns Most at Sea</h2>
+  <p data-pid="8a9129">Sarah’s firm hires out a bulk ship for a voyage of 6,000 nautical miles. The freight pays $1,100,000 and the port charges come to $200,000, leaving $900,000 before fuel. At 12 knots the ship burns 24 tonnes of fuel a day, at $600 a tonne, and a ship’s daily burn grows as the cube of its speed.</p>
+  <p data-pid="4d56a7">From here on, a ship’s <i>earnings a day</i> are the freight less port and fuel costs, over the days of the voyage. The days at sea go as one over the speed, and the burn a day as its cube, so the voyage’s fuel goes as speed squared: $300,000 at 12 knots, and A v² in general.</p>
+  <pre class="lines" data-k="ember" data-label="this page: earnings a day">
+\text{days} = \tfrac{6000}{24\,v} = \tfrac{250}{v} @@ v in knots
+E(v) = \tfrac{(900\,000 - A v^2)\,v}{250} @@ earnings a day
+E'(v) = \tfrac{900\,000 - 3A v^2}{250} = 0 @@ flat-top (14a1)
+A v^2 = 300\,000,\ \ v = 12 @@ fuel is a third of what is left
+\htmlClass{new}{E(12) = 600\,000/20.8 \approx \$28\,800} @@ a day; 10 and 14 knots earn less
+  </pre>
+  <p data-pid="98a4d4">If fuel doubles in price, A doubles, and the best speed falls by the square root of two, to about 8.5 knots. That is why ships slow down when fuel is dear. Days in port add to the bottom of the earnings a day, and they push the best speed up a little; 13i3’s quotient technique finds it.</p>
+  <p data-pid="257c94">Sea-speed technique: <b>when the burn a day goes as the cube of speed, a voyage’s fuel goes as its square, and the earnings a day are greatest where the voyage’s fuel is one third of the freight left after port costs; the best speed falls as the square root of the fuel price rises.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·logi3.6.1</span><span class="ph understand">understand</span>When a ship’s daily fuel burn grows as the cube of its speed, where are its earnings a day greatest, and how does the best speed move with the price of fuel?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14logi37">
+  <h2 class="sthead"><span class="stno">14logi37</span>Moves to Watch Out For</h2>
+  <p data-pid="6a14d5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{more crowding, so more flow}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; past half the packed crowding, flow falls (14logi31)
+\text{faster lane, so more cars an hour}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with stopping room in the gap, the headway rises again past the best speed (14logi32)
+\text{each pair is steady, so the line is}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the test is the ripple factor down the whole line (14logi33)
+\text{fixed blocks carry as many trains}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; whole blocks in the gap lengthen every headway (14logi34)
+\text{all lights green at once}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; offset each by distance over speed, less whole cycles (14logi35)
+\text{fastest speed earns most}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; fuel per voyage grows as speed squared, so earnings a day have a top (14logi36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·logi3.7.1</span><span class="ph understand">understand</span>Which move above trusts that going faster always moves more, and which part of the page shows a top instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·logi3.8.1</span><span class="tagq">do</span>For a lane with a car length, a reaction time and a braking rate of your choosing, find the speed that carries most cars and the cars per hour there.</div>
+  <div class="chq"><span class="chid">14·logi3.8.2</span><span class="tagq">make</span>Make up an avenue with lights at unequal spacings and one cycle, and give offsets for a wave one way; then say whether a wave the other way is possible.</div>
+  <div class="chq"><span class="chid">14·logi3.8.3</span><span class="tagq">converse</span>At the best sea speed the voyage’s fuel is one third of the freight left after port costs. Decide whether any speed at which fuel is one third of what is left must be the best speed, and give a reason.</div>
+  <div class="chq"><span class="chid">14·logi3.8.4</span><span class="tagq">edge</span>Say what the gap technique gives as the braking rate grows without bound, and what it gives as the fixed length shrinks toward nothing.</div>
+  <div class="chq"><span class="chid">14·logi3.8.5</span><span class="tagq">open</span>Drivers in a real lane react with different times and respond with different strengths. Say how you would test, from recorded speeds, whether ripples on a stretch of motorway grow or die.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14logi2.html">← 14·logi2 · what batch size costs least?</a><a href="r14math.html">14·math · what can signs and slopes tell about roots? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a661a5">Flow as crowding times speed is the <b>fundamental relation of traffic flow</b>, q = kv; for walkers it is studied as <b>pedestrian flow</b> or <b>crowd dynamics</b>, and the queue’s tail is a <b>shock wave</b>. The gap rule belongs to <b>car-following models</b>; headway is <b>headway</b> and spacing <b>spacing</b>. A growing ripple is a lack of <b>string stability</b>, and the jam with no cause is a <b>phantom traffic jam</b> or <b>jamiton</b>; the one-half bound is the <b>Chandler, Herman and Montroll</b> condition for the linear follow-the-leader model. Fixed and moving blocks are <b>fixed block signalling</b> and <b>moving block signalling</b>, the latter usually by <b>communications-based train control</b> (CBTC); trains an hour is <b>line capacity</b>. The offset is the <b>signal offset</b>, a run of greens a <b>green wave</b>, and green shares and the least-delay cycle are <b>Webster’s method</b>. Earnings a day are the <b>time charter equivalent</b> (TCE), the cube law the <b>propeller law</b>, and slowing to save fuel <b>slow steaming</b>, part of <b>marine fuel management</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="06e28a">Bruce Greenshields measured the relation of speed to density in 1935. Louis Pipes gave a car-following rule with a safe gap in 1953, and Robert Chandler, Robert Herman and Elliott Montroll gave the stability condition in 1958. Moving block signalling came into regular service on metro lines from the 1980s, with Vancouver’s SkyTrain of 1985 among the first. Green waves were in use in American cities by the 1920s. Slow steaming became common in container shipping after fuel prices rose in 2008.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

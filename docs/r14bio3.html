@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·bio3 · Which Behaviour Pays When Others Are Playing Too?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14bio2.html">← 14·bio2 how much should you take before you stop?</a><a href="r14chem2.html">next: 14·chem2 how does a column sort molecules? →</a></p>
+  <div class="tags"><span class="tag bio">14·bio3 · biology</span></div>
+  <h1>Which Behaviour Pays When Others Are Playing Too?</h1>
+  <p data-pid="559e32">Which behaviour pays when others are playing too? A bird that fights for food does well among birds that back down, and badly among birds that fight. A cicada that comes out of the ground alone is eaten; one that comes out with a million others is likely to live. What pays depends on how many others are doing it. So the question is not which behaviour is best, but which mix of behaviours stays put: a mix where no rare alternative does better. This page finds such mixes by setting two payoffs equal, or by setting a slope to 0 at the point where everyone already does the same, and reads them in thirteen settings, from cicadas and butterflies to fig wasps, flowers and people playing for tokens.</p>
+  <p class="gesture" data-pid="e80999">Write each behaviour’s payoff as a function of the shares of the others. Where two behaviours coexist, their payoffs must be equal; solve for the share (5g). Where one behaviour is chosen from a range, take a rare player choosing y among others all choosing x, set the slope of its payoff in y to 0 (14a1), then put y = x. Last, test the mix: a rare alternative must earn less.</p>
+</header>
+
+<section class="class step" data-step="14bio31">
+  <h2 class="sthead"><span class="stno">14bio31</span>Safety in Numbers</h2>
+  <p data-pid="de3c45">In the eastern United States some cicadas spend 13 or 17 years underground and then come out together, in millions, over a few weeks. Birds and other predators eat them freely, but each can eat only so many.</p>
+  <p data-pid="d281d2">If the predators of a place can eat at most k, and N come out together, each one’s share of the risk is k/N while N is larger than k. Its slope is −k/N² (13f6): every extra companion lowers each one’s risk.</p>
+<div class="eqline c6" data-tex="\text{risk} = \tfrac{k}{N},\ \ \left(\tfrac{k}{N}\right)\text{’} = -\tfrac{k}{N^2}"></div>
+  <p data-pid="59a98a">A predator whose numbers peak every p years meets a peak of the cicadas first after the smallest number of years that both p and the cicada’s cycle divide (4j). A cycle with no small divisors keeps that meeting rare. Set a made-up 12-year cycle beside the real 17-year one.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>predator’s cycle</th><th>meets a 12-year cycle every</th><th>meets a 17-year cycle every</th></tr>
+    <tr><th>2 years</th><td>12 years</td><td>34 years</td></tr>
+    <tr><th>3 years</th><td>12 years</td><td>51 years</td></tr>
+    <tr><th>4 years</th><td>12 years</td><td>68 years</td></tr>
+    <tr><th>6 years</th><td>12 years</td><td>102 years</td></tr>
+  </table></div>
+  <p data-pid="8d16da">Swamping technique: <b>when predators can take only a fixed number, each prey’s risk is that number over the crowd, so coming out together pays; a cycle that is a prime meets any shorter predator cycle only at their product.</b> The prime cycles fit this reading, but whether predators are why the cycles are prime is still argued.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·bio3.1.1</span><span class="ph understand">understand</span>Why does coming out together lower each prey’s risk, and why does a prime cycle meet shorter predator cycles least often?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14bio32">
+  <h2 class="sthead"><span class="stno">14bio32</span>Sharing the Lesson</h2>
+  <p data-pid="541ebd">In tropical America two kinds of foul-tasting butterfly, of different families, wear almost the same pattern. A young bird must taste a few of a pattern before it learns to leave it alone.</p>
+  <p data-pid="52b734">Say the birds of a place kill n while learning a pattern. Kinds of a and b butterflies, wearing two patterns, each lose n. Wearing one pattern they lose n between them, in proportion to their numbers.</p>
+  <pre class="lines" data-k="ember" data-label="saving per butterfly from sharing">
+\text{first kind: } \tfrac{n}{a} - \tfrac{n}{a + b} = \tfrac{nb}{a(a + b)} @@ alone, less shared
+\text{second kind: } \tfrac{na}{b(a + b)} @@ the same, swapped
+\htmlClass{new}{\text{ratio } \tfrac{b}{a} : \tfrac{a}{b} = b^2 : a^2} @@ times ab (5j)
+  </pre>
+  <p data-pid="fdb8df">With 100 of the first kind, 400 of the second and 50 killed, the first kind’s loss per head falls from 0.5 to 0.1, the second’s from 0.125 to 0.1: savings of 0.4 and 0.025, which stand as 16 to 1, the square of 400 over 100.</p>
+  <p data-pid="fdb370">Look-alike technique: <b>when predators kill a fixed number while learning a pattern, kinds that share it share the loss in proportion to their numbers, and each saves per head in proportion to the square of the other’s number: the rarer kind gains most.</b> A tasty kind that copies a foul one gains too, but it slows the learning, so it pays only while it stays rare beside its model.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·bio3.2.1</span><span class="ph understand">understand</span>When two harmful kinds share a warning pattern, how is the cost of teaching predators shared, and why does the rarer kind gain most?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14bio33">
+  <h2 class="sthead"><span class="stno">14bio33</span>A Mix of Fighters and Yielders</h2>
+  <p data-pid="e2a6e0">Animals of one kind often meet over food, and settle it in one of two ways: fight, or display and give way. Most contests end without injury, yet some animals do fight.</p>
+  <p data-pid="12b0da">From here on, a <i>fighter</i> fights until hurt or the other runs, and a <i>yielder</i> displays and gives way to a fighter. The food is worth V, and the loser of a fight pays C. Two fighters each win half the time; a fighter takes all from a yielder; two yielders share. With a share p of fighters:</p>
+  <pre class="lines" data-k="ember" data-label="payoffs against the mix">
+\text{fighter: } p\,\tfrac{V - C}{2} + (1 - p)\,V @@ meets each with its share
+\text{yielder: } (1 - p)\,\tfrac{V}{2} @@ 
+\text{difference} = \tfrac{V - pC}{2} @@ collect (5i)
+\htmlClass{new}{p = \tfrac{V}{C}} @@ equal payoffs, when V < C
+  </pre>
+  <p data-pid="c66af0">From here on, a <i>stable mix</i> is one where any rare alternative earns less. Above V/C fighters earn less than yielders, and below it more, so the share is pushed back from either side. With food worth 4 and a hurt costing 10, the stable share of fighters is 0.4.</p>
+  <p data-pid="f463fe">Stable-mix technique: <b>where two behaviours coexist, the stable share makes their payoffs equal, and it is stable when the behaviour that grows above it earns less there; a share x grows at a rate x times its payoff less the average payoff, so its slope has the sign of that difference.</b> Solving that rate for the shares over time waits for rung 24.</p>
+<div class="eqline c6" data-tex="x\,' = x\,(f - \bar f)"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·bio3.3.1</span><span class="ph understand">understand</span>How is the stable share of two behaviours found, and how does the sign of a payoff difference say which way the share moves?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14bio34">
+  <h2 class="sthead"><span class="stno">14bio34</span>Finders and Joiners</h2>
+  <p data-pid="6193cc">A flock of house sparrows feeds on scattered seed. Some birds hunt for seed; others watch them and fly in when one finds a heap. Joining is easy when few join and poor when many do.</p>
+  <p data-pid="c73974">From here on, a <i>finder</i> searches and a <i>joiner</i> waits to share. In a flock of G with s joiners, each finder eats a seeds alone before the joiners arrive; the rest of a heap of F is split among the finder and all s joiners. Finders find heaps at one rate, so compare what each gets per heap found by a finder.</p>
+  <pre class="lines" data-k="ember" data-label="equal payoffs, G birds, s joiners">
+a + \tfrac{F - a}{s + 1} = (G - s)\,\tfrac{F - a}{s + 1} @@ finder = joiner
+a(s + 1) = (G - s - 1)(F - a) @@ times s + 1
+\htmlClass{new}{\tfrac{s}{G} = 1 - \tfrac{a}{F} - \tfrac{1}{G}} @@ solve for s (5g)
+  </pre>
+  <p data-pid="4e6c08">Joiner technique: <b>the stable share of joiners makes finder and joiner payoffs equal; it is one, less the finder’s share of a heap, less one over the flock.</b> With 10 birds, heaps of 20 and 4 eaten before the others arrive, 7 birds join. A bigger finder’s share leaves fewer joiners, and a joiner does well while rare and badly when common.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·bio3.4.1</span><span class="ph understand">understand</span>How is the stable share of joiners in a group found, and how does the finder’s share of what it finds move it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14bio35">
+  <h2 class="sthead"><span class="stno">14bio35</span>Waiting Contests</h2>
+  <p data-pid="c8db75">Rival males of many animals settle a dispute by display alone. Neither is hurt; the one who gives up first leaves, and every moment on display costs time and energy.</p>
+  <p data-pid="96fe13">Say the prize is worth V and display costs c each second. Suppose every animal waits exactly T. Two of them tie and each gets half. Test the two rare alternatives.</p>
+  <pre class="lines" data-k="ember" data-label="everyone waits T">
+T \text{ against } T:\ \tfrac{V}{2} - cT @@ a tie
+\text{a moment longer: } \approx V - cT @@ wins for a little more cost
+\text{quit at once: } 0 @@ beats T when cT > V/2
+\htmlClass{new}{\text{no fixed } T \text{ is stable}} @@ one of the two always wins
+  </pre>
+  <p data-pid="6c4b15">Waiting technique: <b>in a contest won by outlasting, no fixed waiting time is stable: waiting a little longer beats it, and once its cost passes half the prize, quitting at once beats it; the stable answer is a spread of waiting times.</b> The shape of that spread needs 17’s decay curves and rung 30’s chances.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·bio3.5.1</span><span class="ph understand">understand</span>Why can no single waiting time be stable in a contest won by outlasting the other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14bio36">
+  <h2 class="sthead"><span class="stno">14bio36</span>Signals That Cost</h2>
+  <p data-pid="a07c35">Chicks in a nest beg loudly when a parent arrives. Begging uses energy and can bring predators. A parent feeds the chick that begs hardest, and that is usually the hungriest.</p>
+  <p data-pid="517729">Let a hungry chick gain b₁ from a feed and a fed one b₂, less. Begging costs c. If every chick begged, begging would tell the parent nothing. Begging stays honest when only a hungry chick finds it worth the cost.</p>
+<div class="eqline c6" data-tex="b_1 &gt; c &gt; b_2"></div>
+  <p data-pid="7e1ea8">Costly-signal technique: <b>a signal stays honest when its cost is more than a sender without the quality gains by faking it, and less than a true sender gains.</b> The chick and its parent disagree on where the line falls. A chick counts its own gain fully and a later brother’s or sister’s at about half, so it asks for food until the parent’s cost is twice its gain; the parent stops when the two are equal. The begging lies in the gap between.</p>
+<div class="eqline c6" data-tex="\text{chick: } b &gt; \tfrac{\text{cost}}{2},\ \ \text{parent: } b &gt; \text{cost}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·bio3.6.1</span><span class="ph understand">understand</span>When does a costly signal stay honest, and why do a parent and its young disagree over how much to give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14bio37">
+  <h2 class="sthead"><span class="stno">14bio37</span>Why Sons and Daughters Come Even</h2>
+  <p data-pid="cb9c6b">In most animals with two sexes, sons and daughters are born in about equal numbers, though one male could father the young of many females. Why not mostly daughters?</p>
+  <p data-pid="546887">Every young has one father and one mother. If a share x of the young in a population are sons, then each son, on average, has (1 − x)/x times as many young as each daughter. A mother whose brood has a share y of sons gets, per young raised, a number of grandchildren in proportion to:</p>
+  <pre class="lines" data-k="ember" data-label="a mother with a share y of sons">
+W(y) = \tfrac{y}{x} + \tfrac{1 - y}{1 - x} @@ young of sons, of daughters
+W\,\text{’}(y) = \tfrac{1}{x} - \tfrac{1}{1 - x} @@ a line in y
+\htmlClass{new}{x < \tfrac12 \Rightarrow W\,\text{’} > 0} @@ make sons when sons are rare
+  </pre>
+  <p data-pid="a44fdd">Even technique: <b>when every young has one father and one mother, the rarer sex brings more grandchildren per young, so the stable share is the one where sons and daughters bring the same: half each, when they cost the same to raise.</b> If sons cost more, the stable mix spends equally on the two sexes instead. A mother in good condition, in a kind where a strong son fathers many young and a weak one none, does better with sons.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·bio3.7.1</span><span class="ph understand">understand</span>Why does the rarer sex bring more grandchildren, and what share of sons is stable when sons and daughters cost the same?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14bio38">
+  <h2 class="sthead"><span class="stno">14bio38</span>Sons Who Mate Their Sisters</h2>
+  <p data-pid="b98524">Fig wasps hatch inside a fig. The males never leave: they mate with the females in that fig and die. Only mated females fly out. A fig entered by one mother gets mostly daughters and a few sons; figs entered by several mothers get more sons.</p>
+  <p data-pid="70dd96">Let n mothers lay in a fig, n − 1 of them with a share x of sons and one with a share y. Her daughters count once; her sons count by their share of the fig’s sons, times all the daughters there.</p>
+  <pre class="lines" data-k="ember" data-label="one mother among n">
+W = (1 - y) + y\,\tfrac{(1 - y) + (n - 1)(1 - x)}{y + (n - 1)x} @@ daughters, then sons
+W_y = 0 \text{ at } y = x @@ quotient (13i3), then y = x
+-1 + \tfrac{1 - x}{x} - \tfrac{1}{nx} = 0 @@ the slope at y = x
+\htmlClass{new}{x = \tfrac{n - 1}{2n}} @@ times x, solve
+  </pre>
+  <p data-pid="edb972">Shared-mates technique: <b>when sons compete only with brothers and the sons of a few other mothers, the stable share of sons is found by setting the slope of one mother’s payoff in her share to 0 where she does what the others do; with n mothers it is (n − 1)/(2n).</b> One mother: no sons beyond the few needed. Two: a quarter. Many: close to a half, as in the last footing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·bio3.8.1</span><span class="ph understand">understand</span>How is the stable share of sons found when brothers compete for the same mates, and how does it change as more mothers share a site?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14bio39">
+  <h2 class="sthead"><span class="stno">14bio39</span>When a Female Plant Can Spread</h2>
+  <p data-pid="5984a0">In wild thyme some plants make only seeds and no pollen, among plants that make both. A plant that makes no pollen saves its effort and can set more seed. How much more does it need?</p>
+  <p data-pid="5631b1">Count copies of a gene. Each seed carries half its genes from the plant that bore it and half from the plant whose pollen fertilised it. Among plants with both parts, each fathers on average as many seeds as it bears. Say such a plant bears S seeds and a seed-only plant bears F.</p>
+  <pre class="lines" data-k="ember" data-label="copies passed on, a gene in the nucleus">
+\text{both parts: } \tfrac{S}{2} + \tfrac{S}{2} = S @@ as mother, as father
+\text{seed only: } \tfrac{F}{2} @@ as mother alone
+\htmlClass{new}{\text{spreads when } F > 2S} @@ compare (8g)
+  </pre>
+  <p data-pid="ff1c80">Some genes ride outside the nucleus, in parts of the cell that pass only through seeds. Such a gene gets nothing from pollen, so for it the seed-only plant spreads when F > S: any extra seed will do.</p>
+  <p data-pid="d9e021">Seed-only technique: <b>count the gene copies a type passes on through each route; a type that gives up one route spreads when its gain on the other route more than makes up the loss, which for a gene in the nucleus means more than twice the seed, and for a gene passed only through seeds, any excess.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·bio3.9.1</span><span class="ph understand">understand</span>How does counting the copies of a gene passed through each route decide whether a type that gives up one route can spread?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14bio310">
+  <h2 class="sthead"><span class="stno">14bio310</span>Three Flower Forms at Equal Shares</h2>
+  <p data-pid="943029">Purple loosestrife has flowers of three forms, with the stigma high, middle or low. A flower is fertilised well only by pollen from the two other forms. Counted in wild stands, the three forms come close to a third each.</p>
+  <p data-pid="028aa1">A plant of a rare form has more partners than one of a common form: its partners are all plants not of its own form. So the rarer form sets more seed and grows, and a common form shrinks.</p>
+  <pre class="lines" data-k="ember" data-label="shares p₁, p₂, p₃ adding to 1">
+\text{partners of form } i:\ 1 - p_i @@ every other form
+1 - p_1 = 1 - p_2 = 1 - p_3 @@ no form gains
+\htmlClass{new}{p_1 = p_2 = p_3 = \tfrac13} @@ they add to 1
+  </pre>
+  <p data-pid="066e80">Rare-partner technique: <b>when each type can mate only with types other than its own, the rarer type has more partners and grows, and the stable mix is equal shares.</b> The same holds for any number of types that must mate across types: with k types, each settles at a share 1/k.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·bio3.10.1</span><span class="ph understand">understand</span>When each type can mate only with other types, why does the mix settle at equal shares?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14bio311">
+  <h2 class="sthead"><span class="stno">14bio311</span>When to Settle as a Second Mate</h2>
+  <p data-pid="79afae">Male red-winged blackbirds hold territories in a marsh. Some females settle with a male who already has a mate, on a rich territory, rather than alone with a male on a poor one.</p>
+  <p data-pid="7e78c7">Draw two curves against territory quality q: the young a first female raises, and the young a second female raises, lower because she gets less of the male’s help (9e). A female chooses where her own curve is higher.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two straight curves">
+\text{first: } q,\ \ \text{second: } q - 3 @@ young raised
+q_{\text{taken}} - 3 > q_{\text{free}} @@ second place pays
+\htmlClass{new}{q_{\text{taken}} > q_{\text{free}} + 3} @@ the sideways gap
+  </pre>
+  <p data-pid="735f6f">Second-mate technique: <b>draw success against territory quality for a first and a second female; a female does better as a second mate when the taken territory is better than the free one by more than the sideways gap between the curves.</b> Where males hold ground that females need, a few males on rich ground get several mates; where they hold nothing, they gather to display.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·bio3.11.1</span><span class="ph understand">understand</span>How do two curves of success against territory quality decide when settling as a second mate pays?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14bio312">
+  <h2 class="sthead"><span class="stno">14bio312</span>A Raffle for Fathers</h2>
+  <p data-pid="3624ee">When a female insect mates with two males, the second often fathers most of her young. Crossing females with a normal male and a male whose sperm has been made unable to fertilise shows the share: in many insects it is about four fifths.</p>
+  <p data-pid="a84e00">Treat fatherhood as a raffle. A male supplying s against a rival’s t wins a share s/(s + rt), where r above 1 means the rival’s tickets count more. With equal amounts the rival wins r/(1 + r), so a measured four fifths says r is about 4.</p>
+  <p data-pid="871a94">Now let a share q of matings meet a rival. A male gains V from young and spends c per unit of sperm. Take r = 1, set the slope in s to 0, then put s = t.</p>
+  <pre class="lines" data-k="ember" data-label="the best spend, r = 1">
+W(s) = qV\,\tfrac{s}{s + t} - cs + \ldots @@ the rest has no s
+W\,\text{’} = \tfrac{qVt}{(s + t)^2} - c @@ quotient (13i3)
+\tfrac{qV}{4t} = c \text{ at } s = t @@ slope 0
+\htmlClass{new}{t = \tfrac{qV}{4c}} @@ rises with the risk q
+  </pre>
+  <p data-pid="6c9d00">Raffle technique: <b>treat fatherhood as a raffle with tickets in proportion to sperm supplied, weighted for a loaded draw; the stable spend makes the slope of the payoff 0 where all spend alike, and it rises in proportion to the share of matings that meet a rival.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·bio3.12.1</span><span class="ph understand">understand</span>How does treating fatherhood as a raffle give the best spend on sperm, and how does that spend change as rivals become more likely?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14bio313">
+  <h2 class="sthead"><span class="stno">14bio313</span>Games Played for Tokens</h2>
+  <p data-pid="939f55">Claire is given 10 tokens to split with Terry. Terry may accept, and both keep their shares, or refuse, and both get nothing. Claire knows this.</p>
+  <p data-pid="dc3564">Work from the last move back. Terry, if he wants tokens, accepts any offer above nothing. Knowing that, Claire offers 1 and keeps 9. That is the prediction. In real play, offers of four or five tenths are commonest, and offers under two tenths are often refused.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the split game">
+\text{last move: accept anything} > 0 @@ the responder
+\text{first move: offer the least} @@ the proposer
+\htmlClass{new}{\text{seen: about } \tfrac{4}{10} \text{ to } \tfrac{5}{10}} @@ far from the least
+  </pre>
+  <p data-pid="cc33e1">Group games show the same gap. Each of N players may put tokens in a pot; the pot is multiplied by m, between 1 and N, and shared equally. A token kept returns 1 to its owner; a token put in returns m/N to its owner, less than 1, and m to the group, more than 1. The prediction is that no one puts in; people put in about half at first, less over repeated rounds.</p>
+<div class="eqline c6" data-tex="\tfrac{m}{N} &lt; 1 &lt; m"></div>
+  <p data-pid="26a2b7">Lab-game technique: <b>work out the prediction by reasoning back from the last move, compare the private and the group return per token, then set the observed play beside both.</b> Where play departs from the prediction, the payoffs written down are not all the players care about. With no right to refuse, givers still give about a quarter; asked to send tokens that are tripled, with the receiver free to return any, people send and return much.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·bio3.13.1</span><span class="ph understand">understand</span>How is the predicted play in a token game worked out, and what does it mean when real play departs from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14bio314">
+  <h2 class="sthead"><span class="stno">14bio314</span>Moves to Watch Out For</h2>
+  <p data-pid="3756eb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one behaviour must be best}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; what pays depends on the shares of the others; look for the stable mix (14bio33)
+\text{equal payoffs, so the mix is stable}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; equal payoffs find the mix; stability needs the growing behaviour to earn less (14bio33)
+\text{the common kind gains most from sharing}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; each saves in proportion to the square of the other’s number: the rare kind gains most (14bio32)
+\text{one male can father many, so make daughters}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every young has one father: the rarer sex brings more grandchildren (14bio37)
+\text{seed-only plants need just a little more seed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; for a gene in the nucleus the loss of pollen must be made up: more than twice the seed (14bio39)
+\text{the cheapest signal is the best}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a signal stays honest only if faking costs more than it gains (14bio36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·bio3.14.1</span><span class="ph understand">understand</span>Which move above stops once two payoffs are equal, and what further test does a stable mix need?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·bio3.15.1</span><span class="tagq">do</span>For fighters and yielders, write the stable share of fighters in terms of the prize and the cost of a hurt, and check that a small rise in that share lowers the fighters’ payoff below the yielders’.</div>
+  <div class="chq"><span class="chid">14·bio3.15.2</span><span class="tagq">make</span>Make up two behaviours whose payoffs are equal at some share but where that share is not stable, and say what the population does instead.</div>
+  <div class="chq"><span class="chid">14·bio3.15.3</span><span class="tagq">converse</span>Every stable mix of two behaviours that coexist has equal payoffs. Decide whether every mix with equal payoffs is stable, and give an example or a reason.</div>
+  <div class="chq"><span class="chid">14·bio3.15.4</span><span class="tagq">edge</span>Say what the fighter and yielder mix becomes when the prize is worth more than the cost of a hurt, and why the equal-payoffs share no longer applies.</div>
+  <div class="chq"><span class="chid">14·bio3.15.5</span><span class="tagq">open</span>People in token games give more than the payoffs predict. Say what you would change in the game to tell whether they care about fairness, about what others think of them, or about being repaid later.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14bio2.html">← 14·bio2 · how much should you take before you stop?</a><a href="r14chem2.html">14·chem2 · how does a column sort molecules? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c28b6c">Safety in numbers by coming out together is <b>predator satiation</b>; the cicadas are <b>periodical cicadas</b>. Shared warning patterns are <b>Müllerian mimicry</b>, a tasty copy of a foul kind is <b>Batesian mimicry</b>; a predator or a plant that copies something its target wants is <b>aggressive mimicry</b>, and plants have their own kinds, such as orchids that look like female bees. Fighters and yielders are the <b>hawk-dove game</b>; a stable mix is an <b>evolutionarily stable strategy</b>, and the rate of a share is the <b>replicator equation</b>. Finders and joiners are the <b>producer-scrounger game</b>; robbing is <b>kleptoparasitism</b>, and a predator that eats prey just after it has fed is <b>kleptopredation</b>. Waiting contests are the <b>war of attrition</b>. Signals that cost follow the <b>handicap principle</b>, and the begging model is the <b>Sir Philip Sidney game</b>; the disagreement is <b>parent-offspring conflict</b>. The even technique is <b>Fisher’s principle</b>, and the mother in good condition is the <b>Trivers-Willard hypothesis</b>. Sons who mate their sisters show <b>local mate competition</b>. Seed-only plants among plants with both parts make a species <b>gynodioecious</b> (pollen-only plants among them, <b>androdioecious</b>), and the gene outside the nucleus is <b>cytoplasmic male sterility</b>. Three flower forms are <b>tristyly</b>, and the many types of fungi are <b>mating types</b>. The second-mate curves give the <b>polygyny threshold model</b>; males holding rich ground is <b>resource defence polygyny</b>, gathering to display is a <b>lek</b>, and males that sneak matings follow <b>alternative mating strategies</b>. The raffle is the <b>raffle model of sperm competition</b>, the second male’s share is P₂, and choice inside the female is <b>cryptic female choice</b>. The token games are the <b>ultimatum game</b>, the <b>dictator game</b>, the <b>public goods game</b> and the <b>trust game</b>, and reasoning back from the last move is <b>backward induction</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="fa0a6a">Monte Lloyd and Henry Dybas explained cicada emergence by predator satiation in 1966. Henry Walter Bates described his mimicry in 1862, and Fritz Müller worked out the shared-loss count in 1879. John Maynard Smith and George Price defined the evolutionarily stable strategy in 1973, with the hawk-dove game; Peter Taylor and Leo Jonker wrote the replicator equation in 1978. Maynard Smith set out the war of attrition in 1974 and the Sir Philip Sidney game in 1991. Christopher Barnard and Richard Sibly named producers and scroungers in 1981. Amotz Zahavi proposed the handicap principle in 1975, and Robert Trivers parent-offspring conflict in 1974; Trivers and Dan Willard their hypothesis in 1973. Ronald Fisher gave the even argument in 1930, and W. D. Hamilton local mate competition in 1967. Charles Darwin studied the three forms of loosestrife in 1877, and D. Lewis counted gene copies for seed-only plants in 1941. Jared Verner and Mary Willson proposed the polygyny threshold in 1966, and Gordon Orians developed it in 1969. Geoffrey Parker began the study of sperm competition in 1970. Werner Güth and colleagues ran the first ultimatum game in 1982, Daniel Kahneman, Jack Knetsch and Richard Thaler the dictator game in 1986, and Joyce Berg, John Dickhaut and Kevin McCabe the trust game in 1995.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

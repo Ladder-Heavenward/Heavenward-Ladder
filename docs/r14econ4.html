@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·econ4 · Where Do Two Bargainers Meet?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14econ3.html">← 14·econ3 how do you pay for something everyone shares?</a><a href="r14econ5.html">next: 14·econ5 how do a few sellers set their prices? →</a></p>
+  <div class="tags"><span class="tag econ">14·econ4 · economics</span></div>
+  <h1>Where Do Two Bargainers Meet?</h1>
+  <p data-pid="e83720">Where do two bargainers meet? A seller will not go below some price and a buyer will not go above some other. If the two overlap, every price between them is better for both than walking away, and the bargaining is only over where in that range they land. This page finds the range from each side’s best alternative, widens it by trading across issues, finds it before a costly court case with expected values, and then picks one point in it three ways: by 6econ67’s product of gains, now maximised with 14a’s zero slope; by equal shares of each side’s best; and by working back through a schedule of offers. Last, it asks what to do when you cannot tell who gains more.</p>
+  <p class="gesture" data-pid="b2d1cf">Mark each side’s walk-away point on a line; the deals between them are the range. To choose a point, either maximise a rule over the range, as 14h maximised a cost, or start from the last offer anyone could make and work backwards, asking at each step what the other side would accept rather than wait.</p>
+</header>
+
+<section class="class step" data-step="14econ41">
+  <h2 class="sthead"><span class="stno">14econ41</span>Walk-Away Points and the Range Between</h2>
+  <p data-pid="7b2618">Claire is selling her bicycle. A shop has offered her $300 for it, so she will not take less. Jean wants it, and an equally good one at a shop across town costs $400, so he will not pay more.</p>
+  <p data-pid="d6dadb">From here on, a side’s <i>walk-away point</i> is the value to it of its best deal without the other side, and the <i>range</i> is the set of deals that both prefer to walking away.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bicycle">
+\text{Claire: at least } 300 @@ her shop’s offer
+\text{Jean: at most } 400 @@ the bike across town
+\htmlClass{new}{300 \le \text{price} \le 400} @@ the range
+  </pre>
+  <p data-pid="7738a4">Range technique: <b>each side’s walk-away point is the value of its best alternative; every deal between the two walk-away points is better for both than no deal, and if they do not overlap there is no deal to be had.</b> A side improves its position before the talking starts by finding a better alternative: a second shop offering Claire $350 moves the bottom of the range up by fifty dollars.</p>
+  <p data-pid="427159">Neither side knows the other’s walk-away point. A buyer who opens far below the seller’s may end the talk; one who opens close to his own gives away the range.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·econ4.1.1</span><span class="ph understand">understand</span>What fixes each side’s walk-away point, and what is the range of deals between two bargainers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14econ42">
+  <h2 class="sthead"><span class="stno">14econ42</span>Trading Across Issues</h2>
+  <p data-pid="23de94">Terry is hiring Sarah. Two things are open: the pay, and how many days a week she works from home. Each scores each possible outcome in points, out of 10 for each issue; Sarah cares more about the days at home, Terry more about the pay.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>package</th><th>pay</th><th>days at home</th><th>Sarah’s points</th><th>Terry’s points</th></tr>
+    <tr><th>split both</th><td>middle</td><td>1</td><td>5 + 4 = 9</td><td>5 + 4 = 9</td></tr>
+    <tr><th>trade</th><td>lower</td><td>2</td><td>3 + 8 = 11</td><td>8 + 2 = 10</td></tr>
+    <tr><th>the other trade</th><td>higher</td><td>0</td><td>8 + 0 = 8</td><td>2 + 6 = 8</td></tr>
+  </table></div>
+  <p data-pid="6bc3b2">Splitting each issue down the middle gives each 9 points. Giving each side the issue it cares about more gives Sarah 11 and Terry 10, better for both. Swapping the trade the other way makes both worse.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the trade, against the split">
+\text{Sarah: } 11 > 9 @@ she gains on the issue she weighs more
+\htmlClass{new}{\text{Terry: } 10 > 9} @@ and so does he
+  </pre>
+  <p data-pid="bba861">Trade technique: <b>when two sides weigh the issues differently, give each the issues it weighs more; a package that trades across issues can beat splitting every issue for both sides.</b> To learn the other side’s weights without asking, offer several packages that are worth the same to you; the one they choose shows which issues they weigh.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·econ4.2.1</span><span class="ph understand">understand</span>Why can a package that trades across issues beat splitting each issue down the middle for both sides, and how can offers that are equal to you reveal the other side’s weights?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14econ43">
+  <h2 class="sthead"><span class="stno">14econ43</span>A Range Made by a Costly Court Case</h2>
+  <p data-pid="8957eb">Randy says Mike’s firm owes him $10,000 for work it never paid for. Both lawyers think a court would side with Randy with a chance of 0.6. Going to court costs each side $1,500, win or lose.</p>
+  <pre class="lines" data-k="ember" data-label="this page: expected values of going to court">
+\text{Randy: } 0.6 \times 10000 - 1500 = 4500 @@ his expected gain
+\text{Mike: } 0.6 \times 10000 + 1500 = 7500 @@ his expected cost
+\htmlClass{new}{4500 \le \text{settlement} \le 7500} @@ better for both than court
+  </pre>
+  <p data-pid="14dbf9">The court case is each side’s best alternative, and its value is an expected value, as rung 5’s were. Randy would rather take any settlement above $4,500 than go to court; Mike would rather pay any below $7,500.</p>
+  <p data-pid="bdd0e1">Settlement technique: <b>when the expected award is p and going to court costs the two sides c₁ and c₂, every settlement from p minus c₁ to p plus c₂ is better for both; the costs of fighting are what make the range.</b> Talks fail when the two sides believe different chances, or each hides what it knows, so that each side’s range is wrong about the other’s.</p>
+<div class="eqline c6" data-tex="p - c_1 \le s \le p + c_2"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·econ4.3.1</span><span class="ph understand">understand</span>Why does the cost of a court case to both sides make a range of settlements that both prefer, and what makes talks fail in spite of it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14econ44">
+  <h2 class="sthead"><span class="stno">14econ44</span>The Split That Makes the Product Greatest</h2>
+  <p data-pid="c1bd76">Evita and Joy run a stall together that clears $120 a day. Working alone, Evita could earn $20 and Joy $40. They must agree how to share the $120; if they fail, each goes alone.</p>
+  <p data-pid="80ab83">6econ67’s product rule multiplies each one’s gain above going alone and takes the largest product. Over a whole range of splits, 14a’s zero slope finds it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita takes x">
+(x - 20)(120 - x - 40) @@ gains times gains
+= (x - 20)(80 - x) @@ 
+100 - 2x = 0 @@ zero slope (14a1)
+\htmlClass{new}{x = 50,\ \text{Joy } 70} @@ each gets 30 above going alone
+  </pre>
+  <p data-pid="be16fa">Product technique: <b>to choose a split, maximise the product of each side’s gain above its walk-away point; when the amount shared is money that both value alike, each side gets its walk-away point plus half of what is left.</b> As 6econ67 showed, the choice does not change if one side counts its gains in other units, and a better walk-away point earns a side half its improvement.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·econ4.4.1</span><span class="ph understand">understand</span>How does maximising the product of gains above the walk-away points choose a split, and what share of the surplus does each side get when both value money alike?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14econ45">
+  <h2 class="sthead"><span class="stno">14econ45</span>Equal Shares of Each Side’s Best</h2>
+  <p data-pid="c366bb">Sarah and Terry share a field. Sarah grows vegetables on her part; Terry grazes sheep on the rest. Count each one’s worth so that having the whole field is worth 1 to them. If Sarah takes a share s, her worth is s, and Terry’s is 1 − s², since his sheep gain less from each extra strip.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two rules on one field">
+\text{product: } s(1 - s^2) @@ footing 4’s rule
+1 - 3s^2 = 0,\ \ s \approx 0.58 @@ zero slope (14a1)
+\text{Terry’s worth } \approx 0.67 @@ the product’s split
+s = 1 - s^2,\ \ s \approx 0.62 @@ equal shares of each best
+\htmlClass{new}{\text{both get } \approx 0.62} @@ the second rule’s split
+  </pre>
+  <p data-pid="c84c14">A second rule asks for each side to get the same fraction of the most it could possibly get, here the whole field to each. It solves s = 1 − s² with the root formula, and lands at a different split from the product rule when the line of possible deals is curved.</p>
+  <p data-pid="1f772d">Best-share technique: <b>a second way to choose a split gives each side the same fraction of the most it could get from any deal in the range; on a straight line of deals it agrees with the product rule, and on a curved one it can differ.</b> Unlike the product rule, it never gives a side less when the range grows in that side’s favour.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·econ4.5.1</span><span class="ph understand">understand</span>How does giving each side the same fraction of its best possible gain choose a split, and when does it differ from maximising the product of gains?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14econ46">
+  <h2 class="sthead"><span class="stno">14econ46</span>Offer and Counter-Offer</h2>
+  <p data-pid="800b6a">Joy and Evita split $100 by offers. Joy offers a split; Evita accepts it or turns it down. In the shortest game Evita’s refusal leaves both with nothing, so any offer above nothing is better for her than refusing, and Joy, reasoning backwards, offers her the smallest coin.</p>
+  <p data-pid="cda949">Now let a refusal cost time. If Evita turns Joy down, the sum shrinks to $60 and Evita makes the offer; if Joy turns that down, it shrinks to $36 and Joy offers last. Work from the last offer back, as 7econ21 crossed out choices.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three rounds, worked backwards">
+\text{round 3: Joy takes } 36 @@ Evita refusing gets nothing
+\text{round 2: Evita offers Joy } 36,\ \text{keeps } 24 @@ Joy can wait for 36
+\htmlClass{new}{\text{round 1: Joy offers } 24,\ \text{keeps } 76} @@ Evita can wait for 24
+  </pre>
+  <p data-pid="be4d84">Offers technique: <b>in a fixed schedule of offers, start at the last offer, where the one offering takes all, and work back: each offer gives the other side exactly what it could get by refusing and waiting, so the first offer is accepted at once.</b> The faster the sum shrinks, the more the first offer keeps. Laboratory players do not follow the shortest game: most offer near half, and many refuse offers far below it.</p>
+  <p data-pid="bde308">With no last round, offers could go on forever, and the split comes from a sum of endless shrinking amounts; rung 22 carries such sums.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·econ4.6.1</span><span class="ph understand">understand</span>How is a fixed schedule of offers solved by working back from the last offer, and why does the first offer get accepted at once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14econ47">
+  <h2 class="sthead"><span class="stno">14econ47</span>Equal Shares When You Cannot Tell Who Gains More</h2>
+  <p data-pid="e97216">Mike has $100 to share between Claire and Randy. One of them gets twice as much worth from money as the other, but Mike cannot tell which: as far as he knows, each is equally likely. For each, the worth of x dollars grows like a square root, more slowly as x grows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire gets x, each case half likely">
+\tfrac12\big(2\sqrt{x} + \sqrt{100 - x}\big) @@ Claire the keener
++\tfrac12\big(\sqrt{x} + 2\sqrt{100 - x}\big) @@ Randy the keener
+= 1.5\big(\sqrt{x} + \sqrt{100 - x}\big) @@ expected total worth
+\tfrac{1}{2\sqrt{x}} = \tfrac{1}{2\sqrt{100 - x}} @@ zero slope (13e, 14a1)
+\htmlClass{new}{x = 50} @@ equal shares
+  </pre>
+  <p data-pid="9ad5be">Had Mike known that Claire was the keener, the zero slope of 2√x + √(100 − x) would have given her $80. Not knowing, the two cases pull equally, and the even split wins.</p>
+  <p data-pid="d00385">Equal-shares technique: <b>when each person’s worth from money grows ever more slowly, and you have no reason to think any one person gains more from it than another, equal shares give the greatest expected total worth.</b> The rule rests on the even ignorance: a good reason to think one person gains more breaks it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·econ4.7.1</span><span class="ph understand">understand</span>When each person’s worth from money grows ever more slowly, why do equal shares give the greatest expected total worth if you cannot tell who gains more?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14econ48">
+  <h2 class="sthead"><span class="stno">14econ48</span>Moves to Watch Out For</h2>
+  <p data-pid="e5ff1d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the seller’s asking price is the range’s top}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the range runs between the walk-away points, not the opening offers (14econ41)
+\text{split every issue down the middle}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; trading across issues can leave both sides better (14econ42)
+\text{court is costly, so talks never fail}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; sides that believe different chances can see no overlap (14econ43)
+\text{product rule: split the whole sum in half}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; halve what is left above the walk-away points (14econ44)
+\text{the first offer is just an opening}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; worked back from the last round, it is accepted at once (14econ46)
+\text{equal shares, even when one clearly gains more}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the rule rests on not being able to tell (14econ47)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·econ4.8.1</span><span class="ph understand">understand</span>Which move above halves the whole amount instead of what is left above the walk-away points, and which footing corrects it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·econ4.9.1</span><span class="tagq">do</span>For two partners with walk-away points of your choosing, find the split that maximises the product of their gains, and check it by testing splits a little to each side.</div>
+  <div class="chq"><span class="chid">14·econ4.9.2</span><span class="tagq">make</span>Make up a schedule of offers with four rounds and a sum that shrinks by a fixed fraction each round, and find the first offer by working back.</div>
+  <div class="chq"><span class="chid">14·econ4.9.3</span><span class="tagq">converse</span>A deal in the range is better for both than walking away. Decide whether every deal that both prefer to walking away must lie in the range of walk-away points, and give a reason.</div>
+  <div class="chq"><span class="chid">14·econ4.9.4</span><span class="tagq">edge</span>Say what each rule on this page chooses when the two walk-away points coincide, so that the range is a single deal.</div>
+  <div class="chq"><span class="chid">14·econ4.9.5</span><span class="tagq">open</span>People in the laboratory offer near half and refuse low offers, against the working back of footing six. Say what experiment would tell whether they refuse from a sense of fairness or to teach the other side a lesson.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14econ3.html">← 14·econ3 · how do you pay for something everyone shares?</a><a href="r14econ5.html">14·econ5 · how do a few sellers set their prices? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="fffe84">The walk-away point is the <b>reservation point</b>, the best alternative the <b>BATNA</b> (best alternative to a negotiated agreement), and the range the <b>zone of possible agreement</b> (ZOPA). Trading across issues is <b>logrolling</b> or <b>integrative bargaining</b>, and offering several equal packages is making <b>multiple equivalent simultaneous offers</b> (MESOs). The settlement range before a costly court case is studied in law and economics as <b>settlement</b> under <b>litigation costs</b>. The product rule is the <b>Nash bargaining solution</b>, the walk-away point there the <b>disagreement point</b>, and the best-share rule the <b>Kalai-Smorodinsky bargaining solution</b>, whose guard is <b>monotonicity</b>. The shortest game is the <b>ultimatum game</b>, the schedule of offers the <b>alternating offers</b> or <b>Rubinstein bargaining model</b>, and working back is <b>backward induction</b>. Equal shares under ignorance is <b>Lerner’s argument for equal distribution</b>, which rests on <b>diminishing marginal utility</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="db51e3">John Nash set out his bargaining solution in 1950. Ehud Kalai and Meir Smorodinsky proposed theirs in 1975. Ariel Rubinstein solved alternating offers with no last round in 1982. Werner Güth, Rolf Schmittberger and Bernd Schwarze ran the first ultimatum game experiments in 1982. Roger Fisher and William Ury named the BATNA in “Getting to Yes” in 1981, and Howard Raiffa wrote on logrolling and the zone of agreement in 1982. Abba Lerner gave the argument for equal shares under ignorance in 1944. John Gould and Richard Posner set out the settlement range before a costly court case in the early 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12·strc2 · Where Does a Building’s Load Go?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r12phys3.html">← 12·phys3 what can air and water pressure lift?</a><a href="r12concl.html">next: 12·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag strc">12·strc2 · structural engineering</span></div>
+  <h1>Where Does a Building’s Load Go?</h1>
+  <p data-pid="3d9efe">Where does a building’s load go? A floor holds up people and furniture, a roof holds snow, the wind leans on the walls, and the whole building weighs a great deal before anyone walks in. Every newton of it ends up pressing on the ground, and each beam and column on the way must carry its part. This page follows the loads down with 12·strc’s pushes and turning effects. It gives each beam its strip of floor, guesses a depth from a span, adds loads down a column kind by kind, combines the kinds the way codes do, and then makes three kinds of structure that balance alone cannot solve into ones it can, by choosing where hinges sit: a bridge of arms and a hung span, a frame swaying in the wind, and a frame of rectangles with no diagonals.</p>
+  <p class="gesture" data-pid="244f8b">Ask of every load: what holds it up, and what holds that up? Give each member the loads nearer to it than to its neighbours, and pass its pushes down to the next. Where balance alone leaves too many unknowns, put a hinge where the bending is known to change sign, and balance becomes enough.</p>
+</header>
+
+<section class="class step" data-step="12strc21">
+  <h2 class="sthead"><span class="stno">12strc21</span>Each Joist Carries the Strip Beside It</h2>
+  <p data-pid="c9e73c">Randy is laying a floor across a room 4.0 m wide. Timber joists run across the room 0.4 m apart, each resting on the two walls, and floor boards are nailed across the joists. He wants to know what each joist holds up.</p>
+  <p data-pid="c7f724">A board resting on two joists hands each joist half the load between them (12strc5: an even load gives each support half). So a joist carries the floor from halfway to its neighbour on one side to halfway to its neighbour on the other: a strip as wide as the spacing. From here on, a member’s <i>share of floor</i> is the area whose load ends up on it, cut halfway between it and each neighbour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one joist, 4.0 m span">
+(0.5 + 1.5) \times 0.4 = 0.8 \text{ kN/m} @@ boards and joists, people; times the strip
+0.8 \times 4.0 \div 2 = 1.6 \text{ kN} @@ each wall’s push (12strc5)
+\htmlClass{new}{0.8 \times 4.0^2 \div 8 = 1.6 \text{ kN m}} @@ the hardest bend, at mid-span
+  </pre>
+  <p data-pid="3e2886">Share-of-floor technique: <b>a load spread over a floor goes to the members nearest it, split halfway between neighbours; so a beam carries a strip as wide as its spacing, as a load per metre equal to the floor’s load per square metre times that width.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·strc2.1.1</span><span class="ph understand">understand</span>How is the strip of floor a beam carries found, and how does a load per square metre become a load per metre on the beam?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12strc22">
+  <h2 class="sthead"><span class="stno">12strc22</span>A First Guess at Depth</h2>
+  <p data-pid="e71b45">Before Jean can add up the loads of the office she is designing, she needs the weight of its floors and beams, and for that she needs their sizes, which come from the loads. She breaks the circle with her office’s rules of thumb: a steel beam about a twentieth of its span deep, a concrete floor slab running over several beams about a thirtieth of its span, a timber joist about a twentieth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: first guesses">
+\text{steel beam, } 6 \text{ m}: 6 \div 20 = 0.30 \text{ m} @@ 
+\text{slab, } 3 \text{ m between beams}: 3 \div 30 = 0.10 \text{ m} @@ 
+\htmlClass{new}{0.10 \times 24 = 2.4 \text{ kN/m}^2} @@ the slab’s own weight (8cvl4’s concrete)
+  </pre>
+  <p data-pid="d4483c">A member may sag only a set share of its span (12strc11), and experience shows that members of one kind, drawn in one proportion of depth to span and carrying ordinary floor loads, sag about the same share; so the depth wanted grows in proportion to the span (5j). The guess sets the sizes and own weights, and then the members are checked properly. A builder of houses reads a printed span table instead: for each joist size and spacing it gives the longest span that passes, the checks done once for everyone.</p>
+  <p data-pid="facf97">Span-ratio technique: <b>for a first guess, divide a member’s span by the ratio used for its kind, then use that size to find its own weight and check it properly; a span table gives the same guess with the checks already made for standard sizes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·strc2.2.1</span><span class="ph understand">understand</span>Why can a member’s first depth be guessed from its span alone, and what must still be done with the guess?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12strc23">
+  <h2 class="sthead"><span class="stno">12strc23</span>Following Each Load to the Ground</h2>
+  <p data-pid="ee26f7">Jean’s office has three floors and a roof on a grid of columns 6 m apart each way. Each floor rests on beams, the beams on columns, the columns on footings in the ground. From here on, a <i>load path</i> is the chain of members a load passes through on its way to the ground, and a <i>load case</i> is one kind of load taken alone: the building’s own weight, people and furniture, snow on the roof, wind.</p>
+  <p data-pid="c63359">An inner column’s share of floor reaches halfway to each neighbour: 6 m by 6 m, 36 m², on every level. The column carries that share of the roof and of each floor above the ground, added level by level as the loads come down. Engineers keep each load case in its own column of the sum, because each is known differently and they rarely peak together.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one inner column, kN">
+\text{roof: own } 4.0 \times 36 = 144,\ \text{snow } 36 @@ snow 1.0 kN/m²
+\text{each floor: own } 180,\ \text{people } 90 @@ 5.0 and 2.5 kN/m²
+\text{at the footing: own } 504,\ \text{people } 180 @@ roof and two floors
+\htmlClass{new}{504 + 180 + 36 = 720 \text{ kN on the ground}} @@ the cases as they are
+  </pre>
+  <p data-pid="d8f997">The ground can take about 200 kN on each square metre here, so the footing needs 720/200 = 3.6 m², a square about 1.9 m a side by 12f’s root. Take-down technique: <b>follow every load from where it lands to the ground, member by member, giving each member its share of floor; add down a column level by level, keeping each load case apart, so the cases can be combined afterwards.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·strc2.3.1</span><span class="ph understand">understand</span>What is a load path, and why are the kinds of load kept apart as they are added down a column?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12strc24">
+  <h2 class="sthead"><span class="stno">12strc24</span>Which Loads Come Together</h2>
+  <p data-pid="0952fe">12strc11 raised a shelf’s own weight by 1.2 and its books by 1.6 for the check of strength. Jean’s column has three load cases, and it would be wasteful to raise all of them at once: a full office in the heaviest snow of half a century is unlikely. So each check lets one varying load lead at its full factor while the others come along reduced, and every such check is made.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the inner column, kN">
+1.4 \times 504 = 706 @@ own weight alone
+1.2 \times 504 + 1.6 \times 180 + 0.5 \times 36 = 911 @@ people lead
+1.2 \times 504 + 1.6 \times 36 + 1.0 \times 180 = 842 @@ snow leads
+\htmlClass{new}{911 \text{ kN governs}} @@ the column is checked for the worst
+  </pre>
+  <p data-pid="076655">Where own weight helps, it is taken low. The light glass canopy over Jean’s entrance weighs 0.6 kN/m², and wind can suck it upward with 0.8 kN/m². Rounding the wrong way on purpose (12strc7) now means less weight, not more: 0.9 × 0.6 − 0.8 = −0.26 kN/m², so the canopy must be tied down. Sag and other matters of use are checked under the plain loads, unraised, as 12strc11 checked sag under the books alone.</p>
+  <p data-pid="73ba2a">Load-combination technique: <b>check a part under several combinations, each with one varying load leading at its full factor and the others reduced because they rarely peak together, and own weight raised; where own weight holds the part down, take it low instead; the worst combination governs strength, and the plain loads govern sag.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·strc2.4.1</span><span class="ph understand">understand</span>Why does each load combination let only one varying load lead at its full factor, and when is a part’s own weight taken lower than it is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12strc25">
+  <h2 class="sthead"><span class="stno">12strc25</span>Arms That Hold a Span Between Them</h2>
+  <p data-pid="d9c26b">Terry’s firm must bridge a river 100 m wide between piers standing near each bank, with nothing allowed in the water between. From each pier it builds an arm 30 m long out over the river, balanced by an arm reaching back over the land to the bank, and then hangs a beam 40 m long between the tips of the two river arms, with a hinge at each end. Each arm is built outward from its pier with nothing underneath it.</p>
+  <p data-pid="cd4a1b">The hinges make every piece solvable by balance alone. The hung beam is a plain beam on two supports, so with w kN per metre over its 40 m, each tip carries half of it (12strc5). Each river arm then carries its own spread load and that tip load, and bends hardest at the pier.</p>
+  <pre class="lines" data-k="ember" data-label="this page: w = 100 kN/m">
+100 \times 40 \div 2 = 2000 \text{ kN} @@ each tip’s load from the hung beam
+100 \times 30 \times 15 + 2000 \times 30 @@ turning effect at the pier (12strc3)
+= 45\,000 + 60\,000 = 105\,000 \text{ kN m} @@ the arm’s own load acts at its middle
+\htmlClass{new}{(105\,000 - 45\,000) \div 30 = 2000 \text{ kN}} @@ held down at the bank end
+  </pre>
+  <p data-pid="9b8f76">The back arm’s own 30 m of load turns the other way about the pier by 45 000 kN m, and the rest, 60 000 kN m, is held by tying the back arm’s end down to the bank with 2000 kN. Hung-span technique: <b>put hinges in a long beam so each piece is solved by turning effects alone: a span hung between two arms gives each tip half its load, each arm bends hardest at its pier by its own load times half its length plus the tip load times its length, and the arm reaching back must balance it, with any shortfall tied down at its end.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·strc2.5.1</span><span class="ph understand">understand</span>Why do hinges at the ends of a hung span make a long bridge solvable by turning effects alone, and what must the arm reaching back to the bank do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12strc26">
+  <h2 class="sthead"><span class="stno">12strc26</span>Hinges Guessed in a Swaying Frame</h2>
+  <p data-pid="5e5d6f">Wind leans on Jean’s office. Take one storey: three columns 4 m tall, two beams each spanning 6 m, the joints welded stiff so that the frame keeps its right angles. A push of 60 kN reaches the top of the storey sideways. With stiff joints there are more unknown forces than balance gives lines for, so the frame cannot be solved by balance alone.</p>
+  <p data-pid="70a03c">Watch such a frame sway: each column bends one way near its top and the other way near its foot, and each beam the same along its length, so somewhere near each middle the bend is nothing, as if a hinge sat there. The guess: put a hinge at the middle of every column and beam. A second guess: an inner column serves two bays, so it takes twice the sideways push of an outer one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one storey, kN">
+V + 2V + V = 60 \Rightarrow V = 15 @@ outer 15, inner 30
+15 \times 2 = 30 \text{ kN m} @@ outer column’s top: push times half its height
+30 \times 2 = 60 \text{ kN m} @@ inner column’s top
+\htmlClass{new}{30 \div 3 = 10 \text{ kN}} @@ the beam’s cross force at its hinge, half a span away
+  </pre>
+  <p data-pid="6ade4d">The beam’s end must balance the outer column’s 30 kN m at their stiff joint, and its hinge is 3 m away, so 10 kN passes up or down through each beam hinge: the outer column on the windward side is pulled up by 10 kN and the one on the far side pushed down. Portal technique: <b>to share a sideways load in a frame of stiff joints, put a hinge at the middle of every column and beam, and give each inner column twice the sideways push of an outer one; then every piece is solved by balance alone, a column’s turning effect at its end being its push times half its height.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·strc2.6.1</span><span class="ph understand">understand</span>Which two guesses make a swaying frame of stiff joints solvable by balance alone, and how is a column’s turning effect at its end found once they are made?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12strc27">
+  <h2 class="sthead"><span class="stno">12strc27</span>The Whole Frame as One Upright Beam</h2>
+  <p data-pid="44b1ca">Claire is checking a tall, narrow tower, ten storeys high on three lines of columns. Here the portal guesses fit poorly: a slender tower bends in the wind like one upright beam fixed at the ground, stretching the columns on the windward side and squashing those on the far side, the more so the farther out they stand.</p>
+  <p data-pid="b2e9f1">The guess: each column’s pull or push grows in proportion to its distance from the balance point of the columns’ areas, found by 12phys5’s balance formula. Equal columns at −6 m, 0 and 6 m have their balance point at 0. At a cut through the first storey, the wind above, 200 kN acting 20 m higher, turns the tower by 4000 kN m.</p>
+  <pre class="lines" data-k="ember" data-label="this page: forces k times the distance, kN">
+-6k,\ \ 0,\ \ 6k @@ the three columns’ forces
+(-6k)(-6) + (6k)(6) = 72k = 4000 @@ their turning effects match the wind’s
+k \approx 55.6 @@ 
+\htmlClass{new}{\text{outer columns: about } 333 \text{ kN}} @@ pulled on the windward side, pushed on the far side; the middle one, none
+  </pre>
+  <p data-pid="3549a1">Upright-beam technique: <b>in a tall, slender frame, take each column’s pull or push from a sideways load to grow in proportion to its distance from the balance point of the columns’ areas, and fix the size so that their turning effects about that point add to the turning effect of the sideways load above the cut.</b> Hinges at mid-height and mid-span, as in the portal guess, then give the rest of the frame by balance.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·strc2.7.1</span><span class="ph understand">understand</span>What does the upright-beam guess say about the columns’ pulls and pushes, from where are their distances measured, and how is their size fixed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12strc28">
+  <h2 class="sthead"><span class="stno">12strc28</span>A Truss With No Diagonals</h2>
+  <p data-pid="877701">Mike’s firm designs a covered footbridge between two buildings, 24 m long. People walk through it, so its sides must be clear windows: six rectangles of top bar, bottom bar and upright posts, with stiff joints and no diagonal bars. In a frame with diagonals the diagonals carry the load across each panel by pulling and pushing; here something else must.</p>
+  <p data-pid="3409cd">From here on, the <i>cross force</i> at a cut is the net push up or down of everything left of the cut. With no diagonal, the cross force in a panel is carried by bending the top and bottom bars. The guess: a hinge at the middle of every bar and post, and the two bars of a panel share its cross force equally.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the panel next to a support, 4 m long">
+\text{cross force } 200 \text{ kN} @@ the support’s push less the load at the first post
+200 \div 2 = 100 \text{ kN each bar} @@ top and bottom share it
+\htmlClass{new}{100 \times 2 = 200 \text{ kN m}} @@ each bar end: its share times half the panel
+  </pre>
+  <p data-pid="f65721">The cross force is largest next to the supports and falls toward the middle, so the end panels need the heaviest bars, the reverse of a plain beam, which bends hardest at its middle (12strc5). No-diagonal technique: <b>in a frame of rectangles with no diagonals, put a hinge at the middle of every bar and post and let the top and bottom bars share each panel’s cross force equally; each bar end then bends by its share times half the panel’s length, hardest in the panels nearest the supports.</b> The bending makes such a frame heavier than one with diagonals; the clear windows are what it buys.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·strc2.8.1</span><span class="ph understand">understand</span>How does a frame of rectangles with no diagonals carry the cross force in a panel, and where are its bars bent hardest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12strc29">
+  <h2 class="sthead"><span class="stno">12strc29</span>Moves to Watch Out For</h2>
+  <p data-pid="e6eb8d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{each joist carries the whole floor}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it carries only its strip, halfway to each neighbour (12strc21)
+\text{span over twenty is the check}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it is a first guess for sizes and own weights; the check comes after (12strc22)
+\text{raise every load at its full factor}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; safe but wasteful: one varying load leads, the others come along reduced (12strc24)
+\text{own weight is always raised}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; where own weight holds a part down, it is taken low (12strc24)
+\text{every column takes the same sideways push}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; an inner column serves two bays and takes twice an outer one’s (12strc26)
+\text{bars bent hardest at mid-span}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; with no diagonals, the bars bend hardest in the end panels, where the cross force is largest (12strc28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·strc2.9.1</span><span class="ph understand">understand</span>Which move above raises every load at once, and what does a load combination do instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">12·strc2.10.1</span><span class="tagq">do</span>Sketch the plan of a room or a shed you know, mark the walls or beams that hold up its floor or roof, and draw each one’s share of floor.</div>
+  <div class="chq"><span class="chid">12·strc2.10.2</span><span class="tagq">make</span>Make a model frame of rectangles from card strips and paper fasteners, load its middle, and say where its bars bend most, and what one diagonal added to an end panel changes.</div>
+  <div class="chq"><span class="chid">12·strc2.10.3</span><span class="tagq">converse</span>The portal guess puts a hinge where a swaying column’s bend changes sign. Decide whether every column of a swaying frame must have such a place, and give a reason or a column that has none.</div>
+  <div class="chq"><span class="chid">12·strc2.10.4</span><span class="tagq">edge</span>Say what the share-of-floor technique gives for a beam along the very edge of a floor, and for a column at a corner of the grid.</div>
+  <div class="chq"><span class="chid">12·strc2.10.5</span><span class="tagq">open</span>Codes set their load factors from records of loads and of strengths. Say what records you would want before trusting a factor for a kind of load nobody has designed for, and how you would decide it was enough.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r12phys3.html">← 12·phys3 · what can air and water pressure lift?</a><a href="r12concl.html">12·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="10333c">A share of floor is a <b>tributary area</b> (or tributary width for a beam), the chain of members a <b>load path</b>, and adding down a column a <b>load take-down</b>. The load cases are <b>dead load</b> (own weight), <b>live</b> or <b>imposed load</b> (people and furniture), <b>snow load</b> and <b>wind load</b>; wind sucking a roof upward is <b>uplift</b>. Checking raised loads against trimmed strengths is <b>limit state design</b>, in the United States <b>load and resistance factor design</b> (LRFD), with <b>partial safety factors</b> and <b>load combinations</b>; the check of strength is the <b>ultimate limit state</b> and the check of sag the <b>serviceability limit state</b>; the reduced loads are <b>companion loads</b>, scaled by a <b>combination factor</b>. The first guess is a <b>span-to-depth ratio</b>, and the printed sheet a <b>span table</b>. A bridge of arms and a hung span is a <b>cantilever bridge</b> with a <b>suspended span</b>, the back arm its <b>anchor arm</b>, and a beam with hinges placed this way a <b>Gerber beam</b>. A guessed hinge marks a <b>point of contraflexure</b> or <b>inflection point</b>; the two guesses for frames are the <b>portal method</b> and the <b>cantilever method</b> of <b>approximate frame analysis</b>. The cross force is the <b>shear force</b>, and the frame of rectangles a <b>Vierendeel truss</b> or <b>Vierendeel girder</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="674850">Heinrich Gerber patented his hinged beam in 1866 and built it over the Main at Hassfurt in 1867. John Fowler and Benjamin Baker’s Forth Bridge, opened in 1890, made the cantilever bridge famous, and the Quebec Bridge of 1917 still has the longest such span, 549 m. A. C. Wilson set out the cantilever method in 1908, and Albert Smith the portal method in 1915. Arthur Vierendeel built his frame of rectangles in Belgium in the 1890s. Limit state design entered codes in the Soviet Union in the 1950s and in Britain in 1972, and the American Institute of Steel Construction issued its LRFD specification in 1986.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15·bio2 · How Much Work Does One Heartbeat Do?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r15bio.html">← 15·bio how much does selection shift a trait?</a><a href="r15bio3.html">next: 15·bio3 how do you read a total from a curve? →</a></p>
+  <div class="tags"><span class="tag bio">15·bio2 · biology</span></div>
+  <h1>How Much Work Does One Heartbeat Do?</h1>
+  <p data-pid="bd44f6">How much work does one heartbeat do? A thin tube passed into the left side of a resting heart reads the pressure in the chamber and its volume at every instant. Plot one against the other and a single beat draws a closed loop, a rounded box, and the next beat draws it again on top. 15chem4 says the work a pushing wall does is an area under pressure against volume. Here the curve comes back to its start, and the work of one beat is the area it encloses. This page reads that loop and moves it, lines up the traces it is made from on one clock, finds the same loop in a breath and in a working muscle, and ends with the curve that says how fast a muscle can shorten under a load.</p>
+  <p class="gesture" data-pid="6e10b5">Plot pressure against volume, or force against length, over one full cycle. The width is what was moved. The area under the side where the volume falls, less the area under the side where it rises, is the work of the cycle (15e1, 15e3), and a strip sum (15h4) finds it from readings. Times the cycles per second, it is a power.</p>
+</header>
+
+<section class="class step" data-step="15bio21">
+  <h2 class="sthead"><span class="stno">15bio21</span>The Heart’s Loop: Width and Area</h2>
+  <p data-pid="ff25fd">Follow one beat of the left ventricle, the chamber that pumps blood to the body. It fills from about 50 mL to 120 mL at a low pressure. Its inlet valve shuts and it squeezes with no change of volume until its pressure passes the main artery’s. Its outlet valve opens and it throws out 70 mL against a pressure near 100 mmHg. Then it relaxes, again with no change of volume, and the round begins again.</p>
+  <p data-pid="4c8d94">From here on, the <i>beat loop</i> is the curve of the chamber’s pressure against its volume over one beat. Its width is the volume thrown out in one beat, the <i>stroke volume</i>. While the chamber squeezes blood out, its wall does work on the blood, the area under the top side (15chem4). While it fills, the blood does work on the wall, the area under the bottom side. Readings at the middle of seven strips 10 mL wide give the two areas by 15h4’s midpoint sum.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one beat, strips of 10 mL">
+\text{top: } 10(88 + 106 + \dots + 104) @@ seven readings, sum 760
+= 7600\ \text{mmHg·mL} @@ work on the blood
+\text{bottom: } 10(5 + 6 + \dots + 11) = 520 @@ seven readings, sum 52
+7600 - 520 = 7080\ \text{mmHg·mL} @@ the area inside (15e1, 15e3)
+1\ \text{mmHg·mL} \approx 1.33 \times 10^{-4}\ \text{J} @@ 133 Pa times a millionth of a cubic metre
+\htmlClass{new}{\text{one beat} \approx 0.94\ \text{J}} @@ the work of the beat
+  </pre>
+  <p data-pid="732b41">Loop technique: <b>the work of one cycle of a pressure-volume loop is the area inside it, the area under the side where volume falls less the area under the side where it rises; its width is the volume moved.</b> The two upright sides add nothing: on them the volume does not change, so their strips have width 0.</p>
+  <p data-pid="c91f98">At 70 beats a minute this heart does about 66 J of work a minute, a little over 1 W. A box with the loop’s width and the gap between the mean top and the mean bottom pressures gives nearly the same number: 15e4’s bounds trap the area between boxes like it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio2.1.1</span><span class="ph understand">understand</span>What do the width and the enclosed area of a pressure-volume loop each measure, and why do its upright sides add no work?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15bio22">
+  <h2 class="sthead"><span class="stno">15bio22</span>Moving the Loop</h2>
+  <p data-pid="395ef9">Lift the legs of a person lying flat and more blood runs back to the heart. The ventricle fills further, and the next beats throw out more, with no nerve telling the heart to work harder. A clinician uses this to ask whether more fluid would help a patient: if the output rises when the legs go up, it would.</p>
+  <p data-pid="e7fcdd">From here on, the <i>squeeze line</i> is the line on which the loop’s top-left corner sits, the end of the throw, for a heart of fixed vigour. The <i>filling curve</i> is the curve the bottom side runs along. Every loop of that heart sits between the two. Take a squeeze line through 100 mmHg at 50 mL that rises 2.5 mmHg for each mL.</p>
+  <pre class="lines" data-k="ember" data-label="this page: squeeze line p = 2.5(V − 10)">
+\text{fill to } 120\ \text{mL, end at } 100\ \text{mmHg} @@ ends at 50 mL
+\text{stroke volume } 120 - 50 = 70\ \text{mL} @@ the first loop
+\text{fill to } 150\ \text{mL, end at } 100 @@ still ends at 50 mL
+\htmlClass{new}{\text{stroke volume } 100\ \text{mL}} @@ wider, so more work
+\text{fill to } 120,\ \text{end at } 125:\ V = 60 @@ a stiffer pipe to push into
+\htmlClass{new}{\text{stroke volume } 60\ \text{mL}} @@ taller and narrower
+  </pre>
+  <p data-pid="346a7d">Filling technique: <b>with the squeeze line fixed, a heart that fills further throws out more, because the throw ends on the same line wherever it starts; a higher pressure to push against moves the end up the squeeze line and narrows the loop, and a stronger heart steepens the line.</b></p>
+  <p data-pid="d72102">Plot stroke volume against the filling pressure and the curve rises, then flattens. The filling curve steepens as the chamber fills, since a full chamber is stiff, so equal steps of filling pressure add less and less volume. Near the top of that curve, more fluid buys little.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio2.2.1</span><span class="ph understand">understand</span>Why does a heart that fills further throw out more with no change in its vigour, and what does a higher pressure to push against do to the loop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15bio23">
+  <h2 class="sthead"><span class="stno">15bio23</span>Four Traces on One Clock</h2>
+  <p data-pid="bb0ecd">A cardiology textbook draws one beat as a stack of traces on one time axis: the pressure in the ventricle, in the main artery and in the atrium that feeds it, the ventricle’s volume, the electrical trace and the heart sounds. At 75 beats a minute the axis runs 0.8 s.</p>
+  <p data-pid="3ec43d">A heart valve is a one-way door. From here on, a <i>crossing</i> is an instant where two pressure traces on the two sides of a valve cross. The valve is open exactly while the pressure behind it is above the pressure in front, so it opens and shuts at crossings.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>crossing</th><th>what happens</th><th>what the stack shows</th></tr>
+    <tr><th>ventricle rises past atrium</th><td>inlet valve shuts</td><td>first sound; volume stops rising</td></tr>
+    <tr><th>ventricle rises past artery</th><td>outlet valve opens</td><td>volume starts to fall</td></tr>
+    <tr><th>ventricle falls below artery</th><td>outlet valve shuts</td><td>second sound; volume stops falling</td></tr>
+    <tr><th>ventricle falls below atrium</th><td>inlet valve opens</td><td>volume starts to rise</td></tr>
+  </table></div>
+  <p data-pid="5383e3">Crossing technique: <b>on stacked traces sharing one time axis, each one-way valve opens and shuts at a crossing of the pressures on its two sides; from a shutting to the next opening, the volume trace is flat while the pressure changes.</b> Those flat stretches are the beat loop’s upright sides, and the loop itself is the volume trace and the pressure trace paired instant by instant.</p>
+  <p data-pid="8b11b1">Three more readings come off the same clock. The flat stretch after the outlet shuts lengthens when the muscle relaxes slowly. Filling comes in two humps, an early one as the ventricle relaxes and a late one as the atrium squeezes; the early hump over the late is above 1 in a supple young heart and falls below 1 when relaxing is slow. And the pulse in the neck vein shows the atrium’s own waves: a rise as it squeezes, a rise as it fills against a shut valve.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio2.3.1</span><span class="ph understand">understand</span>How do stacked pressure traces show when a one-way valve opens and shuts, and where on them do the loop’s upright sides come from?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15bio24">
+  <h2 class="sthead"><span class="stno">15bio24</span>The Work of a Breath</h2>
+  <p data-pid="1eac2d">Randy breathes quietly at rest: half a litre in, half a litre out, twelve breaths a minute. A thin balloon in his gullet reads the pressure in the narrow space around his lungs, and a meter at his mouth reads the volume.</p>
+  <p data-pid="359a6c">From here on, the lung’s <i>stretching pressure</i> is the pressure in its air spaces less the pressure in the space around it. A lung pulls inward, more the fuller it is: that pull is its <i>recoil</i>. Plot the extra pressure Randy’s muscles set against the volume breathed in. If the lung stretches 0.2 L for each cmH₂O, the recoil alone is the line p = 5V, and friction of air in the tubes lifts the in-breath side above it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a quiet breath, V in litres">
+\text{recoil: } \textstyle\int_0^{0.5} 5V\,dV = 5 \cdot \tfrac12 (0.5)^2 @@ area under x (15d3), scaled (15e2)
+= 0.625\ \text{L·cmH}_2\text{O} @@ stored in the stretched lung
+\text{friction: } 0.1(0.5 + 0.8 + 0.9 + 0.8 + 0.5) @@ midpoint strips of 0.1 L (15h4)
+= 0.35\ \text{L·cmH}_2\text{O} @@ lost to the flow
+1\ \text{L·cmH}_2\text{O} \approx 0.098\ \text{J} @@ 98 Pa times a thousandth of a cubic metre
+\htmlClass{new}{\text{in-breath} \approx 0.096\ \text{J}} @@ 0.975 of those units
+  </pre>
+  <p data-pid="95bad1">Breath technique: <b>plot the pressure the breathing muscles add against lung volume over one breath; the area under the in-breath side is the muscles’ work, the area under the recoil line is stored and given back on the way out, and the area inside the loop is lost to friction.</b> A quiet out-breath needs no muscle: the stored recoil pays its friction.</p>
+  <p data-pid="796ef2">Fast shallow breaths drive air faster through the tubes and lose more to friction; slow deep ones stretch the lung further. As in 14h2, two parts pull apart, and at rest people breathe near the rate where their sum is least.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio2.4.1</span><span class="ph understand">understand</span>On a plot of the breathing muscles’ pressure against volume, which area is their work, which is given back, and which is lost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15bio25">
+  <h2 class="sthead"><span class="stno">15bio25</span>Where Breathing Out Is Capped, and Lungs That Swap Air</h2>
+  <p data-pid="af67bb">Blow out as hard as you can into a meter. Past a modest effort, the flow at any given lung volume stops rising, however hard you push. The airways are soft tubes inside the chest, and the push that drives air out also squeezes them.</p>
+  <p data-pid="cac780">The pressure in the air spaces is the recoil pull plus the pressure around the lung. It falls along the airway toward the mouth. From here on, the <i>equal point</i> is the place in the airway where the pressure inside has fallen to the pressure outside it; past it, the airway is squeezed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: recoil 10 cmH₂O, 2.5 cmH₂O·s/L upstream">
+\text{push } 20:\ 10 + 20 = 30 \text{ in the air spaces} @@ drop to the equal point: 10
+\text{push } 60:\ 10 + 60 = 70 @@ drop to the equal point: still 10
+\htmlClass{new}{\text{flow} = 10 / 2.5 = 4\ \text{L/s}} @@ the same for both pushes
+  </pre>
+  <p data-pid="9417ed">Capping technique: <b>in a forced out-breath, the flow at a given volume is capped at the recoil pressure over the resistance of the airway upstream of the equal point; a harder push squeezes the airway past that point by as much as it adds.</b> At low volumes the smallest airways near the lung’s base shut altogether; the volume where they begin to shut rises with age.</p>
+  <p data-pid="7da2d1">Lungs are many units side by side. A unit’s resistance times its stretchiness, in cmH₂O·s/L times L/cmH₂O, is a time (13n1): take 0.2 s for a free unit and 1 s for a narrowed one. The quick unit fills first, so when flow at the mouth stops it is fuller and at a higher pressure, and air swings from it into the slow one. The shape of each unit’s filling curve waits for rungs 17 and 24, and reading airways with small pressure waves at the mouth waits for rung 32.</p>
+<div class="eqline c6" data-tex="\tfrac{\text{cmH}_2\text{O·s}}{\text{L}} \cdot \tfrac{\text{L}}{\text{cmH}_2\text{O}} = \text{s}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio2.5.1</span><span class="ph understand">understand</span>Why does pushing harder fail to raise the flow of a forced out-breath, and why does air swing between lung units when flow at the mouth stops?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15bio26">
+  <h2 class="sthead"><span class="stno">15bio26</span>How a Muscle’s Build Sets Its Pull</h2>
+  <p data-pid="f087df">The deep calf muscle that holds you upright is packed with short fibres, a few centimetres long, set at a slant. The strap muscle that runs across the front of the thigh has the longest fibres in the body, running nearly its whole length. The calf muscle is far the stronger; the strap muscle shortens much further and faster.</p>
+  <p data-pid="bc096f">From here on, a muscle’s <i>pulling section</i> is its volume over its fibre length: the area cut if every fibre is cut across once. Its greatest pull is the pulling section times a pull per area, about 25 N per cm². Fibres set at a slant pull partly sideways; the share along the tendon needs rung 18.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two muscles of 300 cm³">
+\text{short fibres: } 300 / 3 = 100\ \text{cm}^2 @@ pull 2500 N, over 1 cm
+\text{long fibres: } 300 / 30 = 10\ \text{cm}^2 @@ pull 250 N, over 10 cm
+\htmlClass{new}{2500 \cdot 0.01 = 250 \cdot 0.1 = 25\ \text{J}} @@ the same work (12phys8)
+  </pre>
+  <p data-pid="d5c2cb">Build technique: <b>a muscle’s greatest pull is in proportion to its volume over its fibre length; long fibres trade pull for distance and speed, and the work of one shortening is in proportion to the volume.</b></p>
+  <p data-pid="7a592d">Each fibre is a chain of short units in which thick and thin filaments slide past each other, and the pull follows how much they overlap. In a frog’s fibre the pull is full from 2.0 to 2.25 µm of unit length, falls on a line to 0 at 3.65 µm as the filaments slide apart, and falls the other way in two lines, steeply below about 1.67 µm, as they crowd. With 0 beyond the far end, the pull against length is a five-piece line with joints (11e).</p>
+  <pre class="lines" data-k="ember" data-label="pull against unit length, frog fibre">
+1.27 \text{ to } 1.67\ \mu\text{m} @@ steep rise
+1.67 \text{ to } 2.0 @@ gentle rise
+2.0 \text{ to } 2.25 @@ flat: full pull
+2.25 \text{ to } 3.65 @@ falls to 0
+\text{beyond } 3.65 @@ 0: no overlap
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio2.6.1</span><span class="ph understand">understand</span>How do a muscle’s volume and fibre length set its greatest pull and how far it can shorten, and why does pull change with the length of its units?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15bio27">
+  <h2 class="sthead"><span class="stno">15bio27</span>The Muscle’s Work Loop</h2>
+  <p data-pid="0c34bc">A fish’s swimming muscle lengthens and shortens with every beat of the tail, and is switched on for part of each cycle. In the laboratory a strip of it is driven back and forth by a motor and stimulated at set moments, and its force is recorded against its length.</p>
+  <p data-pid="bf44a4">From here on, the <i>work loop</i> is the curve of force against length over one cycle. While the muscle shortens, it does work on the motor: the area under the shortening side. While it lengthens, the motor does work on it: the area under the lengthening side. Take readings at the middle of four strips 1 mm wide.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cycle, strips of 1 mm">
+\text{shortening: } 1(4 + 7 + 8 + 5) = 24 @@ N·mm, work done
+\text{lengthening: } 1(1 + 2 + 2 + 1) = 6 @@ N·mm, work taken
+\htmlClass{new}{24 - 6 = 18\ \text{mJ per cycle}} @@ the area inside
+18 \times 5\ \text{cycles a second} = 90\ \text{mW} @@ the power
+  </pre>
+  <p data-pid="cb2e51">Work-loop technique: <b>the net work of a muscle over one cycle is the area inside its force-length loop, a gain when the shortening side lies above the lengthening side, so the muscle is a motor, and a loss when it lies below, so the muscle is a brake.</b> Switch the strip on while it is stretched and the loop turns the other way: the same muscle now soaks up work, as leg muscles do going downhill. It is 15bio21’s loop with force for pressure and length for volume.</p>
+  <p data-pid="f494ca">Two muscles that pull a joint opposite ways can both be on at once. The joint feels the difference of their turning effects (12phys3), but each spends energy as if working alone. That buys a stiff, steady joint at the cost of the sum.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio2.7.1</span><span class="ph understand">understand</span>When is a muscle’s work loop a gain and when a loss, and what does switching it on at a different moment of the cycle change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15bio28">
+  <h2 class="sthead"><span class="stno">15bio28</span>Force Against Speed</h2>
+  <p data-pid="eec815">Mike rides a bicycle up a steady hill. In his highest gear his legs push hard and turn slowly; in his lowest they turn fast and push lightly. Neither end gives his best speed up the hill. A muscle does the same: with no load it shortens fastest, and against a load equal to its greatest pull it does not move at all.</p>
+  <p data-pid="a00047">Measured on many muscles, force F and speed of shortening v obey (F + a)(v + b) = (F₀ + a)b, with F₀ the greatest pull and a, b fixed for the muscle. That is 9e5’s one over x, displaced (13d5). From here on, it is the muscle’s <i>force-speed curve</i>. Take F₀ = 400 N, a = 100 N, b = 0.25 m/s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the force-speed curve">
+v = \dfrac{0.25\,(400 - F)}{F + 100} @@ top speed 1 m/s at F = 0
+P = Fv = \dfrac{0.25\,F(400 - F)}{F + 100} @@ force times speed (13mech2)
+P\,\text{’} = 0 \iff F^2 + 200F - 40000 = 0 @@ quotient (13i3), flat top (14a1)
+F = -100 + \sqrt{50000} \approx 124\ \text{N} @@ the positive root
+\htmlClass{new}{v \approx 0.31\ \text{m/s},\ \ P \approx 38\ \text{W}} @@ both near a third of the top
+  </pre>
+  <p data-pid="b94df4">Speed technique: <b>a muscle’s force and speed of shortening trade along a displaced one-over-x curve; its power, force times speed, is greatest at a force and a speed each near a third of their greatest values, and is 0 at both ends.</b> Gears let Mike keep his legs near that middle on any slope.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio2.8.1</span><span class="ph understand">understand</span>How do a muscle’s force and speed of shortening trade, and why is its power greatest well away from both ends of the curve?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15bio29">
+  <h2 class="sthead"><span class="stno">15bio29</span>Moves to Watch Out For</h2>
+  <p data-pid="4ac968">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{work of a beat} = \text{top pressure} \times \text{width}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the work is the area inside: the top is not flat and the filling side is taken away (15bio21)
+\text{it throws out more, so it squeezes harder}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; more filling alone widens the loop along the same squeeze line (15bio22)
+\text{a valve shuts at a pressure peak}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a valve shuts where the pressures on its two sides cross (15bio23)
+\text{all the in-breath work is lost}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the recoil part is stored and given back; only the area inside is lost (15bio24)
+\text{push harder, blow out faster}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; past the equal point the airway is squeezed by as much as the push adds (15bio25)
+\text{the heaviest load gives the most power}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; at the greatest pull the speed is 0, and so is the power (15bio28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio2.9.1</span><span class="ph understand">understand</span>Which move above takes the work of a cycle as a peak times a width, and what does the loop give instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">15·bio2.10.1</span><span class="tagq">do</span>Sketch the loop of a ventricle whose filling and squeeze line stay fixed while the pressure it pushes against rises, and say how the loop’s width and area change.</div>
+  <div class="chq"><span class="chid">15·bio2.10.2</span><span class="tagq">make</span>Make up readings of force at equal steps of length for a muscle working as a brake, and find the work it soaks up in one cycle with a strip sum.</div>
+  <div class="chq"><span class="chid">15·bio2.10.3</span><span class="tagq">converse</span>The area inside a loop is the work of a cycle. Decide whether two loops of equal area must have equal widths, and give a pair that shows it or a reason none can.</div>
+  <div class="chq"><span class="chid">15·bio2.10.4</span><span class="tagq">edge</span>A loop whose two sides run along one and the same curve encloses nothing. Say what work such a cycle does, and what kind of thing behaves that way.</div>
+  <div class="chq"><span class="chid">15·bio2.10.5</span><span class="tagq">open</span>Say what you would measure to decide how much of the energy a heart uses goes into the work of its loop and how much is spent in other ways.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r15bio.html">← 15·bio · how much does selection shift a trait?</a><a href="r15bio3.html">15·bio3 · how do you read a total from a curve? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4e3662">The beat loop is the <b>pressure-volume loop</b>; its width is the <b>stroke volume</b>, its area the <b>stroke work</b>, and its corners sit at the <b>end-diastolic</b> and <b>end-systolic</b> volumes. The squeeze line is the <b>end-systolic pressure-volume relationship</b>, whose slope is the <b>elastance</b>; the filling curve is the <b>end-diastolic pressure-volume relationship</b>. The filling technique is the <b>Frank-Starling law</b>, its plot the <b>Frank-Starling curve</b>, and the leg lift is the <b>passive leg raise</b>. The stacked traces are the <b>Wiggers diagram</b>; the flat stretches are <b>isovolumetric contraction</b> and <b>isovolumic relaxation</b>, whose length is the <b>isovolumic relaxation time</b>; the two filling humps give the <b>E/A ratio</b>; the neck pulse is the <b>jugular venous pressure</b> with its a, c and v waves. The breath loop measures the <b>work of breathing</b>; the stretching pressure is the <b>transpulmonary pressure</b>, the recoil is <b>elastic recoil</b>, stretchiness is <b>compliance</b>, the cap is <b>dynamic compression of the airways</b> at the <b>equal pressure point</b>, the shutting volume is the <b>closing capacity</b>, the swing between units is <b>pendelluft</b>, resistance times compliance is a <b>time constant</b>, and the pressure-wave reading is <b>impulse oscillometry</b>. The pulling section is the <b>physiological cross-sectional area</b>, the slant is the <b>pennation angle</b>, the pull per area is the <b>specific tension</b>, the overlap rule is the <b>sliding filament theory</b> with its <b>length-tension relationship</b>; the work loop keeps that name; both muscles on is <b>muscle coactivation</b>; and the force-speed curve is <b>Hill’s equation</b> of the force-velocity relationship.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="769b63">Otto Frank plotted pressure against volume in the frog heart in 1895, and Ernest Starling stated the law of the heart from dog hearts in 1914 to 1918. Carl Wiggers drew the stacked traces from about 1915. Hiroyuki Suga and Kiichi Sagawa showed the squeeze line in 1973 and 1974. Arthur Otis, Wallace Fenn and Hermann Rahn found the breathing rate of least work in 1950; Jere Mead and colleagues named the equal pressure point in 1967. Andrew Huxley with Rolf Niedergerke, and Hugh Huxley with Jean Hanson, proposed sliding filaments in 1954, and Albert Gordon, Andrew Huxley and Fred Julian measured the five-piece line in 1966. Archibald Vivian Hill published the force-speed curve in 1938, and Robert Josephson introduced the work loop method in 1985.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·cvl · How Big Must a Treatment Works Be?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13comp2.html">← 13·comp2 how do you draw a smooth curve through a few points?</a><a href="r13elec.html">next: 13·elec how is a circuit board made and soldered? →</a></p>
+  <div class="tags"><span class="tag cvl">13·cvl · civil engineering</span></div>
+  <h1>How Big Must a Treatment Works Be?</h1>
+  <p data-pid="ee8292">How big must a treatment works be? Used water leaves a town through pipes, is pumped where the ground is flat, is cleaned in tanks and filters, and ends in the ground, a river or a lined pit. Each part is sized the same way: find the flow, find a speed or a rate the part can manage, and divide, as 9chem43 sized a settling tank by its surface. This page sizes a sewer’s slope, a pump pit, tanks that settle or float, a sand filter and its wash, a filter that grows its own cleaners, a soakaway, and the seepage through a pit’s lining, and reads one test that says whether the cleaning sludge will settle at all.</p>
+  <p class="gesture" data-pid="d53215">For each part ask: what flow arrives, and what rate does the part allow per square metre, per cubic metre or per start? Area, volume or slope is the flow over that rate. Where a rate changes through the day or through a run, size for the worst time, not the average.</p>
+</header>
+
+<section class="class step" data-step="13cvl1">
+  <h2 class="sthead"><span class="stno">13cvl1</span>A Sewer Steep Enough to Clean Itself</h2>
+  <p data-pid="c87a14">Jean’s town of 2,000 people each send about 150 litres of used water a day down the drains. The flow is not steady: it peaks in the morning at about three times the mean. A sewer must carry the peak, and at low flow it must still move fast enough to scour its own floor, or solids settle and block it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the flow to carry">
+2000 \times 150 = 300{,}000\ \text{L a day} @@ the mean
+300{,}000 \div 86{,}400 \approx 3.5\ \text{L/s} @@ seconds in a day
+\htmlClass{new}{3 \times 3.5 \approx 10.4\ \text{L/s}} @@ times the peak factor
+  </pre>
+  <p data-pid="338f64">The scouring is a drag of water on the floor. From here on, a pipe’s <i>flow depth</i> R is its wetted cross-section over its wetted rim: for a round pipe running full or half full, a quarter of its width. The drag per square metre of floor is the water’s density times 10 N/kg times R times the slope, 8cvl1’s depth rule with R in place of the depth, tilted by the slope.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a 0.2 m pipe, half full">
+R = 0.2 \div 4 = 0.05\ \text{m} @@ a quarter of the width
+1000 \times 10 \times 0.05 \times S \ge 1 @@ drag at least 1 N per m²
+\htmlClass{new}{S \ge 0.002} @@ a fall of 1 in 500
+  </pre>
+  <p data-pid="06565b">Sewer technique: <b>carry the mean flow times the peak factor, and lay each pipe at a slope at least the scouring drag over density times 10 N/kg times the flow depth, so the floor is scoured even at low flow.</b> The pipe width the peak needs comes from a flow formula with fractional powers, which rung 17 makes possible; here the width is given. Small, shallow sewers laid through back yards and shared by blocks of houses follow the same drag rule with smaller pipes, which is what makes them cheap.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·cvl.1.1</span><span class="ph understand">understand</span>Why is a sewer sized for its peak flow but sloped for its low flow, and what sets the least slope?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13cvl2">
+  <h2 class="sthead"><span class="stno">13cvl2</span>Where the Ground Is Flat: Suction and a Pump Pit</h2>
+  <p data-pid="6c5852">Claire’s village lies on flat marsh, where a sewer falling 1 in 500 would soon be too deep to dig. One answer is suction: a station keeps the main below the air’s pressure, and each house’s valve opens now and then to let a slug of water and air rush in. The main falls gently, then climbs a short step, again and again, in a saw-tooth that keeps it shallow.</p>
+  <p data-pid="31de2e">The air can hold up at most about 10 m of water (8cvl2’s pressure read as a height), and a real station holds about 6 m. Some is kept back to open the valves. Every step the main climbs spends height from what is left. From here on, the <i>lift budget</i> is the height the suction can spend on climbs and losses.</p>
+  <pre class="lines" data-k="ember" data-label="this page: spending the lift budget">
+6 - 2 = 4\ \text{m} @@ suction less what is kept back
+8 \times 0.3 + 1.0 = 3.4\ \text{m} @@ eight steps and the losses
+\htmlClass{new}{3.4 \le 4} @@ the main works
+  </pre>
+  <p data-pid="386cbc">The same ceiling stops a suction truck lifting from a pit deeper than its pump can hold. Where suction will not do, a pit collects the flow and a pump empties it. Starting a pump too often wears it out, so the pit must hold enough. With inflow q, pump rate Q and working volume V, one cycle is V/q to fill and V/(Q − q) to empty.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>inflow (L/s)</th><th>fill (s)</th><th>empty (s)</th><th>cycle (s)</th></tr>
+    <tr><th>2</th><td>750</td><td>188</td><td>938</td></tr>
+    <tr><th>5</th><td>300</td><td>300</td><td>600</td></tr>
+    <tr><th>8</th><td>188</td><td>750</td><td>938</td></tr>
+  </table></div>
+  <p data-pid="ee7dec">With Q = 10 L/s and V = 1,500 L, the shortest cycle comes when the inflow is half the pump rate: 600 s, six starts an hour. Rung 14 proves the half is always the worst. Pump-pit technique: <b>sum a suction main’s climbs and losses within the lift budget; size a pump pit for the inflow of half the pump rate, where the cycle is shortest, so its volume is the pump rate times the least cycle time over four.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·cvl.2.1</span><span class="ph understand">understand</span>What limits how much a suction main may climb, and at what inflow does a pump pit start its pump most often?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13cvl3">
+  <h2 class="sthead"><span class="stno">13cvl3</span>Tanks That Settle or Float, and Plates That Multiply the Floor</h2>
+  <p data-pid="5d16fa">Terry’s works must settle 2,000 m³ a day, and its flakes sink 1 m an hour. By 9chem43 the tank’s floor must be at least the flow over the sinking speed: 2,000 ÷ 24 ≈ 83 m². He has room for only a small tank.</p>
+  <p data-pid="456da9">So he fills it with a stack of thin plates, tilted, 50 mm apart. A flake only has to fall the short gap to the plate below, then slides down into a hopper. Each plate catches flakes over its shadow, the area it covers seen from straight above. From here on, the <i>shadow area</i> of a stack is the sum of its plates’ shadows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a stack of tilted plates">
+1\ \text{m} \times 1.5\ \text{m plate, shadow } 0.75\ \text{m}^2 @@ tilted to half its area
+112 \times 0.75 = 84\ \text{m}^2 @@ shadow area of the stack
+\htmlClass{new}{84 \ge 83} @@ on about 7 m² of floor
+  </pre>
+  <p data-pid="e23577">Light flakes that will not sink are floated instead: water saturated with air under pressure is let down into the tank, and the fine bubbles stick to the flakes and lift them. The same rule sizes the floor with the rising speed in place of the sinking speed. Enough air must be freed for the solids: the mass of air over the mass of solids is held near a value found in jars, a few hundredths.</p>
+  <p data-pid="e3ba2b">Plate-and-float technique: <b>a separator’s catching area is the flow over the speed at which its particles sink or rise; tilted plates count every plate’s shadow, and a floating tank must free enough air for its solids, a set mass of air per mass of solids.</b> An oil trap is sized by the rising speed of its oil drops, and machines that spin the flow make the pull many times stronger, so small drops part in a small space.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·cvl.3.1</span><span class="ph understand">understand</span>How do tilted plates let a small tank do the work of a large one, and what extra quantity must a floating tank supply?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13cvl4">
+  <h2 class="sthead"><span class="stno">13cvl4</span>Will the Sludge Settle? A Litre and Half an Hour</h2>
+  <p data-pid="65626e">In the tank where air is blown in, a sludge of living cleaners eats the waste, and afterwards it must settle out. Mike fills a tall one-litre jar with the mixture and waits thirty minutes. The sludge has settled to the 300 mL mark. The lab says the mixture holds 3.0 g of solids per litre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: settled volume over solids">
+\dfrac{300\ \text{mL}}{3.0\ \text{g}} @@ per litre of mixture
+\htmlClass{new}{= 100\ \text{mL per g}} @@ room each gram takes
+  </pre>
+  <p data-pid="bb28e0">From here on, this is the sludge’s <i>settling index</i>: the volume one gram of its solids takes up after half an hour, a quotient (5j). About 100 or less settles well. Above about 150 the sludge is fluffy, usually because thread-like bacteria have spread, and it may spill over the settling tank instead of sinking. That is <i>bulking</i>.</p>
+  <p data-pid="78b5ef">Settling-index technique: <b>settle a litre of the mixture for half an hour and divide the settled volume by the mass of solids in it; a low index settles well and a high one warns of bulking.</b> A plant that runs a tank with little oxygen, so that the same tank also strips out nitrogen, watches this index closely, since low oxygen can favour the threads.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·cvl.4.1</span><span class="ph understand">understand</span>What does the settling index measure, and what does a high value warn of?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13cvl5">
+  <h2 class="sthead"><span class="stno">13cvl5</span>A Sand Filter, Its Run and Its Wash</h2>
+  <p data-pid="bc5a5d">After settling, Sarah’s plant passes the water down through a bed of sand. Dirt caught in the pores makes the water harder to push through: the loss of head across the bed (8cvl2) rises through the run. Clean, it is 0.3 m. It climbs about 0.15 m an hour, and the plant has 2.4 m of head to spend.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how long a run lasts">
+\text{slope of head loss} \approx 0.15\ \text{m per h} @@ read by chords (13chem3)
+\dfrac{2.4 - 0.3}{0.15} = 14\ \text{h} @@ along the tangent line (13k)
+\htmlClass{new}{\text{wash before } 14\ \text{h}} @@ sooner if the water clouds
+  </pre>
+  <p data-pid="df26c1">The run ends with a wash: clean water is pumped up through the bed. Too slow, and the grains stay packed and the dirt stays in. Too fast, and the sand is carried out. Between, the bed lifts and its grains rub clean. In a test column, upflow of 30, 40 and 50 m an hour lifts the bed by 10, 20 and 30 per cent; for a lift of a quarter, Sarah sets about 45 m an hour, well below the sinking speed of her smallest grains.</p>
+  <p data-pid="973922">Filter-and-wash technique: <b>end a run when the head loss, followed by its slope, reaches the head available or the water clouds; wash upward at the speed that lifts the bed by a set share, below the sinking speed of the smallest grain to be kept.</b> Slow filters, a hundredth the speed, work by a living skin on the sand and are scraped instead of washed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·cvl.5.1</span><span class="ph understand">understand</span>What ends a sand filter’s run, and what two limits bound the speed of the upward wash?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13cvl6">
+  <h2 class="sthead"><span class="stno">13cvl6</span>A Filter That Grows Its Own Cleaners</h2>
+  <p data-pid="bb81e2">Evita’s small town sprays its settled water over a deep bed of stones. A slime of living cleaners grows on the stones and eats the waste as the water trickles past. How much of the waste it removes depends on the load each cubic metre of stones gets.</p>
+  <p data-pid="c5495c">From here on, the <i>oxygen-demand load</i> W is the mass of waste a day, counted by the oxygen it would use up, in kg. A formula fitted to many working plants gives the share removed, E, from W, the stone volume V in m³, and a factor F for water sent round again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 100 kg a day on 400 m³ of stones">
+E = \dfrac{1}{1 + 0.44\sqrt{W/(VF)}} @@ the fitted formula
+F = 1:\ \sqrt{100/400} = 0.5 @@ no water sent round
+\htmlClass{new}{E = 1/1.22 \approx 0.82} @@ about 82 per cent removed
+  </pre>
+  <p data-pid="5d0823">Sending water round again dilutes the feed and wets the stones more evenly. With as much sent round as arrives, F is (1 + 1)/(1 + 0.1)² ≈ 1.65, the root falls to about 0.39, and E rises to about 0.85. Grown-film technique: <b>the share of waste a grown-film filter removes falls as the root of its load per volume, adjusted for water sent round; size the volume for the share required.</b> Spinning discs half sunk in the water and loose plastic pieces stirred in a tank grow the same film on a different support.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·cvl.6.1</span><span class="ph understand">understand</span>How does the share of waste a grown-film filter removes depend on its load and volume, and why does sending water round help?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13cvl7">
+  <h2 class="sthead"><span class="stno">13cvl7</span>A Soakaway: Fill Less Soak During the Storm</h2>
+  <p data-pid="0f6a9b">Joy’s roof of 100 m² must drain to a rain garden, a shallow planted hollow, instead of the sewer. The storm to plan for drops 30 mm in an hour. She digs a test hole, fills it, and times the water falling: 60 mm in an hour. Engineers halve that for the clogging of years: 30 mm an hour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a hollow 0.3 m deep">
+100 \times 0.030 = 3\ \text{m}^3 @@ the storm off the roof
+A \times 0.3 + A \times 0.030 \ge 3 @@ held, plus soaked in the hour
+A \ge 9.1 \to \htmlClass{new}{10\ \text{m}^2} @@ floor area
+0.3 \div 0.030 = 10\ \text{h} @@ empty before the next storm
+  </pre>
+  <p data-pid="2a4031">Store-and-soak technique: <b>time the fall of water in a test hole for a soak rate, cut it for clogging, and give the store enough floor area that what it holds plus what soaks away during the storm is at least the storm’s inflow; then check it empties before the next one.</b> A house’s septic outflow is sized the same way, a day’s flow over the litres per square metre per day the soil takes; tight soil or high groundwater calls for a raised mound of sand.</p>
+  <p data-pid="bf97c7">Gravel pits, gravel trenches with a pipe, planted ditches, tree pits, paving that lets rain through, and roofs that hold rain in soil or a shallow pond are all the same store and soak, with different stores.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·cvl.7.1</span><span class="ph understand">understand</span>How is a store for runoff sized from a soak test and a storm, and what second check must it pass?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13cvl8">
+  <h2 class="sthead"><span class="stno">13cvl8</span>Seepage Through a Pit’s Lining</h2>
+  <p data-pid="3402ec">A pit for a town’s rubbish is lined so the dirty water that drains through it does not reach the groundwater. Randy’s design has 0.6 m of packed clay with 0.3 m of water standing on it. Water seeps through clay in proportion to how steeply its head falls across it (5j). From here on, a soil’s <i>soak ease</i> k is the seepage per square metre per second when the head falls one metre per metre: for good clay about 10⁻⁹ m per second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: clay alone, per hectare">
+\dfrac{0.3 + 0.6}{0.6} = 1.5 @@ head drop over thickness
+10^{-9} \times 1.5 \times 10^4 \times 86{,}400 @@ k, steepness, area, a day
+\htmlClass{new}{\approx 1.3\ \text{m}^3 = 1300\ \text{L}} @@ per hectare per day
+  </pre>
+  <p data-pid="c8f1de">Now lay a plastic sheet on the clay. Water passes only through pinholes left in laying it, about 2.5 a hectare for careful work. Under each hole it spreads over a patch of clay of a few square metres, then seeps through as before.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sheet on clay, patches of 4 m²">
+10^{-9} \times 1.5 \times 4 \times 86{,}400 \approx 0.52\ \text{L} @@ per hole per day
+\htmlClass{new}{2.5 \times 0.52 \approx 1.3\ \text{L}} @@ per hectare: a thousandth
+  </pre>
+  <p data-pid="fc05f2">Lining technique: <b>seepage through a lining is its soak ease times the head drop over its thickness times the area; a sheet on clay lets water through only at its holes, each feeding a small patch of clay, so the pair leaks far less than either alone.</b> With gravel instead of clay below, a single hole would pass many cubic metres a day.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·cvl.8.1</span><span class="ph understand">understand</span>How is seepage through a clay lining found, and why does a sheet laid on clay leak so much less than clay alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13cvl9">
+  <h2 class="sthead"><span class="stno">13cvl9</span>Moves to Watch Out For</h2>
+  <p data-pid="d66b9b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{size the sewer for the mean flow}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the morning peak is several times the mean and must be carried (13cvl1)
+\text{the flattest slope that carries the peak will do}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; at low flow it must still scour its floor; the drag rule sets the least slope (13cvl1)
+\text{size the pump pit for the largest inflow}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the pump starts most often when inflow is half its rate (13cvl2)
+\text{a deeper settling tank catches more}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; catching depends on the floor area and the plates’ shadows, not the depth (13cvl3)
+\text{the test hole’s rate is the design rate}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works for a while, but clogging over the years cuts it; engineers cut the rate (13cvl7)
+\text{a sheet with holes is no better than none}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; on clay each hole feeds only a small patch, so the leak falls a thousandfold (13cvl8)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·cvl.9.1</span><span class="ph understand">understand</span>Which move above sizes a part for the wrong time of day, and which time should it be sized for instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·cvl.10.1</span><span class="tagq">do</span>For a settlement of your choosing, find the peak flow and the least slope for a half-full pipe of a width you choose, using the drag rule.</div>
+  <div class="chq"><span class="chid">13·cvl.10.2</span><span class="tagq">make</span>Make up test-column readings for a filter wash and choose a wash speed that lifts the bed by a set share, saying what you would check about the smallest grains.</div>
+  <div class="chq"><span class="chid">13·cvl.10.3</span><span class="tagq">converse</span>A pump pit sized for the worst inflow starts its pump at most a set number of times an hour. Decide whether any other inflow can start it more often, using the cycle time, and say how far you can show it with a table alone.</div>
+  <div class="chq"><span class="chid">13·cvl.10.4</span><span class="tagq">edge</span>A settling index test where the sludge barely settles fills most of the jar. Say why the reading then says little, and what you would change in the test.</div>
+  <div class="chq"><span class="chid">13·cvl.10.5</span><span class="tagq">open</span>A store for runoff is sized for one chosen storm. Say how you would decide which storm to choose, and what happens when a larger one comes.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13comp2.html">← 13·comp2 · how do you draw a smooth curve through a few points?</a><a href="r13elec.html">13·elec · how is a circuit board made and soldered? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e13c05">The peak over the mean is the <b>peaking factor</b>, the flow depth the <b>hydraulic radius</b>, the drag the <b>boundary shear stress</b> τ = ρgRS, and a scouring pipe is <b>self-cleansing</b>. Shallow shared sewers are <b>simplified</b> or <b>condominial sewerage</b>, and sewers that carry only a septic tank’s liquid are <b>effluent sewers</b>. The suction main is a <b>vacuum sewer</b> with <b>lifts</b>; the pump pit is a <b>wet well</b> in <b>sewage pumping</b>, and the truck a <b>vacuum truck</b>. The settling floor is set by the <b>surface overflow rate</b>, the plate stack is a <b>lamella clarifier</b>, floating is <b>dissolved air flotation</b> with its <b>air-to-solids ratio</b>, and the spinning machines are <b>hydrocyclones</b> and <b>decanter centrifuges</b>; an oil trap is an <b>oil-water separator</b>. The settling index is the <b>sludge volume index</b>, its fluffing <b>sludge bulking</b>, and the low-oxygen nitrogen removal <b>simultaneous nitrification and denitrification</b>. The sand bed is a <b>rapid sand filter</b>, the wash <b>backwashing</b>, the slow filter’s skin the <b>Schmutzdecke</b>; powder-coated and mesh filters are <b>diatomaceous earth</b> and <b>screen filters</b>. The grown-film filter is a <b>trickling filter</b> and E the <b>NRC formula</b>; the discs are a <b>rotating biological contactor</b> and the stirred pieces a <b>moving-bed biofilm reactor</b>. The store and soak family are <b>soakaways</b> or <b>dry wells</b>, <b>French drains</b>, <b>bioswales</b>, <b>rain gardens</b> or <b>bioretention</b>, <b>tree box filters</b>, <b>permeable paving</b>, <b>green</b> and <b>blue roofs</b>, together <b>sustainable drainage systems</b>; the septic version is a <b>drain field</b> or a <b>mound system</b>, and the hole test a <b>percolation test</b>. The lining is a <b>landfill liner</b>, a sheet on clay a <b>composite liner</b>, and the soak ease the <b>hydraulic conductivity</b> of <b>Darcy’s law</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3660f3">Henry Darcy published his law of flow through sand in 1856. The trickling filter formula was fitted by the United States National Research Council from plant records and published in 1946. H. S. Mohlman proposed the sludge volume index in 1934. Simplified sewerage was developed in Brazil in the 1980s, with José Carlos de Melo’s condominial systems. Lamella plate settlers spread from the 1970s. J. P. Giroud and R. Bonaparte set out leakage through holes in composite liners in 1989.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15·econ9 · How Well Did the Fund Really Do?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r15econ8.html">← 15·econ8 when is later worth waiting for?</a><a href="r15math.html">next: 15·math which way does an inequality bend? →</a></p>
+  <div class="tags"><span class="tag econ">15·econ9 · economics</span></div>
+  <h1>How Well Did the Fund Really Do?</h1>
+  <p data-pid="b6fed9">How well did the fund really do? A fund pools the money of many savers, buys shares and bonds with it, and reports a return each year. But savers put money in and take it out along the way, the managers take fees, and the result mixes what kinds of thing the fund chose to hold with how well it picked inside each kind. This page prices one unit of a fund, chains returns across the days money moved so the managers are judged apart from the savers’ timing, finds the savers’ own rate with 15econ4’s true rate, takes fees off in the order a fund charges them, splits a fund’s lead over its yardstick with 5i’s grid of cells, tests rules for buying and selling over one path of prices, and builds a guess at the return ahead from four rates.</p>
+  <p class="gesture" data-pid="f160d2">Cut the time at every day money comes in or goes out. Find the growth factor of one unit on each piece and multiply them: that judges the managers. Find the one rate at which the savers’ payments are worth what they hold at the end: that judges the savers. Then take each fee off in turn, and split the lead over the yardstick into cells.</p>
+</header>
+
+<section class="class step" data-step="15econ91">
+  <h2 class="sthead"><span class="stno">15econ91</span>One Unit of a Fund</h2>
+  <p data-pid="937303">Joy, Evita and Sarah run a savings club as a small fund. At the end of the year it holds shares worth $10,400 and cash of $600, and owes $200 in bills not yet paid. The club has issued 1,000 units, and a member’s part of the fund is her units over all the units.</p>
+  <p data-pid="ff4353">From here on, a fund’s <i>unit value</i> is what it holds less what it owes, over the number of units. The club’s units started the year at $10.00 and paid out $0.20 each during it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the club’s unit, one year">
+\tfrac{10\,400 + 600 - 200}{1000} = 10.80 @@ holds less owes, per unit
+\tfrac{10.80 + 0.20 - 10.00}{10.00} = 0.10 @@ end, plus paid out, less start
+\htmlClass{new}{\text{the year’s return: } 10\%} @@ a ratio, as a percent (5h)
+  </pre>
+  <p data-pid="fdbdc8">When Claire joins at the end of the year with $1,080, she buys 100 units at $10.80, and the unit value stays $10.80: new money changes the number of units, not what each is worth. Unit technique: <b>a fund’s unit value is what it holds less what it owes, over the units; new money buys units at that value; and the return over a stretch with no money moving is the end value plus what was paid out, less the start value, over the start value.</b></p>
+<div class="eqline c6" data-tex="\text{return} = \tfrac{\text{end} + \text{paid} - \text{start}}{\text{start}}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ9.1.1</span><span class="ph understand">understand</span>How is a fund’s unit value found, and why does new money coming in leave it unchanged?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ92">
+  <h2 class="sthead"><span class="stno">15econ92</span>Chaining the Stretches Between Payments</h2>
+  <p data-pid="518b2d">Randy puts $1,000 into a fund at the start of a year, and the fund rises 20%, to $1,200. Pleased, he puts in another $5,000. The second year the fund falls 10%, and his $6,200 becomes $5,580. He put in $6,000 and holds $5,580.</p>
+  <p data-pid="fe332a">Did the managers do badly? Each year alone, the fund rose 20% and then fell 10%. A unit worth $1 at the start was worth $1.20 after one year and $1.08 after two. Randy’s second payment changed his dollars, not what a unit did.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one unit through both years">
+1.20 \times 0.90 = 1.08 @@ growth factors multiply (8econ3)
+\sqrt{1.08} \approx 1.0392 @@ the steady rate (8econ4)
+\htmlClass{new}{\text{about } 3.9\% \text{ a year}} @@ what the managers earned
+  </pre>
+  <p data-pid="cfa990">From here on, a fund’s <i>chained return</i> is found by cutting time at every day money comes in or goes out, finding the growth factor of a unit on each piece, and multiplying the factors. Chaining technique: <b>the chained return does not change with the size or timing of payments in and out, because each payment buys or sells units at the going value (15econ91); it judges the managers alone, and its steady rate is the root of the product of the factors.</b></p>
+  <p data-pid="02afdc">The cut must fall on every payment day. A fund that knows its value only at the ends of the year, with money arriving in between, cannot chain exactly; the next footing gives a shortcut for that case.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ9.2.1</span><span class="ph understand">understand</span>How is a chained return found, and why does it judge the managers apart from when the savers paid in?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ93">
+  <h2 class="sthead"><span class="stno">15econ93</span>The One Rate That Matches Money In and Out</h2>
+  <p data-pid="f752b4">Randy wants his own rate, not the managers’. He paid $1,000 at the start and $5,000 a year later, and holds $5,580 at the end of the second year. His rate is 15econ4’s true rate of that stream: the yearly rate at which his two payments, grown to the end, are worth what he holds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s own rate">
+1000x^2 + 5000x = 5580 @@ x is one plus the rate
+x^2 + 5x - 5.58 = 0 @@ divide by 1000
+x = \tfrac{-5 + \sqrt{47.32}}{2} \approx 0.9395 @@ quadratic formula (8i)
+\htmlClass{new}{\text{about } -6\% \text{ a year}} @@ the managers earned about +3.9%
+  </pre>
+  <p data-pid="3d507d">From here on, the <i>savers’ rate</i> of a fund is the true rate (15econ4) of the payments in, the payments out and the value at the end. Savers’-rate technique: <b>the savers’ rate weights each stretch by how much money was in the fund during it, so it judges the savers’ timing together with the managers; with more payments it is found by halving, as 15econ4 found the pickup’s rate (12e).</b> Randy put most of his money in just before the bad year.</p>
+  <p data-pid="15fec8">A shortcut needs no halving. Take the gain, and divide it by the money at the start plus each payment weighted by the part of the time it was in the fund. Randy’s second payment was in for half of the two years.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shortcut">
+5580 - 1000 - 5000 = -420 @@ the gain
+1000 + \tfrac12 \times 5000 = 3500 @@ money weighted by time in
+\htmlClass{new}{-\tfrac{420}{3500} = -12\%} @@ over two years; 0.9395² gives −11.7%
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ9.3.1</span><span class="ph understand">understand</span>What does the savers’ rate measure that the chained return leaves out, and how does the shortcut come close to it without halving?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ94">
+  <h2 class="sthead"><span class="stno">15econ94</span>Fees Taken Off in Turn</h2>
+  <p data-pid="fee7cd">A fund charges two fees. Each year it takes 2% of what it holds, and then a fifth of the gain above a bar. A unit started the year at $100, its best value at any earlier year’s end was $110, and before fees it ended at $125.</p>
+  <p data-pid="d54b61">From here on, a fund’s <i>old peak</i> is the highest value a unit has had at an earlier charging date, and its <i>floor rate</i> is the growth it must beat before any share of gain is charged; here 5%. The bar is the higher of the old peak and the start value grown at the floor rate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one unit, one year">
+\text{bar} = \max(110,\ 100 \times 1.05) = 110 @@ old peak against floor rate
+125 - 0.02 \times 125 = 122.50 @@ the yearly 2% first
+122.50 - \tfrac15(122.50 - 110) = 120 @@ a fifth of the gain over the bar
+\htmlClass{new}{25\% \text{ before fees},\ 20\% \text{ after}} @@ 120 is the new old peak
+  </pre>
+  <p data-pid="029d54">The next year the unit ends at $115 before fees, below the old peak of $120, so only the 2% is taken. No share of gain is charged again until the unit is back above $120, so a saver never pays twice for climbing the same stretch. Fee technique: <b>take the yearly fee on what the fund holds, then the share of gain only on the part above the higher of the old peak and the floor rate, and raise the old peak to each new high after fees; a fund that holds other funds charges its own layer on what theirs leave.</b></p>
+  <p data-pid="5662f6">Say a fund holds the fund above and charges 1% a year and a tenth of all gain, on top.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two layers">
+120 - 0.01 \times 120 = 118.80 @@ the outer yearly fee
+118.80 - \tfrac{1}{10}(18.80) = 116.92 @@ a tenth of the gain over 100
+\htmlClass{new}{25\% \text{ earned},\ 16.92\% \text{ kept}} @@ the layers stack
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ9.4.1</span><span class="ph understand">understand</span>How is a share of gain charged against the old peak and the floor rate, and what happens to a saver’s return when two layers of fees stack?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ95">
+  <h2 class="sthead"><span class="stno">15econ95</span>Choosing the Mix, Picking Inside It</h2>
+  <p data-pid="1254d9">A fund is judged against a yardstick: a plain mix it could have held, here 60% shares and 40% bonds. One year the yardstick’s shares returned 10% and its bonds 2%. The fund held 70% shares and 30% bonds, and its own shares returned 12% and its own bonds 3%.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>in shares</th><th>shares return</th><th>in bonds</th><th>bonds return</th><th>whole</th></tr>
+    <tr><th>yardstick</th><td>60%</td><td>10%</td><td>40%</td><td>2%</td><td>6.8%</td></tr>
+    <tr><th>fund</th><td>70%</td><td>12%</td><td>30%</td><td>3%</td><td>9.3%</td></tr>
+  </table></div>
+  <p data-pid="bafcef">Each kind adds its weight times its return. Write the fund’s weight in a kind as the yardstick’s weight plus a change, and its return likewise; 5i’s grid of cells gives four cells, and three of them are the lead.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lead of 2.5, in cells">
+(w + \Delta w)(r + \Delta r) @@ the fund, in one kind
+= wr + \Delta w\, r + w\, \Delta r + \Delta w\, \Delta r @@ grid of cells (5i)
+\text{mix: } 0.1(10) - 0.1(2) = 0.8 @@ change in weight, times r
+\text{picks: } 0.6(2) + 0.4(1) = 1.6 @@ w, times change in return
+\text{both: } 0.1(2) - 0.1(1) = 0.1 @@ the two changes multiplied
+\htmlClass{new}{0.8 + 1.6 + 0.1 = 2.5} @@ 9.3 less 6.8
+  </pre>
+  <p data-pid="0288ec">From here on, the <i>mix part</i> of a fund’s lead is what its weights alone earned over the yardstick, the <i>picks part</i> is what its own choices inside each kind earned at the yardstick’s weights, and the <i>both part</i> is the cell left over. Splitting technique: <b>a fund’s lead over its yardstick is the sum, over the kinds it holds, of the change in weight times the yardstick’s return, plus the yardstick’s weight times the change in return, plus the two changes multiplied.</b> This fund’s lead came mostly from its picks.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ9.5.1</span><span class="ph understand">understand</span>Into which three parts does the grid of cells split a fund’s lead over its yardstick, and what does each part measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ96">
+  <h2 class="sthead"><span class="stno">15econ96</span>Equal Money Each Month, or a Target Path</h2>
+  <p data-pid="b70c41">Mike puts $100 into a fund each month. The unit costs $10, then $5, then $10. He buys 10, 20 and 10 units: 40 units for $300, an average cost of $7.50, below the average price of about $8.33. Equal money buys more units when they are cheap.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cost against price, two buys">
+\text{cost} = \tfrac{2}{1/p + 1/q} = \tfrac{2pq}{p + q} @@ money over units
+\tfrac{2pq}{p + q} \le \tfrac{p + q}{2} \iff 4pq \le (p + q)^2 @@ p and q positive
+\iff \htmlClass{new}{0 \le (p - q)^2} @@ square-never-negative (8g7)
+  </pre>
+  <p data-pid="789ec3">For any number of buys the same holds: the sum of the prices times the sum of their reciprocals is at least the count squared, since each pair of prices gives p/q + q/p ≥ 2 (8g7). Equal-money technique: <b>buying with equal money at each date gives an average cost per unit at most the average price, equal only when every price is the same.</b></p>
+  <p data-pid="e28fad">Sarah follows a target path instead: her holding should be worth $100 after the first month, $200 after the second and $300 after the third. Each month she buys or sells whatever brings it to the target.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>month</th><th>price</th><th>worth before</th><th>target</th><th>buys</th><th>units after</th></tr>
+    <tr><th>1</th><td>$10</td><td>$0</td><td>$100</td><td>$100</td><td>10</td></tr>
+    <tr><th>2</th><td>$5</td><td>$50</td><td>$200</td><td>$150</td><td>40</td></tr>
+    <tr><th>3</th><td>$10</td><td>$400</td><td>$300</td><td>sells $100</td><td>30</td></tr>
+  </table></div>
+  <p data-pid="3e91ac">Sarah put in $150 net and holds $300; Mike put in $300 and holds $400. Path technique: <b>buying whatever brings a holding to a target path buys more than equal money after the price falls and sells after it rises above the path; a level path keeps a fixed amount in the fund.</b> The catch: after a long fall the path can ask for more money than the saver has.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ9.6.1</span><span class="ph understand">understand</span>Why does buying with equal money at each date give an average cost no higher than the average price, and how does a target path differ?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ97">
+  <h2 class="sthead"><span class="stno">15econ97</span>Rules Run Over One Path of Prices</h2>
+  <p data-pid="ba6410">Terry has $1,000 and rules to test. Hold: all in shares, never trade. Even mix: half in shares and half in cash, put back to half and half at each date. Floor and multiple: keep a floor of $800, and hold shares worth twice what is above the floor. Each runs over two paths of the share price: a fall and return, 100 to 50 to 100, and a steady rise, 100 to 150 to 225.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>rule</th><th>fall and return</th><th>worst fall</th><th>steady rise</th></tr>
+    <tr><th>hold</th><td>1000, 500, 1000</td><td>50%</td><td>2250</td></tr>
+    <tr><th>even mix</th><td>1000, 750, 1125</td><td>25%</td><td>1562.50</td></tr>
+    <tr><th>floor and multiple</th><td>1000, 800, 800</td><td>20%</td><td>1600</td></tr>
+  </table></div>
+  <p data-pid="95f705">From here on, a rule’s <i>worst fall</i> is the largest drop, as a part of the peak, from any peak of its value to any later low. Read off the chained values of 15econ92, it judges a rule by the hardest stretch a saver would have sat through.</p>
+  <p data-pid="eb9ca7">No rule wins on both paths. The even mix sells shares after they rise and buys after they fall, so it gains on a fall and return and lags on a steady rise. Floor and multiple does the reverse: it sells as prices fall and buys as they rise, so it keeps its floor and rides a rise, but after a fall it holds no shares to come back with. Rules technique: <b>run every rule over the same paths of prices and compare both the value at the end and the worst fall; a rule that buys after falls does best when prices swing and return, and a rule that buys after rises does best when they run one way.</b></p>
+  <p data-pid="bd4391">A fourth rule weighs each kind of holding by its spread (8stat1). If shares spread four times as much as bonds, it holds four parts bonds to one part shares, so each kind adds as much swing as the other, and gives up some return to cut the worst fall. When two kinds move together or apart their swings do not simply add, and 8stat4’s pairing of two lists measures how.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ9.7.1</span><span class="ph understand">understand</span>Why must rules for buying and selling be tested over the same paths of prices, and what kind of path favours a rule that buys after falls?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ98">
+  <h2 class="sthead"><span class="stno">15econ98</span>Building the Return Ahead From Its Parts</h2>
+  <p data-pid="f56642">Jean wants a guess at what a market’s shares will return each year for the next ten. Its companies pay out 2% of the price a year. Their earnings grow 5% a year. They buy back 1% of their shares a year, so each share left owns more. And the price paid for a dollar of earnings, 20 today, she guesses will drift to 19 in ten years.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four parts, as factors">
+\sqrt[10]{19/20} \approx 0.9949 @@ the drift per year (8f)
+1.05 \times \tfrac{1}{0.99} \times 0.9949 \approx 1.0552 @@ growth factors multiply
+\htmlClass{new}{2 + 5.52 \approx 7.5\% \text{ a year}} @@ paid out, plus price growth
+  </pre>
+  <p data-pid="3c7025">Each growth factor is one plus a small rate. Multiplying them gives one plus the sum of the rates plus products of rates, which are tiny; dropping those is 13k’s nearby line, and it turns the guess into a sum: 2 + 5 + 1 − 0.5 = 7.5.</p>
+<div class="eqline c6" data-tex="(1 + a)(1 + b) = 1 + a + b + ab \approx 1 + a + b"></div>
+  <p data-pid="ddc0c5">From here on, a <i>built-up return</i> is a guess at a market’s yearly return as a sum of four rates. Build-up technique: <b>the return ahead is about the part of the price paid out each year, plus the growth of earnings, plus the yearly shrinking of the share count, plus the yearly change in the price paid for a dollar of earnings; the sum stands for a product of growth factors, and is close when every rate is small.</b> Each part is a guess, and the drift of the price paid for earnings is the hardest to guess.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ9.8.1</span><span class="ph understand">understand</span>What four parts add up to a built-up return, and why may their growth factors be added instead of multiplied?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ99">
+  <h2 class="sthead"><span class="stno">15econ99</span>Moves to Watch Out For</h2>
+  <p data-pid="c7f4ff">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the savers lost, so the managers did}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the savers’ timing moved the dollars; chain the stretches to judge the managers (15econ92)
+\text{average the yearly returns}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; growth factors multiply; take the root of their product (15econ92)
+\text{a share of all the gain}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the gain above the higher of the old peak and the floor rate is charged (15econ94)
+\text{lead} = \text{mix} + \text{picks}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the cell with the two changes multiplied is left out (15econ95)
+\text{equal money pays the average price}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; equal money buys more when cheap, so its cost is at most the average price (15econ96)
+\text{best on one path, so best}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the even mix wins a fall and return and lags a steady rise (15econ97)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ9.9.1</span><span class="ph understand">understand</span>Which move above judges a fund’s managers by the savers’ dollars, and which footing gives the measure that leaves the savers’ timing out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">15·econ9.10.1</span><span class="tagq">do</span>For a fund whose value you know on each day money moved, find the chained return and the savers’ rate, and say which of the two a saver should be shown, and which a manager should be judged by.</div>
+  <div class="chq"><span class="chid">15·econ9.10.2</span><span class="tagq">make</span>Make up a path of prices on which floor and multiple ends above the even mix, and another on which it ends below.</div>
+  <div class="chq"><span class="chid">15·econ9.10.3</span><span class="tagq">converse</span>The chained return ignores payments in and out. Decide whether two funds with the same chained return over the same stretch must give their savers the same savers’ rate, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">15·econ9.10.4</span><span class="tagq">edge</span>A fund’s unit ends a year exactly at its old peak, and the floor rate is above zero. Say what share of gain is charged and what the old peak becomes.</div>
+  <div class="chq"><span class="chid">15·econ9.10.5</span><span class="tagq">open</span>A built-up return adds four guesses. Say which of the four you would trust least over a long stretch, and what evidence could narrow it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r15econ8.html">← 15·econ8 · when is later worth waiting for?</a><a href="r15math.html">15·math · which way does an inequality bend? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="76cc42">The unit value is the <b>net asset value per share</b> (NAV), and the return over one stretch is the <b>holding-period return</b>. The chained return is the <b>time-weighted return</b>; the savers’ rate is the <b>money-weighted return</b>, an <b>internal rate of return</b>; the shortcut is the <b>simple Dietz</b> or, with each payment weighted by its exact time in, the <b>modified Dietz method</b>. The yearly fee is the <b>management fee</b>, the share of gain is the <b>performance fee</b> or incentive fee, the old peak is the <b>high-water mark</b>, the floor rate is the <b>hurdle rate</b>, and a fund that holds funds is a <b>fund of funds</b>. Splitting the lead is <b>performance attribution</b> in the <b>Brinson</b> form, with <b>allocation</b>, <b>selection</b> and <b>interaction</b> effects. Equal money each month is <b>dollar-cost averaging</b>, and its average cost is the <b>harmonic mean</b> of the prices; the target path is <b>value averaging</b>, and a level path is a <b>constant-dollar plan</b>. The even mix is a <b>constant-mix</b> or rebalancing rule, floor and multiple is <b>constant proportion portfolio insurance</b> (CPPI), weighing by spread is <b>risk parity</b>, and the worst fall is the <b>maximum drawdown</b>. The built-up return is the <b>Grinold and Kroner model</b>; a close cousin is the <b>T-model</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="820417">Peter Dietz set out his method in <i>Pension Funds: Measuring Investment Performance</i> in 1966. Gary Brinson and Nimrod Fachler published the split in 1985, and Brinson, Randolph Hood and Gilbert Beebower made it widely used in 1986. Alfred Winslow Jones took a fifth of the gains in the partnership he began in 1949. Michael Edleson proposed value averaging in 1988. André Perold described floor and multiple in 1986, and Fischer Black and Robert Jones in 1987. Edward Qian named risk parity in 2005. Richard Grinold and Kenneth Kroner published their build-up in 2002.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

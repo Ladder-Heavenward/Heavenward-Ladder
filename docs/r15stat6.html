@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15·stat6 · How Unevenly Is Something Shared?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r15stat5.html">← 15·stat5 how do you see a shape in a pile of readings?</a><a href="r15concl.html">next: 15·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag stat">15·stat6 · statistics</span></div>
+  <h1>How Unevenly Is Something Shared?</h1>
+  <p data-pid="21597e">How unevenly is something shared? Pay among the workers of a firm, homes of two kinds among the districts of a town, and good health among richer and poorer groups are each shared out unevenly, and a single number for how unevenly lets two towns, two years or two firms be compared. This page sorts the shares and draws their running total (9stat3), measures the gap from even sharing as an area under that curve, as rung 15 measures areas, scores how differently two groups spread across districts by a sum of differences, and fits 13stat’s best line across ranks to read the gap between the bottom and the top.</p>
+  <p class="gesture" data-pid="44a1a8">Sort from least to most, and draw the share of the total held by the first so many as a running total; even sharing is the straight line, and twice the area between is the score. For two groups across districts, add the differences of their shares and halve. For a rate across ranked groups, place each group at the middle of its share of the ranks and fit a line.</p>
+</header>
+
+<section class="class step" data-step="15stat61">
+  <h2 class="sthead"><span class="stno">15stat61</span>The Running Share</h2>
+  <p data-pid="f8b3b4">A small workshop has five workers, paid 1, 2, 3, 4 and 10 a week in hundreds. The total is 20. Sort the pay from least to most and keep a running total, as 9stat3 did, as a share of the whole.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>workers counted</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+    <tr><th>share of workers</th><td>0</td><td>0.2</td><td>0.4</td><td>0.6</td><td>0.8</td><td>1</td></tr>
+    <tr><th>running pay</th><td>0</td><td>1</td><td>3</td><td>6</td><td>10</td><td>20</td></tr>
+    <tr><th>share of pay</th><td>0</td><td>0.05</td><td>0.15</td><td>0.30</td><td>0.50</td><td>1</td></tr>
+  </table></div>
+  <p data-pid="2c3437">From here on, the <i>running-share curve</i> joins the points (share of people, share of the total they hold), counted from the least. It starts at (0, 0) and ends at (1, 1). If everyone held the same, it would be the straight line from corner to corner, the <i>even line</i>.</p>
+  <pre class="lines" data-k="ember" data-label="what the curve must do">
+L(0) = 0,\ \ L(1) = 1 @@ none and all
+L(p) \le p @@ the least are counted first
+\htmlClass{new}{\text{each piece steeper than the last}} @@ the pay was sorted
+  </pre>
+  <p data-pid="3cc7a5">Running-share technique: <b>sort the holdings from least to most, and plot the share of the total held by the first so many against their share of the people; the curve runs from corner to corner, never above the even line, and bends upward, and the further it sags below the even line, the more unevenly the total is shared.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat6.1.1</span><span class="ph understand">understand</span>How is the running-share curve drawn, and why can it never rise above the even line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat62">
+  <h2 class="sthead"><span class="stno">15stat62</span>Twice the Area Between</h2>
+  <p data-pid="1492e1">Measure the sag as an area. The area under the even line is one half. The area under the workshop’s curve is five strips of width 0.2, each a straight piece, so each has the width times the mean of its two end heights (15e, as 15d’s area under x).</p>
+  <pre class="lines" data-k="ember" data-label="this page: five strips">
+0.2 \cdot \tfrac{0 + 0.05}{2} + 0.2 \cdot \tfrac{0.05 + 0.15}{2} + \cdots @@ strip by strip
+= 0.1 \cdot (0.05 + 0.20 + 0.45 + 0.80 + 1.50) = 0.30 @@ the area under the curve
+\htmlClass{new}{2 \cdot (0.5 - 0.30) = 0.40} @@ twice the area between
+  </pre>
+  <p data-pid="fb5b81">From here on, the <i>sag score</i> is twice the area between the even line and the running-share curve: 0 when everyone holds the same, near 1 when one holds nearly all. The same number comes from pairs: the mean gap between two holdings picked at random, a holding allowed to pair with itself, over twice the mean holding.</p>
+  <pre class="lines" data-k="ember" data-label="the same score from pairs">
+\textstyle\sum |x_i - x_j| = 80 @@ over all 25 ordered pairs
+\htmlClass{new}{\tfrac{80/25}{2 \cdot 4} = 0.40} @@ the mean pay is 4
+  </pre>
+  <p data-pid="12fe87">For a smooth curve the area is an integral. A curve L(p) = p² has area one third beneath it (15i5), so its sag score is 2 times (1/2 − 1/3), one third. Sag-score technique: <b>measure how unevenly a total is shared as twice the area between the even line and the running-share curve, found by strips for a list or by an integral for a smooth curve; it equals the mean gap between two holdings over twice the mean.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat6.2.1</span><span class="ph understand">understand</span>How is the score of uneven sharing found as an area, and why does the mean gap between pairs of holdings give the same number?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat63">
+  <h2 class="sthead"><span class="stno">15stat63</span>Two Groups Across the Districts</h2>
+  <p data-pid="5ff815">A town has four districts. Of its 500 renting households, 100, 300, 50 and 50 live in the four; of its 1,000 owning households, 400, 200, 250 and 150. If the two groups were spread alike, each district would hold the same share of the renters as of the owners.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four districts">
+\text{renters: } 0.2,\ 0.6,\ 0.1,\ 0.1 @@ share of all renters
+\text{owners: } 0.4,\ 0.2,\ 0.25,\ 0.15 @@ share of all owners
+|\text{gap}|:\ 0.2,\ 0.4,\ 0.15,\ 0.05 @@ add to 0.8
+\htmlClass{new}{D = \tfrac12 \cdot 0.8 = 0.4} @@ the unevenness score
+  </pre>
+  <p data-pid="9a6ebe">From here on, the <i>unevenness score</i> D is half the sum of the gaps between the two groups’ shares in each district. The renters’ shares add to 1 and so do the owners’, so the gaps where renters are over-represented add to exactly half of all the gaps. D is the share of either group that would have to move to make every district match: here 40%.</p>
+  <p data-pid="90ebb0">Unevenness technique: <b>to score how differently two groups spread over areas, take each area’s share of the first group less its share of the second, add the sizes of these gaps, and halve; 0 means the same spread, 1 means no area holds both, and the score is the share of one group that would have to move to even the spread.</b> Sorting the districts and drawing one group’s running share against the other’s gives a curve like footing 1’s, and D is its greatest gap from the even line.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat6.3.1</span><span class="ph understand">understand</span>How is the unevenness score of two groups across areas found from their shares, and what share of a group does it count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat64">
+  <h2 class="sthead"><span class="stno">15stat64</span>Whom a Member Meets</h2>
+  <p data-pid="394b34">The unevenness score says how differently the groups spread, not how often a member meets their own group. In the same town, ask: in the district of the average renting household, what share of the households rent?</p>
+  <pre class="lines" data-k="ember" data-label="this page: the renters’ own share">
+0.2 \cdot \tfrac{100}{500} + 0.6 \cdot \tfrac{300}{500} @@ districts 1 and 2
++\ 0.1 \cdot \tfrac{50}{300} + 0.1 \cdot \tfrac{50}{200} @@ districts 3 and 4
+= 0.04 + 0.36 + 0.017 + 0.025 \approx 0.44 @@ a weighted mean (5stat6)
+\htmlClass{new}{0.44 \text{ against } \tfrac{500}{1500} \approx 0.33} @@ town-wide share
+  </pre>
+  <p data-pid="778db7">From here on, the <i>own-group share</i> is the mean, over the members of a group, of the share of their district that belongs to that group: each district’s share of the group weights the group’s share of that district. The average renter lives where 44% rent, though only a third of the town does.</p>
+  <p data-pid="30e0b3">Own-group technique: <b>to score how much a group’s members meet their own group, weight each area’s share of the group in it by the area’s share of all the group’s members, and add; compare the result with the group’s share of the whole, since a large group meets itself often even when spread evenly.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat6.4.1</span><span class="ph understand">understand</span>What does the own-group share measure that the unevenness score does not, and why must it be read beside the group’s share of the whole?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat65">
+  <h2 class="sthead"><span class="stno">15stat65</span>A Gradient Across the Ranks</h2>
+  <p data-pid="66880f">A health survey splits children into five groups by family income, each a fifth of all children, and finds the share with tooth decay: 40, 32, 27, 20 and 16 in every hundred, from the poorest fifth to the richest. Comparing only the two end groups throws away the middle three.</p>
+  <p data-pid="673761">Place each group at the middle of its share of the ranks, counted from the poorest: 0.1, 0.3, 0.5, 0.7 and 0.9. Fit 13stat’s best line of the rate against that place, and read the line at 0, the very poorest, and at 1, the very richest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: five fifths">
+S_{xx} = 0.4,\ \ S_{xy} = -12 @@ means 0.5 and 27
+\text{slope} = -12 / 0.4 = -30 @@ best line (13stat2)
+\text{at } 0:\ 27 + 15 = 42,\ \ \text{at } 1:\ 27 - 15 = 12 @@ the line’s two ends
+\htmlClass{new}{\text{gap } 30,\ \ \text{ratio } 42/12 = 3.5} @@ bottom against top
+  </pre>
+  <p data-pid="f31396">When the groups are not equal in size, each group’s place is the middle of its own stretch of the running share, so a poorest group of 30% sits at 0.15, and each group counts in the fit in proportion to its size. That way groups cut differently in two surveys can still be compared.</p>
+  <p data-pid="a0eb37">Rank-gradient technique: <b>place each ranked group at the middle of its stretch of the people’s running share from 0 to 1, fit the best line of a rate against that place with each group weighted by its size, and report the line’s difference and ratio between place 0 and place 1; every group counts, and the score does not depend on how the groups were cut.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat6.5.1</span><span class="ph understand">understand</span>How are ranked groups placed on a scale from bottom to top, and what do the difference and ratio of the fitted line at its two ends report?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat66">
+  <h2 class="sthead"><span class="stno">15stat66</span>Moves to Watch Out For</h2>
+  <p data-pid="8e9633">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{draw the shares unsorted}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the running share must count from the least, or the curve can cross the even line (15stat61)
+\text{score} = \text{area between the curves}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; that area is at most one half; the score doubles it to run from 0 to 1 (15stat62)
+D = \textstyle\sum |\text{gap}|\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; each move is counted twice, once in each district; halve the sum (15stat63)
+\text{own-group share high, so the groups are kept apart}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a large group meets itself often even when spread evenly; compare with its share of the whole (15stat64)
+\text{compare only the poorest and richest groups}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the middle groups are thrown away; fit a line across every rank (15stat65)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat6.6.1</span><span class="ph understand">understand</span>Which move above reads the own-group share without the group’s share of the whole, and what comparison corrects it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">15·stat6.7.1</span><span class="tagq">do</span>Take the holdings of a small group of people, draw their running-share curve, and find the sag score both by strips and from the gaps between pairs.</div>
+  <div class="chq"><span class="chid">15·stat6.7.2</span><span class="tagq">make</span>Make two different lists of holdings with the same sag score whose running-share curves cross each other.</div>
+  <div class="chq"><span class="chid">15·stat6.7.3</span><span class="tagq">converse</span>Even sharing gives a sag score of zero. Decide whether a score of zero means everyone holds exactly the same, and give a reason.</div>
+  <div class="chq"><span class="chid">15·stat6.7.4</span><span class="tagq">edge</span>Say what the unevenness score and the own-group share become when one of the two groups lives in a single area and the other is spread over all of them.</div>
+  <div class="chq"><span class="chid">15·stat6.7.5</span><span class="tagq">open</span>A single score cannot say where along the ranks a total is shared unevenly. Say what second number you would report beside the sag score, and what it would show that the first hides.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r15stat5.html">← 15·stat5 · how do you see a shape in a pile of readings?</a><a href="r15concl.html">15·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d52f84">The running-share curve is the <b>Lorenz curve</b>, the even line the <b>line of equality</b>, and the sag score the <b>Gini coefficient</b>; the pair form uses the <b>mean absolute difference</b>. The unevenness score is the <b>index of dissimilarity</b>, one of the <b>segregation indices</b>, and the curve of one group’s running share against the other’s is the <b>segregation curve</b>. The own-group share is the <b>isolation index</b>, beside its partner the <b>interaction</b> or <b>exposure index</b>. The line across ranks gives the <b>slope index of inequality</b> (the gap at its two ends) and the <b>relative index of inequality</b> (their ratio); the place at the middle of a group’s stretch is its <b>ridit</b> or <b>relative rank</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="457acc">Max Lorenz drew his curve in 1905, and Corrado Gini gave his coefficient in 1912. Wendell Bell introduced the isolation index in 1954, and Otis Dudley Duncan and Beverly Duncan studied the dissimilarity index and its curve in 1955; Douglas Massey and Nancy Denton sorted such indices into five kinds in 1988. Samuel Preston, Michael Haines and Elsie Pamuk used a line across ranks in 1981, and Pamuk set out the slope and relative indices in 1985; Adam Wagstaff, Pierella Paci and Eddy van Doorslaer compared the measures in 1991.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

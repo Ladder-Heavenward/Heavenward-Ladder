@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15·econ3 · Why Would Two Borrowers Swap Their Payments?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r15econ2.html">← 15·econ2 what is a bond worth, and what rate does it pay?</a><a href="r15econ4.html">next: 15·econ4 what shapes can a loan take? →</a></p>
+  <div class="tags"><span class="tag econ">15·econ3 · economics</span></div>
+  <h1>Why Would Two Borrowers Swap Their Payments?</h1>
+  <p data-pid="a0d204">Why would two borrowers swap their payments? A firm that owes interest at a rate reset every year cannot know its bill; a firm that owes a fixed rate cannot gain if rates fall. Each would sometimes rather have the other’s row of payments, and a bank will trade rows for a price. This page uses 15econ2’s worth now to fix a rate for later, prices a swap of fixed for floating with 15g2’s collapsing sum, finds with 5econ3’s lower cost why two borrowers both gain by swapping, values swaps whose amount grows or shrinks, swaps of what a share or an index earns, a contract that never ends, and the curve of prices for grain delivered at later dates.</p>
+  <p class="gesture" data-pid="586d9a">Write each side of a deal as a row of dated payments. Bring every payment to today (15econ2) and add. A fair deal is one where the two rows are worth the same today; the fair fixed rate, spread or price is the one that makes them balance.</p>
+</header>
+
+<section class="class step" data-step="15econ31">
+  <h2 class="sthead"><span class="stno">15econ31</span>Locking a Rate for Later</h2>
+  <p data-pid="1f10e0">Joy’s bakery will need to borrow $100,000 a year from now, for one year, and she fears rates will rise. Today her bank lends for one year at 4% and for two years at 5% a year.</p>
+  <p data-pid="f2c75b">Joy can fix next year’s rate today. She borrows now for two years and lends the same sum now for one year. The one-year loan comes back as $100,000 just when she needs it, and she repays the two-year loan at the end.</p>
+  <pre class="lines" data-k="ember" data-label="this page: borrow long, lend short">
+X = 100\,000 / 1.04 \approx 96\,153.85 @@ lent for one year
+96\,153.85 \times 1.05^2 \approx 106\,009.62 @@ owed at two years
+1 + f = 1.05^2 / 1.04 \approx 1.0601 @@ what $100 000 costs
+\htmlClass{new}{f \approx 6.01\%} @@ next year’s rate, fixed today
+  </pre>
+  <p data-pid="cb79a5">From here on, <i>v</i><sub>k</sub> is the worth now of 1 due in k years (15econ2), with v<sub>0</sub> = 1, and a <i>rate for later</i> is a rate fixed today for a stretch that starts later. Rate-for-later technique: <b>the rate fixed today for the year from date k − 1 to date k is the ratio of the two dates’ worth now of one, less one; a contract that pays the gap between the rate that comes and the rate fixed is worth nothing today, because borrowing long and lending short copies it.</b></p>
+<div class="eqline c6" data-tex="1 + f_k = \dfrac{v_{k-1}}{v_k}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ3.1.1</span><span class="ph understand">understand</span>How is a rate for a stretch that starts later fixed today, and why is a contract that pays the gap from it worth nothing today?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ32">
+  <h2 class="sthead"><span class="stno">15econ32</span>Fixed Against Floating</h2>
+  <p data-pid="660bb9">Evita’s firm owes $1,000,000 for three years at a floating rate: each year it pays whatever the one-year rate turns out to be. A bank offers her a swap. Each year she pays it a fixed rate c on $1,000,000, and it pays her the floating rate on the same sum. Its payments cancel her loan’s, and she is left paying c.</p>
+  <p data-pid="a35295">Today the worth now of 1 due in one, two and three years is 0.96, 0.92 and 0.87. The floating payments are unknown, but the bank can lock each one by footing 1, so each is worth its rate for later, brought to today.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two rows, per 1 owed">
+f_k v_k = v_{k-1} - v_k @@ footing 1, times v_k
+\textstyle\sum_{k=1}^{3} f_k v_k = v_0 - v_3 @@ collapsing sum (15g2)
+= 1 - 0.87 = 0.13 @@ the floating row
+c\,(0.96 + 0.92 + 0.87) = 2.75\,c @@ the fixed row (15g1)
+\htmlClass{new}{c = 0.13 / 2.75 \approx 4.73\%} @@ the rows balance
+  </pre>
+  <p data-pid="13c18a">Swap technique: <b>a fixed-for-floating swap is two rows of payments; the floating row, on one, is worth one less the worth now of one at the last date, so the fair fixed rate is that amount over the sum of the worth now of one at every payment date.</b></p>
+<div class="eqline c6" data-tex="c = \dfrac{1 - v_n}{v_1 + v_2 + \cdots + v_n}"></div>
+  <p data-pid="5aec00">Seen another way: add the sum owed at the end to each row. The floating row becomes a loan whose rate is reset each year, worth exactly the sum owed at every reset; the fixed row becomes a bond. The swap is one bond less the other, and the fair rate makes the bond worth what is owed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ3.2.1</span><span class="ph understand">understand</span>Why is the floating row of a swap worth one less the worth now of one at the last date, and how does that give the fair fixed rate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ33">
+  <h2 class="sthead"><span class="stno">15econ33</span>Each Borrows Where It Is Relatively Cheaper</h2>
+  <p data-pid="04294f">Randy’s firm is a safe borrower; Terry’s is less safe. Lenders quote each a fixed rate and a floating rate, the floating one as the reference rate plus a margin. Randy wants to pay floating, Terry wants fixed.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>fixed</th><th>floating</th></tr>
+    <tr><th>Randy</th><td>5.0%</td><td>ref + 0.3%</td></tr>
+    <tr><th>Terry</th><td>6.5%</td><td>ref + 1.0%</td></tr>
+    <tr><th>gap</th><td>1.5%</td><td>0.7%</td></tr>
+  </table></div>
+  <p data-pid="b630a9">Randy is cheaper at both, but by more at fixed. As in 5econ3, give each kind of loan to its cheaper maker: Randy borrows fixed at 5.0%, Terry floating at ref + 1.0%. Then they swap: Terry pays Randy 5.1% fixed, Randy pays Terry the reference rate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what each ends up paying">
+1.5\% - 0.7\% = 0.8\% @@ the gain to share
+\text{Randy: } 5.0 + \text{ref} - 5.1 = \text{ref} - 0.1 @@ not ref + 0.3: saves 0.4
+\htmlClass{new}{\text{Terry: } \text{ref} + 1.0 - \text{ref} + 5.1 = 6.1} @@ not 6.5: saves 0.4
+  </pre>
+  <p data-pid="b81858">Shared-gain technique: <b>when two borrowers’ gaps in fixed and floating rates differ, each borrows where its rate is relatively cheaper and they swap; the gain to share is the difference of the two gaps, however the swap’s fixed rate splits it.</b> A currency swap does the same across two currencies: each firm borrows at home, they trade the sums at today’s exchange rate and then each other’s interest rows, and each row is priced in its own currency by footing 2. A basis swap trades two floating rows tied to different reference rates, with a margin on one that makes them balance.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ3.3.1</span><span class="ph understand">understand</span>Where should each of two borrowers borrow before they swap, and what is the gain they can share?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ34">
+  <h2 class="sthead"><span class="stno">15econ34</span>A Sum That Grows or Shrinks</h2>
+  <p data-pid="404aeb">Sarah’s firm is building flats and borrows in stages: $1 million owed in the first year, $2 million in the second, $3 million in the third, all at a floating rate. She wants a swap whose sum owed grows the same way. The worth now of one is 0.96, 0.92 and 0.87 as in footing 2.</p>
+  <p data-pid="637e3b">Each year’s floating payment is the sum owed that year, N<sub>k</sub>, times the rate for later. So each year is weighted by its sum owed, and the collapse of footing 2 no longer happens.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a growing sum, in millions">
+\textstyle\sum N_k f_k v_k = 1(0.04) + 2(0.04) + 3(0.05) @@ f_k v_k = v_{k−1} − v_k
+= 0.27 @@ the floating row
+\textstyle\sum N_k v_k = 0.96 + 1.84 + 2.61 = 5.41 @@ the fixed row, per unit of c
+\htmlClass{new}{c = 0.27 / 5.41 \approx 4.99\%} @@ above the plain 4.73%
+  </pre>
+  <p data-pid="ac8be1">Changing-sum technique: <b>when the sum owed changes by a schedule, the fair fixed rate is the average of the rates for later, each weighted by that year’s sum owed times its worth now of one.</b> Here the later rates are higher and carry more weight, so the rate is higher than footing 2’s; a shrinking sum, as on a loan being paid down, gives a lower one, and a sum that rises and then falls lands between.</p>
+<div class="eqline c6" data-tex="c = \dfrac{\sum N_k f_k v_k}{\sum N_k v_k}"></div>
+  <p data-pid="ebb534">A swap that pays a long rate reset each year needs a small correction for the bend of prices against rates; rung 30 carries it. A swap of a fixed share against the share actually recovered from a borrower who fails is priced the same way: its fair fixed share is the share recovered on average (6stat3).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ3.4.1</span><span class="ph understand">understand</span>When the sum owed in a swap changes by a schedule, how is the fair fixed rate found, and why does a growing sum raise it when later rates are higher?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ35">
+  <h2 class="sthead"><span class="stno">15econ35</span>Swapping What an Asset Earns</h2>
+  <p data-pid="824369">Claire runs a fund that wants what a share index earns for a year without buying the shares. A bank buys them and agrees to pay Claire their whole return on $1,000,000: the rise in price plus the dividends. Claire pays the bank the reference rate plus a margin on the same sum.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one year, per 100 of index">
+(106 - 100) + 2 = 8 @@ price rise plus dividends: 8%
+4\% + 0.5\% = 4.5\% @@ reference rate plus margin
+\htmlClass{new}{8\% - 4.5\% = 3.5\%} @@ Claire receives $35 000
+  </pre>
+  <p data-pid="334850">The bank holds the shares and borrows at the reference rate to buy them, so the index’s return only passes through it. Asset-swap technique: <b>a leg that pays an asset’s whole return is worth what it costs to hold the asset bought with borrowed money; so the fair payment for it is the floating rate plus the holder’s own extra cost of borrowing.</b></p>
+  <p data-pid="1fc43e">The same frame prices its cousins. An equity swap pays one share’s return; a dividend swap pays the dividends actually paid against a fixed sum; an inflation swap pays the rise in a price index against a fixed rate grown over the years. A contract for difference pays the change in a price between the day it opens and the day it closes, with a daily charge for the borrowing it stands in for: a whole-return swap whose end date the holder chooses.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ3.5.1</span><span class="ph understand">understand</span>Why is the fair payment for a leg that pays an asset’s whole return the floating rate plus a margin?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ36">
+  <h2 class="sthead"><span class="stno">15econ36</span>A Contract That Never Ends</h2>
+  <p data-pid="800e2b">Mike trades a contract on gold that never ends: no date ever comes when it must be settled at the price of gold. Nothing yet forces its price toward gold’s. So the exchange adds a payment. Every day, if the contract trades above gold, holders who gain when it rises pay holders who gain when it falls a fixed share of the gap; below gold, the payment runs the other way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one day, per ounce">
+2010 - 2000 = 10 @@ contract above gold
+\tfrac{1}{10} \times 10 = 1 @@ the day’s payment
+\htmlClass{new}{\text{buy gold, sell contract: } +1} @@ and safe from gold’s moves
+  </pre>
+  <p data-pid="471688">Mike buys an ounce of gold and sells the contract. Whatever gold does, the two moves cancel, and he collects the day’s payment. Others do the same, and their selling pulls the contract down toward gold.</p>
+  <p data-pid="fc205a">Funding technique: <b>a contract with no end date is tied to the price of its asset by a regular payment from the side the price leans toward to the other side, in proportion to the gap; anyone can collect it by holding the asset against the contract, so the gap is driven down until the payment no longer covers the cost of that holding.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ3.6.1</span><span class="ph understand">understand</span>What ties the price of a contract that never ends to the price of its asset, and who collects the payment when the two drift apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ37">
+  <h2 class="sthead"><span class="stno">15econ37</span>Up or Down the Curve</h2>
+  <p data-pid="8d7922">Jean runs a grain store. Wheat today costs $200 a tonne, money earns 5% a year, and storing a tonne for a year costs $6. A buyer wants wheat delivered in a year at a price fixed now.</p>
+  <pre class="lines" data-k="ember" data-label="this page: buy now, store, deliver">
+200 \times 1.05 + 6 = 216 @@ Jean’s cost to deliver in a year
+\text{quoted: } 212 @@ what the market pays
+\htmlClass{new}{216 - 212 = 4} @@ worth of grain in hand
+  </pre>
+  <p data-pid="62dc3c">Holding grain is worth something itself: a mill with grain on hand never stops for want of it. From here on, the <i>in-hand worth</i> is that benefit in money a year, backed out as the cost to carry less the quoted price. Carry technique: <b>a price for delivery later is the price now grown at the rate money earns, plus storage, less the in-hand worth; when the later prices rise with the date the curve slopes up, and when grain is scarce now the in-hand worth is large and the curve slopes down.</b></p>
+<div class="eqline c6" data-tex="F = S(1 + r) + \text{store} - \text{in hand}"></div>
+  <p data-pid="529efb">A holder who keeps a contract for near delivery and swaps it for the next before each date earns the curve’s slope as well as the price: on an upward curve each swap sells low and buys high, so a flat spot price loses, and on a downward one it gains. A crusher who turns soybeans into oil and meal watches the gap between the products and the beans; a trader watches the gap between prices before and after a harvest. The same carry for many short stretches, rate grown continuously, needs rung 17’s exponentials.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ3.7.1</span><span class="ph understand">understand</span>What fixes the price for delivery at a later date, and what makes the curve of such prices slope up or down?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ38">
+  <h2 class="sthead"><span class="stno">15econ38</span>Moves to Watch Out For</h2>
+  <p data-pid="9fd077">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the floating row is unknown, so no price}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each floating payment can be locked, and the row collapses to one less the last worth now (15econ32)
+\text{fair rate} = \text{average of today’s rates}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it is the average of the rates for later, weighted by worth now (15econ32)
+\text{cheaper at both, so nothing to gain}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the gain comes from the difference of the gaps, as with lower cost (15econ33)
+\text{a growing sum, the same fair rate}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each year is weighted by its sum owed, so later rates count more (15econ34)
+\text{no end date, so the price floats free}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the regular payment pulls it back toward the asset’s price (15econ36)
+\text{later price above now, so prices will rise}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; carry alone puts the later price above: interest plus storage (15econ37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ3.8.1</span><span class="ph understand">understand</span>Which move above reads a later price above today’s as a forecast that prices will rise, and which footing explains the gap instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">15·econ3.9.1</span><span class="tagq">do</span>Choose a worth now of one for each of several yearly dates, find the rates for later, and find the fair fixed rate of a swap over those dates; check that it lies between the least and greatest rate for later.</div>
+  <div class="chq"><span class="chid">15·econ3.9.2</span><span class="tagq">make</span>Make up two borrowers with quoted fixed and floating rates, and a swap rate between them that gives one borrower most of the shared gain.</div>
+  <div class="chq"><span class="chid">15·econ3.9.3</span><span class="tagq">converse</span>A fair swap has two rows worth the same today. Decide whether two rows worth the same today on one day stay worth the same on every later day, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">15·econ3.9.4</span><span class="tagq">edge</span>Say what the fair fixed rate of a swap is when every rate for later is the same, and when the sum owed falls to nothing after the first year.</div>
+  <div class="chq"><span class="chid">15·econ3.9.5</span><span class="tagq">open</span>Prices for delivery later are sometimes said to forecast the price that will come. Say what record of past prices you would gather to test whether they forecast better than today’s price does.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r15econ2.html">← 15·econ2 · what is a bond worth, and what rate does it pay?</a><a href="r15econ4.html">15·econ4 · what shapes can a loan take? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f93253">A rate for later is a <b>forward rate</b>, and the contract that pays the gap from it a <b>forward rate agreement</b>. A swap of fixed for floating is an <b>interest rate swap</b>; its fair fixed rate is the <b>par swap rate</b>, and the loan reset each year is a <b>floating rate note</b>, worth par on each reset date. The shared gain is the <b>quality spread differential</b>, an instance of <b>comparative advantage</b>. Swaps across currencies are <b>currency swaps</b> (cross-currency swaps), and floating against floating are <b>basis swaps</b>. A growing sum owed makes an <b>accreting swap</b>, a shrinking one an <b>amortising swap</b>, one that rises then falls a <b>roller-coaster swap</b>; the sum owed is the <b>notional</b>. The swap paying a long rate reset each year is a <b>constant maturity swap</b>, and its correction the <b>convexity adjustment</b>; the swap of recovered shares is a <b>recovery swap</b>. Swaps of an asset’s whole return are <b>total return swaps</b>, with <b>equity swaps</b>, <b>dividend swaps</b> and <b>inflation swaps</b>; the open-ended contract on a price change is a <b>contract for difference</b>. The contract that never ends is a <b>perpetual future</b> and its daily payment the <b>funding rate</b>. The price for later delivery is a <b>futures</b> or <b>forward price</b>, set by the <b>cost of carry</b>; an upward curve is <b>contango</b>, a downward one <b>backwardation</b>, the in-hand worth is the <b>convenience yield</b>, what swapping contracts earns is the <b>roll return</b>, and the gaps watched are the <b>crush spread</b> and <b>calendar</b> or <b>seasonal spreads</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7aff19">Parallel loans between firms in two countries were used in Britain in the 1970s; the first widely reported currency swap, between IBM and the World Bank, was arranged by Salomon Brothers in 1981, and interest rate swaps spread in the years after. Contracts for difference were first written in London in the early 1990s, credited to Brian Keelan and Jon Wood of UBS Warburg. Robert Shiller proposed perpetual claims settled by a regular payment in 1992, and the exchange BitMEX listed the first perpetual futures, on bitcoin, in 2016. John Maynard Keynes named normal backwardation in <i>A Treatise on Money</i> (1930); Nicholas Kaldor (1939) and Holbrook Working (1949) gave the convenience yield its form. The words contango and backwardation come from the London Stock Exchange of the nineteenth century.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

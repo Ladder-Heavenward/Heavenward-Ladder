@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·elec2 · Which Power Station Should Run Next?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14elec.html">← 14·elec how fast will a motor spin under load?</a><a href="r14logi2.html">next: 14·logi2 what batch size costs least? →</a></p>
+  <div class="tags"><span class="tag elec">14·elec2 · electrical engineering</span></div>
+  <h1>Which Power Station Should Run Next?</h1>
+  <p data-pid="4b0d7b">Which power station should run next? Demand on a grid rises every evening and falls every night, and the operator must decide, hour by hour, which stations to run and how hard. Run the cheap ones first and the dear ones only when demand climbs. When a station’s cost per extra unit rises as it works harder, share the load so the extra costs match, with 14a’s zero slope. This page stacks stations cheapest first against the year’s sorted demand, shares a load between two stations at least cost, decides whether a gas station should run at an hour’s price, prices a cut in demand the same way, and counts a year’s losses in a line from its busiest hour.</p>
+  <p class="gesture" data-pid="7068a1">Line the stations up by what one more unit of electricity costs each to make, and fill demand from the cheapest end. Where costs rise smoothly, the cheapest share is the one where the stations’ extra costs are equal. A station runs when the price beats its fuel, and a line’s losses go as the square of its load, so a year’s loss is the busiest hour’s loss times a factor read from how flat the load is.</p>
+</header>
+
+<section class="class step" data-step="14elec21">
+  <h2 class="sthead"><span class="stno">14elec21</span>Cheapest First</h2>
+  <p data-pid="65375e">Terry runs the grid of an island with three stations. A gives 200 megawatts at a running cost of $20 for each megawatt-hour, B gives 150 at $35, and C gives 100 at $70. At an hour when the island needs 300 megawatts, Terry runs A at full and B at 100, and leaves C cold.</p>
+  <p data-pid="43acc2">From here on, a station’s <i>running cost</i> is what its fuel and upkeep cost for one more megawatt-hour, and the <i>cost stair</i> is the stations lined up cheapest first, each step as wide as the station and as high as its running cost. The station where demand meets the stair is the <i>edge station</i>: its running cost is what one more megawatt-hour costs that hour.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>demand, MW</th><th>A, $20</th><th>B, $35</th><th>C, $70</th><th>edge cost</th></tr>
+    <tr><th>180</th><td>180</td><td>0</td><td>0</td><td>$20</td></tr>
+    <tr><th>300</th><td>200</td><td>100</td><td>0</td><td>$35</td></tr>
+    <tr><th>380</th><td>200</td><td>150</td><td>30</td><td>$70</td></tr>
+    <tr><th>450</th><td>200</td><td>150</td><td>100</td><td>$70</td></tr>
+  </table></div>
+  <p data-pid="467ac1">The island’s year, sorted from the busiest hours down as in 9logi24, has 800 hours at 450 megawatts, 2,200 at 380, 3,000 at 300 and 2,760 at 180. Each block meets the stair at one edge station, so each station’s yearly output is a sum of rectangles, megawatts times hours.</p>
+  <pre class="lines" data-k="ember" data-label="this page: each station’s year">
+A:\ 200 \times 6000 + 180 \times 2760 @@ runs every hour
+= 1\,696\,800 \text{ MWh} @@ 
+B:\ 150 \times 3000 + 100 \times 3000 @@ the three busy blocks
+= 750\,000 \text{ MWh} @@ 
+\htmlClass{new}{C:\ 100 \times 800 + 30 \times 2200 = 146\,000} @@ only the busiest hours
+  </pre>
+  <p data-pid="958439">Cost-stair technique: <b>run stations in order of running cost, filling demand from the cheapest; each hour the edge station sets the cost of one more unit, and each station’s yearly output is read off the sorted record of demand as the slice of it that falls on that station’s step.</b> 9logi24 used the same sorted record to choose which stations to build; this footing chooses which to run.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·elec2.1.1</span><span class="ph understand">understand</span>How are stations chosen to meet a given demand when each has a fixed running cost, and how is each station’s output over a year read from the sorted record of demand?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14elec22">
+  <h2 class="sthead"><span class="stno">14elec22</span>Equal Extra Costs</h2>
+  <p data-pid="5da834">A real station burns fuel less well as it is pushed toward its top, so each extra megawatt costs a little more than the last. Jean shares 300 megawatts between two such stations. For P megawatts, station D costs 20P + 0.05P² dollars an hour, and station E costs 26P + 0.05P².</p>
+  <p data-pid="58c76d">From here on, a station’s <i>extra cost</i> at an output is the slope of its hourly cost there (13a3): what one more megawatt costs at that output. Give D the output P; then E makes 300 − P, and the total is one function of P.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two stations, 300 MW">
+T(P) = C_D(P) + C_E(300 - P) @@ one choice, P
+T'(P) = C_D'(P) - C_E'(300 - P) @@ chain (13e), inside slope −1
+20 + 0.1P = 26 + 0.1(300 - P) @@ T' = 0 (14a1)
+0.2P = 36,\ \ P = 180 @@ E makes 120
+T''(P) = 0.1 + 0.1 \gt 0 @@ a bottom (14f2)
+\htmlClass{new}{C_D\prime = C_E\prime = \$38} @@ the extra costs match
+  </pre>
+  <p data-pid="9fba59">The even split, 150 each, costs $9,150 an hour; 180 and 120 cost $9,060. If the extra costs differed, moving one megawatt from the dearer slope to the cheaper would save money, so at the least cost they are equal. The shared extra cost, $38, is what one more megawatt-hour costs the grid: footing 1’s edge cost, for stations whose stair has no steps.</p>
+  <p data-pid="b2f028">Equal-extra-cost technique: <b>to share a fixed demand among stations at least total cost, run each at the output where its extra cost is the same for all; that common extra cost is the cost of one more unit of demand.</b> When a station hits its top or its floor, it is held there and the rest share what is left; doing that for many stations and many limits at once uses the method of rung 30 (30eng).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·elec2.2.1</span><span class="ph understand">understand</span>Why must stations sharing a fixed demand at least cost all have the same extra cost, and what does that common extra cost tell the operator?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14elec23">
+  <h2 class="sthead"><span class="stno">14elec23</span>Should the Gas Station Run?</h2>
+  <p data-pid="1b9759">Randy runs a gas-burning station that sells into a market where the price changes every hour. Gas costs $4 for each gigajoule of heat. His station burns 7.5 gigajoules for each megawatt-hour it sends out; other costs of running add $3. At an hour when power sells for $45, he asks whether to run.</p>
+  <p data-pid="5197d1">From here on, a station’s <i>burn rate</i> is the heat it burns for each megawatt-hour it sends out, and its <i>fuel margin</i> is the power price less the fuel price times the burn rate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one hour at $45">
+4 \times 7.5 = \$30 \text{ of gas per MWh} @@ fuel price times burn rate
+45 - 30 = \$15 @@ the fuel margin
+\htmlClass{new}{15 \gt 3} @@ run: $12 a megawatt-hour left
+  </pre>
+  <p data-pid="78d7c6">Fuel-margin technique: <b>a station should run in an hour when the power price, less the fuel price times its burn rate, covers its other running costs.</b> Sorted against the year’s hourly prices, the fuel margin tells the owner how many hours a year the station will run, and so whether it earns its keep.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·elec2.3.1</span><span class="ph understand">understand</span>How does a station decide from the hour’s power price and the price of its fuel whether to run?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14elec24">
+  <h2 class="sthead"><span class="stno">14elec24</span>Paying for a Cut, and a Fixed Price</h2>
+  <p data-pid="a1e32d">Claire’s cold store can switch off 2 megawatts for an hour without spoiling its stock, and that hour of cooling is worth $60 a megawatt-hour to her. In a tight hour the grid offers to pay for every megawatt-hour of demand that users cut.</p>
+  <p data-pid="e58a6d">Footing 3’s subtraction prices the cut. In place of the fuel cost, take away what the power is worth to the user.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cold store’s cut">
+150 - 60 = \$90 \text{ per MWh} @@ grid pays $150: cut
+40 - 60 = -\$20 \text{ per MWh} @@ grid pays $40: keep cooling
+\htmlClass{new}{2 \times 90 = \$180} @@ the hour’s gain from cutting
+  </pre>
+  <p data-pid="c1ec74">From here on, a <i>fixed-price deal</i> pays a small producer the same price for every megawatt-hour it sends out, whatever the hour. Claire’s store also has panels on its roof under such a deal: they face no hour’s price, and send out whatever the sun gives.</p>
+  <p data-pid="5278bc">Cut-price technique: <b>a user should cut demand in an hour when the payment for the cut beats what the power is worth to it; a producer on a fixed-price deal runs whenever it can, since no hour’s price reaches it.</b> A cut is a station run backwards: the edge of footing 1’s stair can be met by less demand as well as by more supply.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·elec2.4.1</span><span class="ph understand">understand</span>How is a cut in demand priced from the payment offered and the worth of the power to the user, and why does a producer paid a fixed price ignore the hour’s price?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14elec25">
+  <h2 class="sthead"><span class="stno">14elec25</span>A Year’s Losses From the Busiest Hour</h2>
+  <p data-pid="a306e7">Mike looks after a feeder and its transformer. At the year’s busiest hour its wires lose 40 kilowatts as heat; the transformer’s iron loses 5 kilowatts every hour it is switched on, whatever the load. Over the year the load averages half its peak. The heat in a wire goes as the current squared (9elec2), so the busiest hour cannot simply be scaled by the average.</p>
+  <p data-pid="c3f978">From here on, the <i>fill</i> of a load is its average over its peak, and the <i>loss fill</i> is the average wire loss over the wire loss at peak. Two loads with fill one half show the two ends: a steady half load loses a quarter of the peak loss all year, and a load at full half the time and off the rest loses half of it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two loads, both half full">
+\text{steady: } 40 \times 0.5^2 = 10 \text{ kW} @@ loss fill = fill squared
+\text{on, off: } \tfrac12(40 + 0) = 20 \text{ kW} @@ loss fill = fill
+\tfrac{a^2 + b^2}{2} - \big(\tfrac{a + b}{2}\big)^2 = \tfrac{(a - b)^2}{4} @@ never below 0
+  </pre>
+  <p data-pid="649189">Real loads lie between the ends, and a rule fitted to measured feeders mixes them. With a fill of one half it gives about a third.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s year, 8,760 hours">
+\text{loss fill} \approx 0.3f + 0.7f^2 @@ the fitted rule
+0.3 \times 0.5 + 0.7 \times 0.25 = 0.325 @@ f = 0.5
+40 \times 0.325 \times 8760 \approx 113\,900 @@ kWh in the wires
+5 \times 8760 = 43\,800 @@ kWh in the iron
+\htmlClass{new}{\approx 157\,700 \text{ kWh a year}} @@ the year’s loss
+  </pre>
+  <p data-pid="a8bc42">Loss technique: <b>a year’s loss is the wire loss at peak times the loss fill times the hours, plus the iron loss times the hours; the loss fill lies between the fill squared and the fill, since the average of squares is never below the square of the average.</b> The share of loss per unit sent is the iron loss over the load plus a wire part that grows with the load, the shape of 14h2, so a transformer wastes least where its wire loss equals its iron loss: here at the square root of 5/40 of its peak load, about a third.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·elec2.5.1</span><span class="ph understand">understand</span>How is a year’s loss on a line found from its loss in the busiest hour, and why does the loss fill lie between the fill and its square?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14elec26">
+  <h2 class="sthead"><span class="stno">14elec26</span>Moves to Watch Out For</h2>
+  <p data-pid="b686bb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{split the load evenly between stations}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it serves the demand but costs more than equal extra costs (14elec22)
+\text{run each station at its cheapest average}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the least total needs equal extra costs, the slopes, not equal averages (14elec22)
+\text{the dearest station sets nothing}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the edge station’s running cost is the cost of one more unit that hour (14elec21)
+\text{run when price beats the gas price}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the gas price must be multiplied by the burn rate first (14elec23)
+\text{year’s wire loss} = \text{peak} \times f \times \text{hours}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the loss fill lies between f squared and f, not at f (14elec25)
+\text{light load, so no loss}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the iron loss runs every hour the transformer is on (14elec25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·elec2.6.1</span><span class="ph understand">understand</span>Which move above shares a demand by averages instead of by slopes, and what goes wrong when stations are shared that way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·elec2.7.1</span><span class="tagq">do</span>For three stations with fixed running costs and a sorted record of a year’s demand of your choosing, find each station’s yearly output and the edge cost in each block.</div>
+  <div class="chq"><span class="chid">14·elec2.7.2</span><span class="tagq">make</span>Make up two stations whose hourly costs rise as squares, and a demand at which the least-cost share would push one past its top, then say how the share changes.</div>
+  <div class="chq"><span class="chid">14·elec2.7.3</span><span class="tagq">converse</span>At the least-cost share the extra costs are equal. Decide whether equal extra costs always give the least total cost, and say what must be true of the cost curves for it to hold.</div>
+  <div class="chq"><span class="chid">14·elec2.7.4</span><span class="tagq">edge</span>Say what the loss fill is for a load that never changes, and for one that is either full or off, and why no load can give a loss fill outside those two.</div>
+  <div class="chq"><span class="chid">14·elec2.7.5</span><span class="tagq">open</span>A grid with many panels and wind farms has hours when the edge cost is nothing. Say what you would measure to decide how stations that burn fuel can still pay for themselves on such a grid.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14elec.html">← 14·elec · how fast will a motor spin under load?</a><a href="r14logi2.html">14·logi2 · what batch size costs least? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="57f78f">Sharing demand among stations at least cost is <b>economic dispatch</b>. The cost stair is the <b>merit order</b>, the running cost the <b>marginal cost</b> or <b>short-run marginal cost</b>, the edge station the <b>marginal plant</b>, and the sorted record of demand the <b>load duration curve</b>. Equal extra costs is the <b>equal incremental cost criterion</b>, the extra cost the <b>incremental cost</b>, and the common extra cost the <b>system lambda</b> or <b>system marginal price</b>; the method of rung 30 is <b>Lagrange multipliers</b>. The burn rate is the <b>heat rate</b>, the fuel margin the <b>spark spread</b> (the <b>dark spread</b> for coal, the <b>clean spark spread</b> with the cost of carbon taken off). Paying a user to cut is <b>demand response</b>, and a fixed price for every unit sent out is a <b>feed-in tariff</b>. The fill is the <b>load factor</b>, the loss fill the <b>loss load factor</b> or <b>load-loss factor</b>, the wire loss the <b>copper loss</b> or <b>load loss</b>, and the iron loss the <b>no-load loss</b> or <b>core loss</b>. A transformer is most efficient where its copper loss equals its core loss.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0229b6">The rule of equal incremental costs was in use by American power companies in the 1920s and 1930s, and M. J. Steinberg and T. H. Smith set it out in their book <i>Economy Loading of Power Plants and Electric Systems</i> in 1943. F. H. Buller and C. A. Woodrow gave the fitted loss rule with 0.3 and 0.7 in 1928. The United States required power companies to buy from small producers under a law of 1978, and Germany paid fixed prices for renewable power from 1991, raised under its law of 2000.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

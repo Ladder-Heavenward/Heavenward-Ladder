@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12·eng · How Do You Track Down a Fault?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r12econ2.html">← 12·econ2 what price clears the order book?</a><a href="r12math.html">next: 12·math can a moving knife always find a fair cut? →</a></p>
+  <div class="tags"><span class="tag eng">12·eng · engineering</span></div>
+  <h1>How Do You Track Down a Fault?</h1>
+  <p data-pid="015673">How do you track down a fault? A garden line runs dry at its far end, an amplifier goes silent, an engine stops dead in a ford, a bicycle crank snaps after years of riding. Each time something worked and now does not, and the cause is hidden somewhere among many parts. Guessing part by part is slow, and swapping parts at random costs money and can hide the cause. This page finds a fault three ways. It halves the search, as 12e halved a trap. It reasons from a symptom to the causes that could make it, using physics already on the ladder to rule causes out. And it reads the broken part itself, whose face records how it broke.</p>
+  <p class="gesture" data-pid="a4fd48">Find a place where things are good and a place where they are bad, and test the middle. For a symptom, list every cause that could make it, write the second sign each cause predicts, and look for the sign that splits the list. When something runs after it is told to stop, ask what the stop removed and what still supplies it. When a part breaks, find the place its marks point back to.</p>
+</header>
+
+<section class="class step" data-step="12eng1">
+  <h2 class="sthead"><span class="stno">12eng1</span>Test the Middle of the Line</h2>
+  <p data-pid="a9a07a">Mike’s drip line waters his garden in 16 lengths of pipe joined end to end. Water comes out at the first length and none at the last. One length is blocked, and the pipe is buried. He can open any joint and see whether water reaches it.</p>
+  <p data-pid="fb4514">From here on, on this page, a <i>chain</i> is a run of stages where each stage takes what the stage before it hands on. A <i>test point</i> is a joint between two stages where a reading can be taken, good or bad. With good at the start and bad at the end, the pair of readings is a trap in 12e1’s sense: the fault lies between them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s line, 16 lengths">
+\text{open joint } 8:\ \text{water} @@ fault in lengths 9 to 16
+\text{open joint } 12:\ \text{dry} @@ fault in 9 to 12
+\text{open joint } 10:\ \text{water} @@ fault in 11 or 12
+\htmlClass{new}{\text{open joint } 11:\ \text{water}} @@ length 12 is blocked
+  </pre>
+  <p data-pid="13e4d4">Half-split technique: <b>in a chain whose input is good and whose output is bad, test at the point that leaves as many stages on one side as on the other, and keep the side that lies between a good reading and a bad one; a chain of n stages needs the least k with 2<sup>k</sup> at least n tests.</b> Each test is one of 6math1’s halving questions, and the count is its halving technique. Testing joint after joint from the start would have taken up to 15.</p>
+<div class="eqline c6" data-tex="2^4 = 16 \text{ stages: } 4 \text{ tests}"></div>
+  <p data-pid="ee6b8a">Two refinements. If one length is far likelier to block, say the one under a tree, split the chances rather than the count, as 6math1 split its cases. And if two lengths are blocked, every joint past the first is dry, so halving finds the first fault; clear it and halve again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·eng.1.1</span><span class="ph understand">understand</span>How does testing the middle of a chain find a fault, and how many tests does a chain of a given length need?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12eng2">
+  <h2 class="sthead"><span class="stno">12eng2</span>Follow the Signal Through</h2>
+  <p data-pid="396e85">Jean’s guitar amplifier hums but plays nothing. Inside, the sound passes through five stages in a row: the input socket, a small first amplifier, a tone stage, a power stage and the speaker. Each stage takes the signal from the one before.</p>
+  <p data-pid="2126b5">She feeds a steady test note into the input and listens with a small probe amplifier at the output of each stage in turn. The note is there after the socket and after the first amplifier, and gone after the tone stage. The tone stage has a good input and a bad output: it is the faulty one.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>listened at</th><th>note heard?</th></tr>
+    <tr><th>after the socket</th><td>yes</td></tr>
+    <tr><th>after the first amplifier</th><td>yes</td></tr>
+    <tr><th>after the tone stage</th><td>no: the fault is here</td></tr>
+  </table></div>
+  <p data-pid="f000be">From here on, <i>tracing</i> is putting a known signal in at the start and checking the output of each stage; <i>injecting</i> is putting a known signal in at the input of each stage and checking the end. Trace technique: <b>a stage is at fault when the signal is good at its input and bad at its output; tracing and injecting each check one stage at a time, and either can be run as footing 1’s halving.</b></p>
+  <p data-pid="9ceb8d">Two shapes need care. At a fork, where one stage feeds two, a bad branch beside a good one puts the fault past the fork on the bad branch. In a loop, where an output is fed back to an earlier input, a bad reading spreads all the way round, so every point reads bad: open the loop at one joint, feed in a known signal there, and only then halve.</p>
+<div class="eqline c6" data-tex="\text{good in} \land \text{bad out} \Rightarrow \text{this stage}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·eng.2.1</span><span class="ph understand">understand</span>What marks a stage as the faulty one, how do tracing and injecting differ, and why must a loop be opened before it is halved?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12eng3">
+  <h2 class="sthead"><span class="stno">12eng3</span>A Liquid Will Not Squeeze</h2>
+  <p data-pid="c33cee">Terry drives through a flooded dip in the road. The engine stops dead, and afterwards the starter cannot turn it at all. Sarah’s lawn mower will not start either, after many pulls with the choke on, but it turns easily and smells of petrol.</p>
+  <p data-pid="2ce682">An engine draws air and fuel into each cylinder and a piston squeezes them into the small space left at the top of its stroke. A gas squeezes: by 9chem5’s squeeze-and-push its pressure rises as its volume falls. A liquid barely does, as 9mech1’s oil did not. Terry’s engine sucked water in with the air.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cylinder of Terry’s engine">
+500 + 50 = 550 \text{ cm}^3 @@ full, piston at the bottom
+50 \text{ cm}^3 @@ left at the top of the stroke
+\text{gas: } \tfrac{550}{50} = 11 \text{ times the pressure} @@ squeeze-and-push, heating set aside
+\htmlClass{new}{60 \text{ cm}^3 \text{ water} \gt 50 \text{ cm}^3} @@ the piston cannot reach the top
+  </pre>
+  <p data-pid="5d5a76">The piston stops, and the rod pushing it bends. Sarah’s mower has the opposite trouble: so much liquid fuel that the mixture is too rich to light, since petrol vapour burns in air only within a narrow band of shares. Both are “too much liquid”, and one second sign tells them apart: does the engine turn by hand?</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>cause</th><th>turns by hand?</th><th>second sign</th></tr>
+    <tr><th>water in a cylinder</th><td>no</td><td>water sprays out of the plug holes</td></tr>
+    <tr><th>too much fuel</th><td>yes</td><td>smell of fuel, wet plugs</td></tr>
+    <tr><th>flat battery</th><td>yes</td><td>the starter turns slowly or only clicks</td></tr>
+  </table></div>
+  <p data-pid="e3b293">Symptom technique: <b>for a symptom, list every cause that could make it, write beside each the second sign its physics predicts, and test first the sign that best splits the list.</b> The cure follows the cause: take the plugs out and turn the engine to clear water; for too much fuel, wait, then pull with the choke off and the throttle open to bring in more air.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·eng.3.1</span><span class="ph understand">understand</span>How does a list of causes with a second sign for each lead to the cause of a symptom, and why does a liquid stop a piston where a gas does not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12eng4">
+  <h2 class="sthead"><span class="stno">12eng4</span>Running After It Is Told to Stop</h2>
+  <p data-pid="b5bd1b">Randy switches off his old car, and it coughs and keeps running for several seconds. The engine lights its mixture with a spark, and the key has cut the spark. But a glowing flake of soot in the cylinder, or an overheated plug tip, is hot enough to light the mixture as the piston squeezes it, and the old carburettor still feeds fuel.</p>
+  <p data-pid="0ffe44">A diesel engine has no spark: squeezing air hard makes it hot enough to light fuel sprayed into it, and it sets its speed only by how much fuel it sprays. If a worn seal in the turbocharger leaks engine oil into the air it draws in, the engine burns that oil too. More speed draws in more oil, which gives more speed. Turning the key stops the sprayed fuel, but not the oil.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>what happens</th><th>what the stop removed</th><th>what still supplies it</th></tr>
+    <tr><th>petrol engine runs on</th><td>the spark</td><td>a hot spot lights the mixture</td></tr>
+    <tr><th>diesel runs away</th><td>the sprayed fuel</td><td>oil drawn in with the air</td></tr>
+    <tr><th>early lighting at low speed</th><td>nothing: it comes before the spark</td><td>a hot droplet of oil and fuel</td></tr>
+  </table></div>
+  <p data-pid="a4154b">Fire-needs technique: <b>an engine runs wherever fuel, air and a way to light them meet in a cylinder; when it runs where it should not, ask which of the three the stop removed, and look for the other source of the one it did not remove.</b> A diesel running away has fuel it was not given, so the cure is to take away the air: a flap that shuts the intake, or, in a car with gears, stalling it in a high gear with the brakes hard on.</p>
+  <p data-pid="c54f43">The third row belongs to small charged petrol engines pulling hard at low speed: now and then a droplet of oil and fuel lights the charge before the spark, and the pressure climbs far above what the engine was built for. Makers cut it with oils that leave less deposit and by not asking for full pull at the lowest speeds.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·eng.4.1</span><span class="ph understand">understand</span>When an engine runs after it is told to stop, which three things does the page ask about, and how does that point to the cure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12eng5">
+  <h2 class="sthead"><span class="stno">12eng5</span>A Ledger of Heat and Oil</h2>
+  <p data-pid="d08f4a">Claire flies a small plane on a mild, damp day. At low power the engine slowly loses speed and runs rough. Inside the carburettor, the air speeds up through a narrow throat where fuel is sprayed into it, and the fuel turns to vapour. 11chem4 says turning a liquid to vapour takes heat with no change of its temperature, and here that heat comes out of the air.</p>
+  <pre class="lines" data-k="ember" data-label="this page: heat taken by 1 g of petrol">
+q = 1 \times 350 \approx 350 \text{ J} @@ q = mL, petrol’s L about 350 J/g (11chem4)
+\text{air with it: about } 15 \text{ g} @@ about 15 g of air to 1 g of fuel
+350 = 15 \times 1.0 \times \Delta T @@ heat lost by the air (11chem3)
+\htmlClass{new}{\Delta T \approx 23\ ^\circ\text{C}} @@ colder than outside
+  </pre>
+  <p data-pid="f784ba">Air at 15 °C can come out of the throat below freezing, and its water freezes on the throttle. The air also cools as its pressure drops in the throat; that part needs the engine cycles of rung 19. Claire pulls the carburettor heat, which feeds in warm air: the engine first runs rougher as the melted ice goes through, then picks up. That dip is the second sign that it was ice.</p>
+  <p data-pid="04a7b1">Evita’s car only makes short trips in winter, and the oil on its dipstick is rising and smells of petrol. Oil cannot make more of itself. On a cold cylinder wall some fuel stays liquid, washes past the piston rings into the oil, and a short run never warms the oil enough to drive it off. Thinned oil protects the engine less.</p>
+  <p data-pid="a167ed">Ledger technique: <b>keep a ledger of the heat or the liquid going into and out of a part; a change that nothing planned should cause is a flow nobody planned, and its second sign says which flow it is.</b> A rising dipstick that smells of fuel is fuel; one that is milky is coolant.</p>
+<div class="eqline c6" data-tex="\text{level up} \Rightarrow \text{something flowed in}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·eng.5.1</span><span class="ph understand">understand</span>How does a ledger of heat or liquid point to a hidden flow, and what second signs tell one hidden flow from another?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12eng6">
+  <h2 class="sthead"><span class="stno">12eng6</span>Reading a Broken Face</h2>
+  <p data-pid="d74b23">Randy’s bicycle crank snaps after years of riding. He looks at the broken face. One part is smooth, with faint curved bands like the marks waves leave on a beach, all curving round one spot at the edge. The rest is rough and grainy.</p>
+  <p data-pid="2ae19f">The crack began at that spot, under a scratch, and grew a little with each push on the pedal. Each band marks a pause or a change in the riding. The rough part tore all at once, on the last ride, when too little metal was left. The larger the rough share, the higher the load was; a small rough share means a low load repeated many times.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>mark</th><th>what it says</th></tr>
+    <tr><th>bands curving round a spot</th><td>slow growth under repeated load; the spot is the start</td></tr>
+    <tr><th>steps between several starts</th><td>several starts at once: a high load or a sharp corner</td></tr>
+    <tr><th>V-shaped ridges</th><td>a fast break in a thick plate; the Vs point back to the start</td></tr>
+    <tr><th>tiny cups, under a microscope</th><td>the metal stretched and tore: it was tough</td></tr>
+    <tr><th>flat bright facets</th><td>it split along its crystals: it was brittle, often cold</td></tr>
+  </table></div>
+  <p data-pid="c6d7c6">Under a microscope, the smooth part shows fine lines, one for each push. Their spacing times their count is how far the crack grew in that stretch, so a length over a spacing counts the pushes.</p>
+<div class="eqline c6" data-tex="\tfrac{2 \text{ mm}}{0.0005 \text{ mm}} = 4000 \text{ pushes}"></div>
+  <p data-pid="fc5321">Broken-face technique: <b>a broken face records how it broke: its marks point back to where the crack began, smooth banded ground is slow growth under repeated load, rough ground is the final tear, and the share of rough ground tells how high the load was.</b> The cure is at the start: round the corner, polish out the scratch, or lower the load.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·eng.6.1</span><span class="ph understand">understand</span>How does a broken face show where a crack began, and what does the share of rough ground say about the load?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12eng7">
+  <h2 class="sthead"><span class="stno">12eng7</span>Moves to Watch Out For</h2>
+  <p data-pid="96c3d4">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{test each joint in turn from the start}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it finds the fault but can take one test for every joint; halving needs only enough for the stages (12eng1)
+\text{halve a loop as it stands}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a bad reading spreads round a loop, so every point reads bad; open it first (12eng2)
+\text{keep turning the starter to free it}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; water cannot be squeezed; take the plugs out before turning the engine (12eng3)
+\text{switch off a runaway diesel}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the key stops the sprayed fuel, not the oil drawn in; take away the air (12eng4)
+\text{dipstick risen, so the oil is fine}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; oil cannot make more of itself; a rise is fuel or coolant flowing in (12eng5)
+\text{the rough ground is where it started}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the rough ground tore last; the start is where the smooth bands curve round (12eng6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·eng.7.1</span><span class="ph understand">understand</span>Which move above trusts that switching off stops every engine, and what does asking which of the three things the stop removed show instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">12·eng.8.1</span><span class="tagq">do</span>A chain of stages is good at its start and bad at its end. Plan the order of tests that finds the faulty stage in the fewest tests, and say how many tests the worst case needs.</div>
+  <div class="chq"><span class="chid">12·eng.8.2</span><span class="tagq">make</span>Make up a symptom with four possible causes, give each cause a second sign, and choose the first test so that either answer leaves as few causes as possible.</div>
+  <div class="chq"><span class="chid">12·eng.8.3</span><span class="tagq">converse</span>A stage with a good input and a bad output is faulty. Decide whether a stage with a bad input and a bad output can be the faulty one too, and say what test would tell.</div>
+  <div class="chq"><span class="chid">12·eng.8.4</span><span class="tagq">edge</span>A fault comes and goes, so a test can read good while the stage is faulty. Say what this does to halving, and what you would change in the plan.</div>
+  <div class="chq"><span class="chid">12·eng.8.5</span><span class="tagq">open</span>Some faults come from two parts that each pass every test alone and fail only together. Say whether any order of tests on single stages can find such a fault, and what kind of test might.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r12econ2.html">← 12·econ2 · what price clears the order book?</a><a href="r12math.html">12·math · can a moving knife always find a fair cut? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="679d3a">Halving a chain is the <b>half-split method</b> (or split-half search) of <b>troubleshooting</b>; tracing and injecting are <b>signal tracing</b> and <b>signal injection</b>, and listing causes with a second sign for each is <b>differential diagnosis</b>. Water stopping a piston is <b>hydrolock</b> (hydrostatic lock); too much fuel is a <b>flooded engine</b>. Running on after the key is off is <b>dieseling</b> or run-on; a diesel burning fuel it was not given is <b>diesel engine runaway</b>; early lighting at low speed is <b>low-speed pre-ignition</b>. Fuel in the oil is <b>crankcase dilution</b>, and ice in the throat is <b>carburettor icing</b>, cured by <b>carburettor heat</b>. Reading a broken face is <b>fractography</b>: the bands are <b>beach marks</b>, the steps <b>ratchet marks</b>, the Vs <b>chevron marks</b>, the fine lines <b>fatigue striations</b>, the cups <b>dimples</b> (microvoid coalescence) and the bright facets <b>cleavage facets</b>; growth under repeated load is <b>fatigue</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="eae827">Rudolf Diesel patented the engine that lights fuel by squeezing air in 1892 and 1893. August Wöhler tested railway axles under repeated load from the 1850s, the start of the study of fatigue. Carl Zapffe coined the word fractography in the 1940s, photographing broken faces under the microscope. Peter Forsyth showed around 1960 that each striation marks one load cycle. Low-speed pre-ignition was reported widely from about 2010, as small charged petrol engines spread.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

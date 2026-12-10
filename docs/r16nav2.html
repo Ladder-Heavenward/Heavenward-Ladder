@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·nav2 · What Does the Area Under a Measured Curve Add Up To?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16mech4.html">← 16·mech4 how hard a jolt can a body or a parcel take?</a><a href="r16phys2.html">next: 16·phys2 how big a ball can gravity hold together? →</a></p>
+  <div class="tags"><span class="tag nav">16·nav2 · navigation</span></div>
+  <h1>What Does the Area Under a Measured Curve Add Up To?</h1>
+  <p data-pid="0fc7e7">What does the area under a measured curve add up to? An archer’s pull against draw, a road’s cross sections along its line, a weather balloon’s moisture readings, the warmth of rising air and the speed of a pulsing star’s surface are all measured at a handful of points, never as a formula. This page adds each one up in strips, with 16j’s slanted tops and 16k’s slices, and reads what the area means: energy stored, earth to be moved, rain in the sky, the strength of a storm’s updraught, and the distance to a star.</p>
+  <p class="gesture" data-pid="059491">Read the curve at its measured points. Join neighbours with slanted tops and add the strips: each strip is its width times the average of its two heights. Then ask what the height times the width means. Force times distance is energy; area times length is volume; speed times time is distance.</p>
+</header>
+
+<section class="class step" data-step="16nav21">
+  <h2 class="sthead"><span class="stno">16nav21</span>Energy in a Drawn Bow</h2>
+  <p data-pid="1789ad">Sarah shoots at targets with a club recurve bow. To learn what it stores, she hangs it on a spring scale and reads the pull at every 0.1 m of draw from rest to her full draw of 0.5 m.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s bow, draw in m and pull in N">
+0,\ 0.1,\ 0.2,\ 0.3,\ 0.4,\ 0.5 @@ draw
+0,\ 45,\ 95,\ 140,\ 180,\ 215 @@ pull
+0.1\big(\tfrac{0}{2} + 45 + 95 + 140 + 180 + \tfrac{215}{2}\big) @@ slanted tops (16j)
+\htmlClass{new}{\approx 56.8 \text{ J}} @@ work stored (16phys3)
+  </pre>
+  <p data-pid="c647aa">Not all of it reaches the arrow: the limbs and string move too. From here on, a bow’s <i>handing share</i> is the arrow’s energy over the energy stored; for a bow like Sarah’s it is about three quarters.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the arrow’s speed, 20 g">
+\tfrac12 m v^2 = \eta E @@ the share handed on
+v = \sqrt{\tfrac{2 \cdot 0.75 \cdot 56.8}{0.020}} \approx 65 \text{ m/s} @@ 
+  </pre>
+  <p data-pid="ad9b55">Bow technique: <b>the energy a bow stores is the area under its pull against its draw, and the arrow’s speed is the square root of twice the handing share times that area over the arrow’s mass.</b> A compound bow, with wheels at its tips, reads 0, 150, 215, 215, 150, 65 N over the same draw: the same peak, but about 76 J stored, and only 65 N to hold at full draw.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·nav2.1.1</span><span class="ph understand">understand</span>Why does the area under a bow’s pull against its draw, and not its peak pull, set the arrow’s speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16nav22">
+  <h2 class="sthead"><span class="stno">16nav22</span>Earth in a Cutting</h2>
+  <p data-pid="4373aa">A new road passes through a low hill. Surveyors stake the centre line every 20 m and draw the ground across it at each stake. The area to be dug out at each stake, the cut, is 0, 12, 30, 22 and 0 square metres.</p>
+  <p data-pid="88ea2c">From here on, the <i>end-area rule</i> takes each 20 m stretch as a slab with the average of its two end areas. It is 16j’s slanted tops, with 16k2’s slices for heights.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the end-area rule">
+20\big(\tfrac{0+12}2 + \tfrac{12+30}2 + \tfrac{30+22}2 + \tfrac{22+0}2\big) @@ slab by slab
+= 120 + 420 + 520 + 220 = 1280 \text{ m}^3 @@ 
+  </pre>
+  <p data-pid="740463">A second rule uses two ends and a middle, measured in the field, over each 40 m stretch: the length over six, times the first end, four middles and the last end. Where the area of a slice changes as a square of the distance, as 16k3’s pyramid’s does, this rule is exact.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ends-and-middle rule">
+\tfrac L6\big(A_0 + 4A_{\text{mid}} + A_L\big) @@ 
+A(x) = a + bx + cx^2:\ \ \textstyle\int_0^L A = aL + \tfrac{bL^2}2 + \tfrac{cL^3}3 @@ the table (16c)
+\tfrac L6\big(6a + 3bL + 2cL^2\big) = \text{the same} @@ A_mid = a + bL/2 + cL²/4
+\tfrac{40}6(0 + 48 + 30) + \tfrac{40}6(30 + 88 + 0) \approx 1307 @@ m³, the road
+  </pre>
+  <p data-pid="b73cb6">Earth-volume technique: <b>the earth between measured cross sections is the length times the average of the end areas, or, with a measured middle section, the length over six times the first end, four middles and the last end, which is exact when the area grows as a square of the distance.</b> For a pyramid the end-area rule gives half its base times its height, a half too much.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·nav2.2.1</span><span class="ph understand">understand</span>When is the ends-and-middle rule exact for a volume, and why does the end-area rule overstate a volume that narrows to a point?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16nav23">
+  <h2 class="sthead"><span class="stno">16nav23</span>Where the Earth Goes: the Running Total</h2>
+  <p data-pid="0ef475">The same road crosses a valley after the hill. Earth dug from the cut is carried to fill the low ground. Along each 100 m, the earth dug less the earth needed, after allowing for dug earth packing down when it is placed, is +800, +1200, +400, −600, −1100 and −700 cubic metres.</p>
+  <p data-pid="a46265">From here on, the <i>earth total</i> at a stake is the earth dug less the earth placed from the start up to that stake: the area function (16a) of the net cut along the road.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the earth total, every 100 m">
+0,\ 800,\ 2000,\ 2400,\ 1800,\ 700,\ 0 @@ m³; it rises while digging, falls while filling
+\text{peak at } 300 \text{ m} @@ cut turns to fill: the total’s slope is zero (16b)
+\text{back to } 0 \text{ at } 600 \text{ m} @@ cut and fill balance
+  </pre>
+  <p data-pid="a72644">Earth carried from one stretch to another costs volume times distance. The area under the earth total is exactly that: each cubic metre counted for every metre it travels.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the haul">
+100\big(\tfrac{0}{2} + 800 + 2000 + 2400 + 1800 + 700 + \tfrac02\big) @@ slanted tops
+= 770\,000 \text{ m}^3\text{ m} @@ the haul
+\htmlClass{new}{\tfrac{770\,000}{2400} \approx 320 \text{ m}} @@ the average carry
+  </pre>
+  <p data-pid="910a6e">Earth-total technique: <b>plot the running total of cut less fill along the line; its peaks and troughs mark where cut turns to fill, a level line crossing it twice marks a stretch that balances, and the area under it is the haul, volume times distance.</b> The planner chooses where to stop carrying and where to bring earth in or tip it, by the cost of each.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·nav2.3.1</span><span class="ph understand">understand</span>What do a peak of the running earth total, a level line crossing it twice, and the area under it each tell a road planner?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16nav24">
+  <h2 class="sthead"><span class="stno">16nav24</span>Rain in a Column of Air</h2>
+  <p data-pid="7d133e">A weather balloon over a coast reports, at each pressure level, how many grams of water vapour there are in each kilogram of air: 16 at 1000 hPa, 10 at 850, 6 at 700, 2 at 500 and 0.4 at 300.</p>
+  <p data-pid="a7dd53">Pressure is the weight of the air above, per square metre. So a slab of air between two pressures holds a mass Δp/g on each square metre, and the water in it is that times the share of water. From here on, the <i>rain depth</i> of a column is the depth of water it would make if all its vapour fell.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the column, shares in kg per kg, Δp in Pa">
+0.013 \cdot 15\,000 + 0.008 \cdot 15\,000 @@ 1000 to 700 hPa
++\ 0.004 \cdot 20\,000 + 0.0012 \cdot 20\,000 @@ 700 to 300 hPa
+= 419 \text{ Pa} @@ slanted tops over pressure
+\tfrac{419}{9.8} \approx 43 \text{ kg per m}^2 @@ divide by g
+\htmlClass{new}{\approx 43 \text{ mm of water}} @@ a tonne of water per m³
+  </pre>
+  <p data-pid="5164ea">Rain-depth technique: <b>the water in a column of air is the area under its share of water against pressure, divided by g; divided again by the density of water it is the rain depth.</b> The same sum with the share of liquid cloud water in place of vapour gives the water held as cloud drops.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·nav2.4.1</span><span class="ph understand">understand</span>Why does adding up the share of water against pressure, and dividing by g, give the mass of water over each square metre of ground?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16nav25">
+  <h2 class="sthead"><span class="stno">16nav25</span>A Storm’s Energy on the Chart</h2>
+  <p data-pid="ba53cc">On a summer afternoon a sounding shows the air’s temperature at each height. Forecasters compare it with a bubble of air lifted from the ground, which cools as it rises along a line they can draw. Where the bubble is warmer than the air around it, it is lighter, and it rises faster.</p>
+  <p data-pid="8dd07c">From here on, the <i>free-rise level</i> is where the lifted bubble first becomes warmer than the air, and the <i>balance level</i> where it becomes cooler again. A bubble warmer by ΔT than air at T is lighter by the share ΔT/T, so it is pushed up with g times that share, per kilogram.</p>
+  <pre class="lines" data-k="ember" data-label="this page: bubble less air, in K, at 1.5, 3, 5, 7, 9, 11 km; air near 260 K">
+0,\ 2,\ 4,\ 5,\ 3,\ 0 @@ free-rise level to balance level
+1500 \cdot \tfrac{0+2}2 + 2000\big(\tfrac{2+4}2 + \tfrac{4+5}2 + \tfrac{5+3}2 + \tfrac{3+0}2\big) @@ K m
+= 27\,500 \text{ K m} @@ 
+\tfrac{9.8}{260} \times 27\,500 \approx 1040 \text{ J per kg} @@ the storm energy
+\htmlClass{new}{w = \sqrt{2 \times 1040} \approx 46 \text{ m/s}} @@ all of it into ½w²
+  </pre>
+  <p data-pid="05984e">Below the free-rise level the bubble is cooler, and the area there, here about 38 J per kg, is the lid that a push from wind or warm ground must first get through. Two quick sums flag storm days without the area: the air’s temperature at 500 hPa less the bubble’s, where below zero means unsteady air, and the drop in temperature from 850 to 500 hPa plus the dew point at 850 less the gap between temperature and dew point at 700.</p>
+  <p data-pid="e291a2">Storm-energy technique: <b>the energy a rising bubble gains is g times the area between its temperature and the air’s, each difference over the air’s temperature, from the free-rise level to the balance level; the fastest updraught it allows is the square root of twice that.</b> Real updraughts reach about half, slowed by mixing and by the water they carry. Forecasters draw it against pressure on a scale of logarithms, which rung 17 brings.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·nav2.5.1</span><span class="ph understand">understand</span>What does the area between a lifted bubble’s temperature and the air’s give, and why is the fastest updraught the square root of twice it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16nav26">
+  <h2 class="sthead"><span class="stno">16nav26</span>A Pulsing Star’s Distance</h2>
+  <p data-pid="5f95eb">Some yellow stars swell and shrink every few days. The light from such a star shows its surface moving toward us and away, by the shift of its colours. From here on, the <i>disc-slant factor</i>, about 1.36, turns the measured speed into the surface’s true speed, since most of the disc is seen at a slant.</p>
+  <p data-pid="d0b78c">Adding up the surface’s speed against time gives how far the surface moved: the change in the star’s radius. Over the swelling half of one star’s cycle the surface speed, read every half day, was 0, 15, 22, 20, 12 and 0 km/s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the change in radius">
+0.5\big(\tfrac02 + 15 + 22 + 20 + 12 + \tfrac02\big) = 34.5 @@ km/s times days
+34.5 \times 86\,400 \approx 3.0 \times 10^6 \text{ km} @@ seconds in a day
+\Delta R \approx 3.0 \times 10^9 \text{ m} @@ how far the surface rose
+  </pre>
+  <p data-pid="6c4ea3">From the star’s brightness and colour, or with a telescope that measures its size directly, astronomers find its apparent size, the ratio of its width to its distance, at both ends of the swelling (rung 21 turns such a ratio into an angle). Here it grew by 7.0 × 10⁻¹⁰.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the distance">
+\theta = \tfrac{2R}{d} \ \Rightarrow\ \Delta\theta = \tfrac{2\,\Delta R}{d} @@ width over distance
+d = \tfrac{2 \times 3.0 \times 10^9}{7.0 \times 10^{-10}} \approx 8.5 \times 10^{18} \text{ m} @@ 
+\htmlClass{new}{\approx 900 \text{ light years}} @@ one is 9.46 × 10¹⁵ m
+  </pre>
+  <p data-pid="d1b6b2">Pulsing-star technique: <b>add up a pulsing star’s surface speed over time to get its change in radius in metres; divide twice that by its change in apparent size, and the result is its distance.</b> No step of the ladder of distances is needed, only a curve of speeds and a curve of sizes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·nav2.6.1</span><span class="ph understand">understand</span>How does the area under a pulsing star’s surface speed, together with its change in apparent size, give its distance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16nav27">
+  <h2 class="sthead"><span class="stno">16nav27</span>Moves to Watch Out For</h2>
+  <p data-pid="eaad44">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{peak pull sets the arrow’s speed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the area under the whole draw sets the energy (16nav21)
+\text{all the stored energy reaches the arrow}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; only the handing share does; the limbs and string keep the rest (16nav21)
+\text{middle section} = \text{average of the ends}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the middle must be measured, or the rule is only the end-area rule again (16nav22)
+\text{the peak of the earth total is the most cut}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the peak marks where cut turns to fill; the haul is the area under it (16nav23)
+\text{rain depth from the ground reading alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; water is spread through the column; add it up over pressure (16nav24)
+\text{fastest updraught} = \text{storm energy}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the energy is ½w², so w is the square root of twice it (16nav25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·nav2.7.1</span><span class="ph understand">understand</span>Which move above reads a curve’s peak where its area is wanted, and what does the area give instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·nav2.8.1</span><span class="tagq">do</span>Measure the pull of a spring or band at even steps of stretch, find the energy it stores by slanted tops, and say how the answer changes with twice as many steps.</div>
+  <div class="chq"><span class="chid">16·nav2.8.2</span><span class="tagq">make</span>Make a set of cross sections for a cutting where the end-area rule and the ends-and-middle rule agree exactly, and say what the areas must do.</div>
+  <div class="chq"><span class="chid">16·nav2.8.3</span><span class="tagq">converse</span>A running earth total that returns to zero means cut and fill balance. Decide whether balance means the earth never has to be carried far, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">16·nav2.8.4</span><span class="tagq">edge</span>Say what the storm-energy sum gives when the lifted bubble is never warmer than the air, and what that means for storms that day.</div>
+  <div class="chq"><span class="chid">16·nav2.8.5</span><span class="tagq">open</span>The disc-slant factor is not known exactly, and it may differ from star to star. Say how you would test it, and how an error in it carries through to the distance.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16mech4.html">← 16·mech4 · how hard a jolt can a body or a parcel take?</a><a href="r16phys2.html">16·phys2 · how big a ball can gravity hold together? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f9eb2a">The handing share is a bow’s <b>efficiency</b>, the pull against draw its <b>force-draw curve</b> (see <b>bow draw</b> and <b>traditional bow</b>), and a trigger that lets the string go cleanly a <b>release aid</b>. The end-area rule is the <b>average end area</b> method and the ends-and-middle rule the <b>prismoidal formula</b>, Simpson’s rule for volumes; the earth total is the <b>mass-haul diagram</b>, a level line on it a <b>balance line</b>, and packing down is <b>shrinkage</b>. The rain depth is <b>precipitable water</b>, and its cloud-drop partner the <b>liquid water path</b>. The storm energy is <b>convective available potential energy</b>, CAPE; the lid is <b>convective inhibition</b>, the free-rise level the <b>level of free convection</b> and the balance level the <b>equilibrium level</b>; the two quick sums are the <b>lifted index</b> and the <b>K-index</b>. The pulsing stars are <b>Cepheid variables</b>, the disc-slant factor the <b>projection factor</b>, and footing 6’s technique the <b>Baade-Wesselink method</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e113f9">The prismoidal formula was used by surveyors and engineers from the eighteenth century; Thomas Simpson’s rule of 1743 is its flat cousin. The mass-haul diagram was introduced by the German engineer Carl Culmann in the nineteenth century. Walter Baade proposed measuring a pulsing star’s radius in 1926, and Adriaan Wesselink made the method work in 1946. The lifted index was proposed by Joseph Galway in 1956 and the K-index by J. J. George in 1960.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

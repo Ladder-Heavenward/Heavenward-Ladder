@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·mech3 · How Much Thrust Can a Disc of Air Give?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14mech2.html">← 14·mech2 how can water be lifted without an engine?</a><a href="r14nav.html">next: 14·nav how far do you travel while speeding up or braking? →</a></p>
+  <div class="tags"><span class="tag mech">14·mech3 · mechanical engineering</span></div>
+  <h1>How Much Thrust Can a Disc of Air Give?</h1>
+  <p data-pid="a0758e">How much thrust can a disc of air give? A propeller, a fan or a rotor is 14mech’s disc run the other way: instead of slowing the wind to take its energy, it speeds the air up and is pushed forward by the momentum it throws back (14phys1). This page finds why moving a lot of air a little wastes less than moving a little air a lot, matches a propeller to its plane by how far it moves in one turn, puts a duct round the disc and reruns the sum, flies a wing across the wind to take far more than a turbine of its size, and picks a plane’s engine and wing from a chart of requirements with 14h’s equal-parts technique.</p>
+  <p class="gesture" data-pid="e591fe">Thrust is the mass of air thrown back each second times the speed added to it; the power spent is the energy of motion added each second. Divide the useful power, thrust times flying speed, by the power spent. For a disc held still, write thrust and power with the speed through the disc and eliminate it: the power for a given thrust falls as the disc grows.</p>
+</header>
+
+<section class="class step" data-step="14mech31">
+  <h2 class="sthead"><span class="stno">14mech31</span>More Air, More Slowly</h2>
+  <p data-pid="97e98e">Mike’s small plane cruises at V = 50 m/s and needs 1500 N of thrust there. Its propeller takes in air at V and throws it back at a faster speed. From here on, that speed is the <i>jet speed</i> Vⱼ. Each second a mass m passes through; the thrust is m times the speed added (14phys1), the useful power is thrust times V (13mech2), and the power spent is the energy of motion added (14phys4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: how much of the power is useful">
+T = m(V_j - V) @@ momentum thrown back each second
+P_{\text{spent}} = \tfrac12 m (V_j^2 - V^2) @@ energy of motion added
+\eta = \dfrac{TV}{P_{\text{spent}}} = \dfrac{2V}{V_j + V} @@ difference of squares (5i)
+\htmlClass{new}{\eta = \dfrac{2}{1 + V_j / V}} @@ divide top and bottom by V
+  </pre>
+  <p data-pid="81dedf">Two ways to give Mike 1500 N. A small propeller passing 30 kg each second must add 50 m/s; a big one passing 150 kg each second adds only 10 m/s.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>propeller</th><th>kg each second</th><th>jet speed</th><th>useful share</th><th>power spent</th></tr>
+    <tr><th>small</th><td>30</td><td>100 m/s</td><td>0.67</td><td>112 kW</td></tr>
+    <tr><th>big</th><td>150</td><td>60 m/s</td><td>0.91</td><td>83 kW</td></tr>
+  </table></div>
+  <p data-pid="29da75">Jet-share technique: <b>a disc that throws air back faster than it flies wastes the energy of motion left in its jet, and the share of the power it spends that becomes useful is 2 over one plus the jet speed over the flying speed; for the same thrust, more air thrown back more slowly wastes less.</b> That is why airliner engines carry a huge fan that sends most of its air round the hot core: the air going round is several times, in the newest engines over ten times, the air going through.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·mech3.1.1</span><span class="ph understand">understand</span>Why does a propeller or fan that moves more air more slowly waste less of its power for the same thrust?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14mech32">
+  <h2 class="sthead"><span class="stno">14mech32</span>Matching a Propeller by Its Advance per Turn</h2>
+  <p data-pid="f90148">Mike’s propeller is D = 1.8 m across and turns n = 40 times a second. In one turn the plane moves V ÷ n. From here on, a propeller’s <i>advance ratio</i> J is that advance per turn over its diameter. Its <i>pitch</i> is how far a blade would move forward in one turn if it screwed through the air like a bolt through a nut, a ramp wound round (12mech2.6).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s advance ratio">
+J = \dfrac{V}{nD} @@ advance per turn over diameter
+\text{cruise: } 50 \div (40 \times 1.8) \approx 0.69 @@ 
+\htmlClass{new}{\text{take-off: } 20 \div 72 \approx 0.28} @@ at 20 m/s, the same turn rate
+  </pre>
+  <p data-pid="b8d805">Like a fan’s push and power (12mech2, 12mech3), a propeller’s thrust grows as n² and its power as n³, times numbers read from its maker’s chart at each J. Their ratio, times J, is the useful share. A chart for two pitches, with made-up numbers of the usual shape:</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>J</th><th>0.2</th><th>0.4</th><th>0.6</th><th>0.8</th><th>1.0</th></tr>
+    <tr><th>fine pitch, useful share</th><td>0.45</td><td>0.72</td><td>0.80</td><td>0.50</td><td>none</td></tr>
+    <tr><th>coarse pitch, useful share</th><td>0.25</td><td>0.50</td><td>0.72</td><td>0.85</td><td>0.80</td></tr>
+  </table></div>
+  <p data-pid="efe6de">Advance technique: <b>a propeller works well over a band of advance ratios just below its pitch over its diameter, and falls off sharply past it; match it by choosing the pitch and turn rate that put the plane’s working J near the peak.</b> Mike’s fine pitch suits take-off at 0.28, his coarse pitch suits cruise at 0.69, and no single pitch suits both. That is why faster planes have blades that twist to change their pitch in flight.</p>
+<div class="eqline c6" data-tex="T \propto \rho n^2 D^4,\ \ P \propto \rho n^3 D^5"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·mech3.2.1</span><span class="ph understand">understand</span>What does the advance ratio measure, and why does a propeller of one fixed pitch suit only a narrow band of flying speeds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14mech33">
+  <h2 class="sthead"><span class="stno">14mech33</span>A Duct Around the Disc</h2>
+  <p data-pid="599f53">Jean’s camera drone weighs 20 N and hovers on rotors whose discs total 0.2 m². Held still, a bare disc speeds air from rest to v at the disc and to 2v far below it, the hover case of 14mech2, where the speed at the disc is the average of the speeds before and after. The stream narrows below the disc to half its area.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bare disc, hovering">
+T = \rho A v \cdot 2v = 2\rho A v^2 @@ mass each second times speed added
+P = \tfrac12 \rho A v\,(2v)^2 = Tv @@ energy of motion added
+v = \sqrt{20 \div (2 \times 1.2 \times 0.2)} \approx 6.5 @@ m/s
+\htmlClass{new}{P \approx 20 \times 6.5 = 130 \text{ W}} @@ 
+  </pre>
+  <p data-pid="d196b2">Now put each rotor in a short tube with a rounded lip, ending at the disc’s own area. The stream cannot narrow, so it leaves at the speed w it has through the disc. The air rushing round the lip pulls the duct forward, and the duct carries part of the thrust.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ducted disc, hovering">
+T = \rho A w \cdot w = \rho A w^2 @@ no narrowing
+P = \tfrac12 \rho A w^3 = \tfrac12 T w @@ 
+w = \sqrt{20 \div (1.2 \times 0.2)} \approx 9.1 @@ m/s
+\htmlClass{new}{P \approx \tfrac12 \times 20 \times 9.1 = 91 \text{ W}} @@ about 0.71 of the bare disc’s
+  </pre>
+  <p data-pid="c69b66">Duct technique: <b>a duct that stops the stream narrowing below a disc gives the same thrust for about 0.71 of the power, or, for the same power, about 1.26 times the thrust (the cube root of 2); counted per area of disc, a duct that widens behind a windmill lets it take more than 16/27 of the wind’s power, but counted per area of the duct’s widest part it does not.</b> The widening duct draws more air through the rotor than an open disc would. The full sum for it needs the pressure along a stream, which rung 29 carries.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·mech3.3.1</span><span class="ph understand">understand</span>How does a duct that stops the stream narrowing change the power a hovering disc needs for a given thrust, and how must a ducted windmill’s share be counted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14mech34">
+  <h2 class="sthead"><span class="stno">14mech34</span>A Wing Flown Across the Wind</h2>
+  <p data-pid="ae1252">Terry flies a stiff kite of 10 m² on a long line, in figure-of-eight loops across the wind, and lets the line pay out from a drum that drives a generator. Wind is v = 8 m/s. Air flowing past a wing pushes it in two ways: square to the air it feels, the <i>lift</i>, and along it, the <i>drag</i>. Each is ½ρ times the area times the square of that air’s speed times a number found by testing; Terry’s kite has a lift number of 1 and lift 5 times its drag.</p>
+  <p data-pid="f89010">Flying steadily, the air’s whole push on the kite must point along the line. That tilts the air the kite feels until its speed across the wind over the wind’s speed along the line is lift over drag: the kite crosses the wind about 5 times faster than the wind reaches it. Why the tilt must be exactly that is rung 29’s picture of lift and drag. Say the line pays out at a share r of the wind’s speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: power from a crosswind kite">
+\text{wind along the line: } v(1 - r) @@ the kite runs away at rv
+\text{air felt} \approx \tfrac{L}{D}\, v(1 - r) @@ crossing at lift over drag
+\text{pull} \approx \tfrac12 \rho A\, C_L (\tfrac{L}{D})^2 v^2 (1 - r)^2 @@ the lift
+P = \text{pull} \times rv @@ push times speed (13mech2)
+= \tfrac12 \rho A\, C_L (\tfrac{L}{D})^2 v^3 \cdot r(1 - r)^2 @@ 
+  </pre>
+  <p data-pid="59b0fb">The share r(1 − r)² is 14mech4’s function divided by 4, so its top is at r = 1/3 and is 4/27. For Terry, ½ × 1.2 × 10 × 1 × 25 × 512 × 4/27 ≈ 11 000 W, against about 1 800 W for a turbine disc of 10 m² at the 16/27 limit.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s best pay-out">
+r = \tfrac13:\ r(1 - r)^2 = \tfrac{4}{27} @@ 14mech4, divided by 4
+P = \tfrac{2}{27}\rho A\, C_L (\tfrac{L}{D})^2 v^3 @@ 
+\htmlClass{new}{P \approx 11 \text{ kW}} @@ pay-out at 8/3 m/s
+  </pre>
+  <p data-pid="588459">Crosswind technique: <b>a wing flown across the wind meets air about lift over drag times faster than the wind, so its pull grows as the square of lift over drag; paying out the line at one third of the wind’s speed gives the most power, 2/27 times the density, the area, the lift number, lift over drag squared and the cube of the wind’s speed.</b> The wing sweeps a far larger disc than its own area, which is how a small wing can beat a turbine of its size.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·mech3.4.1</span><span class="ph understand">understand</span>Why does a wing flown across the wind give far more power than a turbine of the same area, and what pay-out speed gives it the most?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14mech35">
+  <h2 class="sthead"><span class="stno">14mech35</span>Thrust Against Wing Loading</h2>
+  <p data-pid="43dd5e">Sarah is sizing a light plane. From here on, its <i>wing loading</i> is its weight over its wing’s area, and its <i>thrust share</i> is its engine’s thrust over its weight. Each thing the plane must do asks for a least thrust share at each wing loading. A small wing must fly fast to carry the weight, so it needs more runway; a big wing drags.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s requirements">
+\text{landing: } W/S \le 600 \text{ N/m}^2 @@ slow enough to land
+\text{take-off: } T/W \ge (W/S) \div 2400 @@ her runway
+\text{cruise: } T/W \ge \tfrac{65}{W/S} + \tfrac{W/S}{43\,200} @@ at 60 m/s
+\text{climb: } T/W \ge 0.05 + \tfrac{22}{W/S} + \tfrac{W/S}{14\,700} @@ rising 1 m in 20
+  </pre>
+  <p data-pid="9f6905">The cruise curve is 14h’s k/x + mx: the first part is drag that grows with speed, the second the drag of making lift, and the numbers come from her wing’s shape, which rung 29 explains. Read every curve at a few wing loadings and keep the largest.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>W/S</th><th>take-off</th><th>cruise</th><th>climb</th><th>largest</th></tr>
+    <tr><th>300</th><td>0.13</td><td>0.22</td><td>0.14</td><td>0.22</td></tr>
+    <tr><th>406</th><td>0.17</td><td>0.17</td><td>0.13</td><td>0.17</td></tr>
+    <tr><th>500</th><td>0.21</td><td>0.14</td><td>0.13</td><td>0.21</td></tr>
+    <tr><th>600</th><td>0.25</td><td>0.12</td><td>0.13</td><td>0.25</td></tr>
+  </table></div>
+  <p data-pid="7ecfc7">Requirements technique: <b>write each requirement as the least thrust share it allows at each wing loading, draw them all on one chart, and choose the design point on or above every curve and inside every limit; the smallest engine sits where the falling curve meets the rising one.</b> Sarah’s cruise curve falls and her take-off line rises; they meet at about 406 N/m², where both ask for 0.17. A 6 000 N plane gets a wing of about 15 m² and 1 000 N of thrust.</p>
+<div class="eqline c6" data-tex="\tfrac{65}{x} + \tfrac{x}{43\,200} = \tfrac{x}{2400} \Rightarrow x \approx 406"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·mech3.5.1</span><span class="ph understand">understand</span>How does a chart of thrust over weight against weight over wing area turn several requirements into one choice of engine and wing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14mech36">
+  <h2 class="sthead"><span class="stno">14mech36</span>Moves to Watch Out For</h2>
+  <p data-pid="714c1c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a faster jet is a better propeller}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the energy left in a fast jet is wasted; more air, more slowly (14mech31)
+\text{one pitch for take-off and cruise}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but well only near one advance ratio; the other end suffers (14mech32)
+\text{the duct adds nothing: it does no work}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it stops the stream narrowing, and its lip carries part of the thrust (14mech33)
+\text{a ducted windmill beats } 16/27 \text{ outright}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; only per rotor area; per area of the duct’s widest part it does not (14mech33)
+\text{pay out the kite as fast as the wind}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; then the wind along the line is 0 and the pull vanishes; one third (14mech34)
+\text{size the engine for cruise alone}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; check every requirement on one chart first; take-off may ask for more (14mech35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·mech3.6.1</span><span class="ph understand">understand</span>Which move above makes the jet faster to get a better propeller, and what does the useful share say instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·mech3.7.1</span><span class="tagq">do</span>Choose a plane’s cruising speed and the thrust it needs, and compare the useful share and the power spent for two propellers that pass different masses of air each second.</div>
+  <div class="chq"><span class="chid">14·mech3.7.2</span><span class="tagq">make</span>Make up a set of requirements for a small aircraft of your choosing, write each as a least thrust share against wing loading, and find the design point.</div>
+  <div class="chq"><span class="chid">14·mech3.7.3</span><span class="tagq">converse</span>Moving more air more slowly raises the useful share. Decide whether a bigger propeller is therefore always better, and name what grows against it.</div>
+  <div class="chq"><span class="chid">14·mech3.7.4</span><span class="tagq">edge</span>Say what the useful share becomes when the plane is held still on the ground, and why the share alone cannot judge a disc that is not moving.</div>
+  <div class="chq"><span class="chid">14·mech3.7.5</span><span class="tagq">open</span>A wing flown across the wind can take far more power per area than a turbine. Say what you would need to know, beyond the formula, to decide whether such wings could ever replace turbines on a large scale.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14mech2.html">← 14·mech2 · how can water be lifted without an engine?</a><a href="r14nav.html">14·nav · how far do you travel while speeding up or braking? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3a3dd8">The disc model is <b>actuator disc</b> or <b>momentum theory</b>. The useful share is the <b>propulsive efficiency</b> or <b>Froude efficiency</b>, and the air sent round a jet engine’s core over the air through it is the <b>bypass ratio</b> of a <b>turbofan</b>. J is the <b>advance ratio</b>, the numbers on the chart the <b>thrust coefficient</b> and <b>power coefficient</b>, and blades that twist in flight make a <b>variable-pitch</b> or <b>constant-speed propeller</b>. A rotor in a tube is a <b>ducted fan</b>; a helicopter’s ducted tail rotor is a <b>Fenestron</b>, and a windmill in a widening ring a <b>diffuser-augmented wind turbine</b> or <b>wind lens</b>. The kite is <b>crosswind kite power</b>, a branch of <b>airborne wind energy</b>, and the lift number the <b>lift coefficient</b> C_L. Weight over wing area is <b>wing loading</b>, thrust over weight the <b>thrust-to-weight ratio</b>, and the chart a <b>constraint diagram</b> or <b>matching chart</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="44f15c">William Rankine set out the disc model for ship propellers in 1865 and Robert Edmund Froude extended it in 1889. Miles Loyd worked out the crosswind kite’s power in 1980. Sud Aviation flew the Fenestron in 1968. Yuji Ohya and colleagues in Japan developed the wind lens from the 2000s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

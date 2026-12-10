@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·cvl · How Many Cars Can a Road Carry?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14chem2.html">← 14·chem2 how does a column sort molecules?</a><a href="r14econ3.html">next: 14·econ3 how do you pay for something everyone shares? →</a></p>
+  <div class="tags"><span class="tag cvl">14·cvl · civil engineering</span></div>
+  <h1>How Many Cars Can a Road Carry?</h1>
+  <p data-pid="bf6aec">How many cars can a road carry? An empty motorway lets every car run fast, but it holds few of them. A packed one holds many, but they barely move. Somewhere between, the number of cars passing a point each hour is greatest, and that greatest number is what a road can carry. This page finds it as the top of one curve with 14a’s zero slope, grades a road by how crowded it is, follows the back edge of a queue, predicts a counter from two others, times a traffic signal and its amber, steps cars round a ring by one rule, and sends trips across a town and onto its roads.</p>
+  <p class="gesture" data-pid="b5d9fa">Count three things: how many cars are on a kilometre of lane, how fast they go, and how many pass a point in an hour. The third is the first times the second. Let speed fall as the lane fills, find where their product is greatest, and read every later question off that one curve.</p>
+</header>
+
+<section class="class step" data-step="14cvl1">
+  <h2 class="sthead"><span class="stno">14cvl1</span>Flow Is Crowding Times Speed</h2>
+  <p data-pid="b030e6">Joy stands on a bridge over a motorway and watches one lane. On a kilometre of it she counts 20 cars, and they are doing 90 km an hour. In one hour that kilometre’s worth of cars passes under her 90 times over.</p>
+  <p data-pid="1e452c">From here on, the <i>crowding</i> of a lane is the number of cars on one kilometre of it, and its <i>flow</i> is the number of cars passing one point in an hour. Flow is crowding times speed, and the units agree: cars per km times km per hour is cars per hour (13n1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one lane, 20 cars a km">
+\text{flow} = \text{crowding} \times \text{speed} @@ units: cars per hour
+q = k\,v @@ k crowding, v speed
+\htmlClass{new}{q = 20 \times 90 = 1800} @@ cars an hour past Joy
+  </pre>
+  <p data-pid="df8086">Drivers slow down as the lane fills. The simplest rule lets speed fall in a straight line, from the free speed on an empty lane to nothing when the lane is packed solid. From here on, the <i>jam crowding</i> is the crowding at which every car stands still. Take a free speed of 90 and a jam crowding of 100 cars a km.</p>
+  <pre class="lines" data-k="ember" data-label="this page: speed falling in a line">
+v = 90\left(1 - \tfrac{k}{100}\right) @@ free at k = 0, still at k = 100
+q = 90k - 0.9k^2 @@ flow is k times v
+q' = 90 - 1.8k = 0 @@ a top has zero slope (14a1)
+k = 50,\ v = 45 @@ q'' = −1.8, so a top (14f2)
+\htmlClass{new}{q = 50 \times 45 = 2250} @@ the most the lane carries
+  </pre>
+  <p data-pid="08839d">Capacity technique: <b>the most a road can carry is the top of its curve of flow against crowding; when speed falls in a line with crowding, the top comes at half the jam crowding and half the free speed, and the flow there is the free speed times the jam crowding over four.</b> Every flow below the top is met twice, once on a thin fast lane and once on a crowded slow one: 1800 an hour comes at about 28 cars a km and again at about 72.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·cvl.1.1</span><span class="ph understand">understand</span>Why does a lane carry the most cars at a middling crowding, and not on an empty lane or a packed one, and where is that top when speed falls in a straight line with crowding?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14cvl2">
+  <h2 class="sthead"><span class="stno">14cvl2</span>Counting Trucks as Cars, and Grading a Road</h2>
+  <p data-pid="c9ad3c">Sarah counts a motorway with two lanes each way: 1500 vehicles an hour in one direction, a tenth of them trucks, all moving at 100 km an hour. A truck takes more room and climbs more slowly than a car, so on level ground engineers count a truck as about two cars.</p>
+  <p data-pid="f162b5">From here on, a vehicle’s <i>car count</i> is the number of cars it is worth on the road. Turn the mixed stream into cars with a weighted sum, share it among the lanes, and divide by the speed to get the crowding, footing 1 run backwards.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the mixed stream as cars">
+1350 \times 1 + 150 \times 2 = 1650 @@ cars and trucks, weighted
+1650 \div 2 = 825 @@ per lane
+\htmlClass{new}{k = 825 \div 100 \approx 8.3} @@ cars a km per lane
+  </pre>
+  <p data-pid="e27cde">A highway manual grades a road by its crowding, from A for a lane where every driver chooses a speed to F for a lane that has broken down into stop and go. The bands below are the manual’s, turned from miles into kilometres and rounded.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>grade</th><th>crowding, cars a km per lane</th><th>what a driver finds</th></tr>
+    <tr><th>A</th><td>up to 7</td><td>free to choose speed and lane</td></tr>
+    <tr><th>B</th><td>7 to 11</td><td>slight limits on changing lanes</td></tr>
+    <tr><th>C</th><td>11 to 16</td><td>changing lanes takes care</td></tr>
+    <tr><th>D</th><td>16 to 22</td><td>speed starts to fall</td></tr>
+    <tr><th>E</th><td>22 to 28</td><td>at the top of footing 1’s curve</td></tr>
+    <tr><th>F</th><td>over 28</td><td>stop and go</td></tr>
+  </table></div>
+  <p data-pid="c03ca1">Grade technique: <b>turn each kind of vehicle into cars by its car count, divide the flow per lane by the speed to get the crowding, and read the grade off the crowding bands.</b> Sarah’s road grades B. The grade judges a road by what its drivers meet, not by how much it carries: grade E carries most, and nobody enjoys it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·cvl.2.1</span><span class="ph understand">understand</span>How is a mixed stream of vehicles turned into a single crowding, and why is a road graded by crowding rather than by flow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14cvl3">
+  <h2 class="sthead"><span class="stno">14cvl3</span>The Back Edge of a Queue</h2>
+  <p data-pid="cb30ca">Mike watches a lane meet a red light. Cars arrive at a crowding of 20 a km, which on footing 1’s curve is a flow of 1440 an hour. At the light they stand packed at 100 a km, with no flow. The back edge of the queue creeps back up the road as each new car joins it.</p>
+  <p data-pid="0bec72">Count the cars that cross the back edge. If the edge moves at speed u, the cars crossing it each hour are the flow minus the crowding times u, counted on either side. No car vanishes at the edge, so the two counts are equal, and that fixes u.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the edge between two states">
+q_1 - k_1 u = q_2 - k_2 u @@ same cars cross from each side
+u = \dfrac{q_2 - q_1}{k_2 - k_1} @@ the chord’s slope (13a1)
+u = \dfrac{0 - 1440}{100 - 20} = -18 @@ arriving cars meet the queue
+\htmlClass{new}{\text{back edge moves } 18 \text{ km/h upstream}} @@ minus means against the cars
+  </pre>
+  <p data-pid="28ea61">Edge technique: <b>the boundary between two states of traffic moves at the change in flow over the change in crowding, the slope of the chord joining the two states on the curve of flow against crowding.</b> When the light turns green, the front of the queue leaves at the top of the curve, 2250 an hour at 50 a km, and that edge moves back at (2250 − 0) over (50 − 100), 45 km an hour, faster than the stopping edge, so it catches it and the queue is gone.</p>
+<div class="eqline c6" data-tex="\tfrac{2250 - 0}{50 - 100} = -45"></div>
+  <p data-pid="d5f1ae">A change that spreads gradually instead of in one jump moves at the slope of the tangent, not of a chord; rung 33 carries the rule for such waves (33g).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·cvl.3.1</span><span class="ph understand">understand</span>How is the speed of the boundary between two states of traffic found from the curve of flow against crowding, and why does a minus sign mean it moves against the cars?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14cvl4">
+  <h2 class="sthead"><span class="stno">14cvl4</span>A Middle Counter From Its Two Neighbours</h2>
+  <p data-pid="b4c9eb">A road has counters at three points: U upstream, M in the middle and D downstream. Each keeps a running total of the cars that have passed it. M is broken, and Evita wants its totals from the other two. M is 1.5 km past U and 0.5 km before D.</p>
+  <p data-pid="48cbdb">For this footing take a simpler curve: flow rises in a line at the free speed, 90 km an hour, up to 2250 an hour, then falls in a line to nothing at 100 cars a km. That falling edge moves back at 2250 over 75, which is 30 km an hour. A car takes one minute to run free from U to M; a change at D takes one minute to travel back to M.</p>
+  <p data-pid="152e57">Two ceilings hold M’s total. No car can be past M before it has had time to run there from U, so M’s total is at most U’s total one minute ago. And no car can be past M unless there is room for it between M and D: at most D’s total one minute ago plus the 50 cars that half a kilometre holds at jam crowding.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>minute</th><th>U, a minute before</th><th>D, a minute before, plus 50</th><th>M, the lesser</th></tr>
+    <tr><th>10</th><td>300</td><td>310</td><td>300</td></tr>
+    <tr><th>11</th><td>335</td><td>330</td><td>330</td></tr>
+    <tr><th>12</th><td>370</td><td>350</td><td>350</td></tr>
+    <tr><th>13</th><td>405</td><td>370</td><td>370</td></tr>
+  </table></div>
+  <p data-pid="dfcd69">Three-counter technique: <b>the running total at a middle point is the lesser of the upstream total from one free-running trip earlier, and the downstream total from one backward-wave trip earlier plus the cars a jam would pack between.</b> At minute 10 the upstream ceiling binds and M runs free; from minute 11 the downstream one binds, and that tells Evita that a queue from beyond D reached M during that minute.</p>
+<div class="eqline c6" data-tex="M(t) = \min\big(U(t - 1),\ D(t - 1) + 50\big)"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·cvl.4.1</span><span class="ph understand">understand</span>What are the two ceilings on the running total at a middle point of a road, and what does it mean when the downstream ceiling is the one that binds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14cvl5">
+  <h2 class="sthead"><span class="stno">14cvl5</span>How Long Should a Signal’s Cycle Be?</h2>
+  <p data-pid="6cb644">Terry times a crossing with two turns: north and south go, then east and west. Each lane can pour out 1800 cars an hour while it has green. The busiest north-south lane brings 600 cars an hour; the busiest east-west lane brings 450. Each change of turn wastes about 4 seconds, while one stream stops and the next starts.</p>
+  <p data-pid="5233aa">From here on, an approach’s <i>green share</i> is its arrivals over what it pours out on green: the share of all time it must have green to keep up. The lost time is lost from every cycle, so the cycle must be long enough for the green left after it to cover both shares.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two turns, 8 seconds lost">
+\tfrac{600}{1800} + \tfrac{450}{1800} = 0.58 @@ the two green shares
+C > \dfrac{8}{1 - 0.58} \approx 19 \text{ s} @@ shortest cycle that keeps up
+C = \dfrac{1.5 \times 8 + 5}{1 - 0.58} \approx 41 \text{ s} @@ the least-delay rule
+41 - 8 = 33 \text{ s of green} @@ what the cycle leaves
+\htmlClass{new}{19 \text{ s and } 14 \text{ s}} @@ in the ratio 600 to 450
+  </pre>
+  <p data-pid="4feed1">Cycle technique: <b>add the green shares of the busiest lane in each turn; the cycle must exceed the lost time over one minus that sum, the least-delay cycle is one and a half times the lost time plus five seconds, over one minus that sum, and the green left after the lost time is split in proportion to the shares.</b> A cycle just over the shortest leaves long queues that barely clear; a much longer one makes every driver wait through long reds. The least-delay rule sits between.</p>
+  <p data-pid="c57144">The least-delay rule was fitted to many trial runs of a delay formula for cars arriving at random. That formula needs random-arrival queues, which rung 31 carries (31logi); this page uses the rule without deriving it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·cvl.5.1</span><span class="ph understand">understand</span>What fixes the shortest cycle a signal can run and still keep up, and how is the green that a cycle leaves shared between the turns?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14cvl6">
+  <h2 class="sthead"><span class="stno">14cvl6</span>The Amber and the Dilemma Zone</h2>
+  <p data-pid="c184d0">Claire drives towards a crossing at 15 m/s when the light turns amber. She needs about a second to react, then can brake at about 3 m/s². 14e3’s braking car gives her stopping distance: the reaction distance, plus the speed squared over twice the braking.</p>
+  <pre class="lines" data-k="ember" data-label="this page: stop, or go through?">
+15 \times 1 + \tfrac{15^2}{2 \times 3} @@ react, then brake (14e3)
+= 15 + 37.5 = 52.5 \text{ m} @@ her stopping distance
+\text{amber } = 1 + \tfrac{15}{2 \times 3} = 3.5 \text{ s} @@ react, then a stop’s time
+\htmlClass{new}{15 \times 3.5 = 52.5 \text{ m}} @@ so the two distances match
+  </pre>
+  <p data-pid="51967e">From here on, the <i>dilemma zone</i> is the stretch of road where a driver, when the amber starts, can neither stop before the line nor reach it before the red. Amber technique: <b>set the amber to the reaction time plus the speed over twice the braking; then any driver too close to stop can reach the line at the same speed before red, and there is no dilemma zone.</b> On a downhill the braking is weaker and the amber must be longer.</p>
+  <p data-pid="0e8ec5">An amber shorter than this leaves a stretch where Claire is trapped: too near to stop, too far to make it before red. An amber much longer teaches drivers to treat it as more green.</p>
+<div class="eqline c6" data-tex="\text{amber} = \text{react} + \tfrac{\text{speed}}{2 \times \text{braking}}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·cvl.6.1</span><span class="ph understand">understand</span>How long must an amber be so that no driver is trapped between stopping and going on, and why must it be longer on a downhill approach?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14cvl7">
+  <h2 class="sthead"><span class="stno">14cvl7</span>Metering a Ramp</h2>
+  <p data-pid="7c9748">A motorway has two lanes, each carrying at most 2250 cars an hour by footing 1. Its cameras show 3900 an hour coming down towards a slip road where Jean and others wait to join. A light at the foot of the slip road lets cars on one at a time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how many to let on">
+2 \times 2250 = 4500 @@ what the motorway can carry
+4500 - 3900 = 600 \text{ an hour} @@ room left
+\htmlClass{new}{\text{one car every } 6 \text{ s}} @@ 3600 s over 600
+  </pre>
+  <p data-pid="7bbad9">Ramp technique: <b>let onto a road each hour no more than its capacity minus the flow already coming down it.</b> Let more on and the flow crosses the top of footing 1’s curve onto the crowded side, where the road carries fewer cars than before; the queue then runs back up the motorway at footing 3’s chord speed.</p>
+  <p data-pid="99781e">The waiting moves to the slip road, where it costs a few drivers a minute instead of costing everyone on the motorway. When the flow from upstream rises to the capacity, the light holds the slip road shut.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·cvl.7.1</span><span class="ph understand">understand</span>Why does a ramp light let on only the room left below capacity, and what happens to the main road if it lets on more?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14cvl8">
+  <h2 class="sthead"><span class="stno">14cvl8</span>Cars on a Ring, by One Rule</h2>
+  <p data-pid="8508df">Randy draws a ring of ten cells and puts cars in some of them. Each tick, every car whose next cell is empty moves into it; a car with a car ahead waits. Nothing else happens. He writes the ring as a row, x for a car and a dot for an empty cell, the last cell next to the first.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>tick</th><th>three cars</th><th>six cars</th></tr>
+    <tr><th>0</th><td>x x x . . . . . . .</td><td>x x x x x x . . . .</td></tr>
+    <tr><th>1</th><td>x x . x . . . . . .</td><td>x x x x x . x . . .</td></tr>
+    <tr><th>2</th><td>x . x . x . . . . .</td><td>x x x x . x . x . .</td></tr>
+    <tr><th>3</th><td>. x . x . x . . . .</td><td>x x x . x . x . x .</td></tr>
+    <tr><th>4</th><td>. . x . x . x . . .</td><td>x x . x . x . x . x</td></tr>
+  </table></div>
+  <p data-pid="21027e">With three cars the queue unpacks, and from tick 2 every car moves every tick: the flow is three moves a tick on ten cells, equal to the crowding. With six cars it never unpacks fully; once settled, only four cars move each tick, one for each empty cell, and the empty cells drift backwards one cell a tick.</p>
+  <pre class="lines" data-k="ember" data-label="this page: settled flow on the ring">
+k \le \tfrac12:\ q = k @@ every car moves
+k \ge \tfrac12:\ q = 1 - k @@ every gap moves back
+\htmlClass{new}{\text{top at } k = \tfrac12} @@ footing 4’s triangle
+  </pre>
+  <p data-pid="00ff86">Ring technique: <b>one fixed rule, applied to every car at once, turns free flow into jam at a sharp crowding; below it the cars carry the flow, above it the gaps do, and the flow traces a triangle with its top at the switch.</b> Let cars on a square grid take turns, those heading east on one tick and south on the next, and the same thing happens: thin traffic flows forever, and past a crowding found only by running the rule, the grid locks into one jam.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·cvl.8.1</span><span class="ph understand">understand</span>Why does one simple rule for moving cars give a flow that rises with crowding and then falls, and what carries the flow on each side of the switch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14cvl9">
+  <h2 class="sthead"><span class="stno">14cvl9</span>Where Trips Go, and Which Road They Take</h2>
+  <p data-pid="d1f2a7">Jean plans a small town’s roads. Zone A sends out 1000 trips each morning. Zone B draws 600 trips a morning and is 2 km away; zone C draws 400 and is 4 km away. Planners share A’s trips among the zones by how strongly each pulls, and the pull falls off with distance squared.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sharing A’s trips">
+B:\ \tfrac{600}{2^2} = 150 \qquad C:\ \tfrac{400}{4^2} = 25 @@ each zone’s pull
+B:\ 1000 \times \tfrac{150}{175} \approx 857 @@ share of the pull
+\htmlClass{new}{C:\ 1000 \times \tfrac{25}{175} \approx 143} @@ the trips add to 1000
+  </pre>
+  <p data-pid="c9ea3f">Pull technique: <b>share a zone’s trips among the others in proportion to what each draws over its distance squared.</b> It is the third of four steps a planner runs: count the trips each zone makes, share them between zones by pull, split them among car, bus and foot, and put the car trips onto roads.</p>
+  <p data-pid="6fb397">The last step is 8logi31’s: split the drivers until every route in use takes the same time and none is quicker, with each road’s time rising as its flow nears footing 1’s top. And 8logi33 still holds: a new road can make every trip slower once the drivers settle, so a planner tests a new road by re-running the split, never by timing one trip on it.</p>
+<div class="eqline c6" data-tex="\text{judge a road by the settled split}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·cvl.9.1</span><span class="ph understand">understand</span>How are a zone’s trips shared among the other zones, and why must a new road be judged by the settled split of drivers rather than by one trip on it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14cvl10">
+  <h2 class="sthead"><span class="stno">14cvl10</span>Moves to Watch Out For</h2>
+  <p data-pid="5bd3f1">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{faster cars, so more cars an hour}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; flow is crowding times speed, and past the top more speed means fewer cars (14cvl1)
+\text{count a truck as one vehicle}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; turn each kind into cars by its car count before finding the crowding (14cvl2)
+\text{the queue’s back edge moves with the cars}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; its speed is the chord’s slope, which is negative when the queue is packed (14cvl3)
+M(t) = U(t - 1)\ \text{always}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the downstream total plus the cars a jam holds can be the lower ceiling (14cvl4)
+\text{shortest cycle that keeps up is best}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it keeps up but leaves long queues; the least-delay rule is longer (14cvl5)
+\text{same amber on a downhill}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; weaker braking needs a longer amber, or a dilemma zone opens (14cvl6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·cvl.10.1</span><span class="ph understand">understand</span>Which move above trusts that higher speed always means more cars passing, and which part of the curve breaks it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·cvl.11.1</span><span class="tagq">do</span>For a lane with a free speed and a jam crowding of your choosing, find the most it carries, and the two crowdings at which it carries three quarters of that.</div>
+  <div class="chq"><span class="chid">14·cvl.11.2</span><span class="tagq">make</span>Make up a crossing with three turns, give each busiest lane its arrivals, and find the shortest cycle, the least-delay cycle and the greens.</div>
+  <div class="chq"><span class="chid">14·cvl.11.3</span><span class="tagq">converse</span>On a curve of flow against crowding, a flow below the top is met at two crowdings. Decide whether two states with the same flow must have a boundary that stands still, and give a reason.</div>
+  <div class="chq"><span class="chid">14·cvl.11.4</span><span class="tagq">edge</span>Say what the amber rule gives as the approach speed falls towards nothing, and what a crossing must do for a driver who arrives already stopped.</div>
+  <div class="chq"><span class="chid">14·cvl.11.5</span><span class="tagq">open</span>On a square grid where cars heading east and south take turns, the crowding at which the grid locks is found only by running the rule. Say how you would estimate it, and how you would decide how sure you are.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14chem2.html">← 14·chem2 · how does a column sort molecules?</a><a href="r14econ3.html">14·econ3 · how do you pay for something everyone shares? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3cb264">Crowding is traffic <b>density</b>, flow is <b>flow</b> or <b>volume</b>, and the curve of flow against density is the <b>fundamental diagram of traffic flow</b>; speed falling in a line is the <b>Greenshields model</b>, the top is the road’s <b>capacity</b>, and the jam crowding the <b>jam density</b>. The falling-edge curve of footing 4 is the <b>triangular fundamental diagram</b>. A car count is a <b>passenger car equivalent</b> (PCE), and the grades are <b>level of service</b> A to F in the <b>Highway Capacity Manual</b>. The back edge of a queue is a <b>shock wave</b> in the <b>kinematic wave</b> or <b>LWR model</b>. The middle counter is <b>Newell’s method</b> for the <b>three-detector problem</b>, using <b>cumulative counts</b>. The green share is the <b>flow ratio</b>, the pour-out rate the <b>saturation flow</b>, the least-delay rule <b>Webster’s optimum cycle length</b>. The amber is the <b>yellow change interval</b>, the trap the <b>dilemma zone</b> or <b>yellow trap</b>, and the ramp light a <b>ramp meter</b>. The ring rule is <b>Rule 184</b>, an elementary <b>cellular automaton</b>, and the grid is the <b>Biham-Middleton-Levine traffic model</b>. The pull rule is the <b>gravity model</b> of <b>trip distribution</b>, one step of the <b>four-step model</b> (trip generation, trip distribution, mode choice, route assignment). The settled split is <b>Wardrop’s first principle</b>, and the slower new road is <b>Braess’s paradox</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="602e7b">Bruce Greenshields measured speed against density from aerial photographs in 1935. Michael Lighthill and Gerald Whitham, and separately Paul Richards, set out the kinematic wave model of traffic in 1955 and 1956. Gordon Newell gave the three-detector method in 1993. F. V. Webster published his cycle rule in 1958 at the Road Research Laboratory in Britain. Denos Gazis, Robert Herman and Alexei Maradudin described the dilemma zone in 1960. Ramp meters were first used in Chicago in 1963. The Highway Capacity Manual was first issued in 1950, and level of service came with its 1965 edition. Stephen Wolfram numbered Rule 184 in his scheme of 1983; Ofer Biham, Alan Middleton and Dov Levine published the grid model in 1992. John Glen Wardrop stated his principle in 1952 and Dietrich Braess his paradox in 1968.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15·bio · How Much Does Selection Shift a Trait?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r15phys2.html">← 15·phys2 when does a chain reaction run away?</a><a href="r15bio2.html">next: 15·bio2 how much work does one heartbeat do? →</a></p>
+  <div class="tags"><span class="tag bio">15·bio · biology</span></div>
+  <h1>How Much Does Selection Shift a Trait?</h1>
+  <p data-pid="c109e9">How much does selection shift a trait? In a dry year on a small island, the soft seeds run out first, and the seed-eating birds with deeper beaks, which can crack the hard seeds that are left, live and breed while others do not. Their chicks hatch with deeper beaks than the year before, but not as much deeper as their parents were. This page reads the kind of selection from a histogram before and after, measures the shift in the parents as a shared spread of fitness and trait built from 13stat’s sums, and finds the share of that shift that comes back in the offspring as the slope of 13stat’s best line. It then keeps the top of a bell-shaped trait with 15stat’s table, splits a gene’s spread into the part that is passed on and the part that is not, reads the passed-on share from twins, and plots strains that are best in different places.</p>
+  <p class="gesture" data-pid="0868e8">Weigh each individual by its offspring. The trait’s mean among the weighted parents, less its plain mean, is the shift selection made. Then draw the best line of offspring on their parents: its slope is the share of the shift that comes back. Everything else on the page is one of these two steps, read another way.</p>
+</header>
+
+<section class="class step" data-step="15bio1">
+  <h2 class="sthead"><span class="stno">15bio1</span>Three Ways a Histogram Can Change</h2>
+  <p data-pid="3fdcd7">Biologists on an island measured the beak depth of a seed-eating bird every year. Draw the beak depths of a hundred birds as 9stat’s bins, then draw the birds still breeding after a season of three kinds: a dry year that leaves only hard seeds, a year when middling beaks do best, and a year when soft and hard seeds are both plentiful but middling seeds are scarce.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>beak depth, mm</th><th>before</th><th>dry year</th><th>middle wins</th><th>ends win</th></tr>
+    <tr><th>8</th><td>10</td><td>2</td><td>2</td><td>6</td></tr>
+    <tr><th>9</th><td>20</td><td>6</td><td>8</td><td>6</td></tr>
+    <tr><th>10</th><td>40</td><td>16</td><td>24</td><td>4</td></tr>
+    <tr><th>11</th><td>20</td><td>12</td><td>8</td><td>6</td></tr>
+    <tr><th>12</th><td>10</td><td>8</td><td>2</td><td>6</td></tr>
+    <tr><th>mean</th><td>10</td><td>10.41</td><td>10</td><td>10</td></tr>
+    <tr><th>spread squared</th><td>1.2</td><td>1.14</td><td>0.73</td><td>2.14</td></tr>
+  </table></div>
+  <p data-pid="1931ba">From here on, <i>pushing selection</i> moves a trait’s mean, <i>centring selection</i> keeps the mean and shrinks the spread, and <i>splitting selection</i> keeps the mean and widens the spread. The spread squared is 8stat’s variance, worked on the bins as a weighted list (5stat6).</p>
+  <p data-pid="f06f82">Mode technique: <b>to tell what selection did, compare the trait’s mean and spread squared before and after: a moved mean is pushing selection, a kept mean with a smaller spread is centring selection, and a kept mean with a larger spread is splitting selection.</b> A histogram can show two at once: a moved mean and a smaller spread is a push and a centring together.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio.1.1</span><span class="ph understand">understand</span>How do the mean and the spread squared of a trait, before and after, tell the three kinds of selection apart?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15bio2">
+  <h2 class="sthead"><span class="stno">15bio2</span>The Shift Is a Shared Spread of Fitness and Trait</h2>
+  <p data-pid="815d45">Take four birds from the dry year, with beaks of 8, 10, 10 and 12 mm, which raise 1, 2, 2 and 3 chicks. Weigh each bird’s beak by its chicks: the eight chicks’ parents have a mean beak of 84 over 8, which is 10.5 mm, against 10 mm for the four birds. Selection shifted the mean by half a millimetre.</p>
+  <p data-pid="dfd594">From here on, an individual’s <i>fitness</i> is its number of offspring, and its <i>relative fitness</i> is its fitness over the mean fitness. The <i>shared spread</i> of two lists is 13stat’s S<sub>xy</sub> over n: the mean of the products of their misses from their means. It is above 0 when the two lists sit above their means together, as 8stat’s correlation is.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the four birds’ shift">
+\tfrac{w}{\bar w}:\ 0.5,\ 1,\ 1,\ 1.5 @@ chicks over the mean of 2
+\text{misses: } {-0.5}, 0, 0, 0.5 \text{ and } {-2}, 0, 0, 2 @@ fitness, beak
+\text{sh} = \tfrac{1 + 0 + 0 + 1}{4} = 0.5 @@ the shared spread
+\tfrac1n\textstyle\sum \tfrac{w_i}{\bar w} z_i - \bar z @@ weighted mean less plain mean
+= \tfrac1n\textstyle\sum \big(\tfrac{w_i}{\bar w} - 1\big)(z_i - \bar z) @@ misses of w/w̄ add to 0
+\htmlClass{new}{\text{shift} = \text{sh}\big(\tfrac{w}{\bar w}, z\big)} @@ always, not only here
+  </pre>
+  <p data-pid="1715d1">Chicks need not match their parents. If richer food makes every chick’s beak 0.1 mm deeper than its parent’s, the chicks’ mean moves by the shift plus that 0.1. Shift technique: <b>the change in a trait’s mean from parents to offspring is the shared spread of relative fitness and the trait, plus the fitness-weighted mean of how far each offspring departs from its parent.</b> Rung 30 gives the shared spread its usual name.</p>
+<div class="eqline c6" data-tex="\Delta\bar z = \text{sh}\big(\tfrac{w}{\bar w}, z\big) + \text{mean}_w(\Delta z)"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio.2.1</span><span class="ph understand">understand</span>What does the shift technique say the change in a trait’s mean is made of, and why is selection’s part a shared spread?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15bio3">
+  <h2 class="sthead"><span class="stno">15bio3</span>The Slope of Fitness on the Trait</h2>
+  <p data-pid="95a2c1">For the four birds, draw 13stat’s best line of relative fitness on beak depth. Its slope is the shared spread over the spread squared of the beaks (13stat2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the uphill slope">
+\sigma_z^2 = \tfrac{4 + 0 + 0 + 4}{4} = 2 @@ the beaks’ spread squared
+\beta = \tfrac{0.5}{2} = 0.25 \text{ per mm} @@ shared spread over spread squared
+\beta\,\sigma_z = 0.25 \times 1.41 \approx 0.35 @@ per spread of beak
+\htmlClass{new}{\text{squared misses: } 4, 0, 0, 4 \to \text{slope } 0} @@ no bend in these four
+  </pre>
+  <p data-pid="895658">From here on, the <i>uphill slope</i> is the slope of the best line of relative fitness on a trait. Read per spread of the trait, it compares selection on traits measured in different units. A best line of relative fitness on the squared miss from the mean reads the bend: a downward slope is centring selection and an upward slope splitting selection, as footing 1 read from the histogram.</p>
+  <p data-pid="9800bf">Gradient technique: <b>the uphill slope, the shift over the spread squared, measures selection per unit of the trait, and the slope on the squared miss measures the bend.</b> Deep-beaked birds are often big birds, so the slope on beak depth alone mixes in selection on size. A fit on both traits at once holds the neighbour fixed and reads each trait’s own slope; rung 31 carries fits on several inputs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio.3.1</span><span class="ph understand">understand</span>What does the slope of relative fitness on a trait measure, what does the slope on the squared miss add, and why can a slope on one trait alone mislead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15bio4">
+  <h2 class="sthead"><span class="stno">15bio4</span>Mean Fitness Climbs by Its Own Spread</h2>
+  <p data-pid="e6494c">A flask of bacteria holds two forms of one gene, A and a, half the cells each. Each cell copies its gene exactly to its offspring. In one generation each A cell leaves 2.2 cells and each a cell leaves 2.0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one generation of the flask">
+\bar w = 0.5 \times 2.2 + 0.5 \times 2.0 = 2.1 @@ mean fitness
+\sigma_w^2 = 0.5 \times 0.1^2 + 0.5 \times 0.1^2 = 0.01 @@ misses of 0.1 each way
+\text{share of A next: } \tfrac{1.1}{2.1} \approx 0.524 @@ A cells grew faster
+\bar w_{\text{next}} \approx 2.2 \times 0.524 + 2.0 \times 0.476 \approx 2.1048 @@ 
+\htmlClass{new}{\text{rise} \approx 0.0048 = \tfrac{0.01}{2.1}} @@ spread squared over the mean
+  </pre>
+  <p data-pid="3da489">That is footing 2 with the trait taken to be fitness itself. The shared spread of w/w̄ and w is the spread squared of w over w̄, and cells that copy their gene exactly add no departure from their parents.</p>
+  <p data-pid="0615a3">Fitness-climb technique: <b>when each type breeds true, mean fitness rises in each generation by the spread squared of fitness over the mean fitness; a spread squared is never negative, so selection alone never lowers mean fitness, and it climbs fastest when fitness varies most.</b> In plants and animals with two parents, only the passed-on part of the spread counts (footing 7), and a change in the setting can still lower mean fitness.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio.4.1</span><span class="ph understand">understand</span>What does the fitness-climb technique say about the rise in mean fitness, and why can selection alone never lower it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15bio5">
+  <h2 class="sthead"><span class="stno">15bio5</span>Offspring on the Mean of Their Parents</h2>
+  <p data-pid="503d96">Terry breeds wheat for height. He measures five pairs of parent plants and the mean of each pair’s offspring. From here on, a pair’s <i>mid-parent</i> is the mean of its two parents.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s five families, in cm">
+\text{mid-parent: } 80, 90, 100, 110, 120 @@ mean 100
+\text{offspring: } 92, 96, 100, 104, 108 @@ mean 100
+S_{xx} = 1000,\ \ S_{xy} = 400 @@ 13stat2’s sums
+\htmlClass{new}{h^2 = \tfrac{400}{1000} = 0.4} @@ the slope of the best line
+  </pre>
+  <p data-pid="3d338e">Only 0.4 of a pair’s distance from the mean comes back in its offspring. Part of a tall parent’s height was a good patch of soil, which is not passed on: 13stat8’s lucky start drifting back. From here on, the <i>passed-on share</i> is the slope of the best line of offspring on mid-parent.</p>
+  <p data-pid="40fbe8">Response technique: <b>the response to selection is the passed-on share times the shift in the parents, where the passed-on share is the slope of the best line of offspring on mid-parent.</b> If Terry breeds only from plants averaging 10 cm above the field’s mean, the next crop stands 0.4 × 10 = 4 cm taller. Why the slope is the passed-on share of the spread is a split of the spread that rung 30 completes; footing 7 shows it for one gene.</p>
+<div class="eqline c6" data-tex="R = h^2 S"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio.5.1</span><span class="ph understand">understand</span>How is the passed-on share read from parents and offspring, and how does it turn the shift in the parents into the response in the offspring?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15bio6">
+  <h2 class="sthead"><span class="stno">15bio6</span>Keeping the Top Share</h2>
+  <p data-pid="095c0f">Mike keeps young bulls as sires only if they are in the heaviest tenth of their year at weaning. Weaning weight in his herd is bell-shaped, with a spread of 25 kg, and its passed-on share is 0.3. The mean of the kept bulls, counted in spreads above the herd’s mean, is read from a table made from 15stat7’s bell.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>share kept</th><th>half</th><th>a fifth</th><th>a tenth</th><th>a twentieth</th><th>a hundredth</th></tr>
+    <tr><th>mean of the kept, in spreads</th><td>0.80</td><td>1.40</td><td>1.76</td><td>2.06</td><td>2.67</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s bulls">
+S = 1.76 \times 25 = 44 \text{ kg} @@ the kept bulls’ shift
+\text{cows not chosen: } \tfrac{44 + 0}{2} = 22 \text{ kg} @@ the mid-parent’s shift
+\htmlClass{new}{R = 0.3 \times 22 = 6.6 \text{ kg}} @@ heavier calves, next year
+  </pre>
+  <p data-pid="217d3f">Top-share technique: <b>keeping the top share of a bell-shaped trait shifts the kept parents by a number of spreads read from the bell’s table, and the response is that number times the spread times the passed-on share, halved when only one parent is chosen.</b> Keeping a smaller share shifts the parents further but leaves fewer of them.</p>
+  <p data-pid="5b32b0">A bull’s own weight passes on only 0.3 of its distance from the mean. The mean weight of many of his calves shows his passed-on merit far more surely (5bio310), so a breeder who keeps the top bulls by their calves’ mean, at the cost of waiting for the calves, gains more for the same share kept.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio.6.1</span><span class="ph understand">understand</span>How does keeping the top share of a bell-shaped trait set the shift in the parents, and why does choosing only one parent halve the response?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15bio7">
+  <h2 class="sthead"><span class="stno">15bio7</span>Which Part of the Spread Is Passed On</h2>
+  <p data-pid="b7b60a">One gene in a plant has forms A and a, half the copies each. Plants with two copies of A stand 10 cm above a middle height, plants with one stand 5 cm above it, and plants with none stand 10 cm below it: one copy of A gives more than half the effect of two. Draw 13stat’s best line of height on the number of copies of A.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one gene, half the copies A">
+\text{copies } 2, 1, 0 \text{ with shares } \tfrac14, \tfrac12, \tfrac14 @@ two copies, each A by half
+\text{heights } 10, 5, {-10}:\ \text{mean } 2.5,\ \sigma^2 = 56.25 @@ 8stat on the weighted list
+\text{slope } \alpha = 10,\ \ \sigma^2_{\text{copies}} = 0.5 @@ the best line (13stat2)
+\text{line: } 10^2 \times 0.5 = 50 @@ the part the line explains
+\htmlClass{new}{\text{misses: } 56.25 - 50 = 6.25} @@ the rest (13stat4)
+  </pre>
+  <p data-pid="bbe668">From here on, the line’s slope is the <i>effect of a copy</i>, the part of the spread the line explains is the <i>passing-on part</i>, and the misses’ part is the <i>pairing part</i>. With p the share of A copies and q of a, the two-copy and no-copy heights a above and below the middle, and the one-copy height d above it, 13stat2’s sums give the effect of a copy as a + d(q − p), the passing-on part 2pqα², and the pairing part (2pqd)². With A copies at 0.8 the slope is 7, and the parts are 15.68 and 2.56, adding to the spread squared, 18.24.</p>
+  <p data-pid="f9498a">Gene-spread technique: <b>fit the best line of a gene’s values on the number of copies of one form; its slope is the effect of a copy, the part the line explains, 2pqα², is passed on in proportion from parent to offspring, and the misses’ part, (2pqd)², comes from how the two copies combine and is not.</b> A parent hands on one copy, not its pair, so only the line’s part returns. The passed-on share of a trait is the passing-on parts of all its genes over the trait’s whole spread squared, settings included.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio.7.1</span><span class="ph understand">understand</span>How does the best line of a gene’s values on its number of copies split the spread, and why is only the line’s part passed on from parent to offspring?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15bio8">
+  <h2 class="sthead"><span class="stno">15bio8</span>Twins Read the Passed-On Share</h2>
+  <p data-pid="752637">Identical twins carry the same genes. Fraternal twins share half on average, as any two siblings do (5bio42). Suppose a register of adult twins finds that height has a correlation (8stat4) of 0.86 within identical pairs and 0.47 within fraternal pairs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two kinds of pair">
+r_{\text{id}} = h^2 + c^2 @@ all genes and a shared home
+r_{\text{fr}} = \tfrac12 h^2 + c^2 @@ half the genes, the same home
+r_{\text{id}} - r_{\text{fr}} = \tfrac12 h^2 @@ the home cancels
+\htmlClass{new}{h^2 = 2(0.86 - 0.47) = 0.78} @@ the passed-on share
+c^2 = 0.86 - 0.78 = 0.08 @@ the shared home’s share
+  </pre>
+  <p data-pid="777a7a">Twin technique: <b>if identical and fraternal twins share their settings alike, the passed-on share is about twice the gap between the correlation within identical pairs and within fraternal pairs.</b> The rest of the spread, 0.14 here, is each twin’s own setting and the error of measuring. The rule rests on two conditions: identical twins must not share their settings more than fraternal twins do, and the pairing part of footing 7 must be small, since it makes fraternal twins resemble each other less than half as much.</p>
+  <p data-pid="dd0fd6">For a trait that is present or absent, twin studies count the share of pairs in which both twins have it among pairs in which at least one does. A higher share in identical pairs points to genes; turning it into a passed-on share needs a hidden bell-shaped scale under the yes or no, which rung 30’s bell carries.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio.8.1</span><span class="ph understand">understand</span>How do correlations within identical and fraternal twin pairs give the passed-on share, and what must be true of their settings for the rule to hold?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15bio9">
+  <h2 class="sthead"><span class="stno">15bio9</span>Lines That Cross</h2>
+  <p data-pid="706262">A plant can be cut into pieces that root and grow, each with exactly the same genes. Cuttings of three wild plants are grown in three gardens: near the sea, in the foothills and high in the mountains. Their heights in cm:</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>plant</th><th>sea</th><th>foothills</th><th>mountains</th></tr>
+    <tr><th>first</th><td>60</td><td>40</td><td>10</td></tr>
+    <tr><th>second</th><td>40</td><td>45</td><td>25</td></tr>
+    <tr><th>third</th><td>20</td><td>30</td><td>35</td></tr>
+  </table></div>
+  <p data-pid="da8d91">Down a column the genes differ and the garden is the same; along a row the genes are the same and the garden differs. Draw each plant as a line across the three gardens. The first is tallest by the sea and shortest in the mountains; the third the other way round. The lines cross.</p>
+  <p data-pid="99f007">From here on, a strain’s <i>setting line</i> is its trait drawn across settings. Setting-line technique: <b>draw each strain’s trait across settings, one line per strain; parallel lines mean the strains differ by the same amount everywhere, and crossing lines mean no strain is best in every setting, so a ranking, or a passed-on share, found in one setting need not hold in another.</b> A breeder choosing seed for many farms tests it on many farms.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio.9.1</span><span class="ph understand">understand</span>What does it mean when the setting lines of different strains cross, and why does it limit what a passed-on share measured in one setting can say?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15bio10">
+  <h2 class="sthead"><span class="stno">15bio10</span>Moves to Watch Out For</h2>
+  <p data-pid="382987">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the mean did not move: no selection}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; centring and splitting selection keep the mean and change the spread (15bio1)
+\text{the slope on one trait is all its own}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; traits that go with it are mixed in until they are held fixed (15bio3)
+R = S\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the passed-on share of the parents’ shift comes back: R = h²S (15bio5)
+\text{only bulls chosen: } S = 44\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the mid-parent’s shift averages both parents, so it is halved (15bio6)
+h^2 = r_{\text{id}} - r_{\text{fr}}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the gap is half the passed-on share; double it (15bio8)
+\text{best here, so best everywhere}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; setting lines can cross (15bio9)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio.10.1</span><span class="ph understand">understand</span>Which move above expects the offspring to shift as far as their chosen parents, and what share of the shift actually comes back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">15·bio.11.1</span><span class="tagq">do</span>From a trait’s histogram before and after a season, work out both means and both spreads squared, and name the kind of selection.</div>
+  <div class="chq"><span class="chid">15·bio.11.2</span><span class="tagq">make</span>Make up a small population, with each individual’s trait and offspring count, in which the mean moves up and the slope on the squared miss shows centring selection as well.</div>
+  <div class="chq"><span class="chid">15·bio.11.3</span><span class="tagq">converse</span>When fitness does not depend on a trait, the shift is zero. Decide whether a shift of zero means that fitness does not depend on the trait, and give an example or a reason.</div>
+  <div class="chq"><span class="chid">15·bio.11.4</span><span class="tagq">edge</span>Say what the twin rule gives when fraternal pairs resemble each other less than half as much as identical pairs do, and which part of the spread could cause it.</div>
+  <div class="chq"><span class="chid">15·bio.11.5</span><span class="tagq">open</span>For many traits shaped by thousands of genes, the passed-on share read from twins is larger than the share accounted for by all the genes so far located. Say what could explain the gap and what measurement might tell the explanations apart.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r15phys2.html">← 15·phys2 · when does a chain reaction run away?</a><a href="r15bio2.html">15·bio2 · how much work does one heartbeat do? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d70822">Pushing, centring and splitting selection are <b>directional</b>, <b>stabilising</b> and <b>disruptive selection</b>; a trait whose one-copy value leans up in some genes and down in others, common under stabilising selection, shows <b>ambidirectional dominance</b>. The shift in the parents is the <b>selection differential</b> S, the shared spread is the <b>covariance</b>, and footing 2’s sum is the <b>Price equation</b>. The uphill slope is the <b>selection gradient</b> β, the slope on the squared miss the <b>quadratic selection gradient</b> γ, and relative fitness is also called <b>differential fitness</b>. Footing 4’s rise is <b>Fisher’s fundamental</b> result <b>of natural selection</b> (its usual name ends in the word this ladder keeps for proved results). R = h²S is the <b>breeder’s equation</b>, h² the <b>narrow-sense heritability</b>, and the mid-parent keeps its name. Keeping the top share is <b>truncation selection</b>, the number from the table the <b>selection intensity</b> i, and rating sires by their offspring <b>progeny testing</b>. The effect of a copy is the <b>average effect</b> α, the passing-on part the <b>additive genetic variance</b>, the pairing part the <b>dominance variance</b>; twin models with additive, dominance and own-setting parts are <b>ADE models</b>, and traits of many genes are <b>complex traits</b>. The twin rule is <b>Falconer’s formula</b>, the both-have-it share <b>concordance</b>, a setting line a <b>norm of reaction</b>, and crossing lines a <b>gene-environment interaction</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="5497df">Francis Galton proposed comparing twins in 1875 and drew the line of offspring on mid-parent in 1886. Richard Woltereck named the norm of reaction in 1909. Ronald Fisher split the spread by gene action in 1918 and stated the rise of mean fitness in 1930. Jay Lush wrote the breeder’s equation and set out heritability in 1937. Jens Clausen, David Keck and William Hiesey grew cuttings of yarrow in gardens from the coast to the mountains of California in the 1940s. Douglas Falconer gave the twin formula in his textbook of 1960. George Price published his equation in 1970. Peter Boag and Peter Grant measured the beaks of finches on Daphne Major before and after the drought of 1977, publishing in 1981, and Russell Lande and Stevan Arnold set out selection gradients in 1983.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

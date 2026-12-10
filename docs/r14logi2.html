@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·logi2 · What Batch Size Costs Least?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14elec2.html">← 14·elec2 which power station should run next?</a><a href="r14logi3.html">next: 14·logi3 what speed moves the most? →</a></p>
+  <div class="tags"><span class="tag logi">14·logi2 · logistics</span></div>
+  <h1>What Batch Size Costs Least?</h1>
+  <p data-pid="a6ad7e">What batch size costs least? 14logi1 balanced the cost of each order against the cost of holding stock, for goods that arrive all at once. Real batches are not always like that. A machine makes a batch over days while the goods are already going out; some customers will wait for their goods; a changeover can be made quicker; one machine makes several products, and one lorry can fetch several orders. Each time there is a cost that falls as the batch grows and one that rises, and 14h2’s equal-parts finds the least. This page writes each cost, sets its slope to zero, and reads what the answer says.</p>
+  <p class="gesture" data-pid="0da5c3">Write the cost a day as a part that falls with the batch and a part that rises with it. When the rising part has a factor the plain order did not have, the answer is 14logi1’s with that factor inside the root. When there are two choices, take the best of one for each value of the other, then the best of what is left. When the batch is capped, the best may sit at the cap.</p>
+</header>
+
+<section class="class step" data-step="14logi21">
+  <h2 class="sthead"><span class="stno">14logi21</span>Stock That Builds Gradually</h2>
+  <p data-pid="784a0d">Evita’s workshop has one press that makes 200 brackets a day, and her customers take 40 a day. Each run of the press costs $90 to set up, and a bracket costs $0.025 a day to hold. During a run, brackets are made at 200 a day and leave at 40, so the stock rises at 160 a day, not in one jump.</p>
+  <p data-pid="04e751">A run of Q brackets lasts Q/200 days, so the stock peaks at 160 × Q/200, four fifths of Q. Then it falls to nothing, and on average half the peak sits on the shelf. From here on, the <i>build factor</i> is one less the demand over the rate the machine makes: the share of each batch that is ever on the shelf at once.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the press, Q brackets a run">
+\text{peak} = Q\,(1 - \tfrac{d}{p}) = 0.8\,Q @@ build factor 0.8
+T(Q) = \tfrac{Kd}{Q} + \tfrac{h}{2}(1 - \tfrac{d}{p})\,Q @@ set-ups and holding a day
+Q_b = \sqrt{\tfrac{2Kd}{h\,(1 - d/p)}} @@ equal-parts (14h2)
+= \sqrt{\tfrac{2 \cdot 90 \cdot 40}{0.025 \cdot 0.8}} = 600 @@ a run every 15 days
+\htmlClass{new}{T(600) = 6 + 6 = \$12 \text{ a day}} @@ the two parts equal
+  </pre>
+  <p data-pid="6c2aa8">Delivered all at once, 14logi1’s formula would give about 537. The press’s batch is bigger, because only four fifths of it is ever held: holding is cheaper per bracket made, so the balance moves toward bigger runs.</p>
+  <p data-pid="29cdd6">Build technique: <b>when a batch is made at a rate above the demand, the stock peaks at the batch times the build factor, and the best batch is the plain best order divided by the square root of the build factor.</b> As the machine’s rate falls toward the demand, the build factor falls toward nothing and the best batch grows without end: a machine that only just keeps up should simply never stop.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·logi2.1.1</span><span class="ph understand">understand</span>Why is the best batch bigger when goods are made gradually than when they arrive all at once, and what happens as the making rate falls toward the demand?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14logi22">
+  <h2 class="sthead"><span class="stno">14logi22</span>Shorter Changeovers, Smaller Batches</h2>
+  <p data-pid="7ba7ac">Footing 1’s $90 is mostly time: the press stands idle for 90 minutes while Evita swaps the dies, at about $1 a minute. Watching a changeover, she finds that half the work, fetching the next die and warming it, could be done while the press is still running the last batch.</p>
+  <p data-pid="d3615b">From here on, <i>outside work</i> is the part of a changeover that can be done while the machine runs, and <i>inside work</i> the part that needs it stopped. Only inside work stops the machine and costs the set-up. The best batch goes as the square root of the set-up cost, and so do the stock and the cost a day.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cutting the changeover">
+K = 90:\ \ Q_b = 600 @@ footing 1
+K = 45:\ \ Q_b = 600/\sqrt2 \approx 424 @@ half the time inside
+K = 22.5:\ \ Q_b = 300 @@ a quarter of the time
+\htmlClass{new}{\text{cost a day: } \$12 \to \$6} @@ halves with the batch
+  </pre>
+  <p data-pid="52d881">Changeover technique: <b>the best batch, the stock it leaves and the least cost a day all go as the square root of the set-up cost; to halve the batch, cut the set-up to a quarter, first by moving work outside so the machine is stopped only for what truly needs it.</b> Smaller batches mean each product comes round more often, so customers wait less and less stock goes stale.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·logi2.2.1</span><span class="ph understand">understand</span>How does cutting the cost of a changeover change the best batch, the stock and the cost a day, and how is a changeover cut without new machines?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14logi23">
+  <h2 class="sthead"><span class="stno">14logi23</span>Letting Some Orders Wait</h2>
+  <p data-pid="bedc3b">Mike’s bicycle shop sells 2 bikes a day. Each order from the maker costs $200, and a bike costs $0.50 a day to hold. Some customers will wait a few days for a bike if he gives them a small discount, which costs him about $1.50 for each bike for each day it is waited for.</p>
+  <p data-pid="76d1f1">Let him order Q bikes when B customers are already waiting. The order fills them at once and leaves Q − B on the shelf. From here on, the <i>wait rate</i> is the cost of one customer waiting one day. Each cycle lasts Q/d days: stock is held for the share (Q − B)/Q of it, at half of Q − B on average, and customers wait for the share B/Q, half of B on average.</p>
+  <pre class="lines" data-k="ember" data-label="this page: holding, waiting and ordering">
+T = \tfrac{Kd}{Q} + \tfrac{h(Q - B)^2}{2Q} + \tfrac{wB^2}{2Q} @@ the cost a day
+\text{fix } Q:\ \ B = \tfrac{h}{h + w}\,Q @@ slope in B is 0 (14a1)
+T = \tfrac{Kd}{Q} + \tfrac{Q}{2}\cdot\tfrac{hw}{h + w} @@ put that B in
+Q_b = \sqrt{\tfrac{2Kd}{h}\cdot\tfrac{h + w}{w}} @@ equal-parts (14h2)
+= 40\sqrt{\tfrac{2}{1.5}} \approx 46,\ \ B \approx 12 @@ plain order 40
+\htmlClass{new}{\sqrt{300} \approx \$17.30 \text{ a day}} @@ against $20 with no waiting
+  </pre>
+  <p data-pid="7a9c4b">From here on, the <i>blended rate</i> is the holding rate times the wait rate, over their sum. It is less than the holding rate, so the order grows and the cost falls. As waiting grows dear the blended rate rises toward the holding rate, the largest wait shrinks toward nothing, and 14logi1 comes back.</p>
+  <p data-pid="5357b9">Waiting technique: <b>with a cost for holding and a cost for waiting, first take the best largest wait for each order size, the holding rate over the sum of the two rates, times the order; then the best order is 14logi1’s with the holding rate replaced by the blended rate.</b> It is two minimums taken one after the other; the same answer with both choices taken at once needs the slopes of rung 30 (30eng).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·logi2.3.1</span><span class="ph understand">understand</span>How is the best largest wait found for a given order size, and how does allowing waiting change the best order and its cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14logi24">
+  <h2 class="sthead"><span class="stno">14logi24</span>One Machine, Several Products</h2>
+  <p data-pid="785b8d">Sarah’s juice line makes three juices, A, B and C, one at a time on one bottling machine. Each change of juice costs a set-up, and each juice builds up as in footing 1. She runs every juice once in each cycle, so all three share one cycle length.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>juice</th><th>sold a day</th><th>made a day</th><th>hold a day</th><th>set-up</th><th>holding per cycle day</th></tr>
+    <tr><th>A</th><td>50</td><td>200</td><td>$0.04</td><td>$100</td><td>0.75</td></tr>
+    <tr><th>B</th><td>30</td><td>150</td><td>$0.05</td><td>$60</td><td>0.60</td></tr>
+    <tr><th>C</th><td>25</td><td>125</td><td>$0.065</td><td>$40</td><td>0.65</td></tr>
+  </table></div>
+  <p data-pid="d9d950">In a cycle of t days each juice is made once, in a batch of what it sells in t days. The set-ups cost their sum once a cycle, and each juice’s holding is footing 1’s, which grows in step with t. From here on, a juice’s <i>holding per cycle day</i> is half its holding rate times its sales times its build factor.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one cycle for three juices">
+T(t) = \tfrac{100 + 60 + 40}{t} + (0.75 + 0.6 + 0.65)\,t @@ set-ups, then holding
+t_b = \sqrt{200/2} = 10 \text{ days} @@ equal-parts (14h2)
+\text{making: } 2.5 + 2 + 2 = 6.5 \text{ days} @@ each juice’s run
+\htmlClass{new}{T(10) = 20 + 20 = \$40 \text{ a day}} @@ room for the set-ups
+  </pre>
+  <p data-pid="8e4b5c">Common-cycle technique: <b>when several products share one machine and each is made once a cycle, the best cycle is the square root of the sum of the set-up costs over the sum of the holding per cycle day; it must still leave time for every run and every set-up, else the cycle is lengthened until it does.</b> Each run’s length is its sales in a cycle over the rate it is made, and the machine is busy for the sum of sales over rates of each cycle: here 0.65 of it, leaving 3.5 days for set-ups.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·logi2.4.1</span><span class="ph understand">understand</span>How is one cycle chosen for several products sharing one machine, and what must be checked before the cycle is used?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14logi25">
+  <h2 class="sthead"><span class="stno">14logi25</span>Several Items on One Order</h2>
+  <p data-pid="73014f">Terry’s café buys coffee, tea and cocoa from one wholesaler. Each delivery costs $40, and each kind of item on it adds $10 for picking. Coffee sells fast, cocoa slowly. Ordering everything every time wastes $10 on cocoa that barely moves; ordering it apart wastes a delivery.</p>
+  <p data-pid="773323">From here on, a slow item’s <i>skip</i> is the number of cycles between its orders: a skip of 2 means every second delivery. With a skip, the item’s pick charge comes half as often and its stock is held twice as long. Footing 4’s cost has the shape S/t + Mt, whose least is 2√(SM) (14h2), so the skips are compared by the product SM alone.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>plan</th><th>S, fixed per cycle</th><th>M, holding per cycle day</th><th>S × M</th></tr>
+    <tr><th>all every cycle</th><td>$70</td><td>1.2 + 0.25 + 0.05 = 1.5</td><td>105</td></tr>
+    <tr><th>cocoa every 2nd</th><td>$65</td><td>1.2 + 0.25 + 0.1 = 1.55</td><td>100.75</td></tr>
+    <tr><th>cocoa every 3rd</th><td>$63.33</td><td>1.2 + 0.25 + 0.15 = 1.6</td><td>101.3</td></tr>
+    <tr><th>tea and cocoa every 2nd</th><td>$60</td><td>1.2 + 0.5 + 0.1 = 1.8</td><td>108</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: the café’s plan">
+2\sqrt{100.75} \approx \$20.07 \text{ a day} @@ the least of the four
+\htmlClass{new}{t_b = \sqrt{65/1.55} \approx 6.5 \text{ days}} @@ cocoa every 13 days
+  </pre>
+  <p data-pid="814016">Skip technique: <b>when several items share one order, choose a common cycle and a whole-number skip for each slow item; an item’s pick charge counts once per skip and its holding grows with the skip, and the plan with the least product of fixed cost per cycle and holding per cycle day is cheapest, its cycle then given by equal-parts.</b> Fast items come every cycle; only items that sell little and cost little to hold earn a skip.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·logi2.5.1</span><span class="ph understand">understand</span>How does letting a slow item come only every few cycles change the costs of a shared order, and how are skips compared without working out every cycle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14logi26">
+  <h2 class="sthead"><span class="stno">14logi26</span>One Lorry Round Several Suppliers</h2>
+  <p data-pid="86de27">Randy’s factory needs 50 parts a day from each of four nearby suppliers. A lorry carries 1,000 parts and a trip costs $400; holding a part costs $0.10 a day. He can wait for each supplier to fill a lorry, or send one lorry round all four, at $50 more for each stop.</p>
+  <p data-pid="f5c19d">From here on, a <i>round</i> is one lorry calling at several suppliers in a loop. A full lorry from one supplier comes every 20 days. A round every t days collects 200t parts, which must fit in the lorry, so t is at most 5.</p>
+  <pre class="lines" data-k="ember" data-label="this page: full lorries, or rounds">
+\text{full: } 4\big(\tfrac{400}{20} + 0.1 \cdot \tfrac{1000}{2}\big) = \$280 @@ per day
+\text{round: } \tfrac{600}{t} + 0.1 \cdot \tfrac{200t}{2} = \tfrac{600}{t} + 10t @@ 0 < t ≤ 5
+t = \sqrt{60} \approx 7.7 \gt 5 @@ equal-parts falls outside
+\htmlClass{new}{t = 5:\ \ 120 + 50 = \$170} @@ the cap (14a4)
+  </pre>
+  <p data-pid="8339e3">The round’s cost falls all the way to the cap, so its least is at the end of the interval, where the lorry leaves full. It beats direct lorries because each part waits a quarter as long.</p>
+  <p data-pid="d66a93">Round technique: <b>write a round’s cost a day as its trip cost over the cycle plus the holding of all its parts; take equal-parts’ cycle, or the cycle that fills the lorry if that is shorter, and compare with direct full lorries, which save stops but hold far more stock.</b> Dear parts favour rounds; cheap bulky ones favour full lorries.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·logi2.6.1</span><span class="ph understand">understand</span>How is a round past several suppliers compared with full lorries from each, and what happens when equal-parts gives a cycle longer than a full lorry allows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14logi27">
+  <h2 class="sthead"><span class="stno">14logi27</span>Moves to Watch Out For</h2>
+  <p data-pid="e608a0">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+Q_b = \sqrt{2Kd/h} \text{ for a gradual run}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the build factor’s share is ever held, so divide by its root (14logi21)
+\text{halve the set-up, halve the batch}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the batch goes as the square root: halving it needs a quarter of the set-up (14logi22)
+\text{waiting is allowed, so let half wait}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the best largest wait is the holding rate over the sum of the rates, times the order (14logi23)
+\text{one cycle, without checking the time}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every run and set-up must fit inside the cycle (14logi24)
+\text{every item on every order}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but a slow item can save by a skip (14logi25)
+\text{the critical point is the cycle}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; when it overfills the lorry, the least cost is at the cap (14logi26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·logi2.7.1</span><span class="ph understand">understand</span>Which move above expects a batch to shrink in proportion to its set-up cost, and what does the square root in the batch formula say instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·logi2.8.1</span><span class="tagq">do</span>For a machine making faster than its demand, with set-up and holding costs of your choosing, find the best batch, the peak stock and the cost a day, and compare with the same goods delivered all at once.</div>
+  <div class="chq"><span class="chid">14·logi2.8.2</span><span class="tagq">make</span>Make up three products on one machine whose best common cycle leaves too little time for the set-ups, and find the shortest cycle that fits.</div>
+  <div class="chq"><span class="chid">14·logi2.8.3</span><span class="tagq">converse</span>Allowing waiting always makes the best order larger. Decide whether a larger best order always means waiting has been allowed, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">14·logi2.8.4</span><span class="tagq">edge</span>Say what the waiting technique gives when waiting costs nothing, and what it gives when waiting is far dearer than holding, and why each answer makes sense.</div>
+  <div class="chq"><span class="chid">14·logi2.8.5</span><span class="tagq">open</span>The cheapest set of skips for many items on one order is found here by trying plans. Say how you would search when there are a hundred items, and how you would know your plan is close to the best.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14elec2.html">← 14·elec2 · which power station should run next?</a><a href="r14logi3.html">14·logi3 · what speed moves the most? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bbf49f">Footing 1’s batch is the <b>economic production quantity</b> (EPQ), the gradual case of the <b>economic order quantity</b> (EOQ). Cutting changeovers is <b>single-minute exchange of die</b> (SMED), part of <b>lean manufacturing</b>; outside work is <b>external set-up</b> and inside work <b>internal set-up</b>. Letting orders wait is the EOQ with <b>planned backorders</b> or <b>planned shortages</b>, part of <b>inventory theory</b>; the wait rate is the <b>backorder cost</b>. One cycle for several products on one machine is the <b>common cycle</b> approach to the <b>economic lot scheduling problem</b> (ELSP). Several items on one order is <b>joint replenishment</b>, the delivery charge the <b>major ordering cost</b> and the pick charge the <b>minor ordering cost</b>; the skips are its <b>integer multipliers</b>. A round past suppliers is a <b>milk run</b>, and sending parts together is <b>consolidation</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e79601">E. W. Taft gave the batch size for gradual production in 1918, after Ford W. Harris’s order size of 1913. Shigeo Shingo developed SMED at Toyota and other Japanese factories in the 1950s and 1960s. The common cycle for several products was studied by Jack Rogers in 1958 and by others after him; joint replenishment was studied from the 1960s. Milk runs are named after the rounds of dairies that collected and delivered milk.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

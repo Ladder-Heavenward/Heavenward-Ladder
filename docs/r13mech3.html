@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·mech3 · How Big a Heater Does a Building Need?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13elec.html">← 13·elec how is a circuit board made and soldered?</a><a href="r13mech4.html">next: 13·mech4 how do you stop something moving fast? →</a></p>
+  <div class="tags"><span class="tag mech">13·mech3 · mechanical engineering</span></div>
+  <h1>How Big a Heater Does a Building Need?</h1>
+  <p data-pid="8f1a31">How big a heater does a building need? Too small and the coldest week leaves the rooms chilly; too big and the boiler starts and stops all winter and costs more to buy. In summer the same question comes back as how big an air conditioner, and then the sun on the roof matters as much as the air. 13mech2 found how heat leaks through a wall at a steady rate. A whole building also gains heat from the sun, from people and lights, and trades it with the fresh air it must breathe. This page folds the sun into a warmer outside air, adds up a room’s cooling load at its worst hour, judges comfort by the walls as well as the air, prices fresh air and the heat a heat exchanger wins back, reads a building’s heat loss off the slope of its weekly fuel against the weather, shares hot water fairly among radiators, and ends with buildings that heat and cool themselves.</p>
+  <p class="gesture" data-pid="c6691e">Every load is a sum of products: an area times a leak per degree times a temperature difference, plus gains counted one by one. The sun on a surface counts as extra degrees of outside air. For a building already standing, plot each week’s fuel against the week’s mean outdoor temperature: the slope of the line is the heat lost per degree, and the line run to the coldest likely week gives the heater’s size.</p>
+</header>
+
+<section class="class step" data-step="13mech31">
+  <h2 class="sthead"><span class="stno">13mech31</span>Sun on a Wall Counts as Warmer Air</h2>
+  <p data-pid="3b5812">Jean’s office is a single storey with a flat dark roof. On a summer afternoon the air is 30 °C, but a hand on the roof could not stay there: the sun pours in about 800 watts on every square metre, and a dark surface soaks up nine tenths of it.</p>
+  <p data-pid="848d24">The roof sheds that heat to the air by the same law a wall’s face does (13mech27’s still-air film): about 17 watts per square metre for each degree it is warmer than the air. So the sun has the same effect as air that much warmer. From here on, a surface’s <i>sun-air temperature</i> is the outside air temperature plus the sun it soaks up over the rate its face sheds heat per degree.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s roof, sun at 800 W per square metre">
+30 + \tfrac{0.9 \times 800}{17} \approx 72 \,^\circ\text{C} @@ dark roof
+30 + \tfrac{0.3 \times 800}{17} \approx 44 \,^\circ\text{C} @@ pale roof
+\htmlClass{new}{\text{less about } 4 \text{ degrees for a flat roof}} @@ it also shines to the cold sky
+  </pre>
+  <p data-pid="df1282">Sun-air technique: <b>the sun on a surface acts as extra outside temperature equal to the share of sunlight it soaks up times the sunlight, over the rate its face sheds heat per degree; every leak through that surface is then worked from the sun-air temperature.</b> Painting the roof pale takes about 28 degrees off it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·mech3.1.1</span><span class="ph understand">understand</span>How does sunshine on a surface turn into an equivalent outside temperature, and what does the colour of the surface change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13mech32">
+  <h2 class="sthead"><span class="stno">13mech32</span>The Worst Hour’s Cooling Load</h2>
+  <p data-pid="411748">Jean wants an air conditioner. Heat soaks into a heavy roof in the morning and comes out the far side hours later, so the leak through each surface peaks at its own hour. Engineers worked out tables of the temperature difference to use for each kind of surface, facing, and hour; this page uses them as given.</p>
+  <p data-pid="61ae33">From here on, a surface’s <i>table difference</i> is the temperature difference the table gives it for one hour. Its leak is its area times its leak per square metre per degree (13mech27’s U) times its table difference. Inside gains are counted one by one.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>what</th><th>how</th><th>at 2 pm</th><th>at 5 pm</th></tr>
+    <tr><th>roof, 50 m², U 0.3</th><td>times table difference</td><td>300 W</td><td>450 W</td></tr>
+    <tr><th>west wall, 20 m², U 0.5</th><td>times table difference</td><td>50 W</td><td>150 W</td></tr>
+    <tr><th>west glass, 6 m²</th><td>sun through glass, from a table</td><td>600 W</td><td>2100 W</td></tr>
+    <tr><th>four people, lights, computers</th><td>counted</td><td>1200 W</td><td>1200 W</td></tr>
+    <tr><th>total</th><td></td><td>2150 W</td><td>3900 W</td></tr>
+  </table></div>
+  <p data-pid="cec155">Cooling-load technique: <b>at each hour, a room’s cooling load is the sum, over its surfaces, of area times leak per degree times that hour’s table difference, plus the sun through its glass and its inside gains; the unit is sized for the hour where that sum is greatest (12c), not for the sum of each part’s own greatest.</b> The table differences hold the heat stored in heavy walls; working them out needs rung 32’s sums of turnings.</p>
+<div class="eqline c6" data-tex="Q_{\text{hour}} = \textstyle\sum U A\, \Delta T_{\text{table}} + \text{gains}"></div>
+  <p data-pid="6fa5c4">Jean’s worst hour is 5 pm, at about 3.9 kW. Air conditioners are sold by the kilowatt of heat they can take out, or in tons of about 3.5 kW each: she needs a little over one ton.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·mech3.2.1</span><span class="ph understand">understand</span>Why is a room’s cooling load summed hour by hour, and which hour is the unit sized for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13mech33">
+  <h2 class="sthead"><span class="stno">13mech33</span>Comfort Reads the Walls as Well as the Air</h2>
+  <p data-pid="eb24c9">Mike sits by a big window in winter. The thermostat says 22 °C, yet he is cold. His skin trades heat with the air around it, and also, as light, with every surface he can see (13mech23): the cold glass draws heat from him even though the air is warm.</p>
+  <p data-pid="92c162">From here on, the <i>wall temperature</i> a person feels is the mean of the surfaces around them, each weighted by how much of their view it fills, and their <i>felt temperature</i> is the mean of the air temperature and the wall temperature, when the air is still.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike by the window">
+\tfrac{1}{3} \times 10 + \tfrac{2}{3} \times 20 \approx 16.7 @@ glass a third of his view
+\tfrac{22 + 16.7}{2} \approx 19.3 \,^\circ\text{C} @@ felt temperature
+\htmlClass{new}{\text{glass at } 17:\ \tfrac{22 + 19}{2} = 20.5} @@ double glazing
+  </pre>
+  <p data-pid="67481a">Felt-temperature technique: <b>a person’s felt temperature in still air is the mean of the air temperature and the view-weighted mean of the surface temperatures; warm walls let the air be cooler for the same comfort, and cold walls need warmer air.</b> That is why a building with cold glass needs a bigger heater, set to a higher air temperature, for the same comfort.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·mech3.3.1</span><span class="ph understand">understand</span>What is the felt temperature of a room, and why can a person be cold in warm air?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13mech34">
+  <h2 class="sthead"><span class="stno">13mech34</span>Fresh Air, Its Water, and Heat Won Back</h2>
+  <p data-pid="a7b027">Sarah’s house holds 250 cubic metres of air, and for health half of it must be changed every hour. Each cubic metre weighs about 1.2 kg, and warming a kilogram of air one degree takes about 1,005 joules, so one cubic metre an hour warmed one degree costs about a third of a watt.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s fresh air, 0 °C out, 20 °C in">
+\tfrac{1.2 \times 1005}{3600} \approx 0.33 \text{ W} @@ per cubic metre an hour, per degree
+125 \times 0.33 \times 20 \approx 825 \text{ W} @@ the fresh air’s heat load
+\htmlClass{new}{825 \times (1 - 0.8) \approx 165 \text{ W}} @@ with a heat exchanger
+  </pre>
+  <p data-pid="af6358">The last line uses a heat exchanger: the stale air going out warms the fresh air coming in through thin plates, without the two mixing. From here on, its <i>recovery share</i> is how far it warms the fresh air, from the outside temperature, as a share of the way to the inside temperature. Sarah’s warms 0 °C air to 16 °C on its way to 20: a recovery share of 16 over 20, four fifths.</p>
+  <p data-pid="aaa91e">In summer, air carries heat two ways: its warmth, and the water vapour in it, which gives up its hidden heat (11chem’s latent heat) when a cold coil turns it to drops. From here on, air’s <i>total heat</i> per kilogram is its warmth plus the hidden heat of its vapour. Hot humid air at 32 °C holds about 78 kJ per kg; room air at 24 °C, about 48. Only about 8 of the 30 kJ of difference is warmth.</p>
+  <p data-pid="b6ff38">Fresh-air technique: <b>fresh air costs its flow times the heat per unit flow per degree times the temperature difference, a heat exchanger cuts that by its recovery share, and in humid weather the cooling cost is the flow of air times the drop in its total heat, which counts the vapour’s hidden heat as well as the warmth.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·mech3.4.1</span><span class="ph understand">understand</span>How is the heat cost of fresh air found, what does a heat exchanger’s recovery share mean, and why does humid air cost more to cool than its temperature shows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13mech35">
+  <h2 class="sthead"><span class="stno">13mech35</span>A Building’s Signature, and the Heater’s Size</h2>
+  <p data-pid="d56daa">Evita looks after a school whose boiler is due for replacement. She has a year of weekly gas readings and the mean outdoor temperature of each week. She plots each week as a point: temperature across, energy up.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>week’s mean outdoor</th><th>2</th><th>4</th><th>6</th><th>10</th><th>12</th><th>14</th><th>18</th><th>20</th></tr>
+    <tr><th>gas, kWh</th><td>4650</td><td>4020</td><td>3500</td><td>2400</td><td>1800</td><td>1250</td><td>420</td><td>380</td></tr>
+  </table></div>
+  <p data-pid="d278fd">The cold weeks fall near a line; the warm weeks sit flat, near 400 kWh, which is hot water and cooking. From here on, a building’s <i>signature</i> is that picture: a line falling with the weather down to a flat floor. Its slope is the extra energy for each degree colder, and the temperature where the line meets the floor is its <i>base temperature</i>, where sun and people alone keep it warm. Evita fits the line through the mean of the three coldest weeks and the mean of three milder ones (9e); 13stat’s best line does the job more carefully.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s school">
+\tfrac{1817 - 4057}{12 - 4} = -280 @@ kWh per week per degree
+4057 - 280\,(b - 4) = 400 \Rightarrow b \approx 17 @@ base temperature, degrees
+\tfrac{280}{168} \times 0.9 = 1.5 \text{ kW per degree} @@ per hour, times the boiler’s share
+\htmlClass{new}{1.5 \times (17 - (-3)) = 30 \text{ kW}} @@ the heater for a week at minus 3
+  </pre>
+  <p data-pid="91e744">Signature technique: <b>a building’s weekly heating energy against the week’s mean outdoor temperature falls on a line down to a flat floor; the slope, per hour and times the heater’s seasonal share, is the building’s heat loss per degree, the line meets the floor at its base temperature, and the heater’s size is that loss per degree times the base temperature less the coldest design temperature.</b> When the slope comes out steeper than the designer’s sum of leaks, the difference is the building’s <i>performance gap</i>.</p>
+  <p data-pid="38ecf8">The 0.9 is the boiler’s share for a whole season: the heat it delivered over the gas it burned, summed over every hour. A season’s share is a weighted mean of each hour’s share, weighted by the heat delivered in that hour, so the hours of heaviest load count most. Heat pumps and air conditioners are rated the same way, as a season’s heat moved over the electricity bought.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·mech3.5.1</span><span class="ph understand">understand</span>How does a building’s signature give its heat loss per degree and its base temperature, and how do those size the heater?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13mech36">
+  <h2 class="sthead"><span class="stno">13mech36</span>Sharing Hot Water Fairly</h2>
+  <p data-pid="859be7">Randy’s boiler feeds three radiators on one loop: 1.2 kW in the hall near the boiler, 1.5 kW in the kitchen, 2 kW in the far bedroom. Water comes in hot and leaves each radiator cooler by the heat it gave. A litre of water gives about 1.16 watt-hours for each degree it cools (11chem’s 4.18 J per gram per degree).</p>
+  <pre class="lines" data-k="ember" data-label="this page: flows for a drop of 20 degrees">
+\tfrac{1200}{1.16 \times 20} \approx 52 \text{ L/h} @@ hall
+\tfrac{1500}{1.16 \times 20} \approx 65 \text{ L/h} @@ kitchen
+\htmlClass{new}{\tfrac{2000}{1.16 \times 20} \approx 86 \text{ L/h}} @@ far bedroom
+  </pre>
+  <p data-pid="5de150">Left alone, the water takes the shortest path: the hall radiator grabs too much flow and the bedroom stays cold. Each radiator has a small valve on its outlet. Randy closes the near ones a little at a time until every radiator’s outlet runs 20 degrees cooler than its inlet. Balancing technique: <b>each radiator’s flow is its heat over the water’s heat per litre per degree times the design drop; valves on the short paths are closed until every radiator shows that drop, so each gets its flow.</b></p>
+  <p data-pid="eee6f1">Randy’s new extension has a warm floor instead: pipes of the same hot water under the floor, run cooler. A floor gives about 10 watts per square metre for each degree it is warmer than the room, and feet are comfortable up to about 29 °C. So his floor, in a room at 21 °C, gives at most about 80 watts per square metre, and a room that loses more needs a radiator as well.</p>
+<div class="eqline c6" data-tex="10 \times (29 - 21) = 80 \text{ W per m}^2"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·mech3.6.1</span><span class="ph understand">understand</span>How is each radiator’s flow found, and how are valves set so each one gets it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13mech37">
+  <h2 class="sthead"><span class="stno">13mech37</span>Water That Grows, and Water That Rises by Itself</h2>
+  <p data-pid="78530c">Terry’s heating holds 100 litres of water. Heated from 10 °C to 90 °C it grows by about 3.6%: 3.6 litres that must go somewhere. A small steel tank holds a rubber sheet with air pumped in behind it, and the water pushes into it as it grows.</p>
+  <p data-pid="1be5e9">Squeezed at a steady temperature, a gas keeps its pressure times its volume the same (9chem5). Pressures here are counted from empty space, so the air’s 1 bar is added to each gauge reading. Counted that way, Terry’s tank starts at 2 bar and the safety valve opens at 3.5, so the air may be squeezed to 2 over 3.5 of its size: the water may take the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s tank">
+1 - \tfrac{2}{3.5} \approx 0.43 @@ share of the tank the water may fill
+\htmlClass{new}{\tfrac{3.6}{0.43} \approx 8.4 \text{ L}} @@ the least tank: buy the next size up
+  </pre>
+  <p data-pid="43f899">Terry’s sun heater on the roof needs no pump. Water warmed in the panel is lighter and rises to a tank above it; cooler, heavier water sinks to take its place. The push is the height times the weight of the difference in density: 2 m of water at 80 °C beside water at 60 °C differ by about 11 kg per cubic metre, a push of about 220 pascals, so gravity loops need wide pipes.</p>
+  <p data-pid="59fedb">Growth-and-rise technique: <b>the tank that takes up a heating system’s growth is the water’s growth over the share of the tank the air may give up, which is one less the starting pressure over the highest pressure, both counted from empty space; a loop with the heat source below the store drives itself with a push of the height times gravity times the difference in density.</b></p>
+<div class="eqline c6" data-tex="g\,H\,\Delta\rho = 9.8 \times 2 \times 11 \approx 220 \text{ Pa}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·mech3.7.1</span><span class="ph understand">understand</span>How is the tank that takes up a heating system’s growth sized, and what drives water round a loop with no pump?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13mech38">
+  <h2 class="sthead"><span class="stno">13mech38</span>Sun Stored in a Wall, Air Drawn Up a Chimney</h2>
+  <p data-pid="5287fd">Joy builds a room with a thick dark masonry wall facing the winter sun, a pane of glass a hand’s width in front of it. The sun warms the wall all day; the heat creeps through and comes out into the room in the evening. Sizing it is a daily heat sum: the room’s daily loss against what each square metre of wall delivers on a sunny day.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s sun wall">
+50 \times 15 \times 24 = 18 \text{ kWh a day} @@ loss per degree, difference, hours
+\htmlClass{new}{\tfrac{18}{1.5} = 12 \text{ m}^2} @@ about 1.5 kWh per square metre a day
+  </pre>
+  <p data-pid="5687fe">In summer Joy turns the same idea round. A tall, sun-warmed shaft holds air warmer than outside, and warm air is lighter, so it rises and pulls cool air in through the house below. The flow is the opening’s area times a share for the opening’s roughness times a speed: the square root of twice gravity times the height times the temperature difference over the absolute temperature (8f4’s roots, 13n5’s kelvins). A tower that catches the wind at its top does the same job with the wind’s help.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s chimney, 6 m tall, 10 degrees warmer">
+\sqrt{\tfrac{2 \times 9.8 \times 6 \times 10}{300}} \approx 2.0 \text{ m/s} @@ the speed
+\htmlClass{new}{0.6 \times 0.5 \times 2.0 = 0.6 \text{ m}^3/\text{s}} @@ a half square metre opening
+  </pre>
+  <p data-pid="14351c">Stack technique: <b>a sun wall is sized so its daily delivery per square metre times its area meets the room’s daily loss; a warm shaft draws a flow of its opening times a roughness share times the square root of twice gravity times its height times its temperature difference over the absolute temperature.</b> The evening delay through the wall follows the day’s turn of sun and dark; rung 32 builds it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·mech3.8.1</span><span class="ph understand">understand</span>How is a sun wall sized, and what sets the flow a warm shaft draws through a house?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13mech39">
+  <h2 class="sthead"><span class="stno">13mech39</span>Choosing by Climate, Using the Ground and the Ceiling</h2>
+  <p data-pid="14982f">Claire is designing a warehouse in a hot dry country. Before any sums she fills in a set of tables from twelve months of weather: each month’s highest and lowest temperatures and its humidity. Each month is sorted as hot or not, humid or dry, wide or narrow between day and night, and the count of months in each kind picks the advice: heavy walls when days are hot and nights cool, cross breezes when it is humid, small windows when it is dry (rung 2’s sorting and counting).</p>
+  <p data-pid="0cd230">She sets the office part into a bank of earth. A few metres down, soil stays near the year’s mean temperature, here about 22 °C, so a buried wall faces a difference of a few degrees when the air outside is 40. How deep the yearly swing reaches is rung 33’s question.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s warehouse roof in winter, 0 °C outside">
+0.5 \times 1000 \times (30 - 0) = 15 \text{ kW} @@ warm air piled under the roof
+\htmlClass{new}{0.5 \times 1000 \times (20 - 0) = 10 \text{ kW}} @@ stirred down by ceiling fans
+  </pre>
+  <p data-pid="a953af">Warm air rises, so in a tall heated hall the air under the roof can be 10 degrees warmer than at the floor, and the roof leaks by that warmer air. Slow fans that push it back down cut the roof’s leak and warm the floor where people are. Climate technique: <b>choose passive features by sorting a climate’s months into kinds and counting them; use the ground’s near-steady temperature to shrink a wall’s difference; and stir warm air down from a high ceiling, since a roof leaks by the air beside it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·mech3.9.1</span><span class="ph understand">understand</span>How do monthly climate tables choose a building’s passive features, and why does stirring the air in a tall hall save heat?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13mech310">
+  <h2 class="sthead"><span class="stno">13mech310</span>Moves to Watch Out For</h2>
+  <p data-pid="4903bd">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{add each part’s greatest load}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; parts peak at different hours; size for the greatest hourly sum (13mech32)
+\text{the sun only counts through glass}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; sun on a roof adds degrees to its outside air (13mech31)
+\text{warm air is comfort enough}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; felt temperature is the mean of air and walls (13mech33)
+\text{cooling cost from temperature alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; humid air’s vapour carries most of the heat; use total heat (13mech34)
+\text{the slope is the heat loss as it stands}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; turn it to per hour and multiply by the heater’s seasonal share (13mech35)
+\text{open every radiator valve fully}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the near radiators steal flow; close them to the design drop (13mech36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·mech3.10.1</span><span class="ph understand">understand</span>Which move above sizes a cooling unit by adding each part’s own worst load, and what sum should it use instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·mech3.11.1</span><span class="tagq">do</span>From a year of weekly heating readings and outdoor temperatures for any building you can find, plot its signature, read its slope and base temperature, and size its heater for the coldest week you expect.</div>
+  <div class="chq"><span class="chid">13·mech3.11.2</span><span class="tagq">make</span>Make up a room with three surfaces whose table differences peak at different hours, such that the greatest hourly load is well below the sum of the surfaces’ greatest loads.</div>
+  <div class="chq"><span class="chid">13·mech3.11.3</span><span class="tagq">converse</span>A heat exchanger with a high recovery share saves most of the fresh air’s heat. Decide whether saving most of the fresh air’s heat needs a high recovery share, and give a reason or a building that shows it.</div>
+  <div class="chq"><span class="chid">13·mech3.11.4</span><span class="tagq">edge</span>Let the outside temperature equal a building’s base temperature. Say what its signature gives for heating, and why the heater still runs on some days at that temperature.</div>
+  <div class="chq"><span class="chid">13·mech3.11.5</span><span class="tagq">open</span>A building’s signature mixes the weather with the people inside, who open windows and change the thermostat. Say what you would record, besides fuel and outdoor temperature, to separate a real performance gap from the way a building is used.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13elec.html">← 13·elec · how is a circuit board made and soldered?</a><a href="r13mech4.html">13·mech4 · how do you stop something moving fast? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3678dc">The sun-air temperature is the <b>sol-air temperature</b>. The table difference is the <b>cooling load temperature difference</b> (CLTD) of the CLTD method; the unit’s size is its <b>cooling capacity</b>, in kilowatts or <b>tons of refrigeration</b>. The wall temperature is the <b>mean radiant temperature</b> and the felt temperature the <b>operative temperature</b>. Air’s total heat is its <b>enthalpy</b>; the British <b>sigma heat</b> is the enthalpy less the heat of the water as liquid. The heat exchanger is <b>heat recovery ventilation</b> (HRV) and its recovery share its <b>effectiveness</b>. The signature is the <b>energy signature</b>, the base temperature the <b>balance point</b> or base temperature of <b>degree days</b>, and the shortfall the <b>performance gap</b>. The season’s shares are the <b>annual fuel utilization efficiency</b> (AFUE) of boilers, the <b>heating seasonal performance factor</b> (HSPF) of heat pumps and the <b>seasonal energy efficiency ratio</b> (SEER) of air conditioners. Valve setting is <b>hydronic balancing</b> with lockshield valves; the warm floor is <b>underfloor heating</b>; the tank is an <b>expansion tank</b> (expansion vessel); the pumpless loop is a <b>thermosiphon</b>. The sun wall is a <b>Trombe wall</b>, the warm shaft a <b>solar chimney</b> driven by the <b>stack effect</b>, the wind tower a <b>windcatcher</b>; the monthly tables are the <b>Mahoney tables</b>, the buried building an <b>earth shelter</b>, and stirring down warm air <b>thermal destratification</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="697860">The CLTD method was published by ASHRAE in the 1970s. Edward Morse patented a sun wall in 1881, and Félix Trombe and Jacques Michel built the walls named after Trombe in France in the 1960s. Carl Mahoney, with John Martin Evans and Otto Koenigsberger, prepared the Mahoney tables for the United Nations in 1971. Windcatchers have stood on houses in Iran and Egypt for well over a thousand years. The energy signature method grew out of Margaret Fels’s PRISM method at Princeton in 1986.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

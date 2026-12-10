@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·nav3 · How Does Thin Air Change What a Plane Can Do?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14nav2.html">← 14·nav2 can a gentle push move something in space?</a><a href="r14phys2.html">next: 14·phys2 what else does kept momentum explain? →</a></p>
+  <div class="tags"><span class="tag nav">14·nav3 · navigation</span></div>
+  <h1>How Does Thin Air Change What a Plane Can Do?</h1>
+  <p data-pid="54b477">How does thin air change what a plane can do? Higher up, or on a hot day at a high airfield, each cubic metre of air holds less mass. A wing gets less lift at a given speed, a speed dial reads low, an engine gives less thrust, and the margin for climbing shrinks. Density enters through square roots: the slowest speed a wing can fly goes as the square root of its weight on each square metre over the density, and the true speed as the square root of a density ratio. This page finds both, undoes the warming of a fast probe to get the outside air’s temperature, finds the speeds for the steepest and the fastest climb as greatest gaps (14h), and shows why telling an engine the air is hotter than it is gives a safe take-off with less thrust.</p>
+  <p class="gesture" data-pid="7a7059">Write each push of the air as half the density times the speed squared, times an area and a measured figure, as 13mech4 wrote its air law. Solve for the speed, and the density sits under a square root. For climbing, write what the engines give less what the drag takes, as thrust or as power, and find where the gap is greatest and where it runs out.</p>
+</header>
+
+<section class="class step" data-step="14nav31">
+  <h2 class="sthead"><span class="stno">14nav31</span>Weight on Each Square Metre of Wing</h2>
+  <p data-pid="82de80">A sparrow lands on a twig at little more than walking pace. A light plane touches down at about 25 m/s and an airliner at about 70. Sarah compares their weight on each square metre of wing: about 30 N for a sparrow, about 690 N for a light plane, and about 7000 N for a big airliner.</p>
+  <p data-pid="c47745">From here on, a flyer’s <i>wing loading</i> is its weight over its wing area, in N/m². A wing’s lift follows a law like 13mech4’s air law: half the air’s density times the speed squared times the wing area times a <i>lift figure</i>. The lift figure grows as the wing meets the air more steeply, up to a top, past which the flow breaks away and the lift falls: the wing <i>stalls</i>. At the slowest steady speed the lift, with the top figure, just equals the weight.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the slowest speed, lift equal to weight">
+W = \tfrac12 \rho v_s^2 S\, C @@ the lift law, top figure C
+v_s = \sqrt{\tfrac{2\,(W/S)}{\rho\, C}} @@ solve (9d)
+\sqrt{\tfrac{2 \times 690}{1.225 \times 1.6}} \approx 27\ \text{m/s} @@ a light plane, sea level
+\htmlClass{new}{\sqrt{7000/690} \approx 3.2} @@ airliner over light plane, same C
+  </pre>
+  <p data-pid="5a2b1b">The square root does the scaling. Ten times the wing loading gives about three times the slowest speed, which an airliner brings down to about 70 m/s by spreading flaps that raise its top lift figure; the sparrow, at a twenty-third of the light plane’s loading, flies about a fifth as slow. The landing run is the touchdown speed squared over twice the braking (9phys9), so it grows in proportion to the wing loading. At a high airfield whose air is 0.82 of sea level’s density, the slowest true speed grows by one over the square root of 0.82, about 1.10, and the landing run by one over 0.82, about 1.22. A tighter turn needs more lift too, and how much waits for rung 21’s angles.</p>
+  <p data-pid="052f0a">Wing-loading technique: <b>a flyer’s slowest speed is the square root of twice its wing loading over the air’s density times its top lift figure, so it grows as the square root of the wing loading, and the landing run grows in proportion to the wing loading; thinner air raises both, the speed by the square root of the density ratio and the run by the ratio itself.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·nav3.1.1</span><span class="ph understand">understand</span>Why does a flyer’s slowest speed grow as the square root of its wing loading, and what does thinner air do to it and to the landing run?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14nav32">
+  <h2 class="sthead"><span class="stno">14nav32</span>From the Dial to the True Speed</h2>
+  <p data-pid="ef5501">Claire flies at 10 000 ft, about 3050 m, with her airspeed dial on 120 knots, a knot being 0.514 m/s. The air is calm, yet her ground speed reads 140 knots. The dial is not broken: it reads how hard the air presses, not how fast she moves through it.</p>
+  <p data-pid="bc41da">A tube facing forward stops the air in its mouth. Stopped air turns its energy of motion, half its density times its speed squared in each cubic metre, into push on each square metre (8phys44’s pressure), and the dial measures that push against the still air at holes in the side. The dial is marked as if the density were always sea level’s, ρ₀ = 1.225 kg/m³. From here on, its reading, once a table from flight tests has taken out the errors of where the holes sit, is the <i>calibrated speed</i>, and the speed through the air the <i>true speed</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one push, two densities">
+\tfrac12 \rho_0 v_i^2 = \tfrac12 \rho\, v_t^2 @@ the dial reads the push
+v_t = v_i \sqrt{\rho_0 / \rho} @@ solve (9d)
+120 \times \sqrt{1/0.738} \approx 140\ \text{kt} @@ at 10 000 ft
+250 \times \sqrt{1/0.310} \approx 449\ \text{kt} @@ at 35 000 ft
+a = 20.05\sqrt{219} \approx 297\ \text{m/s} \approx 577\ \text{kt} @@ sound at 35 000 ft
+\htmlClass{new}{M = 449 / 577 \approx 0.78} @@ speed against sound
+  </pre>
+  <p data-pid="00d770">Near the ground the standard air loses about 3 percent of its density for each thousand feet. 13k’s nearby line for one over the square root of 1 − x, at 0, is 1 + x/2 (13j’s chain), so the true speed gains about 1.5 percent per thousand feet; pilots round it to 2. From here on, the <i>Mach number</i> is the true speed over the speed of sound there, which is about 20.05 times the square root of the absolute temperature, in m/s. At high speed the air also squeezes in the tube, and rung 37 adds that correction.</p>
+  <p data-pid="93d868">Airspeed technique: <b>the dial reads the push of the stopped air, so the true speed is the calibrated speed times the square root of sea-level density over the density where you fly; the true speed over the speed of sound there, which goes as the square root of the absolute temperature, is the Mach number.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·nav3.2.1</span><span class="ph understand">understand</span>Why does an airspeed dial read low in thin air, and what correction turns its reading into the speed through the air and then into the speed against sound?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14nav33">
+  <h2 class="sthead"><span class="stno">14nav33</span>The Probe That Warms Itself</h2>
+  <p data-pid="f86737">At 35 000 ft Claire’s temperature probe reads −28 °C, but the forecast for that height says −54 °C. The probe sits in the airflow. The air that meets it is brought to rest, and its energy of motion becomes warmth.</p>
+  <p data-pid="466f6b">Each kilogram of air at the true speed v carries half v squared joules of motion (14phys5’s kinetic energy). Brought to rest, it warms, and air takes about 1005 J to warm one kilogram by one degree at a steady pressure. From here on, the <i>ram rise</i> is that warming, v² over twice 1005. At 0.78 of the speed of sound, the true speed is 231 m/s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ram rise at 231 m/s">
+\Delta T = \tfrac{231^2}{2 \times 1005} \approx 26.5\ \text{K} @@ v² over twice 1005
+= 0.2\,M^2\,T @@ the same: a² ≈ 402 T
+T = \tfrac{245.2}{1 + 0.2 \times 0.78^2} \approx 218.6\ \text{K} @@ undo it
+\htmlClass{new}{218.6 - 273.15 \approx -54.5\ ^\circ\text{C}} @@ the outside air
+  </pre>
+  <p data-pid="1ffb2f">The two forms agree because the speed of sound squared is about 402 times the absolute temperature (14nav32): v² over 2010 is 0.2 times M² times T. So the probe reads the outside absolute temperature times 1 + 0.2M². The air data computer finds the Mach number from two pressures alone (rung 37 shows how), divides out the factor, and only then has the outside temperature it needs for the speed of sound and the true speed. A real probe catches most of the rise, not all, and a figure from tests corrects for that.</p>
+  <p data-pid="317837">Ram-rise technique: <b>air brought to rest on a probe warms by the square of the true speed over twice its heat per kilogram per degree, so the probe reads the outside absolute temperature times 1 + 0.2M²; divide its reading by that factor to get the outside temperature.</b> Rung 37 shows where the 0.2 comes from.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·nav3.3.1</span><span class="ph understand">understand</span>Why does a temperature probe on a fast aircraft read warmer than the outside air, and how is the outside temperature recovered from its reading?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14nav34">
+  <h2 class="sthead"><span class="stno">14nav34</span>Spare Thrust, Spare Power, and the Ceiling</h2>
+  <p data-pid="cab75c">Mike flies a 10 000 kg business jet, weight 98 000 N, whose two engines give 20 000 N together at sea level. Climbing out over a ridge he wants the steepest path; on a long climb to cruising height he wants the most height each second. These come at two different speeds.</p>
+  <p data-pid="d6b217">From here on, the jet’s <i>drag law</i> is D(v) = Av² + B/v². The first part is 13mech4’s air law; the second is the drag of making lift, which grows as the plane slows and must meet the air more steeply. For this jet at sea level A = 0.37 kg/m and B = 2.6 × 10⁷. The rise per metre of path is the spare thrust, T less D, over the weight; the rise each second is the spare power, (T less D) times v, over the weight, by 13mech3’s climbing power.</p>
+  <pre class="lines" data-k="ember" data-label="this page: steepest and fastest climb, sea level">
+D \text{ least at } v^4 = B/A:\ v \approx 92\ \text{m/s} @@ equal parts (14h), with v²
+\text{grade} = \tfrac{20\,000 - 6200}{98\,000} \approx 0.14 @@ spare thrust over weight
+3A v^4 - T v^2 - B = 0 @@ slope of spare power is 0
+v^2 \approx 19\,200,\ \ v \approx 139\ \text{m/s} @@ 8i’s formula, in v²
+\htmlClass{new}{\tfrac{(20\,000 - 8470) \times 139}{98\,000} \approx 16\ \text{m/s}} @@ the fastest climb
+  </pre>
+  <p data-pid="aac34c">Higher up, A goes with the density and B with one over it, so their product and the least drag, 2√(AB) by equal parts, stay the same; the jet’s thrust falls roughly in proportion to the density. Spare thrust at the steepest-climb speed runs out where 20 000 times the density ratio is 6200: a ratio of 0.31, about 35 000 ft. That is the ceiling. Climbing also raises the slowest true speed as one over the square root of the density (14nav31), while the fastest safe Mach number gives a true speed that falls as the air cools; on aircraft built to fly very high the two speeds meet, and no speed is left to fly at.</p>
+  <p data-pid="642c2a">Climb technique: <b>the climb angle is the spare thrust over the weight, greatest at the speed of least drag; the climb rate is the spare power over the weight, greatest where its slope is 0, at a faster speed; the ceiling is the height where the spare runs out, and the slowest and fastest safe speeds close in toward each other as it nears.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·nav3.4.1</span><span class="ph understand">understand</span>Why is the speed for the steepest climb slower than the speed for the fastest climb, and what makes a ceiling?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14nav35">
+  <h2 class="sthead"><span class="stno">14nav35</span>Telling the Engine It Is Hotter</h2>
+  <p data-pid="bc6118">Joy’s airliner is light today and the runway long, so full thrust would lift it off with runway to spare, and full thrust wears the engines. The crew tell the engine computer the air is 50 °C when it is 15 °C, and the engine gives the smaller thrust it would manage on that hot day.</p>
+  <p data-pid="1bf88b">An engine gives the same full thrust up to a corner temperature, then less as the air warms, because hot air is thin and the engine’s parts must not overheat. Its thrust is a function of the outside temperature (rung 9), read off a table. From here on, the <i>assumed temperature</i> is the one the crew enter. The take-off charts give the hottest day on which this weight could still use this runway, its four distances (9nav47) all met.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>outside air, °C</th><th>up to 30</th><th>40</th><th>50</th><th>60</th></tr>
+    <tr><th>full thrust, kN</th><td>120</td><td>110</td><td>100</td><td>90</td></tr>
+  </table></div>
+  <p data-pid="8b4a00">For today’s weight the charts allow up to 50 °C, so the crew enter 50 and the engine gives 100 kN. The assumed temperature must be above the real air and above the corner, and the cut must stay inside the rule book’s cap of a quarter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: checking the assumed temperature">
+15 \lt 30 \lt 50 @@ above the real air and the corner
+1 - \tfrac{100}{120} \approx 0.17 \lt 0.25 @@ inside the cap
+\htmlClass{new}{\text{stop at } 50\,^\circ\text{C} \le \text{stopping distance}} @@ a rejected take-off fits
+  </pre>
+  <p data-pid="c0fcb2">The real air is colder and denser than the assumed, so the same calibrated speeds come at lower true speeds (14nav32): the plane lifts off sooner, and a stop from the decision speed is shorter than the hot-day chart says. Assumed-temperature technique: <b>to take off with less than full thrust, enter a temperature hotter than the real one and no hotter than the hottest at which the weight could still use the runway; the engine gives that day’s thrust, every distance, the stop as well as the go, is checked as for that hotter day, and the colder real air beats it.</b> It is not used on a wet or icy runway, where the stop is the weak side.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·nav3.5.1</span><span class="ph understand">understand</span>Why does entering a hotter temperature than the real one give a safe take-off with less thrust, and which distances must still be checked?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14nav36">
+  <h2 class="sthead"><span class="stno">14nav36</span>Moves to Watch Out For</h2>
+  <p data-pid="6507a5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+v_s \text{ doubles when } W/S \text{ doubles}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the slowest speed goes as the square root of the wing loading (14nav31)
+v_t = v_i\,\rho_0 / \rho\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the dial reads the push, which goes as the speed squared, so correct by the square root of the density ratio (14nav32)
+\text{probe reading} = \text{outside air}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the probe adds the ram rise; divide by 1 + 0.2M² (14nav33)
+\text{fastest climb at least drag}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; least drag gives the steepest path; the fastest climb comes at a faster speed (14nav34)
+\text{thinner air, more least drag}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the least drag 2√(AB) does not change with density; it is the thrust that falls (14nav34)
+\text{less thrust, same runway used}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; reduced thrust is allowed but uses more of the runway, so every distance is checked for the hotter day (14nav35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·nav3.6.1</span><span class="ph understand">understand</span>Which move above corrects the dial by the density ratio itself, and why does the push of stopped air call for its square root?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·nav3.7.1</span><span class="tagq">do</span>Choose a height, a calibrated speed and a probe temperature, and find the outside temperature, the true speed and the Mach number.</div>
+  <div class="chq"><span class="chid">14·nav3.7.2</span><span class="tagq">make</span>Make up a drag law and a thrust for which the steepest-climb and fastest-climb speeds are close together, and say what that needs of the thrust.</div>
+  <div class="chq"><span class="chid">14·nav3.7.3</span><span class="tagq">converse</span>The slowest speed follows from the wing loading. Given slowest true speeds measured at two airfields of different heights, decide whether the wing loading can be recovered, and say what else you need.</div>
+  <div class="chq"><span class="chid">14·nav3.7.4</span><span class="tagq">edge</span>Say what happens to the fastest-climb speed and to the rate of climb as the thrust falls toward the least drag.</div>
+  <div class="chq"><span class="chid">14·nav3.7.5</span><span class="tagq">open</span>Say how you would decide, from the records of many take-offs, whether reduced thrust really lengthens engine life, and what else could explain the records.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14nav2.html">← 14·nav2 · can a gentle push move something in space?</a><a href="r14phys2.html">14·phys2 · what else does kept momentum explain? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ba4dc4">Weight over wing area is <b>wing loading</b>; the slowest speed is the <b>stall speed</b>, the lift figure the <b>lift coefficient</b> and its top the <b>maximum lift coefficient</b>, and the lift law the <b>lift equation</b>. The push of stopped air is <b>dynamic pressure</b>, the tube a <b>pitot tube</b>, and the side holes the <b>static port</b>; the readings are <b>indicated airspeed</b> (IAS), <b>calibrated airspeed</b> (CAS), <b>equivalent airspeed</b> once the squeeze is corrected, and <b>true airspeed</b> (TAS), and the speed over sound’s is the <b>Mach number</b>; a high airfield’s air is described by its <b>density altitude</b>. The probe’s reading is the <b>total air temperature</b>, the outside air the <b>static air temperature</b>, the warming the <b>ram rise</b>, and the share of it a probe catches its <b>recovery factor</b>; the 0.2 is (γ − 1)/2 for air. The two parts of the drag law are <b>parasitic drag</b> and <b>induced drag</b>. The steepest-climb and fastest-climb speeds are <b>V<sub>X</sub></b> and <b>V<sub>Y</sub></b>, spare power over weight is <b>specific excess power</b>, the ceilings are the <b>absolute ceiling</b> and the <b>service ceiling</b>, where the climb falls to 100 feet a minute, and the meeting of the slowest and fastest safe speeds is the <b>coffin corner</b>. Entering a hotter temperature is the <b>assumed temperature method</b>, called <b>flex temperature</b>, one kind of <b>reduced take-off thrust</b>; an engine’s steady full thrust up to the corner is its <b>flat rating</b>, and a stop is a <b>rejected takeoff</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c69792">Henri Pitot described his tube in 1732, and Henry Darcy improved it with separate holes for the still air in the 1850s. Pierre-Simon Laplace corrected the speed of sound for the warming of squeezed air in 1816. Ernst Mach photographed flight faster than sound in the 1880s, and Jakob Ackeret named the Mach number after him in 1929. Edward Rutowski set out climbing by spare power over weight in 1954.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

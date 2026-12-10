@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·stat2 · Can a Result Look Good Just Because of What Got Counted?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13phys3.html">← 13·phys3 how long does it take to fall or roll?</a><a href="r13stat3.html">next: 13·stat3 did the change cause the jump? →</a></p>
+  <div class="tags"><span class="tag stat">13·stat2 · statistics</span></div>
+  <h1>Can a Result Look Good Just Because of What Got Counted?</h1>
+  <p data-pid="f9bbea">Can a result look good just because of what got counted? 13·stat’s best line, 5stat21’s rates and 10stat3’s weighted means all start from a count, and every count first decides who is in it, which group each member sits in, and which stretch of time is watched. Change any of those and the mean or the rate moves, with nothing real changed at all. This page moves one case between two groups and raises both means, asks who could never have been counted, finds years in which nothing could have happened, totals the cases that a small change for many prevents, sets the link between group means against the link inside each group, compares like with like across age bands, lets two fair analyses of one change disagree, and finds why the nearest stars in a catalogue are not as near as they look.</p>
+  <p class="gesture" data-pid="a361b4">Before reading a mean or a rate, ask four things of the count behind it. Who could have been in it, and who could not? Which group is each member in, and could a member have moved? Which years were watched, and could the event have happened in all of them? Is a third thing, such as age, piled differently in the groups compared? Then redo the sum with the count put right, and see whether the result survives.</p>
+</header>
+
+<section class="class step" data-step="13stat21">
+  <h2 class="sthead"><span class="stno">13stat21</span>Moving One Case Raises Both Means</h2>
+  <p data-pid="d82ebd">A hospital sorts its patients with one illness into an early stage and a late stage, and reports how many years each stage lives on average. Four early patients live 10, 8, 6 and 4 years; three late patients live 3, 2 and 1. Then a sharper scan finds hidden spread in the early patient who lives 4 years, and she is moved to the late stage. Nobody’s years change.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stages before and after">
+\text{early: } \tfrac{10 + 8 + 6 + 4}{4} = 7 @@ before the scan
+\text{late: } \tfrac{3 + 2 + 1}{3} = 2 @@ before the scan
+\text{early: } \tfrac{10 + 8 + 6}{3} = 8 @@ after: up by 1
+\htmlClass{new}{\text{late: } \tfrac{4 + 3 + 2 + 1}{4} = 2.5} @@ after: up by a half
+  </pre>
+  <p data-pid="58ae69">Both stages now look better, and the scan cured no one. The member who moved lived fewer years than the early mean and more than the late mean. Taking a value below a list’s mean out of it raises the mean, and putting a value above a list’s mean into it raises that mean too (5stat1).</p>
+  <p data-pid="2baef9">Moving-member technique: <b>moving one member from group A to group B raises both group means whenever its value is below A’s mean and above B’s; to spot the move, check that the mean over everyone has not changed.</b> Here it is 34 years over 7 patients before and after.</p>
+<div class="eqline c6" data-tex="\bar x_B &lt; v &lt; \bar x_A \;\Rightarrow\; \text{both means rise}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·stat2.1.1</span><span class="ph understand">understand</span>What must hold of a member that moves between two groups for both group means to rise, and which mean shows that nothing real changed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13stat22">
+  <h2 class="sthead"><span class="stno">13stat22</span>Ask Who Could Never Have Been Counted</h2>
+  <p data-pid="81d248">Claire compares the people working at a flour mill with the whole town. Over ten years, fewer of the mill’s workers die than the town’s rate would predict. It looks as if the mill keeps people well.</p>
+  <p data-pid="57305d">But the town includes people too ill to work, and the mill could never have hired them: to be counted as a worker, you had to be well enough to start. And the study counts the workers still on the books, so anyone who fell ill and left early is counted with the town, not the mill.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>who</th><th>could be counted at the mill?</th><th>why not</th></tr>
+    <tr><th>well enough to start</th><td>yes</td><td></td></tr>
+    <tr><th>too ill to start</th><td>no</td><td>never hired</td></tr>
+    <tr><th>fell ill and left</th><td>no</td><td>gone before the count</td></tr>
+  </table></div>
+  <p data-pid="ec2a9c">Who-could-not technique: <b>before comparing a group’s rate with another’s, ask who could not have appeared in the group, by the way it was formed or the way it was counted; if those left out differ in the thing measured, compare only with people who could have been in it, and count the leavers where they started.</b> Claire’s fair comparison is with people in the town who were also working and well when the study began. 9stat37 asked who left a programme; this asks also who could never have joined.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·stat2.2.1</span><span class="ph understand">understand</span>What two ways of forming or counting a group leave out people who differ in the thing measured, and what fair comparison does each call for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13stat23">
+  <h2 class="sthead"><span class="stno">13stat23</span>Years in Which Nothing Could Happen</h2>
+  <p data-pid="3369b9">The same mill gives a pin to anyone who stays five years. Claire follows 100 workers for ten years. Twenty earn a pin at year five, and 2 of them die afterwards; the other eighty earn none, and 12 of them die; many of the eighty leave early, and they are watched for 500 years in all. Counting years watched, as 5stat21 counts a base, the pin looks like a charm.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rate counted wrongly">
+\text{pin: } 20 \times 10 = 200 \text{ years} @@ every year from the start
+\text{pin: } \tfrac{2}{200} = 1 \text{ per } 100 \text{ years} @@ 
+\htmlClass{new}{\text{no pin: } \tfrac{12}{500} = 2.4 \text{ per } 100} @@ more than twice the rate
+  </pre>
+  <p data-pid="875383">Each pin holder’s first five years could not hold a death: a worker who died then never got a pin. Those 100 years were lived without a pin, so they belong to the no-pin side.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the years split at the pin">
+\text{pin: } \tfrac{2}{20 \times 5} = \tfrac{2}{100} = 2 \text{ per } 100 @@ only years after the pin
+\htmlClass{new}{\text{no pin: } \tfrac{12}{500 + 100} = 2 \text{ per } 100} @@ the same rate
+  </pre>
+  <p data-pid="b4d42c">Empty-years technique: <b>when membership of a group begins partway through the years watched, count each member’s years before that point with the group they were in then; a stretch in which the event could not have happened, credited to the group, makes its rate look lower than it is.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·stat2.3.1</span><span class="ph understand">understand</span>Why can the years before a member joins a group not be counted as the group’s years, and where should they be counted instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13stat24">
+  <h2 class="sthead"><span class="stno">13stat24</span>Many at Small Risk Give Most of the Cases</h2>
+  <p data-pid="a1540d">In Evita’s town of 10,000 adults, 1,000 have very high blood pressure and a 10 in 100 chance of a stroke over ten years. The other 9,000 have ordinary pressure and a 2 in 100 chance. Most attention goes to the 1,000, but most strokes do not come from them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the cases come from">
+1000 \times 0.10 = 100 @@ high pressure
+9000 \times 0.02 = 180 @@ ordinary pressure
+\htmlClass{new}{100 + 180 = 280 \text{ strokes}} @@ nearly two thirds from the many
+  </pre>
+  <p data-pid="a724e9">Plan one gives pills to the 1,000 and halves their risk. Plan two lowers the salt in all the town’s bread, which cuts everyone’s risk by a quarter. Each plan prevents, in each group, the group’s size times its risk gap (8stat21), added over the groups.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cases each plan prevents">
+\text{pills: } 1000 \times 0.05 = 50 @@ risk 0.10 to 0.05
+\text{salt: } 1000 \times 0.025 + 9000 \times 0.005 @@ each risk down a quarter
+\htmlClass{new}{= 25 + 45 = 70} @@ more than the pills
+  </pre>
+  <p data-pid="aea937">Many-small technique: <b>the cases a plan prevents are each group’s size times its risk gap, added over the groups; because many people at small risk give more cases than a few at high risk, a small change for everyone can prevent more than a large change for the few, though each person gains little.</b> One person on plan two is spared with 1 chance in 200; one on the pills with 1 in 20.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·stat2.4.1</span><span class="ph understand">understand</span>How are the cases a plan prevents totalled across groups, and why can a small change for everyone prevent more than a large change for the few at high risk?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13stat25">
+  <h2 class="sthead"><span class="stno">13stat25</span>The Link Between Groups Is Not the Link Inside Them</h2>
+  <p data-pid="f793e5">Jean has the mean weekly hours of homework and the mean test score of three schools. The school with more homework scores higher every time. But inside each school, the pupils who do more homework score lower: they are the ones who find the work hard and are given extra.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>school</th><th>pupil one</th><th>pupil two</th><th>school mean</th></tr>
+    <tr><th>A</th><td>1 h, 70</td><td>3 h, 60</td><td>2 h, 65</td></tr>
+    <tr><th>B</th><td>3 h, 80</td><td>5 h, 70</td><td>4 h, 75</td></tr>
+    <tr><th>C</th><td>5 h, 90</td><td>7 h, 80</td><td>6 h, 85</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: two slopes from one table">
+\text{across means: } \tfrac{85 - 65}{6 - 2} = 5 @@ per hour, rising
+\htmlClass{new}{\text{inside each: } \tfrac{60 - 70}{3 - 1} = -5} @@ per hour, falling, in A, B and C
+  </pre>
+  <p data-pid="44f650">Group-level technique: <b>the slope or correlation across group means can have the opposite sign to the one inside every group, so a link found between group means says nothing about the members until the members’ own pairs are looked at.</b> Jean’s school means do not show that homework lifts a pupil’s score, and the pupils’ pairs alone do not show it lowers one; something else, which school a pupil attends, moves both.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·stat2.5.1</span><span class="ph understand">understand</span>Why can the slope across group means point the other way from the slope inside every group, and what must be looked at before saying anything about members?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13stat26">
+  <h2 class="sthead"><span class="stno">13stat26</span>Compare Like With Like, Band by Band</h2>
+  <p data-pid="7b40a7">Mike compares deaths in a seaside town where many people retire with deaths in the whole country. The town loses 139 people a year out of 5,000; the country loses 1,160 out of 100,000. The town’s rate is more than twice the country’s. But the town is old, and old people die more everywhere.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>age band</th><th>town people</th><th>town deaths</th><th>country rate per 1,000</th></tr>
+    <tr><th>young</th><td>2,000</td><td>4</td><td>2</td></tr>
+    <tr><th>old</th><td>3,000</td><td>135</td><td>50</td></tr>
+  </table></div>
+  <p data-pid="5126d1">Ask how many would die in the town if each band died at the country’s rate. From here on, a town’s <i>expected deaths</i> are each band’s people times the country’s rate for that band, added over the bands, and its <i>seen over expected</i> is its real deaths over that.</p>
+  <pre class="lines" data-k="ember" data-label="this page: seen over expected">
+2000 \times 0.002 + 3000 \times 0.05 @@ country rates, town bands
+= 4 + 150 = 154 \text{ expected} @@ 
+\htmlClass{new}{\tfrac{139}{154} \approx 0.90} @@ the town is the healthier
+  </pre>
+  <p data-pid="3151db">Like-with-like technique: <b>when a third thing such as age is piled differently in two groups, compare them inside each band of it: either set seen deaths over the deaths the standard rates would give the group’s own bands, or pool the band-by-band risk ratios with weights shared by each band’s count, as 11stat26 pooled odds ratios.</b> Pooled that way, Mike’s two bands give a risk ratio of 1 for the young and 0.9 for the old, about 0.90 together: the same verdict. The rates of the whole town and the whole country, set side by side, were measuring the town’s age.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·stat2.6.1</span><span class="ph understand">understand</span>Why can two groups’ whole rates mislead when a third thing is piled differently in them, and what two ways compare them band by band?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13stat27">
+  <h2 class="sthead"><span class="stno">13stat27</span>Two Fair Analyses of One Change</h2>
+  <p data-pid="ab1664">Two schools give every pupil a test in autumn and again in summer. In school X the mean is 60 both times; in school Y it is 40 both times. Inside each school, the summer score drifts back toward the school’s own mean (13stat8): the best line from autumn to summer has slope one half in both. Terry and Randy are asked whether school X helps its pupils gain more.</p>
+  <p data-pid="55e49c">Terry subtracts each pupil’s autumn score from the summer one. Both schools gain 0 on average, so neither helps more. Randy compares pupils who started level, using each school’s best line (13stat2), which passes through its means.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s pupils who scored 50 in autumn">
+X:\ 60 + 0.5 \times (50 - 60) = 55 @@ a gain of 5
+Y:\ 40 + 0.5 \times (50 - 40) = 45 @@ a loss of 5
+\htmlClass{new}{55 - 45 = 10} @@ X ahead by 10
+  </pre>
+  <p data-pid="a2084a">Both did their sums right. Terry asked whether the two schools changed differently; Randy asked whether two pupils who started level end level. Because the schools started apart, and every score drifts toward its own school’s mean, those two questions have different answers.</p>
+  <p data-pid="b9ac20">Two-questions technique: <b>when groups start apart, “compare the changes” and “compare at the same start” answer different questions and can disagree; state which question is asked before choosing the sum, and neither sum alone shows that the group caused the difference.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·stat2.7.1</span><span class="ph understand">understand</span>When two groups start apart, what different questions do comparing the changes and comparing at the same start answer, and why can they disagree?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13stat28">
+  <h2 class="sthead"><span class="stno">13stat28</span>The Farther Shell Holds More Stars</h2>
+  <p data-pid="ec8988">Sarah reads a catalogue of star distances. Each distance comes from how far the star seems to shift against much farther stars as the earth goes round the sun: the smaller the shift, the farther the star. Every shift is measured with a small error, as likely too big as too small.</p>
+  <p data-pid="9659b9">Sort the stars into three shells at 90, 100 and 110 light years, holding 300, 400 and 500 stars, since a farther shell of the same thickness is bigger. Suppose each reading lands one shell nearer with chance one quarter, one shell farther with chance one quarter, and in the right shell otherwise.</p>
+  <pre class="lines" data-k="ember" data-label="this page: stars read at 100 light years">
+400 \times \tfrac12 = 200 @@ really at 100
+300 \times \tfrac14 = 75 @@ really at 90
+500 \times \tfrac14 = 125 @@ really at 110
+\tfrac{75 \cdot 90 + 200 \cdot 100 + 125 \cdot 110}{400} @@ their mean true distance
+\htmlClass{new}{= 101.25} @@ farther than the reading
+  </pre>
+  <p data-pid="9fe6cb">More stars sit in the farther shell, so more of them are scattered inward than nearer ones are scattered out. Farther-shell technique: <b>when the true values are more crowded on one side of a reading, equal errors both ways still leave the members read at that value lying, on average, toward the crowded side; a star read at some distance is on average farther than read, and the bias grows as the error grows beside the shift.</b></p>
+  <p data-pid="b8fb29">How fast a shell’s count grows, and how the errors are spread, decide the exact correction; that working needs rung 30’s volumes and spreads of error. Here the rule is to trust a catalogue distance most where its error is small beside the shift.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·stat2.8.1</span><span class="ph understand">understand</span>Why do equal errors in both directions still leave members read at one value lying, on average, to one side of it, and when is the bias largest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13stat29">
+  <h2 class="sthead"><span class="stno">13stat29</span>Moves to Watch Out For</h2>
+  <p data-pid="250bcc">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{both groups’ means rose, so all did better}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a member who moved can raise both; check the mean over everyone (13stat21)
+\text{fewer deaths than the town, so the work is safe}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only the well could be hired, and leavers were not counted (13stat22)
+\text{count every year from the start for both groups}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; years before joining could not hold the event; they belong to the other side (13stat23)
+\text{treat only the high risk: most cases are there}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; many people at small risk give more cases than a few at high risk (13stat24)
+\text{the group means rise together, so each member’s do}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the link inside every group can have the opposite sign (13stat25)
+\text{the old town’s whole rate is higher, so it is less healthy}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; compare band by band, or seen over expected (13stat26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·stat2.9.1</span><span class="ph understand">understand</span>Which move above treats a rise in both group means as proof that the members did better, and what check catches it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·stat2.10.1</span><span class="tagq">do</span>Make three groups of members, each with a value, and find a single move of one member that raises all three group means, or show why no single move can.</div>
+  <div class="chq"><span class="chid">13·stat2.10.2</span><span class="tagq">make</span>Make a table of three groups, two members each, in which the slope across group means is zero but the slope inside every group is the same and not zero.</div>
+  <div class="chq"><span class="chid">13·stat2.10.3</span><span class="tagq">converse</span>Moving a member between two groups can raise both means. Decide whether moving one member can lower both means, and give a case or a reason none exists.</div>
+  <div class="chq"><span class="chid">13·stat2.10.4</span><span class="tagq">edge</span>Find what happens to seen over expected when a band holds no members of the group at all, and when the standard rate of a band is zero.</div>
+  <div class="chq"><span class="chid">13·stat2.10.5</span><span class="tagq">open</span>A study must decide which of two fair analyses of change to report before the data come in. Say what about the question asked should settle the choice, and whether any data could settle it instead.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13phys3.html">← 13·phys3 · how long does it take to fall or roll?</a><a href="r13stat3.html">13·stat3 · did the change cause the jump? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="4d724e">Raising both means by moving members is <b>stage migration</b>, also called the <b>Will Rogers phenomenon</b>. Leaving out who could not appear is <b>survivorship bias</b>, and the mill’s case is the <b>healthy worker effect</b>; years credited to a group before a member could have joined it are <b>immortal time</b>, and the error is <b>immortal time bias</b>; counting years watched is <b>person-time</b>. Many at small risk giving most of the cases is the <b>prevention paradox</b>, and treating everyone a little is the <b>population strategy</b>, against the <b>high-risk strategy</b>. Reading members from group means is the <b>ecological fallacy</b>, and a link between group means is an <b>ecological correlation</b>. Expected deaths from standard band rates is <b>indirect standardisation</b>, and seen over expected is the <b>standardised mortality ratio</b>, or <b>SMR</b>; pooling band ratios with weights is the <b>Mantel-Haenszel</b> estimate, and a third thing piled differently in the groups is a <b>confounder</b>. Two fair analyses of change disagreeing is <b>Lord’s paradox</b>, comparing changes is a <b>change score</b> analysis, and comparing at the same start is <b>analysis of covariance</b>. The bias in star distances is the <b>Lutz-Kelker bias</b>, and the shift is a star’s <b>parallax</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="003566">Alvan Feinstein, Daniel Sosin and Carolyn Wells named the Will Rogers phenomenon in 1985, after the comedian’s joke that people who moved from Oklahoma to California raised the average intelligence of both. William Ogle noted in 1885 that working men die less than the whole population, and A. J. McMichael named the healthy worker effect in 1976. Mitchell Gail pointed out immortal time in early heart transplant studies in 1972, and Samy Suissa set the error out for drug studies in 2008. Geoffrey Rose stated the prevention paradox in 1981 and in his book of 1992. William Robinson showed in 1950 that a link between group means can differ in sign from the link among members, and Hanan Selvin named the ecological fallacy in 1958. Nathan Mantel and William Haenszel gave their pooled estimate in 1959. Frederic Lord published his paradox in 1967. Thomas Lutz and Douglas Kelker described the bias in parallax distances in 1973.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

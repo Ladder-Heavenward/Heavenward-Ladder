@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15·meas · How Does a Pressure Difference Tell You the Flow?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r15math.html">← 15·math which way does an inequality bend?</a><a href="r15phys3.html">next: 15·phys3 what does a running total remember? →</a></p>
+  <div class="tags"><span class="tag meas">15·meas · measuring instruments</span></div>
+  <h1>How Does a Pressure Difference Tell You the Flow?</h1>
+  <p data-pid="5b001a">How does a pressure difference tell you the flow? Water and air cannot be weighed as they rush past, and a meter with a wheel in the stream wears, sticks and slows what it measures. But a pressure difference is easy to read: a column of liquid in a bent tube shows it, as 15cvl’s gauges read ρgh. This page turns a pressure difference into a speed with one energy balance, using 15chem’s work and 14phys’s energy of motion, and then follows that one fact through a cutting jet, the push and reach of a hose, meters that narrow a pipe or face the stream, a notch in a creek summed in strips as 15h summed areas, bench meters, a siphon, the opening that keeps a tank from bursting, and a valve with no moving part.</p>
+  <p class="gesture" data-pid="7e5d4b">Where a pressure difference drives a liquid through an opening, the work the pressure does on each cubic metre becomes that cubic metre’s energy of motion: the speed is the square root of twice the pressure difference over the density. Multiply by the opening’s area for the flow, by a measured coefficient for what the ideal leaves out, and by the speed again, with the density, for the push.</p>
+</header>
+
+<section class="class step" data-step="15meas1">
+  <h2 class="sthead"><span class="stno">15meas1</span>A Pressure Difference Becomes a Speed</h2>
+  <p data-pid="0433ab">Terry runs a water jet cutter in a workshop. A pump squeezes water to about 4000 times the air’s pressure, 400 million pascals, and lets it out through a jewel with an opening of 0.05 square millimetres. The jet cuts stone and steel.</p>
+  <p data-pid="1ec9e3">Push a volume V of water through the opening. The pressure does work p times V on it (15chem4), and the water leaves with energy of motion ½ ρV v² (14phys4), where ρ is its density. Set the two equal.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cutter’s jet">
+pV = \tfrac12 \rho V v^2 @@ work in, energy of motion out
+v = \sqrt{2p/\rho} = \sqrt{8 \times 10^5} @@ p = 4 × 10⁸, ρ = 1000
+v \approx 894 \text{ m/s} @@ the ideal jet speed
+Q = Av = 5 \times 10^{-8} \times 894 @@ area times speed
+\approx 4.5 \times 10^{-5}\ \text{m}^3/\text{s} @@ about 2.7 litres a minute
+\htmlClass{new}{pQ \approx 17.9 \text{ kW}} @@ the power carried
+  </pre>
+  <p data-pid="e891a2">Jet technique: <b>a pressure difference p driving a liquid of density ρ out through an opening gives a jet speed of √(2p/ρ); a depth h of liquid above the opening gives p = ρgh and so √(2gh); the flow is the opening’s area times the speed, and the power carried is p times the flow.</b> Real jets run a little slower and narrower, and the next footings measure by how much.</p>
+  <p data-pid="72e957">The power is spent along the cut. In a rough first model the depth cut grows with the energy delivered per millimetre of cut, the power over the speed the head moves at, so halving that speed nearly doubles the depth. Real cuts deepen somewhat less, and shops read depth against head speed from tables of trial cuts.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·meas.1.1</span><span class="ph understand">understand</span>How does the energy balance turn a pressure difference into a jet speed, and how are the flow and the power found from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15meas2">
+  <h2 class="sthead"><span class="stno">15meas2</span>The Push and the Reach of a Jet</h2>
+  <p data-pid="d1b7c4">Jean holds a fire hose with a smooth nozzle 25 millimetres across, an opening of about 4.9 square centimetres. The pressure at the nozzle is 3.5 times the air’s, 350 thousand pascals above it. The hose shoves back hard, and the stream lands a long way off.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the nozzle">
+v = \sqrt{2 \times 350\,000 / 1000} \approx 26.5 \text{ m/s} @@ jet technique (15meas1)
+Q = 4.9 \times 10^{-4} \times 26.5 \approx 0.013\ \text{m}^3/\text{s} @@ about 780 litres a minute
+\rho Q v = 1000 \times 0.013 \times 26.5 @@ momentum leaving each second
+\htmlClass{new}{\approx 344 \text{ N}} @@ twice p times the area
+  </pre>
+  <p data-pid="74adff">Each second a mass ρQ of water leaves at speed v, so momentum ρQv leaves each second. The impulse that gives it comes from the nozzle (14phys6), and by the third law (14phys2) the water pushes back on the nozzle as hard. Since ρAv² = 2p A, the push is twice the pressure times the area, not once.</p>
+  <p data-pid="670229">Held level 1.2 metres up, the stream falls as a dropped body does (13phys2) while it moves on at 26.5 metres a second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the reach, held level">
+\tfrac12 g t^2 = 1.2,\ \ t \approx 0.49 \text{ s} @@ the fall time
+\htmlClass{new}{26.5 \times 0.49 \approx 13 \text{ m}} @@ the reach, before air slows it
+  </pre>
+  <p data-pid="5e65ad">Push technique: <b>a jet of flow Q and speed v pushes back on its nozzle with ρQv, which is twice the pressure difference times the opening’s area; held level at height h, it reaches about v√(2h/g).</b> Aimed upward, the reach needs the angles of rung 21, and air shortens every real stream.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·meas.2.1</span><span class="ph understand">understand</span>What sets the push of a jet on its nozzle, why is it twice the pressure times the area, and how is the reach found when the nozzle is held level?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15meas3">
+  <h2 class="sthead"><span class="stno">15meas3</span>Reading Flow From a Narrowing</h2>
+  <p data-pid="e2a394">Mike checks the flow in an irrigation main. A section of it narrows smoothly from 0.01 to 0.0025 square metres and widens again. A U-tube holding mercury is joined to the wide part and the throat; the mercury stands 40 millimetres higher in the arm joined to the throat.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the narrowing">
+\Delta p = (13\,600 - 1000) \times 9.8 \times 0.04 @@ the columns balance (15cvl)
+\Delta p \approx 4939 \text{ Pa} @@ wide part over throat
+A_1 v_1 = A_2 v_2,\ \ v_1 = \tfrac14 v_2 @@ the same flow passes both
+\Delta p = \tfrac12 \rho (v_2^2 - v_1^2) = \tfrac12 \rho\, v_2^2 \cdot \tfrac{15}{16} @@ energy balance
+v_2 \approx 3.25 \text{ m/s},\ \ Q \approx 0.0081\ \text{m}^3/\text{s} @@ about 8 litres a second
+\htmlClass{new}{\times\, 0.98 \text{ for a smooth narrowing}} @@ the discharge coefficient
+  </pre>
+  <p data-pid="71677c">From here on, a meter’s <i>discharge coefficient</i> is the measured ratio of its true flow to the ideal flow from the energy balance. A smooth narrowing loses little, about 0.98. A thin plate with a hole is cheaper, but the stream narrows past the hole and churns after it, and its coefficient is nearer 0.6.</p>
+  <p data-pid="2eb59d">Mike then pushes a bent tube into the wide part, its mouth facing the stream. The water at the mouth is brought to rest, so the pressure there is higher than the side pressure by ½ ρ v₁², about 329 pascals: 34 millimetres of water in a U-tube. That reads the speed at one point, here 0.81 metres a second.</p>
+  <p data-pid="ff297c">Narrowing technique: <b>a narrowing in a pipe trades pressure for speed; reading the pressure drop with a U-tube, as the weight of a column, and using the same flow through both areas gives the throat speed and so the flow, times the meter’s discharge coefficient; a tube facing the stream reads ½ ρv² at its mouth and so the speed at one point.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·meas.3.1</span><span class="ph understand">understand</span>How does a narrowing in a pipe and a U-tube give the flow, what does a discharge coefficient correct, and what does a tube facing the stream read?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15meas4">
+  <h2 class="sthead"><span class="stno">15meas4</span>A Notch in a Creek, and Strips Across a River</h2>
+  <p data-pid="51fe0d">Evita measures the flow of a creek. She builds a board across it with a rectangular notch 0.5 metres wide; the water upstream stands 0.2 metres above the notch’s floor. At depth y below the upstream surface, water leaves through the notch at √(2gy) (15meas1), faster near the floor than near the top.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the notch, in strips">
+Q = b\sqrt{2g}\textstyle\int_0^H \sqrt{y}\,dy @@ strips of the notch (15h)
+\textstyle\int_0^H \sqrt{y}\,dy = H\sqrt{H} - \int_0^{\sqrt H} x^2\,dx @@ the box less the area beside the curve
+= H^{3/2} - \tfrac13 H^{3/2} = \tfrac23 H^{3/2} @@ area under a power (15i5)
+Q = \tfrac23 \times 0.5 \times 4.43 \times 0.0894 \approx 0.132 @@ ideal, in m³/s
+\htmlClass{new}{\times\, 0.62 \approx 0.082\ \text{m}^3/\text{s}} @@ times the discharge coefficient
+  </pre>
+  <p data-pid="def34f">In flood the notch would be swamped. Then Evita wades across in steps, reading the depth and the stream’s mean speed at each, and adds speed times depth times step width, as 15h added strips.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>step</th><th>width</th><th>depth</th><th>mean speed</th><th>flow</th></tr>
+    <tr><th>1</th><td>2 m</td><td>0.4 m</td><td>0.3 m/s</td><td>0.24</td></tr>
+    <tr><th>2</th><td>2 m</td><td>0.8 m</td><td>0.6 m/s</td><td>0.96</td></tr>
+    <tr><th>3</th><td>2 m</td><td>1.0 m</td><td>0.7 m/s</td><td>1.40</td></tr>
+    <tr><th>4</th><td>2 m</td><td>0.5 m</td><td>0.4 m/s</td><td>0.40</td></tr>
+  </table></div>
+  <p data-pid="8bcaef">The four strips carry 3.0 cubic metres a second. She pairs each gauged flow with the level on a post in the creek, on many days, and keeps the pairs as a table; from then on a glance at the post gives the flow. Gauging technique: <b>a notch turns the head above its floor into a flow, ⅔ b√(2g) H to the power three halves times its coefficient; where no notch fits, add speed times depth times width over strips across the stream, and pair such flows with the level on a fixed post to read flow from level ever after.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·meas.4.1</span><span class="ph understand">understand</span>Why does the flow over a notch grow as the head to the power three halves, and how are strips across a river and a post in it used to read its flow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15meas5">
+  <h2 class="sthead"><span class="stno">15meas5</span>Meters on the Bench</h2>
+  <p data-pid="faba66">Randy’s lab has a loop of pipe with five other meters on it, each turning a different reading into a flow or a speed.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>meter</th><th>what it reads</th><th>turned into flow or speed by</th></tr>
+    <tr><th>float in a tapered tube</th><td>the float’s height</td><td>a fixed pressure drop: the gap’s area sets the flow</td></tr>
+    <tr><th>chambers that fill and empty</th><td>turns of a shaft</td><td>volume per turn times turns per second</td></tr>
+    <tr><th>heated wire</th><td>power to keep it hot</td><td>a table of power against speed from a calibration</td></tr>
+    <tr><th>two crossed laser beams</th><td>a beat in the scattered light</td><td>beats per second times the stripe spacing</td></tr>
+    <tr><th>two flash pictures</th><td>how far specks moved</td><td>distance over the time between pictures</td></tr>
+  </table></div>
+  <p data-pid="39de29">The float settles where the stream’s push holds it up: its weight less its lift in the liquid equals the pressure drop across it times its area. That fixes the drop, so by 15meas1 the speed through the gap is fixed too, and the flow is the gap’s area times that speed. In a tube that widens evenly, the gap grows evenly with height, so the scale is marked in equal steps.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the float">
+\Delta p \cdot A_{\text{float}} = \text{weight} - \text{lift} @@ a fixed drop
+Q = C\, A_{\text{gap}} \sqrt{2\Delta p/\rho} @@ jet technique, fixed speed
+\htmlClass{new}{Q \text{ grows with } A_{\text{gap}}} @@ and the gap with the height
+  </pre>
+  <p data-pid="bc2dce">Bench technique: <b>a flow meter turns something easy to read into flow: a force balance on a float, a counted volume, heat carried off, a beat between light waves (6phys10’s counted beats), or a distance between two pictures over the time between them; each needs one constant fixed by calibration or by the instrument’s build.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·meas.5.1</span><span class="ph understand">understand</span>Name the reading each bench meter takes, and say how a float in a tapered tube turns a force balance into a flow.</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15meas6">
+  <h2 class="sthead"><span class="stno">15meas6</span>The Speed and Lift of a Siphon</h2>
+  <p data-pid="f6e0ac">Sarah empties a water butt with a hose over its rim. Its outlet is 0.8 metres below the water’s surface, and its bore is 2 square centimetres. 12phys34 showed the drop drives the flow; the jet technique gives its speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the hose">
+v = \sqrt{2 \times 9.8 \times 0.8} \approx 3.96 \text{ m/s} @@ jet technique, the drop
+Q = 2 \times 10^{-4} \times 3.96 \approx 0.79 \text{ L/s} @@ before friction in the hose
+  </pre>
+  <p data-pid="309edf">At the top of the bend, a metres above the surface, the water moves at the same speed. Its pressure is the air’s, less ρga for the climb, less ½ ρv² for the speed. If it falls to water’s vapour push, about 2300 pascals at room temperature, the water boils there and the siphon breaks.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the highest bend">
+101\,325 - 9800a - 7840 \ge 2300 @@ air, climb, speed, vapour
+\htmlClass{new}{a \le 9.3 \text{ m}} @@ a still column reaches 10.1
+  </pre>
+  <p data-pid="81b942">The speed term ½ ρv² is exactly ρg times the drop, so the faster the siphon runs the lower its bend must be. Siphon technique: <b>a siphon runs at √(2g) times the root of the drop from surface to outlet, and its bend can stand above the surface at most the height of a column the air’s pressure holds, less the liquid’s vapour push, less the drop to the outlet.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·meas.6.1</span><span class="ph understand">understand</span>What sets the speed of a siphon, and why does a faster siphon allow a lower bend?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15meas7">
+  <h2 class="sthead"><span class="stno">15meas7</span>An Opening That Keeps a Tank Whole</h2>
+  <p data-pid="9a7409">Claire looks after a water tank rated for 11 times the air’s pressure. If an outlet valve sticks shut, its pump can force in at most 0.02 cubic metres a second. A relief valve set to open at 10 times the air’s pressure must pass all of that before the tank passes 11.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sizing the relief opening">
+\Delta p = 11 \times 10^5 - 1 \times 10^5 = 10^6 \text{ Pa} @@ tank to open air
+v = \sqrt{2 \times 10^6/1000} \approx 44.7 \text{ m/s} @@ jet technique
+A = \tfrac{Q}{C v} = \tfrac{0.02}{0.6 \times 44.7} @@ a sharp opening, C ≈ 0.6
+\htmlClass{new}{A \approx 7.5 \text{ cm}^2} @@ at least this opening
+  </pre>
+  <p data-pid="55c988">A thin disc that bursts at a set pressure does the same job once, opening a fixed hole, and is sized the same way. Relief technique: <b>find the worst flow that can enter, take the highest pressure the vessel may reach, and size the opening so that its discharge coefficient times its area times √(2Δp/ρ) passes that flow.</b></p>
+  <p data-pid="6135d3">Gas relief is harder: a gas swells as its pressure falls through the opening, and past a certain pressure ratio its flow stops growing. That needs powers to any exponent, which rung 17 brings.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·meas.7.1</span><span class="ph understand">understand</span>How is a relief opening sized for a liquid, and which three things must be known first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15meas8">
+  <h2 class="sthead"><span class="stno">15meas8</span>A One-Way Channel With No Moving Part</h2>
+  <p data-pid="480bbc">Joy tests a channel cut in a plate, with a row of side loops that leave the main channel and rejoin it. She pumps the same flow through it each way and reads the pressure drop with a U-tube: 3 kilopascals forward, 6 kilopascals backward.</p>
+  <p data-pid="82e730">From here on, a channel’s <i>one-way ratio</i> is its pressure drop backward over its pressure drop forward, at the same flow. Joy’s channel has a ratio of 2: it passes flow both ways, but resists one way twice as hard.</p>
+  <p data-pid="405cdd">Forward, the loops are side turnings the stream mostly passes by. Backward, part of the stream is steered into each loop and brought round to meet the main stream head on. Two streams of equal momentum per second meeting head on add to no momentum, so their energy of motion is not carried on; it is churned into swirl and warmth, and the pump must supply it again as pressure.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a loop meeting the stream">
+\rho q v + \rho q(-v) = 0 @@ momentum per second, head on
+\htmlClass{new}{\text{lost: about } \tfrac12 \rho v^2 \text{ per cubic metre}} @@ at each meeting
+  </pre>
+  <p data-pid="1d7ea9">One-way technique: <b>measure the pressure drop for the same flow each way and take the ratio; a channel whose loops turn part of the backward stream to meet the main stream head on loses that part’s energy of motion at each meeting, so it resists backward flow more.</b> The ratio grows with the flow’s speed, since the loss goes as v², and is small for slow, smooth flows.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·meas.8.1</span><span class="ph understand">understand</span>How is the one-way ratio of a channel measured, and why does a stream turned back to meet itself head on lose pressure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15meas9">
+  <h2 class="sthead"><span class="stno">15meas9</span>Moves to Watch Out For</h2>
+  <p data-pid="493ff6">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+v = 2p/\rho\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the energy balance gives the square root: v = √(2p/ρ) (15meas1)
+\text{push} = p \times A\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the push is ρQv, twice the pressure times the area (15meas2)
+Q = A\sqrt{2\Delta p/\rho},\ \text{exactly}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the stream narrows and churns; multiply by the discharge coefficient (15meas3)
+\text{notch flow grows as the head}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the strips give the head to the power three halves (15meas4)
+\text{a running siphon lifts as a still column}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the speed takes away the drop to the outlet from the highest bend (15meas6)
+\text{size relief at the set pressure}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it must pass the worst flow by the highest pressure the vessel may reach (15meas7)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·meas.9.1</span><span class="ph understand">understand</span>Which move above forgets that a jet’s push carries the speed twice, and which footing gives the push in its place?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">15·meas.10.1</span><span class="tagq">do</span>For a nozzle of known area at a known pressure, find the jet speed, the flow, the push on the nozzle and the reach when held level at a known height, and say which of these air would change most.</div>
+  <div class="chq"><span class="chid">15·meas.10.2</span><span class="tagq">make</span>Design a narrowing meter for a pipe and a flow of your choosing, so that a U-tube of water reads a drop of a convenient height at the largest flow.</div>
+  <div class="chq"><span class="chid">15·meas.10.3</span><span class="tagq">converse</span>The jet technique gives the speed from the pressure difference. Decide whether a measured jet speed and a measured flow are enough to find the opening’s discharge coefficient, and what else must be known.</div>
+  <div class="chq"><span class="chid">15·meas.10.4</span><span class="tagq">edge</span>Say what the narrowing technique gives when the throat is as wide as the pipe, and what a tube facing the stream reads in still water.</div>
+  <div class="chq"><span class="chid">15·meas.10.5</span><span class="tagq">open</span>A meter in a pipe always disturbs the flow it measures. Say which of the meters on this page disturbs least, and what you would compare to decide.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r15math.html">← 15·math · which way does an inequality bend?</a><a href="r15phys3.html">15·phys3 · what does a running total remember? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ea75dc">The energy balance along a stream is <b>Bernoulli’s principle</b>, and the speed √(2gh) is <b>Torricelli’s law</b>. The cutter is a <b>water jet cutter</b> (with sand added, an abrasive jet), and the push on a nozzle is its <b>nozzle reaction</b>; a large fixed nozzle is a monitor or water cannon. The narrowing is a <b>Venturi meter</b>, the plate with a hole an <b>orifice plate</b>, the tube facing the stream a <b>Pitot tube</b>, the U-tube a <b>manometer</b>, and the coefficient the <b>discharge coefficient</b>. A notch is a <b>weir</b>; the rectangular weir’s flow is the <b>Poleni</b> or Francis formula. Strips across a river are the <b>velocity-area method</b> of <b>stream gauging</b>, the post’s level is the <b>stage</b>, and the table of pairs the <b>rating curve</b>. The float meter is a <b>rotameter</b> or variable-area meter, the chamber meter a <b>positive displacement meter</b>, the heated wire a <b>hot-wire anemometer</b>, the crossed beams <b>laser Doppler velocimetry</b>, and the two pictures <b>particle image velocimetry</b>. Boiling at the bend is <b>cavitation</b> at the <b>vapour pressure</b>. The relief valve is a <b>pressure relief valve</b>, the disc a <b>rupture disc</b> or bursting disc, and the rise allowed above the set pressure the <b>overpressure</b>. The one-way channel is a <b>Tesla valve</b>, and its one-way ratio its <b>diodicity</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2e70ad">Evangelista Torricelli gave the speed of water leaving a vessel in 1643. Daniel Bernoulli published his <i>Hydrodynamica</i> in 1738. Giovanni Poleni gave the weir formula in 1717. Henri Pitot described his tube in 1732. Giovanni Battista Venturi studied flow through narrowings in 1797, and Clemens Herschel built the first Venturi meter in 1887. Louis Vessot King worked out the heated wire’s law in 1914. Nikola Tesla patented his valve in 1920. Yeh and Cummins first measured flow speed with laser light in 1964.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

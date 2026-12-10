@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·mech2 · How Are Goods Moved by Rail, Pipe and Crane?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16logi2.html">← 16·logi2 how long does the rush-hour queue last?</a><a href="r16mech3.html">next: 16·mech3 how is a spring chosen for the job? →</a></p>
+  <div class="tags"><span class="tag mech">16·mech2 · mechanical engineering</span></div>
+  <h1>How Are Goods Moved by Rail, Pipe and Crane?</h1>
+  <p data-pid="48f4c5">How are goods moved by rail, pipe and crane? Coal, grain, fuel and boxed goods move in bulk by a few plain means: gravity rolls a wagon down a slope, an engine pulls a string of them, a pump pushes a liquid along a pipe, and a crane runs up and down a rack. Each has a size set by resistance, speed and distance. 16phys3’s work-energy says how high a slope must be for a wagon to roll far enough; a chain of wagons says how long a train a coupler can pull; 16logi6’s flow, area times speed, times a pig in a pipe; two clocks find a leak; and an average over a rectangle, 16g’s average made two-way, times a crane. This page sizes a hump, sorts wagons in few passes, finds the longest train, times a pig and the mix between two batches, finds a leak, keeps solids moving in a pipe, pushes a capsule, times a store crane, and finds how much fuel a ship holds.</p>
+  <p class="gesture" data-pid="9b8c6d">A wagon’s energy at the end of its roll is its energy at the top, plus the height it fell, less the rolling resistance times the distance. The pull on a coupler is the resistance of everything behind it. In a pipe, speed is flow over area, and a pressure wave reaching two ends at two times names the place it started. A crane goes both ways at once, so its time to a slot is the longer of the two; average that over the rack face. A tank’s fuel is its depth, corrected for tilt, read through its table and turned to tonnes.</p>
+</header>
+
+<section class="class step" data-step="16mech21">
+  <h2 class="sthead"><span class="stno">16mech21</span>How High the Hump</h2>
+  <p data-pid="b6ba8e">Randy runs a hump yard. An engine pushes a string of wagons slowly up a small hill, the hump; at the top each wagon is uncoupled and rolls down on its own into one of many sorting tracks. The hardest-rolling wagon must still reach the far end of the longest track, 800 metres off, and the easiest-rolling one must not slam into the wagons already there.</p>
+  <p data-pid="bb271f">Each wagon feels 13mech’s rolling law, a resistance of c times its weight, with c about 0.004 for a stiff wagon in cold weather and 0.001 for a free one. It leaves the top at 1.5 metres a second. By work-energy (16phys3), per kilogram, its energy at the end is its energy at the top plus the fall less the work of the resistance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the hump, per kilogram of wagon">
+\tfrac12 v^2 = \tfrac12 v_0^2 + g h - c\,g\,L @@ work-energy (16phys3)
+v = 0 \text{ at } L:\ \ h = c L - \tfrac{v_0^2}{2g} @@ the stiff wagon just arrives
+h = 0.004 \times 800 - 0.11 \approx 3.1 \text{ m} @@ 
+c = 0.001:\ \ \tfrac12 v^2 \approx 1.1 + 30.4 - 7.8 \approx 23.7 @@ joules per kg
+\htmlClass{new}{80\,000 \times (23.7 - 1.1) \approx 1.8 \text{ MJ}} @@ an 80 t wagon, for the retarders
+  </pre>
+  <p data-pid="0bb158">The free wagon would reach the end at about 6.9 metres a second. Squeezing rails along the track, the retarders, grip its wheels and take out the extra, so it couples gently at about the speed it left the top. Hump technique: <b>make the hump high enough that the hardest-rolling wagon reaches the far end of the longest track, its height the rolling resistance times the distance less the starting speed’s share; the retarders must take from easier-rolling wagons the energy left over, so they couple gently.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·mech2.1.1</span><span class="ph understand">understand</span>How is the height of a hump found from rolling resistance and distance, and what energy must the retarders take out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16mech22">
+  <h2 class="sthead"><span class="stno">16mech22</span>Sorting Wagons in Few Passes</h2>
+  <p data-pid="3bf151">Randy’s yard has 8 sorting tracks, but a local train must drop wagons at 50 sidings in the order it reaches them. One pass over the hump sorts wagons onto 8 tracks: enough to split 8 destinations, not 50. Number the sidings 0 to 63 in eights and ones: siding 21 is 2 eights and 5 ones.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two passes for up to 64 sidings">
+\text{pass 1: track} = \text{ones digit} @@ eight groups
+\text{pull tracks } 0, 1, \ldots, 7 \text{ in turn} @@ over the hump again
+\text{pass 2: track} = \text{eights digit} @@ ones stay in order
+\htmlClass{new}{8^2 = 64 \ge 50:\ \text{two passes}} @@ couple tracks 0 to 7
+  </pre>
+  <p data-pid="d0362e">In the second pass each track receives its wagons in the order of their ones digits, because pass 1 left them in that order. So each track ends sorted, and the tracks coupled in turn make the whole train in order of sidings.</p>
+  <p data-pid="3af4ad">Sorting-pass technique: <b>with k sorting tracks, one pass splits by one digit in base k; sort by the last digit first and then by each earlier one, pulling the tracks in order between passes, and p passes sort up to k to the power p destinations.</b> So the fewest passes is the least p with k to the p at least the number of destinations.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·mech2.2.1</span><span class="ph understand">understand</span>How many passes over a hump does it take to put wagons in order for many destinations, and why does each pass keep the order of the one before?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16mech23">
+  <h2 class="sthead"><span class="stno">16mech23</span>How Long a Train a Coupler Can Pull</h2>
+  <p data-pid="9ae525">Mike drives a freight train up a long climb that rises 1 metre in every 100, the steepest on the line. Each wagon weighs 100 tonnes and rolls with c = 0.002. At a steady speed the pull on any coupler is the resistance of all the wagons behind it: their rolling resistance plus the share of their weight along the slope (13mech).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pull along the train">
+100\,000 \times 9.8 \times (0.002 + 0.01) \approx 11.8 \text{ kN} @@ each wagon
+\text{coupler behind the engine: } N \times 11.8 \text{ kN} @@ all N wagons behind it
+N \times 11.8 \le 1000 \Rightarrow N \le 84 @@ the coupler’s working limit
+\htmlClass{new}{\text{engines mid-train: } N \le 168} @@ each half pulled by its own
+  </pre>
+  <p data-pid="f65d04">The pull falls in a straight line down the train, from its whole at the head to nothing at the tail. Put a second set of engines in the middle, worked by radio from the head: the front engines pull only the front half and the middle ones the back half, so the largest pull is halved and the train can be twice as long. Engines at the tail, pushing, do the same for the back.</p>
+  <p data-pid="6c7b0d">Train-length technique: <b>at steady speed the pull on each coupler is the rolling and climbing resistance of every wagon behind it, greatest behind the leading engines; the longest train has that greatest pull equal to the coupler’s limit, and engines spread through the train, each pulling its own share, divide the greatest pull by the number of groups.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·mech2.3.1</span><span class="ph understand">understand</span>Where along a train is the pull on a coupler largest, and why do engines placed in the middle let the train be longer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16mech24">
+  <h2 class="sthead"><span class="stno">16mech24</span>A Pig, and the Mix Between Two Batches</h2>
+  <p data-pid="eead1f">Jean runs a fuel pipeline 120 km long with a bore half a metre across. It carries 1,800 cubic metres an hour, one batch after another: petrol, then diesel. To clean the pipe she sends a pig, a plug that fits the bore and rides along with the flow. By 16logi6, the flow is the area times the speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pig, and the mixed slug">
+A = \pi \times 0.25^2 \approx 0.196 \text{ m}^2 @@ the bore
+v = 0.5 \div 0.196 \approx 2.55 \text{ m/s} @@ 1800 m³/h is 0.5 m³/s
+120\,000 \div 2.55 \approx 47\,000 \text{ s} \approx 13 \text{ h} @@ the pig’s trip
+300 \text{ m after } 30 \text{ km}:\ 300\sqrt{4} = 600 \text{ m} @@ mix grows as the square root
+\htmlClass{new}{600 \times 0.196 \approx 118 \text{ m}^3 \text{ of mix}} @@ to the lower grade
+  </pre>
+  <p data-pid="aa7572">Where petrol meets diesel with no pig between them, the two stir into each other, and the mixed stretch grows as the batches travel. Measured on this line, it grows as the square root of the distance: four times the distance, twice the mix. The mix is cut out at the far end and sent to the lower grade. Why stirring by chance gives a square root is taken up once statistics begins at rung 30.</p>
+  <p data-pid="bb030c">Pig-and-batch technique: <b>a pig moves at the flow over the bore’s area, so its trip takes the length over that speed; the mixed slug between two batches grows as the square root of the distance travelled, and its volume, the bore’s area times its length, is the fuel to be downgraded.</b> A pig run between two batches, as a moving wall, keeps the mix small.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·mech2.4.1</span><span class="ph understand">understand</span>How is a pig’s travel time found from the flow and the bore, and how does the mixed slug between two batches grow with distance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16mech25">
+  <h2 class="sthead"><span class="stno">16mech25</span>Finding a Leak From Two Clocks</h2>
+  <p data-pid="f18289">On Jean’s line a valve joint starts to leak. The pressure drops suddenly at the leak, and the drop runs both ways along the pipe at the speed of sound in the fuel, as 14mech23’s surge did, about 1,000 metres a second in a steel pipe. Gauges at the two ends, on clocks kept in step, see the drop at different times.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the leak’s place, x from the inlet">
+t_1 = t_0 + x / a,\ \ t_2 = t_0 + (L - x) / a @@ t₀ unknown
+t_2 - t_1 = (L - 2x)/a @@ t₀ cancels
+x = \tfrac12 \big(L - a\,(t_2 - t_1)\big) @@ 
+\htmlClass{new}{t_2 - t_1 = 40 \text{ s}:\ x = 40 \text{ km}} @@ L = 120 km, a = 1000 m/s
+  </pre>
+  <p data-pid="095f0d">The moment the leak began is not known and is not needed: it cancels in the difference. An error of one second in the difference moves the answer by 500 metres, half the wave’s speed times the second, so the clocks must agree closely.</p>
+  <p data-pid="9f8d21">Two-clock technique: <b>a sudden pressure drop runs both ways along a line at the speed of sound in its fluid; the difference of its arrival times at the two ends gives the place, half of the length less the speed times the difference, measured from the end that heard it first.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·mech2.5.1</span><span class="ph understand">understand</span>How do the arrival times of a pressure drop at the two ends of a pipeline give the place of a leak, and why is the starting moment not needed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16mech26">
+  <h2 class="sthead"><span class="stno">16mech26</span>Fast Enough That Nothing Settles</h2>
+  <p data-pid="48f074">Joy works at a mine that sends crushed rock mixed with water through a pipe 0.3 m across. If the mix moves too slowly, the grains fall to the bottom, build a bed, and choke the pipe. Faster flow stirs them up; the question is the least speed that keeps them moving.</p>
+  <p data-pid="a0d9df">Tests on many pipes give a rule: the least speed grows as the square root of the bore, of g, and of how much denser the grains are than water, times a figure measured for the grain size, about 1.3 for coarse sand.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the least speed for sand">
+v_{\text{min}} = F\sqrt{2\,g\,D\,(s - 1)} @@ s: grains’ density over water’s
+= 1.3\sqrt{2 \times 9.8 \times 0.3 \times 1.65} @@ sand: s = 2.65
+\htmlClass{new}{\approx 4.0 \text{ m/s}} @@ run a little above it
+  </pre>
+  <p data-pid="749cbc">Least-speed technique: <b>a mix of solids in a liquid keeps moving only above a least speed that grows as the square root of the bore and of the solids’ extra density, times a measured figure; run above it, but not far above, since the pump’s work grows fast with speed (12mech).</b> A larger pipe needs a larger least speed, so a long line is not simply made wider.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·mech2.6.1</span><span class="ph understand">understand</span>What sets the least speed at which solids stay moving in a pipe, and why does a wider pipe need a faster flow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16mech27">
+  <h2 class="sthead"><span class="stno">16mech27</span>A Capsule Pushed by the Air</h2>
+  <p data-pid="12c49c">Claire’s hospital sends blood samples between floors in capsules that fly through tubes 110 mm across. A blower pulls 0.06 cubic metres of air a second out ahead of the capsule, so the pressure behind is higher than in front. The capsule weighs 1 kg and rubs on the tube with a force of about 0.3 times its weight. By 9mech1, the push on the capsule is that difference times the tube’s area.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a 1 kg capsule">
+A = \pi \times 0.055^2 \approx 0.0095 \text{ m}^2 @@ the tube
+\text{level: } \Delta p \ge 0.3 \times 9.8 \div 0.0095 \approx 310 \text{ Pa} @@ beat its rubbing
+\text{straight up: } \Delta p \ge 9.8 \div 0.0095 \approx 1030 \text{ Pa} @@ beat its weight
+\htmlClass{new}{v \approx 0.06 \div 0.0095 \approx 6.3 \text{ m/s}} @@ it rides with the air
+  </pre>
+  <p data-pid="64d07a">The capsule nearly fills the tube, so it moves with the air, at the blower’s flow over the area. The pressure difference only has to beat the capsule’s rubbing on a level run, or its weight going straight up; above that the extra speeds it until the rubbing grows to match.</p>
+  <p data-pid="935525">Capsule technique: <b>a capsule in a tube is pushed by the pressure difference times the tube’s area; it moves when that push beats its rubbing and its weight along the tube, and once moving it travels at the air’s flow over the area.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·mech2.7.1</span><span class="ph understand">understand</span>What must the pressure difference across a capsule beat for it to move, and what sets its speed once it moves?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16mech28">
+  <h2 class="sthead"><span class="stno">16mech28</span>How Long a Store Crane Takes</h2>
+  <p data-pid="c1615c">Terry’s warehouse keeps pallets in a rack 90 metres long and 20 metres high, served by a crane that runs along at 3 metres a second and lifts at 1 metre a second, both at once. To reach a slot it takes the longer of its two times. The farthest slot is 30 seconds away along and 20 up. Scale both times by the larger, 30 seconds: the rack face becomes a box 1 wide and b = 2/3 high in time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the average trip to a slot picked at random">
+u \ge b:\ \ \max(u, w) = u @@ along takes longer
+u \lt b:\ \ \text{average over } w = \tfrac{u^2 + b^2}{2b} @@ slice at u (16k)
+\textstyle\int_b^1 u\,du + \tfrac1b \int_0^b \tfrac{u^2 + b^2}{2}\,du @@ average over the box (16g)
+= \tfrac12 + \tfrac{b^2}{6} @@ 
+\htmlClass{new}{30 \times 2 \times (\tfrac12 + \tfrac{4}{54}) \approx 34.4 \text{ s}} @@ there and back
+  </pre>
+  <p data-pid="c61d73">A trip that stores one pallet and fetches another goes from the door to one slot, on to a second, and back. The average gap between two random slots needs areas over two points at once, built at 28j; the result for this rack is about 46 seconds for the two jobs, against 69 for two separate trips.</p>
+  <p data-pid="69c484">Crane-cycle technique: <b>a crane moving along and up at once reaches a slot in the longer of its two times; with the rack scaled so the larger time is 1 and the smaller is b, the average one-way time to a random slot is a half plus b squared over 6, so a single store or fetch takes the larger time times one plus b squared over 3.</b> Pairing a store with a fetch saves the second trip home.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·mech2.8.1</span><span class="ph understand">understand</span>How is the average time for a store crane to reach a random slot found, and why does pairing a store with a fetch save time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16mech29">
+  <h2 class="sthead"><span class="stno">16mech29</span>How Much Fuel Is in the Tanks</h2>
+  <p data-pid="ac5e91">Sarah surveys a ship’s fuel before it takes on more. She lowers a tape down a tank’s sounding pipe and reads 2.40 m. But the ship is trimmed 1.5 m deeper at the stern over its 150 m length, and the pipe is 6 m aft of the tank’s middle, so it reads deep. Then she reads the volume from the tank’s table, as 9nav53 read a ship’s marks, and turns it to tonnes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one tank">
+2.40 - 1.5 \times \tfrac{6}{150} = 2.34 \text{ m} @@ trim correction
+2.30 \to 412.0,\ \ 2.40 \to 430.0 \text{ m}^3 @@ the tank table
+412.0 + 0.4 \times 18.0 = 419.2 \text{ m}^3 @@ a straight line between (9e)
+419.2 \times (1 - 0.00064 \times 35) \approx 409.8 @@ m³ at 15 °C; fuel at 50 °C
+\htmlClass{new}{409.8 \times 0.980 \approx 401.6 \text{ t}} @@ density at 15 °C
+  </pre>
+  <p data-pid="841a9d">A ship leaning to one side gets a second correction of the same kind, for the pipe’s distance from the tank’s middle across the ship. Warm fuel has swelled, so its volume is brought back to what it would be at 15 °C before the density, measured at 15 °C, turns it to tonnes.</p>
+  <p data-pid="eb6207">Fuel-survey technique: <b>read each tank’s depth, correct it for trim and lean by the slope times the pipe’s distance from the tank’s middle, read the volume from the tank table by a straight line between rows, bring it to the standard temperature, and multiply by the density there.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·mech2.9.1</span><span class="ph understand">understand</span>What corrections turn a tape reading in a fuel tank into tonnes, and why is the volume brought to a standard temperature first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16mech210">
+  <h2 class="sthead"><span class="stno">16mech210</span>Moves to Watch Out For</h2>
+  <p data-pid="deaae5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{hump high enough for the easiest roller}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the hardest roller must reach the far end; the retarders slow the easy ones (16mech21)
+\text{fifty destinations need fifty passes}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; p passes over k tracks sort k to the p destinations (16mech22)
+\text{the pull is the same on every coupler}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is the resistance of the wagons behind, greatest at the head (16mech23)
+\text{twice the distance, twice the mix}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the mix grows as the square root of the distance (16mech24)
+x = a\,(t_2 - t_1)\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the place is half the length less the speed times the difference (16mech25)
+\text{crane time} = \text{along time} + \text{up time}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it moves both ways at once, so it takes the longer of the two (16mech28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·mech2.10.1</span><span class="ph understand">understand</span>Which move above forgets that a crane moves along and up at the same time, and what time does it really take to a slot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·mech2.11.1</span><span class="tagq">do</span>Take a hump yard of your own: a longest track, the rolling figures of a stiff and a free wagon, and a starting speed. Find the hump’s height and the energy the retarders must take from the free wagon.</div>
+  <div class="chq"><span class="chid">16·mech2.11.2</span><span class="tagq">make</span>Make up a pipeline length, a wave speed and a leak’s place, work out the two arrival times, and check that the two-clock rule gives the place back.</div>
+  <div class="chq"><span class="chid">16·mech2.11.3</span><span class="tagq">converse</span>With engines spread through a train the largest coupler pull falls. Decide whether spreading the engines can ever raise the pull on some coupler, and give a reason.</div>
+  <div class="chq"><span class="chid">16·mech2.11.4</span><span class="tagq">edge</span>Say what the crane rule gives when the rack is so long and low that the smaller time is almost nothing, and what kind of crane that describes.</div>
+  <div class="chq"><span class="chid">16·mech2.11.5</span><span class="tagq">open</span>The mix between two batches grows as the square root of the distance on a long line. Say what you would measure on a real line to test whether pumping faster makes the mix smaller or larger.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16logi2.html">← 16·logi2 · how long does the rush-hour queue last?</a><a href="r16mech3.html">16·mech3 · how is a spring chosen for the job? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="63afeb">The yard is a <b>hump yard</b> or <b>classification yard</b>, its squeezing rails <b>retarders</b>, and wagons sent singly <b>wagonload freight</b> handled through <b>goods stations</b>; sorting by digits is <b>multistage</b> or <b>radix sorting</b> of railcars. Engines spread through a train are <b>distributed power</b>, an engine pushing at the tail a <b>helper</b> or <b>banker</b>, the pull of an engine its <b>tractive effort</b>, and the steepest climb the <b>ruling gradient</b>; the <b>longest trains</b> run on dedicated ore lines. The pipeline plug is a <b>pig</b> and its use <b>pigging</b>; the mixed slug is the <b>interface</b> or <b>transmix</b>; the two-clock method is the <b>negative pressure wave</b> method of <b>leak detection</b>, and the pressure wave is the one met in <b>water hammer</b>. Cleaning and testing a new line is <b>pipeline pre-commissioning</b>. A mix of solids and water in a pipe is a <b>slurry pipeline</b>, a <b>coal pipeline</b> when it carries coal, and the least speed the <b>deposition</b> or <b>critical velocity</b>, given by <b>Durand’s equation</b>; the capsule system is a <b>pneumatic tube</b>. The store and its crane are an <b>automated storage and retrieval system</b> (AS/RS) with a <b>stacker crane</b>; moving both ways at once gives <b>Chebyshev travel</b>, and the trips are <b>single command</b> and <b>dual command</b> cycles. The fuel survey is a <b>bunker quantity survey</b>, the tape reading a <b>sounding</b>, the tilt corrections for <b>trim</b> and <b>list</b> or <b>heel</b>, and the swelling factor the <b>volume correction factor</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7938f1">Hump yards spread in Europe and North America from the late nineteenth century, and powered retarders came in the 1920s. Distributed power with radio control was introduced in North America in the 1960s. The Black Mesa coal slurry pipeline in Arizona ran some 440 km from 1970 to 2005. Robert Durand published his rule for the least speed in 1953. Pneumatic tubes carried telegrams in London from the 1850s. Yavuz Bozer and John White gave the single and dual command averages in 1984. Pipeline pigs are said to take their name from the squeal of early pigs in the line.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

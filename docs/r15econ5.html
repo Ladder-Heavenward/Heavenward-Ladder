@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15·econ5 · What Is a Company Worth?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r15econ4.html">← 15·econ4 what shapes can a loan take?</a><a href="r15econ6.html">next: 15·econ6 what sets the rent on a piece of land? →</a></p>
+  <div class="tags"><span class="tag econ">15·econ5 · economics</span></div>
+  <h1>What Is a Company Worth?</h1>
+  <p data-pid="1d21f3">What is a company worth? A share is a claim on cash the company will pay out for as long as it lasts, and nobody knows that cash for sure. Buyers, lenders and judges still need one number. This page values a share whose dividends grow forever with 15i’s endless sum, builds a firm’s cash from its profit and brings a forecast plus a growing tail to today (15econ2), shows by a copied trade that borrowing alone cannot change what a firm is worth, then adds tax, charges a firm for the capital it uses, weighs a venture’s few cases by chance (6stat3), and runs a purchase made with borrowed money and a private fund against an index.</p>
+  <p class="gesture" data-pid="477cec">Write the cash the owners will get, year by year. Bring each year to today and add; where the cash grows at a steady rate forever, the tail is one endless ratio sum. Then check the answer another way: by a ratio to similar firms, by book value plus surplus, or by a trade that copies the cash.</p>
+</header>
+
+<section class="class step" data-step="15econ51">
+  <h2 class="sthead"><span class="stno">15econ51</span>Dividends That Grow Forever</h2>
+  <p data-pid="377c88">Jean looks at shares of a water company. Each share will pay $2 next year, and the payment is expected to grow 3% a year for as long as the company lasts. She wants 8% a year on her money. What is a share worth to her?</p>
+  <pre class="lines" data-k="ember" data-label="this page: a growing payment, forever">
+\tfrac{2}{1.08} + \tfrac{2(1.03)}{1.08^2} + \tfrac{2(1.03)^2}{1.08^3} + \cdots @@ each year, worth now
+= \tfrac{2}{1.08} \cdot \tfrac{1}{1 - 1.03/1.08} @@ endless-ratio-sum (15i3), ratio below 1
+\htmlClass{new}{= \tfrac{2}{0.08 - 0.03} = 40} @@ next payment over the gap
+  </pre>
+  <p data-pid="15c4b8">Growing-forever technique: <b>a payment due next year that grows at rate g forever is worth that payment over r − g today, when the rate wanted r is above g; if g is r or more the endless sum has no total and the formula is meaningless.</b> Applied at the end of a forecast, the same sum values all the years beyond it: from here on, that is the <i>tail</i>.</p>
+<div class="eqline c6" data-tex="P = \dfrac{D_1}{r - g} \qquad r \gt g"></div>
+  <p data-pid="3fbee1">A quick check is a ratio. If the share earns $2.50 and pays out 80% of it, the price is 16 times earnings; similar water companies at 15 times would put it at $37.50. A ratio borrows other buyers’ answer; the sum says where it comes from.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ5.1.1</span><span class="ph understand">understand</span>What is a payment that grows at a steady rate forever worth today, and when does that formula give no answer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ52">
+  <h2 class="sthead"><span class="stno">15econ52</span>The Cash a Business Throws Off</h2>
+  <p data-pid="e6fc93">Evita values a firm whose operating profit this year is $100 million, taxed at 25%. It spends $30 million on new machines, sets aside $20 million for wear on the old ones (not cash leaving), and ties up $5 million more in stock and unpaid bills.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from profit to cash, in millions">
+100 \times (1 - 0.25) = 75 @@ profit after tax on operations
+75 + 20 - 30 - 5 = 60 @@ add wear back, take off spending
+\htmlClass{new}{60,\ 66,\ 72,\ \text{then } 3\% \text{ a year}} @@ the forecast, then the tail
+  </pre>
+  <p data-pid="3537a8">At 9% a year, the tail at year three is 72 × 1.03 / (0.09 − 0.03) = 1,236 (footing 1). Bring it and the forecast to today.</p>
+  <pre class="lines" data-k="ember" data-label="this page: forecast plus tail, at 9%">
+\tfrac{60}{1.09} + \tfrac{66}{1.09^2} + \tfrac{72 + 1236}{1.09^3} @@ 15econ2
+\approx 55.05 + 55.55 + 1010.01 @@ 
+\htmlClass{new}{\approx 1120.61} @@ the whole firm
+  </pre>
+  <p data-pid="fb1068">Free-cash technique: <b>a firm’s cash for all its funders is profit on operations after tax, plus wear set aside, less spending on new assets and on stock and bills; its value is the forecast years brought to today plus the tail at the end of the forecast, also brought to today.</b> Cash arrives through the year, not on its last day, so multiplying by √1.09 ≈ 1.044 gives about 1,169.95. Take off what the firm has borrowed to get the owners’ part; or start from the owners’ cash, after interest and new borrowing, and use the owners’ rate.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ5.2.1</span><span class="ph understand">understand</span>How is a firm’s cash for its funders built from its operating profit, and how are a forecast and a tail combined into its value?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ53">
+  <h2 class="sthead"><span class="stno">15econ53</span>Borrowing Does Not Change the Pie</h2>
+  <p data-pid="6d85de">Two firms earn the same $100 a year forever, with no tax. Firm U has no loans and is worth $1,000. Firm V has borrowed $500 at 5%, so it pays $25 interest and $75 to its owners. Is V worth more, less, or the same?</p>
+  <p data-pid="b0b9fe">Randy owns a tenth of V’s shares and gets $7.50 a year. He could copy that instead: borrow $50 at 5% himself and buy a tenth of U.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two ways to the same cash">
+\tfrac{1}{10}(100 - 25) = 7.50 @@ a tenth of V
+\tfrac{1}{10}(100) - 0.05 \times 50 = 7.50 @@ a tenth of U, his own loan
+\htmlClass{new}{\text{V’s shares} = 1000 - 500 = 500} @@ same cash, same price
+  </pre>
+  <p data-pid="6e1b81">Same-pie technique: <b>with no tax and borrowing on the same terms for all, a firm’s total value does not depend on how it splits its cash between lenders and owners, because any owner can copy a different split with a loan of their own.</b> Borrowing raises the owners’ rate to match the risk: V’s owners get 75 / 500 = 15%, U’s get 10%. The average of the two rates, weighted by what each side holds, is still 10%.</p>
+<div class="eqline c6" data-tex="r_E = r_A + \tfrac{B}{E}(r_A - r_B) = 10 + 1(10 - 5)"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ5.3.1</span><span class="ph understand">understand</span>Why can borrowing alone not change a firm’s total value, and what happens to the owners’ rate when the firm borrows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ54">
+  <h2 class="sthead"><span class="stno">15econ54</span>What Tax Adds</h2>
+  <p data-pid="0f18a6">Now tax profit at 25%, with interest paid before tax. Firm U keeps $75 a year and is worth $750 at 10%. Firm V’s $25 of interest saves it $6.25 of tax every year, as safe as the loan itself.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tax saving, forever">
+0.25 \times 25 = 6.25 @@ each year’s saving
+\tfrac{6.25}{0.05} = 125 = 0.25 \times 500 @@ forever, at the loan’s rate (15econ3)
+\htmlClass{new}{750 + 125 = 875} @@ V’s total value
+  </pre>
+  <p data-pid="d28c57">Tax-saving technique: <b>when interest is paid before tax, a firm with a lasting loan is worth what it would be with no loan, plus the worth now of its tax savings; for a loan held forever that is the tax rate times the loan.</b> Valuing a firm this way, the no-loan value plus the worth now of the savings, is the add-the-pieces method.</p>
+  <p data-pid="2296e4">The other route folds the saving into the rate: weigh the owners’ rate and the lenders’ rate after tax by what each holds. V’s owners hold 375 and get (100 − 25) × 0.75 = 56.25, which is 15%. The weighted rate is 15% × 375/875 + 5% × 0.75 × 500/875 ≈ 8.57%, and 75 / 0.0857 ≈ 875 again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ5.4.1</span><span class="ph understand">understand</span>What does the tax saving on interest add to a firm’s value, and how can the same saving be folded into the rate instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ55">
+  <h2 class="sthead"><span class="stno">15econ55</span>A Charge for the Capital Used</h2>
+  <p data-pid="81009e">Claire’s shop uses $1,000 of capital and makes $130 a year after tax on operations, forever. Money like hers could earn 9% elsewhere. So the shop should be charged $90 a year for its capital; it earns $40 more than that.</p>
+  <pre class="lines" data-k="ember" data-label="this page: capital plus surplus">
+130 - 0.09 \times 1000 = 40 @@ the surplus over the charge
+1000 + \tfrac{40}{0.09} \approx 1444.44 @@ capital plus surplus forever
+\htmlClass{new}{\tfrac{130}{0.09} \approx 1444.44} @@ the same as all the cash
+  </pre>
+  <p data-pid="47830c">From here on, the <i>surplus</i> is profit less the rate times the capital that made it. Surplus technique: <b>a firm is worth the capital it uses plus the worth now of its yearly surplus; it adds value only in years when its profit beats the charge for its capital.</b></p>
+  <p data-pid="f17efa">Two ratios read the same idea from the market. Market value over what it would cost to rebuild the firm is 1,444 / 1,000 ≈ 1.44 here: above one, the market believes in a surplus. And the value of the whole firm, owners’ part plus loans less cash, over profit before wear and interest, compares firms however they borrow.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ5.5.1</span><span class="ph understand">understand</span>How is a firm valued as the capital it uses plus a surplus, and when does it add value?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ56">
+  <h2 class="sthead"><span class="stno">15econ56</span>Book Value Plus the Surplus</h2>
+  <p data-pid="219b18">Sarah’s firm has $100 of owners’ capital on its books. Next year it earns $15 and pays $5, so its books rise to $110; the year after it earns $16.50, then pays everything out and closes. She wants 10%.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two roads to one price">
+\tfrac{5}{1.1} + \tfrac{16.5 + 110}{1.1^2} \approx 109.09 @@ the payments (15econ2)
+15 - 0.1(100) = 5,\ \ 16.5 - 0.1(110) = 5.5 @@ each year’s surplus
+\htmlClass{new}{100 + \tfrac{5}{1.1} + \tfrac{5.5}{1.1^2} \approx 109.09} @@ books plus surplus
+  </pre>
+  <p data-pid="ed6d2f">Books-plus-surplus technique: <b>when the books grow only by earnings less payments to owners, the worth now of the payments equals the books now plus the worth now of each year’s earnings less the rate times the books before it.</b> The proof is 15g2’s collapse: the books cancel year against year.</p>
+  <p data-pid="01331a">The same split separates growth. Footing 1’s share earns $2.50: with no growth it would pay that forever and be worth 2.50 / 0.08 = 31.25. The price is 40, so 8.75 is the worth of growth. A firm of several businesses is valued the same way, piece by piece: each at its own rate or ratio, added up, less the costs of the head office.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ5.6.1</span><span class="ph understand">understand</span>Why does the worth of a firm’s payments equal its book value plus its discounted surpluses, and how is the worth of growth split from the rest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ57">
+  <h2 class="sthead"><span class="stno">15econ57</span>A Few Cases, Weighed by Chance</h2>
+  <p data-pid="280369">Randy is asked to put money into a young firm. In five years it will be worth $30 million if it succeeds, $8 million if it muddles along, and $1 million if it fails; he puts the chances at 0.3, 0.5 and 0.2. He wants 20% a year.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cases, then worth now">
+0.3(30) + 0.5(8) + 0.2(1) = 13.2 @@ on average (6stat3)
+\htmlClass{new}{\tfrac{13.2}{1.2^5} \approx 5.30} @@ million, today
+  </pre>
+  <p data-pid="facf29">A new medicine is valued stage by stage. A first trial costs 10 now; with chance 0.6 it passes and a second trial costs 20 in a year; with chance 0.4 that passes too and the medicine is worth 300 in three years. At 10%:</p>
+  <pre class="lines" data-k="ember" data-label="this page: each stage times the chance of reaching it">
+-10 - 0.6 \times \tfrac{20}{1.1} \approx -20.91 @@ the costs
+0.6 \times 0.4 \times \tfrac{300}{1.1^3} \approx 54.09 @@ the prize
+\htmlClass{new}{\approx 33.19} @@ worth going on
+  </pre>
+  <p data-pid="be8294">Chance-weighted technique: <b>value a venture as the chance-weighted average of a few cases brought to today, or multiply each stage’s cash by the chance of reaching that stage before bringing it to today; a stage is worth starting when its weighted sum is above nothing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ5.7.1</span><span class="ph understand">understand</span>How is a venture valued from a few cases or stages, each weighed by its chance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ58">
+  <h2 class="sthead"><span class="stno">15econ58</span>Bought With Borrowed Money</h2>
+  <p data-pid="c4f826">Terry’s fund buys a firm that throws off $50 million a year, at ten times that: $500 million. It puts in $200 million and borrows $300 million at 6%. Every year all the cash after interest pays the loan down. After five years it sells at ten times $50 million again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the loan, paid down from cash">
+300 + 18 - 50 = 268 @@ year 1 (15econ7’s row)
+268 + 16.08 - 50 = 234.08 @@ year 2
+\ldots\ \ \text{year 5: } 119.61 @@ by table
+500 - 119.61 = 380.39 @@ the fund’s part at sale
+\htmlClass{new}{(380.39/200)^{1/5} \approx 1.137} @@ about 13.7% a year (8f4)
+  </pre>
+  <p data-pid="aa13b5">Buyout technique: <b>fix the price and the loan, pay the loan down each year from the cash, sell at a ratio to the cash, and the owners’ yearly rate is their part at sale over what they put in, rooted by the number of years, less one.</b> The firm itself grew not at all: the return came from paying the loan with the firm’s own cash. A dearer price on the way in or a lower ratio on the way out takes it away.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ5.8.1</span><span class="ph understand">understand</span>How is the owners’ yearly rate found when a firm is bought largely with borrowed money and the loan is paid down from its cash?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ59">
+  <h2 class="sthead"><span class="stno">15econ59</span>How Did a Private Fund Do?</h2>
+  <p data-pid="af258f">Mike puts money into a private fund. It calls $50 now and $50 a year later, and pays back $30, $60 and $70 at the end of years two, three and four. Add the cash as it comes: −50, −100, −70, −10, +60. It dips, then rises.</p>
+  <p data-pid="c5b286">Would an index have done better? Copy each call into the index and take each payment out of it. The index grew 8% each year.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same cash, in the index">
+50 \to 50 \times 1.08 + 50 = 104 @@ two calls in
+104 \times 1.08 - 30 = 82.32 @@ take out the first payment
+82.32 \times 1.08 - 60 \approx 28.91 @@ 
+\htmlClass{new}{28.91 \times 1.08 - 70 \approx -38.78} @@ the index runs short
+  </pre>
+  <p data-pid="ac2c0d">Index-copy technique: <b>to compare a fund with an index, put each call into the index and take each payment out of it; if the index pot runs short, the fund did better. Equally, the payments brought to day one at the index’s returns, over the calls brought the same way, is above one when the fund beat the index.</b> Here that ratio is 124.80 / 96.30 ≈ 1.30. Funds are compared with others that started in the same year, since each year’s start meets the same markets.</p>
+  <p data-pid="e789a8">A sale price can also be paid partly later, only if the firm sold hits a target; that later part is valued as in footing 7, by its chance.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ5.9.1</span><span class="ph understand">understand</span>How is a fund’s record compared with an index by copying its cash into the index, and why does the running total of its cash dip before it rises?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15econ510">
+  <h2 class="sthead"><span class="stno">15econ510</span>Moves to Watch Out For</h2>
+  <p data-pid="89b754">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{growth above the rate, still } D/(r - g)\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the ratio is at least one and the endless sum has no total (15econ51)
+\text{take off the wear set aside as cash}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; wear is not cash leaving; spending on new machines is (15econ52)
+\text{borrowing cheaply raises the firm’s value}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with no tax, an owner can copy any split with a loan of their own (15econ53)
+\text{higher owners’ rate after borrowing, so worse}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the owners’ rate rises to match the risk; the weighted rate is unchanged (15econ53)
+\text{profit above nothing, so value added}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; value is added only when profit beats the charge for capital (15econ55)
+\text{the best case is the venture’s worth}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; weigh every case by its chance (15econ57)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·econ5.10.1</span><span class="ph understand">understand</span>Which move above treats cheap borrowing as a way to raise a firm’s value, and which footing shows that an owner can undo it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">15·econ5.11.1</span><span class="tagq">do</span>Choose a payment, a growth rate and a rate wanted, value a share that grows forever, and then find the worth of its growth by comparing it with the same share without growth.</div>
+  <div class="chq"><span class="chid">15·econ5.11.2</span><span class="tagq">make</span>Make up a firm that borrows, and an owner who copies its owners’ cash with a firm that does not borrow and a loan of their own; show the two cost the same.</div>
+  <div class="chq"><span class="chid">15·econ5.11.3</span><span class="tagq">converse</span>A firm whose profit beats the charge for its capital is worth more than its capital. Decide whether a firm worth more than its capital in the market must be beating that charge now, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">15·econ5.11.4</span><span class="tagq">edge</span>Say what the growing-forever formula gives as the growth rate comes close to the rate wanted, and what that says about tails in a valuation.</div>
+  <div class="chq"><span class="chid">15·econ5.11.5</span><span class="tagq">open</span>With tax, borrowing adds value; yet many firms borrow little. Say what costs of borrowing, missing from this page, you would measure to explain how much firms borrow.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r15econ4.html">← 15·econ4 · what shapes can a loan take?</a><a href="r15econ6.html">15·econ6 · what sets the rent on a piece of land? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a88fc1">Footing 1’s formula is the <b>dividend discount model</b> in its <b>Gordon growth</b> form; the tail is the <b>terminal value</b>, and the ratio to earnings the <b>price-to-earnings ratio</b>, one of the <b>valuation multiples</b>. Profit on operations after tax is <b>NOPLAT</b>; the firm’s cash for all funders is <b>free cash flow to the firm</b>, the owners’ cash <b>free cash flow to equity</b>; the whole method is <b>discounted cash flow</b> valuation, and the root factor the <b>mid-year convention</b>. Borrowing not changing the pie, and the owners’ rate rising with it, are the <b>Modigliani and Miller propositions</b>, proved by <b>home-made leverage</b>; the weighted rate is the <b>weighted average cost of capital</b>, the tax saving the <b>interest tax shield</b>, and the add-the-pieces method <b>adjusted present value</b>. The surplus is <b>economic value added</b> or <b>residual income</b>, rebuilding cost over value is <b>Tobin’s q</b>, and the whole-firm ratio is <b>EV/EBITDA</b>, with EV the <b>enterprise value</b>. Books growing only by earnings less payments is <b>clean surplus accounting</b>, the worth of growth the <b>present value of growth opportunities</b>, and piece by piece <b>sum-of-the-parts</b>. Weighing cases is the <b>First Chicago method</b>, stage by stage <b>risk-adjusted net present value</b> or <b>expected commercial value</b>. Footing 8 is a <b>leveraged buyout</b> model; footing 9’s dip is the <b>J-curve</b>, the copy into the index the <b>public market equivalent</b>, comparing by start year <b>vintage year</b> comparison, and the later part of a price an <b>earnout</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8a830f">John Burr Williams set out valuing a share by its discounted dividends in <i>The Theory of Investment Value</i> (1938); Myron Gordon and Eli Shapiro gave the growing form in 1956. Franco Modigliani and Merton Miller published their propositions in 1958 and added tax in 1963. Stewart Myers proposed adjusted present value in 1974. James Tobin introduced q in 1969. Stern Stewart and Co. trademarked economic value added in the 1990s, and James Ohlson’s 1995 paper set out the clean-surplus valuation. The First Chicago method is named after the venture arm of First Chicago bank. Austin Long and Craig Nickels proposed the public market equivalent in 1996, and Steven Kaplan and Antoinette Schoar the ratio form in 2005.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

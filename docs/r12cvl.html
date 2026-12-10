@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12·cvl · How Is Ground Cut, Bored and Anchored?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r12comp2.html">← 12·comp2 can every small machine be written as a pattern?</a><a href="r12econ2.html">next: 12·econ2 what price clears the order book? →</a></p>
+  <div class="tags"><span class="tag cvl">12·cvl · civil engineering</span></div>
+  <h1>How Is Ground Cut, Bored and Anchored?</h1>
+  <p data-pid="e2a489">How is ground cut, bored and anchored? A mine must decide which rock is worth taking and how much of it can be taken before the roof comes down; a city must lay pipes under streets it cannot dig up; a tunnel must be held open; and a platform at sea must be held to the seabed and joined to it by a hanging pipe. Every one of these is settled by sums rung 12 already has: a price against a cost, a weight spread over an area, a drag per square metre times a surface, and 8cvl1’s pressure times an area. This page sets a cut-off grade and a stripping ratio, loads a pillar, prices grinding, reads a recovery from three grades, pushes a pipe through the ground, lines an old one, hangs a slab on bolts, finds where a tunnel’s support and its ground settle, and holds a bucket and a pipe at sea.</p>
+  <p class="gesture" data-pid="04e959">Write what the ground does as a force or a value per unit: per tonne, per square metre, per metre of pipe. Multiply by how many units there are, and set the total against what the rock, pipe, bolt or price can bear. Where two such lines cross, as a value against a cost or a load against a support, the crossing is the answer.</p>
+</header>
+
+<section class="class step" data-step="12cvl1">
+  <h2 class="sthead"><span class="stno">12cvl1</span>Ore or Waste</h2>
+  <p data-pid="93c055">Jean runs a copper pit. Copper sells at $8,000 a tonne. Mining and treating a tonne of rock costs $20, and the plant recovers 90% of the copper in it. Rock with too little copper costs more to treat than its copper fetches.</p>
+  <p data-pid="0b9d28">From here on, on this page, a rock’s <i>grade</i> is its share of copper by mass, and the <i>cut-off grade</i> is the grade at which a tonne’s recovered copper just pays for treating it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s cut-off grade, and her pit wall">
+g \times 0.9 \times 8{,}000 = 20 @@ value equals cost
+g = 20 \div 7{,}200 \approx 0.0028 @@ about 0.28% copper
+0.008 \times 0.9 \times 8{,}000 - 20 = 37.60 @@ margin a tonne at 0.8%
+\htmlClass{new}{37.60 \div 2.50 \approx 15} @@ tonnes of waste a tonne pays for
+  </pre>
+  <p data-pid="e3bc92">In an open pit, ore lies under waste that must be moved first, at $2.50 a tonne. The tonnes of waste moved for each tonne of ore is the <i>stripping ratio</i>. A tonne of ore at 0.8% earns $37.60 over its cost, enough to move 15 tonnes of waste; Jean’s next cut needs 12, so it pays.</p>
+  <p data-pid="fcdb16">Cut-off technique: <b>rock is ore when its grade times the share recovered times the metal price beats the cost of treating it; the cut-off grade is where the two are equal, and a pit may go deeper while the stripping ratio stays below the ore’s margin a tonne over the cost of moving a tonne of waste.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·cvl.1.1</span><span class="ph understand">understand</span>How are a cut-off grade and a break-even stripping ratio found from price, recovery and cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12cvl2">
+  <h2 class="sthead"><span class="stno">12cvl2</span>A Pillar Carries More Than the Rock Above It</h2>
+  <p data-pid="c1e72a">Mike mines a flat seam 200 metres down by cutting rooms 6 metres wide and leaving square pillars 10 metres across to hold the roof. The rock weighs 2,500 kilograms a cubic metre. With rooms all round, each pillar holds up its own square plus half of every room beside it.</p>
+  <p data-pid="d16192">From here on, on this page, a pillar’s <i>share of roof</i> is the square of ground it holds up: here 16 metres by 16, which is 256 square metres, on 100 square metres of pillar. The roof’s weight on a square metre of ground is 8cvl1’s density times 10 times the depth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s pillars">
+2{,}500 \times 10 \times 200 = 5{,}000{,}000\ \text{Pa} @@ 5 MPa on all the ground
+5 \times \tfrac{256}{100} = 12.8\ \text{MPa} @@ on the pillar
+25 \div 12.8 \approx 1.95 @@ tested strength over load (12strc6)
+\htmlClass{new}{1 - \tfrac{100}{256} \approx 61\%} @@ share of the seam taken
+  </pre>
+  <p data-pid="02bf46">Share-of-roof technique: <b>a pillar carries the weight of the rock over its whole share of roof, so its load a square metre is the load on open ground times its share of roof over its own area; wider rooms take more ore and load each pillar more, and the margin is the pillar’s strength over that load.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·cvl.2.1</span><span class="ph understand">understand</span>Why does a pillar carry more than the rock directly above it, and what do wider rooms gain and cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12cvl3">
+  <h2 class="sthead"><span class="stno">12cvl3</span>Finer Grinding Costs More</h2>
+  <p data-pid="4751ab">Terry’s mill grinds Jean’s ore so the copper grains come free. Rock enters at about a centimetre and leaves at a tenth of a millimetre. A test on a sample gives the ore’s grinding number, 14: the energy, in kilowatt hours a tonne, to take very coarse rock down to a tenth of a millimetre.</p>
+  <p data-pid="f3ca4c">Sizes are in micrometres, the size that 80% of the pieces pass. The energy a tonne is the grinding number times the drop in 10 over the square root of size (8i). Grinding to a quarter of the size more than doubles the energy.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s mill, number 14">
+14 \times \big(\tfrac{10}{\sqrt{100}} - \tfrac{10}{\sqrt{10{,}000}}\big) = 12.6 @@ kWh a tonne
+14 \times \big(\tfrac{10}{\sqrt{25}} - \tfrac{10}{\sqrt{10{,}000}}\big) = 26.6 @@ four times finer
+\htmlClass{new}{500\ \text{t/h} \times 12.6 = 6{,}300\ \text{kW}} @@ the mill’s motor
+  </pre>
+  <p data-pid="e6c8f0">Grinding technique: <b>the energy to grind a tonne is the ore’s grinding number times the fall in 10 over the square root of the size, from feed to product; each step finer costs more than the last, so grind no finer than frees the metal.</b> For the finest grinding, energy follows the new surface made, the fall in one over the size; for coarse crushing it follows the size ratio through logs, which rung 17 brings.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·cvl.3.1</span><span class="ph understand">understand</span>How does the energy to grind a tonne depend on feed and product size, and why should ore be ground no finer than needed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12cvl4">
+  <h2 class="sthead"><span class="stno">12cvl4</span>What the Froth Keeps</h2>
+  <p data-pid="07dbb9">Claire runs the froth tanks after Terry’s mill. Air bubbles carry copper grains to the top; the froth, rich in copper, is skimmed, and the rest flows away as tailings. Weighing every stream is hard, but grades are easy to test: feed 0.8%, froth 25%, tailings 0.1%.</p>
+  <p data-pid="907ecd">Two things balance, as in 5g: the rock in equals froth plus tailings, and so does the copper. From here on, on this page, the <i>recovery</i> is the share of the feed’s copper that ends in the froth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s recovery from three grades">
+F = C + T,\quad fF = cC + tT @@ rock, then copper
+\tfrac{C}{F} = \tfrac{f - t}{c - t} = \tfrac{0.7}{24.9} \approx 0.028 @@ froth share of the rock
+\text{recovery} = \tfrac{cC}{fF} = \tfrac{25 \times 0.028}{0.8} @@ copper in froth over copper in
+\htmlClass{new}{\text{recovery} \approx 88\%} @@ 
+  </pre>
+  <p data-pid="fb59de">Three-grade technique: <b>from the grades of the feed, the froth and the tailings alone, the froth’s share of the rock is the feed’s grade less the tailings’, over the froth’s less the tailings’; the recovery is that share times the froth’s grade over the feed’s.</b> It feeds straight back into footing 1: the share recovered sets the cut-off.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·cvl.4.1</span><span class="ph understand">understand</span>How do two balances give a plant’s recovery from three grades, without weighing any stream?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12cvl5">
+  <h2 class="sthead"><span class="stno">12cvl5</span>Pushing a Pipe Through the Ground</h2>
+  <p data-pid="281420">Randy lays a sewer under a busy road without digging it up. From a pit on one side, jacks push concrete pipes, one behind another, while a cutting head at the front digs. Every metre of pipe has 3.8 square metres of outside, and the ground drags on each square metre with 10,000 newtons. The face needs 165,000 newtons to push.</p>
+  <p data-pid="ba311d">From here on, on this page, the <i>drag</i> of the ground is its rubbing force on a square metre of pipe, 5mech35’s grip share times the ground’s push on the pipe. The jack force grows as a line in the length pushed, as 11econ1’s functions did: face load plus drag times outside per metre times length.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s drive">
+F(L) = 165{,}000 + 38{,}000\,L\ \text{N} @@ L in metres
+F(L) \le 6{,}000{,}000 @@ what the pipe wall can bear
+L \le 5{,}835{,}000 \div 38{,}000 \approx 153 @@ metres, by 8g
+\htmlClass{new}{\text{a 300 m drive needs a jack midway}} @@ each pushes half
+  </pre>
+  <p data-pid="1a2fa3">Jacking technique: <b>the push to drive a pipe through the ground is the face load plus the ground’s drag times the pipe’s outside surface; it grows with length, so the longest drive is where it reaches what the pipe wall can bear; beyond that, add jacks partway along, or cut the drag with a slurry.</b> A bore pulled back through the ground works the same way, with the pull in place of the push.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·cvl.5.1</span><span class="ph understand">understand</span>How does the force to push a pipe through the ground grow with length, and what sets the longest drive?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12cvl6">
+  <h2 class="sthead"><span class="stno">12cvl6</span>A New Pipe Inside an Old One</h2>
+  <p data-pid="28ac5a">Evita’s old water main leaks. Rather than dig it out, she pulls a plastic pipe through it. The old pipe’s open area is 0.071 square metres; the new one, with its wall, leaves 0.049. The town needs 0.069 cubic metres a second, and the water may run no faster than 1.5 metres a second.</p>
+  <p data-pid="a9b7af">Flow is speed times open area (9mech5). At the same water speed the new pipe carries the ratio of the areas, about 69% of the old flow. Its smooth wall lets water run faster for the same push, which wins back part of the loss; how much needs powers of rung 17.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s main at the same speed">
+\text{flow} = \text{speed} \times \text{area} @@ 9mech5
+0.049 \div 0.071 \approx 0.69 @@ flow kept at the same speed
+0.069\ \text{m}^3/\text{s} \div 1.5\ \text{m/s} = 0.046 @@ area needed
+\htmlClass{new}{0.046 \le 0.049} @@ the liner passes
+  </pre>
+  <p data-pid="f9d7d3">Lining technique: <b>a pipe pulled through an old one carries, at the same speed, its open area over the old one’s of the old flow; check that the lined pipe’s area times the speed allowed still meets the flow needed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·cvl.6.1</span><span class="ph understand">understand</span>How much flow is kept when an old pipe is lined with a smaller one, at the same water speed, and how do you check that the liner is big enough?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12cvl7">
+  <h2 class="sthead"><span class="stno">12cvl7</span>Bolts That Hang a Loose Slab</h2>
+  <p data-pid="46af66">In Joy’s tunnel, a slab of rock 1 metre thick has split from the roof along a crack. Above it the rock is sound. Steel bolts, set in holes drilled through the slab into the sound rock, can hang the slab from it.</p>
+  <p data-pid="ccd130">The slab weighs 8cvl1’s density times 10 times its thickness on each square metre. Each bolt holds 100,000 newtons; with a factor of 2 (12strc6), count on 50,000. From here on, on this page, a bolt’s <i>patch</i> is the area of slab it carries, and the bolts stand on a square grid of patches.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s roof">
+2{,}600 \times 10 \times 1 = 26{,}000\ \text{N/m}^2 @@ the slab’s weight
+50{,}000 \div 26{,}000 \approx 1.92\ \text{m}^2 @@ one bolt’s patch
+\sqrt{1.92} \approx 1.39\ \text{m} @@ the grid’s spacing
+\htmlClass{new}{\text{set them } 1.3\ \text{m apart}} @@ round the safe way (12strc7)
+  </pre>
+  <p data-pid="77c43f">Bolting technique: <b>space bolts so each one’s patch times the slab’s weight a square metre is within the bolt’s safe hold; on a square grid the spacing is the square root of that patch, rounded down, and each bolt must reach through the loose rock and anchor in sound rock beyond it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·cvl.7.1</span><span class="ph understand">understand</span>How are bolt spacing and length chosen to hang a loose slab from sound rock?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12cvl8">
+  <h2 class="sthead"><span class="stno">12cvl8</span>Where the Ground and the Support Settle</h2>
+  <p data-pid="e39c4e">When Sarah’s crew digs a tunnel, its walls creep inward. As they move, the rock arches round the hole and needs less push to hold it. A steel and concrete lining, once in, pushes back harder the more it is squeezed. Where the two meet, the tunnel stops moving.</p>
+  <p data-pid="4224ad">From here on, on this page, the <i>ground line</i> gives the push the rock needs against the inward movement u, and the <i>support line</i> the push the lining gives, from 0 at the movement u₀ when it goes in. In Sarah’s rock, with u in millimetres and pushes in MPa, both are lines, of opposite rates (11econ2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: lining set at 20 mm, or at once">
+2 - 0.036u = 0.05(u - 20) @@ ground meets support
+u \approx 34.9,\ \ \text{push} \approx 0.74 @@ within the lining’s 1.0
+u_0 = 0:\ 2 - 0.036u = 0.05u @@ support set at once
+\htmlClass{new}{u \approx 23.3,\ \ \text{push} \approx 1.16 > 1.0} @@ the lining is overloaded
+  </pre>
+  <p data-pid="ddfa9c">Real ground lines curve, and are found from a few measured points. Still, the support’s push less the ground’s is continuous, below 0 when the lining goes in and above 0 later, so 12a’s in-between value gives a meeting point, and 12e’s halving finds it. Wait too long, and loosened rock begins to need more push again.</p>
+  <p data-pid="3f9edd">Ground-and-support technique: <b>set the push the ground needs against the inward movement beside the push the support gives from the movement at which it goes in; they settle where the two meet; put the support in late enough that the meeting push is within what it can bear, and early enough that the ground has not begun to loosen.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·cvl.8.1</span><span class="ph understand">understand</span>What settles a tunnel’s inward movement, and why is putting the support in as early as possible not always best?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12cvl9">
+  <h2 class="sthead"><span class="stno">12cvl9</span>A Bucket Held Down by Suction</h2>
+  <p data-pid="e96f13">Mike must anchor a floating platform to soft seabed. He uses a steel bucket, open at the bottom, with a lid of 50 square metres. It sinks into the mud under its own weight; then pumps draw water out from under the lid, and the sea’s pressure on top pushes it the rest of the way in.</p>
+  <p data-pid="24aec7">From here on, on this page, the <i>suction</i> is how far the water pressure under the lid is below the sea’s pressure on top. Push is suction times lid area, as 9mech1 found force from pressure. Pulled up quickly, the bucket holds by the same suction, since water cannot seep through the mud in time to fill the gap, plus the mud’s drag on its outside wall.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s bucket pulled upward">
+100{,}000 \times 50 = 5{,}000{,}000\ \text{N} @@ suction on the lid
+15{,}000 \times 200 = 3{,}000{,}000\ \text{N} @@ drag on 200 m² of wall
++\ 500{,}000\ \text{N} @@ weight in water
+\htmlClass{new}{\text{hold} \approx 8{,}500{,}000\ \text{N}} @@ against the pull
+  </pre>
+  <p data-pid="512dfe">Suction technique: <b>a bucket anchor is pushed in and held by the difference between the sea’s pressure and the pressure under its lid, times the lid’s area, plus the drag of the ground on its walls and its own weight in water; the suction must stay below what pulls the mud up inside the bucket.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·cvl.9.1</span><span class="ph understand">understand</span>What forces push a bucket anchor into the seabed and hold it there when pulled upward?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12cvl10">
+  <h2 class="sthead"><span class="stno">12cvl10</span>A Pipe Hanging From a Moving Ship</h2>
+  <p data-pid="662e4b">From Mike’s platform a steel pipe hangs in a long curve to the seabed and lies along it. Its weight in water is 1,000 newtons a metre, and 1,500 metres hang before it touches down. The platform rises and falls 3 metres with the waves.</p>
+  <p data-pid="680bc7">Nothing pushes the pipe sideways, so its sideways pull is the same all along it, and the seabed carries the part lying on it. So the top holds up the whole hanging length: 1,500,000 newtons upward. The curve’s shape needs exp, which rung 17 brings, and joining the up and sideways pulls into one needs rung 18’s distance.</p>
+  <p data-pid="74f89f">To keep a load steady while the deck moves, a cylinder whose piston rests on a cushion of gas carries it: gas pressure times piston area equals the load (9mech1). As the deck rises the piston squeezes the gas, and by 9chem5 pressure times volume stays fixed, so the push grows. A big gas tank keeps it near steady.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gas cushion, push within 10%">
+\tfrac{p_2}{p_1} = \tfrac{V_1}{V_2} \le 1.1 @@ 9chem5
+V_1 - V_2 \le V_1\big(1 - \tfrac{1}{1.1}\big) = \tfrac{V_1}{11} @@ what the piston may sweep
+\htmlClass{new}{\text{gas} \ge 11 \times \text{swept volume}} @@ over the full heave
+  </pre>
+  <p data-pid="c3c89a">Hanging-line technique: <b>the top of a pipe hanging to the seabed holds up the weight in water of its whole hanging length, and its sideways pull is the same all along; a load held from a heaving deck stays steady on a gas cushion whose push equals the load, sized so the stroke over the full heave squeezes the gas by no more than the steadiness allows.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·cvl.10.1</span><span class="ph understand">understand</span>What does the top of a pipe hanging to the seabed hold up, and how is a gas cushion sized to keep a load steady on a heaving deck?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12cvl11">
+  <h2 class="sthead"><span class="stno">12cvl11</span>Moves to Watch Out For</h2>
+  <p data-pid="70e2c2">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{ore if grade} \times \text{price beats cost}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the share recovered is sold: multiply by it too (12cvl1)
+\text{a pillar holds the rock above itself}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it holds its whole share of roof, rooms included (12cvl2)
+\text{twice as fine, twice the energy}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; energy follows 10 over the square root of size, and grows faster (12cvl3)
+\text{a bigger jack drives any length}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the pipe wall bears the push, not the jack (12cvl5)
+\text{support at once is always safest}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; set too early, the lining takes a push it cannot bear (12cvl8)
+\text{the bucket holds by its weight}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; suction on the lid and drag on the walls carry most of it (12cvl9)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·cvl.11.1</span><span class="ph understand">understand</span>Which move above leaves out the share of the metal recovered, and how does that change the cut-off grade?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">12·cvl.12.1</span><span class="tagq">do</span>Choose a metal price, a cost a tonne and a recovery of your own, find the cut-off grade, and then find how the cut-off moves if the price falls by a fifth.</div>
+  <div class="chq"><span class="chid">12·cvl.12.2</span><span class="tagq">make</span>Make a room-and-pillar layout that takes as much of a seam as you can while keeping every pillar’s margin at least the one your strength tests allow.</div>
+  <div class="chq"><span class="chid">12·cvl.12.3</span><span class="tagq">converse</span>Recovery comes from three grades by two balances. Decide whether the three grades can be any values at all, and say which orderings of them make the recovery meaningless.</div>
+  <div class="chq"><span class="chid">12·cvl.12.4</span><span class="tagq">edge</span>Say what the jacking push becomes for a drive of no length, and what the longest drive becomes if the face alone needs more than the pipe can bear.</div>
+  <div class="chq"><span class="chid">12·cvl.12.5</span><span class="tagq">open</span>Real ground lines are measured at a few points and the rest is guessed. Say what you would measure in a tunnel to decide when its support should go in, and how sure that could make you.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r12comp2.html">← 12·comp2 · can every small machine be written as a pattern?</a><a href="r12econ2.html">12·econ2 · what price clears the order book? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b82db9">Footing 1’s ratio is the <b>stripping ratio</b>, and its break-even grade the <b>cut-off grade</b>. Footing 2 is <b>room and pillar</b> mining loaded by <b>tributary area theory</b>, and the share taken is the <b>extraction ratio</b>. Footing 3’s grinding number is <b>Bond’s work index</b>, its law <b>Bond’s law</b>; the surface law is <b>Rittinger’s law</b>, the size-ratio law <b>Kick’s law</b>, and the whole subject <b>comminution</b>. Footing 4 is <b>froth flotation</b>, and its formula the <b>two-product formula</b>. Footings 5 and 6 are <b>trenchless technology</b>: <b>pipe jacking</b> and <b>microtunnelling</b>, with <b>intermediate jacking stations</b>, <b>horizontal directional drilling</b> with its <b>pull-back</b>, and <b>sliplining</b>. Footing 7 is <b>rock bolting</b> by the <b>dead-weight</b> or suspension method. Footing 8 is the <b>convergence-confinement method</b>, with the <b>ground reaction curve</b> and the <b>support characteristic curve</b>. Footing 9 is a <b>suction caisson</b>, and footing 10 a <b>steel catenary riser</b> with a passive <b>heave compensator</b>. The packet’s blast pattern design (drilling and blasting) is left out of this page.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="6f961a">Peter von Rittinger stated his law in 1867 and Friedrich Kick his in 1885; Fred Bond gave his in 1952. Kenneth Lane set out how to choose the best cut-off grade in 1964. Froth flotation was patented in the first years of the twentieth century. Pipe jacking was used under railways in the United States around 1900, microtunnelling machines were developed in Japan in the 1970s, and Martin Cherrington made the first directional bore under a river in 1971. Rock bolts were used in a slate quarry in North Wales in 1872, and widely in mines from the 1940s. Ladislaus von Rabcewicz built tunnelling on letting the ground carry itself in the 1960s. Suction caissons held an offshore platform in the North Sea from 1981, and the first steel catenary riser on a floating platform went into service in the Gulf of Mexico in 1994.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

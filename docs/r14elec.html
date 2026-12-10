@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·elec · How Fast Will a Motor Spin Under Load?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14econ6.html">← 14·econ6 what changes when one buyer or one seller holds the market?</a><a href="r14elec2.html">next: 14·elec2 which power station should run next? →</a></p>
+  <div class="tags"><span class="tag elec">14·elec · electrical engineering</span></div>
+  <h1>How Fast Will a Motor Spin Under Load?</h1>
+  <p data-pid="b84a9c">How fast will a motor spin under load? A small motor held still by hand grows warm fast, and a motor spinning freely draws almost no current at all. A drill slows as it bites into wood, and draws more current as it slows. All of this follows from one fact: a spinning motor makes a voltage of its own, pushing back against its supply, in proportion to its speed. With 7phys’s proportion law it gives the motor’s current, and so its turning effect, at every speed, and the two fall along a straight line. This page draws that line, finds where a motor gives most power with 14a’s flat-top, runs it faster by weakening its field, brakes it into the battery, builds a generator that feeds its own field, sets a motor’s speed with a second machine, and starts a big motor without a surge.</p>
+  <p class="gesture" data-pid="7631bf">The current is the supply less the push-back, over the winding’s resistance; the push-back is a constant times the speed; the turning effect is another constant times the current. Put them together and the turning effect falls in a straight line from its value at rest to nothing at the free-running speed. Find where the load’s turning effect meets the line, and read off the speed.</p>
+</header>
+
+<section class="class step" data-step="14elec1">
+  <h2 class="sthead"><span class="stno">14elec1</span>The Push Back From a Spinning Motor</h2>
+  <p data-pid="6c69c4">Mike’s boat-trailer winch runs from a 12 volt battery, and its winding resists 0.5 ohms. Held still, it draws 12/0.5 = 24 amps (7phys’s proportion law). Spinning freely, with no rope on it, it draws almost nothing, though the battery and the winding are the same.</p>
+  <p data-pid="c5473e">The difference is that a spinning motor is also a dynamo: it makes a voltage of its own, against its supply, in proportion to its speed. Why a turning coil makes a voltage is held in trust until 28·phys2; here it is measured. This winch makes 4 volts for every 1,000 turns a minute. From here on, a motor’s <i>push-back</i> is that voltage, and its <i>speed constant</i> k is the push-back per turn a minute.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the winch’s current at three speeds">
+E = k\,n = 0.004\,n @@ push-back, n in turns a minute
+I = (V - E)/R @@ proportion law (7phys)
+n = 0:\ \ I = 12/0.5 = 24 \text{ A} @@ held still
+n = 2000:\ \ I = (12 - 8)/0.5 = 8 \text{ A} @@ 
+\htmlClass{new}{n = 3000:\ \ E = 12,\ I = 0} @@ free-running speed
+  </pre>
+  <p data-pid="0a7fab">Push-back technique: <b>a spinning motor makes a push-back voltage in proportion to its speed, and its current is the supply less the push-back, over its winding’s resistance; the current is greatest at rest and falls to nothing at the speed where the push-back equals the supply.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·elec.1.1</span><span class="ph understand">understand</span>Why does a motor draw less current as it speeds up, and at what speed does its current fall to nothing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14elec2">
+  <h2 class="sthead"><span class="stno">14elec2</span>The Turning-Effect Line</h2>
+  <p data-pid="d39bbe">The winch’s turning effect, 12phys3’s torque, is in proportion to its current: 0.04 newton-metres for each amp (a premise, measured). Put the current of footing 1 into it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: turning effect against speed">
+T = c\,I = 0.04\,(12 - 0.004\,n)/0.5 @@ c = 0.04 N·m per amp
+T = 0.96 - 0.00032\,n @@ a straight line
+n = 0:\ \ T = 0.96 \text{ N·m} @@ the turning effect at rest
+\htmlClass{new}{T = 0:\ \ n = 3000} @@ the free-running speed
+  </pre>
+  <p data-pid="bbeeab">Mike’s boat, on the slope of the ramp, needs 0.48 newton-metres at the drum. The winch runs where its line gives that much: 0.96 − 0.00032n = 0.48, so n = 1,500 turns a minute. A heavier boat needs more turning effect, and the winch runs slower and draws more current.</p>
+<div class="eqline c6" data-tex="0.96 - 0.00032\,n = 0.48,\ \ n = 1500"></div>
+  <p data-pid="cab439">Turning-effect technique: <b>a motor’s turning effect falls in a straight line with its speed, from c times the supply over the resistance at rest, to nothing at the supply over the speed constant; the load’s turning effect sets where on the line the motor runs.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·elec.2.1</span><span class="ph understand">understand</span>What are the two ends of a motor’s turning-effect line, and how does a load decide where on the line it runs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14elec3">
+  <h2 class="sthead"><span class="stno">14elec3</span>Most Power at Half Speed</h2>
+  <p data-pid="3885d7">At rest the winch turns nothing; spinning freely it pulls nothing. Somewhere between, it gives most power. The power it turns into motion is its push-back times its current, the rest of the battery’s power going into heat in the winding (8elec24’s power balance).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the winch’s power">
+P(n) = E\,I = k n\,(V - k n)/R @@ push-back times current
+P\prime(n) = k\,(V - 2 k n)/R = 0 @@ flat-top (14a)
+n = V/(2k) = 1500 @@ half the free-running speed
+P\prime\prime(n) = -2k^2/R \lt 0 @@ second-test (14f): a top
+\htmlClass{new}{P = 6 \times 12 = 72 \text{ W}} @@ and 72 W of heat
+  </pre>
+  <p data-pid="7f4224">At half speed the push-back is half the supply, so the power into motion and the heat are equal: the motor turns only half of what it draws into work. Near the free-running speed most of what it draws becomes work, but there is little of it.</p>
+  <p data-pid="879471">Half-speed technique: <b>a motor gives its greatest power at half its free-running speed, where the push-back is half the supply; that power is the supply squared over four times the resistance, and only half of what the motor draws becomes work there.</b> So a motor meant to run all day is chosen to run well above half speed, and one meant for short bursts, like a winch, may run near it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·elec.3.1</span><span class="ph understand">understand</span>At what speed does a motor give its greatest power, and why is it wasteful to run it there all day?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14elec4">
+  <h2 class="sthead"><span class="stno">14elec4</span>Running Faster by Weakening the Field</h2>
+  <p data-pid="c2a180">Randy’s workshop lathe needs to run fast for light cuts. Its 12 volt motor has the winch’s resistance and constants, but it makes its magnetism with a second winding, the field winding, instead of a fixed magnet. Both constants, k and c, are in proportion to the field current. Halve the field current and both halve: the free-running speed doubles and the turning effect per amp halves.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>field</th><th>k (volts per 1,000 turns a minute)</th><th>turning effect at rest</th><th>free-running speed</th></tr>
+    <tr><th>full</th><td>4</td><td>0.96 N·m</td><td>3,000</td></tr>
+    <tr><th>half</th><td>2</td><td>0.48 N·m</td><td>6,000</td></tr>
+  </table></div>
+  <p data-pid="360662">Say the lathe’s winding may carry at most 10 amps. Then the push-back is at most 12 − 10 × 0.5 = 7 volts, and the power into motion at most 7 × 10 = 70 watts, whatever the field. With full field, 7 volts of push-back comes at 1,750 turns a minute. Above that speed, weaken the field: the speed is 7/k and the turning effect 10c, so their product is fixed and the turning effect falls as one over the speed (13a6’s 1/x).</p>
+  <pre class="lines" data-k="ember" data-label="this page: above the base speed">
+n = 7/k,\ \ T = 10\,c @@ at the largest current
+T \times n = 70\,c/k @@ fixed, since c/k is
+\htmlClass{new}{T \propto 1/n} @@ the turning effect falls as speed rises
+  </pre>
+  <p data-pid="79d7b4">From here on, the <i>base speed</i> is the speed at full field and largest current. Field technique: <b>weakening the field lowers both constants together, raising the free-running speed and lowering the turning effect per amp; above the base speed, at the largest safe current, the power is fixed and the turning effect falls as one over the speed.</b></p>
+  <p data-pid="abd967">A second way to get two speeds uses two motors. Joined in a row, each gets half the supply and its line ends at half the speed, which suits starting; switched to side by side, each gets the whole supply. Electric trams long started this way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·elec.4.1</span><span class="ph understand">understand</span>What does weakening the field do to a motor’s line, and why does the turning effect fall as one over the speed above the base speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14elec5">
+  <h2 class="sthead"><span class="stno">14elec5</span>Braking Into the Battery</h2>
+  <p data-pid="9e1028">Joy’s electric bicycle has a hub motor of the same kind, on a 36 volt battery, with 0.4 ohms in its winding and a speed constant of 0.12 volts per turn a minute, so it runs free at 300 turns a minute. Going down a long hill, the hill turns the motor faster than that. Then the push-back is bigger than the battery’s voltage, and footing 1’s current comes out below nothing: it flows back into the battery.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the hub motor driven to 330 turns a minute">
+E = 0.12 \times 330 = 39.6 \text{ V} @@ above the 36 V supply
+I = (36 - 39.6)/0.4 = -9 \text{ A} @@ the current reverses
+T = c\,I \lt 0 @@ the motor holds back
+\htmlClass{new}{36 \times 9 = 324 \text{ W}} @@ into the battery
+  </pre>
+  <p data-pid="40de87">The turning effect reverses with the current, so the motor now holds the bicycle back: it is a brake that charges the battery. Reverse the supply and the motor runs the other way, and the same holds there.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>speed</th><th>turning effect</th><th>what the machine does</th></tr>
+    <tr><th>forward</th><td>forward</td><td>drives forward</td></tr>
+    <tr><th>forward</th><td>backward</td><td>brakes, power back to the supply</td></tr>
+    <tr><th>backward</th><td>backward</td><td>drives backward</td></tr>
+    <tr><th>backward</th><td>forward</td><td>brakes, power back to the supply</td></tr>
+  </table></div>
+  <p data-pid="0f1354">Braking technique: <b>when the load drives a motor above its free-running speed, the push-back exceeds the supply, the current and turning effect reverse, and the machine brakes while returning power; with the sign of speed and the sign of turning effect, it can run in all four combinations.</b> If the supply cannot take the power back, as with a full battery, a fast switch sends the current through a resistor instead, and the brake makes heat.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·elec.5.1</span><span class="ph understand">understand</span>What happens to a motor’s current and turning effect when the load drives it above its free-running speed, and where does the power go?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14elec6">
+  <h2 class="sthead"><span class="stno">14elec6</span>A Generator That Feeds Its Own Field</h2>
+  <p data-pid="ba4c17">Evita’s farm has an old dynamo turned at steady speed by a water wheel. Its field winding is fed from its own output, through 80 ohms. Turned with the field winding open, it gives a small voltage from magnetism left in its iron. Measured with the field fed from outside, its voltage rises with field current and then levels off, as the iron fills.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>field current (A)</th><th>0</th><th>0.5</th><th>1</th><th>1.5</th><th>2</th></tr>
+    <tr><th>voltage (V)</th><td>4</td><td>60</td><td>100</td><td>120</td><td>128</td></tr>
+    <tr><th>80 ohms times current (V)</th><td>0</td><td>40</td><td>80</td><td>120</td><td>160</td></tr>
+  </table></div>
+  <p data-pid="416f24">Wired to feed itself, the leftover 4 volts drive a little current through the field, which raises the voltage, which drives more current. It climbs until the voltage is just what the field’s resistance needs for the current it carries: where the line meets the curve, at 1.5 amps and 120 volts. The curve less the line is above nothing at the start and below at 2 amps, so the crossing exists (12a).</p>
+  <pre class="lines" data-k="ember" data-label="this page: when it will not build">
+\text{curve slope at start} \approx \tfrac{60 - 4}{0.5} = 112\ \Omega @@ a chord slope (13a1)
+R_f = 80 \lt 112 @@ builds up
+\htmlClass{new}{R_f = 150 \gt 112:\ \text{stays near } 4 \text{ V}} @@ the line is steeper
+  </pre>
+  <p data-pid="102155">Self-feeding technique: <b>a generator feeding its own field builds up to where its field line, the field resistance times the field current, meets its voltage curve; it builds at all only if the line is less steep than the curve’s start, so the critical field resistance is the slope of the curve at its start.</b> It also fails if the leftover magnetism is lost, or if the field is joined so its current works against it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·elec.6.1</span><span class="ph understand">understand</span>Where does a generator feeding its own field settle, and why will it not build up if its field resistance is too large?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14elec7">
+  <h2 class="sthead"><span class="stno">14elec7</span>Speed Set by a Second Machine</h2>
+  <p data-pid="86b0f1">An old lift in Claire’s building has its own pair of machines. A motor turns a generator at steady speed, and the generator feeds the lift motor alone. A small knob sets the generator’s field current, and with it the generator’s voltage, from nothing up to full and down through nothing to full reversed.</p>
+  <p data-pid="83d5e3">Footing 2’s line moves with the supply: a lower supply gives a parallel line, ending at a lower free-running speed. So setting the generator’s voltage sets the lift motor’s whole line. Take a lift motor with k = 0.2 volts per turn a minute, 0.5 ohms in the loop, and a full car drawing 40 amps.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the lift at three knob settings">
+n = (V_g - I R)/k @@ footing 1 turned round
+V_g = 220:\ \ n = (220 - 20)/0.2 = 1000 @@ full
+V_g = 110:\ \ n = (110 - 20)/0.2 = 450 @@ half
+\htmlClass{new}{V_g = -110:\ \text{runs backward}} @@ knob turned past nothing
+  </pre>
+  <p data-pid="0cc147">Set-supply technique: <b>feeding a motor from its own generator, and setting the generator’s field, sets the motor’s supply and so its whole line: its speed can be set smoothly from nothing to full in either direction, with no resistor wasting power, and braking sends power back through the pair.</b> A descending loaded car drives the lift motor as a generator, footing 5’s braking, and the pair passes the power back to the supply.</p>
+  <p data-pid="08fec1">Other rotating sets do related jobs. A motor turning a generator can change one supply into another, as from the mains to the steady current of a tram line. And a generator built so that a tiny field current controls a large output works as a rotating amplifier, used to set the field of a set like the lift’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·elec.7.1</span><span class="ph understand">understand</span>How does setting the field of a motor’s own generator set the motor’s speed, and why can the motor then run either way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14elec8">
+  <h2 class="sthead"><span class="stno">14elec8</span>Starting Without a Surge</h2>
+  <p data-pid="1cca1f">At rest a motor has no push-back, so it draws the supply over its winding’s resistance. The winch drew 24 amps; the lift motor of footing 7, put straight across 220 volts, would draw 220/0.5 = 440 amps, eleven times its full-load current.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a starting resistor for the lift motor">
+220/(0.5 + R_s) = 80 @@ hold the start to twice full load
+\htmlClass{new}{R_s = 2.25\ \Omega} @@ in a row with the winding
+I = (220 - E)/(0.5 + R_s) @@ falls as the push-back grows
+  </pre>
+  <p data-pid="c43307">As the motor speeds up, its push-back grows and the current falls. When it falls to full load, a step of the resistor is cut out and the current jumps back up, and so on until the resistor is gone. Each step keeps the current between full load and twice it.</p>
+  <p data-pid="810528">A motor fed from the mains is started the same way, by lowering its voltage at the start through a tapped transformer, and switching to full voltage once it is up to speed. A good starter makes the change without ever breaking the circuit, so the motor gets no fresh surge. How a transformer trades volts for amps is carried at 28·elec3.</p>
+  <p data-pid="f0670e">Start technique: <b>a motor at rest has no push-back and draws its supply over its winding’s resistance; a resistor in a row with the winding, cut out step by step as the push-back grows, or a lowered starting voltage, keeps the starting current within what the motor and its supply can stand.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·elec.8.1</span><span class="ph understand">understand</span>Why does a motor draw its largest current at the start, and how is that current kept within bounds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14elec9">
+  <h2 class="sthead"><span class="stno">14elec9</span>Moves to Watch Out For</h2>
+  <p data-pid="e2de54">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the motor draws the same current at every speed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the push-back grows with speed and the current falls (14elec1)
+\text{most power at the free-running speed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; there the turning effect is nothing; the top is at half speed (14elec3)
+\text{run at greatest power to waste least}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; at greatest power half of what is drawn becomes heat (14elec3)
+\text{weaker field, slower motor}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a weaker field raises the free-running speed (14elec4)
+\text{more field resistance, more voltage}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; past the critical resistance the generator does not build at all (14elec6)
+\text{start a big motor straight across the supply}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; with no push-back it draws the supply over its small resistance (14elec8)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·elec.9.1</span><span class="ph understand">understand</span>Which move above forgets that half of what a motor draws becomes heat at its greatest power, and where should a motor meant to run all day work instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·elec.10.1</span><span class="tagq">do</span>Take a small motor’s supply, winding resistance, speed constant and turning constant. Draw its turning-effect line, find its turning effect at rest, its free-running speed and its greatest power, and say at what speed it gives that power.</div>
+  <div class="chq"><span class="chid">14·elec.10.2</span><span class="tagq">make</span>Make up a load whose needed turning effect rises with speed, and find where it meets a motor’s line. Then halve the field and find the new meeting point.</div>
+  <div class="chq"><span class="chid">14·elec.10.3</span><span class="tagq">converse</span>A generator whose field resistance is less than the curve’s starting slope builds up. Decide whether every generator that builds up must have a field resistance below that slope, and give a reason.</div>
+  <div class="chq"><span class="chid">14·elec.10.4</span><span class="tagq">edge</span>Say what a motor’s line becomes as its winding’s resistance shrinks toward nothing, and what that would mean for its speed under load and its current at rest.</div>
+  <div class="chq"><span class="chid">14·elec.10.5</span><span class="tagq">open</span>A braking motor returns power, but some is lost in the winding. Say what you would measure on a bicycle or a lift, over a trip down and back up, to find what share of the power is really recovered.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14econ6.html">← 14·econ6 · what changes when one buyer or one seller holds the market?</a><a href="r14elec2.html">14·elec2 · which power station should run next? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b3f1d5">The push-back is the <b>back electromotive force</b> or <b>back-EMF</b>, the speed constant the <b>back-EMF constant</b> and the turning constant the <b>torque constant</b>; a motor of this kind is a <b>brushed DC motor</b>. The turning-effect line is the <b>torque-speed curve</b>, its ends the <b>stall torque</b> and <b>no-load speed</b>. Weakening the field is <b>field weakening</b>, above the <b>base speed</b> where the motor runs at <b>constant power</b>; motors in a row, then side by side, are <b>series-parallel control</b>. Running in all four combinations is <b>four-quadrant operation</b>, braking into the supply <b>regenerative braking</b>, and the fast switch to a resistor a <b>braking chopper</b>, giving <b>dynamic braking</b>. A generator feeding its own field is a <b>self-excited shunt generator</b>; the voltage curve is the <b>magnetisation curve</b> or <b>open-circuit characteristic</b>, the leftover magnetism <b>residual magnetism</b>, and the limit is the <b>critical field resistance</b>. The lift’s pair is <b>Ward Leonard control</b>; a motor turning a generator is a <b>motor-generator set</b>, and a single machine changing alternating to steady current a <b>rotary converter</b>; rotating amplifiers are the <b>amplidyne</b> and the <b>metadyne</b>. The starting resistor is a <b>starting rheostat</b>, and the tapped starter that never breaks the circuit the <b>Korndörfer autotransformer starter</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="81309b">Heinrich Lenz stated in 1834 that an induced current opposes the change that makes it, the root of the push-back. Frank Sprague built a constant-speed DC motor in 1886, and series-parallel control spread on electric trams in the 1890s. Ányos Jedlik, Werner von Siemens, Charles Wheatstone and Samuel Alfred Varley each worked out the self-exciting dynamo in the 1860s; Siemens announced it in 1867. Harry Ward Leonard patented his control in 1891. Max Korndörfer patented his starter in 1908. Joseph Pestarini developed the metadyne in the 1920s and 1930s, and Ernst Alexanderson and colleagues at General Electric the amplidyne around 1940.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

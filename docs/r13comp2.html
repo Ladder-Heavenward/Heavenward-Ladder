@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·comp2 · How Do You Draw a Smooth Curve Through a Few Points?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13chem2.html">← 13·chem2 how do you read a rate from a lab curve?</a><a href="r13cvl.html">next: 13·cvl how big must a treatment works be? →</a></p>
+  <div class="tags"><span class="tag comp">13·comp2 · computing</span></div>
+  <h1>How Do You Draw a Smooth Curve Through a Few Points?</h1>
+  <p data-pid="746af6">How do you draw a smooth curve through a few points? Every letter on a screen, every car body drawn on a computer and every path a film’s camera flies is stored as a handful of points and a rule that fills in the rest. The rule is blending: take a share of one point and the rest of another, as 12phys’s balance point weighed positions, and do it again on the blends. This page builds curves by blending, joins them so their slopes agree at every joint (13f), makes them pass through chosen points, and then uses the same blends to move a figure between poses, bend its skin over its bones, and steer a spray of drops and a flock of birds.</p>
+  <p class="gesture" data-pid="a36c4e">To blend two points at a share t, take t of the way from the first to the second. Blend neighbouring points, then blend the blends, until one point is left; as t runs from 0 to 1 that point traces a curve. Where two curves meet, check that they arrive with the same slope.</p>
+</header>
+
+<section class="class step" data-step="13comp21">
+  <h2 class="sthead"><span class="stno">13comp21</span>Blend, Then Blend the Blends</h2>
+  <p data-pid="be4b11">Evita is drawing the round of a letter for a shop sign in a drawing program. She places three points, P₀ = (0, 0), P₁ = (2, 4) and P₂ = (4, 0), and the program draws a smooth arch from P₀ to P₂ that bends toward P₁ without touching it.</p>
+  <p data-pid="96fa6a">From here on, the <i>blend</i> of two points P and Q at a share t is the point t of the way from P to Q: (1 − t)P + tQ, worked out one coordinate at a time. As t runs from 0 to 1 it walks the straight segment from P to Q. The program blends P₀ with P₁ and P₁ with P₂ at the same t, then blends those two.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the point at t = ¼">
+\text{blend } P_0, P_1:\ (0.5,\ 1) @@ a quarter of the way
+\text{blend } P_1, P_2:\ (2.5,\ 3) @@ a quarter of the way
+\htmlClass{new}{\text{blend those: } (1,\ 1.5)} @@ the point on the arch
+  </pre>
+  <p data-pid="cfe12a">Multiply the blends out and each coordinate is a polynomial in t of degree 2 (9g): here x = 4t and y = 8t(1 − t). Its slope at t = 0 is 2(P₁ − P₀), by 13d, so the arch leaves P₀ heading straight at P₁, and it arrives at P₂ heading straight from P₁. From here on, the points that steer a curve are its <i>steering points</i>.</p>
+<div class="eqline c6" data-tex="(1-t)^2 P_0 + 2t(1-t)P_1 + t^2 P_2"></div>
+  <p data-pid="88176a">Blend-again technique: <b>to find the point of a curve at share t, blend each neighbouring pair of steering points at t, then blend the blends, until one point is left; the curve starts at the first steering point heading toward the second, and ends at the last coming from the one before it.</b> Four steering points give a curve of degree 3, the kind a drawing program uses.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·comp2.1.1</span><span class="ph understand">understand</span>How does blending again and again turn a few steering points into a curve, and in which direction does the curve leave its first point?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13comp22">
+  <h2 class="sthead"><span class="stno">13comp22</span>Joining Pieces So the Slopes Agree</h2>
+  <p data-pid="bb911b">One arch cannot make an S. Evita draws the S as two pieces of degree 3, each with four steering points, the second starting where the first ends. Where they meet, a careless join leaves a visible kink.</p>
+  <p data-pid="f146f7">A piece of degree 3 with steering points P₀, P₁, P₂, P₃ arrives at P₃ with slope 3(P₃ − P₂). The next piece, Q₀ = P₃, Q₁, Q₂, Q₃, leaves with slope 3(Q₁ − Q₀). 13f3 says a joint has a slope exactly when the pieces arrive with the same slope.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a smooth joint">
+3(P_3 - P_2) = 3(Q_1 - P_3) @@ the two slopes agree
+Q_1 = 2P_3 - P_2 @@ solve for Q₁ (5g)
+P_2 = (5, 6),\ P_3 = (6, 5) @@ the end of the first piece
+\htmlClass{new}{Q_1 = (7,\ 4)} @@ P₂ mirrored through the joint
+  </pre>
+  <p data-pid="3760e3">That is why a drawing program’s smooth point shows two handles on one straight bar: drag one and the other swings to the opposite side. Joint technique: <b>two blended pieces meet with one slope exactly when the joint lies midway between the steering point just before it and the one just after it, all three on one line.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·comp2.2.1</span><span class="ph understand">understand</span>What must be true of the steering points on each side of a joint for two pieces to meet with one slope?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13comp23">
+  <h2 class="sthead"><span class="stno">13comp23</span>A Curve That Passes Through the Points</h2>
+  <p data-pid="ece3c0">Terry plans the path of a camera that must pass through four set places, W₀ = (0, 0), W₁ = (2, 2), W₂ = (4, 2) and W₃ = (6, 0). Steering points are passed near, not through, so he cannot use the places as steering points.</p>
+  <p data-pid="0947b7">Instead he chooses the slope at each inner place: half the difference of its two neighbours, the centred chord of 13chem3. Then each piece from one place to the next is a curve of degree 3 with known ends and known end slopes, and its two middle steering points are each end moved by a third of its slope, since footing 2 found the end slope is three times the end leg.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the piece from W₁ to W₂">
+\text{slope at } W_1 = \tfrac12(W_2 - W_0) = (2,\ 1) @@ centred chord
+\text{slope at } W_2 = \tfrac12(W_3 - W_1) = (2,\ {-1}) @@ centred chord
+\text{steering: } W_1,\ (\tfrac83, \tfrac73),\ (\tfrac{10}3, \tfrac73),\ W_2 @@ ends plus or less a third
+\htmlClass{new}{\text{middle at } (3,\ 2.25)} @@ the camera rises a little between
+  </pre>
+  <p data-pid="bb3a65">Each place gets one slope, used by both pieces that meet there, so footing 2’s joint rule holds by construction. Through-the-points technique: <b>give each inner point the slope of half the difference of its neighbours, and build each piece from its two end points and their slopes; the curve passes through every point and its pieces share a slope at each one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·comp2.3.1</span><span class="ph understand">understand</span>How can a curve be made to pass through given points, and why do its pieces meet with one slope?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13comp24">
+  <h2 class="sthead"><span class="stno">13comp24</span>The Bent Strip</h2>
+  <p data-pid="d7bf6c">Boat builders drew a hull’s curves full size on a loft floor by bending a thin wooden strip through nails at chosen points. The strip takes the smoothest shape it can: not only its slope but its bending changes without a jump. Bending is read by the slope of the slope, 13d4’s f″.</p>
+  <p data-pid="14eb0b">Take points (0, 0), (1, 1) and (2, 0), with free ends. Ask for one cubic on each side of the middle such that at the middle the values, the slopes and the slopes of slopes agree, and at each free end the slope of slope is 0, as a strip with nothing holding its end is straight there. By the mirror symmetry the middle slope is 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the left piece">
+y = ax + bx^3 @@ value 0 and f″ 0 at the left end
+a + b = 1,\quad a + 3b = 0 @@ value 1, slope 0 at the middle
+\htmlClass{new}{y = \tfrac32 x - \tfrac12 x^3} @@ so a = 3/2, b = −1/2
+y\,\prime\prime = -3x \to -3 \text{ at } x = 1 @@ the right piece, mirrored, also gives −3
+  </pre>
+  <p data-pid="73f290">Bent-strip technique: <b>through given points, choose a cubic between each neighbouring pair so that at every inner point the values, slopes and slopes of slopes agree, with slope of slope 0 at the free ends.</b> With many points the conditions form a long chain of equations that must be solved together; rung 27 solves such chains, and small cases like this one go by hand.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·comp2.4.1</span><span class="ph understand">understand</span>Which three things must agree at each inner point of a bent-strip curve, and what is asked at its free ends?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13comp25">
+  <h2 class="sthead"><span class="stno">13comp25</span>Cutting Corners Again and Again</h2>
+  <p data-pid="9366bb">Jean has a blocky outline, a square with corners (0, 0), (4, 0), (4, 4), (0, 4), and wants a rounded pebble. She replaces each side by two points, a quarter and three quarters along it, and joins them up. The square becomes an eight-sided shape; she does it again, and again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one round of cutting">
+(0,0)\text{ to }(4,0):\ (1, 0),\ (3, 0) @@ quarter and three quarters
+(4,0)\text{ to }(4,4):\ (4, 1),\ (4, 3) @@ 
+\htmlClass{new}{\text{eight points, corners cut}} @@ repeat on the new shape
+  </pre>
+  <p data-pid="31acb9">The shapes head to a limit (10a), and the limit is footing 1’s three-point curves, one round each corner: each starts at the middle of one side, is steered by the corner, and ends at the middle of the next side. Each side’s middle sits midway between two corners on one line, so footing 2’s rule holds at every joint. From here on, these chained curves are <i>corner curves</i>. Moving one corner reshapes only its own curve and its two neighbours.</p>
+  <p data-pid="3add24">Corner-cutting technique: <b>replacing every side of a shape by its quarter and three-quarter points, again and again, heads to a smooth chain of three-point curves steered by the old corners; each corner moves only the curve nearby.</b> Films do the same with the faces of a blocky model, splitting each face by a rule of averages until the surface looks smooth.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·comp2.5.1</span><span class="ph understand">understand</span>What does cutting every corner again and again head to, and why do its pieces meet with one slope?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13comp26">
+  <h2 class="sthead"><span class="stno">13comp26</span>Easing Between Key Poses</h2>
+  <p data-pid="63f05c">Mike animates Serena jumping from a stool to a table, 120 cm across in one second. He sets only the two key poses. The program fills the frames between by blending the poses at a share s.</p>
+  <p data-pid="31341e">If s = t, the share of the second elapsed, Serena moves at one steady speed and starts and stops with a jolt: her position against time has a joint at each end, where the slope jumps (13f). Instead he uses s = 3t² − 2t³.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ease">
+s(0) = 0,\ s(1) = 1 @@ starts and ends on the poses
+s\,\prime(t) = 6t - 6t^2 @@ power technique (13d)
+s\,\prime(0) = s\,\prime(1) = 0 @@ no jolt at either end
+\htmlClass{new}{s\,\prime(\tfrac12) = 1.5} @@ speed at midway: 1.5 × 120 = 180 cm/s
+  </pre>
+  <p data-pid="ebe0f0">Her speed is the slope of her position, the distance times s′(t), by the chain technique (13e). From here on, the <i>ease</i> is the share function between two poses. Easing technique: <b>fill the frames between two key poses by blending them at a share that rises smoothly from 0 to 1 with slope 0 at both ends, so motion starts and stops gently and runs fastest in the middle.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·comp2.6.1</span><span class="ph understand">understand</span>Why does a steady share make motion start and stop with a jolt, and what must an ease’s slope be at its ends?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13comp27">
+  <h2 class="sthead"><span class="stno">13comp27</span>Skin That Follows Two Bones</h2>
+  <p data-pid="aa2f3b">Mike’s figure has a skeleton of bones, and its skin is a mesh of points. A point near the elbow belongs partly to the upper arm and partly to the forearm. If it followed only one bone, the skin would fold sharply at the joint.</p>
+  <p data-pid="988c79">So each skin point carries weights, one per bone, that add to 1, larger for the nearer bone. In a new pose, find where each bone alone would carry the point, then take the weighted average, as 12phys weighed positions.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one point at the elbow, weights ½ and ½">
+\text{upper arm carries it to } (10,\ 2) @@ 
+\text{forearm carries it to } (12,\ 6) @@ 
+\htmlClass{new}{\tfrac12(10, 2) + \tfrac12(12, 6) = (11,\ 4)} @@ the skin point
+  </pre>
+  <p data-pid="44d58a">Weights that add to 1 leave the point where it was when no bone moves. Skinning technique: <b>move each skin point to the weighted average of where each of its bones would carry it, with weights that add to 1 and favour the nearer bone.</b> Its known fault: the average of two points on a circle lies inside the circle, so a sharply twisted joint looks pinched. Where a bone carries a point when it turns needs rung 21.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·comp2.7.1</span><span class="ph understand">understand</span>How does a skin point near a joint follow two bones at once, and why must its weights add to one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13comp28">
+  <h2 class="sthead"><span class="stno">13comp28</span>A Spray of Drops and a Flock of Birds</h2>
+  <p data-pid="9bb228">A fountain in a game is hundreds of drops, each a point with a position and a velocity. Each frame, every drop takes one step along its tangent line, as 13k’s nearby line predicts: the new position is the old plus the velocity times the step. Its velocity takes the same step with the downward pull (13phys). After a set time each drop is removed and a new one is born at the nozzle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one drop, steps of 0.1 s, pull 10 m/s² down">
+(0,0),\ \text{velocity } (2,\ 5) @@ born at the nozzle
+(0.2,\ 0.5),\ \text{velocity } (2,\ 4) @@ after one step
+\htmlClass{new}{(0.4,\ 0.9),\ \text{velocity } (2,\ 3)} @@ after two
+  </pre>
+  <p data-pid="f71a36">Spray technique: <b>move many points each frame by one step along their tangent lines, update each velocity from its pull, and give each point a birth and a lifetime.</b> Rung 29 carries steps that keep long runs honest.</p>
+  <p data-pid="122e9c">A flock adds neighbours. Each bird looks only at birds within a short reach and adds three small nudges to its velocity: away from any bird too close, toward the average heading of its neighbours, and toward the average position of its neighbours. No bird leads, yet the flock wheels as one. Flocking technique: <b>steer each member by three local rules, keep apart, match heading and stay close, each a small nudge toward or away from its neighbours’ averages, then step every member as a spray.</b></p>
+<div class="eqline c6" data-tex="\text{nudge} = \text{apart} + \text{heading} + \text{together}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·comp2.8.1</span><span class="ph understand">understand</span>How is each point of a spray moved from one frame to the next, and what three local rules steer each member of a flock?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13comp29">
+  <h2 class="sthead"><span class="stno">13comp29</span>Moves to Watch Out For</h2>
+  <p data-pid="c9ff7a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the curve passes through every steering point}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it passes through the first and last and only bends toward the rest (13comp21)
+\text{handles at a joint: any direction will do}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the joint must lie midway between them on one line, or the curve kinks (13comp22)
+\text{same slope at the joint, so the strip is matched}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a bent strip also needs the slopes of slopes to agree (13comp24)
+\text{blend the poses at the share of time elapsed}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works but starts and stops with a jolt; an ease has slope 0 at its ends (13comp26)
+\text{skin weights need not add to one}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; then a pose that moves nothing still moves the skin (13comp27)
+\text{give the flock a leader to follow}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; flocking needs only local rules among neighbours (13comp28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·comp2.9.1</span><span class="ph understand">understand</span>Which move above treats a curve as if it passed through all its steering points, and what does the curve actually do at the middle ones?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·comp2.10.1</span><span class="tagq">do</span>Choose four steering points of your own, find the point of their curve at share one half by blending again and again, and check it against the polynomial you get by multiplying out.</div>
+  <div class="chq"><span class="chid">13·comp2.10.2</span><span class="tagq">make</span>Make an ease that starts gently but arrives at full speed, and say what its slopes are at the two ends.</div>
+  <div class="chq"><span class="chid">13·comp2.10.3</span><span class="tagq">converse</span>Equal end slopes give a smooth joint. Decide whether a joint can look smooth to the eye when the two slopes point the same way but differ in size, and what that means for an object moving along the curve.</div>
+  <div class="chq"><span class="chid">13·comp2.10.4</span><span class="tagq">edge</span>Put three steering points on one straight line and say what curve the blending gives, and how a point moves along it as the share runs evenly.</div>
+  <div class="chq"><span class="chid">13·comp2.10.5</span><span class="tagq">open</span>Three local rules give a flock that looks real. Say what you would measure in real birds, and in the program, to decide whether the rules are the ones birds use.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13chem2.html">← 13·chem2 · how do you read a rate from a lab curve?</a><a href="r13cvl.html">13·cvl · how big must a treatment works be? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2dae85">A blend is <b>linear interpolation</b>, often called <b>lerp</b>. Blending again and again is <b>de Casteljau’s algorithm</b>, the curve is a <b>Bézier curve</b>, its steering points are <b>control points</b>, and the polynomials that multiply them are <b>Bernstein polynomials</b>. Footing 2’s joint is <b>C¹ continuity</b>. Footing 3’s curve is a <b>Catmull-Rom spline</b>, a kind of <b>cubic Hermite spline</b>. The bent strip is a <b>spline</b>, the weights that held it were <b>ducks</b>, and footing 4’s curve is a <b>natural cubic spline</b>. Cutting corners is <b>Chaikin’s algorithm</b>, its corner curves are a <b>quadratic B-spline</b>, and the same idea on faces gives <b>subdivision surfaces</b> such as <b>Catmull-Clark</b>. Key poses are <b>keyframes</b>, the filled frames <b>inbetweening</b>, the ease <b>easing</b> and 3t² − 2t³ is <b>smoothstep</b>. Skin on bones is <b>skeletal animation</b> with <b>linear blend skinning</b>, whose pinch is the <b>candy-wrapper artefact</b>. A spray is a <b>particle system</b>, its step the <b>explicit Euler method</b>, and the flock is <b>boids</b>, with rules called <b>separation</b>, <b>alignment</b> and <b>cohesion</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d77cd4">Paul de Casteljau worked out the blending method at Citroën in 1959; Pierre Bézier published the same curves from Renault in the 1960s. Isaac Schoenberg named splines after the draughtsman’s strip in 1946. Edwin Catmull and Raphael Rom described their spline in 1974, the year George Chaikin published corner cutting; Catmull and James Clark gave their surfaces in 1978. William Reeves introduced particle systems in 1983, and Craig Reynolds the boids in 1987. Nadia Magnenat-Thalmann and colleagues described skinning by joints in 1988.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·mech4 · How Hard a Jolt Can a Body or a Parcel Take?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16mech3.html">← 16·mech3 how is a spring chosen for the job?</a><a href="r16nav2.html">next: 16·nav2 what does the area under a measured curve add up to? →</a></p>
+  <div class="tags"><span class="tag mech">16·mech4 · mechanical engineering</span></div>
+  <h1>How Hard a Jolt Can a Body or a Parcel Take?</h1>
+  <p data-pid="467730">How hard a jolt can a body or a parcel take? A rider at the foot of a drop tower, a head inside a helmet, a glass instrument in a box, a crate on a braking lorry, an airliner touching down and a climber caught by a rope all have a speed taken away in a short time. What hurts is the acceleration, counted in g, and how long it lasts. This page measures a jolt in g, scores a jolt by its worst stretch of time with 16g5’s averages, and sizes cushions, lashings, struts and ropes by 16phys3’s rule that work is force times distance: to keep the jolt small, spread the stop over more distance.</p>
+  <p class="gesture" data-pid="2c7b11">Find the speed to be taken away, from v² = 2gh or a measured rate. Choose the most acceleration allowed. Then the distance the stop needs is the energy over the force allowed. Where the force is not steady, the energy is the area under force against distance, and the jolt is judged by its average over the worst stretch of time.</p>
+</header>
+
+<section class="class step" data-step="16mech41">
+  <h2 class="sthead"><span class="stno">16mech41</span>A Jolt Counted in g</h2>
+  <p data-pid="21e8a9">At a fair, Joy rides a drop tower: her seat falls freely for 30 m, then magnets brake it to a stop. From here on, a <i>jolt of n g</i> is an acceleration n times the 9.8 m/s² of free fall.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the drop, braking at 3 g">
+v^2 = 2gh = 2 \cdot 9.8 \cdot 30 @@ free fall (9phys)
+v \approx 24 \text{ m/s} @@ at the top of the brakes
+v^2 = 2(3g)\,d \ \Rightarrow\ d = \tfrac h3 = 10 \text{ m} @@ the same rule, slowing
+\htmlClass{new}{\text{the seat pushes with } 3 + 1 = 4 \text{ weights}} @@ the brakes, and her weight
+  </pre>
+  <p data-pid="4945c6">Braking-length technique: <b>a body that has fallen freely through h and is stopped at a steady n g needs a braking length h/n, and the seat pushes it with n + 1 times its weight.</b> Halve the jolt and the brakes must be twice as long.</p>
+  <p data-pid="bf3dc7">Beside it, a launch ride stretches elastic cords and lets a capsule of 500 kg fly upward. The cords, of rate 1000 N per metre in all, are stretched 25 m. Their stored energy, 16phys4’s ½kx², sets the height, and their pull at the start sets the launch jolt.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the launch">
+\tfrac12 \cdot 1000 \cdot 25^2 = 312\,500 \text{ J} @@ stored in the cords
+H \le \tfrac{312\,500}{500 \cdot 9.8} \approx 64 \text{ m} @@ if it all went to height
+a = \tfrac{25\,000 - 4900}{500} \approx 40 \text{ m/s}^2 \approx 4g @@ pull less weight, over mass
+  </pre>
+  <p data-pid="364bdb">A giant swing, dropped from 50 m above its lowest point, passes the bottom at √(2g·50), about 31 m/s, by the same energy rule. The pull of the cable at the bottom, where the path turns, needs rung 21’s forces round a circle.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·mech4.1.1</span><span class="ph understand">understand</span>How does the braking length after a free fall depend on the jolt allowed, and why does the seat push with one more weight than the braking?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16mech42">
+  <h2 class="sthead"><span class="stno">16mech42</span>Judging a Jolt by Its Worst Stretch</h2>
+  <p data-pid="75a571">In a crash test, a sensor in a dummy’s head records its acceleration, in g, against time. Two helmets stop the same head from the same speed: one in 10 ms at 100 g, the other in 20 ms at 50 g. Both take away the same speed, 9.8 m/s, so the same impulse (14phys6). The peak alone does not say how much worse the first is.</p>
+  <p data-pid="e5ed63">From here on, the <i>head score</i> of a jolt is found by choosing a stretch of time from t₁ to t₂, taking the average acceleration over it (16g5), raising that average to the power 2.5, and multiplying by the stretch’s length in seconds. Try every stretch, up to a set length; the worst counts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the head score">
+\bar a = \tfrac{1}{t_2 - t_1}\textstyle\int_{t_1}^{t_2} a\,dt @@ the average, in g (16g5)
+\htmlClass{new}{\text{score} = \max\,(t_2 - t_1)\,\bar a^{\,2.5}} @@ over every stretch
+100^{2.5} \times 0.010 = 1000 @@ the first helmet
+50^{2.5} \times 0.020 \approx 354 @@ the second
+  </pre>
+  <p data-pid="4f215f">For a steady jolt of a g lasting T, a stretch w inside it scores w a^2.5, largest at w = T; a stretch running past the jolt keeps the same area aT and scores (aT)^2.5 over w^1.5, which falls. So the whole jolt is the worst stretch, and with the speed taken away fixed, the score goes as one over T to the power 1.5.</p>
+<div class="eqline c6" data-tex="\text{score} = \big(\tfrac{\Delta v}{g}\big)^{2.5} T^{-1.5}"></div>
+  <p data-pid="99331f">Head-score technique: <b>judge a jolt to the head by its worst stretch of time, its average acceleration in g to the power 2.5 times the stretch’s length; for the same speed taken away, doubling the stopping time cuts the score by nearly three.</b> Car rules have used 1000 over stretches up to 36 ms, and now 700 over stretches up to 15 ms.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·mech4.2.1</span><span class="ph understand">understand</span>Why does the head score raise the average acceleration to a power greater than one, and why does a longer stop lower it even when the speed taken away is the same?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16mech43">
+  <h2 class="sthead"><span class="stno">16mech43</span>A Cushion From a Drop</h2>
+  <p data-pid="299f87">Evita ships a glass instrument of 12 kg. Its maker says it survives a jolt of 40 g and no more. Parcels of its size are dropped from up to about 0.9 m in handling.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the least squeeze of the cushion">
+v^2 = 2gh @@ speed at the floor
+v^2 = 2(Gg)\,d \ \Rightarrow\ d = \tfrac hG @@ stopped at a steady G g
+d = \tfrac{0.9}{40} \approx 23 \text{ mm} @@ Evita’s case
+\htmlClass{new}{t \ge \tfrac{h}{G s}} @@ foam crushes only a share s of its thickness
+  </pre>
+  <p data-pid="54f9c0">Real foam does not push steadily, so makers test it and draw a <i>cushion curve</i>: from here on, that is the peak jolt against the weight pressing on each square metre of foam, for one thickness and one drop. Too little foam area and the item crushes it flat; too much and the foam is too stiff to give. The curve has a lowest point (rung 14’s least value), and the foam area is chosen to sit there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: reading the curve, 50 mm foam, 0.9 m drop">
+\text{lowest point: } 35g \text{ at } 3.5 \text{ kPa} @@ read off the maker’s curve
+A = \tfrac{12 \times 9.8}{3500} \approx 0.034 \text{ m}^2 @@ weight over the best pressure
+\htmlClass{new}{\text{four corner pads of about } 9 \times 9 \text{ cm}} @@ 35 g, under the 40 g allowed
+  </pre>
+  <p data-pid="0f9eb3">Cushion technique: <b>the least cushion squeeze is the drop height over the jolt allowed; then choose the bearing area that puts the item’s weight per square metre at the lowest point of the foam’s cushion curve, and check that point is under the allowed jolt.</b> Foam that sits squeezed for weeks, or takes several drops, stays thinner afterwards; makers give curves for second and later drops, which sit higher.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·mech4.3.1</span><span class="ph understand">understand</span>How is the least squeeze of a cushion found from a drop, and why does a cushion curve have a lowest point?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16mech44">
+  <h2 class="sthead"><span class="stno">16mech44</span>Lashing a Load Against Braking</h2>
+  <p data-pid="fdbd01">Mike carries a 600 kg crate on a flatbed lorry. The rules he follows ask that a load be held against 0.8 g forward when braking, and 0.5 g sideways and back. Friction between crate and bed gives a share 0.3 of the weight pressing down, which is not enough.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the shortfall, forward">
+600 \times 0.8g \approx 4700 \text{ N} @@ needed to stop the crate sliding
+600 \times 0.3g \approx 1760 \text{ N} @@ friction gives
+4700 - 1760 \approx 2940 \text{ N} @@ the shortfall
+  </pre>
+  <p data-pid="0f1511">A strap over the top, pulled to a tension S, presses the crate down on both sides with 2S, so friction grows by 2μS. With straps tensioned to 4000 N, each adds 2 × 0.3 × 4000 = 2400 N of grip.</p>
+<div class="eqline c6" data-tex="n \ge \tfrac{m(a - \mu g)}{2\mu S} = \tfrac{2940}{2400} \ \Rightarrow\ n = 2"></div>
+  <p data-pid="5f8bce">Lashing technique: <b>to hold a load against a braking jolt a, the straps over the top must make up m(a − μg) by the extra friction 2μS each, so the count is that shortfall over 2μS, rounded up.</b> Straps at a slant press down less than their tension; adding forces at a slant waits for rung 21.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·mech4.4.1</span><span class="ph understand">understand</span>How many straps over the top does a load need against a braking jolt, and why does the friction share appear on both sides of the count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16mech45">
+  <h2 class="sthead"><span class="stno">16mech45</span>The Stroke of a Landing Leg</h2>
+  <p data-pid="b81102">An airliner touches down still sinking at 3 m/s. Its wings hold its weight up, so only the energy of that sinking must be taken by the legs, each a tube of oil and air whose oil is forced through a small hole as it shortens. The leg’s push must stay under twice the weight.</p>
+  <p data-pid="9a8951">From here on, a leg’s <i>fullness</i> η is the area under its push against its shortening, over its peak push times its whole shortening. A plain steel spring’s push rises as a straight line, a triangle, so its fullness is ½. An oil and air leg holds its push nearly level, and reaches about 0.8.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stroke, push at most N weights">
+\tfrac12 m v^2 = \eta\,N mg\,S @@ energy equals the area under the push
+\htmlClass{new}{S = \tfrac{v^2}{2g\,\eta N}} @@ the mass cancels
+S = \tfrac{9}{2 \cdot 9.8 \cdot 0.8 \cdot 2} \approx 0.29 \text{ m} @@ oil and air
+S = \tfrac{9}{2 \cdot 9.8 \cdot 0.5 \cdot 2} \approx 0.46 \text{ m} @@ a steel spring
+  </pre>
+  <p data-pid="598fa9">Stroke technique: <b>a landing leg needs a stroke of v² over 2gηN, where v is the sinking speed, N the most push allowed in weights and η the leg’s fullness; the fuller the push curve, the shorter the leg.</b> The same rule sets how far a car’s strut must travel over a bump.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·mech4.5.1</span><span class="ph understand">understand</span>Why does a landing leg with a level push need a shorter stroke than a plain spring, and why does the aircraft’s mass not appear in the stroke?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16mech46">
+  <h2 class="sthead"><span class="stno">16mech46</span>A Rope That Catches a Fall</h2>
+  <p data-pid="0b4652">Claire leads a climb. She is 2 m above her last clip with 10 m of rope out, and if she falls she drops 4 m before the rope comes tight, then stretches it. A rope’s stretch for a given pull grows with its length: from here on, its <i>stretch number</i> c is the pull that would double its length, so a rope of length L has rate c/L.</p>
+  <p data-pid="a87010">From here on, the <i>fall share</i> f is the height fallen over the rope out. The energy of the fall, through h and then the stretch x, all goes into the rope, ½(c/L)x², and the peak pull is F = (c/L)x.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the peak pull">
+mg(h + x) = \tfrac{c}{2L}x^2 @@ energy into the rope (16phys4)
+x = \tfrac{FL}{c}:\ \ mgcf + mgF = \tfrac{F^2}2 @@ divide by L/c
+\htmlClass{new}{F = mg + \sqrt{(mg)^2 + 2mgcf}} @@ the larger root
+f = 0.4:\ F \approx 3.7 \text{ kN} @@ Claire, 60 kg, c = 20 kN
+f = 2:\ F \approx 7.5 \text{ kN} @@ the same 4 m fall, 2 m of rope out
+  </pre>
+  <p data-pid="9a38ae">Fall-share technique: <b>the peak pull on a body caught by a rope depends on the fall share, height fallen over rope out, and not on the height alone; the longer the rope that stretches, the gentler the catch.</b> Rope makers test with 80 kg at a share of about 1.77 and limit the peak to 12 kN.</p>
+  <p data-pid="f46df4">A worker’s lanyard on a roof barely stretches, so its stretch number is huge and even a short fall pulls hard. That is why lanyards carry a pack that tears open at a set pull, and why rope access workers keep their anchor above them and their rope tight.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·mech4.6.1</span><span class="ph understand">understand</span>Why does the peak pull of a rope catch depend on the fall share and not on the height fallen alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16mech47">
+  <h2 class="sthead"><span class="stno">16mech47</span>Moves to Watch Out For</h2>
+  <p data-pid="d40af7">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{only the peak jolt matters}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the head score weighs the average over the worst stretch and its length (16mech42)
+\text{same impulse, same harm}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the same speed taken away over twice the time scores nearly three times less (16mech42)
+\text{more foam area is always gentler}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; past the curve’s lowest point the foam is too stiff and the jolt rises (16mech43)
+\text{friction alone holds the crate}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; friction gives μg; braking asks more, and straps must make up the rest (16mech44)
+\text{a stiff spring leg is as good}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but its triangle of push needs a longer stroke (16mech45)
+\text{a short fall is a gentle fall}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the pull depends on height over rope out; near the anchor a short fall is hard (16mech46)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·mech4.7.1</span><span class="ph understand">understand</span>Which move above judges a fall by its height alone, and what does the fall share show instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·mech4.8.1</span><span class="tagq">do</span>Find the braking length and the seat’s push for a drop ride that falls freely through a given height and must keep its braking under a given jolt.</div>
+  <div class="chq"><span class="chid">16·mech4.8.2</span><span class="tagq">make</span>Make a jolt shaped like a triangle in time, and find which stretch of time gives the worst head score.</div>
+  <div class="chq"><span class="chid">16·mech4.8.3</span><span class="tagq">converse</span>A cushion that keeps the jolt under the item’s limit protects it. Decide whether a cushion at the lowest point of its curve is always the thinnest cushion that protects an item, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">16·mech4.8.4</span><span class="tagq">edge</span>Say what happens to the peak pull of a rope catch as the fall share shrinks toward nothing, and what the pull is when the body is simply let onto the rope with no fall.</div>
+  <div class="chq"><span class="chid">16·mech4.8.5</span><span class="tagq">open</span>The head score is a fit to tests on a limited number of heads and directions. Say what you would measure to decide whether a turning jolt should be judged differently from a straight one.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16mech3.html">← 16·mech3 · how is a spring chosen for the job?</a><a href="r16nav2.html">16·nav2 · what does the area under a measured curve add up to? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="28ad45">A jolt in g is a <b>g-force</b> or deceleration in g. The rides are the <b>drop tower</b>, the <b>reverse bungee</b> or catapult ride, and the giant swing or <b>Skycoaster</b>; others of the kind are the Space Shot, Top Spin and Loop-O-Plane. The head score is the <b>head injury criterion</b>, HIC, with HIC36 and HIC15 for its two stretch lengths. The cushion work is <b>package cushioning</b>; the curve is a <b>dynamic cushioning curve</b>, the item’s limit its <b>fragility</b>, and foam that stays thinner shows <b>compression set</b>. Straps over the top are top-over lashings in <b>load securing</b>. The oil and air leg is an <b>oleo strut</b>, its fullness the <b>shock absorber efficiency</b>, and a car’s strut a <b>MacPherson strut</b> or <b>Chapman strut</b>. The fall share is the <b>fall factor</b>, the peak pull the <b>impact force</b>, the stretch number a rope’s modulus times its cross section, and the tearing pack an <b>energy absorber</b>; the trades are <b>fall protection</b>, <b>belaying</b> and <b>single-rope technique</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="adee12">The head injury criterion grew from the Wayne State tolerance curve of the early 1960s; Charles Gadd proposed a severity index in 1966 and J. Versace refined it in 1971, and the HIC entered United States car rules in the 1970s. George Dowty built oleo-pneumatic landing gear in Britain from the 1930s. Earl MacPherson designed his strut at General Motors and Ford in the 1940s, and Colin Chapman adapted it for the rear of Lotus cars in 1957. The climbers’ federation, the UIAA, standardised dynamic rope tests in the 1960s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

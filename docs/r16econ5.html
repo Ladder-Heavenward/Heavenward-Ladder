@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·econ5 · Which Auction Format Gets the Seller Most?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16econ4.html">← 16·econ4 who gains and who loses under the demand curve?</a><a href="r16elec.html">next: 16·elec how much spark or shock is safe? →</a></p>
+  <div class="tags"><span class="tag econ">16·econ5 · economics</span></div>
+  <h1>Which Auction Format Gets the Seller Most?</h1>
+  <p data-pid="9441c8">Which auction format gets the seller most? 16·econ2 found that a first-price and a second-price sale of one thing bring the seller the same average price, and that bidding your worth is safe only when the price is set by someone else’s bid. Real sales stretch those rules. Several slots or units are sold at once; bidders pay just to take part; a computer bids for you until a hard closing time; bids are scored on more than price; a page view is sold in a fraction of a second; bidders agree not to bid against each other; and a savings club auctions its own pot. This page works out who pays what under each rule, and finds where bidding your worth stops being safe and where the seller’s take moves.</p>
+  <p class="gesture" data-pid="c265c4">For each rule, write what each winner pays as a function of the bids. Ask, case by case, whether a bidder gains by bidding something other than its worth. Then add up what the seller takes. Where the rule makes the price someone else’s bid and gives you one thing, bidding your worth is safe; where your bid also sets your own price or the price of other units, shade.</p>
+</header>
+
+<section class="class step" data-step="16econ51">
+  <h2 class="sthead"><span class="stno">16econ51</span>Slots Sold by the Click</h2>
+  <p data-pid="d3ff32">A search page shows two ads beside its results. The top slot gets 100 clicks a day, the second 60. Three shops want them: a click is worth 10 dollars to Joy’s bakery, 8 to Randy’s, and 5 to Sarah’s. The page sorts the bids, gives the top slot to the highest and the second to the next, and charges each winner, for each click, the bid just below its own.</p>
+  <pre class="lines" data-k="ember" data-label="bids at worth, then Joy bids 6">
+\text{Joy top: } (10 - 8) \times 100 = 200 @@ pays Randy’s bid
+\text{Randy second: } (8 - 5) \times 60 = 180 @@ pays Sarah’s bid
+\text{Joy bids 6, second: } (10 - 5) \times 60 @@ Randy moves up
+\htmlClass{new}{= 300 > 200} @@ a lower bid gains more
+  </pre>
+  <p data-pid="8d1d67">Dropping a slot cost Joy 40 clicks but cut her price per click from 8 to 5. Slot technique: <b>when several slots are sold by sorted bids and each winner pays the next bid down for each click, bidding your worth can lose, because a lower slot may cost so much less per click that it pays more than the clicks it gives up.</b></p>
+  <p data-pid="cc3cf3">A different rule makes the worth safe again: charge each winner what its presence costs the others. Without Joy, Randy and Sarah would earn 800 + 300 from the slots; with her, Randy earns 480. So Joy pays 620, not 800, and with that rule no bid does better for her than her worth.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·econ5.1.1</span><span class="ph understand">understand</span>Why can bidding your worth lose when slots are sold by sorted bids at the next bid down, and what rule restores it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16econ52">
+  <h2 class="sthead"><span class="stno">16econ52</span>Many Units: One Price, or Each Pays Its Bid</h2>
+  <p data-pid="7601e5">A town sells two identical stall licences at once. Joy wants two, worth 10 and 9 to her; Randy wants one, worth 6. Each bidder writes a bid for each licence it wants. The two highest bids win.</p>
+  <p data-pid="5847a5">Under the one-price rule every winner pays the highest losing bid. Under the pay-your-bid rule each winner pays its own bids.</p>
+  <pre class="lines" data-k="ember" data-label="one price for all">
+\text{bids } 10, 9, 6:\ \text{Joy wins both at } 6 @@ gain 4 + 3 = 7
+\text{Joy bids } 10, 0:\ \text{one each} @@ Randy takes one
+\text{highest losing bid } 0 @@ price 0
+\htmlClass{new}{\text{Joy gains } 10 > 7} @@ bidding less won more
+  </pre>
+  <p data-pid="540555">Joy’s second bid set the price of her first licence too, so lowering it was worth more than the licence it lost her. Units technique: <b>when units are sold at one price set by the highest losing bid, a bidder who wants one unit is safe bidding its worth, but a bidder who wants several gains by cutting its bids on the later units; under pay-your-bid, every bidder shades every bid, as in 16econ23.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·econ5.2.1</span><span class="ph understand">understand</span>Why does a bidder who wants several units cut its later bids when all units sell at one price?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16econ53">
+  <h2 class="sthead"><span class="stno">16econ53</span>Small Changes to the Open Auction</h2>
+  <p data-pid="0b9a95">A rising auction (16econ21) can be run so that no one can hide: every bidder holds a button down as the price climbs, lets go to drop out, and may not come back, and everyone sees who has gone. Each bidder holds on until the price reaches its worth, so the winner pays the second worth, as in 16econ22.</p>
+  <p data-pid="351835">Many sale rooms add a buyer’s premium: the winner pays the hammer price plus a fixed share of it to the house. Take worths of 10 and 8, and a premium of a quarter.</p>
+  <pre class="lines" data-k="ember" data-label="a buyer’s premium of a quarter">
+h \times 1.25 = 8 \Rightarrow h = 6.4 @@ where the second lets go
+\text{winner pays } 6.4 + 1.6 = 8 @@ hammer plus premium
+\htmlClass{new}{\text{seller } 6.4,\ \text{house } 1.6} @@ the total is unchanged
+  </pre>
+  <p data-pid="04d2c4">Open-rule technique: <b>in a rising auction where drop-outs are final and seen, each bidder stays in to its worth; a buyer’s premium lowers the hammer price by the premium’s share, so the total the winner pays is unchanged and the premium comes out of the seller’s take.</b></p>
+  <p data-pid="828968">A sale with no reserve (16econ27) promises the thing will sell at whatever the bids reach, and draws bidders who would not travel to a sale that might fail. When like items are sold one after another, a bidder who loses early can still win later, so early bids are shaded by what waiting is worth.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·econ5.3.1</span><span class="ph understand">understand</span>In a rising auction with final drop-outs, how far does each bidder stay in, and who really pays a buyer’s premium?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16econ54">
+  <h2 class="sthead"><span class="stno">16econ54</span>Paying to Take Part</h2>
+  <p data-pid="56e963">A school fair raffles a bicycle worth 100 dollars. Tickets cost 1, and the winner is drawn by lot. If 300 tickets are sold, the fair takes 300 for a thing worth 100; a buyer of k tickets has a chance of k in 300.</p>
+  <p data-pid="5a4d58">A pay-to-bid sale goes further. Each bid costs the bidder 1 dollar, whether it wins or not, and raises the price by a cent; a short clock restarts after every bid, and whoever bids last wins and pays the final price.</p>
+  <pre class="lines" data-k="ember" data-label="a pay-to-bid sale of a thing worth 100">
+\text{final price } 30 \Rightarrow 3000 \text{ bids} @@ a cent each
+\text{fees: } 3000 \times 1 = 3000 @@ paid by winners and losers
+\htmlClass{new}{\text{seller takes } 3030} @@ for a thing worth 100
+  </pre>
+  <p data-pid="ab77e2">At each moment one more bid costs 1 and may win a thing worth far more than its price, so it looks worth placing; fees already paid are gone whatever happens next, as 14econ6’s rent is. Pay-to-bid technique: <b>when bidders pay to take part, the seller’s take is the fees plus the final price, and it can far exceed the thing’s worth, because each bid is judged on its own while the fees of all the losers add up.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·econ5.4.1</span><span class="ph understand">understand</span>How can a sale in which every bid costs a fee bring the seller far more than the thing is worth?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16econ55">
+  <h2 class="sthead"><span class="stno">16econ55</span>Proxy Bids and the Last Second</h2>
+  <p data-pid="8b9592">An online sale runs for a week and closes at a fixed time. Mike enters the most he will pay, 50 dollars, and the site bids for him, one dollar above the next best, only as far as it must. Claire enters 40. Mike wins at 41: the second-highest most plus a step, almost 16econ22’s second price.</p>
+  <p data-pid="9cab67">But many bidders do not enter their most; they bid a little at a time and come back to raise. Say Claire would go to 40 but has bid only 30 so far. If Mike bids 45 in the last second, the site raises him just past Claire’s 30, and she has no time to answer.</p>
+  <pre class="lines" data-k="ember" data-label="early or late against a step-by-step rival">
+\text{Mike bids early: Claire raises to } 40 @@ she has time
+\text{Mike pays } 41 @@ 
+\text{Mike bids at the close: pays } 31 @@ she cannot answer
+\htmlClass{new}{\text{the late bid saves } 10} @@ 
+  </pre>
+  <p data-pid="926e46">Late-bid technique: <b>with a fixed closing time, a bid placed at the last moment cannot be answered, so it beats rivals who raise step by step; a closing time that moves on after each late bid, or is hidden, takes that edge away.</b> An old way to hide the close was to end bidding when a short candle went out. A bidder may also jump far above the asking price early, to show a high worth and persuade rivals not to bother.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·econ5.5.1</span><span class="ph understand">understand</span>Why does a bid at the last second beat rivals who raise step by step, and what kind of closing rule removes the edge?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16econ56">
+  <h2 class="sthead"><span class="stno">16econ56</span>Scoring Bids on More Than Price</h2>
+  <p data-pid="06402c">A town wants a footbridge built and cares about how long it lasts as well as what it costs. It gives each design quality points out of 100 and scores each bid as twice the points less the price in thousands. Evita bids 100 with 70 points; Terry bids 90 with 50.</p>
+  <pre class="lines" data-k="ember" data-label="the scores">
+\text{Evita: } 2 \times 70 - 100 = 40 @@ 
+\text{Terry: } 2 \times 50 - 90 = 10 @@ 
+\htmlClass{new}{\text{Evita wins at the dearer price}} @@ the score, not the price
+  </pre>
+  <p data-pid="f43c84">For a toll road the town can score bids by time instead. Each firm bids the total toll money it needs, counted now (15econ2) at a rate the town fixes; the lowest bid wins, and the road stays the firm’s until its tolls, counted now, reach the bid. If traffic is slow the road simply stays the firm’s longer.</p>
+  <pre class="lines" data-k="ember" data-label="a bid of 100, at 10 in a hundred">
+\text{tolls } 30 \text{ a year: } 27.3 + 24.8 + 22.5 @@ three years
+\text{+ } 20.5 = 95.1 @@ four years: not yet
+\htmlClass{new}{\text{reached during year } 5} @@ longer if traffic is lower
+  </pre>
+  <p data-pid="33cd08">Scoring technique: <b>a scoring auction ranks bids by a fixed score of price and quality, so the lowest price need not win; scoring a road by the toll money needed, counted now, lets the length of the grant absorb the risk of slow traffic.</b> Clearing a whole network of pipes or wires with many such bids at once needs rung 27’s tables of numbers.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·econ5.6.1</span><span class="ph understand">understand</span>How does a scoring auction choose a winner, and how does bidding the toll money needed take traffic risk off the bidder?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16econ57">
+  <h2 class="sthead"><span class="stno">16econ57</span>An Auction for Every Page View</h2>
+  <p data-pid="de2408">Each time a reader opens a news page, the slot for an ad is sold before the page finishes loading. Several ad markets each run their own sealed auction, and the page then takes the best price any market offers.</p>
+  <p data-pid="ee92c4">Say each market charges its winner the second price, as in 16econ22, and passes that price to the page. In market A the bids are 10 and 4; in market B they are 6 and 5.</p>
+  <pre class="lines" data-k="ember" data-label="second price inside each market">
+\text{A passes } 4,\ \text{B passes } 5 @@ each market’s second bid
+\text{B wins: worth } 6 \text{ pays } 5 @@ 
+\htmlClass{new}{\text{the bidder worth } 10 \text{ loses}} @@ the wrong winner
+  </pre>
+  <p data-pid="8a062b">A’s top bidder lost though it would have paid more than anyone; its own bid never reached the page. So a bidder cannot just bid its worth, and the second-price promise breaks. If every market charges first price and passes its top bid, the comparison is fair: the highest bid wins and pays itself. Bidders then shade, as in 16econ23, and by 16econ24 the page’s average take need not fall.</p>
+  <p data-pid="fa2d7b">Stacked-auction technique: <b>when the winners of several second-price auctions are compared by the prices they would pay, a high bidder can lose to a lower one and bidding your worth stops being safe; first price at every stage makes the comparison fair, at the cost of shading.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·econ5.7.1</span><span class="ph understand">understand</span>Why does comparing the second prices of several auctions break the promise that bidding your worth is safe, and how does first price mend it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16econ58">
+  <h2 class="sthead"><span class="stno">16econ58</span>Rings That Bid as One</h2>
+  <p data-pid="bd1d2e">Three dealers, Jean, Randy and Terry, want a painting at a rising sale with a least price of 2. It is worth 10, 8 and 6 to them. Bidding against each other, Jean wins at 8 (16econ21). If they agree that only one of them will bid, the painting sells for 2.</p>
+  <p data-pid="e9ba07">To choose who bids and share the gain, the ring holds its own rising sale afterwards. Jean wins it at 8. She pays the seller 2 and puts the other 6 in a pot, shared by the three.</p>
+  <pre class="lines" data-k="ember" data-label="the ring’s books">
+\text{Jean: } 10 - 8 + 2 = 4 @@ her gain, with her share
+\text{Randy } 2,\ \text{Terry } 2 @@ shares of the pot
+\htmlClass{new}{\text{the seller loses } 8 - 2 = 6} @@ all of it goes to the ring
+  </pre>
+  <p data-pid="3089e1">Ring technique: <b>a ring that sends one bidder to the sale takes the gap between the price competition would have reached and the price it pays, and its own after-sale picks the member with the highest worth and divides the gap; across many sales, a ring shows up as winners taking turns and losing bids sitting just above the winning one.</b></p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>road job</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+    <tr><th>firm P</th><td><b>81</b></td><td>86</td><td>88</td><td><b>80</b></td><td>85</td><td>87</td></tr>
+    <tr><th>firm Q</th><td>85</td><td><b>82</b></td><td>87</td><td>84</td><td><b>81</b></td><td>86</td></tr>
+    <tr><th>firm R</th><td>86</td><td>85</td><td><b>83</b></td><td>85</td><td>84</td><td><b>82</b></td></tr>
+  </table></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·econ5.8.1</span><span class="ph understand">understand</span>How does a ring share what it takes from the seller, and what pattern in a run of sealed bids suggests a ring?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16econ59">
+  <h2 class="sthead"><span class="stno">16econ59</span>A Savings Club That Auctions Its Pot</h2>
+  <p data-pid="a3f7f2">Four friends, Sarah, Mike, Claire and Jean, each pay 100 a month into a pot of 400 for four months. Each month the pot goes to the member, not yet paid, who will take the least for it. What she gives up is shared equally by all four, so it lowers that month’s payments. Whoever has not won by the last month takes the full 400.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>month</th><th>given up</th><th>each pays in</th><th>the winner takes</th></tr>
+    <tr><th>1</th><td>60</td><td>85</td><td>340</td></tr>
+    <tr><th>2</th><td>40</td><td>90</td><td>360</td></tr>
+    <tr><th>3</th><td>20</td><td>95</td><td>380</td></tr>
+    <tr><th>4</th><td>0</td><td>100</td><td>400</td></tr>
+  </table></div>
+  <p data-pid="b90cc1">The month-1 winner gets money early and pays it back later: she borrows. Her stream is 340 less her own 85 now, then 90, 95 and 100 out. Her monthly rate is the own rate of that stream (15econ6), found by trial as in 15econ4.</p>
+  <pre class="lines" data-k="ember" data-label="the month-1 winner’s rate">
+255 = \tfrac{90}{1 + r} + \tfrac{95}{(1 + r)^2} + \tfrac{100}{(1 + r)^3} @@ her stream counted now
+r = 0.05:\ 258.3;\quad r = 0.06:\ 253.4 @@ by trial
+\htmlClass{new}{r \approx 0.057 \text{ a month}} @@ the rate she borrows at
+  </pre>
+  <p data-pid="4460d5">Club technique: <b>in a savings club that auctions its pot, the amount the winner gives up sets the rate it borrows at; early winners borrow from the club, late winners lend to it, and each member’s rate is the own rate of its stream of payments.</b> The last member pays 370 in all and takes 400: she saved, at a rate above zero.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·econ5.9.1</span><span class="ph understand">understand</span>In a savings club that auctions its pot, what sets the rate an early winner borrows at, and who in the club is lending?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16econ510">
+  <h2 class="sthead"><span class="stno">16econ510</span>Moves to Watch Out For</h2>
+  <p data-pid="a600f3">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{slots by sorted bids: bid your worth}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a lower slot can cost so much less a click that it pays more (16econ51)
+\text{one price for all: bid your worth on each}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a later bid sets the price of the earlier units too (16econ52)
+\text{a buyer’s premium makes buyers pay more}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; bids fall by its share; the total paid is unchanged (16econ53)
+\text{fees paid so far: a reason to keep bidding}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; fees already paid are gone whatever happens next (16econ54)
+\text{with a proxy, the closing time is irrelevant}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; against step-by-step rivals a last-second bid leaves no time to answer (16econ55)
+\text{second price in each market: still bid worth}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a high bidder can lose when markets pass second prices (16econ57)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·econ5.10.1</span><span class="ph understand">understand</span>Which move above treats money already spent as a reason for the next choice, and why should it not count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·econ5.11.1</span><span class="tagq">do</span>Take three slots with falling click counts and four bidders’ worths. Find what each pays when every bidder bids its worth at the next bid down, and find one bidder who gains by bidding less.</div>
+  <div class="chq"><span class="chid">16·econ5.11.2</span><span class="tagq">make</span>Make up a sale of two units in which a bidder who wants both does better under pay-your-bid than under one price, and say what the seller takes under each.</div>
+  <div class="chq"><span class="chid">16·econ5.11.3</span><span class="tagq">converse</span>A ring that sends one bidder lowers the seller’s take. Decide whether every agreement among bidders must lower it, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">16·econ5.11.4</span><span class="tagq">edge</span>In a savings club that auctions its pot, say what the winner’s rate becomes when no member will give anything up for the pot, and what happens when the club has only two members.</div>
+  <div class="chq"><span class="chid">16·econ5.11.5</span><span class="tagq">open</span>When like items are sold one after another, prices are often found to fall from the first sale to the last. Say what you would record at many such sales to test why.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16econ4.html">← 16·econ4 · who gains and who loses under the demand curve?</a><a href="r16elec.html">16·elec · how much spark or shock is safe? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bd0175">Slots sold by sorted bids at the next bid down are the <b>generalized second-price auction</b> (GSP), or <b>position auction</b>; charging each winner what its presence costs the others is the <b>Vickrey-Clarke-Groves mechanism</b> (VCG). Many units at one price is a <b>uniform-price auction</b>, each paying its bid a <b>discriminatory</b> or <b>pay-as-bid auction</b>, and cutting later bids <b>demand reduction</b>. The button version is the <b>Japanese auction</b>; a <b>buyer’s premium</b> is the house’s share; a sale with no least price is an <b>absolute auction</b>; items sold one after another form a <b>sequential auction</b>, and falling prices there the <b>declining price anomaly</b>. A raffle is sometimes called a <b>Chinese auction</b>; pay-to-bid is a <b>bidding fee auction</b>, or <b>penny auction</b>. Bidding by a set most is <b>proxy bidding</b>, bidding at the last second <b>sniping</b>, a moving close a <b>soft close</b>, ending by a candle a <b>candle auction</b>, and leaping ahead <b>jump bidding</b>. Scoring bids is a <b>scoring auction</b> or <b>multi-attribute auction</b>; bidding toll money counted now is a <b>least present value of revenue auction</b> (LPVR); clearing a network at once is a <b>smart market</b>. Selling each page view in moments is <b>real-time bidding</b> in <b>programmatic advertising</b>; asking several markets at once is <b>header bidding</b>, and bidding below worth at first price is <b>bid shading</b>. A ring is a <b>bidding ring</b>, its after-sale a <b>knockout</b>, and agreeing who wins <b>bid rigging</b>, with <b>bid rotation</b> and <b>cover bids</b>. The savings club is a <b>bidding chit fund</b>, one kind of <b>rotating savings and credit association</b> (ROSCA).</p>
+  <h3>Who said it first</h3>
+  <p data-pid="662b2c">William Vickrey analysed the second-price rule in 1961; Edward Clarke (1971) and Theodore Groves (1973) generalised it. Search pages sold ads by bids from the late 1990s, and the next-bid-down rule spread from 2002; Benjamin Edelman, Michael Ostrovsky and Michael Schwarz, and separately Hal Varian, analysed it in 2007. Lawrence Ausubel and Peter Cramton showed demand reduction in uniform-price sales in the 1990s. Paul Milgrom and Robert Weber used the button auction in 1982. Orley Ashenfelter reported falling prices at sequential wine sales in 1989. Candle auctions were common in seventeenth-century England. Alvin Roth and Axel Ockenfels compared late bidding on hard and soft closes in 2002. Ned Augenblick studied penny auctions in 2016. Eduardo Engel, Ronald Fischer and Alexander Galetovic proposed the least present value of revenue auction in 1997, and Chile used it for highways from 1998. Kevin McCabe, Stephen Rassenti and Vernon Smith built smart markets for gas pipelines in 1989 and 1991. Header bidding spread from about 2014, and the largest ad exchanges moved to first price by 2019. Chit funds are old in India and were brought under a national law in 1982.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·elec · How Much Spark or Shock Is Safe?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16econ5.html">← 16·econ5 which auction format gets the seller most?</a><a href="r16logi2.html">next: 16·logi2 how long does the rush-hour queue last? →</a></p>
+  <div class="tags"><span class="tag elec">16·elec · electrical engineering</span></div>
+  <h1>How Much Spark or Shock Is Safe?</h1>
+  <p data-pid="11e10d">How much spark or shock is safe? Electricity hurts in a few ways: water or dust gets into a box and joins what should stay apart; a fault drives current into the soil and the ground itself takes on a voltage; a tiny spark lights a gas; a fence wire bites; an arc throws out heat. Each danger has a size that can be worked out, and a line it must stay below. Most of those sizes are areas, the subject of rungs 15 and 16: the resistance of the soil around a rod is an area out to forever (16i), the energy in a charged store is an area under its voltage (16phys3’s way with work), and the heat of an arc is an area under its power. This page reads the two-digit code on a sealed box, finds the resistance of a buried electrode and the voltage across a pace near it, keeps a circuit’s stored energy below what lights a gas, sizes a fence pulse, and finds how far from an arc a worker must stand.</p>
+  <p class="gesture" data-pid="9e323a">Seal the box to the worst dust and water of its place. Add up the soil around a rod in thin shells; the voltage on the ground falls as one over the distance, and a step or a touch takes the difference. A store of charge holds half its capacitance times its voltage squared; keep it below the least spark that lights the gas, or let it out only in short pulses. An arc’s heat is its power times its time, spread over a sphere; stand where that falls below the burn line.</p>
+</header>
+
+<section class="class step" data-step="16elec1">
+  <h2 class="sthead"><span class="stno">16elec1</span>Two Digits for Dust and Water</h2>
+  <p data-pid="5a6109">Sarah is fitting a socket by her garden tap and a light in her shower. Each box on the shelf carries two letters and two digits, such as IP44, IP65 or IP67. The first digit says how small a solid the box keeps out, from a hand down to dust; the second says how much water, from drips to a long dunking.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>digit</th><th>first: solids kept out</th><th>second: water kept out</th></tr>
+    <tr><th>0</th><td>nothing</td><td>nothing</td></tr>
+    <tr><th>2</th><td>a finger, 12.5 mm</td><td>drips, box tilted</td></tr>
+    <tr><th>4</th><td>a wire, 1 mm</td><td>splashes from any side</td></tr>
+    <tr><th>5</th><td>dust, enough to do no harm</td><td>jets from a nozzle</td></tr>
+    <tr><th>6</th><td>all dust</td><td>strong jets</td></tr>
+    <tr><th>7</th><td></td><td>dunked to 1 m, half an hour</td></tr>
+    <tr><th>8</th><td></td><td>dunked deeper, as the maker states</td></tr>
+  </table></div>
+  <p data-pid="d89551">From here on, a box’s <i>sealing code</i> is its pair of digits. The garden socket is splashed by the hose and gathers dust: IP44 is the least it can have, and IP65 is better if it may be hosed. The shower light is sprayed from every side: it needs a second digit of at least 4, and 5 where it may be cleaned with a jet. An X in place of a digit means that test was not made.</p>
+  <p data-pid="9eb8e0">Sealing technique: <b>read the first digit as the smallest solid kept out and the second as the worst water kept out; find the worst dust and the worst water the place will bring, and choose a box whose digits are each at least that.</b> A box passing a water test up to 6 passes every lower one, but the dunking tests 7 and 8 are different: a box made to be dunked may still leak under a jet, so a box for both carries both codes.</p>
+  <p data-pid="c2dbbb">Boxes sold in North America carry a type number in place of the two digits. A type also states what the box stands against besides dust and water, such as rust, oil and ice. So a type can be matched to a sealing code at least as good, but a sealing code cannot be matched to a type: it says nothing about rust or ice.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·elec.1.1</span><span class="ph understand">understand</span>What do the two digits of a sealing code say, and why does a box made to be dunked not always pass the water tests below it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16elec2">
+  <h2 class="sthead"><span class="stno">16elec2</span>The Soil Around a Rod, in Shells</h2>
+  <p data-pid="b74524">At Evita’s farm a fault joins a live wire to an earthed metal post, and the current runs into the soil through the electrode at its foot. 9elec5 found that the soil’s resistance sits close round the stake. Take the electrode as a buried half ball of radius 0.5 m, in soil that resists 100 ohms across a cube one metre each way: by 9elec1’s rule a block of soil resists that figure times its length over its area.</p>
+  <p data-pid="2ee42e">The current leaves the half ball evenly in every direction. Cut the soil into thin half shells. A shell at distance r has area half of 8phys4’s 4πr², and its thickness is its length, so its resistance is the soil figure times the thickness over 2πr². The shells are in one row (7phys4), so their resistances add, and the sum is an area.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the electrode’s resistance">
+\text{shell at } r:\ \ \rho\,\Delta r / (2\pi r^2) @@ length over area (9elec1)
+R = \textstyle\int_a^\infty \tfrac{\rho}{2\pi r^2}\,dr @@ the shells in a row
+= \tfrac{\rho}{2\pi} \cdot \tfrac1a @@ out to forever (16i)
+\htmlClass{new}{R = \tfrac{100}{2\pi \times 0.5} \approx 31.8\ \Omega} @@ Evita’s electrode
+  </pre>
+  <p data-pid="ed7a65">Stop the area at 2a in place of forever, and it is ρ/(2π) times (1/a − 1/(2a)), exactly half. Electrode technique: <b>a buried half ball resists the soil’s resistance per metre cube over 2π times its radius, and half of that lies in the first radius of soil round it; a larger electrode resists less.</b> A real rod is long and thin, and its resistance needs a function built on rung 17; it obeys the same rule of shells. That is why electrodes are laid as long rings round a building or set in its concrete footings: they are big.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·elec.2.1</span><span class="ph understand">understand</span>How is the resistance of a buried electrode found from thin shells of soil, and where does most of it lie?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16elec3">
+  <h2 class="sthead"><span class="stno">16elec3</span>A Step and a Touch</h2>
+  <p data-pid="d71be7">Evita’s fault drives 50 amps into the electrode of footing 2. Then the electrode, and the post joined to it, rise 50 × 31.8 ≈ 1,592 volts above the ground far away. The ground between rises too, less and less with distance: at distance r it rises by the current times the resistance of the shells from r out to forever.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ground’s voltage near the post">
+V(r) = I \cdot \tfrac{\rho}{2\pi r} @@ the shells beyond r
+V(1) \approx 796\ \text{V},\ \ V(2) \approx 398\ \text{V} @@ r in metres
+\text{a pace from 1 to 2 m: } 398\ \text{V} @@ between the feet
+\htmlClass{new}{\text{hand on post, feet at 1 m: } 796\ \text{V}} @@ 1592 − 796
+  </pre>
+  <p data-pid="b77055">From here on, the <i>step voltage</i> is the difference in the ground’s voltage across one pace, and the <i>touch voltage</i> is the difference between a raised metal thing and the ground under the feet of someone touching it. The step voltage is largest near the electrode, where the curve is steepest; the touch voltage grows with distance, up to the whole rise.</p>
+  <p data-pid="d11a4a">Step-and-touch technique: <b>the ground’s voltage round a fault electrode falls as one over the distance; the step voltage is its fall across a pace, and the touch voltage is the electrode’s rise less the ground’s voltage under the feet; keep both below the safe limit by lowering the electrode’s resistance, by burying a ring or mesh that lifts the ground under the feet with the post, or by laying gravel that adds resistance under the feet.</b> A cow, with a long stride from front feet to back, takes a larger step voltage than a person at the same place.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·elec.3.1</span><span class="ph understand">understand</span>How do the step voltage and the touch voltage change as one moves away from a fault electrode, and what three things keep them low?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16elec4">
+  <h2 class="sthead"><span class="stno">16elec4</span>Too Little Energy to Light a Gas</h2>
+  <p data-pid="7e23c6">Terry looks after a tank farm where fuel vapour may hang in the air. A level sensor in the tank has wires running out to a meter. If a wire breaks, the energy stored in the circuit comes out as a spark. A spark lights the vapour only if it carries at least some least energy, measured for each gas: about 0.25 thousandths of a joule for propane, and less than a tenth of that for hydrogen.</p>
+  <p data-pid="ea8997">The energy a capacitor holds is the work done to charge it. Moving a small charge Δq across a voltage V takes VΔq (7phys’s voltage is energy per charge), and the voltage grows with the charge (7phys22). So the energy is an area, as 16phys4 found for a spring.</p>
+  <pre class="lines" data-k="ember" data-label="this page: energy held by a store and a coil">
+W = \textstyle\int_0^Q \tfrac{q}{C}\,dq = \tfrac{Q^2}{2C} @@ V = q/C (7phys22); the table (16f)
+= \tfrac12 C V^2 @@ Q = CV
+W_{\text{coil}} = \textstyle\int L\,I\,I^\prime\,dt = \tfrac12 L I^2 @@ voltage L I′ (15elec3), power VI
+\htmlClass{new}{\tfrac12 \times 0.5\,\mu\text{F} \times 24^2 = 144\,\mu\text{J}} @@ below 250 µJ, propane
+  </pre>
+  <p data-pid="7b7d5c">Terry’s cable and sensor hold 0.5 microfarads at 24 volts: 144 millionths of a joule, under the 250 for propane even with room to spare, but far over the limit for hydrogen. To keep the energy low whatever is joined on, a barrier sits where the wires leave the safe room: a resistor that caps the current, a clamp that lets no current through until the voltage reaches its rating and then holds it there, and a fuse that blows before the clamp can overheat.</p>
+  <p data-pid="097dcd">Spark-starved technique: <b>a circuit cannot light a gas if the energy it holds, half its capacitance times its voltage squared plus half its coil size times its current squared, stays below that gas’s least spark energy with a safety margin; a barrier of resistor, clamp and fuse caps the voltage and current that can reach the circuit.</b> Gases are sorted into groups by that least energy and by the widest gap through which their flame will not pass, measured on a narrow slot. A box built to stop flame must keep its joints narrower than that gap for the gas around it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·elec.4.1</span><span class="ph understand">understand</span>Why is the energy held by a store of charge half its capacitance times its voltage squared, and how does a barrier keep a circuit from lighting a gas?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16elec5">
+  <h2 class="sthead"><span class="stno">16elec5</span>A Fence That Bites in Pulses</h2>
+  <p data-pid="5df8c2">Randy keeps sheep behind an electric fence. Inside the energiser a capacitor of 20 microfarads charges to 700 volts, then a switch dumps it through a transformer into the wire as a pulse lasting about a third of a thousandth of a second, once a second. The transformer lifts the voltage to some thousands of volts; how it trades volts for amps is carried at 28·elec3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one pulse, and what reaches the far end">
+\tfrac12 \times 20 \times 10^{-6} \times 700^2 = 4.9\ \text{J} @@ footing 4’s store
+V_{\text{far}} = V_0 \cdot \tfrac{R_L}{R_i + R_w + R_L} @@ shared down a row (8elec1)
+9000 \times \tfrac{500}{100 + 500 + 500} \approx 4090\ \text{V} @@ weeds of 500 Ω, 10 km of wire
+\htmlClass{new}{R_L = 5000:\ \ \approx 8250\ \text{V}} @@ the weeds cut back
+  </pre>
+  <p data-pid="8628e0">The far end gets the energiser’s voltage shared between its own resistance, the wire’s, and the leak through weeds touching the wire to the ground. Wet weeds lower the leak’s resistance and pull the far voltage down, so a fence is checked at its far end, where the sheep test it.</p>
+  <p data-pid="de329a">A steady current from the mains through a person of 500 ohms would deliver 230 × 230 / 500 ≈ 106 joules every second and clamp the muscles so the hand cannot let go. The pulse delivers under 5 joules, all inside a third of a thousandth of a second, then nothing for a second: the animal jumps back in the gap. Fence-pulse technique: <b>a fence is made safe by capping each pulse’s energy, half the capacitance times the voltage squared, by keeping the pulse short and the gap between pulses long; the voltage at the far end is the energiser’s voltage shared down the row of its own resistance, the wire’s and the leak to the ground.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·elec.5.1</span><span class="ph understand">understand</span>Why can a short pulse of high voltage be safe where a steady current is not, and what pulls down the voltage at the far end of a fence?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16elec6">
+  <h2 class="sthead"><span class="stno">16elec6</span>How Far the Heat of an Arc Reaches</h2>
+  <p data-pid="817be7">Claire works on a switchboard in a factory. If a dropped tool joins two bars, the current jumps the gap as an arc, a column of hot gas that pours out heat until a breaker opens. Take the arc’s power as 3 megawatts and the breaker as opening in a tenth of a second. The heat is the area under the power (16phys6: power is the slope of work), here power times time, and it spreads over spheres round the arc, as 8phys4’s sunlight did.</p>
+  <pre class="lines" data-k="ember" data-label="this page: heat per area, and the burn line">
+E = \textstyle\int_0^{t} P\,dt = 3 \times 10^6 \times 0.1 @@ area under the power
+E = 300\,000\ \text{J} @@ 
+q(d) = E / (4\pi d^2) @@ spread over a sphere
+q(d) = 50\,000\ \text{J/m}^2 \Rightarrow d = \sqrt{E / (4\pi q)} @@ the burn line
+\htmlClass{new}{d \approx 0.69\ \text{m}} @@ open air
+  </pre>
+  <p data-pid="79bf5a">The figure 50,000 joules on each square metre is the heat that just gives a blistering burn to bare skin. In a cabinet the heat comes out of the open front, not over a whole sphere; if it is three times as strong, the distance grows by √3 to about 1.2 metres. From here on, the <i>burn line</i> is the distance at which an arc’s heat per area just meets the burn figure.</p>
+  <p data-pid="be63f0">Burn-line technique: <b>an arc’s heat is the area under its power over the time until it is cleared; it falls as one over the square of the distance, and the burn line is the square root of that heat over 4π times the burn figure.</b> Halve the clearing time and the heat halves, so the line moves in by √2. That is why switchboards get faster breakers and arc-quenching switches that short the arc out in a few thousandths of a second. Real standards replace the sphere with exponents measured in tests, but use the same shape of sum.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·elec.6.1</span><span class="ph understand">understand</span>How is the distance at which an arc’s heat meets the burn figure found, and what happens to it when the arc is cleared faster?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16elec7">
+  <h2 class="sthead"><span class="stno">16elec7</span>Moves to Watch Out For</h2>
+  <p data-pid="fe3eac">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{IP67, so it stands a hose jet}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the dunking tests do not include the jet tests; a box for both carries both codes (16elec1)
+\text{the soil far away holds most resistance}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; half lies within one radius of the electrode (16elec2)
+\text{stand well back: no touch voltage}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the touch voltage grows with distance, up to the whole rise (16elec3)
+W = CV^2\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the voltage grows as the charge goes on, so the area is a triangle: half CV² (16elec4)
+\text{high voltage, so the fence must kill}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the pulse’s energy is capped and it lasts a third of a thousandth of a second (16elec5)
+\text{double the distance, half the heat}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; heat per area falls as one over the square of the distance (16elec6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·elec.7.1</span><span class="ph understand">understand</span>Which move above forgets that the voltage across a store grows as it fills, and what does that do to the energy it holds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·elec.8.1</span><span class="tagq">do</span>Choose a place, such as a car wash bay or a dusty workshop, name its worst dust and water, and give the least sealing code a box there must carry.</div>
+  <div class="chq"><span class="chid">16·elec.8.2</span><span class="tagq">make</span>Make up a soil, an electrode radius and a fault current, and find the step voltage across a pace starting at the electrode’s edge and across a pace further out.</div>
+  <div class="chq"><span class="chid">16·elec.8.3</span><span class="tagq">converse</span>A store holding less than a gas’s least spark energy cannot light it. Decide whether a store holding more than that energy must light the gas when a wire breaks, and give a reason.</div>
+  <div class="chq"><span class="chid">16·elec.8.4</span><span class="tagq">edge</span>Say what the electrode rule gives as the electrode’s radius shrinks toward nothing, and what that means for a thin wire pushed into dry soil.</div>
+  <div class="chq"><span class="chid">16·elec.8.5</span><span class="tagq">open</span>Real arcs in cabinets do not spread their heat over a sphere. Say what you would measure, and where, to find how the heat per area falls with distance in front of a cabinet.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16econ5.html">← 16·econ5 · which auction format gets the seller most?</a><a href="r16logi2.html">16·logi2 · how long does the rush-hour queue last? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="76aa25">The sealing code is the <b>IP code</b> (Ingress Protection, or International Protection, rating); the North American type numbers are <b>NEMA enclosure types</b>. The buried electrode is an <b>earth electrode</b> or <b>ground rod</b> in an <b>earthing system</b>; a ring round a building is a <b>ring ground</b>, an electrode in concrete footings a <b>Ufer ground</b> or concrete-encased electrode, and a bed of anodes for corrosion protection a <b>groundbed</b>. The soil figure is the <b>soil resistivity</b>, the electrode’s rise the <b>earth potential rise</b>, and the step and touch voltages are <b>step potential</b> and <b>touch potential</b>. A spark-starved circuit is <b>intrinsically safe</b>; the clamp is a <b>Zener diode</b> and the barrier a <b>Zener barrier</b>; the least spark energy is the <b>minimum ignition energy</b>, and the widest flame-stopping gap the <b>maximum experimental safe gap</b>, which sorts gases into groups IIA, IIB and IIC; a box that stops flame is <b>flameproof</b> or <b>explosion-proof</b>. The energy formula is the <b>energy stored in a capacitor</b>. The fence’s box is an <b>electric fence energiser</b> or charger; high-tensile wire is held tight by a <b>wire strainer</b>. The arc is an <b>arc flash</b>, the heat per area the <b>incident energy</b>, the burn line the <b>arc flash boundary</b>, and the burn figure the onset of a second-degree burn, 1.2 calories per square centimetre; the switch that shorts the arc is an <b>arc quenching</b> or <b>arc suppression</b> device, and breakers that open in a vacuum are <b>vacuum interrupters</b>, whose arc is a <b>vacuum arc</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d42489">The IP code is set out in the standard IEC 60529, first issued in 1976; NEMA types are set out in NEMA 250. Intrinsic safety began with British rules for the signal bells of coal mines in the years after 1913; the Zener barrier came into use in the 1960s. Electric fences were tried in the 1930s, and Bill Gallagher of New Zealand built an early energiser around 1938; Doug Phillips developed the low-impedance energiser in New Zealand in the 1960s. Ralph Lee published the first widely used arc flash heat formula in 1982; IEEE 1584 gave measured formulas in 2002 and revised them in 2018. Herbert Ufer described the concrete-encased electrode from work in Arizona in the 1940s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

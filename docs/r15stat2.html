@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15·stat2 · Is the Lab Machine Still Right?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r15phys3.html">← 15·phys3 what does a running total remember?</a><a href="r15stat3.html">next: 15·stat3 how many tries until it works? →</a></p>
+  <div class="tags"><span class="tag stat">15·stat2 · statistics</span></div>
+  <h1>Is the Lab Machine Still Right?</h1>
+  <p data-pid="c654b0">Is the lab machine still right? A hospital laboratory reports thousands of results a day, and each one is read against a range, a limit or a trend. The range has to come from healthy people, the machine has to be checked every day against a sample whose answer is known, a new machine has to be compared with the old, and the laboratory itself is checked against others. Beside the bed, monitors run all day and night, and a whole town’s weekly counts are watched for a rise. This page builds each of those checks from what 8·stat and 15·stat already hold: percentiles, spreads, standard scores, medians, correlation, and the share of a time spent in a band, which is 15f3’s mean value of a function that is 1 in the band and 0 outside it.</p>
+  <p class="gesture" data-pid="d90ddf">Decide what a right answer looks like: a band from healthy people, a known value, another machine, the other laboratories, a baseline from past years. Measure how far each new reading sits from it in units of its spread, or add up the excess over time, and set a bar that luck alone rarely passes. When a reading or a running sum passes the bar, stop and look.</p>
+</header>
+
+<section class="class step" data-step="15stat21">
+  <h2 class="sthead"><span class="stno">15stat21</span>The Healthy Range</h2>
+  <p data-pid="7a05af">A laboratory sets the range it prints beside each potassium result. Terry measures the blood of 120 healthy adults and sorts the results. From here on, the <i>healthy range</i> is the middle 95% of such results: from the 2.5th to the 97.5th percentile. With 120 people, that drops the lowest three and the highest three.</p>
+  <p data-pid="6dc5bd">When the healthy results are bell-shaped, the range can also be read from their mean and spread: 15stat7’s table puts 97.5% of the area below 1.96 spreads above the mean.</p>
+  <pre class="lines" data-k="ember" data-label="the healthy range, two ways">
+\text{from the 2.5th to the 97.5th percentile} @@ sorted results
+\bar{x} - 1.96\,\sigma \ \text{ to } \ \bar{x} + 1.96\,\sigma @@ bell-shaped results (15stat7)
+  </pre>
+  <p data-pid="6dfc5a">By its making, one healthy result in twenty falls outside. A healthy person given twenty tests that run apart from one another has all of them inside with chance 0.95 to the twentieth power, about 0.36.</p>
+<div class="eqline c6" data-tex="0.95^{20} \approx 0.36"></div>
+  <p data-pid="101748">Healthy-range technique: <b>a reference range is the middle 95% of results from healthy people, cut at the 2.5th and 97.5th percentiles, or at the mean less and plus 1.96 spreads when the results are bell-shaped; by its making one healthy result in twenty falls outside, so across many tests a healthy person is likely to have at least one flagged.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat2.1.1</span><span class="ph understand">understand</span>How is a reference range made from healthy people, and why is a healthy person given many tests likely to have one flagged?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat22">
+  <h2 class="sthead"><span class="stno">15stat22</span>The Smallest Amount It Can See</h2>
+  <p data-pid="3f2031">A sample with none of a drug in it still gives a small reading, from noise in the machine. Terry runs such a blank sample 20 times: its readings have mean 0.02 and spread 0.01, in the drug’s units.</p>
+  <p data-pid="6e5b33">From here on, the <i>seeing limit</i> is the blank’s mean plus three of its spreads. A result above it is taken as the drug being there; a blank lands above it by luck only rarely.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the blank">
+0.02 + 3 \cdot 0.01 = 0.05 @@ the seeing limit
+\text{chance a blank passes} \approx 0.0013 @@ area beyond 3 spreads (15stat7)
+\htmlClass{new}{\text{about one blank in 740}} @@ if its readings are bell-shaped
+  </pre>
+  <p data-pid="d7c530">Blank technique: <b>measure a sample with none of the substance many times; a result above the blank’s mean plus three of its spreads counts as a detection, since a bell-shaped blank lands there by luck about one time in 740.</b> A result just above the seeing limit says the substance is there, not how much: measuring the amount to a stated closeness needs a higher level, found the same way from low samples.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat2.2.1</span><span class="ph understand">understand</span>How is the smallest amount a test can see found from blank samples, and why three spreads?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat23">
+  <h2 class="sthead"><span class="stno">15stat23</span>A Chart of the Daily Check</h2>
+  <p data-pid="0d0360">Each morning, before patient samples, the machine measures a control sample whose answer is known from 20 earlier days: mean 100, spread 2. Terry plots each morning’s result on a chart with lines at 1, 2 and 3 spreads either side of 100, and writes each as a standard score (8stat6).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>day</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
+    <tr><th>result</th><td>100.6</td><td>98.9</td><td>101.4</td><td>102.8</td><td>102.1</td><td>102.6</td><td>104.3</td><td>104.6</td></tr>
+    <tr><th>score</th><td>0.3</td><td>−0.55</td><td>0.7</td><td>1.4</td><td>1.05</td><td>1.3</td><td>2.15</td><td>2.3</td></tr>
+  </table></div>
+  <p data-pid="d8d1ea">From here on, a <i>run rule</i> is a pattern on the chart that stops the day’s work. One point past 3 spreads, two in a row past 2 on one side, two in one run on opposite sides past 2, four in a row past 1 on one side, or ten in a row on one side of the mean. One point past 2 is only a warning: by luck it happens about one day in twenty-two.</p>
+  <pre class="lines" data-k="ember" data-label="chance by luck, bell-shaped results">
+\text{one past 3 spreads: } \approx 0.0027 @@ both tails (15stat7)
+\text{two past 2, same side: } \approx 0.001 @@ 0.0228 squared, two sides
+\text{ten on one side: } 2 \cdot 0.5^{10} \approx 0.002 @@ given where the run starts
+  </pre>
+  <p data-pid="e15e70">On day 7 the last four scores are past 1 on one side, and on day 8 two in a row are past 2: the results are creeping up. Run-rule technique: <b>plot each day’s control result in units of its spread from its known mean, and stop when a pattern appears that luck seldom makes: one point past three spreads catches a sudden fault, and runs on one side catch a slow drift that no single point shows.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat2.3.1</span><span class="ph understand">understand</span>What do the run rules on a chart of daily control results look for, and why is a single point past two spreads only a warning?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat24">
+  <h2 class="sthead"><span class="stno">15stat24</span>Old Machine Against New</h2>
+  <p data-pid="893ad9">The laboratory buys a new machine and runs five patient samples on both. The old machine reads 2, 4, 6, 8, 10 and the new one 2.3, 4.1, 6.6, 8.5, 10.9. 11stat25 compared two ways of measuring by their differences; here the question is the line from one to the other.</p>
+  <p data-pid="755c4e">13stat’s best line counts misses straight up and down, as if the old readings were exact. Both carry error, and error in the old readings pulls that slope toward flat, as 13stat8’s lucky starts drifted back. From here on, the <i>pair-slope line</i> takes the median of the slopes between every pair of samples, and then the median of what each sample leaves over.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pair-slope line">
+0.9,\ 0.95,\ 1.03,\ 1.075,\ 1.075,\ \dots,\ 1.25 @@ ten pair slopes, sorted
+\text{slope} = 1.075 @@ their median
+0.15,\ -0.2,\ 0.15,\ -0.1,\ 0.15 @@ each new less 1.075 times old
+\htmlClass{new}{\text{new} \approx 0.15 + 1.075 \cdot \text{old}} @@ median left over: 0.15
+  </pre>
+  <p data-pid="b60d5b">A second line, the slanted-miss line, measures each miss slanting, weighted by how large the two machines’ errors are against each other. With the ratio δ of the new machine’s error spread squared to the old one’s, its slope b is the root of a quadratic with the sign of S_xy; where it comes from is rung 28’s work. Here δ = 1 gives 1.081, near least squares’ 1.08, because these errors are small.</p>
+<div class="eqline c6" data-tex="S_{xy}\,b^2 + (\delta S_{xx} - S_{yy})\,b - \delta S_{xy} = 0"></div>
+  <p data-pid="286793">Two-machine technique: <b>to compare two machines that both carry error, fit a line that allows error in both, by the median of pair slopes or by slanted misses; a slope away from 1 says one reads high by a share, and a crossing away from 0 says one reads high by a fixed amount.</b> The new machine reads about 7.5% high, and the laboratory either corrects it or prints a new range.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat2.4.1</span><span class="ph understand">understand</span>Why is the ordinary best line wrong for comparing two machines that both carry error, and what do the slope and crossing of a fairer line say?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat25">
+  <h2 class="sthead"><span class="stno">15stat25</span>One Sample Sent to Many Laboratories</h2>
+  <p data-pid="bccd78">A scheme sends the same blood sample to nine laboratories, A to I, and gets back 5.1, 5.3, 5.0, 5.2, 5.7, 5.2, 4.9, 5.4 and 5.2. One laboratory’s mistake should not move the agreed answer, so the scheme uses medians, as 8stat44 did.</p>
+  <pre class="lines" data-k="ember" data-label="this page: nine laboratories">
+\text{agreed value} = 5.2 @@ the median
+\text{median miss} = 0.1 @@ median distance from 5.2
+\text{spread} = 1.483 \cdot 0.1 \approx 0.148 @@ matches σ for bell-shaped results
+\htmlClass{new}{E:\ \tfrac{5.7 - 5.2}{0.148} \approx 3.4,\ \ G:\ \tfrac{4.9 - 5.2}{0.148} \approx -2.0} @@ scores past 2
+  </pre>
+  <p data-pid="15b67a">From here on, a laboratory’s <i>scheme score</i> is its result less the agreed value, over the spread: a standard score (8stat6). Laboratory E is past 3 and must find its fault; G is just past 2 and is watched at the next round.</p>
+  <p data-pid="d8b010">Scheme-score technique: <b>send one sample to many laboratories, take the agreed value and the spread from the results by medians, score each laboratory as its result less the agreed value over the spread, and treat a score past 2 as questionable and past 3 as failing.</b> Each laboratory’s daily chart (15stat23) checks it against itself; the scheme checks it against everyone else, and catches a fault that runs unseen through its own chart, such as a control sample made up wrong.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat2.5.1</span><span class="ph understand">understand</span>How does a scheme score each laboratory against the others, and why are the agreed value and spread taken from medians?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat26">
+  <h2 class="sthead"><span class="stno">15stat26</span>Time Spent Out of Range</h2>
+  <p data-pid="76c03b">Joy wears a sugar sensor that reads her blood glucose every few minutes for two weeks. Laid end to end the readings are a tangle; stacked by clock time, they show her day. At 3 a.m. her readings over ten nights, sorted, are 4.1, 4.6, 5.0, 5.3, 5.5, 5.8, 6.0, 6.4, 7.1 and 8.9.</p>
+  <p data-pid="a03f33">At each clock time, take the median and draw bands between the 25th and 75th and between the 5th and 95th percentiles. From here on, the <i>stacked-day picture</i> is those curves across the 24 hours: a wide band at some hour says that hour varies from day to day.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s readings">
+\text{3 a.m.: median} \approx 5.65,\ \text{quartiles} \approx 5.0,\ 6.4 @@ ten nights
+\text{in range } 3.9 \text{ to } 10.0:\ 74\% \text{ of the time} @@ all readings, two weeks
+\htmlClass{new}{74\% \gt 70\%} @@ the usual goal
+  </pre>
+  <p data-pid="2a3f54">Evita has a probe in her gullet for a day to measure acid. Her readings dropped below pH 4 for 20, 35, 15 and 10 minutes: 80 minutes of 1,440, about 5.6% of the day, between the 4% counted normal and the 6% counted too much.</p>
+  <p data-pid="66b1bb">Time-share technique: <b>to summarise a reading monitored over days, stack the days by clock time and draw the median and percentile bands at each time; and report the share of the time the reading spent inside, or beyond, a stated band, the mean value (15f3) of a function that is 1 in the band and 0 outside.</b> Two people with the same average can spend very different shares of their time out of range.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat2.6.1</span><span class="ph understand">understand</span>How do stacked days and the share of time in a band summarise a reading monitored around the clock, and what can they show that an average cannot?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat27">
+  <h2 class="sthead"><span class="stno">15stat27</span>Ratios and Running Correlations at the Bedside</h2>
+  <p data-pid="19c441">Under a drug that relaxes the muscles for surgery, the team checks how deep the relaxation is by giving a nerve at the wrist four small pulses, half a second apart, and measuring the four thumb twitches. As the block wears off, the fourth twitch recovers last.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s four twitches">
+T_1 = 20,\ \ T_4 = 14 @@ twitch strengths
+\htmlClass{new}{T_4 / T_1 = 0.7 \lt 0.9} @@ not yet recovered
+  </pre>
+  <p data-pid="4410ed">In intensive care, Randy’s blood pressure and the pressure inside his skull are averaged every 10 seconds. Every few seconds the monitor takes the last five minutes of pairs and finds their correlation r (8stat4). From here on, the <i>reactivity score</i> is that running r: if the skull pressure rises and falls with the blood pressure, r is near 1 and the vessels have stopped steadying the flow; if it moves the other way, r is negative and they are working.</p>
+  <pre class="lines" data-k="ember" data-label="a five-pair window, two patients">
+80,\,82,\,85,\,83,\,90 \ \text{ and } \ 15,\,15.5,\,16.5,\,16,\,18 @@ blood, skull
+r \approx 0.99 @@ moving together: lost
+\htmlClass{new}{\text{skull } 16,\,15.8,\,15.4,\,15.6,\,15.0:\ r \approx -0.99} @@ moving apart: working
+  </pre>
+  <p data-pid="361954">Bedside-index technique: <b>read the depth of a muscle block as the fourth twitch over the first of four equal pulses, safe for removing the breathing tube at about 0.9; and read whether a vessel bed steadies its own flow from the sign of a running correlation between the pressure driving it and the pressure it produces.</b> A third index scores how flat the spectrum of the brain’s waves is; it needs rung 37’s spectra and logarithms, and waits there.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat2.7.1</span><span class="ph understand">understand</span>What does the ratio of the fourth twitch to the first measure, and what does the sign of a running correlation between two pressures say?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat28">
+  <h2 class="sthead"><span class="stno">15stat28</span>More Than Expected, Summed Until an Alarm</h2>
+  <p data-pid="ad9301">A health office watches a town’s weekly deaths in a hot summer. For each week, the expected count is the mean of the same week over the five years before. Week by week the excess is observed less expected.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>week</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+    <tr><th>expected</th><td>100</td><td>102</td><td>101</td><td>99</td><td>100</td><td>103</td></tr>
+    <tr><th>observed</th><td>104</td><td>109</td><td>115</td><td>112</td><td>108</td><td>104</td></tr>
+    <tr><th>excess</th><td>4</td><td>7</td><td>14</td><td>13</td><td>8</td><td>1</td></tr>
+    <tr><th>running sum</th><td>0</td><td>2</td><td>11</td><td>19</td><td>22</td><td>18</td></tr>
+  </table></div>
+  <p data-pid="1bae00">A single week of 14 extra could be luck, and adding every excess lets luck pile up for ever. From here on, the <i>running excess</i> adds each week’s excess less an allowance k, and never falls below 0; an alarm sounds when it passes a bar h.</p>
+  <pre class="lines" data-k="ember" data-label="this page: allowance 5, bar 20">
+S_t = \max(0,\ S_{t-1} + \text{excess}_t - k) @@ the running excess
+S: 0,\ 2,\ 11,\ 19,\ 22 @@ weeks 1 to 5
+\htmlClass{new}{S_5 = 22 \gt 20} @@ the alarm, week 5
+  </pre>
+  <p data-pid="ee13a1">Running-excess technique: <b>take each period’s observed count less the count expected from past seasons, add the excesses less a small allowance, never letting the sum fall below 0, and sound an alarm when it passes a set bar; a run of modest excesses passes the bar that no single period passes.</b> The allowance drains luck away; a larger bar means fewer false alarms and later true ones.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat2.8.1</span><span class="ph understand">understand</span>How does a running sum of excesses with an allowance catch a rise that no single period shows, and what do the allowance and the bar trade?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat29">
+  <h2 class="sthead"><span class="stno">15stat29</span>Counts Still Coming In</h2>
+  <p data-pid="74af9d">Deaths are registered late. From past years the office knows that half of a week’s deaths are registered by the end of that week, 80% a week later, 95% two weeks later and all by three. This week the counts so far are 55 for the latest week, 88 for the week before and 104 for the one before that.</p>
+  <pre class="lines" data-k="ember" data-label="this page: correcting for late counts">
+55 / 0.5 = 110 @@ latest week
+88 / 0.8 = 110 @@ one week back
+\htmlClass{new}{104 / 0.95 \approx 109} @@ two weeks back: flat, not falling
+  </pre>
+  <p data-pid="703c55">The raw counts seemed to fall sharply; corrected, they hold steady. A second job runs the delay the other way. Diagnoses of a slow illness come a week or more after catching it: say half after one week, 0.3 after two and 0.2 after three. Each week’s diagnoses are a mix of earlier weeks’ catches, and the catches are found one week at a time from the start.</p>
+  <pre class="lines" data-k="ember" data-label="this page: diagnoses 10, 21, 33 in weeks 2, 3, 4">
+10 = 0.5\,I_1 \Rightarrow I_1 = 20 @@ week 1’s catches
+21 = 0.5\,I_2 + 0.3 \cdot 20 \Rightarrow I_2 = 30 @@ week 2’s
+\htmlClass{new}{33 = 0.5\,I_3 + 0.3 \cdot 30 + 0.2 \cdot 20 \Rightarrow I_3 = 40} @@ week 3’s
+  </pre>
+  <p data-pid="27ad01">Late-count technique: <b>divide a recent count by the share usually registered by now to estimate its final size; and to find when cases began from when they were diagnosed, write each diagnosis count as earlier cases times the chances of each delay, and solve for the cases one period at a time from the first.</b> Each step divides by a share, so errors grow; real offices smooth the counts first.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat2.9.1</span><span class="ph understand">understand</span>How is a recent count corrected for late registration, and how are earlier cases worked out from later diagnoses and the chances of each delay?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat210">
+  <h2 class="sthead"><span class="stno">15stat210</span>Moves to Watch Out For</h2>
+  <p data-pid="ac040d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{outside the healthy range, so ill}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one healthy result in twenty falls outside by the range’s making (15stat21)
+\text{one control point past 2 spreads: stop}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; that happens about one day in twenty-two by luck; it is a warning (15stat23)
+\text{every point inside 3 spreads, so no drift}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a run on one side catches a drift no single point shows (15stat23)
+\text{fit least squares, new against old}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; error in the old readings pulls the slope flat; allow error in both (15stat24)
+\text{agreed value} = \text{the mean of all laboratories}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one failing laboratory drags the mean; the scheme uses medians (15stat25)
+\text{the latest week’s count is falling}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the latest counts are not yet all registered; divide by the share in so far (15stat29)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat2.10.1</span><span class="ph understand">understand</span>Which move above trusts a chart because every point lies inside its outer limits, and which run rule shows that trust is misplaced?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">15·stat2.11.1</span><span class="tagq">do</span>Take a list of daily control results with a known mean and spread, score each, and say on which day, if any, each run rule first stops the work.</div>
+  <div class="chq"><span class="chid">15·stat2.11.2</span><span class="tagq">make</span>Make a set of results from several laboratories in which one laboratory’s mistake moves the mean enough to give a good laboratory a score past two, while the median and median miss score it fairly.</div>
+  <div class="chq"><span class="chid">15·stat2.11.3</span><span class="tagq">converse</span>A healthy range holds the middle share of healthy results. Decide whether a result inside it shows that a person is healthy, and give a reason or an example of an illness that leaves the result inside.</div>
+  <div class="chq"><span class="chid">15·stat2.11.4</span><span class="tagq">edge</span>Say what the running excess does when the allowance is set at zero, and when it is set above every excess, and what each choice costs.</div>
+  <div class="chq"><span class="chid">15·stat2.11.5</span><span class="tagq">open</span>Several run rules used together raise the chance of a false stop above that of any one. Say how you would choose a set of rules for a test where a missed fault costs far more than a false stop.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r15phys3.html">← 15·phys3 · what does a running total remember?</a><a href="r15stat3.html">15·stat3 · how many tries until it works? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="131571">The healthy range is the <b>reference range</b> (reference interval), and the seeing limit the <b>limit of detection</b>; the level for a stated closeness is the <b>limit of quantitation</b>, and the blank’s own upper level the <b>limit of blank</b>. The chart is a <b>Levey-Jennings chart</b>, and the run rules are the <b>Westgard rules</b>, written 1₃ₛ, 2₂ₛ, R₄ₛ, 4₁ₛ and 10ₓ, with 1₂ₛ the warning. The pair-slope line is <b>Passing-Bablok regression</b> and the slanted-miss line <b>Deming regression</b>, called orthogonal regression when δ is 1; the pull toward flat is <b>regression dilution</b>. The scheme is <b>external quality assessment</b> or <b>proficiency testing</b>, and the scheme score a <b>z-score</b>; 1.483 times the median miss is the scaled <b>median absolute deviation</b>. The stacked-day picture is the <b>ambulatory glucose profile</b>, the share in range is <b>time in range</b>, and the share below pH 4 the <b>acid exposure time</b> of <b>oesophageal pH monitoring</b>. The four pulses are the <b>train-of-four</b> and the ratio the <b>TOF ratio</b> of <b>neuromuscular monitoring</b>; the reactivity score is the <b>pressure reactivity index</b> (PRx), and the brain-wave index is <b>entropy monitoring</b>. The excess is <b>excess mortality</b> over a <b>seasonal baseline</b>, the running excess is the <b>CUSUM</b> (cumulative sum), and the late-count work is <b>nowcasting</b> or <b>reporting-delay correction</b> and <b>back-calculation</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e1a84d">Stanley Levey and E. R. Jennings brought the control chart into the clinical laboratory in 1950, after Walter Shewhart’s charts for factories in the 1920s, and James Westgard and colleagues published the multirule in 1981. W. Edwards Deming described the line with error in both readings in 1943, and Heinrich Passing and Wolfgang Bablok their median method in 1983. Ewan Page proposed the CUSUM in 1954. The pressure reactivity index was introduced by Marek Czosnyka and colleagues in 1997. Ron Brookmeyer and Mitchell Gail developed back-calculation in the late 1980s. The international consensus on time in range, with its 70% goal, was published in 2019.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

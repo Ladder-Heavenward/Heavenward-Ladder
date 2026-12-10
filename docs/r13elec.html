@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·elec · How Is a Circuit Board Made and Soldered?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13cvl.html">← 13·cvl how big must a treatment works be?</a><a href="r13mech3.html">next: 13·mech3 how big a heater does a building need? →</a></p>
+  <div class="tags"><span class="tag elec">13·elec · electrical engineering</span></div>
+  <h1>How Is a Circuit Board Made and Soldered?</h1>
+  <p data-pid="2e7938">How is a circuit board made and soldered? Open a phone charger and inside is a green board with copper lines on it and a hundred small parts sitting on silver dots. Nobody soldered those by hand. The board was etched, coated, printed with a grey paste, filled by a machine, and carried through a long oven whose temperature follows a planned curve, so that every joint melted once and no part cooked. This page lays out a small circuit on a board of copper strips, follows a board from bare copper through mask, paste and placing, writes the oven’s curve as a function made of linear pieces and reads its slopes the way 13f read a joint, finds how long each joint spends melted, and ends with the joints an oven cannot make.</p>
+  <p class="gesture" data-pid="37a675">Plan the joins first: every set of leads that must touch is one net, and each net needs one stretch of copper. Then make the copper, keep solder off everything but the pads, put a measured dab of paste on each pad, and set the parts down. Heat by a curve of linear pieces: each piece’s slope must stay under the limit the parts allow, and the board must spend the set time above the solder’s melting temperature and no more.</p>
+</header>
+
+<section class="class step" data-step="13elec1">
+  <h2 class="sthead"><span class="stno">13elec1</span>Strips, Cuts and Links</h2>
+  <p data-pid="81cd57">Joy builds a small lamp on stripboard: a board of holes on a square grid, with copper strips running underneath, one strip per row. Her circuit is a battery, a switch, a resistor and a light. Every lead pushed into a row is joined to every other lead in that row by the strip.</p>
+  <p data-pid="a8d4c6">From here on, a <i>net</i> is a set of leads that must all be joined, and nothing else. Joy’s lamp has four nets: battery to switch, switch to resistor, resistor to light, light back to battery. She gives each net its own row, and lays each part across two rows, so no row carries two nets.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>row</th><th>net</th><th>leads in it</th></tr>
+    <tr><th>1</th><td>battery to switch</td><td>battery wire, switch</td></tr>
+    <tr><th>2</th><td>switch to resistor</td><td>switch, resistor</td></tr>
+    <tr><th>3</th><td>resistor to light</td><td>resistor, light</td></tr>
+    <tr><th>4</th><td>light to battery</td><td>light, battery wire</td></tr>
+  </table></div>
+  <p data-pid="8b1d6a">A strip runs the whole board, so a second circuit placed further along the same rows would join its nets to Joy’s. A cut in the copper at one hole splits a row into two strips; a short wire link joins two rows. Strip technique: <b>each unbroken strip is one net; two nets on one row need a cut between them, one net spread over two rows needs a link, and a good layout, drawn first on squared paper, uses the fewest cuts and links.</b></p>
+<div class="eqline c6" data-tex="\text{cost of a layout} = \text{cuts} + \text{links}"></div>
+  <p data-pid="ac924d">Wire wrap does the same job with no strips: each lead sits on a square post, and a thin wire is wound tight round one post and run to the next. A net with a number of posts needs one wire fewer than its posts, run post to post in a chain, as a row of items has one gap fewer than its items.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·elec.1.1</span><span class="ph understand">understand</span>What makes a strip one net, and when does a layout need a cut and when a link?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13elec2">
+  <h2 class="sthead"><span class="stno">13elec2</span>Etching the Tracks</h2>
+  <p data-pid="1a9bda">Sarah makes a board at home. She starts with a sheet of glass fibre board covered on one side by copper 35 thousandths of a millimetre thick, draws her tracks on it in a coating the acid cannot get through, and rocks it in a tray of etchant until the bare copper is gone.</p>
+  <p data-pid="97a1a0">Etch technique: <b>a board’s tracks are made by taking away every piece of copper that is not covered, so the copper to dissolve is the uncovered area times the copper’s thickness.</b> The board is 100 mm by 80 mm. If her tracks cover a fifth of it, four fifths must go.</p>
+  <pre class="lines" data-k="ember" data-label="this page: copper Sarah dissolves">
+8000 \times 0.8 \times 0.035 = 224 \text{ mm}^3 @@ area times share times thickness
+0.224 \text{ cm}^3 \times 8.96 \approx 2.0 \text{ g} @@ copper weighs 8.96 g per cubic cm
+\htmlClass{new}{8000 \times 0.3 \times 0.035 \times 0.00896 \approx 0.75 \text{ g}} @@ with a pour: a third as much
+  </pre>
+  <p data-pid="6c4ac4">The last line keeps the unused copper. From here on, a <i>pour</i> is copper left in place over every empty part of the board and joined to one net, usually the battery’s return. It saves etchant, the etch runs more evenly, and the return gets a wide, low resistance path (9elec1).</p>
+  <p data-pid="e058db">A small milling machine can cut the board instead of acid: a fine cutter traces a narrow groove round each track. Its time is the length of all the grooves over the speed it cuts at, so a pour, which needs only an outline, also cuts the milling time. Factories etch, and drill and plate the holes that join copper on two faces.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·elec.2.1</span><span class="ph understand">understand</span>How much copper does an etch remove, and what does leaving a pour change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13elec3">
+  <h2 class="sthead"><span class="stno">13elec3</span>Mask, Finish and Paste</h2>
+  <p data-pid="46f2d2">Claire’s factory board comes back from etching with bare copper tracks. Three coats follow before any part goes on. First a green lacquer covers everything except the small pads where leads will sit. Then the pads are coated with solder, by dipping the board and blowing the extra off with jets of hot air, so the copper stays clean and solders easily.</p>
+  <p data-pid="9f888a">Third, a steel sheet with a hole over every pad is laid on the board and a blade drags paste across it: a grey paste of tiny solder balls in a sticky flux. What sits on each pad is the hole’s area times the sheet’s thickness. About half of that volume is metal.</p>
+  <pre class="lines" data-k="ember" data-label="this page: paste on one pad, sheet 0.12 mm thick">
+1.0 \times 0.6 \times 0.12 = 0.072 \text{ mm}^3 @@ hole area times thickness
+\tfrac{0.6}{2 \times (1.0 + 0.6) \times 0.12} \approx 1.6 @@ hole area over wall area
+\tfrac{0.25 \times 0.25}{4 \times 0.25 \times 0.12} \approx 0.52 @@ a tiny hole: paste sticks
+\htmlClass{new}{\tfrac{0.0625}{4 \times 0.25 \times 0.08} \approx 0.78} @@ a thinner sheet frees it
+  </pre>
+  <p data-pid="073db2">Paste leaves the hole only if the pad pulls on it harder than the hole’s walls hold it, and makers find that the hole’s area over its wall area must be at least about two thirds. Paste technique: <b>mask the copper everywhere solder must not go, then print paste through a sheet, so each pad gets its hole’s area times the sheet’s thickness; the sheet must be thin enough that every hole’s area over its wall area stays above about two thirds.</b></p>
+<div class="eqline c6" data-tex="\dfrac{\text{hole area}}{\text{wall area}} \ge \tfrac{2}{3}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·elec.3.1</span><span class="ph understand">understand</span>Why is a board masked before it is pasted, and what decides how thick the paste sheet may be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13elec4">
+  <h2 class="sthead"><span class="stno">13elec4</span>Placing the Parts</h2>
+  <p data-pid="368f62">Terry runs Claire’s line. A placing machine lifts each part off a paper tape with a small suction nozzle, a camera checks which way it lies, and the head sets it on its pads, where the sticky paste holds it until the oven. A board needs 400 parts, and the machine places 20,000 an hour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s line">
+\tfrac{400}{20\,000} \text{ h} = 72 \text{ s} @@ placing one board
+72 + 8 = 80 \text{ s} @@ plus loading the board in and out
+\htmlClass{new}{\tfrac{3600}{80} = 45 \text{ boards an hour}} @@ if placing is the slowest step
+  </pre>
+  <p data-pid="75b363">Parts with leads that pass through drilled holes, such as big connectors, are put in by hand or by a separate machine, and soldered from below (footing 7). Parts that sit on the surface are set down on paste and soldered in the oven.</p>
+  <p data-pid="770ca8">Placing technique: <b>a placing machine’s time on a board is its count of parts over its rate, plus a fixed time to load the board; the whole line runs at the pace of its slowest step, so the printer, the placer and the oven are matched to it (8eng27).</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·elec.4.1</span><span class="ph understand">understand</span>How long does a placing machine take over a board, and what sets the pace of the whole line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13elec5">
+  <h2 class="sthead"><span class="stno">13elec5</span>The Oven’s Curve, Piece by Piece</h2>
+  <p data-pid="73da9b">Claire’s boards ride a belt through a tunnel oven. A board’s temperature against time is planned in pieces, each piece a linear function (9e): a ramp up, a long soak while the flux works and every part catches up, a second ramp to the peak, a short hold, and a cooling.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s curve, seconds and degrees Celsius">
+0 \text{ to } 100:\ 25 \to 150 @@ slope 1.25
+100 \text{ to } 180:\ 150 \to 190 @@ slope 0.5
+180 \text{ to } 235:\ 190 \to 245 @@ slope 1
+235 \text{ to } 255:\ 245 \to 245 @@ slope 0
+\htmlClass{new}{255 \text{ to } 355:\ 245 \to 45} @@ slope −2: cooling
+  </pre>
+  <p data-pid="4d2067">Each slope is a rate in degrees per second (13n1). Parts crack if heated or cooled too fast, so the paste’s maker gives limits: a rise of at most about 3 degrees a second and a fall of at most about 6. Every piece of Claire’s curve is inside both.</p>
+  <p data-pid="0fffc2">At each joint of the curve the pieces arrive at the same height, so it never jumps (11e), but with different slopes, so by 13f3 it has a slope from the left and a slope from the right and no slope there. Curve technique: <b>plan an oven curve as linear pieces that meet end to end; the slope of each piece is its heating or cooling rate, it must stay within the parts’ limits, and the limits are checked on both sides of every joint.</b></p>
+<div class="eqline c6" data-tex="\text{at } 180:\ \text{left } 0.5,\ \text{right } 1"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·elec.5.1</span><span class="ph understand">understand</span>What do the slopes of an oven curve’s pieces stand for, and what happens to the slope where two pieces meet?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13elec6">
+  <h2 class="sthead"><span class="stno">13elec6</span>Time Above Melting</h2>
+  <p data-pid="8a204c">Claire’s paste melts at 217 degrees. Each joint must stay melted long enough to wet both pad and lead, about 60 to 150 seconds by the maker’s sheet, with a peak of at most 250 so the parts survive. The curve crosses 217 twice: once on the second ramp and once while cooling. Each crossing is found by undoing a linear piece (9e).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s time above 217">
+180 + \tfrac{217 - 190}{1} = 207 \text{ s} @@ up through 217
+255 + \tfrac{245 - 217}{2} = 269 \text{ s} @@ down through 217
+\htmlClass{new}{269 - 207 = 62 \text{ s}} @@ inside 60 to 150
+  </pre>
+  <p data-pid="54acb7">Melting technique: <b>the time a joint spends melted is the time between the curve’s crossing of the melting temperature on the way up and on the way down; each crossing is found by undoing one linear piece, and the curve is set so this time and the peak both fall inside the paste’s limits.</b></p>
+  <p data-pid="8b0867">The oven sets the curve by its belt speed: a board crosses the tunnel’s length in the length over the speed. Claire’s oven is 4.4 m long and the curve takes 355 s, about 5.9 minutes, so the belt runs at about 0.75 m a minute. To check, Claire sends a test board with wires glued to its joints that read their temperature all the way through.</p>
+<div class="eqline c6" data-tex="\text{belt speed} = \tfrac{4.4 \text{ m}}{5.9 \text{ min}} \approx 0.75 \text{ m/min}"></div>
+  <p data-pid="3bfd4d">A real board lags behind the air around it, and its curve bends toward the air’s temperature instead of following straight pieces. The planned pieces are the target the oven’s zones are set to hit; how a board approaches its air’s temperature is a function fixed by its own rate, and rung 24 builds it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·elec.6.1</span><span class="ph understand">understand</span>How is the time a joint spends melted found from an oven curve, and what does the oven change to set the curve?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13elec7">
+  <h2 class="sthead"><span class="stno">13elec7</span>Joints an Oven Cannot Make</h2>
+  <p data-pid="90856d">Mike’s board has a dozen big connectors whose leads pass through plated holes. Its small parts were soldered in the oven; the connectors were put in afterwards. On boards with nothing on the underside, the whole board is carried over a standing wave of molten solder, which wets every lead from below. Each joint touches the wave for the length of contact over the belt’s speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s wave">
+\tfrac{50 \text{ mm}}{20 \text{ mm/s}} = 2.5 \text{ s} @@ contact length over belt speed
+\htmlClass{new}{\text{belt } 15 \text{ mm/s}:\ 3.3 \text{ s}} @@ slower belt, longer contact
+  </pre>
+  <p data-pid="a9f310">Mike’s board already has small parts underneath, which the wave would wash off. So a small nozzle with its own tiny fountain of solder visits each connector in turn: slower, but it touches only the joints it is sent to. A wrong part is taken off by heating its joints and drawing the solder away with a copper braid or a spring pump.</p>
+  <p data-pid="e5b344">Through-hole technique: <b>leads that pass through the board are soldered from below, by a wave for a whole board, at a contact time of the contact length over the belt speed, or by a small fountain visiting each joint where other parts are in the way; any joint can be undone by melting it and drawing its solder off.</b></p>
+  <p data-pid="66328f">Mike’s boards were made four to a panel, joined by thin bridges or a groove cut part way through, so the line handles one panel. At the end the panel is snapped or cut apart along the grooves into four boards.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·elec.7.1</span><span class="ph understand">understand</span>When is a through-hole joint soldered by a wave and when by a single fountain, and what sets the wave’s contact time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13elec8">
+  <h2 class="sthead"><span class="stno">13elec8</span>Moves to Watch Out For</h2>
+  <p data-pid="ab1053">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a part along one strip needs no cut}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; both its leads sit on one net, so the part is shorted; cut between them (13elec1)
+\text{place the parts, then print the paste}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; paste goes on first: it is what holds each part until the oven (13elec3)
+\text{a thicker sheet gives better joints}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; more paste, but small holes fall below two thirds and keep their paste (13elec3)
+\text{ramp as fast as the oven can}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every piece’s slope must stay within the parts’ limits (13elec5)
+\text{the slope at a joint is the mean of both}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a joint has two side slopes and no slope; check each side (13elec5)
+\text{reaching the melt is enough}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the joint must stay melted for the set time, and the peak stay low (13elec6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·elec.8.1</span><span class="ph understand">understand</span>Which move above trusts that a curve’s highest temperature alone makes a good joint, and what must be measured as well?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·elec.9.1</span><span class="tagq">do</span>Lay out a circuit of two lights, each with its own resistor, fed from one battery through one switch, on a board of copper strips, and count the cuts and links your layout needs.</div>
+  <div class="chq"><span class="chid">13·elec.9.2</span><span class="tagq">make</span>Make an oven curve of five linear pieces, for a paste of your choosing, that keeps every slope within its limits and gives a time above melting near the middle of the allowed range.</div>
+  <div class="chq"><span class="chid">13·elec.9.3</span><span class="tagq">converse</span>A good curve keeps every slope within the limits. Decide whether a curve with every slope within the limits must give a good time above melting, and give a curve that shows it or a reason.</div>
+  <div class="chq"><span class="chid">13·elec.9.4</span><span class="tagq">edge</span>Set the peak of an oven curve exactly at the solder’s melting temperature. Say what the time above melting is, and what happens to the joints.</div>
+  <div class="chq"><span class="chid">13·elec.9.5</span><span class="tagq">open</span>A real board lags behind its oven’s air, and a heavy part lags more than a light one. Say what you would measure to decide the slowest belt speed at which the lightest part on a board stays within its limits.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13cvl.html">← 13·cvl · how big must a treatment works be?</a><a href="r13mech3.html">13·mech3 · how big a heater does a building need? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="497a22">The board of strips is <b>stripboard</b> (sold as Veroboard), with <b>track cuts</b> and <b>wire links</b>; posts joined by wound wire are <b>wire wrap</b>, run as a <b>daisy chain</b>. A net is the standard word. The copper board is a <b>printed circuit board</b> (PCB), made by <b>subtractive etching</b> or by <b>PCB milling</b> (isolation milling); the pour is a <b>copper pour</b> or <b>ground plane</b>, and holes joining two faces are <b>plated through-holes</b>. The green lacquer is <b>solder mask</b>; the pad coating is <b>hot air solder leveling</b> (HASL); the paste is <b>solder paste</b>, printed through a <b>stencil</b>, and the hole test is the stencil’s <b>area ratio</b>. The placing machine is a <b>pick-and-place machine</b>, parts set on pads are <b>surface-mount</b> parts and those through holes <b>through-hole technology</b>. The oven is a <b>reflow oven</b>, its curve a <b>reflow profile</b> (preheat, soak, reflow, cooling), the time melted the <b>time above liquidus</b>, and measuring it with glued wires (thermocouples) is <b>thermal profiling</b>. The fountain is <b>selective soldering</b>, the wave is <b>wave soldering</b>, taking a joint apart is <b>desoldering</b> (with a <b>solder wick</b> or <b>desoldering pump</b>), and splitting a panel along its grooves (V-scores) or bridges is <b>depaneling</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="793a28">Paul Eisler, in London, built a printed circuit board for a radio in 1936. Wire wrap was developed at Bell Labs around 1950. Stripboard was introduced by Vero Electronics in the early 1960s. Wave soldering came into factory use in the 1950s, and surface-mount parts with reflow ovens spread through the 1980s. The European Union’s rules restricting lead in electronics took effect in July 2006, moving most factories to tin, silver and copper pastes that melt near 217 °C.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

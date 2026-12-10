@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15·stat5 · How Do You See a Shape in a Pile of Readings?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r15stat4.html">← 15·stat4 when does the average mislead?</a><a href="r15stat6.html">next: 15·stat6 how unevenly is something shared? →</a></p>
+  <div class="tags"><span class="tag stat">15·stat5 · statistics</span></div>
+  <h1>How Do You See a Shape in a Pile of Readings?</h1>
+  <p data-pid="024b54">How do you see a shape in a pile of readings? 9stat drew a histogram by eye, and 15stat made its bars into areas and let them grow thin until a curve was left. This page sharpens both steps. It gives rules for how wide the bins should be, places bin edges where the counts change, and corrects the spread worked out from bins. It then lays a small bump of area over every reading to make a smooth outline, reads the history of a sandstone from such an outline, plots sorted readings against the bell curve’s percentiles (15stat7) to test a claimed shape, and makes several samples share one shape on purpose.</p>
+  <p class="gesture" data-pid="1f0fee">Choose the bins by a rule that grows with the count and the spread, or place their edges to keep each bin’s counts alike. Remember that a bin hides where in it each reading sat. For a smooth outline, give each reading a bump of area one over the count and add the bumps. To test a shape, sort the readings and set each beside the percentile that shape would give it: a straight line means a fit.</p>
+</header>
+
+<section class="class step" data-step="15stat51">
+  <h2 class="sthead"><span class="stno">15stat51</span>Rules for the Bin Width</h2>
+  <p data-pid="1cd552">Sarah has 64 readings of the minutes her train runs late, from 0 to 40. Their spread is 6 and the gap between their quartiles is 8. 9stat8 started with about the root of the count for the number of bins. Three other rules are in common use.</p>
+  <p data-pid="4aed4c">The halving rule takes one more bin than the number of times the count can be halved before it reaches 1. The spread rule makes the width 3.49 spreads over the cube root of the count. The quartile rule makes the width twice the quartile gap over the cube root of the count, so a few wild readings cannot widen it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 64 readings, range 40">
+\sqrt{64} = 8 \text{ bins: width } 5 @@ root rule (9stat8)
+64 \to 32 \to \cdots \to 1:\ 6 \text{ halvings, } 7 \text{ bins} @@ halving rule: width about 5.7
+3.49 \cdot 6 / \sqrt[3]{64} \approx 5.2 @@ spread rule
+\htmlClass{new}{2 \cdot 8 / \sqrt[3]{64} = 4} @@ quartile rule
+  </pre>
+  <p data-pid="7eb17a">Bin-rule technique: <b>set the bin width from the count of readings and their spread: the bins grow narrower as the readings grow more numerous, but only as the cube root of the count, and a width based on the quartile gap resists wild readings.</b> The halving rule gives too few bins for large counts. Why the cube root is right needs the average error of a histogram, which rung 31 works out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat5.1.1</span><span class="ph understand">understand</span>How do the common rules choose a bin width from the count and the spread of the readings, and why does a rule based on the quartile gap resist wild readings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat52">
+  <h2 class="sthead"><span class="stno">15stat52</span>Bin Edges That Fit the Counts</h2>
+  <p data-pid="1a2f63">A shoe shop sells eight sizes, and last month’s sales by size were 1, 2, 9, 10, 9, 8, 2, 1. Its stock system keeps only three numbers: it groups neighbouring sizes into three buckets and stores each bucket’s average sales. Equal buckets of three, three and two sizes store the averages badly.</p>
+  <p data-pid="fe0ed5">From here on, a bucket’s <i>miss</i> is the sum of squared differences between its counts and their mean, as in 8stat1. The best buckets make the total miss least. Try every split with the help of a table: the best way to put the first j sizes into b buckets is the best way to put some first i sizes into b − 1 buckets, plus one last bucket from i + 1 to j, as 6stat28 took the best of every choice.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three buckets">
+\text{equal: } 1, 2, 9 \mid 10, 9, 8 \mid 2, 1:\ 40.5 @@ total miss
+B(b, j) = \min_i \big[ B(b - 1, i) + c(i + 1, j) \big] @@ the table’s rule
+B(2, 6) = 0.5 + 2 = 2.5 @@ 1, 2 | 9, 10, 9, 8
+\htmlClass{new}{B(3, 8) = 2.5 + 0.5 = 3} @@ … | 2, 1
+  </pre>
+  <p data-pid="cf007b">Least-miss bucket technique: <b>to group neighbouring values into a fixed number of buckets each stored as its mean, choose the edges that make the total sum of squared misses least, filling a table of the best cost for each first stretch and each number of buckets, each entry the least over where the last bucket starts.</b> Edges then fall where the counts jump, and a flat stretch shares one bucket.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat5.2.1</span><span class="ph understand">understand</span>How are bucket edges chosen to make the stored averages miss least, and how does a table of first stretches avoid trying every split?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat53">
+  <h2 class="sthead"><span class="stno">15stat53</span>The Spread Read From Bins</h2>
+  <p data-pid="21f5cd">A survey reports 100 heights in bins 5 cm wide, centred on 160, 165, 170, 175 and 180, with counts 10, 25, 30, 25, 10. Treating every height as its bin’s middle gives a mean of 170 and a spread squared of 32.5 (9stat1).</p>
+  <p data-pid="05b62c">Each height in the table is a true height plus a shake u: the distance to its bin’s middle, which can be anywhere across the bin. When the bins are narrow against the spread, u is spread evenly over a width h and is unrelated to the true height, so the cross term of 8stat4 is near 0 and the spreads squared add. The mean of u² is a mean value of a function (15f3).</p>
+  <pre class="lines" data-k="ember" data-label="the shake across one bin">
+\tfrac1h \int_{-h/2}^{h/2} u^2\,du @@ mean value (15f3)
+= \tfrac1h \cdot 2 \cdot \tfrac{(h/2)^3}{3} @@ split at 0 (15e3), powers (15i5)
+= \tfrac{h^2}{12} @@ 
+\htmlClass{new}{32.5 - \tfrac{25}{12} \approx 30.4} @@ h = 5: spread about 5.5, not 5.7
+  </pre>
+  <p data-pid="63fe62">Binned-spread technique: <b>a spread squared worked out from bin middles is too large by about the bin width squared over twelve, so subtract that, when the readings come from a smooth hump that tapers at both ends and the bins are narrow against the spread.</b> Readings that truly come in whole steps, such as counts, need no such fix.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat5.3.1</span><span class="ph understand">understand</span>Why is a spread worked out from bin middles too large, and by how much, and when does the fix apply?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat54">
+  <h2 class="sthead"><span class="stno">15stat54</span>A Bump for Every Reading</h2>
+  <p data-pid="dc25d1">Terry times five rides to work: 21, 22, 22.5, 26 and 27 minutes. A histogram of five readings depends heavily on where the edges fall. Instead, stand a small tent over each reading and add the tents.</p>
+  <p data-pid="b40147">From here on, a <i>tent</i> over a reading has half-width w and height 1/(nw) at the reading, falling straight to 0 at w either side. Its area is half its base times its height, which is 1/n, so all n tents together have area 1, as a density must (15stat3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: half-width 1, height 0.2">
+\tfrac12 \cdot 2 \cdot 0.2 = 0.2 = \tfrac15 @@ each tent’s area
+\text{at } 22:\ 0 + 0.2 + 0.1 = 0.3 @@ tents over 21, 22, 22.5
+\htmlClass{new}{\text{at } 24:\ 0} @@ two separate hills
+  </pre>
+  <p data-pid="5aa671">With half-width 3 the tents overlap and the curve at 24 rises to about 0.08: the dip between the hills is shallow. Wider still, one hill. The half-width plays the part of the bin width: too narrow gives a spike on every reading, too wide blurs real hills into one.</p>
+  <p data-pid="320221">Bump-sum technique: <b>to draw a smooth outline of n readings, set over each reading a bump of area 1/n and add the bumps; the bumps’ width trades wiggle against blur, as a bin width does, and the curve has no edges to place.</b> A bell-shaped bump is common; its formula needs rung 17.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat5.4.1</span><span class="ph understand">understand</span>How does adding a bump over every reading make a smooth outline whose area is one, and what does the bumps’ width trade?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat55">
+  <h2 class="sthead"><span class="stno">15stat55</span>Reading a Sandstone From Its Grains</h2>
+  <p data-pid="0d50da">Evita crushes a sandstone and picks out 100 grains of zircon, a hard mineral that survives being worn down and carried by rivers. A laboratory gives each grain an age, in millions of years, from the radioactive metals locked in it; how the age is found waits for rung 17’s decay curves.</p>
+  <p data-pid="27e5ee">She draws the ages as a sum of bumps (footing 4). Three hills stand out, near 1,100, 1,700 and 2,700. Each hill is a source: a stretch of older rock, of that age, that wore away and fed the river. Matching the hills to the ages of known bedrock says where the sand came from.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the youngest grains">
+412,\ 418,\ 421,\ 425 \ \ (\pm 8 \text{ each}) @@ the youngest cluster, overlapping
+\tfrac{412 + 418 + 421 + 425}{4} = 419 @@ their mean
+\htmlClass{new}{\text{laid down 419 or later}} @@ no rock is older than its grains
+  </pre>
+  <p data-pid="8f6679">A source making up 5% of the grains is missed by 60 grains with chance 0.95 to the power 60, about 0.05: that is why such studies date many grains.</p>
+  <p data-pid="2fa96d">Grain-age technique: <b>date many grains from one sediment, draw their ages as a smooth outline, read each hill as a source whose age matches it, and take the mean age of the youngest cluster of overlapping grains as the oldest the sediment can be.</b> A single young grain may be a laboratory slip, so a cluster is wanted.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat5.5.1</span><span class="ph understand">understand</span>How are the sources of a sediment and the oldest age it can have read from the ages of its grains, and why is the youngest cluster used rather than the single youngest grain?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat56">
+  <h2 class="sthead"><span class="stno">15stat56</span>Sorted Readings Against the Bell</h2>
+  <p data-pid="060a88">Claire weighs eight loaves from her oven: 488, 493, 496, 499, 501, 504, 507 and 512 grams. Are the weights bell-shaped? Sort them. The i-th of eight sits at about the (i − ½)/8 share of the way through, so give it the bell percentile at that share, read from 15stat7’s table in spreads from the mean.</p>
+  <pre class="lines" data-k="ember" data-label="this page: eight loaves">
+\tfrac{1}{16},\ \tfrac{3}{16},\ \tfrac{5}{16},\ \tfrac{7}{16},\ \dots @@ the shares
+-1.53,\ -0.89,\ -0.49,\ -0.16,\ \dots @@ spreads, from the table
+\htmlClass{new}{\text{weight} \approx 500 + 8 \cdot \text{spreads}} @@ the points lie on a line
+  </pre>
+  <p data-pid="c703bf">From here on, a <i>shape plot</i> sets each sorted reading against the percentile a claimed shape would give it. The points lie on a line, so the bell fits: the line crosses at about the mean, 500, and climbs by about the spread, 8, per unit.</p>
+  <p data-pid="438041">Bends say how a shape fails. Ends that turn away from the line, steep at both, mean more far-out readings than the bell has. A curve bending one way all along means the readings are lopsided.</p>
+  <p data-pid="e8f763">Shape-plot technique: <b>sort the readings, give the i-th of n the claimed shape’s percentile at the share (i − ½)/n, and plot one against the other; a straight line means the shape fits, its crossing and slope estimate the middle and spread, and the bends show how the readings depart from it.</b> The plot is 15stat7’s table read backwards, once per reading.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat5.6.1</span><span class="ph understand">understand</span>How is a plot of sorted readings against a claimed shape’s percentiles made, and what do a straight line and its bends say?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat57">
+  <h2 class="sthead"><span class="stno">15stat57</span>Making Samples Share One Shape</h2>
+  <p data-pid="f998c3">Jean’s laboratory reads how active four genes are in three tissue samples, on three runs of a machine that drift in overall brightness from run to run. The readings are 5, 2, 3, 4 on run A; 4, 1, 6, 2 on run B; and 3, 4, 8, 6 on run C. Run C reads high all round, from the machine, not from the tissue.</p>
+  <p data-pid="cc7cf9">Sort each run and average across runs, rank by rank. Then give every reading the average for its rank in its own run.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three runs of four">
+A: 2, 3, 4, 5\quad B: 1, 2, 4, 6\quad C: 3, 4, 6, 8 @@ each run sorted
+2,\ 3,\ 4.67,\ 6.33 @@ mean at each rank
+A: 6.33, 2, 3, 4.67 @@ written back by rank
+\htmlClass{new}{C: 2, 3, 6.33, 4.67} @@ C’s highs brought down
+  </pre>
+  <p data-pid="09c3d4">Shared-shape technique: <b>to make several samples share one distribution, rank the readings within each sample, average across samples rank by rank, and replace each reading by the average for its rank; the order within each sample is kept and the shape becomes common.</b> It also erases any real difference in the whole shape between samples, so it suits only cases where the samples should truly be alike overall.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat5.7.1</span><span class="ph understand">understand</span>How does ranking and averaging rank by rank make several samples share one distribution, and what real difference does it erase?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat58">
+  <h2 class="sthead"><span class="stno">15stat58</span>Moves to Watch Out For</h2>
+  <p data-pid="8ce071">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{twice the readings, twice the bins}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; bin rules grow the count of bins only as the cube root of the readings (15stat51)
+\text{equal buckets store the counts best}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; edges placed where the counts jump give a far smaller total miss (15stat52)
+\text{spread from bin middles is exact}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is too large by about the width squared over twelve (15stat53)
+\text{one wide bump: the smoothest outline}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; too wide a bump blurs real hills into one (15stat54)
+\text{the single youngest grain gives the age}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one young grain may be a slip; use the youngest overlapping cluster (15stat55)
+\text{shape plot curved, so the scale is wrong}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the bends say how the readings depart from the claimed shape (15stat56)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat5.8.1</span><span class="ph understand">understand</span>Which move above takes the spread worked out from bin middles as exact, and what correction does the binning call for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">15·stat5.9.1</span><span class="tagq">do</span>Take a set of readings, find the bin width by each rule on this page, and say which width shows the shape best and why the rules disagree.</div>
+  <div class="chq"><span class="chid">15·stat5.9.2</span><span class="tagq">make</span>Make a list of readings whose plot against the bell’s percentiles is straight in the middle and turns away at both ends.</div>
+  <div class="chq"><span class="chid">15·stat5.9.3</span><span class="tagq">converse</span>Bell-shaped readings plot on a straight line against the bell’s percentiles. Decide whether readings that plot nearly straight must be bell-shaped, and say how the count of readings bears on it.</div>
+  <div class="chq"><span class="chid">15·stat5.9.4</span><span class="tagq">edge</span>Say what the sum of bumps becomes when the bumps are made narrower and narrower, and when they are made wider than the whole range of the readings.</div>
+  <div class="chq"><span class="chid">15·stat5.9.5</span><span class="tagq">open</span>No rule for the bin width or the bump width suits every set of readings. Say what you would look for in a set of readings before trusting any rule, and how you would check the choice.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r15stat4.html">← 15·stat4 · when does the average mislead?</a><a href="r15stat6.html">15·stat6 · how unevenly is something shared? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3c2607">The halving rule is <b>Sturges’ rule</b>, the spread rule <b>Scott’s rule</b>, and the quartile rule the <b>Freedman-Diaconis rule</b>; the root rule is the <b>square-root choice</b>. The least-miss buckets are <b>V-optimal histograms</b>, and the table is <b>dynamic programming</b>. The fix for a spread from bins is <b>Sheppard’s correction</b>. The sum of bumps is <b>kernel density estimation</b>; the bump is the <b>kernel</b>, the tent the <b>triangular kernel</b>, the bell bump the <b>Gaussian kernel</b>, and the half-width the <b>bandwidth</b>. Dating grains is <b>detrital zircon geochronology</b>, usually by <b>uranium-lead dating</b>; the outline of ages is an <b>age spectrum</b> or <b>kernel density plot</b>, the hills are <b>age peaks</b> from <b>source terrains</b>, and the youngest cluster gives the <b>maximum depositional age</b>. Dating the mineral monazite the same way is <b>monazite geochronology</b>. The shape plot is a <b>Q-Q plot</b> (quantile-quantile plot), against the bell a <b>normal probability plot</b>; the shares (i − ½)/n are <b>plotting positions</b>, and the expected spreads of sorted bell readings are <b>rankits</b>. Making samples share one shape is <b>quantile normalization</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="cc2796">Herbert Sturges gave the halving rule in 1926, David Scott the spread rule in 1979, and David Freedman and Persi Diaconis the quartile rule in 1981. William Sheppard published his correction in 1898. Murray Rosenblatt (1956) and Emanuel Parzen (1962) set out the sum of bumps. Yannis Ioannidis and Viswanath Poosala studied least-miss buckets for databases in 1995, and H. V. Jagadish and colleagues gave the table method in 1998. Martin Wilk and Ram Gnanadesikan described the general shape plot in 1968. Benjamin Bolstad, Rafael Irizarry, Magnus Åstrand and Terence Speed set out quantile normalization for gene chips in 2003. Pieter Vermeesch asked in 2004 how many grains a study needs, and William Dickinson and George Gehrels compared ways of finding the youngest age in 2009.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

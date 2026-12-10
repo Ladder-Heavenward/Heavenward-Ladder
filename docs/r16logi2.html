@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·logi2 · How Long Does the Rush-Hour Queue Last?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16elec.html">← 16·elec how much spark or shock is safe?</a><a href="r16mech2.html">next: 16·mech2 how are goods moved by rail, pipe and crane? →</a></p>
+  <div class="tags"><span class="tag logi">16·logi2 · logistics</span></div>
+  <h1>How Long Does the Rush-Hour Queue Last?</h1>
+  <p data-pid="fbe797">How long does the rush-hour queue last? Every weekday morning more cars want to cross a bridge than it can carry, and a queue grows at its foot. Later the stream thins, the queue shrinks, and at some moment the last car of the jam rolls over with no wait. Two running counts tell the whole story: how many cars have arrived so far, and how many have crossed so far. The queue, each car’s wait and the total time lost all sit between those two curves, and the total is an area, rung 15’s subject. This page reads the queue, the wait and the total delay from the two counts, shares a road’s room between two streams that merge, finds how long a hall takes to empty through its doors, finds the pattern of leaving times commuters settle into when each balances the queue against arriving early or late, and finds the toll that ends the queue.</p>
+  <p class="gesture" data-pid="e2042e">Draw the count of arrivals so far and the count of departures so far against the clock. The gap upward is the queue; the gap sideways is a car’s wait; the area between is the total delay, and the queue lasts until the two curves meet again. Where streams merge, the exit takes what it can and shares it by priority. And where every traveller picks a time, the queue grows just fast enough that no time is better than any other.</p>
+</header>
+
+<section class="class step" data-step="16logi21">
+  <h2 class="sthead"><span class="stno">16logi21</span>The Queue Between Two Running Counts</h2>
+  <p data-pid="f99917">Jean drives over a bridge into town that carries at most 4,000 cars an hour. From 7:00 the cars arrive faster than that; at 8:00 the arrivals drop to 3,000 an hour. Count hours from 7:00 as t. From here on, the <i>arrival count</i> A(t) is the number of cars that have reached the bridge since 7:00, and the <i>departure count</i> D(t) the number that have crossed. Each is the area under its rate (16logi1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the bridge, from 7:00">
+\text{arrival rate: } 4000 + 6000\,t(1 - t),\ \ 0 \le t \le 1 @@ cars an hour
+Q(t) = A(t) - D(t) = 1000\,(3t^2 - 2t^3) @@ the bridge runs flat out (16c)
+Q(1) = 1000 \text{ cars at 8:00} @@ 
+t \ge 1:\ \ Q = 1000 - 1000\,(t - 1) = 0 \text{ at } t = 2 @@ shrinks by 1000 an hour
+\textstyle\int_0^2 Q\,dt = 500 + 500 = 1000 \text{ car-hours} @@ area between (16g1)
+\htmlClass{new}{\text{longest wait } 1000/4000 \text{ h} = 15 \text{ min}} @@ the car at 8:00
+  </pre>
+  <p data-pid="72b456">The queue lasts from 7:00 to 9:00, until the departure count catches the arrival count. Cars cross in the order they came, so a car that arrives when A(t) = n crosses when D reaches n: its wait is the sideways gap between the curves. While the bridge runs flat out, that gap is the queue over the bridge’s rate.</p>
+  <p data-pid="eebcbf">Running-count technique: <b>draw the arrival count and the departure count against time; the upward gap is the queue, the sideways gap is the wait of the one who arrived then, the area between them is the total delay, and the queue lasts until the two counts meet again.</b> The area is the sum of every car’s wait, 10logi1’s item-hours with the hours made smooth.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·logi2.1.1</span><span class="ph understand">understand</span>What do the upward gap, the sideways gap and the area between the arrival count and the departure count each measure, and when does the queue end?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16logi22">
+  <h2 class="sthead"><span class="stno">16logi22</span>A Merge Shares What the Exit Can Take</h2>
+  <p data-pid="cb4cba">Mike drives a motorway where an on-ramp joins it, and the road beyond can carry 4,000 cars an hour. From here on, each approach’s <i>offer</i> is how many cars an hour it would send if nothing held it back, and the exit’s <i>room</i> is how many an hour it can take. The main road offers 3,600 and the ramp 1,200: 4,800 in all, more than the room. The main road has two lanes to the ramp’s one, so it has priority to two thirds of the room.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the merge in the morning">
+3600 + 1200 = 4800 \gt 4000 @@ more offered than the room
+\text{shares: } \tfrac23 \cdot 4000 \approx 2667,\ \ \tfrac13 \cdot 4000 \approx 1333 @@ by priority
+\text{ramp: } 1200 \lt 1333 \Rightarrow \text{ all } 1200 \text{ pass} @@ it needs less than its share
+\text{main: } 4000 - 1200 = 2800 @@ takes the rest
+\htmlClass{new}{\text{main queue grows } 3600 - 2800 = 800 \text{ an hour}} @@ footing 1’s gap
+  </pre>
+  <p data-pid="2876d9">If the ramp offered 1,800 in place of 1,200, both would be over their shares: the main road would pass 2,667 and queue at 933 an hour, the ramp pass 1,333 and queue at 467. Each flow is the middle one of three numbers: its offer, the room less the other’s offer, and its share of the room.</p>
+<div class="eqline c6" data-tex="q_1 = \text{middle of } \{S_1,\ R - S_2,\ p_1 R\}"></div>
+  <p data-pid="bb09d0">Merge technique: <b>if the offers add to no more than the room, everything passes; if they add to more, each approach passes the middle of its offer, the room less the other’s offer, and its priority share of the room, and the approach passing less than it offers queues at the difference.</b> A road split into an express and a local carriageway works the same way where they part: each branch takes what its own room allows.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·logi2.2.1</span><span class="ph understand">understand</span>When two streams merge into a road with less room than they offer, how is the room shared, and which stream queues?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16logi23">
+  <h2 class="sthead"><span class="stno">16logi23</span>How Long a Hall Takes to Empty</h2>
+  <p data-pid="3b56fb">Claire runs a concert hall that seats 900. If the alarm sounds, people do not move at once: it takes time for the alarm to be noticed, then time to decide, gather coats and start, and then time to walk to the doors. At the doors footing 1 takes over: they pass at most about 1.3 people a second for each metre of width, and the hall has 3.6 metres of doors.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the time the hall needs">
+\text{noticed: } 60 \text{ s},\ \ \text{deciding: } 120 \text{ s} @@ measured for halls like it
+\text{walk: } 40 \text{ m} \div 1.2 \text{ m/s} \approx 33 \text{ s} @@ the first to arrive
+\text{doors: } 900 \div (1.3 \times 3.6) \approx 192 \text{ s} @@ people over flow
+\htmlClass{new}{60 + 120 + 33 + 192 \approx 405 \text{ s}} @@ under 7 minutes
+  </pre>
+  <p data-pid="a5aae0">The doors are busy from the first arrival until the last of the 900 has passed, so the people who reach them later than the first are already counted in the queue at the doors. The hall’s plan is safe if this total is well inside the time the hall stays fit to breathe in, found from how fast smoke can fill it.</p>
+  <p data-pid="94a035">Leaving-time technique: <b>the time to clear a building is the time to notice, plus the time to decide and start, plus the walk of the first to reach the narrowest exit, plus the number of people over the flow that exit can pass; widen the narrowest exit, or open more of it, to cut the last term.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·logi2.3.1</span><span class="ph understand">understand</span>What four times add up to the time a building needs to empty, and which one does widening the narrowest exit change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16logi24">
+  <h2 class="sthead"><span class="stno">16logi24</span>How Long a Town Takes to Leave</h2>
+  <p data-pid="e17d5f">Randy plans for a coastal town that may be told to leave ahead of a hurricane. About 30,000 cars must drive inland on one highway with two outward lanes. Under these conditions a lane carries about 1,500 cars an hour, so the road is the narrowest exit of footing 3, and the cars are its people.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the town’s road">
+2 \times 1500 = 3000 \text{ cars an hour} @@ two outward lanes
+30\,000 \div 3000 = 10 \text{ h} @@ cars over flow
+\text{inward lanes turned: } 4 \times 1500 = 6000 @@ every lane outward
+\htmlClass{new}{30\,000 \div 6000 = 5 \text{ h}} @@ less the loss at crossovers
+  </pre>
+  <p data-pid="5ed231">Turning the inward lanes outward, once no one is driving in, doubles the lanes. The gain is a little less than half the time, since cars slow where they cross over into the turned lanes, and the turned lanes must be closed and cleared before they open. The time to notice and decide still comes first, and for a town it is counted in hours.</p>
+  <p data-pid="309e90">Town-leaving technique: <b>a region empties in the time to warn and decide, plus the drive to the narrowest road, plus the number of vehicles over that road’s outward lanes times each lane’s flow; turning inward lanes outward raises the lanes and cuts the last term by up to half.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·logi2.4.1</span><span class="ph understand">understand</span>How is the time for a region to leave by road found, and why does turning the inward lanes outward cut it by a little less than half?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16logi25">
+  <h2 class="sthead"><span class="stno">16logi25</span>When Commuters Choose Their Hour</h2>
+  <p data-pid="bd86d3">Sarah and 2,999 others cross a bridge that carries 2,000 cars an hour, and every one of them wants to reach work at 9:00. Each prices an hour in the queue at 10 dollars, an hour of arriving early at 5, and an hour of arriving late at 20. Each picks the leaving time that costs least, and they settle where no one can do better by leaving at another time: so every leaving time used costs the same.</p>
+  <pre class="lines" data-k="ember" data-label="this page: queue time T, by leaving time t">
+\text{early: } C = 10\,T + 5\,(\text{early by}) @@ early by = 9:00 − t − T
+C\prime = 0 \Rightarrow 10\,T\prime = 5\,(1 + T\prime),\ \ T\prime = 1 @@ every time costs the same
+\text{late: } 10\,T\prime = -20\,(1 + T\prime),\ \ T\prime = -\tfrac23 @@ 
+Q = 2000\,T,\ \ \text{rate in} = 2000\,(1 + T\prime) @@ footing 1: wait = queue over rate
+\htmlClass{new}{\text{rate in: } 4000 \text{ early},\ \ 667 \text{ late}} @@ cars an hour
+  </pre>
+  <p data-pid="b6d977">The bridge passes 3,000 cars in an hour and a half. The first and the last car meet no queue and pay the same, 5 times the first car’s earliness against 20 times the last car’s lateness, so arrivals at work run from 7:48 to 9:18. Every car pays 5 × 1.2 = 6 dollars of cost, and the one that arrives at 9:00 sharp spends 36 minutes queueing.</p>
+  <p data-pid="6f1c0b">Rush-hour technique: <b>when everyone balances queueing against arriving early or late, the queue time grows, for early arrivals, at the price of earliness over the price of queueing less the price of earliness, and shrinks, for late ones, at the price of lateness over the two together; the rush lasts the number of travellers over the capacity, split so that the first and the last pay the same.</b> The queue is not an accident of bad planning; it is what makes every leaving time cost the same.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·logi2.5.1</span><span class="ph understand">understand</span>Why does every leaving time used in the rush hour cost the same, and what fixes how fast the queue grows before the wished-for time and shrinks after it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16logi26">
+  <h2 class="sthead"><span class="stno">16logi26</span>The Toll That Ends the Queue</h2>
+  <p data-pid="0782df">Footing 5’s queue costs time and makes nothing. Charge a toll at the bridge that at each moment equals what the queue would have cost then, 10 dollars times the queue time. Then nobody gains by joining a queue, so cars come at exactly 2,000 an hour, over the same hour and a half, and the queue never forms.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the toll, by time of arrival at work">
+7{:}48 \to 9{:}00:\ \text{rises } 5 \text{ dollars an hour} @@ the price of earliness
+9{:}00:\ \ 6 \text{ dollars} @@ the queue cost it replaces
+9{:}00 \to 9{:}18:\ \text{falls } 20 \text{ dollars an hour} @@ the price of lateness
+\text{without: } 3000 \times 6 = 18\,000 = 9000 + 9000 @@ queue + early or late
+\htmlClass{new}{\text{with: } 9000 \text{ early or late}, 9000 \text{ in tolls}} @@ no queue
+  </pre>
+  <p data-pid="9a4364">Each driver still pays 6 dollars in all, toll plus earliness or lateness, so no driver is worse off. But the 9,000 dollars of time that was burnt in the queue now arrives as toll money, which the town can spend on the drivers or the bridge.</p>
+  <p data-pid="80286e">Queue-ending toll technique: <b>a toll that at each moment equals the queue’s cost then keeps the same pattern of arrivals at work and the same cost to each traveller, but removes the queue; in the balance of footing 5 half the travellers’ total cost was queueing, and the toll turns that half into money instead of lost time.</b> A toll fixed for the whole morning cannot do this: it changes who travels, not when.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·logi2.6.1</span><span class="ph understand">understand</span>How must a toll change through the morning to remove the rush-hour queue, and why is no traveller worse off?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16logi27">
+  <h2 class="sthead"><span class="stno">16logi27</span>Moves to Watch Out For</h2>
+  <p data-pid="648705">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{longest queue when arrivals are fastest}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it grows while arrivals exceed the capacity, so it peaks when they fall back to it (16logi21)
+\text{wait} = \text{upward gap}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the upward gap is the queue; the wait is the sideways gap (16logi21)
+\text{merge: each gets its priority share}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a stream offering less than its share passes all it offers, and the other takes the rest (16logi22)
+\text{add every walk to the door time}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the first to reach the door counts; the rest are in the door’s queue (16logi23)
+\text{a queue means people leave at bad times}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the queue is what makes every leaving time cost the same (16logi25)
+\text{one toll all morning ends the queue}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; only a toll that follows the queue’s cost moment by moment removes it (16logi26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·logi2.7.1</span><span class="ph understand">understand</span>Which move above reads the wait from the wrong gap between the two running counts, and which gap is the wait?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·logi2.8.1</span><span class="tagq">do</span>Make up an arrival rate that rises above a road’s capacity and falls below it again. Find when the queue is longest, when it ends, and the total delay.</div>
+  <div class="chq"><span class="chid">16·logi2.8.2</span><span class="tagq">make</span>Make up offers and a room for two streams merging, with priority shares, so that exactly one stream queues; then change one offer so both queue.</div>
+  <div class="chq"><span class="chid">16·logi2.8.3</span><span class="tagq">converse</span>If the arrival count and the departure count never part, there is no queue. Decide whether a road whose arrivals never exceed its capacity at any moment can still have a queue, and give a reason.</div>
+  <div class="chq"><span class="chid">16·logi2.8.4</span><span class="tagq">edge</span>Say what happens to the rush-hour pattern when the price of earliness comes close to the price of queueing, and why the balance breaks down if it reaches it.</div>
+  <div class="chq"><span class="chid">16·logi2.8.5</span><span class="tagq">open</span>People in a real hall do not all start at the same moment. Say what you would record during a drill to find how the spread of starting times changes the time the hall needs.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16elec.html">← 16·elec · how much spark or shock is safe?</a><a href="r16mech2.html">16·mech2 · how are goods moved by rail, pipe and crane? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="411cdd">The two running counts are <b>cumulative arrival and departure curves</b>, the picture of a <b>deterministic</b> or <b>fluid queue</b>; the total delay as an area is the continuous form of <b>Little’s law</b>. The offer and the room are the <b>sending flow</b> (demand) and the <b>receiving flow</b> (supply) of the <b>cell transmission model</b>, and the middle-of-three rule is the <b>Newell-Daganzo merge model</b>; a place where room shrinks is a <b>traffic bottleneck</b>, and a road split into two carriageways is a <b>local-express lane</b> system. The hall’s sum is the <b>required safe egress time</b>, its parts the <b>detection</b>, <b>pre-movement time</b> and <b>travel time</b>, set against the <b>available safe egress time</b>, in an <b>evacuation model</b>; the flow per metre is the <b>specific flow</b>. Turning inward lanes outward is <b>contraflow lane reversal</b>. Footing 5 is the <b>bottleneck model</b>; arriving early or late is <b>schedule delay</b>, and its prices are written α, β and γ. The toll that follows the queue is a <b>time-varying congestion toll</b>, part of <b>congestion pricing</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="335899">William Vickrey set out the bottleneck model in 1969, in a paper on congestion and investment; Richard Arnott, André de Palma and Robin Lindsey worked it out fully around 1990. Kenneth Small measured the prices of early and late arrival in 1982. Gordon Newell used cumulative curves for traffic queues from the 1960s and wrote on merges in the 1980s and 1990s; Carlos Daganzo gave the cell transmission model in 1994 and 1995. Contraflow was widely used on highways in the American south after 1999.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

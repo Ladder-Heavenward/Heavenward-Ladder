@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·nav2 · Can a Gentle Push Move Something in Space?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14nav.html">← 14·nav how far do you travel while speeding up or braking?</a><a href="r14nav3.html">next: 14·nav3 how does thin air change what a plane can do? →</a></p>
+  <div class="tags"><span class="tag nav">14·nav2 · navigation</span></div>
+  <h1>Can a Gentle Push Move Something in Space?</h1>
+  <p data-pid="8dda94">Can a gentle push move something in space? Sunlight presses on whatever it falls on, and a small craft presses on a nearby asteroid by its own pull. Each push is far too weak to feel, but nothing in space rubs it away, so it can be kept up for months or years. This page weighs sunlight’s push against the Sun’s pull, finds the one figure that lets a craft hover at any distance and the grain size below which dust is blown out of the solar system, finds by 14a’s candidates the tilt of a sail that pushes most along its path, and uses 14e3’s half a t squared to find how long a craft must tow an asteroid to move it aside.</p>
+  <p class="gesture" data-pid="22f790">Write the push and the pull on the same body, each as it falls off with distance. Where both fall as one over the distance squared, their ratio belongs to the body, not to the place. Where the push can be tilted, write its useful part as a function of the tilt and find its greatest value (14a). Where it is kept up, the shift is half the acceleration times the time squared (14e3).</p>
+</header>
+
+<section class="class step" data-step="14nav21">
+  <h2 class="sthead"><span class="stno">14nav21</span>Hovering on Sunlight</h2>
+  <p data-pid="42c939">Claire sketches a craft that hangs far above the Earth’s pole and never goes round the Sun: sunlight on a large mirror holds it up against the Sun’s pull. She needs to know how light the craft must be.</p>
+  <p data-pid="235ae4">Sunlight carries momentum as well as energy. A beam of power P gives a black surface that stops it a push of P over the speed of light, about 3 × 10⁸ m/s, by 14phys1’s force as momentum each second. A mirror sends the light back, so its push is twice that. At the Earth’s distance 1361 W falls on each square metre facing the Sun (8phys43).</p>
+  <pre class="lines" data-k="ember" data-label="this page: sunlight’s push at the Earth">
+\tfrac{1361}{3 \times 10^8} \approx 4.5 \times 10^{-6}\ \text{N/m}^2 @@ a black surface
+\htmlClass{new}{\text{mirror: } 9.1 \times 10^{-6}\ \text{N/m}^2} @@ twice: the light comes back
+  </pre>
+  <p data-pid="182039">The Sun’s pull on each kilogram, as measured, is 1.33 × 10²⁰ over the distance squared, in metres: at the Earth’s 1.5 × 10¹¹ m, about 5.9 × 10⁻³ N. The page takes this law of gravity as given, as 13mech4 took its laws. For a mirror of area A on a craft of mass m, set push equal to pull.</p>
+  <pre class="lines" data-k="ember" data-label="this page: push equals pull at the Earth’s distance">
+9.1 \times 10^{-6}\, A = 5.9 \times 10^{-3}\, m @@ push on A, pull on m
+\htmlClass{new}{\tfrac{m}{A} \approx 1.5 \times 10^{-3}\ \text{kg/m}^2} @@ about 1.5 g on each m²
+  </pre>
+  <p data-pid="3ad201">Light spreads over the skin of a ball, 4πr² (8phys43), so its push falls as one over the distance squared, and so does the pull. Nearer the Sun both grow by the same factor, and the balance holds at every distance. From here on, a craft’s <i>loading</i> is its mass over its mirror area. Hover technique: <b>a mirror craft facing the Sun hovers at any distance when its loading equals the mirror push per area over the Sun’s pull per kilogram, both taken at one distance, because both fall as one over the distance squared; lighter, it is pushed away, and heavier, it falls.</b> Ordinary paper is about 80 g on each square metre, so such a craft is a thin film carrying almost nothing else.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·nav2.1.1</span><span class="ph understand">understand</span>Why does a craft whose sunlight push balances the Sun’s pull at one distance balance at every distance, and what single figure of the craft decides it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14nav22">
+  <h2 class="sthead"><span class="stno">14nav22</span>Small Grains Are Blown Away</h2>
+  <p data-pid="6941f1">Terry photographs a comet near the Sun. Its dust tail curves away from the Sun, and the finest dust is missing from it altogether: it has been swept out of the solar system.</p>
+  <p data-pid="620004">Treat a grain as a small black ball of radius s and density ρ. Light pushes on its shadow, of area πs², and the Sun pulls on its mass, its volume four thirds πs³ times ρ; the page uses both areas as given, as 8phys43 did. From here on, a grain’s <i>push ratio</i> is light’s push on it over the Sun’s pull on it. Both fall as one over the distance squared, so the ratio belongs to the grain alone.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a rock grain, density 2000 kg/m³">
+\text{ratio} = \tfrac{(I/c)\,\pi s^2}{g_\odot \cdot \frac43 \pi s^3 \rho} @@ push over pull
+= \tfrac{3\,(I/c)}{4\, g_\odot\, \rho\, s} @@ π cancels, s² cancels
+= \tfrac{3 \times 4.5 \times 10^{-6}}{4 \times 5.9 \times 10^{-3} \times 2000\, s} @@ at the Earth’s distance
+= \tfrac{2.9 \times 10^{-7}}{s} @@ s in metres
+\htmlClass{new}{\text{ratio} = 1 \text{ at } s \approx 0.29\ \mu\text{m}} @@ a third of a thousandth of a mm
+  </pre>
+  <p data-pid="1f3f7d">Above a ratio of 1 the push wins and the grain leaves whatever its speed. A grain shed by a comet already moves fast along its path, and it leaves once the ratio passes a half, at about 0.57 μm here; why a half needs the speed of a circle, 21nav21. Grains much smaller than light’s waves let it pass, so the ratio falls again for them. A grain too big to leave still meets the light slightly from ahead as it moves, which slowly takes away its speed, and it spirals in toward the Sun; rung 21’s angles carry that drag.</p>
+  <p data-pid="b00e3c">Blow-out technique: <b>light’s push on a grain over the Sun’s pull is the same at every distance and grows as one over the grain’s size, because the push goes with its shadow and the pull with its volume; grains below the size where the ratio reaches one are blown out of the solar system, and grains shed from a moving body leave from where it reaches a half.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·nav2.2.1</span><span class="ph understand">understand</span>Why does the ratio of light’s push to the Sun’s pull on a grain not depend on its distance from the Sun, and why are the smallest grains blown away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14nav23">
+  <h2 class="sthead"><span class="stno">14nav23</span>Tilting a Sail to Climb Away From the Sun</h2>
+  <p data-pid="1a7a4c">Jean’s sail craft goes round the Sun with the Earth. Facing the Sun full on, the sail pushes straight outward, which does little to its speed along its path. To spiral outward it must gain speed along the path, so she tilts the sail; tilted, it catches less light and pushes along a slanted line. How far should it tilt?</p>
+  <p data-pid="aefa25">From here on, the sail’s <i>facing line</i> is the line straight out of its surface, split into a share c toward the Sun and a share s along the path, with c² + s² = 1; rung 18 proves this, and the page uses it as given. Tilted, the sail’s shadow, and so the light it catches, shrinks by the share c. A mirror turns back only the part of the light’s motion along the facing line, again the share c, and pushes along that line. So the push is the full-on push F times c², along the facing line, and its part along the path is that times s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: push along the path, s the along share">
+f(s) = F\,c^2\,s = F\,(1 - s^2)\,s @@ c² = 1 − s²
+f'(s) = F\,(1 - 3s^2) @@ polynomial-slope (13d)
+f'(s) = 0 \text{ at } s = \tfrac{1}{\sqrt3} \approx 0.58 @@ inside [0, 1]
+\htmlClass{new}{f = F \cdot \tfrac23 \cdot \tfrac{1}{\sqrt3} \approx 0.38\,F} @@ the most along the path
+  </pre>
+  <p data-pid="36d3e3">f is 0 at both ends, full on (s = 0, all outward) and edge on (s = 1, no light), so by 14a4’s candidates the critical point gives the greatest value. An along share of 0.71 gives 0.35 F, close to the best: the top is broad, so small steering errors cost little.</p>
+  <p data-pid="560513">Sail-steering technique: <b>a mirror sail pushes along its facing line with the full-on push times the square of its share toward the Sun; the part along the path, (1 − s²) s of the full push for an along share s, is greatest at s equal to one over the square root of three, a little over a third of the full push.</b> Rung 21 names that tilt as an angle, about 35°. To spiral inward, tilt the other way, against the motion.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·nav2.3.1</span><span class="ph understand">understand</span>Why does tilting a sail both shrink and turn its push, and how is the tilt that gives the most push along the path found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14nav24">
+  <h2 class="sthead"><span class="stno">14nav24</span>Towing an Asteroid by Its Own Pull</h2>
+  <p data-pid="589344">Astronomers find an asteroid that could hit the Earth decades from now. Randy’s team proposes parking a 20 000 kg craft 200 m from its centre, hovering on gentle engines aimed to miss the rock. The craft’s gravity pulls the asteroid toward it, the engines keep the craft from falling in, and the pair creep along together.</p>
+  <p data-pid="18b870">From here on, the <i>tow</i> is the pull on each kilogram of the asteroid: G times the craft’s mass m over the distance squared, with G = 6.67 × 10⁻¹¹ in metres, kilograms and seconds (the law of gravity, as measured). The asteroid’s own mass does not enter: each of its kilograms is pulled the same.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the tow, 20 000 kg at 200 m">
+a = \tfrac{6.67 \times 10^{-11} \times 20\,000}{200^2} @@ G m over d²
+\htmlClass{new}{a \approx 3.3 \times 10^{-11}\ \text{m/s}^2} @@ tiny, but steady
+  </pre>
+  <p data-pid="9dec4f">Measured from where the asteroid would have been, it starts from rest, so 14e3’s one motion gives a shift of half a t squared while towing; afterward it keeps the speed a t it gained. A year is about 3.15 × 10⁷ s. Tow for 10 years, then let it coast.</p>
+  <pre class="lines" data-k="ember" data-label="this page: tow 10 years, then coast">
+\tfrac12 \times 3.3 \times 10^{-11} \times (3.15 \times 10^8)^2 @@ 10 years of tow
+\approx 1.7 \times 10^6\ \text{m} @@ shifted while towing
+a t \approx 1.0 \times 10^{-2}\ \text{m/s} @@ a centimetre a second
+\approx 3.3 \times 10^5\ \text{m each year} @@ shifted while coasting
+\htmlClass{new}{1.7 \times 10^6 + 15 \times 3.3 \times 10^5 \approx 6.6 \times 10^6} @@ past the Earth’s radius
+  </pre>
+  <p data-pid="24a510">Gravity-tow technique: <b>a craft of mass m hovering at distance d pulls every kilogram of an asteroid with G m over d squared, whatever the asteroid’s mass; kept up for a time t the shift is half that times t squared, and the speed gained keeps adding afterward, so the lead time counts for far more than the craft’s size.</b> Ten years of tow and fifteen of coast move it more than the Earth’s 6.4 × 10⁶ m radius. The asteroid’s path round the Sun stretches such a shift, often by a few times, which a later rung’s orbits carry; the straight sum is the safe side. A big asteroid keeps the craft further from its centre, and so gets a weaker tow.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·nav2.4.1</span><span class="ph understand">understand</span>Why does the asteroid’s own mass not enter the pull a hovering craft gives it, and why does starting early matter more than a bigger craft?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14nav25">
+  <h2 class="sthead"><span class="stno">14nav25</span>Moves to Watch Out For</h2>
+  <p data-pid="924469">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{nearer the Sun, the hover fails}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; push and pull both grow as one over the distance squared, so the balance holds everywhere (14nav21)
+\text{mirror push} = P/c\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the light comes back, so a mirror takes twice the push of a black surface (14nav21)
+\text{bigger grains are blown out}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the ratio grows as one over the size: the smallest grains leave (14nav22)
+\text{push} = F\,c\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the share toward the Sun counts twice, once for the light caught and once for the push turned back (14nav23)
+\text{edge on gives most along the path}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; edge on, the sail catches nothing; the most comes at an along share of one over root three (14nav23)
+\text{heavier asteroid, smaller tow}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every kilogram is pulled with G m over d squared, whatever the asteroid weighs (14nav24)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·nav2.5.1</span><span class="ph understand">understand</span>Which move above makes a bigger grain easier to blow away, and what do the shadow and the volume say instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·nav2.6.1</span><span class="tagq">do</span>Choose a grain’s density and find the size at which light’s push on it equals the Sun’s pull, and the size at which a grain shed from a moving body leaves.</div>
+  <div class="chq"><span class="chid">14·nav2.6.2</span><span class="tagq">make</span>Make up a tow plan, with a craft’s mass, its distance and the years of towing and coasting, that moves an asteroid by twice the Earth’s radius within a lead time you choose.</div>
+  <div class="chq"><span class="chid">14·nav2.6.3</span><span class="tagq">converse</span>A hovering craft’s loading equals push over pull. Given a craft’s loading and the fact that it hovers, decide whether you can recover the Sun’s power, and say what else you need to know.</div>
+  <div class="chq"><span class="chid">14·nav2.6.4</span><span class="tagq">edge</span>Say what happens to the push along the path, and to the best tilt, if the sail absorbs all the light that falls on it instead of turning it back.</div>
+  <div class="chq"><span class="chid">14·nav2.6.5</span><span class="tagq">open</span>Some dust round other stars sits where light’s push should have cleared it. Say what you would measure to decide whether it is being made fresh or held there some other way.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14nav.html">← 14·nav · how far do you travel while speeding up or braking?</a><a href="r14nav3.html">14·nav3 · how does thin air change what a plane can do? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ad7b46">Sunlight’s push is <b>radiation pressure</b>. A craft that hovers on it is a <b>statite</b>, and its loading at balance, about 1.53 g on each square metre, the <b>critical sail loading</b>; a sail’s push over the Sun’s pull is its <b>lightness number</b>. For grains the push ratio is called <b>β</b> (beta); grains that leave are <b>β-meteoroids</b>, the size where they leave the <b>blow-out size</b>, and the slow spiral inward is <b>Poynting-Robertson drag</b>. A craft pushed by sunlight on a mirror is a <b>solar sail</b>; the facing line is the sail’s <b>normal</b>, its tilt from the sunlight the <b>cone angle</b>, best at about 35.26° for an ideal sail, and the push’s dependence on the tilt the <b>cosine-squared law</b>. The craft that tows by its own pull is a <b>gravity tractor</b>, and moving an asteroid aside is <b>asteroid deflection</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f3c854">Johannes Kepler suggested in 1619 that sunlight pushes comet tails away from the Sun. James Clerk Maxwell predicted light’s push in 1873; Pyotr Lebedev measured it in 1900, and Ernest Nichols and Gordon Hull in 1901. John Henry Poynting described the drag in 1903, and Howard Percy Robertson set it right in 1937. Robert L. Forward proposed the statite and patented it in 1993. Edward Lu and Stanley Love proposed the gravity tractor in 2005. Japan’s IKAROS, launched in 2010, was the first sail to fly between the planets.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

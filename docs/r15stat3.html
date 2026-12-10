@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15·stat3 · How Many Tries Until It Works?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r15stat2.html">← 15·stat2 is the lab machine still right?</a><a href="r15stat4.html">next: 15·stat4 when does the average mislead? →</a></p>
+  <div class="tags"><span class="tag stat">15·stat3 · statistics</span></div>
+  <h1>How Many Tries Until It Works?</h1>
+  <p data-pid="d7b22d">How many tries until it works? A couple hoping for a baby gets one chance a month; a new medicine gets one chance at each stage of testing; a doctor raising a dose gets one small group of patients at a time. Each try works with some chance, and a failure means another try. This page chains those chances: the share who have succeeded after n tries, the average wait, which comes from 15i’s geometric sums, why those still waiting are the ones with the poorer chances, and what rules on a record, a group of three, or two stages of a trial decide. It ends with the cost of one success when most tries fail, counted with 15econ’s interest.</p>
+  <p class="gesture" data-pid="79631a">Write the chance of failing one try, and multiply failures for a run of them; one less that is the chance of having succeeded. Average the wait with a first-step equation, as 6stat2 did. When the tries differ from person to person or stage to stage, follow each kind separately and add, and divide each cost by the chance that the try it pays for ends in a success.</p>
+</header>
+
+<section class="class step" data-step="15stat31">
+  <h2 class="sthead"><span class="stno">15stat31</span>Each Try a Fresh Chance</h2>
+  <p data-pid="0f3357">Evita and Mike are trying for a baby. For a young, healthy couple the chance of conceiving in any one cycle is about 0.2, and each cycle is a fresh try: a miss this month leaves next month’s chance as it was.</p>
+  <pre class="lines" data-k="ember" data-label="this page: chance 0.2 a cycle">
+0.8^{n} @@ still waiting after n cycles
+1 - 0.8^{6} \approx 0.74 @@ conceived within six
+\htmlClass{new}{1 - 0.8^{12} \approx 0.93} @@ conceived within twelve
+  </pre>
+  <p data-pid="0aaca0">From here on, the <i>wait</i> is the number of the try that first works. It is k with chance 0.2 times 0.8 to the power k − 1: the first k − 1 tries fail, then one works. These chances add to 1 by 15i3, with c = 0.2 and r = 0.8. The average wait comes from a first-step equation (6stat2): one try, then, if it failed, the same average wait again.</p>
+  <pre class="lines" data-k="ember" data-label="any chance p a try">
+\textstyle\sum_{k=1}^{\infty} p(1 - p)^{k-1} = \tfrac{p}{1 - (1 - p)} = 1 @@ endless-ratio-sum (15i3)
+E = 1 + (1 - p)\,E @@ first step (6stat2)
+\htmlClass{new}{E = 1/p} @@ p = 0.2: five cycles on average
+  </pre>
+  <p data-pid="ca628a">Fresh-try technique: <b>when every try works with the same chance p, whatever happened before, the chance of still waiting after n tries is (1 − p)ⁿ, the chance of success within n tries is 1 − (1 − p)ⁿ, and the average number of tries is 1/p.</b> The wait has no memory: after six misses, the average number of tries still to come is 1/p again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat3.1.1</span><span class="ph understand">understand</span>When every try works with the same chance, what is the chance of having succeeded within a given number of tries, and what is the average number of tries?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat32">
+  <h2 class="sthead"><span class="stno">15stat32</span>Those Still Waiting Have the Poorer Chances</h2>
+  <p data-pid="fd4668">Real couples differ. Suppose half have a chance of 0.3 a cycle and half 0.1: the average is still 0.2. The quick ones conceive early and leave the group still trying, so that group is more and more made of the slow ones.</p>
+  <pre class="lines" data-k="ember" data-label="this page: half at 0.3, half at 0.1">
+\tfrac12\,0.7^{12} + \tfrac12\,0.9^{12} \approx 0.148 @@ still waiting after twelve
+1 - 0.148 \approx 0.85 @@ not 0.93
+\text{average chance of those waiting: } 0.2 \to 0.136 \to 0.109 @@ at the start, after six, after twelve
+\htmlClass{new}{\tfrac12 \cdot \tfrac{1}{0.3} + \tfrac12 \cdot \tfrac{1}{0.1} \approx 6.7} @@ average tries, not 5
+  </pre>
+  <p data-pid="604e10">From here on, a <i>mixed group</i> is a group whose members have different chances a try. Follow each kind with footing 1’s technique, then add the kinds in their shares. The average chance of those still waiting is each kind’s chance weighted by how many of that kind are still waiting.</p>
+  <p data-pid="00a946">The same sorting reads other records. If one pregnancy in seven ends early and every pregnancy were a fresh try, three early losses in a row would happen to about one couple in 340. Far more couples than that have three in a row, because for some couples the chance is much higher: a mixed group again, and a reason for a doctor to look for a cause after repeated losses.</p>
+<div class="eqline c6" data-tex="\left(\tfrac17\right)^{3} \approx \tfrac{1}{340}"></div>
+  <p data-pid="d0eb67">Mixed-group technique: <b>in a group whose members have different chances a try, those who succeed early leave first, so the average chance of those still waiting falls with every try; the share succeeding within n tries is less than the fresh-try formula with the average chance gives, and the average wait is the average of each kind’s 1/p, which is more than one over the average p.</b> A falling success rate over time does not by itself show that anyone’s chance fell.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat3.2.1</span><span class="ph understand">understand</span>Why does the average chance of those still trying fall with every try in a mixed group, and how does that change the share succeeding and the average wait?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat33">
+  <h2 class="sthead"><span class="stno">15stat33</span>Which Days Are a Try</h2>
+  <p data-pid="7eea82">Within each cycle, only about six days can lead to a pregnancy: the day the egg is released and the five before. Sarah keeps a record of her cycle lengths, 27, 29, 26, 31, 28 and 30 days, and her waking temperature each morning, to find those days. Three rules read the record.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s record">
+\text{fixed window: days 8 to 19} @@ every cycle 26 to 32 days long
+\text{counted window: } 26 - 18 = 8 \text{ to } 31 - 11 = 20 @@ shortest less 18, longest less 11
+\htmlClass{new}{\text{warm rule: three readings above the top of the six before}} @@ the window has closed
+  </pre>
+  <p data-pid="0428d0">After the egg is released, waking temperature rises by a few tenths of a degree. Sarah’s readings on days 9 to 14 are 36.4, 36.5, 36.3, 36.4, 36.5 and 36.4, and on days 15 to 17 are 36.7, 36.8 and 36.7: three in a row above 36.5, so by day 17 the window has passed. From here on, the <i>warm rule</i> is that test.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>cycle length</th><th>egg released</th><th>days that count</th><th>inside days 8 to 19?</th></tr>
+    <tr><th>28</th><td>14</td><td>9 to 14</td><td>yes</td></tr>
+    <tr><th>26</th><td>12</td><td>7 to 12</td><td>misses day 7</td></tr>
+    <tr><th>32</th><td>18</td><td>13 to 18</td><td>yes</td></tr>
+    <tr><th>27</th><td>13</td><td>8 to 13</td><td>yes</td></tr>
+  </table></div>
+  <p data-pid="736b6c">Window technique: <b>a rule for the days that count is read off a record, as a fixed window for cycles in a stated range, as the shortest cycle less 18 to the longest less 11, or as closed once three readings in a row pass the highest of the six before; then each rule is tested against cycles where the true days are known, and its misses counted.</b> Comparing how often each rule’s misses lead to a surprise, per hundred years of use, waits for rung 30.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat3.3.1</span><span class="ph understand">understand</span>How are the days that count read from a record of cycles and temperatures, and how is such a rule tested?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat34">
+  <h2 class="sthead"><span class="stno">15stat34</span>Three Patients at a Time</h2>
+  <p data-pid="4abcb1">A new cancer drug is first given to people at a low dose, raised step by step. Too high a dose causes a serious side effect, the kind that sets the limit. The question at each step is whether to go up.</p>
+  <p data-pid="afd1c3">From here on, the <i>rule of threes</i> is: give the dose to three patients. If none has the side effect, go up. If one does, give it to three more, and go up only if none of those has it. If two or more have it, stop: the dose below is the highest to use.</p>
+  <pre class="lines" data-k="ember" data-label="chance of going up, true side-effect rate q">
+(1 - q)^3 + 3q(1 - q)^2 \cdot (1 - q)^3 @@ none of three, or one then none (4k12)
+q = 0.1:\ 0.729 + 0.243 \cdot 0.729 \approx 0.91 @@ 
+q = 0.3:\ \approx 0.49 @@ 
+\htmlClass{new}{q = 0.5:\ \approx 0.17} @@ 
+  </pre>
+  <p data-pid="b5e988">Threes technique: <b>under the rule of threes, a dose whose true side-effect rate is q is passed with chance (1 − q)³ + 3q(1 − q)⁵; the chance falls as q grows, but a dose with a rate near one in three is still passed about half the time.</b> The rule is easy to run, and it stops near no fixed rate: what it finds depends on luck in groups of three.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat3.4.1</span><span class="ph understand">understand</span>What does the rule of threes do at each dose, and what is the chance it goes up at a given true side-effect rate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat35">
+  <h2 class="sthead"><span class="stno">15stat35</span>Aiming at a Target Rate</h2>
+  <p data-pid="5f30d5">A second design names its target, a side-effect rate of one in four, and uses every patient so far to guess the curve of rate against dose. Before the trial, the team writes down three guesses for the rates at doses 1 to 4.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>guess</th><th>dose 1</th><th>dose 2</th><th>dose 3</th><th>dose 4</th></tr>
+    <tr><th>low</th><td>0.05</td><td>0.10</td><td>0.15</td><td>0.25</td></tr>
+    <tr><th>middle</th><td>0.10</td><td>0.20</td><td>0.30</td><td>0.45</td></tr>
+    <tr><th>high</th><td>0.20</td><td>0.35</td><td>0.50</td><td>0.65</td></tr>
+  </table></div>
+  <p data-pid="8706f2">So far, three patients had dose 2 and one had the side effect; two had dose 3 and one had it. The likelihood of each guess (14stat2) is the chance it gives to what happened; the counts of ways cancel, since they are the same for every guess.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the likelihoods">
+\text{low: } 0.1 \cdot 0.9^2 \cdot 0.15 \cdot 0.85 \approx 0.010 @@ 
+\text{middle: } 0.2 \cdot 0.8^2 \cdot 0.3 \cdot 0.7 \approx 0.027 @@ 
+\text{high: } 0.35 \cdot 0.65^2 \cdot 0.5 \cdot 0.5 \approx 0.037 @@ the likeliest
+\htmlClass{new}{\text{next patient: dose 1}} @@ nearest one in four under high
+  </pre>
+  <p data-pid="7b14d6">Target technique: <b>name a target rate, keep several guesses of the rate at each dose, after each patient take the guess that makes the results so far likeliest, and give the next patient the dose whose guessed rate is nearest the target.</b> Two of five patients had the side effect, so the design steps down. Real designs use a whole family of curves with one knob, and the likeliest knob is found by 14stat3’s slope.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat3.5.1</span><span class="ph understand">understand</span>How does a design that aims at a target side-effect rate use the results so far to choose the next dose?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat36">
+  <h2 class="sthead"><span class="stno">15stat36</span>Two Stages, Stopping Early</h2>
+  <p data-pid="8efae8">Once a dose is chosen, a trial asks whether the drug works often enough to test further. A response rate of 0.1 would be no use; 0.3 would be worth a large trial. Patients should not be spent on a drug that is no use.</p>
+  <p data-pid="5f81bb">From here on, a <i>two-stage plan</i> treats a first group, stops if too few respond, and otherwise treats more. Here: treat 10; stop if 1 or fewer respond; otherwise treat 19 more, and call the drug promising if 6 or more of the 29 respond.</p>
+  <pre class="lines" data-k="ember" data-label="chance of stopping after the first ten">
+0.9^{10} + 10 \cdot 0.1 \cdot 0.9^{9} \approx 0.74 @@ rate 0.1: no use
+0.7^{10} + 10 \cdot 0.3 \cdot 0.7^{9} \approx 0.15 @@ rate 0.3: worth it
+\htmlClass{new}{10 + (1 - 0.74) \cdot 19 \approx 15} @@ average patients at rate 0.1
+  </pre>
+  <p data-pid="48d263">Two-stage technique: <b>treat a first group and stop if the responses are at most a set number; the chance of stopping is a sum of 4k12’s counts times chances, and the average number treated is the first group plus the chance of going on times the second group.</b> A drug of no use is usually stopped after the first group, and a good drug is rarely stopped, so the plan spends few patients where it should.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat3.6.1</span><span class="ph understand">understand</span>How does a two-stage plan decide whether to go on, and how are its chance of stopping and its average number of patients found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat37">
+  <h2 class="sthead"><span class="stno">15stat37</span>The Cost of One Success at the End of a Chain</h2>
+  <p data-pid="c6e2c2">A drug company runs many drugs through three stages of trials in people and a final review. Each stage costs money for each drug that enters it, and most drugs fail at some stage. One approved drug carries the cost of all those that failed.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>stage</th><th>cost per drug entering (millions)</th><th>chance of passing</th><th>years before approval</th></tr>
+    <tr><th>first</th><td>25</td><td>0.6</td><td>7</td></tr>
+    <tr><th>second</th><td>60</td><td>0.35</td><td>5</td></tr>
+    <tr><th>third</th><td>250</td><td>0.6</td><td>3</td></tr>
+    <tr><th>review</th><td>5</td><td>0.9</td><td>1</td></tr>
+  </table></div>
+  <p data-pid="6551ef">Of the drugs that enter a stage, the share approved in the end is the product of that stage’s chance and every later one. So each approval needs one over that share of drugs to enter the stage, as footing 1 needed 1/p tries for a success. From here on, the <i>cost per approval</i> adds each stage’s cost divided by that share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the chain">
+\tfrac{25}{0.1134} + \tfrac{60}{0.189} + \tfrac{250}{0.54} + \tfrac{5}{0.9} @@ shares approved from each stage
+\approx 220 + 317 + 463 + 6 \approx 1{,}006 @@ paid out
+220 \cdot 1.1^{7} + 317 \cdot 1.1^{5} + 463 \cdot 1.1^{3} + 6 \cdot 1.1 @@ grown at 10% a year (15econ1)
+\htmlClass{new}{\approx 430 + 511 + 616 + 6 \approx 1{,}563} @@ counted at approval
+  </pre>
+  <p data-pid="bfc012">Chain-cost technique: <b>divide each stage’s cost by the chance that a drug entering it is approved in the end, grow each by the interest money would have earned until approval, and add; early stages are cheap but are paid for many times over, and early spending carries the most interest.</b> Published estimates for drugs approved around 2010 came to about 2.6 billion dollars per approval, almost half of it the interest. A drug for a rare illness needs smaller trials, so its stages cost less.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat3.7.1</span><span class="ph understand">understand</span>How is the cost of one success found when each stage of a chain may fail, and why does early spending weigh more than its price?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat38">
+  <h2 class="sthead"><span class="stno">15stat38</span>Moves to Watch Out For</h2>
+  <p data-pid="2c093f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+1 - (1 - \bar{p})^{n} \text{ for a mixed group}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the quick ones leave first; follow each kind and add the shares (15stat32)
+\text{six misses, so the next try is likelier}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a fresh try has no memory; the average still to come is 1/p (15stat31)
+\text{success rate falls, so each chance fell}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; in a mixed group the waiting are the slow ones; no one’s chance need change (15stat32)
+\text{the rule of threes stops at a one-in-three rate}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a dose near one in three is still passed about half the time (15stat34)
+\text{cost per approval} = \text{sum of the stage costs}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each stage’s cost is divided by the chance its drugs are approved in the end (15stat37)
+\text{add the stage costs as paid}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; money spent years before approval carries its interest until then (15stat37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat3.8.1</span><span class="ph understand">understand</span>Which move above applies the fresh-try formula with the average chance to a group whose members differ, and what does following each kind separately show instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">15·stat3.9.1</span><span class="tagq">do</span>For a group in three equal parts with different chances a try, work out the share still waiting and the average chance of those waiting after several tries.</div>
+  <div class="chq"><span class="chid">15·stat3.9.2</span><span class="tagq">make</span>Make a mixed group whose average chance a try is the same as a single group’s, but whose share succeeding within some number of tries is much lower.</div>
+  <div class="chq"><span class="chid">15·stat3.9.3</span><span class="tagq">converse</span>In a mixed group the success rate of those waiting falls over time. Decide whether a falling success rate shows the group is mixed, and give a reason or a group of equal members whose rate also falls.</div>
+  <div class="chq"><span class="chid">15·stat3.9.4</span><span class="tagq">edge</span>Say what the rule of threes does when the true side-effect rate is zero and when it is one, and what the two-stage plan does when every patient responds.</div>
+  <div class="chq"><span class="chid">15·stat3.9.5</span><span class="tagq">open</span>The cost per approval charges the failures to the successes. Say what records you would need, and what you would test, to decide whether cheaper early stages with lower pass chances would lower the cost per approval.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r15stat2.html">← 15·stat2 · is the lab machine still right?</a><a href="r15stat4.html">15·stat4 · when does the average mislead? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="cb5a70">The chance of conceiving in one cycle is <b>fecundability</b>, and the wait is a <b>geometric distribution</b>, whose lack of memory is the <b>memoryless property</b>; the mixed group shows <b>heterogeneity</b> and <b>selection</b> (a frailty effect), and three or more early losses is <b>recurrent miscarriage</b>. The rules for the days that count are <b>fertility awareness</b> methods: the fixed window is the <b>Standard Days Method</b> (CycleBeads), the counted window the <b>calendar rhythm method</b>, and the warm rule the <b>basal body temperature</b> “three over six” rule of the <b>symptothermal method</b>; misses per hundred years of use are the <b>Pearl index</b>. The rule of threes is the <b>3 + 3 design</b> of a <b>phase I</b> trial, and the highest dose it allows the <b>maximum tolerated dose</b>; the target design is the <b>continual reassessment method</b> (CRM), and the side effect a <b>dose-limiting toxicity</b>. The two-stage plan is <b>Simon’s two-stage design</b> for a <b>phase II</b> trial, its chance of stopping the <b>probability of early termination</b>. The cost per approval is the <b>capitalised cost of drug development</b>, the interest the <b>cost of capital</b>, and a drug for a rare illness an <b>orphan drug</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ffd0fa">Corrado Gini named fecundability in 1924. Kyusaku Ogino and Hermann Knaus found the timing of the egg’s release in the cycle in the late 1920s, the basis of the counted window; the Standard Days Method came from Georgetown University’s Institute for Reproductive Health in 2002. Raymond Pearl proposed his index in 1933. The 3 + 3 design grew out of early cancer drug trials of the 1970s and 1980s. John O’Quigley, Margaret Pepe and Lloyd Fisher proposed the continual reassessment method in 1990, and Richard Simon the two-stage design in 1989. Joseph DiMasi, Henry Grabowski and Ronald Hansen published the estimate of about 2.6 billion dollars per approved drug in 2016.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

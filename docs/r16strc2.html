@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·strc2 · How Far Will a Beam Sag?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16phys2.html">← 16·phys2 how big a ball can gravity hold together?</a><a href="r16strc3.html">next: 16·strc3 how does steel help concrete carry load? →</a></p>
+  <div class="tags"><span class="tag strc">16·strc2 · structural engineering</span></div>
+  <h1>How Far Will a Beam Sag?</h1>
+  <p data-pid="3b17d2">How far will a beam sag? 16·strc found where a beam bends hardest and how hard its faces are stretched there. A beam can be strong enough and still sag too far: 12strc11 asked that a floor sag no more than its span over 360, and gave no way to find the sag. This page finds it. A bent piece stretches each fibre by its distance from the middle over the bend’s radius. Add up the turning effects of those stretches across the section, and the section’s stiffness comes out as one area, its bending sum. Then 16c runs the bending backwards twice, and the sag comes out. Bridge girders, ships’ hulls, tall towers, wavy garden walls and ribbed rocket skins are all the same beam, and the page sizes each one.</p>
+  <p class="gesture" data-pid="97698a">A fibre at distance y from the middle line of a piece bent to radius R stretches by y/R. Its stress is E times that, and the turning effects add to M = EI/R, with I the sum of y² over the section. For a shallow sag the bend is the slope of the slope, so the sag is the bending moment over EI, run backwards twice, with the supports fixing the two constants.</p>
+</header>
+
+<section class="class step" data-step="16strc21">
+  <h2 class="sthead"><span class="stno">16strc21</span>Bending a Strip Round a Form</h2>
+  <p data-pid="504e11">Jean makes chair backs from strips of ash, bent round a curved form. When a strip of thickness t is bent, its outer face gets longer, its inner face shorter, and its middle stays as it was. Round any part of the form, a curve’s length grows in proportion to its radius (rung 21 proves it), so the middle runs at radius R and the outer face at R + t/2.</p>
+  <p data-pid="cb6c8e">From here on, the <i>stretch</i> of a fibre is its change in length over its length, as in 9strc1. A fibre at distance y outside the middle of a piece bent to radius R stretches by y/R, and one at y inside is squeezed by the same.</p>
+<div class="eqline c6" data-tex="\text{stretch} = \tfrac{y}{R},\qquad \text{outer face: } \tfrac{t}{2R}"></div>
+  <p data-pid="747cba">Say Jean’s dry ash splits once its outer face is stretched by one hundredth. A strip 20 mm thick then needs a form of radius at least a metre. Glue up five thin layers in place of one, and each layer bends on its own before the glue sets. A steel strap clamped along the outer face stops it stretching at all, so the whole strip is squeezed; steamed wood takes a large squeeze.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s strips, outer stretch at most 0.01">
+\text{one strip, } t = 20:\ R \ge \tfrac{10}{0.01} = 1000 \text{ mm} @@ R ≥ (t/2) over the stretch
+\text{five layers, } t = 4:\ R \ge \tfrac{2}{0.01} = 200 \text{ mm} @@ five times tighter
+\htmlClass{new}{\text{strap: inner squeeze} = \tfrac{t}{R}} @@ the middle line moves to the strap
+  </pre>
+  <p data-pid="0c9e71">Bend technique: <b>a piece bent to radius R stretches each fibre by its distance from the middle line over R, so its tightest radius is half its thickness over the stretch its outer face can bear; thinner layers bend tighter in proportion, and a strap that holds the outer face turns all the bending into squeeze.</b> Saw cuts across the inside face, leaving a thin outer skin, work the same way: only the skin must bend.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·strc2.1.1</span><span class="ph understand">understand</span>What stretch does a bend of a given radius put into a fibre, and how do thin layers and a strap let a piece bend tighter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16strc22">
+  <h2 class="sthead"><span class="stno">16strc22</span>The Bending Sum of a Section</h2>
+  <p data-pid="161b51">A steel I-beam and a square bar of the same steel, the same weight, bend very differently. Bend either to radius R. A fibre at y is stretched y/R, so it carries stress Ey/R (9strc1), and its turning effect about the middle line is that stress times its area times y. From here on, a section’s <i>bending sum</i>, I, is the sum over its area of y², with y measured from the line through the section’s balance point (15phys). There the stretches and squeezes balance, since the area times y adds to zero.</p>
+  <pre class="lines" data-k="ember" data-label="any section, any material of stiffness E">
+M = \textstyle\int \tfrac{Ey}{R}\, y\, dA = \tfrac{E}{R} \int y^2\, dA @@ strip sums (15h)
+\htmlClass{new}{M = \tfrac{EI}{R},\quad \sigma = \tfrac{My}{I}} @@ stress at y
+\text{rectangle: } I = \tfrac{bh^3}{12} @@ 16strc4’s integral
+y = \tfrac h2:\ \sigma = \tfrac{6M}{bh^2} @@ deep-beam again (16strc4)
+  </pre>
+  <p data-pid="aa2baa">A piece of area A whose own balance point sits d from the section’s middle line has fibres at y = u + d, with u measured from its own balance point. Then ∫(u + d)² dA = ∫u² dA + 2d∫u dA + d²A, and the middle term is zero. So each piece counts its own bending sum plus Ad².</p>
+  <pre class="lines" data-k="ember" data-label="this page: an I-beam 400 deep, flanges 200 × 20, web 10 × 360">
+\text{web: } \tfrac{10 \cdot 360^3}{12} \approx 3.9 \times 10^{7} @@ mm⁴
+\text{flange: } \tfrac{200 \cdot 20^3}{12} + 4000 \cdot 190^2 @@ own, plus Ad²
+\approx 1.3 \times 10^{5} + 1.44 \times 10^{8} @@ Ad² is nearly all of it
+I \approx 3.9 \times 10^7 + 2 \cdot 1.45 \times 10^8 \approx 3.3 \times 10^{8} @@ the beam
+\htmlClass{new}{\text{square bar, } 11\,600 \text{ mm}^2:\ 1.1 \times 10^{7}} @@ about 29 times less
+  </pre>
+  <p data-pid="f09247">Section technique: <b>a section bends with M = EI/R, where I sums each piece’s own bending sum and its area times the square of its distance from the balance line; metal far from that line counts by the square of its distance, and a piece of a stiffer material counts as if widened by the ratio of the stiffnesses.</b> A timber beam with a steel plate screwed under it is worked as all timber, with the plate made about seventeen times wider, the ratio of steel’s stiffness to the wood’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·strc2.2.1</span><span class="ph understand">understand</span>What is a section’s bending sum, how is it built from pieces, and why does metal far from the middle line count for so much?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16strc23">
+  <h2 class="sthead"><span class="stno">16strc23</span>Sliding Along the Glue Line</h2>
+  <p data-pid="b61fdf">Terry stacks two boards, each 100 wide and 50 deep, to make a beam 100 deep. Loose, each board bends about its own middle and they slide over each other at the joint: together they have a quarter of the bending sum of one solid 100 by 100. Glued, they act as one. How hard must the glue hold?</p>
+  <p data-pid="5e3872">Take a short slice of the beam, Δx long. The bending moment changes across it by VΔx (16strc2). On each end face of the top board the stresses My/I add to M Q/I, where Q is the board’s area times the distance of its balance point from the middle line. The difference, VΔx Q/I, must be carried by the glue under the slice. From here on, the <i>sliding force per length</i> along a line in a beam is q = VQ/I, with Q for the part beyond the line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s beam, V = 5 kN at the support">
+q = \tfrac{VQ}{I},\qquad \tau = \tfrac{VQ}{Ib} @@ divide by the width for stress
+Q = 100 \cdot 50 \cdot 25 = 125\,000 \text{ mm}^3 @@ the top board
+I = \tfrac{100 \cdot 100^3}{12} \approx 8.33 \times 10^6 \text{ mm}^4 @@ one solid section
+\htmlClass{new}{q = 75 \text{ N/mm},\ \ \tau = 0.75 \text{ MPa}} @@ the glue line
+  </pre>
+  <p data-pid="a705fe">Nailed, with each nail good for 750 N, the boards would need a nail every 10 mm: glue it is. In an I-beam, the same q, with Q for one flange, sizes the welds between flange and web. In a channel, shaped like a C, the sliding forces run along the top and bottom flanges in opposite directions and twist it, so a load bends a channel without twisting only when it passes through a point beyond the web, on the side away from the flanges.</p>
+  <p data-pid="079b7d">Sliding technique: <b>the sliding force per length along any line in a beam is the shear times Q over I, with Q the area beyond the line times the distance of its balance point from the middle line; divided by the width there it is the shear stress, greatest at the middle line, and it sizes glue, nails and welds.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·strc2.3.1</span><span class="ph understand">understand</span>What force per length must hold two parts of a beam together along a line, and why does a load on a channel twist it unless it passes through a certain point?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16strc24">
+  <h2 class="sthead"><span class="stno">16strc24</span>The Sag, by Running the Bend Backwards Twice</h2>
+  <p data-pid="f1edba">Will the Salinas joist of 16strc3 sag too far? Let s(x) be its sag, measured down. For a shallow sag, the bend 1/R is the slope of the slope, 14g’s bend, and a sag bending up has s″ negative; the exact link to a radius waits for rung 21’s arcs. With M = EI/R, the bending moment fixes s″.</p>
+  <pre class="lines" data-k="ember" data-label="any beam on two supports, even load w">
+EI\, s^{\prime\prime} = -M = -\tfrac w2 (Lx - x^2) @@ M from 16strc3
+EI\, s^{\prime} = -\tfrac w2 \big(\tfrac{Lx^2}{2} - \tfrac{x^3}{3}\big) + C_1 @@ the table (16f)
+EI\, s = -\tfrac w2 \big(\tfrac{Lx^3}{6} - \tfrac{x^4}{12}\big) + C_1 x + C_2 @@ again
+s(0) = 0,\ s(L) = 0:\ C_2 = 0,\ C_1 = \tfrac{wL^3}{24} @@ the supports fix both
+\htmlClass{new}{s\big(\tfrac L2\big) = \tfrac{5wL^4}{384\,EI}} @@ the middle sags most
+  </pre>
+  <p data-pid="bd85b7">The joist is Douglas fir, stiffness about 11 000 MPa, 38 by 235 mm, so I = 38 · 235³/12. The load is 0.96 N on each millimetre over 4200 mm.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the Salinas joist">
+I \approx 4.11 \times 10^7 \text{ mm}^4 @@ bh³/12
+s = \tfrac{5 \cdot 0.96 \cdot 4200^4}{384 \cdot 11\,000 \cdot 4.11 \times 10^7} @@ 
+\htmlClass{new}{s \approx 8.6 \text{ mm} \lt \tfrac{4200}{360} \approx 11.7} @@ it passes 12strc11
+  </pre>
+  <p data-pid="b5aaeb">Sag technique: <b>the sag s of a beam obeys EI s″ = −M; integrate the bending moment twice and let the supports fix the two constants.</b> A load P at x = a gives M one formula before a and another after. Write ⟨x − a⟩ for 0 when x is before a and x − a after, and integrate ⟨x − a⟩ⁿ to ⟨x − a⟩ⁿ⁺¹/(n + 1) as if it were a plain power: one formula, with two constants, then serves the whole beam.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·strc2.4.1</span><span class="ph understand">understand</span>How is a beam’s sag found from its bending moment, and how do the supports and the bracket for a load at one point enter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16strc25">
+  <h2 class="sthead"><span class="stno">16strc25</span>Slope and Sag Read as Areas</h2>
+  <p data-pid="eae7a0">Mike’s diving board is a plank fixed at the poolside and free at the far end, length L, with a swimmer of weight P standing at the tip. At the fixed end the board stays level. Instead of finding the constants, read the answer straight from areas, by 16c.</p>
+  <pre class="lines" data-k="ember" data-label="any plank fixed at x = 0, load P at the tip x = L">
+s^{\prime}(L) - s^{\prime}(0) = \textstyle\int_0^L s^{\prime\prime}\,dx @@ area-is-a-change (16c)
+s(L) - s(0) - L\,s^{\prime}(0) = \textstyle\int_0^L (L - x)\, s^{\prime\prime}\, dx @@ parts (16e)
+s^{\prime\prime} = \tfrac{P(L - x)}{EI} @@ M = −P(L − x), hogging
+\textstyle\int_0^L s^{\prime\prime} = \tfrac{PL^2}{2EI} @@ a triangle
+\text{its balance point: } \tfrac{2L}{3} \text{ from the tip} @@ 15phys
+\htmlClass{new}{s(L) = \tfrac{PL^2}{2EI} \cdot \tfrac{2L}{3} = \tfrac{PL^3}{3EI}} @@ the tip’s sag
+  </pre>
+  <p data-pid="77b72f">Read the two lines in words: between two points, the change in slope is the area under M/EI, and the sag of the second point below the first point’s tangent is that area’s turning effect about the second point (15phys). The same areas run backwards twice as 16strc2 ran the load into shear and bending. So load an imagined beam with M/EI: its shear is the real slope and its bending moment the real sag, provided a fixed end of the real beam becomes a free end of the imagined one, and a free end a fixed one.</p>
+  <p data-pid="4f1d00">Area technique: <b>between two points of a beam, the change in slope is the area under M/EI between them, and the sag of one from the other’s tangent is the turning effect of that area about the first point; equally, an imagined beam loaded with M/EI, its ends swapped from fixed to free, has the real slope as its shear and the real sag as its bending moment.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·strc2.5.1</span><span class="ph understand">understand</span>How are a beam’s slope and sag read from the areas under the bending moment over the stiffness, and what does an imagined beam loaded with that diagram give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16strc26">
+  <h2 class="sthead"><span class="stno">16strc26</span>A Deep Beam Built From Plates</h2>
+  <p data-pid="b76bc4">A road bridge girder spans 30 m and carries 60 kN on each metre. No rolled I-beam is deep enough, so the girder is welded from plates: a top and a bottom flange, and a tall thin web between them. 16strc6 sized flanges from the bending; the web carries the shear.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a 30 m girder, 1.5 m deep">
+M = \tfrac{60 \cdot 30^2}{8} = 6750 \text{ kN m},\ \ V = 900 \text{ kN} @@ wL²/8 and wL/2 (16strc3)
+A_f = \tfrac{6.75 \times 10^9}{200 \cdot 1500} = 22\,500 \text{ mm}^2 @@ M over stress times depth
+\text{a flange plate } 500 \times 45 @@ top and bottom alike
+\htmlClass{new}{t_w \ge \tfrac{900\,000}{120 \cdot 1500} = 5 \text{ mm}} @@ V over shear stress times depth
+  </pre>
+  <p data-pid="d49b38">A web 5 mm thick and 1.5 m tall would wrinkle sideways, like a card pushed along its diagonal, long before the steel gave way. So it is made 12 mm, with upright plates welded across it every metre or two to hold it flat; when a plate wrinkles is rung 25’s. Two webs and two wide flanges closed into a box resist twisting too, which suits curved bridges and long spans. Where the members of a truss meet, a flat plate bolted or welded to all of them, a gusset plate, joins them.</p>
+  <p data-pid="4742ef">Plate technique: <b>build a deep beam from plates: size each flange as the bending moment over the allowed stress times the depth, the web as the shear over the allowed shear stress times the depth, and stiffen the thin web where it would wrinkle; close two webs and two flanges into a box where the beam must also resist twisting.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·strc2.6.1</span><span class="ph understand">understand</span>How are a plate girder’s flanges and web each sized, and why does a thin web need stiffeners?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16strc27">
+  <h2 class="sthead"><span class="stno">16strc27</span>A Ship Is a Beam With Free Ends</h2>
+  <p data-pid="32eb19">A ship in waves is held up by the water unevenly. Along its length, weight per metre and buoyancy per metre do not match point by point, and what is left over bends the hull as a beam with both ends free. With a wave crest under the middle and troughs at the ends, the ends hang and the deck is stretched: from here on, that is <i>hogging</i>. With crests at the ends and a trough in the middle, the hull sags and the bottom is stretched: <i>sagging</i>.</p>
+  <p data-pid="8fc889">Take a crude hogging wave: a ship of length L and even weight w per metre, with all its buoyancy, 2w per metre, under its middle half. The net load is w down on each end quarter and w up on the middle half. Run it backwards twice by 16strc2, from a free end where V and M are 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a crude hogging wave, a ship of 100 m, w = 1 MN/m">
+x \le \tfrac L4:\ V = -wx,\ \ M = -\tfrac{wx^2}{2} @@ an end quarter hangs
+M\big(\tfrac L4\big) = -\tfrac{wL^2}{32} @@ 
+M\big(\tfrac L2\big) = -\tfrac{wL^2}{32} - \tfrac{wL^2}{16} + \tfrac{wL^2}{32} = -\tfrac{wL^2}{16} @@ the middle half pushes up
+\htmlClass{new}{|M| = \tfrac{1 \cdot 100^2}{16} = 625 \text{ MN m}} @@ hogging, amidships
+  </pre>
+  <pre class="lines" data-k="ember" data-label="a box hull 16 m wide, 10 m deep: deck and bottom 15 mm, sides 12 mm">
+I \approx 2 \cdot 16\,000 \cdot 15 \cdot 5000^2 + 2 \cdot \tfrac{12 \cdot 10\,000^3}{12} @@ Ad² for deck and bottom (16strc22)
+\approx 1.4 \times 10^{13} \text{ mm}^4,\ \ \tfrac{I}{y} = 2.8 \times 10^{9} \text{ mm}^3 @@ y = 5000 to the deck
+\htmlClass{new}{\sigma = \tfrac{625 \times 10^9}{2.8 \times 10^9} \approx 223 \text{ MPa}} @@ too high for mild steel
+  </pre>
+  <p data-pid="eafea6">Hull technique: <b>a hull is a beam with free ends: integrate weight less buoyancy per metre along it once for shear and again for bending, in a crest-amidships wave for hogging and a crests-at-the-ends wave for sagging, and divide the greatest bending by I over the distance to deck or bottom for the stress.</b> The fix is metal far from the middle line: a second bottom plate, and stiffeners running fore and aft under deck and bottom. A ship lengthened by a new middle section carries bending that grows with the square of its length.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·strc2.7.1</span><span class="ph understand">understand</span>How is a hull treated as a beam, what are hogging and sagging, and where is metal added to lower the stress?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16strc28">
+  <h2 class="sthead"><span class="stno">16strc28</span>A Tower Is a Beam Standing Up</h2>
+  <p data-pid="b53422">Wind pushes on a tower 200 m tall with about 40 kN on each metre of its height. The tower is a plank fixed at the ground and free at the top, like 16strc25’s diving board stood on end, so its sway at the top, its <i>drift</i> from here on, comes from the area method.</p>
+  <pre class="lines" data-k="ember" data-label="any tower of height H, even wind w per metre">
+M(z) = \tfrac{w (H - z)^2}{2} @@ the wind above height z
+\text{drift} = \textstyle\int_0^H \tfrac{M(z)}{EI} (H - z)\, dz @@ the area’s turning effect (16strc25)
+\htmlClass{new}{= \tfrac{wH^4}{8EI}} @@ the table (16f)
+  </pre>
+  <p data-pid="bac747">Put the same steel, 0.5 m² of column on each of two faces, either round the outside of a tower 40 m square or round a core 10 m square in its middle. Each column counts by its distance squared (16strc22).</p>
+  <pre class="lines" data-k="ember" data-label="this page: steel E = 2 × 10¹¹ Pa, limit H/500 = 0.4 m">
+\text{outside: } I \approx 2 \cdot 0.5 \cdot 20^2 = 400 \text{ m}^4 @@ drift ≈ 0.1 m
+\text{core: } I \approx 2 \cdot 0.5 \cdot 5^2 = 25 \text{ m}^4 @@ drift ≈ 1.6 m
+\htmlClass{new}{\text{same steel, sixteen times the sway}} @@ the core alone fails
+  </pre>
+  <p data-pid="eadda3">Tower technique: <b>treat a tall building as a beam fixed in the ground: its drift is wH⁴/8EI, so height costs as its fourth power; every system stiffens it by putting columns far from the middle and making them work together.</b> A framed tube rings the outside with close columns and deep beams so the whole skin acts as one hollow box; an outrigger is a deep truss tying the core to the outer columns; a buttressed core braces a central core with wings. Braced frames and solid shear walls carry the wind across each storey, and the floors, as stiff flat plates, hand the wind to them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·strc2.8.1</span><span class="ph understand">understand</span>Why does a tall building’s drift grow so fast with height, and how do the systems for tall buildings each reduce it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16strc29">
+  <h2 class="sthead"><span class="stno">16strc29</span>A Wall Laid in a Wave</h2>
+  <p data-pid="4f8a48">Some old garden walls in Suffolk, in England, run in waves, only one brick wide, about 100 mm, where a straight wall that tall would need twice the width or piers. Wind pushes on the face of a wall, and the wall bends as a plank fixed in the ground, about a line running along its length. What it resists with is its bending sum for each metre of its run.</p>
+  <p data-pid="9844f8">Lay the wall as a zigzag between two lines a apart on either side of its middle. Then its brick, seen in plan, is spread evenly across the strip from −a to a, and an even spread over that strip has y² averaging a²/3, by the table (16f). Its bending sum per metre is its plan area per metre times a²/3, plus a little for each brick’s own width.</p>
+  <pre class="lines" data-k="ember" data-label="this page: per metre of wall, in m⁴">
+\text{straight, } 0.1 \text{ m}:\ \tfrac{0.1^3}{12} \approx 8.3 \times 10^{-5} @@ 
+\text{straight, } 0.2 \text{ m}:\ \tfrac{0.2^3}{12} \approx 6.7 \times 10^{-4} @@ twice the brick
+\text{zigzag, } a = 0.3:\ 0.112 \cdot \tfrac{0.09}{3} \approx 3.4 \times 10^{-3} @@ its path is a tenth longer
+\htmlClass{new}{\text{five times the double wall}} @@ with 56% of its brick
+  </pre>
+  <p data-pid="dcc992">Strength follows: the greatest stress is M over I/(a + t/2), and the zigzag’s I/(a + t/2) is still well above the double wall’s. The wave’s wide footprint also keeps its balance point over its base (15phys6). A smooth wave gives a²/2 in place of a²/3; its curve is rung 21’s.</p>
+  <p data-pid="18804e">Wave technique: <b>a wall’s bending sum grows with the square of how far its brick lies from its middle line, so a wall one brick wide laid in a wave reaching a either side has a bending sum near its plan area times a²/3, many times a straight wall’s, for little more brick.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·strc2.9.1</span><span class="ph understand">understand</span>Why can a wall one brick wide stand in a wave where a straight one of the same brick cannot, and how is its bending sum found from its plan?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16strc210">
+  <h2 class="sthead"><span class="stno">16strc210</span>Ribs in Place of a Thick Skin</h2>
+  <p data-pid="3355a2">Rocket fuel tanks are machined from thick aluminium plate, cutting most of it away to leave a thin skin with a grid of ribs. Compare, at the same weight per width, a solid sheet 3 mm thick with a 1 mm skin carrying ribs 12 mm tall and 2 mm wide, one every 12 mm.</p>
+  <pre class="lines" data-k="ember" data-label="this page: per mm of width, in mm⁴">
+\text{balance line: } \tfrac{1 \cdot 0.5 + 2 \cdot 7}{3} \approx 4.83 \text{ mm} @@ up from the skin’s face (15phys)
+\text{skin: } \tfrac{1^3}{12} + 1 \cdot 4.33^2 \approx 18.9 @@ own plus Ad² (16strc22)
+\text{ribs: } 24 + 2 \cdot 2.17^2 \approx 33.4 @@ own is 2 · 12³/12, per 12 mm
+\htmlClass{new}{I \approx 52 \text{ against } \tfrac{3^3}{12} = 2.25} @@ about 23 times
+\text{solid of the same } I:\ \sqrt[3]{12 \cdot 52} \approx 8.6 \text{ mm} @@ at a third of its weight
+  </pre>
+  <p data-pid="4ec1d2">From here on, a ribbed skin’s <i>matching thickness</i> is the thickness of a solid sheet with the same bending sum. Ribs that run one way stiffen one way only. Ribs laid as a grid of equal triangles run three ways at once and make the panel equally stiff whichever way it bends; the triangles also stop the grid shearing out of shape, and the patches of skin between ribs are small enough to stay flat.</p>
+  <p data-pid="0ef078">Rib technique: <b>a skin with ribs bends like a solid sheet of its matching thickness: find the ribbed section’s balance line, add each part’s own bending sum and its area times its distance squared, and compare at equal weight; ribs in a grid of equal triangles make the panel equally stiff every way.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·strc2.10.1</span><span class="ph understand">understand</span>How is a ribbed skin compared with a solid sheet of the same weight, and why are the ribs laid as triangles?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16strc211">
+  <h2 class="sthead"><span class="stno">16strc211</span>Moves to Watch Out For</h2>
+  <p data-pid="9720dd">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{twice as thick, so it bends twice as tight}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the tightest radius grows with the thickness; thinner layers bend tighter (16strc21)
+I_{\text{I-beam}} = \text{sum of the flanges’ own } \tfrac{bh^3}{12}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each flange also counts its area times its distance squared, nearly all of it (16strc22)
+\text{two loose boards are as stiff as one}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; loose boards slide and have a quarter of the bending sum; the glue carries VQ/I (16strc23)
+\text{after integrating, set } C_1 = C_2 = 0\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the supports fix the constants; for a beam on two supports C₁ is not zero (16strc24)
+\text{only a thicker web stops wrinkling}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works but costs steel; stiffener plates hold a thin web flat (16strc26)
+\text{twice the height, twice the drift}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; drift grows as the fourth power of the height (16strc28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·strc2.11.1</span><span class="ph understand">understand</span>Which move above leaves out the area times distance squared of a flange, and what does building the bending sum from pieces show instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·strc2.12.1</span><span class="tagq">do</span>Find the sag at the middle of a beam on two supports with one load at its middle, once by integrating twice with a bracket and once by the areas of the bending over the stiffness, and check that they agree.</div>
+  <div class="chq"><span class="chid">16·strc2.12.2</span><span class="tagq">make</span>Make up a section of three rectangles of your own, find its balance line and its bending sum, and say which piece adds most and why.</div>
+  <div class="chq"><span class="chid">16·strc2.12.3</span><span class="tagq">converse</span>Doubling a beam’s bending sum halves its sag. Decide whether halving the stiffness of a tower’s outer columns while keeping its core doubles its drift, and give a reason.</div>
+  <div class="chq"><span class="chid">16·strc2.12.4</span><span class="tagq">edge</span>Say what a wavy wall’s bending sum becomes as its wave flattens to nothing, and check that the answer meets the straight wall’s.</div>
+  <div class="chq"><span class="chid">16·strc2.12.5</span><span class="tagq">open</span>Wood bends tighter after steaming. Say what you would measure to decide whether steaming raises the stretch the outer face can bear, or only the squeeze the inner face can bear.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16phys2.html">← 16·phys2 · how big a ball can gravity hold together?</a><a href="r16strc3.html">16·strc3 · how does steel help concrete carry load? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="53c419">The stretch is <b>strain</b> and the bend 1/R the <b>curvature</b>. The bending sum is the <b>second moment of area</b> (area moment of inertia), the balance line the <b>neutral axis</b>, I/y the <b>section modulus</b>, EI the <b>flexural rigidity</b>, and adding Ad² the <b>parallel axis rule</b> (Huygens-Steiner); a section of two materials worked as one is a <b>transformed section</b> with its <b>modular ratio</b>. The sliding force per length is the <b>shear flow</b>, τ = VQ/(Ib) the <b>shear formula</b> (Zhuravskii’s or Jourawski’s formula), Q the <b>first moment of area</b>, and the point a channel’s load must pass through the <b>shear centre</b>. EI s″ = −M is the <b>Euler-Bernoulli beam equation</b>; the bracket is a <b>Macaulay bracket</b> or <b>singularity function</b>, and its use <b>Macaulay’s method</b>; reading slope and sag from areas is the <b>moment-area method</b>, and the imagined beam the <b>conjugate-beam method</b>. A girder welded from plates is a <b>plate girder</b>, closed as a box a <b>box girder</b>, its upright plates <b>web stiffeners</b>, and the joining plate a <b>gusset plate</b>. A hull as a beam is the <b>hull girder</b>, whose study is the <b>strength of ships</b>; <b>hogging</b> and <b>sagging</b> are the standard words; stiffeners fore and aft are <b>longitudinal framing</b>, the second bottom a <b>double bottom</b> (part of a <b>double hull</b>), and lengthening a ship <b>jumboization</b>. A tower’s sway is its <b>drift</b>; its systems are the <b>framed tube</b>, <b>outrigger</b>, <b>buttressed core</b>, <b>braced frame</b>, <b>shear wall</b>, <b>diaphragm</b> and <b>space frame</b>. Bending wood is <b>steam bending</b>, its products <b>bentwood</b>; glued thin layers are <b>bent lamination</b>, and saw cuts on the inside <b>kerf bending</b>. The wavy wall is a <b>crinkle crankle wall</b> or <b>serpentine wall</b>, and the triangle-ribbed skin an <b>isogrid</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0ba344">Jacob Bernoulli and Leonhard Euler worked out the bent beam’s curve in the 1690s to 1740s, and Claude-Louis Navier made EI the engineer’s working rule in his lectures of 1826. Dmitrii Zhuravskii gave the shear formula in 1855, working on timber railway bridges. Otto Mohr gave the moment-area idea and the imagined beam in 1868, and W. H. Macaulay the bracket method in 1919. Michael Thonet built his bentwood chairs from steam-bent beech from the 1850s; his chair No. 14 dates from 1859. Fazlur Khan devised the framed tube in the 1960s. Crinkle crankle walls were built in Suffolk from the eighteenth century, and Thomas Jefferson used serpentine walls at the University of Virginia. The isogrid was developed for NASA in the late 1960s and early 1970s and set out in the Isogrid Design Handbook (1973).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

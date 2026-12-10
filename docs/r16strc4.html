@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·strc4 · How Much Load Brings a Frame Down?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16strc3.html">← 16·strc3 how does steel help concrete carry load?</a><a href="r16concl.html">next: 16·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag strc">16·strc4 · structural engineering</span></div>
+  <h1>How Much Load Brings a Frame Down?</h1>
+  <p data-pid="76a6e4">How much load brings a frame down? 16·strc found the bending at every cut of a beam while it still springs back, and the load at which its faces first yield. But a steel beam does not fall down when its faces first yield. It falls when enough places have yielded right through that it can fold, like a chain of links. This page guesses how a beam or a slab would fold, and balances the work the load does against the work the folds soak up: the load that balances is the collapse load. It then builds a truss inside a deep concrete beam to show a load is safe from the other side, asks whether a part loaded past yield again and again settles down, takes a column away on paper to see if the floor can bridge the gap, checks bridges in their half-built states, and fells a factory chimney along a chosen line.</p>
+  <p class="gesture" data-pid="db0d04">Guess a way the structure could fold. Give it a small movement, and add the work the load does and the work the folds soak up: equal, they give a load at which it can fold, never below the true one. From the other side, any set of forces in balance that nowhere exceeds the strength gives a safe load. And check every state it passes through: half-built, cycled, damaged, falling.</p>
+</header>
+
+<section class="class step" data-step="16strc41">
+  <h2 class="sthead"><span class="stno">16strc41</span>Folding at Hinges, by Work</h2>
+  <p data-pid="e42a65">A steel beam 6 m long is built into walls at both ends and carries an even load. While it springs back, 16strc4’s stretch law holds, and the faces first yield at a moment of σ_y bh²/6. Load it further. The yielding spreads in from both faces until the whole section has yielded, half pulled and half squeezed, each half’s force σ_y bh/2 acting h/2 from the other.</p>
+  <p data-pid="a4dfa1">From here on, a section yielded right through is a <i>hinge</i>, and its moment, σ_y bh²/4, is its <i>folding moment</i>, M_p: half again the first-yield moment, for a rectangle. A hinge turns freely while it holds M_p. The beam folds when enough hinges form to make it a mechanism: here, one at each wall and one at the middle.</p>
+  <pre class="lines" data-k="ember" data-label="any beam fixed at both ends, span L, even load w">
+\text{middle drops } \delta,\ \ \text{each half turns } \theta = \tfrac{2\delta}{L} @@ a small fold
+\text{load’s work} = w \cdot \tfrac{L\delta}{2} @@ load times the area swept
+\text{hinges’ work} = M_p(\theta + 2\theta + \theta) = \tfrac{8M_p \delta}{L} @@ the middle turns both ways
+\htmlClass{new}{w = \tfrac{16 M_p}{L^2}} @@ equal works
+\text{first hinge at the walls: } w = \tfrac{12 M_p}{L^2} @@ wL²/12 at the walls, by 16·strc2’s sag method
+  </pre>
+  <p data-pid="448c5f">Once the wall hinges form, the middle takes more until it too folds: a third more load than the first hinge. On two simple supports there is only the middle hinge, and the same balance gives w = 8M_p/L², which is 16strc3’s wL²/8 set equal to M_p.</p>
+  <p data-pid="017d3c">Fold technique: <b>guess a mechanism of hinges, give it a small movement, and set the load’s work equal to the sum of each hinge’s folding moment times its turn; the load found is one at which the structure can fold, never below the true collapse load, so the least over all mechanisms is the answer.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·strc4.1.1</span><span class="ph understand">understand</span>What is a hinge and its folding moment, and how does balancing work over a guessed mechanism give a collapse load that is never too low?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16strc42">
+  <h2 class="sthead"><span class="stno">16strc42</span>Lines Where a Slab Folds</h2>
+  <p data-pid="d1e6ab">A square concrete floor slab of side L rests on walls on all four sides and carries an even load q per square metre. Tested to breaking, it cracks along its two diagonals and folds into four triangles, each turning about its wall like a flap.</p>
+  <p data-pid="f58328">From here on, a line along which a slab has yielded right through is a <i>fold line</i>, and m is the folding moment per metre of its length. Let the middle drop δ. Each triangle turns δ/(L/2) about its wall, and a fold line’s work, counted for each triangle, is m times the triangle’s wall length times its turn.</p>
+  <pre class="lines" data-k="ember" data-label="any square slab on four walls, side L">
+\text{load’s work} = q \cdot \tfrac{L^2 \delta}{3} @@ the swept pyramid’s volume (16k3)
+\text{fold lines’ work} = 4 \cdot m L \cdot \tfrac{2\delta}{L} = 8 m \delta @@ four triangles
+\htmlClass{new}{q = \tfrac{24 m}{L^2}} @@ equal works
+  </pre>
+  <p data-pid="6db05c">Like any guessed mechanism, a pattern of fold lines gives a load never below the true one. Try other patterns, with the crossing point moved or the corners lifting, and keep the least. For the square on four walls, the diagonals are the best pattern.</p>
+  <p data-pid="4d4f32">Fold-line technique: <b>guess a pattern of fold lines that turns a slab into flat pieces, give it a small drop, and set the load times the volume swept equal to the sum, over the pieces, of m times the length of each piece’s fold lines projected on its turning line, times its turn; the least load over all patterns is the collapse load.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·strc4.2.1</span><span class="ph understand">understand</span>How is a slab’s collapse load found from a pattern of fold lines, and why is the least load over the patterns the answer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16strc43">
+  <h2 class="sthead"><span class="stno">16strc43</span>A Truss Hidden in a Deep Beam</h2>
+  <p data-pid="779ba1">A deep concrete beam spans 3 m between two supports and carries 1200 kN at its middle. It is too deep for 16strc4’s stretch law. Imagine instead a truss inside it: two concrete struts slanting down from the load to the supports, squeezed, and a steel tie along the bottom joining the supports, pulled. Let the strut ends sit 1.5 m apart up and down.</p>
+  <p data-pid="2ab0d3">From here on, this is a <i>strut-and-tie</i> truss. Each support pushes up 600 kN. At a support, the strut’s push, the tie’s pull and the support’s push balance, and forces that balance at a joint are in proportion to the sides of a triangle drawn along their lines (5j’s ratios in a like triangle).</p>
+  <pre class="lines" data-k="ember" data-label="this page: rise 1.5 m over a run of 1.5 m">
+\tfrac{\text{tie}}{600} = \tfrac{\text{run}}{\text{rise}} = \tfrac{1.5}{1.5} @@ like triangles
+\text{tie} = 600 \text{ kN} @@ 
+\htmlClass{new}{A_s = \tfrac{600\,000}{435} \approx 1380 \text{ mm}^2} @@ steel at its design stress
+\text{strut} = 600 \cdot \tfrac{\text{slant}}{\text{rise}} \approx 850 \text{ kN} @@ slant ≈ 2.12 m, measured
+  </pre>
+  <p data-pid="2e8ee3">This is the other side of the fold technique. A set of forces in balance with the load, nowhere above the strength of the member carrying it, is a way the beam can carry the load; the real beam, which can yield and share, carries at least that much. The truss gives a load never above the true one.</p>
+  <p data-pid="60de6f">Truss technique: <b>in a region where the stretch law fails, imagine a truss of concrete struts and steel ties that balances the loads, solve its joints, and size each strut and tie for its force; any such balanced truss within the strengths gives a safe load, never above the true collapse load.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·strc4.3.1</span><span class="ph understand">understand</span>How does an imagined truss inside a deep beam size its steel, and why is the load it gives never above the true collapse load?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16strc44">
+  <h2 class="sthead"><span class="stno">16strc44</span>Loaded Past Yield, Again and Again</h2>
+  <p data-pid="50c96c">A steel bar is held between two rigid walls and warmed and cooled every day. Kept from growing, it is squeezed by Eα per kelvin, 2.4 MPa for steel, while it springs back. It yields at 240 MPa, so beyond 100 K of warming it yields.</p>
+  <p data-pid="ba07ac">Warm it by 150 K. The springy stress would be 360 squeeze; it stops at 240 and the bar shortens a little for good. Cooled back, the stress falls by the full springy swing, 360, and ends at 120 pull. From then on it swings between 120 pull and 240 squeeze, springy every time. From here on, a part that yields at first and then swings springily is said to <i>settle</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: steel, yield 240 MPa, 2.4 MPa per K">
+150 \text{ K}:\ \text{swing } 360 \le 2 \cdot 240 @@ it settles
+\text{locked-in } 120 \text{ pull, then } 120 \to -240 @@ springy from the second day
+\htmlClass{new}{250 \text{ K}:\ \text{swing } 600 \gt 480} @@ it yields both ways every day
+  </pre>
+  <p data-pid="e7e84f">Beyond twice the yield stress, the bar yields one way warming and the other way cooling, every cycle, and soon cracks. Worse, give a part a steady load as well, such as a pipe under pressure that is heated and cooled: if the yield on warming is not undone on cooling, the part grows a step longer every cycle, without end. From here on, that is <i>creeping by steps</i>.</p>
+  <p data-pid="064fda">Settling technique: <b>a part cycled past yield settles if some locked-in stress, added to the springy stresses of every load in the cycle, stays within yield everywhere; for a single stress that swings, it settles when the swing is at most twice the yield stress, yields both ways every cycle beyond that, and, with a steady load on top, can creep by steps.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·strc4.4.1</span><span class="ph understand">understand</span>When does a part loaded past yield again and again settle, when does it yield every cycle, and what makes it creep by steps?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16strc45">
+  <h2 class="sthead"><span class="stno">16strc45</span>Take a Column Away</h2>
+  <p data-pid="21a081">A concrete frame has columns 6 m apart. Suppose one column on the ground floor is lost. Does the floor above fall, and then the floors above that, one onto the next? The robustness check removes the column on paper and asks whether the floor can bridge the 12 m gap, with the load expected on an ordinary day, 30 kN on each metre of beam.</p>
+  <p data-pid="c254df">First as a beam: the bending at mid-gap grows as the square of the span (16strc3), four times what a 6 m beam was designed for. If the beam cannot carry that, it sags until it hangs like a rope. From here on, that is <i>hanging action</i>: a rope of pull T sagging δ carries a load whose simple-beam moment is Tδ, since the rope has no bending of its own to carry it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a 12 m gap, w = 30 kN/m">
+\text{beam: } \tfrac{30 \cdot 12^2}{8} = 540 \text{ kN m} @@ four times the 6 m span’s
+\text{hanging, } \delta = 1 \text{ m}:\ T = \tfrac{540}{1} = 540 \text{ kN} @@ Tδ = wL²/8
+\htmlClass{new}{\text{ties: } \tfrac{540\,000}{500} \approx 1080 \text{ mm}^2} @@ continuous through every joint
+  </pre>
+  <p data-pid="fb612c">A column lost suddenly lets the floor drop before it catches, and the drop roughly doubles the pull, so the check is made with about twice the load or with the motion worked out. Hanging action needs ties that run unbroken through the joints and are anchored at the far columns, or the rope has no ends.</p>
+  <p data-pid="f8f91a">Missing-column technique: <b>remove one column on paper and check whether the floor above can bridge the gap, first as a beam of twice the span and then as a hanging rope whose pull is the simple-beam moment over the sag, with ties continuous through every joint and allowance for a sudden drop; if neither holds, stiffen that column against loss.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·strc4.5.1</span><span class="ph understand">understand</span>How is a building checked for the loss of one column, and what must its ties do for the floor to hang across the gap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16strc46">
+  <h2 class="sthead"><span class="stno">16strc46</span>Half-Built Is the Worst Case</h2>
+  <p data-pid="139c50">A concrete bridge with spans of 40 m is cast in segments behind one abutment and pushed out over the piers. As its front end reaches out toward the next pier, it hangs free, a plank fixed at the last pier. The finished bridge never bends like that.</p>
+  <p data-pid="7425e7">Bolt a light steel nose, 24 m long, to the front: it reaches the next pier when the heavy deck is only 16 m out. The deck weighs 200 kN per metre and the nose 20.</p>
+  <pre class="lines" data-k="ember" data-label="this page: bending at the last pier just before landing">
+\text{no nose: } \tfrac{200 \cdot 40^2}{2} = 160\,000 \text{ kN m} @@ a plank fixed at one end
+\text{deck: } \tfrac{200 \cdot 16^2}{2} = 25\,600 @@ with the nose
+\text{nose: } 20 \cdot 24 \cdot (16 + 12) = 13\,440 @@ its weight at its middle
+\htmlClass{new}{\approx 39\,000 \text{ kN m}} @@ a quarter of it
+  </pre>
+  <p data-pid="dde170">Other half-built states are checked the same way. A bridge built out from a pier in both directions at once stays level only while its arms turn equally; one segment ahead on one side turns the pier by the segment’s weight times its arm. An arch cannot stand until its last stone is in, so it is built on a timber frame, taken away after. Floors cast on the ground and jacked up their columns, and moulds that climb a tower storey by storey, each lean on concrete only days old.</p>
+  <p data-pid="aaf4bb">Half-built technique: <b>check a structure in every state it passes through while being built, since the finished shape may never see the bending of a half-built one; lighten what hangs free, keep balanced arms within one segment of level, and carry an arch on a frame until it is closed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·strc4.6.1</span><span class="ph understand">understand</span>Why must a structure be checked in its half-built states, and how does a light nose help a bridge being pushed out over its piers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16strc47">
+  <h2 class="sthead"><span class="stno">16strc47</span>Felling a Chimney Along a Line</h2>
+  <p data-pid="fbd53f">A brick factory chimney 60 m tall is to be brought down onto open ground. The old way is to cut away the brick on the side it should fall toward, holding the gap up with timber props, and then burn the props. The stack then tips about the brick left on the far side, which acts as a hinge.</p>
+  <p data-pid="e58eca">It stands while the upright line through its balance point falls inside its base (15phys6); the cut takes away the base on one side, so the line falls outside it there, and the stack can go only that way. Once it tips, it turns as one, so each brick’s sideways acceleration is in proportion to its distance from the hinge, k r. Gravity’s sideways share, g_s per kilogram, acts on every brick alike.</p>
+  <pre class="lines" data-k="ember" data-label="any stack of height L, even weight per metre, turning about its base">
+\textstyle\int_0^L r\,(g_s - k r)\, dr = 0 @@ no turning effect from a free hinge
+k = \tfrac{3 g_s}{2L} @@ the table (16f)
+\text{net push per length} \propto 1 - \tfrac{3r}{2L} @@ out near the base, back near the top
+M(r) \propto -\tfrac{r(L - r)^2}{4L^2} @@ 16strc2’s moment, from the top
+\htmlClass{new}{\text{greatest at } r = \tfrac{L}{3}} @@ first-test (14f)
+  </pre>
+  <p data-pid="81b8f4">Near the base the bricks fall faster than they would alone and are held back by the bricks above; near the top they would fall faster than the stack lets them, and push it on. The bending is greatest a third of the way up, and brick has little pull to resist it, so a tall stack often breaks there in mid-fall. How long the fall takes needs the turning of a body through angles, rung 26’s.</p>
+  <p data-pid="d50733">Felling technique: <b>cut away the base on the chosen side so the upright line through the balance point falls outside what remains, and the stack hinges and falls that way; while it turns, the bending in it is greatest a third of its height above the hinge, where a brick stack is most likely to break in mid-fall.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·strc4.7.1</span><span class="ph understand">understand</span>How does a cut in its base choose the line a chimney falls along, and why does a falling stack bend most a third of the way up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16strc48">
+  <h2 class="sthead"><span class="stno">16strc48</span>Moves to Watch Out For</h2>
+  <p data-pid="40a643">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{its faces have yielded, so it falls}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the beam folds only when enough hinges form a mechanism; it carries more before that (16strc41)
+\text{one fold pattern gives the collapse load}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; any pattern gives a load never below the true one; the least over patterns is needed (16strc42)
+\text{the truss gives the most the beam can carry}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a balanced truss within the strengths gives a load never above the true one (16strc43)
+\text{it yielded once, so it yields every cycle}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with a swing of at most twice the yield stress it settles (16strc44)
+\text{safe finished, so safe half-built}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; a half-built state can bend far more than the finished one (16strc46)
+\text{a falling stack breaks at its base}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the bending is greatest a third of the way up (16strc47)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·strc4.8.1</span><span class="ph understand">understand</span>Which move above trusts one fold pattern to give the collapse load, and why must the least over patterns be taken?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·strc4.9.1</span><span class="tagq">do</span>Find the collapse load of a beam fixed at one end and simply supported at the other under an even load, by trying hinge positions along the span and keeping the least load.</div>
+  <div class="chq"><span class="chid">16·strc4.9.2</span><span class="tagq">make</span>Make up a rectangular slab on four walls with sides of your choice, guess a fold-line pattern for it, and find its collapse load; then move the pattern’s crossing points and see whether the load falls.</div>
+  <div class="chq"><span class="chid">16·strc4.9.3</span><span class="tagq">converse</span>Any mechanism gives a load never below the true one, and any balanced set of forces within the strengths gives one never above it. Decide what can be said when a mechanism and a balanced set give the same load.</div>
+  <div class="chq"><span class="chid">16·strc4.9.4</span><span class="tagq">edge</span>Say what the settling rule gives for a part held at both ends whose springy stress swings by exactly twice the yield stress, and what locked-in stress it is left with.</div>
+  <div class="chq"><span class="chid">16·strc4.9.5</span><span class="tagq">open</span>Whether a building should be stiffened so any one column can be lost, or its few key columns guarded, is a choice of cost against risk. Say what you would need to know to decide it for one building.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16strc3.html">← 16·strc3 · how does steel help concrete carry load?</a><a href="r16concl.html">16·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="216078">A section yielded right through is a <b>plastic hinge</b>, its moment the <b>plastic moment</b> M_p, and the ratio to the first-yield moment, 1.5 for a rectangle, the <b>shape factor</b>; folding by work is the <b>mechanism method</b> of <b>plastic analysis</b>, by <b>virtual work</b>, and its two sides are the <b>upper bound</b> and <b>lower bound</b> results of plastic collapse. Fold lines are <b>yield lines</b>, and their use <b>yield-line analysis</b>. The hidden truss is the <b>strut-and-tie model</b>. Settling is <b>shakedown</b>, yielding both ways each cycle <b>alternating plasticity</b> (leading to <b>low-cycle fatigue</b>), and creeping by steps <b>ratcheting</b>; the locked-in stress test is <b>Melan’s rule</b>, and a chart of the cases for a pipe a <b>Bree diagram</b>. Floors falling one onto the next is <b>progressive collapse</b>; the paper check is the <b>alternate load path</b> method, a structure’s ability to survive a loss its <b>robustness</b>, the ties <b>tie forces</b>, and hanging action <b>catenary action</b>. Pushing out over piers is <b>incremental launching</b>, with a <b>launching nose</b>; building out both ways from a pier is <b>balanced cantilever construction</b>, often with a <b>launching gantry</b>; the arch’s frame is <b>centring</b>; floors jacked up their columns are <b>lift slab</b> construction; and moulds that climb are <b>climbing formwork</b>. Bringing down a stack is <b>chimney felling</b>, the work of a <b>steeplejack</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="2ed85e">Gábor Kazinczy observed the plastic hinge in tests on fixed-ended steel beams in 1914, and John Baker’s group at Cambridge made plastic design practical from the 1930s to the 1950s. Aksel Ingerslev used fold lines in 1923, and K. W. Johansen set out yield-line analysis in 1943. Wilhelm Ritter in 1899 and Emil Mörsch in 1902 pictured a cracked concrete beam as a truss, and Jörg Schlaich and colleagues made the strut-and-tie model a design method in 1987. Ernst Melan gave the settling rule in the 1930s, and J. Bree his chart in 1967. Rules for robustness entered British building regulations after the partial collapse of the Ronan Point tower in London in 1968. Fritz Leonhardt launched the Caroní bridge in Venezuela in the early 1960s, and Ulrich Finsterwalder built in balanced cantilever from 1950. Fred Dibnah felled many mill chimneys in the north of England by props and fire.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

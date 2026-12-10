@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15·stat4 · When Does the Average Mislead?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r15stat3.html">← 15·stat3 how many tries until it works?</a><a href="r15stat5.html">next: 15·stat5 how do you see a shape in a pile of readings? →</a></p>
+  <div class="tags"><span class="tag stat">15·stat4 · statistics</span></div>
+  <h1>When Does the Average Mislead?</h1>
+  <p data-pid="56fa26">When does the average mislead? 5stat3’s expected value is the price of a gamble, case for case, and most of the time it is the right price. This page meets four games where trusting it goes wrong: a swap between two envelopes that seems to pay whichever way it is made, a coin game whose average is an endless sum that never settles (15i3), two losing games that win when a coin chooses between them, and a lever whose strength is itself uncertain, where the move that looks best on average is too bold. Each time the fault is found, and the average is put back to work.</p>
+  <p class="gesture" data-pid="692186">Before averaging, check that every letter names one fixed amount in all the cases. When the sum of the average never settles, price the game by a cap, a worth that bends down, or what a stated number of plays typically brings. When chances depend on a state, find the long-run share of each state first. When the effect of a move is uncertain, count the doubt in the expected squared miss.</p>
+</header>
+
+<section class="class step" data-step="15stat41">
+  <h2 class="sthead"><span class="stno">15stat41</span>The Swap That Seems to Pay</h2>
+  <p data-pid="bf3e13">Sarah puts money in two envelopes, one holding twice as much as the other, and Joy picks one at random without opening it. Sarah offers a swap. Joy reasons: call the amount in mine A; the other holds 2A or A/2, each with chance one half, so on average (5stat3) it holds more.</p>
+  <pre class="lines" data-k="ember" data-label="Joy’s reasoning">
+\tfrac12 \cdot 2A + \tfrac12 \cdot \tfrac{A}{2} = 1.25\,A @@ expected value (5stat3)
+\htmlClass{new}{\text{swap, then swap back, for ever}} @@ the same reasoning, the other way
+  </pre>
+  <p data-pid="5cc189">The reasoning tells her to swap back as well, so it is wrong somewhere. The fault: A names two different amounts. In the case where the other holds 2A, A is the smaller amount of the pair; in the case where it holds A/2, A is the larger. The average added gains from two cases as if they shared one A.</p>
+  <p data-pid="ca18c3">Name what is fixed in every case: the pair. Say the envelopes hold a and 2a. There are two equally likely cases, and in each the swap’s gain is written from a.</p>
+  <pre class="lines" data-k="ember" data-label="the pair a and 2a">
+\text{Joy holds } a:\ \text{swap gains } a @@ chance one half
+\text{Joy holds } 2a:\ \text{swap loses } a @@ chance one half
+\htmlClass{new}{\tfrac12 \cdot a - \tfrac12 \cdot a = 0} @@ the swap gains nothing
+  </pre>
+  <p data-pid="2c9d41">Fixed-letter technique: <b>before averaging over cases, check that each letter names one fixed amount in every case; write each case’s gain from what is fixed in all of them, and average those gains.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat4.1.1</span><span class="ph understand">understand</span>Why does an argument that a swap between two amounts, one twice the other, gains on average fail, and from what should the cases be written?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat42">
+  <h2 class="sthead"><span class="stno">15stat42</span>Looking Inside First</h2>
+  <p data-pid="eb0b68">Now Joy opens hers and sees 20. The other holds 10 or 40, and the swap pays on average only if these are equally likely. Seeing 20 is equally likely from the pair 10 and 20 as from the pair 20 and 40, since Joy picked at random; so by 5stat4 they are equally likely exactly when Sarah was equally likely to choose those two pairs.</p>
+  <p data-pid="a4152d">For that to hold at every amount Joy might see, the pairs 10 and 20, 20 and 40, 40 and 80, and so on up the doubling ladder must all have one chance p. Then any k of them together have chance kp, which passes 1 once k is big, unless p is 0: an endless sum with ratio 1 diverges (15i3).</p>
+  <pre class="lines" data-k="ember" data-label="every pair with one chance p">
+p + p + \cdots + p = kp @@ k pairs
+kp \gt 1 \ \text{ once } \ k \gt 1/p @@ chances cannot pass 1
+\htmlClass{new}{\text{no such } p \gt 0} @@ the even spread is impossible
+  </pre>
+  <p data-pid="cc1a91">So every real way of filling leans somewhere. Say Sarah picks the smaller amount as 10, 20, 40 or 80, each with chance one quarter. Then seeing 160, Joy holds the larger; seeing 10, the smaller. Take the rule “swap unless you see 160”.</p>
+  <pre class="lines" data-k="ember" data-label="this page: swap unless 160">
+\text{holds smaller: gains } \tfrac{10 + 20 + 40 + 80}{4} = 37.5 @@ on average over the pairs
+\text{holds larger: loses } \tfrac{10 + 20 + 40 + 0}{4} = 17.5 @@ keeps at 160
+\htmlClass{new}{\tfrac12\,(37.5 - 17.5) = 10} @@ the rule gains
+  </pre>
+  <p data-pid="f61830">Filled-how technique: <b>a seen amount says whether to swap only through the chances with which the pairs were chosen; no spread of chances makes every amount equally likely to be the smaller of its pair, since equal chances along an endless doubling ladder cannot add to 1.</b> Always swapping still gains nothing; only a rule that uses the amount seen can gain.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat4.2.1</span><span class="ph understand">understand</span>Why can no way of choosing pairs of amounts, one twice the other, make every seen amount equally likely to be the smaller, and what does a seen amount need before it can guide a swap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat43">
+  <h2 class="sthead"><span class="stno">15stat43</span>A Game With No Fair Price</h2>
+  <p data-pid="15b133">Mike offers a game. He tosses a fair coin until the first head. If the head comes on toss k he pays 2 to the power k − 1: 1 for a head at once, 2 for a head on the second toss, 4 on the third, doubling each time. A fair price to play is the expected payout (5stat3).</p>
+  <pre class="lines" data-k="ember" data-label="the doubling game">
+P(\text{first head on toss } k) = (\tfrac12)^k @@ k − 1 tails, then a head
+2^{k-1} \cdot (\tfrac12)^k = \tfrac12 @@ every term the same
+\htmlClass{new}{\tfrac12 + \tfrac12 + \tfrac12 + \cdots} @@ passes every bound (15i3)
+  </pre>
+  <p data-pid="d64031">From here on, a game has <i>no fair price</i> when its expected payout is an endless sum that grows past every bound: whatever entry fee is named, the average says to pay it. Yet hardly anyone would pay 30 to play. Half the time the game pays 1, and three times in four it pays 2 or less.</p>
+  <pre class="lines" data-k="ember" data-label="what the game usually pays">
+P(\text{pays } 2 \text{ or less}) = \tfrac12 + \tfrac14 = \tfrac34 @@ 
+P(\text{pays } 32 \text{ or more}) = (\tfrac12)^5 = \tfrac{1}{32} @@ five tails first
+  </pre>
+  <p data-pid="889f4e">No-fair-price technique: <b>when the payouts of a game grow as fast as their chances shrink, every term of the expected payout stays the same size and the sum diverges; the average then sets no price, and the game’s worth must come from elsewhere: a limit on the payout, a worth that grows slower than the money, or what a stated number of plays typically brings.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat4.3.1</span><span class="ph understand">understand</span>Why can the expected payout of a game have no finite value, and why does that not make every entry fee a good one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat44">
+  <h2 class="sthead"><span class="stno">15stat44</span>A Bank That Can Run Out, and a Worth That Bends</h2>
+  <p data-pid="e134c4">Mike cannot pay more than he has. Say he can pay at most 2 to the power 20, about a million. Games with a head on toss 21 or earlier pay as before; every later one pays the whole bank, and the chance of reaching toss 22 is the chance of 21 tails.</p>
+  <pre class="lines" data-k="ember" data-label="a bank of a million">
+21 \cdot \tfrac12 = 10.5 @@ tosses 1 to 21, each term a half
+2^{20} \cdot (\tfrac12)^{21} = \tfrac12 @@ every later game pays the bank
+\htmlClass{new}{10.5 + 0.5 = 11} @@ the fair price
+  </pre>
+  <p data-pid="75c713">Doubling the bank adds one more half to the price. A second fix: an amount of money is worth less to you, per unit, the more of it you have. From here on, a <i>bending worth</i> scores an amount by a function that rises ever more slowly, bending down as in 14g, such as the root. Score each payout, then average the scores.</p>
+  <pre class="lines" data-k="ember" data-label="the root as the worth">
+\sqrt{2^{k-1}} \cdot (\tfrac12)^k = \tfrac12 \left(\tfrac{1}{\sqrt2}\right)^{k-1} @@ ratio below 1
+\tfrac{1/2}{1 - 1/\sqrt2} \approx 1.707 @@ endless sum (15i3)
+\htmlClass{new}{1.707^2 \approx 2.91} @@ the sure amount with that score
+  </pre>
+  <p data-pid="7d7a83">Taming technique: <b>to price a game whose average diverges, cap the payout at what the payer can pay, which cuts the endless sum short, or average a bending worth that shrinks the terms by a ratio below 1; either gives a finite price, and both show that the huge payouts add almost nothing to it.</b> The bending worth most used is the logarithm, which waits for rung 17.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat4.4.1</span><span class="ph understand">understand</span>How do a cap on the payout and a worth that bends down each give a finite price to a game whose average diverges?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat45">
+  <h2 class="sthead"><span class="stno">15stat45</span>What Many Plays Bring</h2>
+  <p data-pid="0a40ff">Randy plays the doubling game 1,024 times, which is 2 to the power 10. About half his games pay 1, a quarter pay 2, an eighth pay 4, and so on: each band of payout brings in about the same total.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 1,024 plays">
+512 \cdot 1 = 512,\ \ 256 \cdot 2 = 512 @@ half, then a quarter
+\dots,\ \ 1 \cdot 512 = 512 @@ ten bands in all
+\htmlClass{new}{10 \cdot 512 / 1024 = 5} @@ per game, typically
+  </pre>
+  <p data-pid="3df596">The bands above those hold less than one game each: in most runs they bring nothing, and now and then one of them brings a fortune. So the median run (5stat2) lands a little above 5 per game, while the average over every possible run is still endless. Each doubling of the plays adds one more band, worth about a half per game.</p>
+<div class="eqline c6" data-tex="n = 2^m \text{ plays: about } \tfrac{m}{2} \text{ per game}"></div>
+  <p data-pid="0ecd9a">Many-plays technique: <b>for a game whose average diverges, ask what a stated number of plays typically brings: count the bands of payout that so many games are likely to reach, and add what each band brings; the typical takings per game then grow only slowly with the number of plays, though the average is endless.</b> Writing m from n as a logarithm is rung 17’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat4.5.1</span><span class="ph understand">understand</span>What does a long run of a game whose average diverges typically bring per game, and why does it grow so slowly with the number of plays?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat46">
+  <h2 class="sthead"><span class="stno">15stat46</span>Two Losing Games That Win Together</h2>
+  <p data-pid="fb110a">Jean has two coin games, each win paying 1 and each loss costing 1. In game A her coin wins with chance one half. In game B the coin depends on her money: if it is a multiple of 3 she tosses a bad coin that wins with chance 1/10; otherwise a good coin that wins with chance 3/4.</p>
+  <p data-pid="8d9a6b">Only the remainder of her money on division by 3 matters, so game B is a group walk (8stat210) on three states, 0, 1 and 2. From here on, its <i>long-run shares</i> are the shares of time in each state that one more step leaves unchanged: each state’s share equals what flows into it.</p>
+  <pre class="lines" data-k="ember" data-label="game B alone">
+s_0 = \tfrac14 s_1 + \tfrac34 s_2 @@ into 0
+s_1 = \tfrac{1}{10} s_0 + \tfrac14 s_2 @@ into 1
+s_0, s_1, s_2 = \tfrac{5}{13},\ \tfrac{2}{13},\ \tfrac{6}{13} @@ with the three adding to 1
+\htmlClass{new}{\tfrac{5}{13} \cdot \tfrac{1}{10} + \tfrac{8}{13} \cdot \tfrac34 = \tfrac12} @@ B alone is fair
+  </pre>
+  <p data-pid="83b99f">Game B sits on a multiple of 3 more than a third of the time, and that is where its bad coin is. Now let a fair coin choose the game each round. From a multiple of 3 she wins with chance the mean of 1/2 and 1/10, which is 3/10; from the others, the mean of 1/2 and 3/4, which is 5/8.</p>
+  <pre class="lines" data-k="ember" data-label="A and B mixed">
+s_0, s_1, s_2 = \tfrac{245}{709},\ \tfrac{180}{709},\ \tfrac{284}{709} @@ the same balance
+\htmlClass{new}{\tfrac{245}{709} \cdot \tfrac{3}{10} + \tfrac{464}{709} \cdot \tfrac58 \approx 0.513} @@ better than fair
+  </pre>
+  <p data-pid="55ff3e">Shave 0.005 off every coin and game A wins with chance 0.495, game B about 0.496: both lose. The mix still wins about 0.508 of its rounds, because mixing shakes her money off the multiples of 3 and the good coin is used more. Mixed-games technique: <b>when a game’s chances depend on a state, find its long-run shares from the balance of what flows into each state, and its win chance as the shares times each state’s chance; mixing in another game changes the shares, so two games that lose alone can win together.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat4.6.1</span><span class="ph understand">understand</span>How can two games that each lose on their own win when played in random turn, and what part do long-run shares play?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat47">
+  <h2 class="sthead"><span class="stno">15stat47</span>Caution When the Lever Is Uncertain</h2>
+  <p data-pid="2dff8d">Terry opens a sluice to raise a canal by 30 cm. Each turn of the wheel raises the water by an amount he does not know exactly: 5 cm on average, with a spread of 2 cm, the same for every turn of one opening. A miss either way costs him, by its square.</p>
+  <p data-pid="f871ee">Ignoring the doubt, he would make 6 turns. Write k for the rise per turn, with mean m and spread s. With d turns the miss is 30 − kd, and the mean of its square splits as 8stat1 splits a mean square: the square of the mean miss, plus the spread squared.</p>
+  <pre class="lines" data-k="ember" data-label="this page: target 30, m = 5, s = 2">
+E(30 - kd)^2 = (30 - md)^2 + s^2 d^2 @@ mean square split (8stat1)
+-2m\,(30 - md) + 2 s^2 d = 0 @@ slope 0 at the bottom (14a)
+d = \dfrac{30\,m}{m^2 + s^2} = \dfrac{150}{29} @@ 
+\htmlClass{new}{d \approx 5.17 \text{ turns, not } 6} @@ fall short on purpose
+  </pre>
+  <p data-pid="630318">At 6 turns the expected squared miss is 4 times 36, which is 144; at 5.17 turns it is about 124. Each extra turn adds doubt as well as water, so the best move stops short. Written for any target T, the cautious move is the sure-case move shrunk.</p>
+<div class="eqline c6" data-tex="d = \dfrac{T}{m} \cdot \dfrac{1}{1 + s^2/m^2}"></div>
+  <p data-pid="aa82ff">Uncertain-lever technique: <b>when the effect of each unit of an action is itself uncertain, with mean m and spread s, the action that makes the expected squared miss of a target least is the sure-case amount, target over m, shrunk by the factor 1/(1 + s²/m²); the more uncertain the lever, the more cautious the move.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat4.7.1</span><span class="ph understand">understand</span>When the effect of each unit of an action is uncertain, why is the best action smaller than the one that would hit the target on average?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15stat48">
+  <h2 class="sthead"><span class="stno">15stat48</span>Moves to Watch Out For</h2>
+  <p data-pid="333719">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+E = \tfrac12 \cdot 2A + \tfrac12 \cdot \tfrac{A}{2}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; A names the smaller amount in one case and the larger in the other; write the cases from the fixed pair (15stat41)
+\text{seen } 20:\ 10 \text{ or } 40 \text{ at even chances}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; no way of filling makes every amount equally likely to be the smaller (15stat42)
+\text{the average is endless, so pay any fee}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; three games in four pay 2 or less; price it another way (15stat43)
+\text{double the bank, double the price}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; doubling the bank adds only one more half (15stat44)
+\text{both games lose, so any mix loses}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; mixing changes the long-run shares, and the mix wins (15stat46)
+d = T/m \text{ whatever the doubt}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; with doubt in the lever the expected squared miss is least at a smaller move (15stat47)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·stat4.8.1</span><span class="ph understand">understand</span>Which move above averages over cases in which one letter stands for different amounts, and from what should the cases be written instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">15·stat4.9.1</span><span class="tagq">do</span>Price a game whose payouts double as their chances halve, when the payer can pay at most a stated cap, and say how much the price rises when the cap is multiplied many times over.</div>
+  <div class="chq"><span class="chid">15·stat4.9.2</span><span class="tagq">make</span>Make a way of choosing pairs of amounts, one twice the other, and a rule for when to swap after seeing your amount that gains on average; then show that always swapping gains nothing under the same filling.</div>
+  <div class="chq"><span class="chid">15·stat4.9.3</span><span class="tagq">converse</span>Two games that lose alone can win when mixed. Decide whether two games that win alone can lose when mixed, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">15·stat4.9.4</span><span class="tagq">edge</span>Say what the cautious move becomes when there is no doubt in the lever, and when the doubt is very large against the lever’s mean effect.</div>
+  <div class="chq"><span class="chid">15·stat4.9.5</span><span class="tagq">open</span>People still disagree about what a game whose average diverges is really worth. Say which of the ways of pricing it you find fairest, and what would change your mind.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r15stat3.html">← 15·stat3 · how many tries until it works?</a><a href="r15stat5.html">15·stat5 · how do you see a shape in a pile of readings? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3e5878">The swap puzzle is the <b>two envelopes problem</b>; its older form, where two people each bet that their own necktie is the cheaper, is the <b>necktie paradox</b>. The chances with which the pairs are chosen are the <b>prior distribution</b>, and the impossible even spread is an <b>improper prior</b>. The doubling game is the <b>St. Petersburg paradox</b>; the bending worth is a <b>utility function</b>, the root being <b>Cramer’s square-root utility</b> and the logarithm <b>Bernoulli’s logarithmic utility</b>, and the price found from it is the <b>certainty equivalent</b>. The many-plays count is <b>Feller’s</b> treatment, with an entry fee that grows like n log n for n plays. The two games are <b>Parrondo’s paradox</b>, with <b>game A</b> and the <b>capital-dependent game B</b>; the group walk is a <b>Markov chain</b> and its long-run shares its <b>stationary distribution</b>. The cautious move is <b>Brainard’s attenuation principle</b>, under <b>multiplier uncertainty</b>; ignoring the doubt is <b>certainty equivalence</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4c4821">Nicolaus Bernoulli posed the doubling game in a letter to Pierre Rémond de Montmort in 1713. Gabriel Cramer answered in 1728 with a capped bank and the square-root worth, and Daniel Bernoulli published the logarithmic worth in 1738, in the papers of the academy at St. Petersburg, which gave the game its name. William Feller worked out the many-plays price in 1945. Maurice Kraitchik printed the necktie form in 1942; the envelope form spread in the 1980s, through Martin Gardner and Barry Nalebuff (1989). Juan Parrondo described the two games in 1996, and Gregory Harmer and Derek Abbott made them widely known in <i>Nature</i> in 1999. William Brainard showed the cautious move for policy in 1967.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

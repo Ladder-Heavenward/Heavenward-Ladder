@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·stat4 · What Else Can a Line Through the Points Say?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13stat3.html">← 13·stat3 did the change cause the jump?</a><a href="r13concl.html">next: 13·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag stat">13·stat4 · statistics</span></div>
+  <h1>What Else Can a Line Through the Points Say?</h1>
+  <p data-pid="800aa8">What else can a line through the points say? 13·stat drew the best line through a cloud of points and found its slope is r times the ratio of the two spreads. That is one line, answering one question: on average, how much more y goes with one more x. Other lines through the same cloud answer other questions. The line along the cloud’s long axis is the one the eye draws, and the gap between it and the best line is the whole of 13stat8’s drift back. This page reads r from a cloud by eye, sets the long-axis line against the best line, shows that “the higher the start, the smaller the rise” and a famous plot of self-ratings can both come from noise alone, and draws a line along a cloud’s empty corner to read what is needed, though not enough.</p>
+  <p class="gesture" data-pid="2280ec">Put both lists in standard scores (8stat6), so each spread is 1. Then the long-axis line has slope 1 and the best line has slope r, and every question about drifting back is a question about the gap between them. Before reading a pattern in a change or in a group sorted by one noisy measure, work out what the same arithmetic gives with no real pattern at all.</p>
+</header>
+
+<section class="class step" data-step="13stat41">
+  <h2 class="sthead"><span class="stno">13stat41</span>Reading r From a Cloud by Eye</h2>
+  <p data-pid="126bda">Claire plays a game: a cloud of points appears, she types the correlation she sees, and the game scores her miss. At first she calls every loose cloud about 0 and every tidy one about 0.9. She needs a way to look.</p>
+  <p data-pid="db0ff1">Put both lists in standard scores, each value’s distance from its mean in spreads (8stat6). Then 13stat2’s slope r · σ_y/σ_x is simply r. So look at the points about one spread to the right of the middle: their mean height, in spreads, is about r.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>r</th><th>points one spread right sit up</th><th>share of y’s spread the line holds (13stat4)</th><th>the cloud looks</th></tr>
+    <tr><th>0.3</th><td>about a third of a spread</td><td>about a tenth</td><td>nearly round, a faint lean</td></tr>
+    <tr><th>0.6</th><td>more than half a spread</td><td>about a third</td><td>an egg on a slant</td></tr>
+    <tr><th>0.8</th><td>most of a spread</td><td>about two thirds</td><td>a narrow cigar</td></tr>
+    <tr><th>0.95</th><td>nearly a whole spread</td><td>about nine tenths</td><td>almost a line</td></tr>
+  </table></div>
+  <p data-pid="c73fc7">Eye technique: <b>to read a correlation from a cloud, picture both scales in spreads, find the points about one spread right of the middle, and read their mean height in spreads; that height is r, and a cloud that looks nearly round can still hold a correlation of a third.</b> Claire’s misses shrink once she stops judging tidiness and starts judging that height.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·stat4.1.1</span><span class="ph understand">understand</span>How can a correlation be read from a cloud by eye, and why does a cloud that looks nearly round not mean a correlation of zero?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13stat42">
+  <h2 class="sthead"><span class="stno">13stat42</span>The Long-Axis Line Against the Best Line</h2>
+  <p data-pid="1932a9">Randy has the heights of 500 mothers and their grown daughters. Both have mean 165 cm and spread 6 cm, and r is 0.5. Asked to draw a line through the cloud, most people draw it along the cloud’s long axis, from the lower left to the upper right through the point of the two means.</p>
+  <p data-pid="edc80d">From here on, the <i>long-axis line</i> passes through the point of the two means with slope σ_y/σ_x, taking the sign of r: one spread more in x, one spread more in y. The best line through the same point has slope r · σ_y/σ_x (13stat2), so it is flatter by the factor r.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a mother of 177 cm, two spreads up">
+\text{long axis: } 165 + 1 \times 12 = 177 @@ slope 6 over 6
+\text{best line: } 165 + 0.5 \times 12 = 171 @@ slope r times that
+\htmlClass{new}{177 - 171 = 6} @@ the drift back
+  </pre>
+  <p data-pid="01e308">The long axis says how a typical point is placed; the best line says what y averages at each x. The long axis runs along the cloud; the best line runs through the middle of each column of points. Above the means each column’s middle sits below the long axis, and below the means it sits above. Long-axis technique: <b>the long-axis line has slope σ_y/σ_x and the best line r times that; the gap between them at any x is the drift back toward the mean, and it vanishes only when r is 1 or −1.</b></p>
+<div class="eqline c6" data-tex="\text{best slope} = r \times \text{long-axis slope}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·stat4.2.1</span><span class="ph understand">understand</span>How do the long-axis line and the best line differ in slope, and what does the gap between them at a given value measure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13stat43">
+  <h2 class="sthead"><span class="stno">13stat43</span>The Higher the Start, the Smaller the Rise</h2>
+  <p data-pid="60f16f">Mike reads that people with a high resting pulse at a first visit tend to have a lower one at the next, and people with a low one a higher one, as if the body pulls toward a set point. He tests it on one man whose true pulse is 70 and never changes, read twice with an error of 4 either way, each way as likely.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>first reading</th><th>second reading</th><th>change</th></tr>
+    <tr><th>66</th><td>66</td><td>0</td></tr>
+    <tr><th>66</th><td>74</td><td>+8</td></tr>
+    <tr><th>74</th><td>66</td><td>−8</td></tr>
+    <tr><th>74</th><td>74</td><td>0</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: change against the first reading">
+\text{start } 66:\ \text{mean change } \tfrac{0 + 8}{2} = +4 @@ a low start rises
+\htmlClass{new}{\text{start } 74:\ \text{mean change } \tfrac{-8 + 0}{2} = -4} @@ a high start falls
+  </pre>
+  <p data-pid="25361b">The error of the first reading sits in both the start and the change, with opposite signs, so a high start goes with a fall from noise alone. Read the change against the mean of the two readings instead, as 11stat25 read a difference against a mean: then a mean of 66 or 74 gives a change of 0, and a mean of 70 gives +8 and −8, which average 0: no lean.</p>
+  <p data-pid="c0f7aa">Start-and-change technique: <b>a change set against its own first reading will lean the higher-the-start, the-smaller-the-rise way from measurement error alone; before reading it as a law, set the change against the mean of the two readings, or against a third reading taken separately.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·stat4.3.1</span><span class="ph understand">understand</span>Why does measurement error alone make a change lean against its own first reading, and what should the change be set against instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13stat44">
+  <h2 class="sthead"><span class="stno">13stat44</span>A Famous Plot From Noise Alone</h2>
+  <p data-pid="b111bd">Sarah’s quiz club takes a test, and each member first guesses where they will rank, from 0 for bottom to 100 for top. She sorts the members into four quarters by their real rank and plots each quarter’s mean real rank and mean guess. The bottom quarter guesses far too high and the top quarter a little too low. It looks as if the weakest cannot see how weak they are.</p>
+  <p data-pid="17d42b">Now build guesses in which everyone has the same insight: each guess is 60, a shared hopefulness, plus 0.3 of the member’s distance from the middle rank of 50, plus luck that has nothing to do with skill.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>quarter</th><th>mean real rank</th><th>mean guess</th><th>guess less rank</th></tr>
+    <tr><th>bottom</th><td>10</td><td>60 + 0.3 × (10 − 50) = 48</td><td>+38</td></tr>
+    <tr><th>second</th><td>40</td><td>57</td><td>+17</td></tr>
+    <tr><th>third</th><td>60</td><td>63</td><td>+3</td></tr>
+    <tr><th>top</th><td>90</td><td>72</td><td>−18</td></tr>
+  </table></div>
+  <p data-pid="6a6991">The famous pattern appears, though every member’s guess was made the same way. Guesses and ranks are tied with r below 1, so the guesses for each quarter sit nearer their own mean than the ranks do (13stat42), and the shared 60 lifts them all. A hard test, where everyone guesses low, shifts the guesses down instead and gives the opposite pattern at the top.</p>
+  <p data-pid="ba1be0">Sorted-groups technique: <b>when groups are sorted by one measure and their means on a second are compared with the first, the second means sit nearer their own mean by the factor r, plus any shift shared by all; before reading a gap as a difference between groups, build the gap that equal insight and a common shift would give, and compare.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·stat4.4.1</span><span class="ph understand">understand</span>When groups are sorted by one measure and compared on a second, what two things make the gap appear even if every member behaves alike?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13stat45">
+  <h2 class="sthead"><span class="stno">13stat45</span>A Line Along the Empty Corner</h2>
+  <p data-pid="66d3da">Jean records, for each of her apple trees, the water it got each week and the fruit it gave. Trees with plenty of water give anything from a little fruit to a lot: pests, shade and age matter too. But no tree with little water gave much fruit. The upper left of the cloud is empty.</p>
+  <p data-pid="0c5407">The best line (13stat2) runs through the middle and answers “on average”. Jean wants another question answered: for a given crop, how much water is needed at least? From here on, a <i>ceiling line</i> is a line along the edge of the cloud’s empty corner, with every point on or below it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s ceiling line, water in litres, fruit in kg">
+\text{edge points } (2, 0) \text{ and } (10, 40) @@ the corner’s edge
+\text{fruit} \le 5 \times (\text{water} - 2) @@ a line from a point (13k1)
+\htmlClass{new}{\text{for } 20 \text{ kg: water} \ge 6} @@ needed, not enough
+  </pre>
+  <p data-pid="494957">Ceiling technique: <b>when a cloud’s upper-left corner is empty, draw a line along its edge with every point on or below it; read across from each level of y to the least x that allows it, which is needed for that level though it does not bring it about.</b> A tree with 6 litres may still give little fruit; a tree with less cannot give 20 kg.</p>
+  <p data-pid="6d8e3f">The bigger the empty corner, as a share of the box the data fill, the more the condition matters. One stray point in the corner, a misread label or a tree watered by rain nobody counted, moves the whole line, so the points near the edge are checked first.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·stat4.5.1</span><span class="ph understand">understand</span>What question does a ceiling line along an empty corner answer that the best line does not, and why must the points near its edge be checked first?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13stat46">
+  <h2 class="sthead"><span class="stno">13stat46</span>Moves to Watch Out For</h2>
+  <p data-pid="f400fb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+r = 0.3 \text{ looks round, so no link}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; points one spread right still sit a third of a spread up (13stat41)
+\text{draw the long axis: that is the best line}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the best line is flatter by the factor r (13stat42)
+\text{high starters rise least, so they respond less}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; error in the first reading alone gives that lean (13stat43)
+\text{the bottom quarter overrates, so lacks insight}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; equal insight and a shared shift give the same plot (13stat44)
+\text{the best line says how much } x \text{ is needed}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; needed is read from a ceiling line along the empty corner (13stat45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·stat4.6.1</span><span class="ph understand">understand</span>Which move above reads a lack of insight into a sorted plot, and what plot built with equal insight shows the mistake?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·stat4.7.1</span><span class="tagq">do</span>Make up ten pairs with a correlation you choose, put both in standard scores, and check how near the points about one spread to the right sit to that correlation.</div>
+  <div class="chq"><span class="chid">13·stat4.7.2</span><span class="tagq">make</span>Make a set of paired readings in which the change against the first reading leans one way and the change against the mean of the two readings shows no lean at all.</div>
+  <div class="chq"><span class="chid">13·stat4.7.3</span><span class="tagq">converse</span>Sorting by one measure pulls the second toward its mean. Decide whether sorting by the second pulls the first toward its mean too, and what the sorted plot then shows.</div>
+  <div class="chq"><span class="chid">13·stat4.7.4</span><span class="tagq">edge</span>Find what the long-axis line and the best line do when the correlation is zero, and what the drift back is then.</div>
+  <div class="chq"><span class="chid">13·stat4.7.5</span><span class="tagq">open</span>A ceiling line moves with one stray point. Propose a rule for drawing it that one stray point cannot move, and say what the rule gives up.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13stat3.html">← 13·stat3 · did the change cause the jump?</a><a href="r13concl.html">13·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="8080de">Reading r by eye is trained by the online game <b>Guess the Correlation</b>. The long-axis line is the <b>SD line</b>, and its gap from the <b>regression line</b> is <b>regression to the mean</b>. “The higher the start, the smaller the rise” is <b>Wilder’s law of initial value</b>, and its noise-alone version is <b>regression to the mean</b> in a change score; setting a change against the mean of two readings follows the <b>Bland-Altman</b> plot, and the leaning version is <b>Oldham’s</b> problem. The plot of self-guesses by quarter is the <b>Dunning-Kruger effect</b>, and the shared upward shift is <b>illusory superiority</b>, or the <b>better-than-average effect</b>; its downward version on hard tasks is the <b>worse-than-average effect</b>. Drawing a line along an empty corner is <b>necessary condition analysis</b>, its line is the <b>ceiling line</b>, and the empty corner’s share of the box is its <b>effect size</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e0595a">Francis Galton found in 1886 that children of tall parents are less far from the mean than their parents, and Karl Pearson gave r its modern form in 1896. David Freedman, Robert Pisani and Roger Purves made the SD line a teaching tool in their textbook <i>Statistics</i> of 1978. Joseph Wilder stated his law of initial value for pulse and blood pressure in the 1950s. Justin Kruger and David Dunning published their plot of self-ratings by quarter in 1999; Joachim Krueger and Ross Mueller argued in 2002 that much of it is regression to the mean plus a shared shift. Ola Svenson found in 1981 that most drivers rate themselves above the median. Jan Dul set out necessary condition analysis in 2016.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

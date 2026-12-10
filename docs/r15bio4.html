@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15·bio4 · What Can a Rate Read Off a Trace Tell You?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r15bio3.html">← 15·bio3 how do you read a total from a curve?</a><a href="r15bio5.html">next: 15·bio5 how do you test a memory? →</a></p>
+  <div class="tags"><span class="tag bio">15·bio4 · biology</span></div>
+  <h1>What Can a Rate Read Off a Trace Tell You?</h1>
+  <p data-pid="cde2ca">What can a rate read off a trace tell you? A probe in a model head beside a phone reads temperature, and the first slope of its rise says how much power each kilogram of tissue is soaking up. A plate under a walker reads force, and the area under the trace says how much the walker’s momentum changed. Rung 13 read slopes and rung 15 reads areas; a trace from a body offers both. This page reads a heat dose off a first slope, a heartbeat off a body’s recoil, the stretchiness and emptying of a hollow organ, the forces of a stride and where they act, and the toughness of bone and shell as the area under a breaking curve.</p>
+  <p class="gesture" data-pid="42e656">Ask what the trace’s slope is a rate of, and what its area is a total of. A temperature’s slope is a power per heat held; a volume’s slope is a flow; the area under a force is an impulse (14phys6); the area under a force against a stretch is a work (12phys8, 15chem4). Read the slope early, before other things change it, and sum the area in strips (15h4).</p>
+</header>
+
+<section class="class step" data-step="15bio41">
+  <h2 class="sthead"><span class="stno">15bio41</span>Heat Dose From the First Slope</h2>
+  <p data-pid="cc270b">A phone is tested in a laboratory against a plastic head filled with a liquid that holds heat and carries current like the tissue of a head. A fine probe in the liquid reads its temperature as the phone sends at full power. The rise starts straight and then bends over, as warmed liquid passes heat to its cooler surroundings.</p>
+  <pre class="lines" data-k="ember" data-label="this page: probe readings, liquid holding 3500 J per kg per °C">
+0,\ 30,\ 60\ \text{s}:\ 22.00,\ 22.03,\ 22.06\ ^\circ\text{C} @@ straight at first
+\text{first slope: } 0.001\ ^\circ\text{C per s} @@ chord slopes agree (13chem2)
+\htmlClass{new}{3500 \times 0.001 = 3.5\ \text{W/kg}} @@ J per kg per s
+60 \text{ to } 300\ \text{s: } 0.14 / 240 \approx 0.0006 @@ later chords fall: the curve bends (14g1)
+  </pre>
+  <p data-pid="48fb87">From here on, the <i>heat dose</i> is the power absorbed per kilogram of tissue. Heat taken up is in proportion to mass and to the rise (11chem3), so its rate per kilogram is the heat held per kilogram per degree times the slope of the temperature. Later the tissue also loses heat, and the slope then reads absorbed less lost.</p>
+  <p data-pid="a78bd5">Heat-dose technique: <b>the power a tissue absorbs per kilogram is its heat held per kilogram per degree times the first slope of its temperature rise, read before heat has time to leak away; later slopes read less than the dose.</b> Limits for a phone at the head are set near 1.6 W/kg averaged over a gram of tissue, or 2 W/kg over ten grams, depending on the country. The dose written from the electric field inside the tissue waits for the rungs that teach electric fields (34phys).</p>
+  <p data-pid="1a8fcf">The energy each kilogram takes up over a time is the area under the heat dose against time, in joules per kilogram. Light heats tissue too, mostly near the surface; red and near-infrared light, between about 650 and 950 nm, is absorbed least by blood and by water, so it reaches deepest and spreads its heat furthest in.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio4.1.1</span><span class="ph understand">understand</span>Why is the heat dose read from the first slope of the temperature rise, and what does a later slope measure instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15bio42">
+  <h2 class="sthead"><span class="stno">15bio42</span>A Heartbeat by Recoil</h2>
+  <p data-pid="467da9">Lie still on a table that can slide with almost no friction, and it twitches with every heartbeat. As the heart throws blood toward the head, the body kicks the other way, and a force sensor holding the table reads the kick. Modern versions hide the sensor in a bed or a bathroom scale.</p>
+  <p data-pid="65e69a">The blood and the body push on each other with equal and opposite forces (14phys2), so the area under the first wave of the force trace is the momentum given to the thrown blood (14phys6). From here on, the <i>throw wave</i> is that first wave. Divide by the blood’s speed, read by ultrasound, for the mass thrown.</p>
+  <pre class="lines" data-k="ember" data-label="this page: strips of 0.02 s">
+0.02(0.3 + 0.7 + 1.0 + 0.8 + 0.3) @@ force at the middles, N
+= 0.062\ \text{N·s} @@ momentum of the throw
+0.062 / 0.9\ \text{m/s} \approx 0.069\ \text{kg} @@ mass of blood thrown
+\htmlClass{new}{69\ \text{g} / 1.06\ \text{g per mL} \approx 65\ \text{mL}} @@ the stroke volume
+  </pre>
+  <p data-pid="bdea32">Recoil technique: <b>the area under the first wave of a body’s recoil trace is the momentum the heart gave the blood it threw; divided by the blood’s speed, it gives the volume thrown.</b> The later waves come as blood turns at the top of the main artery and slows. Over a whole beat the blood ends moving as it began, so all the waves’ areas add to 0, which is why only the first is read.</p>
+  <p data-pid="98a561">A microphone on the chest records the heart sounds on the same clock, and a sensor on the skin over a working muscle records its small shaking as the fibres fire. Both are traces of motion read at the body’s surface.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio4.2.1</span><span class="ph understand">understand</span>Why does the area under the first wave of a recoil trace give the blood thrown, and why do all the waves of a whole beat add to nothing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15bio43">
+  <h2 class="sthead"><span class="stno">15bio43</span>Filling and Emptying a Hollow Organ</h2>
+  <p data-pid="e1968b">To test a bladder, a clinician fills it through a fine tube at 50 mL a minute and reads the pressure inside as it fills. A healthy bladder stretches easily: its pressure barely rises until it is near full. A stiff one climbs fast, and a high pressure held for long can harm the kidneys above it.</p>
+  <p data-pid="51adea">From here on, an organ’s <i>give</i> is the volume added over the pressure rise it caused, the slope of volume against pressure. Then the person empties it into a meter that reads volume over time; the slope of that record is the flow (13a), and the area under the flow is the volume passed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: filling, then emptying in strips of 2 s">
+\text{filled } 400\ \text{mL, rise } 6\ \text{cmH}_2\text{O} @@ give about 67 mL per cmH₂O
+\text{stiff: } 400\ \text{mL, rise } 40 @@ give 10: too stiff
+2(5 + 13 + 20 + 23 + 22 + 19 + 14 + 9 + 5 + 2) @@ flow at the middles, mL/s
+\htmlClass{new}{= 264\ \text{mL, peak } 23\ \text{mL/s}} @@ average 13.2 over 20 s (15f3)
+  </pre>
+  <p data-pid="5e0972">Hollow-organ technique: <b>fill a hollow organ at a known rate and read its give as volume added over pressure rise; empty it and read the flow as the slope of the volume passed, its peak and the shape of its curve, with the area under the flow as the volume.</b> A healthy emptying curve is a smooth hump; a long low plateau says the outlet is narrowed, and a broken run of humps says the person is straining.</p>
+  <p data-pid="f36373">The gullet is read with a tube carrying pressure sensors every centimetre. A swallow sends a band of squeeze down it, and its vigour is the area under pressure taken over both the length and the time, a sum over two directions at once that rung 28 carries. A balloon probe reads the gullet’s outlet the other way round: its width over the pressure that opens it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio4.3.1</span><span class="ph understand">understand</span>What do the give of a hollow organ and the slope and area of its emptying record each tell, and what does the emptying curve’s shape add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15bio44">
+  <h2 class="sthead"><span class="stno">15bio44</span>A Stride on a Force Plate</h2>
+  <p data-pid="058594">Sarah, who weighs 600 N, walks across a plate set in the floor of a gait laboratory. Each foot is on the ground for about 60 parts in 100 of a stride and in the air for 40; for two short stretches, at each end of a foot’s time down, both feet are on the ground. The plate’s upward force under one foot draws two humps, each above her weight, with a dip below her weight between them.</p>
+  <p data-pid="52b1ec">From here on, a foot’s <i>stance</i> is its time on the ground and its <i>swing</i> its time in the air. The first hump is the heel taking the body’s fall, the dip the body vaulting over a straight leg, and the second hump the toes pushing off. The area under the trace is the upward impulse (14phys6).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one foot, strips of 0.1 s; stride 1.0 s">
+0.1(300 + 680 + 480 + 460 + 680 + 400) @@ force at the middles, N
+= 300\ \text{N·s} @@ one foot’s impulse
+2 \times 300 = 600\ \text{N·s} @@ both feet in one stride
+\htmlClass{new}{600 \times 1.0 = 600\ \text{N·s}} @@ weight times stride time: equal
+  </pre>
+  <p data-pid="6d23f0">Stride technique: <b>over a whole stride the body’s upward momentum returns to its start, so the area under the upward force of both feet equals the weight times the stride time, and the average force is the weight (15f3); the area above the weight in a hump is upward momentum gained, the area below it in the dip is momentum lost.</b> Running has one taller hump, two to three times the weight, and a time with no foot down at all.</p>
+  <p data-pid="3b10a5">A runner’s carbon blade is a spring under the same force. The area under force against how far it squashes, on the way down, is the energy it stores (12phys8); on the way up it gives most of it back, and the area inside the loop of down and up is what it loses, as in 15bio27’s work loop.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio4.4.1</span><span class="ph understand">understand</span>Why does the area under the upward force of both feet over a whole stride equal the weight times the stride time, and what do the parts of a hump above and below the weight mean?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15bio45">
+  <h2 class="sthead"><span class="stno">15bio45</span>Where the Foot Presses</h2>
+  <p data-pid="9061a4">The same plate stands on a sensor at each end, 0.6 m apart. As Sarah’s foot rolls from heel to toe, the share of her weight on the front sensor grows. From here on, the <i>pressing point</i> is the single point where the whole upward force could act and have the same turning effect.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sensors 0.6 m apart">
+\text{front } 400\ \text{N, back } 200\ \text{N} @@ together 600 N
+\text{turning about the back: } 400 \times 0.6 = 240 @@ N·m (12phys3)
+\htmlClass{new}{240 / 600 = 0.4\ \text{m from the back}} @@ the pressing point
+  </pre>
+  <p data-pid="c77b21">Pressing-point technique: <b>the pressing point of a foot on a plate is the turning effect of the readings about a chosen point divided by the total force; followed through a stance, it runs from heel to toe.</b> A path that wanders sideways, or stalls, shows the foot is not rolling as it should.</p>
+  <p data-pid="335ff1">A mat of many small pressure cells maps the press under each part of the foot: each cell’s force is its pressure times its area (15chem1), and they add to the plate’s total. High peaks under the ball of the foot warn of sores in people who have lost feeling there. And a clinician can score balance and walking by eye, on a short list of tasks marked for steadiness; a low total warns that a person is likely to fall.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio4.5.1</span><span class="ph understand">understand</span>How is the pressing point of a foot found from the readings of a force plate, and what does its path through a stance show?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15bio46">
+  <h2 class="sthead"><span class="stno">15bio46</span>The Toughness of Bone, Shell and Wood</h2>
+  <p data-pid="e94a1c">Bone, the shiny inner layer of a shell and wood are mostly stiff stuff that alone would crack like chalk or glass, yet they are far harder to break. A tester notches a strip of bone, bends it slowly until the crack has run through, and records the force against how far the jaws have moved.</p>
+  <p data-pid="3ac1fc">The area under force against movement is the work done to break the strip (12phys8). From here on, the strip’s <i>toughness</i> is that work over the area of crack it made. The notched strip leaves a section 5 mm by 4 mm to break, 20 mm².</p>
+  <pre class="lines" data-k="ember" data-label="this page: strips of 0.1 mm">
+0.1(40 + 80 + 100 + 90 + 60 + 30 + 10) @@ force at the middles, N
+= 41\ \text{N·mm} = 0.041\ \text{J} @@ the work to break it
+\htmlClass{new}{0.041 / (2 \times 10^{-5}\ \text{m}^2) \approx 2000\ \text{J/m}^2} @@ its toughness
+  </pre>
+  <p data-pid="6e0760">A crack grows when the stored stretch energy it frees, per area of new crack, is at least the toughness. These materials raise the toughness as the crack goes. In shell, a crack must wander round brick-like plates; in bone, round the long tubes of its build; the wandering makes more surface for each step forward. And fibres left whole behind the tip hold the faces together, so they must be pulled apart too.</p>
+  <p data-pid="f41c76">Toughness technique: <b>toughness is the area under force against movement, the work of breaking, over the area of crack made; a crack runs while the energy it frees per area beats the toughness, and bone, shell and wood stop cracks by making them wander and by bridging them behind the tip.</b> Wood shows the bridging plainest: split along the grain it parts easily, but across the grain every fibre must break or pull out. How the energy freed depends on the crack’s length and the load is 33strc’s work.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio4.6.1</span><span class="ph understand">understand</span>How is toughness read from a breaking test, and how do natural materials make a crack need more work than their minerals alone would?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15bio47">
+  <h2 class="sthead"><span class="stno">15bio47</span>Moves to Watch Out For</h2>
+  <p data-pid="67a955">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{read the heat dose from a late slope}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; by then heat leaks away and the slope reads less than the dose (15bio41)
+\text{add all the recoil waves for the throw}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; over a whole beat they add to 0; only the first wave is the throw (15bio42)
+\text{give} = \text{pressure rise over volume added}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; give is volume added over pressure rise: a stiff organ has small give (15bio43)
+\text{a hump above the weight, so the walker is rising}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; force above the weight adds upward momentum; the body may still be falling, more slowly (15bio44)
+\text{pressing point} = \text{total force over turning effect}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it is turning effect over total force, a distance (15bio45)
+\text{toughness} = \text{the greatest force}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; toughness is the area under the curve over the crack area, not its peak (15bio46)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·bio4.7.1</span><span class="ph understand">understand</span>Which move above reads a rate late in a trace, and what has changed by then?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">15·bio4.8.1</span><span class="tagq">do</span>Make up temperature readings that rise straight and then bend over, and find the heat dose from them for a tissue whose heat held per kilogram per degree you choose.</div>
+  <div class="chq"><span class="chid">15·bio4.8.2</span><span class="tagq">make</span>Make up an emptying record whose peak flow is normal but whose shape suggests a problem, and say what its area and its average flow are.</div>
+  <div class="chq"><span class="chid">15·bio4.8.3</span><span class="tagq">converse</span>Over a whole stride the average upward force is the weight. Decide whether a trace whose average is the weight must come from steady walking, and give an example or a reason.</div>
+  <div class="chq"><span class="chid">15·bio4.8.4</span><span class="tagq">edge</span>A material breaks with no bending before the crack runs. Say what its force against movement looks like and what that does to its toughness.</div>
+  <div class="chq"><span class="chid">15·bio4.8.5</span><span class="tagq">open</span>Say what you would measure to decide whether a heat dose averaged over a gram or over ten grams better guards the tissue that heats most.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r15bio3.html">← 15·bio3 · how do you read a total from a curve?</a><a href="r15bio5.html">15·bio5 · how do you test a memory? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="c9ee52">The heat dose is the <b>specific absorption rate</b>, the plastic head a <b>phantom</b>, and the red to near-infrared band the <b>near-infrared window</b> or <b>therapeutic window</b>. The recoil table is <b>ballistocardiography</b>, its waves named H, I, J and K; the chest record is the <b>phonocardiogram</b> and the muscle record the <b>mechanomyogram</b>. Filling and reading the bladder is <b>cystometry</b>, the give is <b>bladder compliance</b>, and the emptying record is <b>uroflowmetry</b>, giving the <b>urine flow rate</b> and its peak. The gullet test is <b>high-resolution manometry</b> in an <b>esophageal motility study</b>, its vigour the <b>distal contractile integral</b>, and the balloon probe the <b>functional lumen imaging probe</b>. The stride is the <b>gait cycle</b> of <b>bipedal gait</b>, with <b>stance phase</b>, <b>swing phase</b> and <b>double support</b>; the plate is a <b>force platform</b> in <b>gait analysis</b>, and the pressing point is the <b>centre of pressure</b>. The pressure mat is <b>pedobarography</b>, the scored walk the <b>Tinetti test</b>, and the blade a <b>running blade</b>. Toughness as defined here is the <b>work of fracture</b>; the energy freed per crack area is the <b>energy release rate</b>, the balance is the <b>Griffith criterion</b>, toughness that rises as the crack grows is a <b>rising R-curve</b>, and the wandering and holding are <b>crack deflection</b> and <b>crack bridging</b>, the subject of <b>fracture of biological materials</b>; the shell layer is <b>nacre</b>, and the tubes of bone are <b>osteons</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a6436a">Isaac Starr built the low-friction recoil table in 1939. Alan Griffith set out the energy balance of a crack in 1921. Mary Tinetti published her balance and gait score in 1986. Ann Jackson, Julian Vincent and Robert Turner measured the work of fracture of nacre in 1988, and John Currey measured that of bone over many years from the 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
