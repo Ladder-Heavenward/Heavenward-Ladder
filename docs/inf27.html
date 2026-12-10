@@ -52,27 +52,27 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
   <div class="tags"><span class="tag now">∞8 · research front</span></div>
   <h1>Can a Quantum Computer Factor a Number?</h1>
   <p data-pid="eac473">Can a quantum computer factor a number? The physics annex of rung thirty nine built a qubit, a pair of qubits that share one state, and a recipe that splits a number into two factors once the period of its powers on a clock is known. It left the hard part as a promise: a quantum circuit finds the period fast. This page keeps that promise. It builds how the parts of a state add before they are squared, so that two roads to one answer can cancel; how many qubits make one space whose size doubles with each qubit added; and how a transform of turnings, run on qubits and never written out as a list, makes the readings that betray the period likely and every other reading rare. Then it runs the whole method on small numbers by hand, counts its steps against the best ordinary method, and sets that count beside the machines that exist. The method was found in 1994. Every number it has factored on a real machine, 15 and 21, was factored with a circuit chosen from the known answer.</p>
-  <p class="gesture" data-pid="d0a90d">The parts of a state add before they are squared, so roads can cancel: H, a turn by φ, and H read 1 with chance sin²(φ/2). m qubits make a space of dimension 2ᵐ. The turning transform on a register spread over x₀ + jr reads only multiples of Q/r; when r does not divide Q, the reading k still gives c/r as a convergent of k/Q once Q ≥ N². One run costs about n³ gates for an n-digit N, against more than every power of n for the best ordinary method. The machines built so far hold hundreds of noisy qubits; a 2048-digit run is estimated to need hundreds of thousands to a million.</p>
+  <p class="gesture" data-pid="d0a90d">The parts of a state add before they are squared, so roads can cancel: the even-spread gate, a turn by φ, and the even-spread gate read 1 with chance sin²(φ/2). m qubits make a space of dimension 2ᵐ. The turning transform on a register spread over x₀ + jr reads only multiples of Q/r; when r does not divide Q, the reading k still gives c/r as a convergent of k/Q once Q ≥ N². One run costs about n³ gates for an n-digit N, against more than every power of n for the best ordinary method. The machines built so far hold hundreds of noisy qubits; a 2048-digit run is estimated to need hundreds of thousands to a million.</p>
 </header>
 
 <section class="class step" data-step="inf27.1">
   <h2 class="sthead"><span class="stno">inf27.1</span>A Turning of Length 1, and Roads That Cancel</h2>
   <p data-pid="8c7a1b">41·phys.1 made a qubit a vector ψ = u|0⟩ + v|1⟩ of size one, with u and v complex. Write each part as its size times a turning (26a): u = |u|e^(iα), v = |v|e^(iβ). Turning the whole vector, e^(iγ)ψ, changes no chance, since sizes multiply (25c) and |e^(iγ)| = 1. The turning between the parts, e^(i(β − α)), is not seen by a reading along |0⟩, |1⟩ either. A gate can make it seen.</p>
-  <p data-pid="1f23bf">Two-roads technique: <b>if T_φ leaves |0⟩ and sends |1⟩ to e^(iφ)|1⟩, then the run H, T_φ, H sends |0⟩ to ½(1 + e^(iφ))|0⟩ + ½(1 − e^(iφ))|1⟩, and reads 1 with chance sin²(φ/2).</b></p>
+  <p data-pid="1f23bf">Two-roads technique: <b>if T_φ leaves |0⟩ and sends |1⟩ to e^(iφ)|1⟩, then the run even-spread, T_φ, even-spread sends |0⟩ to ½(1 + e^(iφ))|0⟩ + ½(1 − e^(iφ))|1⟩, and reads 1 with chance sin²(φ/2).</b></p>
   <pre class="lines" data-k="ember" data-label="this page: the two-roads technique">
-H|0\rangle = \tfrac{1}{\sqrt2}(|0\rangle + |1\rangle) @@ 41·phys.5
+|0\rangle \mapsto \tfrac{1}{\sqrt2}(|0\rangle + |1\rangle) @@ the even-spread gate (41·phys.5)
 T_\varphi:\ \ \tfrac{1}{\sqrt2}(|0\rangle + e^{i\varphi}|1\rangle) @@ only the turning between the parts moves
-H:\ \ \tfrac12(|0\rangle + |1\rangle) + \tfrac{e^{i\varphi}}{2}(|0\rangle - |1\rangle) @@ H is straight (27c), applied to each part
+\text{even-spread}:\ \ \tfrac12(|0\rangle + |1\rangle) + \tfrac{e^{i\varphi}}{2}(|0\rangle - |1\rangle) @@ the even-spread gate is straight (27c), applied to each part
 = \tfrac12(1 + e^{i\varphi})|0\rangle + \tfrac12(1 - e^{i\varphi})|1\rangle @@ two roads to each reading, added
 \tfrac14|1 - e^{i\varphi}|^2 = \tfrac14(2 - 2\cos\varphi) @@ |z|² = z times its mirror (25c)
 \htmlClass{new}{\sin^2(\varphi/2)} \quad \blacksquare @@ the half-angle identity (21k)
   </pre>
-  <p data-pid="c9a0ad">At φ = 0 the two roads to |1⟩ carry +½ and −½, and the chance is 0: H run twice never reads 1. A coin tossed twice would give 1 half the time. At φ = π/3 the chance is ¼, and at φ = π it is 1. Parts add before they are squared, chances never do; that is interference. A factoring circuit is a way of arranging the roads so that the wrong answers cancel.</p>
+  <p data-pid="c9a0ad">At φ = 0 the two roads to |1⟩ carry +½ and −½, and the chance is 0: the even-spread gate run twice never reads 1. A coin tossed twice would give 1 half the time. At φ = π/3 the chance is ¼, and at φ = π it is 1. Parts add before they are squared, chances never do; that is interference. A factoring circuit is a way of arranging the roads so that the wrong answers cancel.</p>
   <section class="slides" id="sl1"><div class="eyebrow">The slides · two roads · ← → keys work</div></section>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
-      <li><span class="qid">∞8.1.1</span><span class="ph understand">understand</span>What does the two-roads technique say? <br>Why does H run twice never read 1, when a coin tossed twice gives 1 half the time?</li>
+      <li><span class="qid">∞8.1.1</span><span class="ph understand">understand</span>What does the two-roads technique say? <br>Why does the even-spread gate run twice never read 1, when a coin tossed twice gives 1 half the time?</li>
     </ol>
   </section>
 </section>
@@ -80,11 +80,11 @@ H:\ \ \tfrac12(|0\rangle + |1\rangle) + \tfrac{e^{i\varphi}}{2}(|0\rangle - |1\r
 <section class="class step" data-step="inf27.2">
   <h2 class="sthead"><span class="stno">inf27.2</span>Many Qubits, One Product of Spaces</h2>
   <p data-pid="625a5e">41·phys.2 gave two qubits four dimensions, and 48h1’s grid-space technique says why: the joint space is ℂ² ⊗ ℂ². 48h2 found that the states 41·phys called entangled are the members of rank above 1. The difference here is the count for many qubits, and what one gate does to the whole.</p>
-  <p data-pid="1478b7">Register-size technique: <b>m qubits have the joint space ℂ² ⊗ ⋯ ⊗ ℂ², of dimension 2ᵐ, with basis |x⟩ for x from 0 to 2ᵐ − 1 written in twos; a gate G on one qubit acts on the whole as G ⊗ I ⊗ ⋯ ⊗ I, and H on each of the m qubits sends |0⋯0⟩ to the even spread 2^(−m/2) Σₓ |x⟩.</b></p>
+  <p data-pid="1478b7">Register-size technique: <b>m qubits have the joint space ℂ² ⊗ ⋯ ⊗ ℂ², of dimension 2ᵐ, with basis |x⟩ for x from 0 to 2ᵐ − 1 written in twos; a gate G on one qubit acts on the whole as G ⊗ I ⊗ ⋯ ⊗ I, and the even-spread gate on each of the m qubits sends |0⋯0⟩ to the even spread 2^(−m/2) Σₓ |x⟩.</b></p>
   <pre class="lines" data-k="ember" data-label="this page: the register-size technique">
 \dim\,(\mathbb C^2)^{\otimes m} = 2 \cdot 2 \cdots 2 = 2^m @@ the grid-space technique, m − 1 times
 (G \otimes I)(v \otimes w) = Gv \otimes w @@ straight in each slot, fixed on the basis (48h1)
-H|0\rangle \otimes \cdots \otimes H|0\rangle = \textstyle\prod_{j=1}^{m} \tfrac{1}{\sqrt2}(|0\rangle + |1\rangle) @@ m gates, one on each qubit
+\text{even-spread on each of } |0\rangle \otimes \cdots \otimes |0\rangle:\ \textstyle\prod_{j=1}^{m} \tfrac{1}{\sqrt2}(|0\rangle + |1\rangle) @@ m gates, one on each qubit
 = 2^{-m/2} \textstyle\sum_{x_1, \ldots, x_m \in \{0, 1\}} |x_1 x_2 \cdots x_m\rangle @@ multiply out: one part chosen from each factor
 \htmlClass{new}{2^{-m/2} \textstyle\sum_{x=0}^{2^m - 1} |x\rangle} \quad \blacksquare @@ x₁x₂⋯xₘ read as a number in twos
   </pre>
@@ -130,13 +130,13 @@ k \in \{0, 4, 8, 12\},\ \ \tfrac{k}{16} = 0, \tfrac14, \tfrac12, \tfrac34 @@ eac
 <section class="class step" data-step="inf27.4">
   <h2 class="sthead"><span class="stno">inf27.4</span>The Transform, One Qubit at a Time</h2>
   <p data-pid="29fa6d">As a grid the transform has Q² entries, and 32k2’s halving costs about Q log₂ Q steps on a list of Q numbers. For m = 4096 qubits the list has 2⁴⁰⁹⁶ entries, more than any machine holds. A quantum circuit never forms the list. It works on the m qubits, because the transform of one |x⟩ is a product.</p>
-  <p data-pid="a37c0a">Qubit-by-qubit technique: <b>with k = k₁2^(m−1) + ⋯ + kₘ written in twos, F|x⟩ is the product over l from 1 to m of (|0⟩ + e^(2πi x/2^l)|1⟩)/√2, the lth factor on the qubit kₗ; that factor depends only on the last l digits of x, and is made by one H and l − 1 turnings, each worked by one other qubit; so the transform takes m(m + 1)/2 gates.</b></p>
+  <p data-pid="a37c0a">Qubit-by-qubit technique: <b>with k = k₁2^(m−1) + ⋯ + kₘ written in twos, F|x⟩ is the product over l from 1 to m of (|0⟩ + e^(2πi x/2^l)|1⟩)/√2, the lth factor on the qubit kₗ; that factor depends only on the last l digits of x, and is made by one even-spread gate and l − 1 turnings, each worked by one other qubit; so the transform takes m(m + 1)/2 gates.</b></p>
   <pre class="lines" data-k="ember" data-label="this page: the qubit-by-qubit technique">
 \omega^{xk} = e^{2\pi i\, x \sum_l k_l 2^{m-l}/2^m} @@ k in twos, ω = e^(2πi/2ᵐ)
 = \textstyle\prod_{l=1}^{m} e^{2\pi i\, x k_l/2^l} @@ the growth function turns adding into multiplying (26b)
 \tfrac{1}{\sqrt Q}\textstyle\sum_{k}\prod_l e^{2\pi i x k_l/2^l}|k_1 \cdots k_m\rangle = \prod_l \tfrac{1}{\sqrt2}\big(|0\rangle + e^{2\pi i x/2^l}|1\rangle\big) @@ each kₗ is 0 or 1, chosen freely: inf27.2 multiplied out, run backwards
 e^{2\pi i x/2^l} \text{ depends only on } x \bmod 2^l @@ e^(2πi) = 1 removes the higher digits
-\htmlClass{new}{m + \tfrac{m(m-1)}{2} = \tfrac{m(m+1)}{2} \text{ gates}} \quad \blacksquare @@ one H and l − 1 worked turnings for the lth factor
+\htmlClass{new}{m + \tfrac{m(m-1)}{2} = \tfrac{m(m+1)}{2} \text{ gates}} \quad \blacksquare @@ one even-spread gate and l − 1 worked turnings for the lth factor
   </pre>
   <pre class="lines" data-k="ember" data-label="this page: m = 2, x = 1">
 l = 1:\ \tfrac{1}{\sqrt2}(|0\rangle + e^{i\pi}|1\rangle) = \tfrac{1}{\sqrt2}(|0\rangle - |1\rangle) @@ on k₁, the digit worth 2
@@ -273,7 +273,7 @@ m \text{ qubits can be read out as } 2^m \text{ numbers}\,? @@ &lt;span class="v
 <section class="extra basement">
   <div class="eyebrow">The cellar · there if you want it</div>
   <h3>The accepted names</h3>
-  <p>The run H, T_φ, H is a Mach–Zehnder interferometer in circuit form, and T_φ a phase gate. The register-size technique is the tensor product of qubit spaces, with H on every qubit the Walsh–Hadamard transform. The turning transform is the quantum Fourier transform, the period-peak and nearest-peak techniques are its use in order finding, and the qubit-by-qubit technique is its product formula; dropping the small turnings gives the approximate quantum Fourier transform. The staircase step is the continued fraction algorithm, resting on Legendre’s theorem. The whole run is Shor’s algorithm; the whole-run technique’s chance is the bound 1 − 2^(1−k) for N with k distinct odd prime factors. The best ordinary method is the general number field sieve, with running time L_N[1/3, (64/9)^(1/3)]. The bound on reading out qubits is Holevo’s bound (1973). The question of oq.5 is the hidden subgroup problem, and graph isomorphism is its case for the shuffles.</p>
+  <p>The run even-spread, T_φ, even-spread is a Mach–Zehnder interferometer in circuit form, and T_φ a phase gate. The register-size technique is the tensor product of qubit spaces, with the even-spread gate (the Hadamard gate, H) on every qubit the Walsh–Hadamard transform. The turning transform is the quantum Fourier transform, the period-peak and nearest-peak techniques are its use in order finding, and the qubit-by-qubit technique is its product formula; dropping the small turnings gives the approximate quantum Fourier transform. The staircase step is the continued fraction algorithm, resting on Legendre’s theorem. The whole run is Shor’s algorithm; the whole-run technique’s chance is the bound 1 − 2^(1−k) for N with k distinct odd prime factors. The best ordinary method is the general number field sieve, with running time L_N[1/3, (64/9)^(1/3)]. The bound on reading out qubits is Holevo’s bound (1973). The question of oq.5 is the hidden subgroup problem, and graph isomorphism is its case for the shuffles.</p>
   <h3>Who said it first</h3>
   <p>Richard Feynman argued for quantum simulation at the 1981 MIT conference on the physics of computation (published 1982); Yuri Manin had made a similar suggestion in 1980. David Deutsch described the universal quantum computer in 1985. Ethan Bernstein and Umesh Vazirani defined BQP in 1993, and Daniel Simon found the first exponential separation with an oracle in 1994. Peter Shor gave the algorithm in 1994; Don Coppersmith gave the fast circuit for the transform, and its approximate form, the same year; Alexei Kitaev recast it as phase estimation in 1995. Lieven Vandersypen and colleagues at IBM Almaden and Stanford factored 15 by NMR in 2001; Enrique Martín-López and colleagues at Bristol factored 21 in 2012; John Smolin, Graeme Smith and Alexander Vargo wrote “Oversimplifying quantum factoring” in 2013. Craig Gidney and Martin Ekerå gave the 2019 estimate, Gidney the 2025 one. Fabrice Boudot, Pierrick Gaudry, Aurore Guillevic, Nadia Heninger, Emmanuel Thomé and Paul Zimmermann factored RSA-250 in 2020. Oded Regev gave a quantum factoring method with fewer gates per run in 2023. Wouter Castryck and Thomas Decru broke SIKE in 2022. Yilei Chen posted and withdrew the lattice claim in April 2024.</p>
   <h3>A proof that is not allowed</h3>
@@ -292,7 +292,7 @@ const mm=(v,d)=>fm(v,d).replace('-','−');
 const Nw='\\htmlClass{new}';
 
 stepper('#sl1',[
-  {k:'ember',kl:'spread',t:R`H|0\rangle = \tfrac{1}{\sqrt2}(|0\rangle + |1\rangle)`,n:`Two equal parts.`},
+  {k:'ember',kl:'spread',t:R`|0\rangle \mapsto \tfrac{1}{\sqrt2}(|0\rangle + |1\rangle)`,n:`Two equal parts.`},
   {k:'ember',kl:'turn',t:R`T_\varphi`,n:`Only the turning between them.`},
   {k:'ember',kl:'so',t:R`\htmlClass{new}{\sin^2(\varphi/2)}`,n:`Parts add before squaring.`}
 ],{title:'The slides · two roads · ← → keys work'});
