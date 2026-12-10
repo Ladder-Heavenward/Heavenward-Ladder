@@ -2805,7 +2805,7 @@ const href=(p,id)=>p+'.html'+(id?'#'+id:'');
    newsflash, conclusion; floor pages around their rungs), then the footing. Subject annexes, the blue sky and the index have no place. */
 const FK='ladder:furthest';
 const furthest=()=>{ try{ return JSON.parse(LS.getItem(FK)||'null'); }catch(e){ return null; } };
-const OPTX=/(phys|chem|bio|comp|eng|econ|logi|crypt|nav)\d*$/;
+const OPTX=/(phys|chem|bio|comp|eng|econ|logi|crypt|nav|stat|math)\d*$/; /* annextab (Andrew 2026-12-10): statistics and math annexes are off the climb too */
 function placeOf(stem){ const M=window.LADMAP; if(stem==='start') return -2000; if(stem==='intro') return -1000; /* the first run's pages, below floor 1 */ let m=String(stem||'').match(/^floor(\d+)(concl)?$/);
   if(m){ if(!M) return null; const F=M.find(x=>x[0]===+m[1]); if(!F||!F[1].length) return null; return m[2]?F[1][F[1].length-1][0]*1000+960:F[1][0][0]*1000; }
   m=String(stem||'').match(/^r(\d+)(.*)$/); if(!m) return null; const r=+m[1], suf=m[2];
@@ -2889,8 +2889,10 @@ function footingView0(){
   const pageLink=dir=>{ /* floor 8 into the infinity series (Andrew 2026-11-14 17:40Z): once a step is supplied, the floor 8 summary
       climbs on to the first infinity step, and that step's previous is the floor 8 summary */
     if(window.LadderSky&&LadderSky.firstPage){ const fp=LadderSky.firstPage(); if(fp){ if(dir>0&&P==='floor8') return fp+'.html'; if(dir<0&&P===fp) return 'floor8.html'; } }
+    /* annextab: an annex moves only between annexes; where its row of open annexes ends there is no page that way (the tail's button opens the catalogue) */
+    const anx=OPTX.test(P)&&/^r\d\d/.test(P)&&document.querySelector('.pn');
     const a=document.querySelector(dir>0?'.pn .pnb.next[href], nav.nextrung a.pnb.next[href]':'.pn .pnb.prev[href], nav.nextrung a.pnb.prev[href]')
-      ||[...document.querySelectorAll('nav.nextrung a')].find(x=>dir>0?/→/.test(x.textContent):(/←/.test(x.textContent)&&!/index\.html$/.test(x.getAttribute('href')||'')));
+      ||(anx?null:[...document.querySelectorAll('nav.nextrung a')].find(x=>dir>0?/→/.test(x.textContent):(/←/.test(x.textContent)&&!/index\.html$/.test(x.getAttribute('href')||''))));
     const h=a&&a.getAttribute('href'); if(h&&(dir>0||!/^index\.html/.test(h))) return h;
     /* a floor page's links go back to the ladder only: its previous on the climb is the floor below's conclusion */
     const fm=dir<0&&P.match(/^floor(\d+)$/); return fm&&+fm[1]>1?'floor'+(+fm[1]-1)+'concl.html':null; };
@@ -3505,7 +3507,7 @@ const page=()=>window.ladderPage?ladderPage():(location.pathname.split('/').pop(
 /* annexreach (Andrew 2026-11-26 20:30Z: "unlocked only to rung 3 but i have all of floor 1's annexes unlocked"): an annex's own record
    (opened, footings read, passed or measured) and footings read anywhere no longer move the reach, as reachfix (2026-11-15) already ruled
    for the climb; the reach is the furthest footing, a rung opened, a climb page passed or measured, a test-in and a floor measured */
-const ANXS=/^r\d\d(phys|chem|bio|comp|eng|econ|logi|crypt|nav)\d*$/;
+const ANXS=/^r\d\d(phys|chem|bio|comp|eng|econ|logi|crypt|nav|stat|math)\d*$/;
 function high(){ const P=get('pages:done',{}); let h=-1; const up=n=>{ if(n>h) h=n; }, rn=s=>{ const m=String(s||'').match(/^r(\d\d)/); return m&&!ANXS.test(String(s))?+m[1]:null; };
   for(const k in P){ if(!(P[k]&&P[k].v)) continue; const m=k.match(/^open:r(\d+)$/); if(m){ up(+m[1]); continue; } const n=rn(k); if(n!=null) up(n); }
   const fl={}; (window.LADMAP||[]).forEach(([f,rungs])=>{ fl[f]=Math.max(-1,...rungs.map(x=>+x[0])); });
@@ -3521,14 +3523,24 @@ const isOpen=(a,h)=>a[3]<=h;
 function nextAt(list,h){ const n=list.find(a=>!isOpen(a,h)); if(!n) return null; return n[3]<=limit(h)?'next annex at '+n[3]:'next annex much higher up the ladder'; }
 function subjectOf(D,stem){ for(const k of D.order){ const i=(D.subj[k]||[]).findIndex(a=>a[0]===stem); if(i>=0) return {k,i,list:D.subj[k]}; } return null; }
 /* the climb's links: pn() has turned nav.nextrung into .pn rows (top and foot); before that, the nav itself */
-function relink(D){ const P=page(), sk=D.skip[P], S=subjectOf(D,P), opt=S&&S.k!=='stat'&&S.k!=='now';
+/* annextab (Andrew 2026-12-10 18:03Z): "change how the annexes are accessed to only come through the annex tab, doesn't 'swipe'
+   back into the ladder proper, swipes between unlocked annexes". On an annex, previous and next (and the footing view's swipe past
+   either end, which presses them) walk one row of every unlocked annex in the catalogue's order, subject after subject; at either
+   end of that row the button opens the catalogue instead. Nothing on an annex leads back onto the climb. */
+function ring(D,P){ const h=high(), out=[];
+  D.order.forEach(k=>{ if(k==='now') return; (D.subj[k]||[]).forEach(a=>{ if(isOpen(a,h)||a[0]===P) out.push(Object.assign([...a],{k})); }); });
+  return out; }
+function relink(D){ const P=page(), sk=D.skip[P], S=subjectOf(D,P), opt=S&&S.k!=='now';
   if(!sk&&!opt) return;
-  let prev=null, next=null, lock=null;
+  let prev=null, next=null, lock=null, plock=null;
   if(sk){ prev=sk[0]; next=sk[1]; }
-  if(opt){ prev=D.back[P]||null; const h=high(), nx=S.list[S.i+1];
-    if(nx&&isOpen(nx,h)) next=[nx[0],nx[1]+' · '+nx[2].charAt(0).toLowerCase()+nx[2].slice(1)]; else { next=null; lock=nx?nextAt(S.list.slice(S.i+1),h).replace('next annex','next '+D.names[S.k]+' annex'):'the last '+D.names[S.k]+' annex built so far'; } }
+  if(opt){ const R=ring(D,P), i=R.findIndex(a=>a[0]===P), lab=a=>[a[0],a[1]+' · '+a[2].charAt(0).toLowerCase()+a[2].slice(1)];
+    const pa=i>0?R[i-1]:null, na=i>=0&&i<R.length-1?R[i+1]:null;
+    prev=pa?lab(pa):null; if(!pa) plock='the first annex you have open';
+    if(na) next=lab(na); else { const h=high(), rest=[]; D.order.forEach(k=>{ if(k!=='now') (D.subj[k]||[]).forEach(a=>{ if(!isOpen(a,h)) rest.push(a); }); });
+      rest.sort((a,b)=>a[3]-b[3]); lock=rest.length?nextAt(rest,h):'the last annex built so far'; } }
   const txt=s=>s==null?null:Array.isArray(s)?s[1]:(D.text[s]||s), href=s=>(Array.isArray(s)?s[0]:s)+'.html';
-  const prevT=opt&&prev?'back to the climb · '+txt(prev):txt(prev);
+  const prevT=txt(prev);
   const rows=[...document.querySelectorAll('.pn')];
   if(rows.length){ rows.forEach(n=>{
       const set=(cls,s,t,k)=>{ const old=n.querySelector('.pnb.'+cls); if(!old) return;
@@ -3537,13 +3549,15 @@ function relink(D){ const P=page(), sk=D.skip[P], S=subjectOf(D,P), opt=S&&S.k!=
         if(s!=null){ el=document.createElement('a'); el.href=href(s); el.innerHTML='<span class="pk">'+k+'</span><span class="pl">'+esc(t)+'</span>'; }
         else { el=document.createElement('button'); el.type='button'; el.innerHTML='<span class="pk">'+k+'</span><span class="pl">'+esc(t)+'</span>'; el.onclick=()=>catalogue(S&&S.k); }
         el.className='pnb '+cls+(s==null?' annexlock':''); old.replaceWith(el); };
-      if(prev||sk) set('prev',prev,txt(prev),opt?'← back to the climb':'← previous');
-      if(next||lock) set('next',next,next?txt(next):lock,next?(opt?'next '+D.names[S.k]+' →':'next →'):'annexes ☰'); });
+      if(prev||sk) set('prev',prev,txt(prev),opt?'← previous annex':'← previous');
+      else if(plock) set('prev',null,plock,'☰ annexes');
+      if(next||lock) set('next',next,next?txt(next):lock,next?(opt?'next annex →':'next →'):'annexes ☰'); });
     return; }
   const nav=document.querySelector('nav.nextrung'); if(!nav) return;
   const as=[...nav.querySelectorAll('a')], pa=as.find(a=>/←/.test(a.textContent)&&!/index\.html$/.test(a.getAttribute('href')||'')), na=as.find(a=>/→/.test(a.textContent));
-  if(pa&&prev){ pa.href=href(prev); pa.textContent='← '+prevT; }
-  if(na){ if(next){ na.href=href(next); na.textContent=(opt?'next '+D.names[S.k]+': ':'')+txt(next)+' →'; } else if(lock){ const b=document.createElement('button'); b.type='button'; b.className='annexlock'; b.textContent=lock; b.onclick=()=>catalogue(S&&S.k); na.replaceWith(b); } }
+  const lockBtn=(el,t)=>{ const b=document.createElement('button'); b.type='button'; b.className='annexlock'; b.textContent=t; b.onclick=()=>catalogue(S&&S.k); el.replaceWith(b); };
+  if(pa){ if(prev){ pa.href=href(prev); pa.textContent='← '+prevT; } else if(plock) lockBtn(pa,'☰ '+plock); }
+  if(na){ if(next){ na.href=href(next); na.textContent=(opt?'next annex: ':'')+txt(next)+' →'; } else if(lock) lockBtn(na,lock); }
 }
 /* the toolbox catalogue */
 function catalogue(want){ data().then(D=>{ if(!D) return;
@@ -3587,7 +3601,7 @@ function button(){ const dh=document.querySelector('#desk .dheights'); if(!dh) r
 function crowned(D){ const h=high(), P=get('pages:done',{}); let any=false;
   for(const k of D.order){ for(const a of (D.subj[k]||[])){ if(!isOpen(a,h)) continue; any=true; if(!(P[a[0]]&&P[a[0]].v)) return false; } } return any; }
 window.LadderAnnexes={catalogue,data,high,relink,crowned};
-const boot=()=>{ data().then(D=>{ if(D) relink(D); }); let n=0; const t=setInterval(()=>{ if(button()||++n>40) clearInterval(t); },150); };
+const boot=()=>{ data().then(D=>{ if(D){ relink(D); /* annextab: the footing view's one up / one down read the relinked rows */ setTimeout(()=>{ try{ if(window.LadderFV&&LadderFV.relabel) LadderFV.relabel(); }catch(e){} },0); } }); let n=0; const t=setInterval(()=>{ if(button()||++n>40) clearInterval(t); },150); };
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>setTimeout(boot,0)); else boot();
 })();
 
@@ -3612,7 +3626,7 @@ function lock(){
   const idx={}; rows.forEach((r,i)=>{ if(r.stem&&!(r.stem in idx)) idx[r.stem]=i; });
   let reach=-1; let furStem=fur&&fur.page?String(fur.page).replace(/\.html$/,''):null;
   if(furStem&&furStem in idx) reach=Math.max(reach,idx[furStem]);
-  for(const s in P){ if(P[s]&&P[s].v&&s in idx&&!/^r\d\d(phys|chem|bio|comp|eng|econ|logi|crypt|nav)\d*$/.test(s)) reach=Math.max(reach,idx[s]); } /* annexreach: a passed annex shows its own row only */
+  for(const s in P){ if(P[s]&&P[s].v&&s in idx&&!/^r\d\d(phys|chem|bio|comp|eng|econ|logi|crypt|nav|stat|math)\d*$/.test(s)) reach=Math.max(reach,idx[s]); } /* annexreach: a passed annex shows its own row only */
   let fu=fur; if(reach<0){ reach=rows.findIndex(r=>r.stem&&/^r\d\d[a-z]/.test(r.stem)); /* a new learner stands on the first step, on its first footing */
     const r0=rows[reach], a0=r0&&r0.li.querySelector(':scope>details.flist ol>li a'), h0=a0&&(a0.getAttribute('href')||'').split('#')[1]; if(r0&&h0) fu={page:r0.stem,id:h0}; }
   if(fu!==fur){ furStem=fu.page; }
@@ -3631,13 +3645,16 @@ function lock(){
   /* annexunlock (Andrew 2026-11-14 16:59Z): an annex row shows once its rung is passed by any route (the catalogue's reach),
      and the floor that reach stands on is open */
   const AH=window.LadderAnnexes&&LadderAnnexes.high?LadderAnnexes.high():-1;
-  const ANX=/(^|\s)k-(phys|chem|bio|comp|stat|now|econ|logi|eng|crypt|nav)(\s|$)/;
+  const ANX=/(^|\s)k-(phys|chem|bio|comp|stat|now|econ|logi|eng|crypt|nav|math)(\s|$)/;
+  const ANXT=/(^|\s)k-(phys|chem|bio|comp|stat|econ|logi|eng|crypt|nav|math)(\s|$)/;
   const flOpen=fl=>reachedFl.has(fl)||openFloor.has(fl)||flTouched.has(fl)||(AH>=0&&M.some(([f,rs])=>f===fl&&rs.some(([r])=>r<=AH)));
   const rOpen=n=>openRung.has(n)||openFloor.has(rungFloor[n]);
   rows.forEach((r,i)=>{ const li=r.li, fl=secFl.get(r.sec), isFloor=r.sec.classList.contains('floor'), n=rungNo(r.stem);
     const isRungRow=li.classList.contains('k-theory')&&r.sec.querySelector(':scope>ol.ladder>li')===li;
     let show, collapsed=false;
-    if(isFloor&&M.length&&!M.some(F=>F[0]===fl)){ show=!!(window.LadderSky&&LadderSky.endless&&LadderSky.endless()); }
+    /* annextab (Andrew 2026-12-10 18:03Z): annexes come only through the Annexes tab, so the index no longer lists them (the research front stays) */
+    if(ANXT.test(li.className)) show=false;
+    else if(isFloor&&M.length&&!M.some(F=>F[0]===fl)){ show=!!(window.LadderSky&&LadderSky.endless&&LadderSky.endless()); }
     else if(isFloor){ show=true; collapsed=!flOpen(fl); }
     else if(!flOpen(fl)) show=false;
     else if(i<=reach||(n!=null&&rOpen(n))||(r.stem&&(cert(r.stem)||(P[r.stem]&&P[r.stem].v)))) show=true;
@@ -3678,7 +3695,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 (function(){
 'use strict';
 const J=(k,d)=>{ try{ const v=JSON.parse(LS.getItem(k)||'null'); return v==null?d:v; }catch(e){ return d; } };
-const SUBJ=/^r\d\d(phys|chem|bio|comp|eng|econ|logi|crypt|nav)\d*$/;
+const SUBJ=/^r\d\d(phys|chem|bio|comp|eng|econ|logi|crypt|nav|stat|math)\d*$/;
 let ORD=null;
 function order(){ if(ORD) return ORD; const M=window.LADMAP; if(!M) return null; ORD={}; let i=0;
   M.forEach(([fl,rungs])=>{ ORD['floor'+fl]=i++; rungs.forEach(([r,core,annex])=>{ const R='r'+String(r).padStart(2,'0'); ORD[R]=i++;
