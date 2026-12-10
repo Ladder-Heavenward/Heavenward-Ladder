@@ -226,16 +226,68 @@ A\ 9{:}00\text{ to }10{:}00,\ \ C\ 9{:}30\text{ to }10{:}30,\ \ B\ 10{:}00\text{
     </ol>
   </section>
 </section>
+<section class="class step" data-step="7logi8">
+  <h2 class="sthead"><span class="stno">7logi8</span>Putting Sites in Order From Their Deletions</h2>
+  <p data-pid="94efcb">Meetings were stretches of time on a line (7logi1), and the line was known. Here the line is not known. A gene of a virus can be broken at single sites, and some strains of the virus have lost a whole unbroken run of the gene. Cross a strain broken at one site with a strain missing a run: if no working copy can come out, the run covers that site. The tests say which sites each lost run covers. They do not say where the sites lie. From here on, on this page, a strain that has lost an unbroken run is a <i>deletion</i>.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>p</th><th>q</th><th>r</th><th>s</th><th>t</th><th>u</th></tr>
+    <tr><th>deletion 1</th><td>•</td><td></td><td></td><td>•</td><td></td><td>•</td></tr>
+    <tr><th>deletion 2</th><td>•</td><td></td><td>•</td><td></td><td></td><td>•</td></tr>
+    <tr><th>deletion 3</th><td></td><td></td><td>•</td><td></td><td>•</td><td></td></tr>
+    <tr><th>deletion 4</th><td></td><td>•</td><td></td><td></td><td>•</td><td></td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: placing the deletions one at a time">
+\text{deletion 1: } s, u, p \text{ in one run} @@ their order inside it not yet known
+\text{deletion 2 shares } u, p,\ \text{adds } r @@ one run: u and p at one end, r just past
+s \mid u\ p \mid r @@ s goes to the far end
+\text{deletion 3 adds } t;\ \text{deletion 4 adds } q @@ each past the end it shares
+\htmlClass{new}{s,\ \{u, p\},\ r,\ t,\ q} @@ u and p are covered by the same deletions: either order
+  </pre>
+  <p data-pid="da6ed4">Not every table has an order. Take three sites and three deletions, one for each pair. In any order of three sites, one is in the middle, and the deletion of the other two skips it: that is 7c’s finite search over three cases. So the tests can refute the claim that the sites lie on a line.</p>
+  <p data-pid="31b301">Site-order technique: <b>place the deletions one at a time, each sharing sites with one already placed: its shared sites must make a run at one end of the row so far, and its new sites go just past that end; sites covered by exactly the same deletions sit together in either order; if the shared sites cannot be put at an end as one run, no order makes every deletion unbroken.</b> A table whose runs nest inside each other in every way is still settled by 7c’s finite search over all orders, and as in 7logi5 that search is slow. Shown in a laboratory: hundreds of deletions in one gene of a virus that infects gut bacteria, each crossed with hundreds of single breaks, all fitted one order, with every deletion an unbroken run. The gene is a line.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·logi.8.1</span><span class="ph understand">understand</span>How are sites put in order from the runs that deletions cover, and how can a table of deletions show that no such order exists?</li>
+    </ol>
+  </section>
+</section>
+<section class="class step" data-step="7logi9">
+  <h2 class="sthead"><span class="stno">7logi9</span>Clashes With No Three Together</h2>
+  <p data-pid="5dd9a1">A school sets five exams, and two clash when some student sits both. The clashes go round in a ring: art with biology, biology with chemistry, chemistry with drama, drama with economics, economics with art. No three all clash with each other. Yet two slots will not do, by 7f’s refutation: put art in slot 1; biology must go in 2, chemistry in 1, drama in 2, economics in 1, and economics clashes with art. So three slots are needed, though at most two clash together. For meetings that could not happen (7logi3, 7logi4): the most at once was always enough.</p>
+  <p data-pid="e7d6be">From here on, a <i>clash chart</i> is a list of items and the pairs of them that clash; giving slots is giving rooms. From any clash chart, build a larger one: for each item v add a <i>shadow</i> v′ that clashes with everything v clashes with, but not with v, and add one more item z that clashes with every shadow and nothing else.</p>
+  <pre class="lines" data-k="ember" data-label="the shadow build: still no three together">
+\text{shadows never clash with each other} @@ nor does z with an item of the old chart
+\text{a three with } z \text{ needs two shadows} @@ that clash: none do
+\text{a three } v^{\prime}, x, y:\ x, y \text{ clash with } v @@ v′ copies the clashes of v
+\htmlClass{new}{v, x, y \text{ were three already}} @@ refuted, if the old chart had none
+  </pre>
+  <pre class="lines" data-k="ember" data-label="the shadow build: one more slot">
+\text{old chart needs } k;\ \text{suppose new fits } k @@ to be refuted (7f)
+z \text{ in slot } k;\ \text{so no shadow is} @@ each shadow clashes with z
+\text{move each old item in slot } k @@ to the slot of its shadow
+\text{two moved items: they never clashed} @@ they shared slot k
+\text{moved } v,\ \text{unmoved } w \text{ that clashes} @@ v′ clashes with w: different slots
+\htmlClass{new}{\text{old chart in } k - 1 \text{ slots}} \quad \blacksquare @@ a collision with “needs k”
+  </pre>
+  <p data-pid="cb51d8">Shadow-build technique: <b>for meetings the slots needed equal the most that clash at one moment, but for a clash chart in general they need not: from any chart that needs k slots and has no three items all clashing, a shadow for each item and one item clashing with every shadow give a chart that needs k + 1 and still has no three, so the count of the most that clash together can fall short by as much as you like.</b> From the ring of five, one build gives eleven items that need four slots. An exam office that counts only the largest group of mutually clashing exams can be short of slots.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·logi.9.1</span><span class="ph understand">understand</span>Why can a clash chart need more slots than the most items that all clash together, and how does the shadow build add a slot without making three that clash?</li>
+    </ol>
+  </section>
+</section>
 
 <section class="challenge themeend">
   <div class="eyebrow">Standing questions · there if you want them</div>
   <h2>Standing questions</h2>
   <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
-  <div class="chq"><span class="chid">7·logi.8.1</span><span class="tagq">build</span>Build a schedule of your own.<ol class="parts" type="a"><li>Take a real week of something you share: a kitchen, a car, a court, a computer. Write the bookings as stretches of time, and find the most going on at once.</li><li>Run the first-free-room procedure on it, and find the crowded moment it hands you.</li><li><span class="givens"><span data-tex-inline="\text{the shifts of 7·logi.8.5a}"></span></span>Design a procedure for shifts that repeat every day, and find the most desks it can need when at most w shifts are going on at once.</li></ol></div>
-  <div class="chq"><span class="chid">7·logi.8.2</span><span class="tagq">edge</span><span class="givens"><span data-tex-inline="\text{four meetings, every two of which}"></span> <span data-tex-inline="\text{are going on together at some moment}"></span></span>Decide whether all four must be going on at one moment.</div>
-  <div class="chq"><span class="chid">7·logi.8.3</span><span class="tagq">converse</span><span class="givens"><span data-tex-inline="\text{a list of meetings fits in } w \text{ rooms}"></span> <span data-tex-inline="\text{and in no fewer}"></span></span>Decide whether some moment must have w meetings going on.</div>
-  <div class="chq"><span class="chid">7·logi.8.4</span><span class="tagq">seam</span>A meeting holds its room from 09:00 up to, but not including, 10:00. <br>What is the last moment it holds the room?</div>
-  <div class="chq"><span class="chid">7·logi.8.5</span><span class="tagq">bend</span><ol class="parts" type="a"><li><span class="givens"><span data-tex-inline="\text{desk shifts, the same every day:}"></span> <span data-tex-inline="22{:}00\text{–}06{:}00,\ 05{:}00\text{–}14{:}00,\ 13{:}00\text{–}23{:}00;"></span> <span data-tex-inline="\text{a shift keeps one desk, every day}"></span></span>Find the most shifts going on at once.<br>Find the fewest desks that hold them.</li><li><span class="givens"><span data-tex-inline="\text{rooms of } 10, 10 \text{ and } 40 \text{ seats};"></span> <span data-tex-inline="09{:}00\text{–}10{:}00 \text{ for } 30 \text{ people},"></span> <span data-tex-inline="09{:}00\text{–}10{:}00 \text{ for } 25 \text{ people}"></span></span>Decide whether they fit.</li><li><span class="givens"><span data-tex-inline="\text{a meeting holds its room up to and including its end};"></span> <span data-tex-inline="09{:}00\text{–}10{:}00,\ 10{:}00\text{–}11{:}00,\ 11{:}00\text{–}12{:}00"></span></span>Find the fewest rooms that hold them.</li><li><span class="givens"><span data-tex-inline="\text{taken in this order: } 15{:}00\text{–}16{:}00,"></span> <span data-tex-inline="12{:}00\text{–}13{:}00,\ 14{:}00\text{–}16{:}00,\ 12{:}00\text{–}15{:}00;"></span> <span data-tex-inline="\text{each gets the lowest room with no clash}"></span></span>Find the rooms used, and the most going on at once.</li></ol></div>
+  <div class="chq"><span class="chid">7·logi.10.1</span><span class="tagq">build</span>Build a schedule of your own.<ol class="parts" type="a"><li>Take a real week of something you share: a kitchen, a car, a court, a computer. Write the bookings as stretches of time, and find the most going on at once.</li><li>Run the first-free-room procedure on it, and find the crowded moment it hands you.</li><li><span class="givens"><span data-tex-inline="\text{the shifts of 7·logi.8.5a}"></span></span>Design a procedure for shifts that repeat every day, and find the most desks it can need when at most w shifts are going on at once.</li></ol></div>
+  <div class="chq"><span class="chid">7·logi.10.2</span><span class="tagq">edge</span><span class="givens"><span data-tex-inline="\text{four meetings, every two of which}"></span> <span data-tex-inline="\text{are going on together at some moment}"></span></span>Decide whether all four must be going on at one moment.</div>
+  <div class="chq"><span class="chid">7·logi.10.3</span><span class="tagq">converse</span><span class="givens"><span data-tex-inline="\text{a list of meetings fits in } w \text{ rooms}"></span> <span data-tex-inline="\text{and in no fewer}"></span></span>Decide whether some moment must have w meetings going on.</div>
+  <div class="chq"><span class="chid">7·logi.10.4</span><span class="tagq">seam</span>A meeting holds its room from 09:00 up to, but not including, 10:00. <br>What is the last moment it holds the room?</div>
+  <div class="chq"><span class="chid">7·logi.10.5</span><span class="tagq">bend</span><ol class="parts" type="a"><li><span class="givens"><span data-tex-inline="\text{desk shifts, the same every day:}"></span> <span data-tex-inline="22{:}00\text{–}06{:}00,\ 05{:}00\text{–}14{:}00,\ 13{:}00\text{–}23{:}00;"></span> <span data-tex-inline="\text{a shift keeps one desk, every day}"></span></span>Find the most shifts going on at once.<br>Find the fewest desks that hold them.</li><li><span class="givens"><span data-tex-inline="\text{rooms of } 10, 10 \text{ and } 40 \text{ seats};"></span> <span data-tex-inline="09{:}00\text{–}10{:}00 \text{ for } 30 \text{ people},"></span> <span data-tex-inline="09{:}00\text{–}10{:}00 \text{ for } 25 \text{ people}"></span></span>Decide whether they fit.</li><li><span class="givens"><span data-tex-inline="\text{a meeting holds its room up to and including its end};"></span> <span data-tex-inline="09{:}00\text{–}10{:}00,\ 10{:}00\text{–}11{:}00,\ 11{:}00\text{–}12{:}00"></span></span>Find the fewest rooms that hold them.</li><li><span class="givens"><span data-tex-inline="\text{taken in this order: } 15{:}00\text{–}16{:}00,"></span> <span data-tex-inline="12{:}00\text{–}13{:}00,\ 14{:}00\text{–}16{:}00,\ 12{:}00\text{–}15{:}00;"></span> <span data-tex-inline="\text{each gets the lowest room with no clash}"></span></span>Find the rooms used, and the most going on at once.</li></ol></div>
 </section>
 <div class="themecert themeend"></div>
 <nav class="nextrung"><a href="r07crypt.html">← 7·crypt · can I prove I know a secret without telling it?</a><a href="r07stat.html">7·stat · can a positive test be probably wrong? →</a></nav>

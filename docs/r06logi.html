@@ -216,15 +216,41 @@ D(g) \cup D(s) \cup D(f) = \{\text{Sarah}, \text{Randy}\} @@ 2 drivers between t
     </ol>
   </section>
 </section>
+<section class="class step" data-step="6logi7">
+  <h2 class="sthead"><span class="stno">6logi7</span>The Cheapest Fair Assignment</h2>
+  <p data-pid="eb047e">Back in the Salinas yard, three loads wait, g, s and t, and Sarah, Randy and Mike can each take any of them. Every driver must first drive empty to the load. The table gives those empty miles. There are 3 · 2 · 1 = 6 fair assignments (stages-multiply), and the dispatcher wants the one with the fewest empty miles. Six can be tried by hand; a board of twenty jobs cannot.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>empty miles</th><th>Sarah</th><th>Randy</th><th>Mike</th></tr>
+    <tr><th>g</th><td>5</td><td>3</td><td>8</td></tr>
+    <tr><th>s</th><td>4</td><td>6</td><td>9</td></tr>
+    <tr><th>t</th><td>6</td><td>7</td><td>7</td></tr>
+  </table></div>
+  <p data-pid="ac5219">A fair assignment of three jobs to three drivers takes exactly one entry from each row and one from each column. So taking the same number from every entry of one row lowers the cost of every fair assignment by that same number, and leaves their order by cost unchanged. Take each row’s least entry from that row, then each column’s least entry from that column. No entry falls below 0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rows, then columns">
+\text{rows less } 3, 4, 6:\ \ g\colon 2, 0, 5 @@ each row’s least entry
+\qquad s\colon 0, 2, 5;\quad t\colon 0, 1, 1 @@ 
+\text{Mike’s column less } 1:\ \ 5, 5, 1 \to 4, 4, 0 @@ the other columns already hold a 0
+g \mapsto \text{Randy},\ s \mapsto \text{Sarah},\ t \mapsto \text{Mike} @@ a fair assignment on zeros only
+\htmlClass{new}{3 + 4 + 7 = 14 = 3 + 4 + 6 + 1} @@ its miles are all that was taken away
+\text{the other five: } 18, 18, 19, 20, 21 @@ checked by hand: none is less
+  </pre>
+  <p data-pid="1aff8b">Cheapest-fair technique: <b>take each row’s least cost from every entry of that row, then each column’s least from every entry of that column; this lowers every fair assignment by the same total and leaves no entry below 0, so a fair assignment that uses only zeros is the cheapest, and its cost is the total taken away.</b> To find one on the zeros, use 6logi3’s blocking groups and 6logi4’s swap. If the zeros hold none, the method covers them with as few lines across rows and columns as it can, takes the least uncovered entry from every uncovered entry, adds it where two lines cross, and looks again. Why that always ends rests on the converse asked in 6·logi.7.3, and rung 42’s port prices (42·logi.4) carry it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·logi.7.1</span><span class="ph understand">understand</span>Why does taking the same amount from every cost in one row leave the cheapest fair assignment unchanged, and why is a fair assignment that uses only zeros the cheapest?</li>
+    </ol>
+  </section>
+</section>
 
 <section class="challenge themeend">
   <div class="eyebrow">Standing questions · there if you want them</div>
   <h2>Standing questions</h2>
   <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
-  <div class="chq"><span class="chid">6·logi.7.1</span><span class="tagq">build</span><span class="givens"><span data-tex-inline="\text{Two drivers to every job does}"></span> <span data-tex-inline="\text{not make a fair assignment certain.}"></span></span>Build boards of your own.<ol class="parts" type="a"><li>Take the chores of a week and the people who could do each, and count the assignments and the fair ones.</li><li>Make a board of 5 jobs and 5 drivers, each job with at least 2 drivers, that has exactly 2 fair assignments.</li><li>Find a place that picks among things that are all alike, such as a shelf, a car park or a queue, and write down the technique it uses.</li></ol></div>
-  <div class="chq"><span class="chid">6·logi.7.2</span><span class="tagq">edge</span><span class="givens"><span data-tex-inline="\text{jobs and drivers: } 0, 1, 2, \ldots,"></span> <span data-tex-inline="\text{job } 0\text{: any driver but } 0,"></span> <span data-tex-inline="\text{job } n \ge 1\text{: driver } n \text{ only}"></span></span>Decide whether every group of jobs has at least as many drivers between them as it has jobs.<br>Decide whether a fair assignment exists.</div>
-  <div class="chq"><span class="chid">6·logi.7.3</span><span class="tagq">converse</span><span class="givens"><span data-tex-inline="\text{finitely many jobs,}"></span> <span data-tex-inline="\text{any } k \text{ jobs have at least } k"></span> <span data-tex-inline="\text{drivers between them}"></span></span>Decide whether a fair assignment must exist.</div>
-  <div class="chq"><span class="chid">6·logi.7.4</span><span class="tagq">seam</span>Loads without end, each with a driver who can take it; no one can state a technique that picks. One: an assignment exists. Another: one nobody can describe is no assignment. Decide who is right.</div>
+  <div class="chq"><span class="chid">6·logi.8.1</span><span class="tagq">build</span><span class="givens"><span data-tex-inline="\text{Two drivers to every job does}"></span> <span data-tex-inline="\text{not make a fair assignment certain.}"></span></span>Build boards of your own.<ol class="parts" type="a"><li>Take the chores of a week and the people who could do each, and count the assignments and the fair ones.</li><li>Make a board of 5 jobs and 5 drivers, each job with at least 2 drivers, that has exactly 2 fair assignments.</li><li>Find a place that picks among things that are all alike, such as a shelf, a car park or a queue, and write down the technique it uses.</li></ol></div>
+  <div class="chq"><span class="chid">6·logi.8.2</span><span class="tagq">edge</span><span class="givens"><span data-tex-inline="\text{jobs and drivers: } 0, 1, 2, \ldots,"></span> <span data-tex-inline="\text{job } 0\text{: any driver but } 0,"></span> <span data-tex-inline="\text{job } n \ge 1\text{: driver } n \text{ only}"></span></span>Decide whether every group of jobs has at least as many drivers between them as it has jobs.<br>Decide whether a fair assignment exists.</div>
+  <div class="chq"><span class="chid">6·logi.8.3</span><span class="tagq">converse</span><span class="givens"><span data-tex-inline="\text{finitely many jobs,}"></span> <span data-tex-inline="\text{any } k \text{ jobs have at least } k"></span> <span data-tex-inline="\text{drivers between them}"></span></span>Decide whether a fair assignment must exist.</div>
+  <div class="chq"><span class="chid">6·logi.8.4</span><span class="tagq">seam</span>Loads without end, each with a driver who can take it; no one can state a technique that picks. One: an assignment exists. Another: one nobody can describe is no assignment. Decide who is right.</div>
 </section>
 <div class="themecert themeend"></div>
 <nav class="nextrung"><a href="r06chem.html">← 6·chem · who gives up electrons?</a><a href="r06crypt.html">6·crypt · what does a free choice cost the one who keeps a secret? →</a></nav>

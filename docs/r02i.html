@@ -381,6 +381,67 @@ r^{+} \text{ is reflexive}\,? @@ &lt;span class=&quot;vd vd-p&quot;&gt;outside t
     </ol>
   </section>
 </section>
+<section class="class step" data-step="2i21">
+  <h2 class="sthead"><span class="stno">2i21</span>Joining Two Relations</h2>
+  <p data-pid="e3c86f">Joy is Randy’s mother and Randy is Jean’s father (2i11). Mike is Randy’s brother. So Mike is Jean’s uncle. “Is an uncle of” is made from two relations: a step of “is a brother of”, then a step of “is a parent of”, meeting at someone in between.</p>
+  <pre class="lines" data-k="ember" data-label="this page: brother, then parent">
+\text{Mike} \mathrel{b} \text{Randy} @@ is a brother of
+\text{Randy} \mathrel{p} \text{Jean} @@ is a parent of
+\htmlClass{new}{\text{Mike is an uncle of Jean}} @@ Randy stands between
+  </pre>
+  <p data-pid="4d6b04">From here on, for relations r and s on u, <i>r then s</i>, written r ; s, is the relation that holds of x and z when some y has x r y and y s z; y is the <i>go-between</i>. It is a sift from u × u (2i10). On the grids of 2i13, the cell at row x and column z of r ; s gets a dot when row x of r and column z of s both have a dot at the same name: an or, over the names, of ands.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cell at row Mike, column Jean">
+x \mathrel{(r ; s)} z \Leftrightarrow \exists y\,(x \mathrel{r} y \land y \mathrel{s} z) @@ the definition
+\text{row Mike of } b:\ \text{a dot at Randy} @@ 
+\text{column Jean of } p:\ \text{a dot at Randy} @@ 
+\htmlClass{new}{\text{they meet at Randy: a dot at (Mike, Jean)}} @@ one meeting is enough
+  </pre>
+  <p data-pid="088db3">Joining technique: <b>to join r then s, put a dot at (x, z) exactly when some go-between y has x r y and y s z; on the grids, run along row x of r and down column z of s, and fill the cell when the two have a dot under the same name. The order matters: s then r is another relation.</b> Parent then brother gives Joy and Mike: a parent of Randy’s brother is Joy herself, not an uncle. Parent then parent is grandparent, and 2i18’s r⁺ holds r, r then r, and every longer chain. With numbers in the cells, the same or of ands becomes multiplying grids, at rung 27.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2i21.1</span><span class="ph understand">understand</span>How is “r then s” made from two relations, how is one cell of its grid filled from the two grids, and why does the order of joining matter?</li>
+    </ol>
+  </section>
+</section>
+<section class="class step" data-step="2i22">
+  <h2 class="sthead"><span class="stno">2i22</span>Filling In Who Reaches Whom</h2>
+  <p data-pid="964797">2i18 made r⁺ as a sift over every transitive relation that holds r. That says what r⁺ is, but gives no way to fill its grid by hand. Here is one. Joy, Randy, Jean and Sarah pass notes, and r is “hands notes straight to”: Joy to Randy, Randy to Jean, Jean to Sarah. Whom can a note reach from whom?</p>
+  <p data-pid="fda932">Take the members one at a time as go-betweens. In the round for w, look in the grid as it stands at everyone who reaches w and everyone w reaches, and add a dot from each of the first to each of the second. That is joining (2i21) w’s column to w’s row.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one round for each member">
+\text{round Joy: no one reaches Joy} @@ nothing added
+\text{round Randy: Joy} \to \text{Jean} @@ 
+\text{round Jean: Joy, Randy} \to \text{Sarah} @@ uses the dot added in the last round
+\text{round Sarah: Sarah reaches no one} @@ nothing added
+\htmlClass{new}{\text{six dots: the grid of } r^{+}} @@ 
+  </pre>
+  <p data-pid="f773a6">Each dot added is forced. If x reaches w and w reaches z in a transitive t that holds r, then x t z, by transitive. So the grid never holds a pair outside r⁺ (2i18’s last clause).</p>
+  <p data-pid="8d958d">Go-between technique: <b>to fill the grid of r⁺ on a listed set, give each member one round as go-between, in any order; in w’s round, add a dot from everything that reaches w to everything w reaches, in the grid as it stands. Every dot added is forced by transitive, and after the last round the grid is r⁺.</b> Nothing is missed because after the rounds for some members, every route whose stops in between are all among them has its shortcut dot; proving that takes induction on the rounds, rung 4’s (4c). 42n3 runs the same rounds with lengths on the links, keeping the shortest.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2i22.1</span><span class="ph understand">understand</span>How are the rounds of go-betweens run to fill the grid of r⁺, and why is every dot they add forced?</li>
+    </ol>
+  </section>
+</section>
+<section class="class step" data-step="2i23">
+  <h2 class="sthead"><span class="stno">2i23</span>Stripping a Chart to Its Fewest Links</h2>
+  <p data-pid="c2793d">Now the other way. The six dots of the note-passers’ r⁺, drawn as arrows, are cluttered: Joy to Sarah is already said by Joy to Randy, Randy to Jean and Jean to Sarah. From here on, a pair (x, z) of a relation has a <i>detour</i> when some y has x related to y and y related to z. Drop every pair with a detour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the six dots of r⁺">
+(\text{Joy}, \text{Jean}):\ \text{through Randy} @@ dropped
+(\text{Joy}, \text{Sarah}):\ \text{through Randy} @@ dropped
+(\text{Randy}, \text{Sarah}):\ \text{through Jean} @@ dropped
+\htmlClass{new}{\text{Joy} \to \text{Randy} \to \text{Jean} \to \text{Sarah}} @@ its r⁺ is the six dots again
+  </pre>
+  <p data-pid="8f0361">The rule needs nothing to reach itself. Let Joy hand notes to Randy and Randy back to Joy. Then r⁺ holds all four pairs from Joy and Randy, and each has a detour: Joy reaches Randy through Joy herself. Every pair is dropped, and nothing is left to rebuild from.</p>
+  <p data-pid="3a9ce4">Stripping technique: <b>for a transitive relation on a listed set in which nothing reaches itself, drop each pair that has a detour; the links left give back the whole relation as their r⁺, and every set of links that gives it back contains them, so they are the fewest. Where something reaches itself, the links of a loop stand in for one another and the rule drops too much.</b> For a relation that is not transitive, fill it by 2i22 first. 2i18’s “is an ancestor of” strips back to “is a parent of”. That the links left rebuild everything takes induction on routes, rung 4’s (4c).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2i23.1</span><span class="ph understand">understand</span>Which pairs does stripping drop from a transitive relation, why must nothing reach itself, and in what sense are the links left the fewest?</li>
+    </ol>
+  </section>
+</section>
 
 <section class="challenge themeend">
   <div class="eyebrow">Standing questions · there if you want them</div>

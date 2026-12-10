@@ -238,22 +238,48 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
     </ol>
   </section>
 </section>
+<section class="class step" data-step="3crypt11">
+  <h2 class="sthead"><span class="stno">3crypt11</span>A Code That Rolls on Each Press</h2>
+  <p data-pid="ad7660">Joy’s garage door opens to a fob, and there is no clock in either. The fob and the door share a secret run of codes, and each holds a place in it (3crypt1). Each press of the button moves the fob’s place to the next one and sends the code there (3crypt2). The door keeps the place of the last code it took. What is at each place is scrambled with a shared key, so a listener cannot work out one code from the one before (3crypt4).</p>
+  <p data-pid="240c40">Presses the door does not hear, a child playing with the fob in the car, move the fob ahead and leave the door behind: out of step (3crypt6). So the door takes a code from a few places ahead of its own, moves forward to that place, and never takes a place it has passed (3crypt5). From here on, the door’s <i>window</i> is the set of places ahead of its own that it will still take.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the door at place n, a window of three">
+\text{takes } S(n),\ S(S(n)),\ S(S(S(n))) @@ the window
+\text{fob pressed twice, unheard} @@ the fob is at S(S(n))
+\text{third press sends } S(S(S(n))) @@ inside the window: opens
+\text{the door moves to } S(S(S(n))) @@ catch-up: the side behind moves forward (3crypt6)
+\htmlClass{new}{\text{a code at } n \text{ or before: refused}} @@ stale (3crypt5)
+  </pre>
+  <p data-pid="07cdd5">Mike wants in. He hides near the door with a box that drowns the fob’s signal, so the door hears nothing, while the box records it. Joy presses, and the door stays shut. She presses again; Mike drowns and records that one too, and at once plays back the first. The door opens, Joy drives in, and nothing looks wrong. Mike still holds the second code, and the door has never heard it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: drown, record, play back">
+\text{press one: drowned, kept: } S(n) @@ the door stays at n
+\text{press two: drowned, kept: } S(S(n)) @@ 
+\text{Mike sends } S(n):\ \text{opens} @@ the door moves to S(n)
+\htmlClass{new}{\text{later he sends } S(S(n)):\ \text{opens}} @@ ahead of the door, inside the window: fresh
+  </pre>
+  <p data-pid="cb1bc3">Rolling-code technique: <b>let both sides hold a place in a shared run, the sender taking the next place each time it sends; let the receiver take only codes from a short window of places ahead of its own, moving forward to the place it takes and never back. A code goes stale only once the receiver has passed its place, so a code the receiver never heard stays fresh, and whoever drowns the receiver while recording keeps a code that works later.</b> The cure is to make a code stale by something other than the receiver hearing it: a clock beside the count (3crypt10), or a fresh question from the door that the fob must answer. Counting round when the run reaches its end is 4j’s remainders, as 4·crypt counts past Z; the scramble that hides each count is built in 20·crypt2.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">3·crypt.11.1</span><span class="ph understand">understand</span>Why does a receiver that takes codes from a window ahead of its own place, and never goes back, still open to a code recorded earlier, and what has to make a code stale to close that gap?</li>
+    </ol>
+  </section>
+</section>
 
 <section class="challenge themeend">
   <div class="eyebrow">Standing questions · there if you want them</div>
   <h2>Standing questions</h2>
   <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung's angel wings need them.</p>
-  <div class="chq"><span class="chid">3·crypt.11.1</span><span class="tagq">build</span>Evita says “the game” at place 1 and again at place 4. <br>Is she speaking of one game or two? <br>Say what tells you.</div>
-  <div class="chq"><span class="chid">3·crypt.11.2</span><span class="tagq">build</span>The place is 2. <br>The week turns twice. <br>Write the place after each turn using S, then with its name. <br>Which game does “the game” name now?</div>
-  <div class="chq"><span class="chid">3·crypt.11.3</span><span class="tagq">build</span>At place 3 Evita says, “Meet me as many streets north as our side scored.” List what Mike would have to hold to know where to go.</div>
-  <div class="chq"><span class="chid">3·crypt.11.4</span><span class="tagq">build</span>You want to hide a number from 0 to 4 in a sentence anyone may hear, using something you and a friend both saw this week. What should the sentence point at, and what happens when you use it again two places later?</div>
-  <div class="chq"><span class="chid">3·crypt.11.5</span><span class="tagq">build</span>Mike learns that at place 1 “the whistle” meant the one blown when a dog ran onto the grass. <br>What does he now know about “the whistle” at place 2?</div>
-  <div class="chq"><span class="chid">3·crypt.11.6</span><span class="tagq">build</span>Mike learns on Friday what “the save” meant at place 2. <br>Evita used it on Monday to send a message, and she will send another next Tuesday. <br>Which of the two messages can he read? <br>Name the observation.</div>
-  <div class="chq"><span class="chid">3·crypt.11.7</span><span class="tagq">build</span>Evita is at place 4 and Randy at place 1. <br>Who moves? <br>Write the membership line that says so. <br>Which games must Randy catch up on?</div>
-  <div class="chq"><span class="chid">3·crypt.11.8</span><span class="tagq">build</span>A club plays three matches: places 0, 1 and 2. <br>At which places does “the match” name something? <br>Write the first place where it names nothing, using S.</div>
-  <div class="chq"><span class="chid">3·crypt.11.9</span><span class="tagq">build</span>It is Thursday. <br>Evita says, “What we said last Tuesday still goes.” Randy hears it the next Wednesday, from a note. <br>Which Tuesday does he take it to mean? <br>Which did she mean?</div>
-  <div class="chq"><span class="chid">3·crypt.11.10</span><span class="tagq">converse</span>A run with no last place never runs out, so a moving name over it never comes to name nothing. Does never running out make it the safer run? What would a run need to have the good of both kinds?</div>
-  <div class="chq"><span class="chid">3·crypt.11.11</span><span class="tagq">seam</span>3·crypt shows how long a secret that was found out stays good. Evita wants a secret Mike cannot get even if he watches every game. What would the two friends have to hold that the game does not give him, and how should it pass from place to place?</div>
+  <div class="chq"><span class="chid">3·crypt.12.1</span><span class="tagq">build</span>Evita says “the game” at place 1 and again at place 4. <br>Is she speaking of one game or two? <br>Say what tells you.</div>
+  <div class="chq"><span class="chid">3·crypt.12.2</span><span class="tagq">build</span>The place is 2. <br>The week turns twice. <br>Write the place after each turn using S, then with its name. <br>Which game does “the game” name now?</div>
+  <div class="chq"><span class="chid">3·crypt.12.3</span><span class="tagq">build</span>At place 3 Evita says, “Meet me as many streets north as our side scored.” List what Mike would have to hold to know where to go.</div>
+  <div class="chq"><span class="chid">3·crypt.12.4</span><span class="tagq">build</span>You want to hide a number from 0 to 4 in a sentence anyone may hear, using something you and a friend both saw this week. What should the sentence point at, and what happens when you use it again two places later?</div>
+  <div class="chq"><span class="chid">3·crypt.12.5</span><span class="tagq">build</span>Mike learns that at place 1 “the whistle” meant the one blown when a dog ran onto the grass. <br>What does he now know about “the whistle” at place 2?</div>
+  <div class="chq"><span class="chid">3·crypt.12.6</span><span class="tagq">build</span>Mike learns on Friday what “the save” meant at place 2. <br>Evita used it on Monday to send a message, and she will send another next Tuesday. <br>Which of the two messages can he read? <br>Name the observation.</div>
+  <div class="chq"><span class="chid">3·crypt.12.7</span><span class="tagq">build</span>Evita is at place 4 and Randy at place 1. <br>Who moves? <br>Write the membership line that says so. <br>Which games must Randy catch up on?</div>
+  <div class="chq"><span class="chid">3·crypt.12.8</span><span class="tagq">build</span>A club plays three matches: places 0, 1 and 2. <br>At which places does “the match” name something? <br>Write the first place where it names nothing, using S.</div>
+  <div class="chq"><span class="chid">3·crypt.12.9</span><span class="tagq">build</span>It is Thursday. <br>Evita says, “What we said last Tuesday still goes.” Randy hears it the next Wednesday, from a note. <br>Which Tuesday does he take it to mean? <br>Which did she mean?</div>
+  <div class="chq"><span class="chid">3·crypt.12.10</span><span class="tagq">converse</span>A run with no last place never runs out, so a moving name over it never comes to name nothing. Does never running out make it the safer run? What would a run need to have the good of both kinds?</div>
+  <div class="chq"><span class="chid">3·crypt.12.11</span><span class="tagq">seam</span>3·crypt shows how long a secret that was found out stays good. Evita wants a secret Mike cannot get even if he watches every game. What would the two friends have to hold that the game does not give him, and how should it pass from place to place?</div>
 </section>
 <div class="themecert themeend"></div>
 <nav class="nextrung"><a href="r03comp.html">← 3·comp · can a program run forever?</a><a href="r03comp2.html">3·comp2 · what do every, most and few mean? →</a></nav>

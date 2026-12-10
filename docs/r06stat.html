@@ -219,15 +219,60 @@ E\, X = m \cdot \tfrac{k}{N} @@ expected-values-add, m times
     </ol>
   </section>
 </section>
+<section class="class step" data-step="6stat7">
+  <h2 class="sthead"><span class="stno">6stat7</span>Unequal Chances, Weighed Back</h2>
+  <p data-pid="f45943">The well study changes its plan. It wants the number of bad wells in a region of three counties with 100, 300 and 600 wells, and can test every well in one county. Bad wells come roughly with wells, so it draws the county with chance in proportion to its wells: 1/10, 3/10 and 6/10. A big county is likelier to be drawn. To undo that, each county drawn counts its bad wells times one over its chance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 10, 24 and 66 bad wells, 100 in all">
+10 \cdot 10 = 100,\ \ 24 \cdot \tfrac{10}{3} = 80,\ \ 66 \cdot \tfrac{10}{6} = 110 @@ each county’s count, weighed back
+\tfrac{1}{10} \cdot 100 + \tfrac{3}{10} \cdot 80 + \tfrac{6}{10} \cdot 110 = 100 @@ right on average (5·stat)
+\text{each chance } \tfrac13{:}\ \ 3 \cdot 10, 3 \cdot 24, 3 \cdot 66 = 30, 72, 198 @@ also right on average
+\htmlClass{new}{80 \text{ to } 110,\ \text{against } 30 \text{ to } 198} @@ chance by size spreads far less here
+  </pre>
+  <p data-pid="99d189">The same weighing works for any draw whose chances are known. Let member i have chance π<sub>i</sub> of being in, not 0, and a count y<sub>i</sub>. Add y<sub>i</sub>/π<sub>i</sub> over the members drawn.</p>
+  <pre class="lines" data-k="ember" data-label="in general: X_i is 1 when member i is in, 0 when not">
+E\,X_i = \pi_i @@ a payout of 1 with chance π_i (6stat3)
+E \sum_i X_i \tfrac{y_i}{\pi_i} = \sum_i \pi_i \tfrac{y_i}{\pi_i} @@ expected-values-add; shift-and-stretch
+\htmlClass{new}{= \sum_i y_i} \quad \blacksquare @@ the whole total, on average
+  </pre>
+  <p data-pid="7538ac">Weigh-back technique: <b>when each member’s chance of being drawn is known and not 0, count each one drawn as one over its chance, and the total is right on average; drawing in proportion to size spreads less when what is counted grows with size. A sample filled to set numbers of each kind by whoever is at hand, or grown by each one naming others, sets no chances, so nothing can be weighed back: it can show that something exists, but gives no share right on average.</b> Rung 10 draws in two stages, groups by size and then members, so that every member’s chance comes out the same (10stat).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat.7.1</span><span class="ph understand">understand</span>Why does counting each member drawn as one over its chance give a total that is right on average, and why can a sample filled by whoever is at hand not be weighed back?</li>
+    </ol>
+  </section>
+</section>
+<section class="class step" data-step="6stat8">
+  <h2 class="sthead"><span class="stno">6stat8</span>What Each Kind of Poll Can Say</h2>
+  <p data-pid="25283c">The town of 6stat4 votes on the bridge toll. Before the count, four kinds of poll report. One draws 4 of the town’s 20 voting halls fairly and asks every tenth voter out of the door, counted, so the asker does not choose. One is open on the web. One is a phone call that asks whether you would still back the toll if you knew it would double next year. One draws a panel fairly, asks it, briefs it for a weekend, and asks again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the halls, then the door">
+\tfrac{4}{20} \cdot \tfrac{1}{10} = \tfrac{1}{50} @@ every voter’s chance, whatever the hall
+\htmlClass{new}{\text{equal chances: weigh each answer by } 50} @@ no voter is likelier than another, so nothing leans
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>the poll</th><th>who picked the people</th><th>what it can say</th></tr>
+    <tr><th>at the door</th><td>a fair draw, twice</td><td>the town’s counts, right on average; it spreads like whole groups (10stat4)</td></tr>
+    <tr><th>open on the web</th><td>the answerers</td><td>who chose to answer (6stat4)</td></tr>
+    <tr><th>the leading call</th><td>nobody: its tally is not the point</td><td>nothing; it carries a message</td></tr>
+    <tr><th>the briefed panel</th><td>a fair draw</td><td>what the town would think if it were briefed</td></tr>
+  </table></div>
+  <p data-pid="61b8b1">Poll-kinds technique: <b>before reading a poll, ask who picked its people and what they were asked; only a pick with known chances that sees nothing of the answers speaks for the whole, a self-picked poll speaks for those who chose to answer, a briefed panel for a public that had been briefed, and a question built to carry a message speaks for no one.</b> How far a fair poll may stray is rung 34’s margin (34stat1); averaging several polls, each less its steady lean, is 34stat3 and 34stat4.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·stat.8.1</span><span class="ph understand">understand</span>Before reading a poll, what must be asked about how its people were picked and what they were asked, and what can each kind of pick speak for?</li>
+    </ol>
+  </section>
+</section>
 
 <section class="challenge themeend">
   <div class="eyebrow">Standing questions · there if you want them</div>
   <h2>Standing questions</h2>
   <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
-  <div class="chq"><span class="chid">6·stat.7.1</span><span class="tagq">build</span><span class="givens"><span data-tex-inline="\text{a class of } 25;"></span> <span data-tex-inline="\text{one six-sided die, nothing else}"></span></span>Build a fair draw of your own.<ol class="parts" type="a"><li>Design a way to pick 1 of the 25 with the die so that each has chance 1/25.<br>Prove it.</li><li>Extend it to a sample of 3, and prove that every part of 3 is equally likely.</li><li>Find a sample of convenience in your own town, and the way its chances lean.</li></ol></div>
-  <div class="chq"><span class="chid">6·stat.7.2</span><span class="tagq">edge</span><span class="givens"><span data-tex-inline="\text{a fair sample of } 0 \text{ from a population of } 36"></span></span>Find each member's chance of being in, and the sample's expected count of coastal counties.<br>Find the sample's share of them.</div>
-  <div class="chq"><span class="chid">6·stat.7.3</span><span class="tagq">converse</span><span class="givens"><span data-tex-inline="\text{a draw gives each of } N \text{ members}"></span> <span data-tex-inline="\text{the chance } k/N \text{ of being in a sample of } k"></span></span>Decide whether the sample must be fair.</div>
-  <div class="chq"><span class="chid">6·stat.7.4</span><span class="tagq">seam</span>A drum, well mixed, picks 100 of a city's 10 000 voters, and by luck all 100 live on one street. <br>Is it a fair sample?</div>
+  <div class="chq"><span class="chid">6·stat.9.1</span><span class="tagq">build</span><span class="givens"><span data-tex-inline="\text{a class of } 25;"></span> <span data-tex-inline="\text{one six-sided die, nothing else}"></span></span>Build a fair draw of your own.<ol class="parts" type="a"><li>Design a way to pick 1 of the 25 with the die so that each has chance 1/25.<br>Prove it.</li><li>Extend it to a sample of 3, and prove that every part of 3 is equally likely.</li><li>Find a sample of convenience in your own town, and the way its chances lean.</li></ol></div>
+  <div class="chq"><span class="chid">6·stat.9.2</span><span class="tagq">edge</span><span class="givens"><span data-tex-inline="\text{a fair sample of } 0 \text{ from a population of } 36"></span></span>Find each member's chance of being in, and the sample's expected count of coastal counties.<br>Find the sample's share of them.</div>
+  <div class="chq"><span class="chid">6·stat.9.3</span><span class="tagq">converse</span><span class="givens"><span data-tex-inline="\text{a draw gives each of } N \text{ members}"></span> <span data-tex-inline="\text{the chance } k/N \text{ of being in a sample of } k"></span></span>Decide whether the sample must be fair.</div>
+  <div class="chq"><span class="chid">6·stat.9.4</span><span class="tagq">seam</span>A drum, well mixed, picks 100 of a city's 10 000 voters, and by luck all 100 live on one street. <br>Is it a fair sample?</div>
 </section>
 <div class="themecert themeend"></div>
 <nav class="nextrung"><a href="r06e.html">← 6e · choosing, lining up any set, and the top of every chain</a><a href="r06phys.html">6·phys · can a scale be perfectly in tune? →</a></nav>

@@ -294,15 +294,76 @@ g \lor q = g + q \text{ for any marks}\,? @@ &lt;span class="vd vd-p"&gt;outside
     </ol>
   </section>
 </section>
+<section class="class step" data-step="4comp10">
+  <h2 class="sthead"><span class="stno">4comp10</span>A Word of Bits Is a Set</h2>
+  <p data-pid="ae218e">Mike’s house has four lamps, and the switch box keeps one bit for each: place 0 the hall, place 1 the kitchen, place 2 the porch, place 3 the garden, place 0 on the right as in 4comp6. The word 0101 says the hall and the porch are on. A word of bits is a keep-or-drop function (4k10) written in a row: it names the set of places whose bit is 1.</p>
+  <p data-pid="e05441">From here on, a <i>mask</i> is a word fed into a gate beside the word it works on, place by place. Each place goes through its own gate, with no carries, so 4comp3’s gates act on whole words.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four lamps, place 0 the hall">
+0101 \lor 1000 = 1101 @@ OR puts the garden in
+1101 \land 1011 = 1001 @@ AND keeps only the mask’s places: porch out
+1001 \oplus 0110 = 1111 @@ XOR flips the mask’s places
+1111 \land 0100 = 0100 @@ not 0000: the porch is on
+0001 \to 0010 \to 0100 = 2^2 @@ each shift left doubles: the mask for place 2
+\htmlClass{new}{1101\text{: three } 1\text{s, three lamps on}} @@ the count of ones is the set’s size
+  </pre>
+  <p data-pid="1ff13b">Word-as-set technique: <b>a word of n bits names the set of places whose bit is 1; OR with a mask puts the mask’s places in, AND with a mask keeps only its places, XOR with a mask flips them, and the count of 1s is the set’s size. The mask for place k alone is 1 shifted k places left, which is 2 to the k, and counting through all 2ⁿ words visits every set once.</b> 4·math5 walks through them changing one bit at a time.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp.10.1</span><span class="ph understand">understand</span>How does a word of bits name a set, and which gate with a mask puts places in, keeps only the mask’s places, or flips them?</li>
+    </ol>
+  </section>
+</section>
+<section class="class step" data-step="4comp11">
+  <h2 class="sthead"><span class="stno">4comp11</span>Swapping Without a Spare</h2>
+  <p data-pid="b3fd1a">A small chip has two stores, A and B, and no room for a third. It must swap them: A = 0110 and B = 0011 should end as A = 0011 and B = 0110. Copying A into B first would lose B. Three XORs, place by place, do it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two stores, no third">
+A \leftarrow A \oplus B = 0101 @@ A holds where the two differ
+B \leftarrow 0101 \oplus 0011 = 0110 @@ B now holds the old A
+A \leftarrow 0101 \oplus 0110 = 0011 @@ A now holds the old B
+  </pre>
+  <p data-pid="a186a1">Each step rests on one fact: XOR with the same bit twice gives back what you started with. It is checked on every row, as 4comp3 checks XOR’s sameness. XOR is also the same in either order, since “exactly one” does not care which input is which.</p>
+  <pre class="lines" data-k="ember" data-label="in general: any bits x and y">
+(0 \oplus 0) \oplus 0 = 0,\ (0 \oplus 1) \oplus 1 = 0 @@ 
+(1 \oplus 0) \oplus 0 = 1,\ (1 \oplus 1) \oplus 1 = 1 @@ every row
+\htmlClass{new}{(x \oplus y) \oplus y = x} @@ flipped twice, or not at all
+  </pre>
+  <p data-pid="5a7c61">Flip-back technique: <b>XOR with a word, done twice, gives back the word you started with, since each place is flipped twice or not at all; so three XORs swap two stores without a spare, and a store kept as the XOR of two others rebuilds either one if it is lost.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp.11.1</span><span class="ph understand">understand</span>Why does XOR with the same word twice give back the start, and how do three XORs swap two stores without a spare?</li>
+    </ol>
+  </section>
+</section>
+<section class="class step" data-step="4comp12">
+  <h2 class="sthead"><span class="stno">4comp12</span>Three Copies and a Vote</h2>
+  <p data-pid="4f398a">The computer that steered the Saturn V rockets ran its circuits three times over and passed on whatever at least two of the three said. One wrong copy is outvoted. The vote is a circuit already built: “at least two of three” is the full adder’s carry, A · B ∨ B · C ∨ A · C (4comp5, 4comp8).</p>
+  <p data-pid="8776d2">Count how much it helps. Say each copy is wrong in 1 of 10 equally likely cases (4stat4), and the copies go wrong separately: each copy’s case is chosen on its own. Then the three copies fall in 10 · 10 · 10 ways by stages-multiply (4k6). The vote is wrong only when two or three copies are.</p>
+  <pre class="lines" data-k="ember" data-label="this page: each copy wrong in 1 of 10">
+10 \cdot 10 \cdot 10 = 1\,000 \text{ ways} @@ stages-multiply (4k6)
+\text{all three wrong: } 1 \cdot 1 \cdot 1 = 1 @@ 
+\text{two wrong: } 3 \cdot 9 \cdot 1 \cdot 1 = 27 @@ which copy is right, and its 9 right cases
+\htmlClass{new}{\text{vote wrong: } 28 \text{ of } 1\,000} @@ one copy alone: 100 of 1 000
+\text{wrong in 6 of 10: } 432 + 216 = 648 \text{ of } 1\,000 @@ worse than one copy’s 600
+  </pre>
+  <p data-pid="3c50ea">Vote technique: <b>three copies whose failures fall separately, joined by an at-least-two-of-three vote, are wrong only when two or three copies are, which is rarer than one copy wrong whenever each copy is right more often than not; a vote of poor copies is worse than one copy, and copies that fail together, built alike, gain nothing.</b> That last is why the copies are sometimes written by separate teams. 5·stat writes these chances as fractions, and the count becomes a formula.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4·comp.12.1</span><span class="ph understand">understand</span>Why does a vote of three copies go wrong less often than one copy, when does it not help, and what must be true of the way the copies fail?</li>
+    </ol>
+  </section>
+</section>
 <section class="challenge themeend">
   <div class="eyebrow">Standing questions · there if you want them</div>
   <h2>Standing questions</h2>
   <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
-  <div class="chq"><span class="chid">4·comp.10.1</span><span class="tagq">build</span><span class="givens"><span data-tex-inline="\text{inputs } A_1, A_0, B_1, B_0;"></span> <span data-tex-inline="\text{output } 1 \text{ exactly when}"></span> <span data-tex-inline="A_1A_0 &lt; B_1B_0 \text{ in twos}"></span></span>Design such a circuit, and prove it on every row.</div>
-  <div class="chq"><span class="chid">4·comp.10.2</span><span class="tagq">loop</span><span class="givens"><span data-tex-inline="\text{a not gate fed back into its own input:}"></span> <span data-tex-inline="A = \lnot A"></span></span>Find every mark that meets it.<br>Do the same for a ring of two not gates and for a ring of three, and find which rings can stay still.</div>
-  <div class="chq"><span class="chid">4·comp.10.3</span><span class="tagq">reroute</span><span class="givens"><span data-tex-inline="(A \oplus B) + 2 \cdot A \cdot B = A + B,"></span> <span data-tex-inline="G: (A \oplus B) \oplus B = A"></span></span>From the first alone, and without tables, prove G.</div>
-  <div class="chq"><span class="chid">4·comp.10.4</span><span class="tagq">edge</span><span class="givens"><span data-tex-inline="\text{two-place ripple adder},"></span> <span data-tex-inline="\text{inputs } 3 \text{ and } 1,"></span> <span data-tex-inline="c_2 \text{ thrown away},"></span> <span data-tex-inline="Z: 3 + 1 = 0"></span></span>Find what S₁ and S₀ show.<br>Find a reading of Z that this adder makes true, or prove there is none.</div>
-  <div class="chq"><span class="chid">4·comp.10.5</span><span class="tagq">seam</span>“two and two make four” Is its “and” the and-sign of rung 1?</div>
+  <div class="chq"><span class="chid">4·comp.13.1</span><span class="tagq">build</span><span class="givens"><span data-tex-inline="\text{inputs } A_1, A_0, B_1, B_0;"></span> <span data-tex-inline="\text{output } 1 \text{ exactly when}"></span> <span data-tex-inline="A_1A_0 &lt; B_1B_0 \text{ in twos}"></span></span>Design such a circuit, and prove it on every row.</div>
+  <div class="chq"><span class="chid">4·comp.13.2</span><span class="tagq">loop</span><span class="givens"><span data-tex-inline="\text{a not gate fed back into its own input:}"></span> <span data-tex-inline="A = \lnot A"></span></span>Find every mark that meets it.<br>Do the same for a ring of two not gates and for a ring of three, and find which rings can stay still.</div>
+  <div class="chq"><span class="chid">4·comp.13.3</span><span class="tagq">reroute</span><span class="givens"><span data-tex-inline="(A \oplus B) + 2 \cdot A \cdot B = A + B,"></span> <span data-tex-inline="G: (A \oplus B) \oplus B = A"></span></span>From the first alone, and without tables, prove G.</div>
+  <div class="chq"><span class="chid">4·comp.13.4</span><span class="tagq">edge</span><span class="givens"><span data-tex-inline="\text{two-place ripple adder},"></span> <span data-tex-inline="\text{inputs } 3 \text{ and } 1,"></span> <span data-tex-inline="c_2 \text{ thrown away},"></span> <span data-tex-inline="Z: 3 + 1 = 0"></span></span>Find what S₁ and S₀ show.<br>Find a reading of Z that this adder makes true, or prove there is none.</div>
+  <div class="chq"><span class="chid">4·comp.13.5</span><span class="tagq">seam</span>“two and two make four” Is its “and” the and-sign of rung 1?</div>
 </section>
 <div class="themecert themeend"></div>
 <nav class="nextrung"><a href="r04stat.html">← 4·stat · what can counting alone say about a list?</a><a href="r04crypt.html">4·crypt · can a shifted alphabet keep a secret? →</a></nav>

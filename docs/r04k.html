@@ -480,6 +480,84 @@ X \text{ has } 3 \text{ and } 4 \text{ members}\,? @@ &lt;span class="vd vd-p"&g
     </ol>
   </section>
 </section>
+<section class="class step" data-step="4k18">
+  <h2 class="sthead"><span class="stno">4k18</span>Choosing From Two Groups</h2>
+  <p data-pid="54b198">Randy’s choir has 4 singers who read music and 3 who sing by ear. A trio is any 3 of the 7. Sort the trios by how many readers they hold: none, one, two or three. Every trio is in exactly one pile, so the piles add (separate-piles). Inside a pile, a trio is a choice of readers and then a choice of the rest from those who sing by ear, so the pile is a product (stages-multiply).</p>
+  <pre class="lines" data-k="ember" data-label="this page: trios from 4 readers and 3 who sing by ear">
+\tbinom{4}{0} \cdot \tbinom{3}{3} = 1 \cdot 1 = 1 @@ no reader
+\tbinom{4}{1} \cdot \tbinom{3}{2} = 4 \cdot 3 = 12 @@ one reader
+\tbinom{4}{2} \cdot \tbinom{3}{1} = 6 \cdot 3 = 18 @@ two readers
+\tbinom{4}{3} \cdot \tbinom{3}{0} = 4 \cdot 1 = 4 @@ three readers
+\htmlClass{new}{1 + 12 + 18 + 4 = 35 = \tbinom{7}{3}} @@ row 7 of the choosing table (4k12)
+  </pre>
+  <p data-pid="44836d">Nothing there used the particular numbers. Take two groups that share no member, of m and n members. A part of the two together with k members meets the first group in a part with i members and the second in a part with j, and i + j = k. Whether a member is in the first group is settled (finite-is-settled), so each part lands in one pile only.</p>
+  <pre class="lines" data-k="ember" data-label="in general: groups of m and n sharing no member">
+\text{pile } i:\ \tbinom{m}{i} \cdot \tbinom{n}{j},\ \ i + j = k @@ choosing-counts-parts in each group; stages-multiply
+\htmlClass{new}{\textstyle\sum_{i \le k} \tbinom{m}{i} \cdot \tbinom{n}{j} = \tbinom{m + n}{k}} @@ separate-piles over the piles; choosing-counts-parts on the whole
+i \gt m:\ \tbinom{m}{i} = 0 @@ choose-ends: a pile that cannot happen counts nothing
+  </pre>
+  <p data-pid="01b5a9">Two-groups technique: <b>to count the parts of a given size of two groups that share no member, sort them by how many members come from the first group; each pile is a product of two choosing numbers, and the piles add to the choosing number of the two groups together.</b> With both groups of n and parts of n, choosing the i is choosing the n left behind (4k14), so each product is a square, and the squares of row n add to 2n choose n.</p>
+  <pre class="lines" data-k="ember" data-label="this page: row 3 squared">
+\tbinom{3}{i} \cdot \tbinom{3}{j} = \tbinom{3}{i} \cdot \tbinom{3}{i},\ \ i + j = 3 @@ the symmetry of 4k14
+\htmlClass{new}{1 + 9 + 9 + 1 = 20 = \tbinom{6}{3}} @@ the squares of 1, 3, 3, 1
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4k18.1</span><span class="ph understand">understand</span>How does sorting the parts of two separate groups by how many come from the first give a sum of products of choosing numbers, and what does it say about the squares of a row?</li>
+    </ol>
+  </section>
+</section>
+<section class="class step" data-step="4k19">
+  <h2 class="sthead"><span class="stno">4k19</span>Rows of Things of Three Kinds</h2>
+  <p data-pid="41339c">Sarah strings 6 beads in a row: 2 red, 3 blue and 1 green, alike within each colour. 4k16 met the trouble with BOOK: counted as 6 different beads there are 6! orders, and each row of colours is counted many times over. Choose places instead. Pick the 2 places for red, then the 3 places for blue among the 4 left; green takes the last.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rows of 2 red, 3 blue, 1 green">
+\tbinom{6}{2} \cdot \tbinom{4}{3} \cdot \tbinom{1}{1} @@ red first, then blue, then green: stages-multiply
+= 15 \cdot 4 \cdot 1 = 60 @@ rows 6, 4 and 1 of the choosing table
+\htmlClass{new}{60 \cdot 2! \cdot 3! \cdot 1! = 720 = 6!} @@ each row, once for each order of its alike beads
+  </pre>
+  <p data-pid="4bdb28">The last line holds in general, and with no dividing in it. Let n things have i of a first kind, j of a second and k of a third, with i + j + k = n, and let N count their rows.</p>
+  <pre class="lines" data-k="ember" data-label="in general: N rows of i, j and k alike things">
+N = \tbinom{n}{i} \cdot \tbinom{j + k}{j} @@ places for the first kind; then the second among the rest
+N \cdot i! \cdot j! \cdot k! @@ 
+= \tbinom{n}{i} \cdot i! \cdot \big(\tbinom{j + k}{j} \cdot j! \cdot k!\big) @@ turn-about and regroup for times
+= \tbinom{n}{i} \cdot i! \cdot (j + k)! @@ product-identity (4k14)
+\htmlClass{new}{= n!} @@ product-identity again, with the j + k left behind
+  </pre>
+  <p data-pid="a619e8">The same count stands in front of a term when a sum of three is raised to a power. Multiply out (p + b + c)⁶ and each term is a word, one letter from each bracket, as in 4k15. The words with two p’s, three b’s and one c are the rows of Sarah’s beads, so p² · b³ · c comes 60 times.</p>
+  <p data-pid="5815d4">Kinds technique: <b>rows of n things of three kinds, i, j and k of each and alike within a kind, number N with N · i! · j! · k! = n!; the same N counts the term with powers i, j and k when a sum of three is raised to the n, and more kinds go the same way, one choosing number for each kind but the last.</b> Two kinds is the product identity itself, and the choosing table is that case.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4k19.1</span><span class="ph understand">understand</span>How many rows can be made of things of three kinds, alike within each kind, and why does the same number count a term when a sum of three is raised to a power?</li>
+    </ol>
+  </section>
+</section>
+<section class="class step" data-step="4k20">
+  <h2 class="sthead"><span class="stno">4k20</span>Lines of Verse Counted by Beats</h2>
+  <p data-pid="012be2">Old Sanskrit verse, the verse 4k14 mentioned, measures a line in beats. A light syllable takes one beat and a heavy syllable two. How many lines fill exactly 5 beats? Sort them by their last syllable. If it is light, what comes before fills 4 beats; if it is heavy, 3. Every line ends one way or the other, so the two piles add (separate-piles).</p>
+  <pre class="lines" data-k="ember" data-label="this page: lines of light (L) and heavy (H) syllables">
+1 \text{ beat: L};\quad 2:\ \text{LL, H} @@ one line; two lines
+3:\ \text{LLL, HL, LH} @@ 2 + 1: last light, then last heavy
+4:\ 3 + 2 = 5;\quad 5:\ 5 + 3 = 8 @@ 
+\htmlClass{new}{1, 1, 2, 3, 5, 8, 13, 21, \ldots} @@ from 0 beats, where the empty line is the one line
+  </pre>
+  <p data-pid="6801c8">A step that looks two back is still a definition by repeating. Carry a pair, this count and the next, and step it to the next and their sum. That is 4d’s recursion run on pairs, as 4i carried a count beside each value.</p>
+  <p data-pid="92d6a2">Count the same lines again by how many syllables are heavy. With j light and k heavy, the beats are j + 2 · k and the syllables j + k. Choosing which k of the syllables are heavy is the choosing table’s job (choosing-counts-parts).</p>
+  <pre class="lines" data-k="ember" data-label="this page: lines of 5 beats, by the heavy ones">
+k = 0,\ j = 5:\ \tbinom{5}{0} = 1 @@ 
+k = 1,\ j = 3:\ \tbinom{4}{1} = 4 @@ 
+k = 2,\ j = 1:\ \tbinom{3}{2} = 3 @@ j + 2 · k = 5 each time
+\htmlClass{new}{1 + 4 + 3 = 8} @@ the same 8, by separate-piles
+  </pre>
+  <p data-pid="8775ac">Beat-count technique: <b>lines of one-beat and two-beat syllables that fill n beats, sorted by their last syllable, number the count for one beat fewer plus the count for two fewer, starting from 1 and 1; sorted by how many syllables are heavy, the same number is a sum of entries of the choosing table, each one row up and one place along from the last.</b> The old verse books also named the feet of three syllables, each light or heavy: 2³ = 8 of them, by counted-functions (4k9).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">4k20.1</span><span class="ph understand">understand</span>How are the lines of light and heavy syllables that fill a given number of beats counted from the counts for fewer beats, and how does the choosing table count them a second way?</li>
+    </ol>
+  </section>
+</section>
 
 <section class="challenge themeend">
   <div class="eyebrow">Standing questions · there if you want them</div>
