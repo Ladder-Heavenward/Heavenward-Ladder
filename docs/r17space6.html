@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·space6 · How Far Can a Spacecraft Talk?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17space5.html">← 17·space5 how does a spacecraft keep its temperature?</a><a href="r17marine3.html">next: 17·marine3 how does a craft know where it is under water? →</a></p>
+  <div class="tags"><span class="tag vcls">uncrewed spacecraft</span><span class="tag space">17·space6 · spacecraft</span></div>
+  <h1>How Far Can a Spacecraft Talk?</h1>
+  <p data-pid="4ed550">How far can a spacecraft talk? A probe at Saturn sends its pictures home with a transmitter of about 20 W, the power of a dim bulb, from more than a thousand million kilometres away, and the Earth catches enough of it to read a hundred thousand bits each second. This page follows the signal: how it thins as it spreads over a sphere (17nav41), how a dish on each end aims and gathers it, how a link budget adds every gain and loss in decibels against the hiss of the receiver, how the hours light takes to travel change how a craft is flown, and why three great stations stand a third of the way round the world from each other.</p>
+  <p class="gesture" data-pid="ec4669">Spreading loses one over the distance squared; a dish wins back the ratio of its area to the square of the wavelength, on each end. Write every factor in decibels and add: the power that arrives, over the receiver’s hiss per hertz, divided by the energy each bit needs, is the rate the link can carry. And light’s speed sets a delay no design can shorten, so a far craft must look after itself between conversations.</p>
+</header>
+
+<section class="class step" data-step="17space61">
+  <h2 class="sthead"><span class="stno">17space61</span>The Signal Spread Over a Sphere</h2>
+  <p data-pid="56b447">Randy’s team flies a probe near Saturn, 1.5 × 10¹² m from the Earth. Its transmitter puts out 20 W at a frequency of 8.4 GHz, a wavelength of about 3.6 cm by c = fλ (8phys52). On the Earth, a dish 70 m across catches the signal.</p>
+  <p data-pid="438cae">Suppose first the probe sent its 20 W equally in every direction. By 8phys43 the power then spreads over the skin of a ball of radius d, and each square metre at the Earth gets 20 over 4πd². The great dish gathers over its area, but only about six tenths of it works, because the edges are lit more weakly and the surface is not perfect.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the probe with no dish">
+4 \pi d^2 \approx 2.8 \times 10^{25}\ \text{m}^2 @@ the ball at Saturn’s distance
+\tfrac{20}{2.8 \times 10^{25}} \approx 7 \times 10^{-25}\ \text{W per m}^2 @@ at the Earth
+0.6 \times \pi \times 35^2 \approx 2300\ \text{m}^2 @@ the dish’s working area
+\htmlClass{new}{\approx 1.6 \times 10^{-21}\ \text{W caught}} @@ from 20 W sent
+  </pre>
+  <p data-pid="1269de">In decibels (17nav41) the ball costs 10 log₁₀ of 4πd², about 255 dB per square metre at this distance, and doubling the distance always costs another 6 dB. Spreading technique: <b>a signal sent equally in all directions arrives with its power spread over a ball, the power sent over 4πd² on each square metre, and a receiving dish catches that times its working area; each doubling of the distance costs a quarter of the power, 6 dB.</b> No receiver could read so little against its own hiss, which is why both ends carry dishes.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space6.1.1</span><span class="ph understand">understand</span>How does the power that reaches each square metre depend on the distance from a craft sending equally in all directions, and what does a receiving dish add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space62">
+  <h2 class="sthead"><span class="stno">17space62</span>A Dish That Aims and Gathers</h2>
+  <p data-pid="601a2c">The probe carries a dish 4 m across, its high-gain antenna, fixed to the body, so that the whole craft turns to point it at the Earth. A dish cannot make a perfectly narrow beam: waves leaving it spread, and the beam at distance d is about dλ/D wide, where D is the dish’s width. At Saturn’s distance that spot is about 13 × 10⁹ m across, a thousand times wider than the Earth, but tiny beside the whole ball.</p>
+  <p data-pid="570123">From here on, a dish’s <i>gain</i> is how many times more power per square metre it sends along its beam than the same transmitter would send equally in all directions. The spot’s area, about (dλ/D)², over the ball’s 4πd² shows the gain grows as (D/λ)². Wave theory gives it exactly: the dish’s working share times (πD/λ)². The same dish, receiving, gathers over its working area, and that area is its gain times λ² over 4π: a dish gains the same both ways.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the probe’s 4 m dish">
+G = e \big(\tfrac{\pi D}{\lambda}\big)^2 @@ e the working share, about 0.55
+0.55 \times \big(\tfrac{\pi \times 4}{0.036}\big)^2 \approx 68\,000 @@ 
+\htmlClass{new}{10 \log_{10} 68\,000 \approx 48\ \text{dB}} @@ for 20 W, as if 1.4 MW were sent all ways
+  </pre>
+  <p data-pid="58c084">Gain is paid for in aiming. A beam a hundredth of the distance wide must be held on the Earth to within a small share of that, or the signal fades fast; so the craft steers with spinning wheels and small thrusters, checking the Sun and stars. A second, small antenna with a wide beam, the low-gain antenna, reaches home at a far lower rate when the craft has lost its bearings. Gain technique: <b>a dish of width D at wavelength λ has a gain of its working share times (πD/λ)² on sending and the same on receiving, where it gathers over its working area; a wider dish or a shorter wavelength narrows the beam, the beam is about λ/D of the distance wide, and the craft must point to within a small share of that.</b> Going from 8.4 GHz to 32 GHz shortens λ by 3.8 times and raises the gain of each dish by about 14 times, 11.6 dB, but rain over the station soaks up more of it, and aiming must be finer.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space6.2.1</span><span class="ph understand">understand</span>What sets the gain of a dish, why is the gain the same for sending and receiving, and what does a higher gain cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space63">
+  <h2 class="sthead"><span class="stno">17space63</span>The Link Budget</h2>
+  <p data-pid="0a9b95">Randy’s team now adds the probe’s dish to footing 1. The power on each square metre at the Earth grows by the gain, and the great dish catches it over its working area. Every factor becomes a sum in decibels, counted from 1 W (dBW) or 1 m².</p>
+  <pre class="lines" data-k="ember" data-label="this page: the power that arrives">
+10 \log_{10} 20 = 13.0\ \text{dBW} @@ the transmitter
++\,48.3\ \text{dB} @@ the probe’s dish
+-\,254.5\ \text{dB} @@ spread over 4πd², per m²
++\,33.6\ \text{dB} @@ 2300 m² of working area
+\htmlClass{new}{= -159.5\ \text{dBW} \approx 1.1 \times 10^{-16}\ \text{W}} @@ the signal caught
+  </pre>
+  <p data-pid="ee4fd1">Against this, the receiver hisses. Every warm thing jiggles its charges, and an amplifier adds hiss of its own. From here on, a receiver’s <i>hiss temperature</i> T is the temperature at which a plain resistor would make the same hiss; the hiss in each hertz of band is kT, with k from 17phys2. The station’s amplifiers are cooled to a few degrees above absolute zero, so T is near 20 K, sky included.</p>
+  <p data-pid="25f504">From here on, the <i>energy per bit</i> is the signal power over the bit rate. A code that adds checking bits lets the receiver read bits correctly with an energy per bit only about twice the hiss per hertz, and no code can work below ln 2, about 0.69 of it. A margin of 3 dB is kept for rain, aging and errors in the figures.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rate the link carries">
+10 \log_{10}(1.38 \times 10^{-23} \times 20) = -215.6 @@ hiss per hertz, dBW
+-159.5 - (-215.6) = 56.1\ \text{dB} @@ signal over hiss per hertz
+56.1 - 3 - 3 = 50.1\ \text{dB} @@ twice the hiss, and the margin
+\htmlClass{new}{R \approx 10^{5.01} \approx 100\,000\ \text{bits a second}} @@ 
+  </pre>
+  <p data-pid="e85f29">Link-budget technique: <b>add, in decibels, the power sent, the sending gain, the loss of spreading over 4πd² and the gathering area of the receiving dish, to get the power that arrives; subtract the hiss per hertz, kT, the energy per bit the code needs over that hiss, and a margin, and what is left is ten times the log of the bit rate.</b> Every 6 dB lost to distance cuts the rate by four, so a craft twice as far sends a quarter as fast, unless a dish grows or the hiss falls.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space6.3.1</span><span class="ph understand">understand</span>How is the bit rate a link can carry found by adding gains and losses in decibels, and why must the receiver’s hiss enter the sum?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space64">
+  <h2 class="sthead"><span class="stno">17space64</span>Hours Between Question and Answer</h2>
+  <p data-pid="d2dc4a">Joy drives a rover on Mars from a room on the Earth. Radio waves travel at the speed of light, and Mars is between about 5.5 × 10¹⁰ m and 4 × 10¹¹ m away, as the two planets go round the Sun.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one-way light time">
+t = d / c @@ 
+\tfrac{5.5 \times 10^{10}}{3 \times 10^8} \approx 180\ \text{s} @@ Mars at its nearest, 3 minutes
+\tfrac{4 \times 10^{11}}{3 \times 10^8} \approx 1300\ \text{s} @@ at its farthest, 22 minutes
+\htmlClass{new}{\tfrac{1.5 \times 10^{12}}{3 \times 10^8} = 5000\ \text{s}} @@ Saturn, 83 minutes each way
+  </pre>
+  <p data-pid="b53c6e">So no one steers a far craft live. Joy’s team plans each day’s drive as a list of timed commands, checks it on a copy of the rover in a test room, and sends it all at once; the rover carries it out and drives its last stretches by its own cameras, picking its way round rocks. A lander comes down on its own entirely: its whole descent is over before the first signal of it reaches the Earth.</p>
+  <p data-pid="c04294">And the craft must look after itself. From here on, its <i>safe state</i> is what it falls back to when its own checks find a fault: it stops its sequence, turns its panels to the Sun for power, points an antenna at the Earth, and waits for instructions. The same light time measures distance: the station sends a code, the craft’s radio sends it straight back, and the round trip, less the radio’s own known delay, times c over 2, is the distance, as 17crypt35 bounded a distance by timing.</p>
+  <p data-pid="f7415b">Light-time technique: <b>a signal takes the distance over c to arrive, so a far craft is flown by sequences planned and checked ahead and sent in one piece, it must make its own decisions on short timescales and fall back to a safe state on any fault, and the timed round trip of a returned code measures its distance.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space6.4.1</span><span class="ph understand">understand</span>Why can a far craft not be steered live, and how does the time a signal takes both limit operations and measure the craft’s distance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space65">
+  <h2 class="sthead"><span class="stno">17space65</span>Three Stations Round the World</h2>
+  <p data-pid="44bbb6">A dish on the Earth turns with the Earth, so it sees a far craft only while the craft is above its horizon, at most about half of each day. To hear a probe at every hour, Terry’s network puts its great dishes in three places a third of the way round the world from each other: one in California, one in Spain, one in Australia. As one station’s craft sets, the next one’s rises.</p>
+  <p data-pid="937f5d">Each station has one dish 70 m across and several of 34 m. When one dish is not enough, the signals of several are added: each catches its share, the signals are lined up in time to a small part of a wave, since they arrive at slightly different moments, and summed. From here on, <i>joining dishes</i> is adding the signals of several dishes to act as one with their working areas added.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a 70 m dish joined by two of 34 m">
+\pi \times 35^2 + 2 \times \pi \times 17^2 @@ add areas, not decibels
+\approx 3850 + 1820 = 5670\ \text{m}^2 @@ 
+\tfrac{5670}{3850} \approx 1.47 @@ 
+\htmlClass{new}{10 \log_{10} 1.47 \approx 1.7\ \text{dB}} @@ the rate times 1.47
+  </pre>
+  <p data-pid="3da16b">Dish time is scarce. Dozens of craft share the stations, so each mission books its passes weeks ahead, and plans its data to fit: pictures stored on board, sent when a dish is free. The stations also send: commands go up from transmitters of many kilowatts, so a craft’s small dish and simple receiver can hear them. Network technique: <b>place the great dishes about a third of the way round the world from each other so that every far craft is always above some station’s horizon; join dishes by adding their working areas when one is not enough; and share the scarce dish time by booking passes and storing data on board.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space6.5.1</span><span class="ph understand">understand</span>Why do the stations that talk to far craft stand about a third of the way round the world from each other, and what does joining several dishes gain?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space66">
+  <h2 class="sthead"><span class="stno">17space66</span>Moves to Watch Out For</h2>
+  <p data-pid="9a0e54">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{twice as far, half the signal}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the power spreads over 4πd², so twice as far gives a quarter, 6 dB (17space61)
+\text{a big dish only matters on the ground}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a dish gains the same sending as receiving; both ends multiply the signal (17space62)
+\text{a narrower beam is free}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the craft must then point to within a smaller share of the distance (17space62)
+\text{join two dishes: add their decibels}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; add their working areas, then take the log (17space65)
+\text{steer the rover live from the room}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the signal takes minutes each way; plan and send the sequence ahead (17space64)
+\text{a good code reads bits below } \ln 2 \text{ of the hiss}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; no code works with an energy per bit below ln 2 of the hiss per hertz (17space63)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space6.6.1</span><span class="ph understand">understand</span>Which move above adds decibels where powers or areas should be added, and how should the sum be done instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·space6.7.1</span><span class="tagq">do</span>Choose a transmitter power, a wavelength, two dish widths and a distance, and find the bit rate a link can carry with a code that needs twice the hiss and a margin of your choice.</div>
+  <div class="chq"><span class="chid">17·space6.7.2</span><span class="tagq">make</span>Make a plan to keep a probe heard every hour of the day using stations you place yourself, and say how many you need and where, if each sees the craft for less than half of each day.</div>
+  <div class="chq"><span class="chid">17·space6.7.3</span><span class="tagq">converse</span>A dish’s gain grows as its width over the wavelength, squared. Say whether a dish with a higher gain must always give a higher bit rate in a real link, and what could undo the gain.</div>
+  <div class="chq"><span class="chid">17·space6.7.4</span><span class="tagq">edge</span>Say what limits the bit rate as a craft goes ever farther away, and what is left to improve once the dishes, the code and the hiss have all reached their limits.</div>
+  <div class="chq"><span class="chid">17·space6.7.5</span><span class="tagq">open</span>Light could carry far more bits than radio from the same craft, because its wavelength is so much shorter. Say what makes a link by light hard to keep working, and what you would test to show it could replace radio for far craft.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17space5.html">← 17·space5 · how does a spacecraft keep its temperature?</a><a href="r17marine3.html">17·marine3 · how does a craft know where it is under water? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="36ede2">Adding every gain and loss is a <b>link budget</b>; spreading with an all-ways antenna at each end is the <b>free-space path loss</b>, and the rule for the power that arrives is the <b>Friis transmission equation</b>. An antenna sending equally all ways is an <b>isotropic radiator</b>, and gain is counted in <b>dBi</b>; a dish is a <b>parabolic antenna</b>, its working share the <b>aperture efficiency</b>, its working area the <b>effective aperture</b>, and gain the same both ways is <b>reciprocity</b>. The beam’s width is its <b>beamwidth</b>. The frequencies near 8.4 and 32 GHz are the <b>X band</b> and <b>Ka band</b>. The hiss temperature is the <b>system noise temperature</b>, the hiss per hertz the <b>noise power spectral density</b>, the receiver’s cooled amplifiers <b>masers</b> or cooled <b>low-noise amplifiers</b>; the energy per bit over the hiss per hertz is <b>E<sub>b</sub>/N<sub>0</sub></b>, and its floor of ln 2 the <b>Shannon limit</b>. The margin is the <b>link margin</b>. The one-way travel time is the <b>one-way light time</b>; the safe state is <b>safe mode</b>, entered by <b>fault protection</b>; timing a returned code is <b>ranging</b>, done by the craft’s <b>transponder</b>. The network is NASA’s <b>Deep Space Network</b>, at <b>Goldstone</b>, <b>Madrid</b> and <b>Canberra</b>; joining dishes is <b>antenna arraying</b>, and the commands sent up are the <b>uplink</b>. A link by light is <b>optical communication</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9df81b">Harald Friis published the rule for the power that arrives in 1946. Claude Shannon set the limit on any code’s rate in 1948. The Deep Space Network grew from stations set up for the first American probes in 1958 and was formed under that name in 1963. Joined dishes, including radio telescopes, helped Voyager 2 send pictures from Uranus in 1986 and Neptune in 1989. Voyager 1, launched in 1977, is the farthest craft still heard, near a light-day from the Earth by the end of 2026. NASA’s Psyche probe tested a link by laser light from deep space in 2023.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

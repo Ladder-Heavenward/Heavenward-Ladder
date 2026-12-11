@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12·rail3 · How Do Trains Climb Mountains?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r12rail2.html">← 12·rail2 how does a steam locomotive push?</a><a href="r12space.html">next: 12·space how do astronauts breathe? →</a></p>
+  <div class="tags"><span class="tag vcls">mountain and cable railway</span><span class="tag rail">12·rail3 · trains</span></div>
+  <h1>How Do Trains Climb Mountains?</h1>
+  <p data-pid="62c489">How do trains climb mountains? 9rail4 found the grade where grip runs out and named the two ways past it in one sentence: a toothed rail, or a rope. 12rail4 to 12rail6 balanced two cars on one rope. This page builds the real systems: the toothed rail and the cog wheels that climb it, how a train gets onto it and why its engine rides below its coach; the wheel that drives a rope by grip alone and the brakes a car carries in case the rope fails; cars that clamp onto a rope that never stops; and, back on ordinary track, the one hill that sets the weight of every train over a line, and the extra engines that help trains over it, using 12phys3’s turning effects and 12phys8’s work.</p>
+  <p class="gesture" data-pid="28ea5f">Past the grip limit, put the pull where grip cannot fail: in teeth, or in a rope. Then ask what each part does when it slips, wears or breaks. On ordinary track, find the steepest climb a train must start on, rate every train by it, and where one hill is much steeper than the rest, add an engine for that hill and place it so no coupling between cars is overloaded.</p>
+</header>
+
+<section class="class step" data-step="12rail31">
+  <h2 class="sthead"><span class="stno">12rail31</span>A Cog Wheel on a Toothed Rail</h2>
+  <p data-pid="c53658">Evita drives on a mountain line whose track rises 0.20 metres for each metre along it. Her engine weighs 16 tonnes and pushes one coach of 14 tonnes, full. By 12rail4 the weight of both pulls them back down the track with their weight times the rise per metre; the wheels add a small drag, taken as 0.01 of the weight. By 9rail4 the engine’s grip is only a fifth of its own weight.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the climb needs, and what grip gives">
+30\,000 \times 9.8 \times 0.20 \approx 58.8 \text{ kN} @@ pull down the track (12rail4)
++\ 30\,000 \times 9.8 \times 0.01 \approx 2.9 \text{ kN} @@ rolling drag
+\text{needed} \approx 61.7 \text{ kN} @@ 
+16\,000 \times 9.8 \times \tfrac15 \approx 31.4 \text{ kN} @@ grip of the engine (9rail4)
+\htmlClass{new}{31.4 < 61.7} @@ grip alone cannot do it
+  </pre>
+  <p data-pid="8fc622">So a toothed bar is fixed on the sleepers between the running rails, and under the engine two driven cog wheels mesh with it. From here on, the <i>toothed rail</i> is that bar and a <i>climbing cog</i> is a cog wheel that meshes with it. The pull is now carried by the teeth, which do not slip, so the engine’s weight no longer limits it. Each of Evita’s two climbing cogs has its teeth on a circle of radius 0.35 m, so each must be turned with 12phys3’s turning effect: its share of the pull times that radius.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two climbing cogs share the pull">
+61.7 \div 2 \approx 30.9 \text{ kN} @@ each cog
+\htmlClass{new}{30.9 \times 0.35 \approx 10.8 \text{ kN m}} @@ turning effect on each (12phys3)
+  </pre>
+  <p data-pid="d4a237">Designers have built the toothed rail four main ways. A ladder of round pins between two side plates is strong but awkward at junctions. Flat bars with teeth cut in their tops, laid two or three side by side and each set back by a half or a third of a tooth from the next, keep one tooth always deep in mesh, so the push is smooth; the cog is made of as many wheels, set back to match. A single rail with teeth cut in its head is the cheapest to lay. On the very steepest lines, a slanted tooth face pushes the cog up as well as along and can lift it out of mesh, so the teeth are cut on both sides of the bar and two flat cogs grip it from either side.</p>
+  <p data-pid="e06e03">Toothed-rail technique: <b>where the pull needed passes the grip of the engine, lay a toothed rail between the running rails and drive cogs that mesh with it; the teeth carry the whole pull down the track plus the drag, each cog is turned with its share times its radius, and the teeth are set back across several bars, or cut on both sides, so that one tooth is always in full mesh and the cog cannot climb out.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·rail3.1.1</span><span class="ph understand">understand</span>Why does a toothed rail take over where grip runs out, how is the turning effect on each cog found, and why are its teeth set back across several bars or cut on both sides?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12rail32">
+  <h2 class="sthead"><span class="stno">12rail32</span>Getting Onto the Teeth, and the Engine Below the Coach</h2>
+  <p data-pid="8f2e5f">Evita’s line runs on grip along the valley and on teeth up the steep part. Where the toothed rail begins, her climbing cogs must meet it with tooth against gap, not tooth against tooth. So the first few metres of toothed rail hang on springs and a hinge, and their teeth start shallow and grow to full depth. She runs onto them at walking pace: if a tooth lands on a tooth, the sprung length dips until the turning cog finds a gap, then rises into full mesh.</p>
+  <p data-pid="c6820c">Her engine drives both its running wheels and its cogs. Why not join them by one fixed set of gears? A running wheel wears, and a worn wheel goes a shorter way each turn, while the cog’s circle of teeth does not wear down. Gears fixed for new wheels would then make the wheels and the cog try to go different distances, and one must slip or the teeth fight.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a running wheel worn from 0.43 m to 0.41 m radius">
+\tfrac{0.43 - 0.41}{0.43} \approx 0.047 @@ share shorter each turn
+\htmlClass{new}{\approx 4.7 \text{ m in every } 100 \text{ m}} @@ fought out between wheel and tooth
+  </pre>
+  <p data-pid="317ecd">So such engines give the cogs a drive of their own, or let the running wheels turn free on the toothed part. And the engine always sits at the downhill end of its train. Going up it pushes the coach; coming down it holds the coach back. The coach rests against the engine without a tight coupling, and has a braking cog of its own on the toothed rail, so if anything parts, the coach is not set loose downhill and can still be stopped by its own teeth.</p>
+  <p data-pid="f49360">Toothed-entry technique: <b>let a train onto a toothed rail slowly over a sprung length whose teeth grow to full depth, so the cog finds a gap; give the cogs a drive apart from the running wheels, since wheels wear and teeth do not; and keep the engine at the downhill end, with a braking cog on every coach, so that nothing can run away down the teeth.</b> Coaches on such lines are often built with stepped floors, so that the seats are level on the slope.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·rail3.2.1</span><span class="ph understand">understand</span>How does a climbing cog get onto a toothed rail without tooth meeting tooth, why are the cogs not geared fast to the running wheels, and why is the engine kept at the downhill end?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12rail33">
+  <h2 class="sthead"><span class="stno">12rail33</span>The Wheel That Drives the Rope</h2>
+  <p data-pid="53011d">Mike’s two cars of 12rail4 hang on one rope over a wheel in the top station. The wheel is not a drum the rope is wound on: the rope passes round it in a groove lined with rubber or leather, and the wheel drives the rope by grip alone. The rope on one side is pulled harder than on the other, and the groove can hold that difference only up to a limit. Tests on lined grooves give a most ratio, tight side over slack side, of about 2 for each half turn of rope.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s cars, full one going up (12rail4)">
+18\,000 \times 9.8 \times 0.45 + 2.6 \approx 82 \text{ kN} @@ tight side, with its friction
+12\,000 \times 9.8 \times 0.45 - 1.8 \approx 51 \text{ kN} @@ slack side, friction against it
+\htmlClass{new}{82 \div 51 \approx 1.6} @@ under 2, but not by much
+  </pre>
+  <p data-pid="22e8f7">Starting, stopping and the swing of a long rope all raise the ratio for a moment. So the rope is led off the big wheel round a second wheel and back, to lie round the big wheel for a turn and a half in all. Each half turn multiplies what the groove can hold by about 2, as 9h2’s steps that multiply.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three half turns">
+2 \times 2 \times 2 = 8 @@ the most ratio the grooves hold
+\htmlClass{new}{8 \gg 1.6} @@ a wide margin against slipping
+  </pre>
+  <p data-pid="561af3">Rope-drive technique: <b>a rope driven by grip round a lined wheel can be pulled harder on one side than the other only up to a fixed ratio for each half turn, and the half turns multiply; wrap the rope until that ratio is well above the worst tight side over slack side of starting and stopping.</b> The wheel carries two brakes of its own, and each car carries jaws that close on the head of the rail if the rope goes slack or the car runs too fast, so a broken rope does not set a car free.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·rail3.3.1</span><span class="ph understand">understand</span>How does a lined wheel drive a rope without the rope being fixed to it, what limits the difference it can hold, and why is the rope taken round more than once?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12rail34">
+  <h2 class="sthead"><span class="stno">12rail34</span>Cars That Clamp a Rope That Never Stops</h2>
+  <p data-pid="9d82da">Claire rides a street railway on a steep city hill. Under the street, in a slot between the rails, a rope runs all day at one steady speed, driven from one engine house. The car has no motor. Its driver pulls a lever that closes jaws hung through the slot onto the rope, and the car is carried off; to stop, she opens the jaws and brakes. From here on, a <i>clamp</i> is the jaws that join a car to a moving rope.</p>
+  <p data-pid="98c6aa">The same idea hangs in the air on Jean’s mountain lift: one loop of rope runs between two stations at 6 m/s, and small cabins clamp onto it. In each station the clamp opens, rubber wheels slow the cabin to 0.3 m/s so people can step in, then speed it back up to 6 m/s and the clamp closes again. A spring, not the rope, holds the clamp shut, and each cabin’s clamp force is tested by the station as it leaves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s lift, 8 seats a cabin, one every 12 s">
+3600 \div 12 = 300 \text{ cabins an hour} @@ 
+300 \times 8 = 2400 \text{ people an hour} @@ the lift’s carry
+\htmlClass{new}{6 \times 12 = 72 \text{ m apart}} @@ spacing along the rope
+  </pre>
+  <p data-pid="01a181">The rope is fast, but no one boards at 6 m/s: letting go of the rope gives a slow station and a fast line. A lift with two large cabins that do not let go is the other kind: they ride on fixed ropes and are hauled back and forth by a third rope, like 12rail4’s two cars in the air, and its carry is set by the trip time, not by spacing.</p>
+  <p data-pid="836b5a">Moving-rope technique: <b>a rope that never stops carries every car that clamps onto it at its own speed; its carry each hour is the seats in a car times the cars per hour, the cars are spaced at the rope speed times the time between them, and letting the clamp open in stations gives slow boarding on a fast rope.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·rail3.4.1</span><span class="ph understand">understand</span>What does a car on a rope that never stops do to start and stop, and how are the carry and the spacing of the cars found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12rail35">
+  <h2 class="sthead"><span class="stno">12rail35</span>The One Hill That Rates Every Train</h2>
+  <p data-pid="61ea87">Randy’s freight line runs 200 km between two yards. Most of it climbs no steeper than 1 in 200, but one hill climbs at 1 in 100, with a curve whose climb worth (9rail5) is already counted in. His engine weighs 120 tonnes, and with a fifth of its weight in grip (9rail4) it can pull with about 235 kN at low speed. Rolling drag on freight wagons is about 0.002 of their weight.</p>
+  <p data-pid="0ce373">A train must be able to start from a stand anywhere it may be stopped by a signal, and at a crawl it has no speed to help it. From here on, a line’s <i>rating hill</i> is the steepest climb, with its curves counted in, on which a train may have to start or crawl.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the most a train may weigh">
+(M + 120)\,g\,(r + 0.002) \le 235 \text{ kN} @@ climb plus drag within grip
+r = 0.01:\ M + 120 \le 2000 \text{ t} @@ 
+\htmlClass{new}{M \le 1880 \text{ t}} @@ on the rating hill
+r = 0.005:\ M + 120 \le 3430 \text{ t} @@ 
+M \le 3310 \text{ t} @@ if the line had no such hill
+  </pre>
+  <p data-pid="fc2594">One hill a few kilometres long cuts every train over the whole 200 km to little more than half. A short climb steeper than the rest is not a rating hill if trains always reach it at speed and no signal can stop them on it: they can rush it on the speed they carry. How far that speed carries a train is 13mech43’s work, a rung later.</p>
+  <p data-pid="4a5b62">Rating-hill technique: <b>the weight an engine may take over a line is its grip-limited pull over g times the rise per metre plus the drag share of its rating hill, less its own weight; the rating hill is the steepest climb, with curves counted in, on which a train may have to start or crawl.</b> So easing one hill, or planning signals so no train stops on it, raises the weight of every train.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·rail3.5.1</span><span class="ph understand">understand</span>What makes one climb the one that rates every train over a line, and how is the most a train may weigh found from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12rail36">
+  <h2 class="sthead"><span class="stno">12rail36</span>A Second Engine, and Where to Put It</h2>
+  <p data-pid="26e587">Randy wants to run trains of 3300 tonnes, the weight the rest of the line allows, so he keeps a second engine of 120 tonnes at the foot of the hill to help each train up and drop off at the top. Two engines give 470 kN, and the train with both needs less.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two engines on the hill">
+(3300 + 240) \times 9.8 \times 0.012 \approx 416 \text{ kN} @@ needed
+416 < 2 \times 235 = 470 @@ enough grip
+\htmlClass{new}{208 \text{ kN from each}} @@ shared evenly
+  </pre>
+  <p data-pid="6881c7">Where should the second engine go? Each coupling between two wagons carries the pull needed by everything behind it, less what any engine behind it gives. Randy’s couplings may carry no more than 350 kN; that limit is his railway’s rule.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the worst coupling">
+\text{both in front: } 3\,300\,000 \times 9.8 \times 0.012 @@ pull for every wagon
+\approx 388 \text{ kN} > 350 @@ the first coupling fails the rule
+\text{one behind: } 208 - 14.1 @@ front engine less its own climb
+\htmlClass{new}{\approx 194 \text{ kN}} @@ the worst pull, and the worst push at the back
+  </pre>
+  <p data-pid="bf1843">With an engine at each end, the couplings near the front are pulled and those near the back are pushed, and somewhere in the middle one carries nothing. A push has a limit too: light wagons pushed hard on a curve can be squeezed sideways off the track, so heavy wagons go nearest a pushing engine. An engine placed in the middle of the train, worked from the front by radio, splits the train into two shorter pulls.</p>
+  <p data-pid="be699d">Helper technique: <b>where one hill needs more pull than one engine gives, add an engine for that hill alone; the force in each coupling is the pull needed by everything behind it less what the engines behind it give, so place the extra engine at the back or in the middle until no coupling carries more pull, or more push, than it is allowed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·rail3.6.1</span><span class="ph understand">understand</span>How is the force in each coupling of a train found, and why does an extra engine for a hill often go at the back or in the middle rather than at the front?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12rail37">
+  <h2 class="sthead"><span class="stno">12rail37</span>Moves to Watch Out For</h2>
+  <p data-pid="c81e3d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a heavier engine climbs it by grip}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; grip grows with the weight it must lift; past the grip share, only teeth or a rope will do (12rail31)
+\text{gear the cogs fast to the wheels}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; wheels wear and teeth do not, so the two fight; give the cogs their own drive (12rail32)
+\text{engine at the top of the train}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the engine sits at the downhill end, and every coach has its own braking cog (12rail32)
+\text{one half turn of rope is enough}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; starting and stopping raise the ratio; wrap until the grooves hold far more than the worst (12rail33)
+\text{rate the train by the average climb}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the train must start on the steepest climb it may stop on: the rating hill (12rail35)
+\text{both engines at the front}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the first coupling then carries the pull for every wagon; put one behind (12rail36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·rail3.7.1</span><span class="ph understand">understand</span>Which move above rates a train by the average climb of its line, and which climb must rate it instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">12·rail3.8.1</span><span class="tagq">do</span>For a mountain line you can look up, find its steepest climb and the weight of its trains, and say whether grip alone could climb it; if not, find the pull the teeth must carry and the turning effect on each cog.</div>
+  <div class="chq"><span class="chid">12·rail3.8.2</span><span class="tagq">make</span>Design a lift on a rope that never stops for a hill of your choosing: choose its rope speed, cabin size and spacing, and find its carry each hour and how many cabins it needs.</div>
+  <div class="chq"><span class="chid">12·rail3.8.3</span><span class="tagq">converse</span>A rope driven by grip can hold a fixed ratio for each half turn. Decide whether a measured slip of a rope on its wheel tells you the ratio between its two sides, and what else you would need to know.</div>
+  <div class="chq"><span class="chid">12·rail3.8.4</span><span class="tagq">edge</span>Say what happens to the weight an engine may take as its rating hill grows steeper toward its grip share, and what a helper engine adds when the hill is steeper still.</div>
+  <div class="chq"><span class="chid">12·rail3.8.5</span><span class="tagq">open</span>Engines placed along a long train and worked by radio must share their pull so no coupling is overloaded on any hill or curve. Say how you would decide, moment by moment, how hard each engine should pull, and how you would test the rule you choose.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r12rail2.html">← 12·rail2 · how does a steam locomotive push?</a><a href="r12space.html">12·space · how do astronauts breathe? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ddf254">A line with a toothed rail is a <b>rack railway</b> or <b>cog railway</b>; the toothed rail is the <b>rack</b> and a climbing cog is a <b>pinion</b>. The ladder of pins is the <b>Riggenbach system</b>, the set-back bars the <b>Abt system</b>, the single rail with teeth in its head the <b>Strub system</b>, and the teeth on both sides gripped by two flat pinions the <b>Locher system</b>; a raised middle rail squeezed by flat wheels is the <b>Fell system</b>. The sprung entry is a <b>rack entry</b> section. The wheel that drives a rope is a <b>bullwheel</b> or drive sheave, the lined groove a <b>sheave liner</b>, the second wheel a <b>deflection sheave</b>, and the ratio limit is the <b>capstan equation</b> (Euler-Eytelwein formula, whose full form rung later maths carries); the jaws on a car are <b>rail brakes</b> or track brakes. A street railway on a moving rope is a <b>cable car</b> (cable railway), its clamp a <b>grip</b>; the mountain lift is a <b>detachable gondola lift</b> with a <b>detachable grip</b>, and the two-cabin kind is an <b>aerial tramway</b> or reversible ropeway. Its carry is its <b>capacity</b>. The rating hill is the <b>ruling grade</b> (ruling gradient), a short hill rushed at speed is a <b>momentum grade</b>, the weight it allows is the train’s <b>tonnage rating</b>, and the force an engine can pull is its <b>tractive effort</b>. The second engine is a <b>helper</b>, <b>banker</b> or <b>pusher</b>; engines spread through a train worked by radio are <b>distributed power</b>, and the force in a coupling is its <b>drawbar force</b> or in-train force.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b9f4af">John Blenkinsop and Matthew Murray used a toothed rail on the Middleton Railway in 1812. Sylvester Marsh opened the Mount Washington Cog Railway in 1868 and 1869, and Niklaus Riggenbach the Vitznau-Rigi line in 1871. Roman Abt’s system was first used in the Harz in 1885, Eduard Locher’s on the Pilatus line in 1889, at a climb of 48 parts in a hundred, and Emil Strub’s from 1896. John Barraclough Fell’s middle rail crossed the Mont Cenis pass in 1868. Andrew Smith Hallidie opened the first lasting street cable car line, on Clay Street in San Francisco, in 1873. The Lickey Incline in England, climbing about 1 in 38, has had trains pushed up it by banking engines since the 1840s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

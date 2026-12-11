@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·aero2 · How Does a Propeller Pull?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14aero.html">← 14·aero why do long wings glide better?</a><a href="r14aero3.html">next: 14·aero3 how does a glider stay up? →</a></p>
+  <div class="tags"><span class="tag vcls">prop aircraft</span><span class="tag aero">14·aero2 · aircraft</span></div>
+  <h1>How Does a Propeller Pull?</h1>
+  <p data-pid="1da806">How does a propeller pull? 14mech31 treated it as a disc that throws air back, and 14mech32 matched it to a plane by its advance per turn. A real propeller is two or three twisted blades bolted to a hub on the engine’s shaft, and a designer must decide their size, their twist, how fast they turn and whether they can change their pitch in flight. This page finds the thrust a light plane’s propeller can give standing still and the best share it can reach in cruise, slices a blade to see why it is twisted and where its push comes from, finds how fast its tips may go, and compares a blade fixed to its hub with one that a governor turns to hold the engine’s speed.</p>
+  <p class="gesture" data-pid="879c8c">The disc sets the limits: standing still the thrust is the cube root of twice the density times the disc area times the power squared, and in cruise the useful share can be no better than the share 14mech31 gives for the jet speed that thrust needs. A slice of blade meets air coming from ahead at the flying speed and from the side at its turning speed, so the blade is set steeply near the hub and flatly at the tip; the tip speed caps the diameter; a fixed blade suits one speed, and a governor that twists the blades holds the turn rate at every speed.</p>
+</header>
+
+<section class="class step" data-step="14aero21">
+  <h2 class="sthead"><span class="stno">14aero21</span>Thrust From the Disc, Standing and Flying</h2>
+  <p data-pid="5d531b">Mike’s light plane from 14mech31 has a two-bladed propeller 1.8 metres across, so its disc has an area of about 2.54 square metres, and its engine gives the propeller 120 kW at full throttle. At the start of the runway the plane is held still. 14mech33 found the bare disc held still: its thrust is 2ρA times the square of the speed at the disc, and its power is that thrust times the speed at the disc.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s thrust standing still">
+T = 2\rho A v^2,\quad P = Tv @@ the disc held still (14mech33)
+v = P/T \Rightarrow T^3 = 2\rho A P^2 @@ eliminate v
+T^3 = 2 \times 1.225 \times 2.54 \times (120\,000)^2 @@ 
+\htmlClass{new}{T \approx 4480 \text{ N}} @@ the most the disc allows
+  </pre>
+  <p data-pid="480adf">A real propeller on the ground gets roughly two thirds of that, because air spins round behind it, its blades drag, and air leaks round the tips. In cruise at 50 metres a second Mike needs 1500 N. The speed at the disc is the average of the flying speed and the jet speed (14mech2), so the thrust is ρA times that average times the speed added.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the best share in cruise">
+T = \rho A\,\tfrac{V + V_j}{2}(V_j - V) = \tfrac12 \rho A (V_j^2 - V^2) @@ difference of squares (5i)
+V_j^2 = V^2 + \tfrac{2T}{\rho A} = 2500 + 962 @@ 
+V_j \approx 58.8 \text{ m/s} @@ 
+\htmlClass{new}{\eta = \tfrac{2}{1 + V_j/V} \approx 0.92} @@ 14mech31’s share
+  </pre>
+  <p data-pid="4132cc">Real propellers in cruise reach about 0.8 to 0.85, so the disc’s 0.92 is a ceiling, not a forecast. From here on, a propeller’s <i>thrust load</i> is its thrust over the push of the oncoming air on its disc, T over ½ρAV². The smaller the thrust load, the closer the ceiling comes to 1: a big disc at speed wastes little.</p>
+<div class="eqline c6" data-tex="\eta_{\text{top}} = \dfrac{2}{1 + \sqrt{1 + \text{thrust load}}}"></div>
+  <p data-pid="e9f317">Disc-limit technique: <b>standing still, a propeller of disc area A given power P can give at most the thrust whose cube is 2ρAP²; flying at V, its useful share can be at most 2 over one plus the square root of one plus its thrust load; real propellers fall short of both by their swirl, blade drag and tip losses.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·aero2.1.1</span><span class="ph understand">understand</span>What do the disc’s sums give as the most thrust a propeller can make standing still and the best share it can reach in flight, and why does a real propeller fall short of both?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14aero22">
+  <h2 class="sthead"><span class="stno">14aero22</span>Slicing the Blade: Why It Is Twisted</h2>
+  <p data-pid="099495">Look at one slice of Mike’s blade, a short piece at a distance r from the hub. In one turn the slice goes round a circle of length 2πr, and the plane moves forward by its advance per turn, V over n. So the slice travels through the air along a ramp wound round the shaft, the thread of 12mech26, whose rise per length round is the advance per turn over 2πr.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the slope of the air’s path, cruising at 50 m/s and 40 turns a second">
+\text{advance per turn} = V/n = 1.25 \text{ m} @@ 
+r = 0.3:\ 1.25 / (2\pi \times 0.3) \approx 0.66 @@ near the hub
+r = 0.6:\ \approx 0.33 @@ 
+\htmlClass{new}{r = 0.9:\ \approx 0.22} @@ at the tip
+  </pre>
+  <p data-pid="72a85a">Each slice is a small wing. It pushes well only if its face meets that path a little more steeply than the path itself, with the same small bite all along. From here on, a blade’s <i>set pitch</i> is how far it would screw forward in one turn if every slice moved along its own face, as 14mech32’s pitch. Make the set pitch the same at every slice, here 1.5 metres, and each slice’s face must rise 1.5 over 2πr: steep near the hub, flat at the tip.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>slice at</th><th>air’s path rises</th><th>face rises</th><th>face over path</th></tr>
+    <tr><th>0.3 m</th><td>0.66</td><td>0.80</td><td>1.2</td></tr>
+    <tr><th>0.6 m</th><td>0.33</td><td>0.40</td><td>1.2</td></tr>
+    <tr><th>0.9 m</th><td>0.22</td><td>0.27</td><td>1.2</td></tr>
+  </table></div>
+  <p data-pid="a60e3e">Both slopes fall as one over the radius, so their ratio, and with it the bite, stays roughly the same along the blade. That is the twist every propeller blade shows. A blade with no twist would meet the air too steeply near the hub and stall there, or too flatly at the tip and push nothing.</p>
+  <p data-pid="eabd02">Twist technique: <b>a slice of blade at radius r moves along a path rising the advance per turn over 2πr; to meet that path with the same bite everywhere, give the whole blade one set pitch, so each slice’s face rises that pitch over 2πr, steep at the root and flat at the tip.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·aero2.2.1</span><span class="ph understand">understand</span>Why must a propeller blade be twisted, and how does one set pitch along the blade give each slice the same bite?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14aero23">
+  <h2 class="sthead"><span class="stno">14aero23</span>Where Each Slice’s Push Goes</h2>
+  <p data-pid="6f3ab0">Mike’s slice meets air coming from ahead at the flying speed V and from the side at its own turning speed 2πrn. Those two meet square to each other, so the speed of the air it feels is the long side of that right triangle (Pythagoras). Its lift is 14nav31’s lift law for a slice: half the density times that speed squared times the slice’s area times its lift figure. Take a blade 0.15 metres wide with a lift figure of 0.5.</p>
+  <p data-pid="62d6ce">The lift is square to the air the slice feels, so it leans: the triangle of the lift and its two parts is the same shape as the triangle of the speeds turned a quarter turn. The forward part, the thrust, is the lift times the turning speed over the felt speed; the part dragging against the turning is the lift times V over the felt speed.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>slice at</th><th>turning speed</th><th>felt speed</th><th>lift per metre</th><th>thrust share</th><th>thrust per metre</th></tr>
+    <tr><th>0.3 m</th><td>75 m/s</td><td>90 m/s</td><td>376 N</td><td>0.83</td><td>313 N</td></tr>
+    <tr><th>0.6 m</th><td>151 m/s</td><td>159 m/s</td><td>1159 N</td><td>0.95</td><td>1101 N</td></tr>
+    <tr><th>0.9 m</th><td>226 m/s</td><td>232 m/s</td><td>2465 N</td><td>0.98</td><td>2407 N</td></tr>
+  </table></div>
+  <p data-pid="6720c9">The push per metre grows about as the square of the radius, so the outer third of the blade gives most of the thrust, and the hub gives almost none. That is why a spinner covers the root, and why a nick at the tip matters most. The drag of each slice, along the air it feels, takes a little from the thrust and adds a little to the turning load.</p>
+<div class="eqline c6" data-tex="\text{thrust part} = L \cdot \tfrac{2\pi r n}{w},\quad \text{turning load part} = L \cdot \tfrac{V}{w}"></div>
+  <p data-pid="23ed2d">Blade-slice technique: <b>each slice feels the flying speed and its turning speed square to each other; its lift, by the lift law on that felt speed, leans with the felt air, so its forward share is the turning speed over the felt speed and the rest loads the engine; the push per metre grows about as the radius squared, so the outer blade does most of the work.</b> Adding up thin slices exactly is rung 15’s area under a curve.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·aero2.3.1</span><span class="ph understand">understand</span>How does a slice of blade’s lift split into thrust and a load on the engine, and why does the outer part of the blade give most of the thrust?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14aero24">
+  <h2 class="sthead"><span class="stno">14aero24</span>How Fast the Tip May Go</h2>
+  <p data-pid="aea8be">Mike’s tips move round at 226 metres a second and forward at 50, so they meet the air at about 232 metres a second. Sound at sea level runs at about 340, so the tips fly at about 0.68 of it (14nav32’s Mach number). Near the speed of sound the air over a blade forms shock waves: the blade drags far more, its push falls, and the noise grows sharply. Designers keep the tips below about 0.85 of sound.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the largest disc at 45 turns a second">
+w_{\text{tip}}^2 = V^2 + (\pi D n)^2 @@ the tip’s felt speed
+(0.85 \times 340)^2 = 2500 + (\pi D \times 45)^2 @@ tips at 0.85 of sound
+\pi D \times 45 \approx 285 @@ 
+\htmlClass{new}{D \approx 2.0 \text{ m}} @@ the largest disc
+  </pre>
+  <p data-pid="f3f128">The disc-limit technique wants a big disc; the tip wants a slow turn. A piston engine gives its power at 40 to 45 turns a second, so a light plane’s propeller is bolted straight to the crankshaft and stays near two metres. A turbine turns hundreds of times a second, so a turboprop drives its propeller through a reduction gearbox and swings a bigger disc slowly. Ground clearance caps the disc too.</p>
+  <p data-pid="8a82f0">Tip technique: <b>the tip meets the air at the square root of the flying speed squared plus its turning speed squared; keep that below about 0.85 of the speed of sound, which sets the largest disc for a turn rate, and slow the turn through a gearbox when the engine runs fast.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·aero2.4.1</span><span class="ph understand">understand</span>What caps the speed of a propeller’s tips, and how does that cap tie the disc’s size to how fast it turns?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14aero25">
+  <h2 class="sthead"><span class="stno">14aero25</span>A Blade Fixed to Its Hub</h2>
+  <p data-pid="813768">Jean’s trainer has a propeller carved or forged in one piece, its pitch fixed for good. With the throttle held, the engine settles at the turn rate where the propeller’s turning load matches the engine’s twist. As the plane speeds up, the advance ratio rises, each slice meets the air less steeply, the load falls, and the engine speeds up.</p>
+  <p data-pid="ed287d">So a fixed blade asks for a choice. From here on, a <i>climb propeller</i> has a fine set pitch and a <i>cruise propeller</i> a coarse one. Made-up numbers of the usual shape for two propellers on the same plane:</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>turns a minute at the start of the run</th><th>take-off run</th><th>cruise speed at full turns</th></tr>
+    <tr><th>climb propeller</th><td>2350</td><td>300 m</td><td>52 m/s</td></tr>
+    <tr><th>cruise propeller</th><td>2150</td><td>360 m</td><td>57 m/s</td></tr>
+  </table></div>
+  <p data-pid="b09371">On the runway the cruise propeller bites so hard that the engine cannot reach its full turn rate, and an engine at full throttle gives about its power in proportion to its turn rate, so it takes off on less power. In cruise the climb propeller lets the engine reach its red line at a lower speed. In a dive either propeller lets the engine run past the red line unless the pilot closes the throttle.</p>
+  <p data-pid="9123ab">Fixed-pitch technique: <b>a fixed blade loads the engine less as the plane speeds up, so the turn rate rises with airspeed at a set throttle; its pitch suits one advance ratio, so a fine pitch buys take-off and climb and a coarse pitch buys cruise speed, and the pilot must watch the turn rate in a descent.</b> It is light, cheap and has nothing to fail, which is why trainers keep it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·aero2.5.1</span><span class="ph understand">understand</span>Why does a fixed-pitch propeller let the engine speed up as the plane speeds up, and what does choosing a fine or a coarse pitch trade?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14aero26">
+  <h2 class="sthead"><span class="stno">14aero26</span>A Governor That Twists the Blades</h2>
+  <p data-pid="d49175">Claire’s touring plane has a hub in which each blade turns on a bearing, and a piston in the hub twists the blades when oil is pumped in. A governor on the engine spins two small weights. If the engine runs fast, the weights fling out against a spring and open a valve that coarsens the pitch; the bigger bite loads the engine and slows it. If it runs slow, the valve fines the pitch.</p>
+  <p data-pid="b0815f">From here on, a <i>speed-holding propeller</i> is one whose governor holds the turn rate the pilot asks for. Claire has two levers: the propeller lever sets the spring, and so the turn rate; the throttle sets the push of the air in the intake, and so the power. The governor keeps the advance ratio near the band 14mech32 found best at every speed: fine for take-off, coarse in cruise.</p>
+<div class="eqline c6" data-tex="\text{too fast} \Rightarrow \text{coarser} \Rightarrow \text{more load} \Rightarrow \text{slower}"></div>
+  <p data-pid="a5700b">Ask 7eng35’s question: what does each failure fall to? If oil pressure is lost on a single-engine plane, the blades go to fine, so the engine can still turn fast and give full power. On a twin, the blades carry weights and a spring that drive them the other way, edge on to the wind. From here on, that is <i>feathering</i>. A stopped engine’s propeller left at fine pitch is 14mech2’s turbine, slowing the air to turn the dead engine, and drags hard; feathered, it stops and drags little.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>oil pressure drives the blades</th><th>oil lost: blades go to</th><th>why</th></tr>
+    <tr><th>single engine</th><td>coarser</td><td>fine</td><td>keep full power from the one engine</td></tr>
+    <tr><th>twin</th><td>finer</td><td>feathered</td><td>stop the dead engine’s drag</td></tr>
+  </table></div>
+  <p data-pid="4145ae">Governor technique: <b>a governor senses the turn rate and twists the blades, coarser when fast and finer when slow, so the engine holds the turn rate the pilot sets while the throttle sets the power; choose the fall state for the plane: fine where full power matters most, feathered where a stopped engine’s windmilling drag matters most.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·aero2.6.1</span><span class="ph understand">understand</span>How does a governor hold a propeller’s turn rate, what do the pilot’s two levers each set, and why do single-engine and twin-engine propellers fail to opposite pitches?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14aero27">
+  <h2 class="sthead"><span class="stno">14aero27</span>Moves to Watch Out For</h2>
+  <p data-pid="c42af5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a real propeller reaches the disc’s share}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the disc is a ceiling; swirl, blade drag and tip losses take more (14aero21)
+\text{static thrust} = \text{power} / \text{speed}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; standing still the speed is zero; the thrust’s cube is 2ρAP² (14aero21)
+\text{an untwisted blade, one bite everywhere}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the air’s path is steep at the hub and flat at the tip, so the face must be too (14aero22)
+\text{every metre of blade pushes alike}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the push per metre grows about as the radius squared (14aero23)
+\text{a bigger disc, turned as fast, always}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it raises the share, but the tips near sound drag and roar (14aero24)
+\text{a dead twin’s propeller left at fine}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; feather first: windmilling it is a turbine that drags hard (14aero26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·aero2.7.1</span><span class="ph understand">understand</span>Which move above expects a real propeller to reach the share the disc gives, and what takes the difference?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·aero2.8.1</span><span class="tagq">do</span>For a propeller of your choosing, find the most thrust its disc allows standing still, the best share it can reach at a cruising speed and thrust you choose, and the slope its face must have at three slices.</div>
+  <div class="chq"><span class="chid">14·aero2.8.2</span><span class="tagq">make</span>Make up a propeller and engine whose tips stay below the cap you choose at full turn rate, and say what gearbox ratio would let a fast-turning engine drive a disc twice as large.</div>
+  <div class="chq"><span class="chid">14·aero2.8.3</span><span class="tagq">converse</span>A larger disc raises the best share. Decide whether a propeller with a higher measured share in cruise must have the larger disc, and name what else could explain it.</div>
+  <div class="chq"><span class="chid">14·aero2.8.4</span><span class="tagq">edge</span>Say what each slice’s thrust share and the twist become as the flying speed shrinks toward nothing, and what the disc’s best share becomes as the thrust load grows without end.</div>
+  <div class="chq"><span class="chid">14·aero2.8.5</span><span class="tagq">open</span>Propellers with many swept, scimitar-shaped blades turn near the speed of sound with less noise and loss. Say what you would need to measure to judge whether such blades could match a jet engine’s speed with a propeller’s share.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14aero.html">← 14·aero · why do long wings glide better?</a><a href="r14aero3.html">14·aero3 · how does a glider stay up? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d9afa9">The disc sums are <b>momentum theory</b> or <b>actuator disc theory</b>, the thrust standing still the <b>static thrust</b>, and the disc’s best share the <b>ideal propulsive efficiency</b>; the thrust load is the <b>thrust coefficient</b> on disc area, written with the dynamic pressure. Slicing the blade is <b>blade element theory</b>, joined with the disc as <b>blade element momentum theory</b>. The slope of the air’s path is the <b>helix angle</b>, the bite the <b>angle of attack</b>, the set pitch the <b>geometric pitch</b>, and the twist <b>blade twist</b>. The swirl, drag and tip losses are <b>swirl losses</b>, <b>profile drag</b> and <b>tip losses</b>; the cover at the root is the <b>spinner</b>. The tip speed against sound is the <b>helical tip Mach number</b>, and the gearbox the <b>propeller speed reduction unit</b>. The fixed blade is a <b>fixed-pitch propeller</b>, made as a <b>climb propeller</b> or <b>cruise propeller</b>; the speed-holding propeller is the <b>constant-speed propeller</b>, its governor the <b>propeller governor</b> with <b>flyweights</b>, a <b>speeder spring</b> and a <b>pilot valve</b>; the throttle sets <b>manifold pressure</b>, and the propeller lever the <b>RPM</b>. Edge on is <b>feathering</b>, and turning a stopped engine is <b>windmilling</b>. The many-bladed future propeller is the <b>propfan</b> or <b>open rotor</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="cefef5">William Rankine set out the disc sums in 1865 and Robert Edmund Froude extended them in 1889; Stefan Drzewiecki worked out the blade slices around 1885 to 1892. The Wright brothers treated their propellers as rotating wings in 1903. Frank Caldwell of Hamilton Standard developed the controllable-pitch propeller around 1930, and Hamilton Standard brought out the constant-speed propeller with its governor in the mid 1930s and the feathering Hydromatic propeller in 1938.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

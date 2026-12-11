@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·marine · How Does a Model in a Tank Predict a Ship?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17auto5.html">← 17·auto5 how do abs and stability control catch a skid?</a><a href="r17marine2.html">next: 17·marine2 what turns the propeller? →</a></p>
+  <div class="tags"><span class="tag vcls">large watercraft</span><span class="tag marine">17·marine · boats and ships</span></div>
+  <h1>How Does a Model in a Tank Predict a Ship?</h1>
+  <p data-pid="c663e3">How does a model in a tank predict a ship? 17mech2 found that a model run at the ship’s Froude number makes a small copy of the ship’s waves, split the push into rub and waves, and turned a towed model into an engine size. This page goes into the tank itself. It sizes a run down a real tank and keeps the model clear of the walls, scales every quantity a tank measures, not only the push, takes the rub off the way tanks now do, with a share for the hull’s shape, runs the model on its own propeller to split the power into its parts, and then turns to the quick figure shipyards use between a known ship and a new one, and to the trials that show where that figure drifts.</p>
+  <p class="gesture" data-pid="3330b4">Every quantity scales as the length ratio to its own power, fixed by its units at equal Froude number; take logs and the powers add. Take the rub off with its shape share first, scale the waves, add the ship’s rub and an allowance; then divide by each share the propeller and hull pass on. Between like ships, power goes as the weight to the two thirds times the speed cubed, and two trials read the true power of the speed by logs.</p>
+</header>
+
+<section class="class step" data-step="17marine1">
+  <h2 class="sthead"><span class="stno">17marine1</span>The Tank, the Carriage and the Run</h2>
+  <p data-pid="b8176f">Evita runs a towing tank: a straight basin of still fresh water 200 m long, 7 m wide and 4 m deep. A carriage spans it on rails and runs down it at a steady speed, towing a 6 m wooden model of a 216 m cargo ship. The model hangs from the carriage through a force gauge that reads only the pull along the tank, while the model is left free to sink a little and tip bow up or down, as the ship will. Studs near its bow trip its slowed layer into churning, 17mech27’s wire.</p>
+  <p data-pid="e02efd">A run has three parts: the carriage comes up to speed, the model’s waves settle and the gauge is read over a steady stretch, and the carriage stops. Coming up to speed at a steady rate takes the speed squared over twice the rate, as 14nav2 found for braking; Evita’s carriage speeds up at 0.25 m/s² and stops at 0.5 m/s², and needs 50 s of steady running.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one run in Evita’s tank">
+1.5^2 \div (2 \times 0.25) = 4.5 \text{ m} @@ up to 1.5 m/s
+1.5 \times 50 = 75 \text{ m} @@ settle, then read
+1.5^2 \div (2 \times 0.5) \approx 2.3 \text{ m} @@ stopping
+\htmlClass{new}{\text{at } 3 \text{ m/s}:\ 18 + 150 + 9 = 177 \text{ m}} @@ nearly the whole tank
+  </pre>
+  <p data-pid="73a59a">A bigger model is better for its rub, since its slowed layer behaves more like the ship’s, but it must run faster, as the square root of its length (17mech23), and the tank’s length runs out. Nor may it crowd the tank: water squeezed between the hull and the walls and floor speeds up and adds push. Tanks keep the model’s largest cross section to about a hundredth of the tank’s. Evita’s model has 0.29 m² against the tank’s 28 m². Between runs the water must fall still again, and a sloping beach at the far end soaks up the waves.</p>
+  <p data-pid="d0a194">Tank-run technique: <b>tow the model at a steady speed from a carriage through a gauge that reads the pull along the tank while the model is free to sink and tip, trip its slowed layer near the bow, keep its cross section a small share of the tank’s and its run within the tank’s length, and let the water settle between runs; each run gives one point of pull against speed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·marine.1.1</span><span class="ph understand">understand</span>What does one run in a towing tank measure, and what limits how large and how fast the model may be?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17marine2">
+  <h2 class="sthead"><span class="stno">17marine2</span>Froude Scaling of Every Quantity</h2>
+  <p data-pid="45d204">Evita’s model is a 36th of the ship. From here on, the <i>scale</i> λ is the ship’s length over the model’s. At equal Froude number v/√(gL), each quantity a tank measures scales as λ to a power fixed by its units, 17mech22’s matching. Speed goes as √λ. A time is a length over a speed, so it too goes as √λ, and a rate of turning, a speed over a length, as one over √λ. A force goes as λ³ (17mech23), and power, force times speed, as λ to the 3.5, a real power (17g).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>quantity</th><th>length</th><th>speed</th><th>time</th><th>turns a second</th><th>force</th><th>power</th></tr>
+    <tr><th>power of λ</th><td>1</td><td>½</td><td>½</td><td>−½</td><td>3</td><td>3.5</td></tr>
+  </table></div>
+  <p data-pid="97b8cf">Ship over model is λ to the quantity’s power, so its log is that power times ln λ (17c). Forces and powers also take the sea’s density over the tank’s fresh water’s, 1.025. Evita’s model at 1.5 m/s makes 12 N of wave push and turns its propeller 12 times a second; in a wave run its waves are 0.1 m high and 1.5 s apart.</p>
+  <pre class="lines" data-k="ember" data-label="this page: λ = 36, √λ = 6">
+1.5 \times 6 = 9 \text{ m/s} @@ the ship’s speed, about 17.5 knots
+12 \div 6 = 2 \text{ turns a second} @@ the ship’s propeller
+0.1 \times 36 = 3.6 \text{ m},\ \ 1.5 \times 6 = 9 \text{ s} @@ the ship’s waves
+12 \times 36^3 \times 1.025 \approx 574 \text{ kN} @@ wave push
+\htmlClass{new}{18 \times 36^{3.5} \times 1.025 \approx 5.2 \text{ MW}} @@ its power, from 18 W
+  </pre>
+  <p data-pid="a44908">Froude-scale technique: <b>with the model one λth of the ship and run at the same Froude number, every length scales by λ, every speed and time by √λ, every turning rate by one over √λ, every wave-made force by λ³ and every power by λ to the 3.5, forces and powers also times the sea’s density over the tank’s; the rub does not follow and is reckoned apart.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·marine.2.1</span><span class="ph understand">understand</span>How is the power of the scale found for a time, a turning rate and a power at equal Froude number, and which part of the push does not follow it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17marine3">
+  <h2 class="sthead"><span class="stno">17marine3</span>A Share for the Hull’s Shape</h2>
+  <p data-pid="99effd">Mike works up the runs in Evita’s tank. Each push is written as a <i>coefficient</i>, from here on the push over half the water’s density times the speed squared times the wetted area, so that model and ship can be set side by side. At equal Froude number the wave coefficient is the same for both (17mech22). 17mech28 took the rub off with the flat-plank line. But a curved hull rubs more than a flat plank of the same area and length: the water speeds up round its body and its slowed layer thickens toward the stern.</p>
+  <p data-pid="c150fd">From here on, the <i>shape share</i> k is how much more: the hull’s rub is 1 + k times the plank line’s. At very slow speeds the waves are tiny, so the whole measured coefficient is the rub, and k can be read off. Then the waves at speed are what is left after taking 1 + k times the line away. The ship’s coefficient is its own line times 1 + k, plus the same waves, plus an allowance, from here on the <i>trial allowance</i>, learnt by comparing past ships’ trials with their tanks’ forecasts, for rough paint, welds and what the tank leaves out.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s coefficients">
+1 + k = 0.00407 \div 0.00370 = 1.10 @@ slow runs
+C_W = 0.00500 - 1.10 \times 0.00313 @@ model at speed
+\approx 0.00156 @@ the waves
+C_{\text{ship}} = 1.10 \times 0.00144 + 0.00156 + 0.0002 @@ ship’s line, waves, allowance
+\htmlClass{new}{\approx 0.00334} @@ the plank way gives 0.00351
+  </pre>
+  <p data-pid="539935">Without the shape share, the extra rub of the hull’s shape is counted as waves, scaled up as waves, and the ship’s push comes out about five parts in a hundred too high here: an engine too large and a forecast too gloomy.</p>
+  <p data-pid="fbebe0">Shape-share technique: <b>read the hull’s shape share from slow runs, where waves vanish, as the measured coefficient over the plank line’s; take 1 + k times the model’s line from its coefficient at speed to leave the waves, and give the ship 1 + k times its own line, the same waves and a trial allowance learnt from past ships.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·marine.3.1</span><span class="ph understand">understand</span>Why does a curved hull rub more than a flat plank, how is the extra share read from slow runs, and what goes wrong if it is left out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17marine4">
+  <h2 class="sthead"><span class="stno">17marine4</span>Running the Model on Its Own Propeller</h2>
+  <p data-pid="e782f7">Evita’s tank next tests the ship’s propeller twice. First alone, ahead of a slim body in open water: at each advance of 14mech3 its thrust, turning effect and efficiency are read. Then behind the model, turned by a small motor inside it, with the carriage still holding a rope. The model’s rub is a larger share than the ship’s, so the rope is set to carry the difference, about 13 N of the model’s 39 N, and the propeller works as hard as the ship’s will.</p>
+  <p data-pid="e99ac6">Behind the hull, two things change. The hull drags water along with it, so the propeller meets water slower than the ship: from here on the <i>wake share</i> w is the share of the ship’s speed lost. And the propeller sucks on the stern, so it must push more than the towed hull’s push: the <i>thrust share</i> t is the share of its thrust lost to that suction. Mike’s ship has a tow push of 1250 kN at 9 m/s, 11.25 MW; w is 0.25 and t is 0.18.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s ship at 9 m/s">
+T = 1250 \div (1 - 0.18) \approx 1524 \text{ kN} @@ thrust needed
+9 \times (1 - 0.25) = 6.75 \text{ m/s} @@ water into the propeller
+(1 - 0.18) \div (1 - 0.25) \approx 1.09 @@ the hull’s gain
+P = 11.25 \div (1.09 \times 0.62 \times 1.01) @@ open-water and behind-hull
+\htmlClass{new}{\approx 16.5 \text{ MW at the propeller}} @@ two thirds passed on, split
+  </pre>
+  <p data-pid="b1d0fa">The hull’s gain comes out above one: a propeller working in water the hull has already set moving gets some of the hull’s lost work back. 17mech28’s two thirds is this product, the hull’s gain times the open-water efficiency times a small behind-hull correction.</p>
+  <p data-pid="5d46c5">Self-propulsion technique: <b>test the propeller alone for its efficiency at each advance, then behind the model with a rope carrying the model’s extra rub; the thrust it needs over the tow push gives the thrust share, the advance it behaves at gives the wake share, and the power at the propeller is the tow power over the hull’s gain (1 − t)/(1 − w), the open-water efficiency and the behind-hull correction.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·marine.4.1</span><span class="ph understand">understand</span>Why does a propeller behind a hull need more thrust than the towed hull’s push and yet meet slower water, and how do the model tests split the power into its parts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17marine5">
+  <h2 class="sthead"><span class="stno">17marine5</span>A Quick Figure Between Like Ships</h2>
+  <p data-pid="cba36e">Terry’s yard has built a bulk carrier that weighs 40,000 t loaded and takes 9,000 kW at 15 knots. A new ship of the same shape is to weigh 50,000 t. Before any tank is booked, the yard wants its power.</p>
+  <p data-pid="f35d18">Power is push times speed, and a push like rub goes as wetted area times speed squared (17mech1). For ships of one shape the area goes as the length squared and the weight as the length cubed (17eng41), so the area goes as the weight to the two thirds. So power goes as the weight to the two thirds times the speed cubed. From here on, the <i>like-ship figure</i> is the weight to the two thirds times the speed cubed, over the power, in tonnes, knots and kilowatts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s two ships">
+40\,000^{2/3} = e^{\frac23 \ln 40\,000} = e^{7.065} @@ a real power (17g)
+\approx 1170 @@ 
+1170 \times 15^3 \div 9000 \approx 439 @@ the like-ship figure
+50\,000^{2/3} \approx 1357 @@ 
+\htmlClass{new}{1357 \times 3375 \div 439 \approx 10\,400 \text{ kW}} @@ the new ship at 15 knots
+  </pre>
+  <p data-pid="02befd">The same figure gives the old ship at a new speed: at 16 knots, 9,000 times 16 over 15 cubed, about 10,900 kW. Because the units are mixed, the figure is not unit-free, and figures can be compared only when worked in the same units.</p>
+  <p data-pid="b0ebdf">Like-ship technique: <b>between ships of one shape, power goes as the weight to the two thirds times the speed cubed, since the push goes as wetted area times speed squared and the area as the weight to the two thirds; find the figure from a known ship and divide it into the new weight to the two thirds times the new speed cubed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·marine.5.1</span><span class="ph understand">understand</span>Why does the weight enter the like-ship figure to the power two thirds, and how is the figure carried from a known ship to a new one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17marine6">
+  <h2 class="sthead"><span class="stno">17marine6</span>Where the Figure Drifts: Reading Trials</h2>
+  <p data-pid="c598a6">Terry’s carrier runs speed trials on a measured course, in calm water, both ways to cancel the current, with the power read from a gauge on the shaft. At 14 knots it takes 7,070 kW; at 16, 11,280 kW. If power went as the speed cubed, the ratio would be 16 over 14 cubed, about 1.49; it is about 1.60.</p>
+  <p data-pid="a1fa9a">Suppose power goes as the speed to some power n. Two trials fix n by their ratio, as 17h4 fixed a growth factor from two measurements: take logs of the ratio.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s trials">
+\dfrac{11\,280}{7070} = \left(\dfrac{16}{14}\right)^{n} @@ 
+n = \dfrac{\ln 1.5955}{\ln 1.1429} \approx \dfrac{0.467}{0.134} @@ logs of the ratios
+\htmlClass{new}{n \approx 3.5} @@ not 3
+1170 \times 14^3 \div 7070 \approx 454 @@ the figure at 14 knots
+1170 \times 16^3 \div 11\,280 \approx 425 @@ and at 16
+  </pre>
+  <p data-pid="1502b4">As a ship nears its hull speed (17mech25), the wave push rises faster than the speed squared, so n climbs above three and the figure falls. A ship in ballast floats at a different shape under water than when loaded, so its figure differs too. The figure is a good guide only for small changes, between ships of one shape, at like Froude numbers and like loading.</p>
+  <p data-pid="58e7bb">Trial-law technique: <b>from trials at two speeds, the power of the speed that power follows is the log of the power ratio over the log of the speed ratio; the like-ship figure holds only where that is near three, so use it for small steps between like ships at like Froude numbers and loading, and read the true law from trials or the tank elsewhere.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·marine.6.1</span><span class="ph understand">understand</span>How do trials at two speeds give the power of the speed that a ship’s power follows, and when does the like-ship figure stop being a safe guide?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17marine7">
+  <h2 class="sthead"><span class="stno">17marine7</span>Moves to Watch Out For</h2>
+  <p data-pid="6a1587">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+P_{\text{ship}} = \lambda^3 \, P_{\text{model}}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; power is force times speed, so it scales as λ to the 3.5 (17marine2)
+\text{model waves keep the ship’s period}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; times scale as √λ, so model waves come quicker (17marine2)
+\text{take off only the plank line’s rub}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it counts the shape’s extra rub as waves and forecasts too much power (17marine3)
+P = \text{tow power} \div \text{open-water efficiency}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the hull’s gain and the behind-hull correction belong in the product too (17marine4)
+\text{area grows as the weight}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; area goes as the weight to the two thirds, for like shapes (17marine5)
+\text{carry the figure to a much faster ship}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; near hull speed the power grows faster than the cube and the figure falls (17marine6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·marine.7.1</span><span class="ph understand">understand</span>Which move above scales a power by the scale cubed, and what power of the scale is right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·marine.8.1</span><span class="tagq">do</span>Choose a ship, a scale and a tank, and find the model’s length, its speed, the run length it needs and whether it is small enough for the tank’s cross section.</div>
+  <div class="chq"><span class="chid">17·marine.8.2</span><span class="tagq">make</span>Make a set of slow and fast model coefficients, a plank line for model and ship, and an allowance, and carry them through to the ship’s coefficient with and without a shape share.</div>
+  <div class="chq"><span class="chid">17·marine.8.3</span><span class="tagq">converse</span>Where power goes as the speed cubed, the like-ship figure stays fixed. Decide whether a figure that stays fixed between two speeds must mean power goes as the speed cubed between them, and give a reason.</div>
+  <div class="chq"><span class="chid">17·marine.8.4</span><span class="tagq">edge</span>Say what happens to the hull’s gain as the wake share grows toward the thrust share and beyond, and what that means for where a propeller is placed.</div>
+  <div class="chq"><span class="chid">17·marine.8.5</span><span class="tagq">open</span>Computer flow models now forecast a hull’s push before any model is built. Say what a tank still tells that such a forecast may not, and what you would compare to decide which to trust for a new kind of hull.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17auto5.html">← 17·auto5 · how do abs and stability control catch a skid?</a><a href="r17marine2.html">17·marine2 · what turns the propeller? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bb2d14">The basin is a <b>towing tank</b> and the carriage the <b>towing carriage</b>; the force gauge is a <b>resistance dynamometer</b>, the model’s sinking and tipping are <b>sinkage</b> and <b>trim</b>, and the studs are <b>turbulence stimulators</b>. Crowding by the walls is <b>blockage</b>, the beach a <b>wave absorber</b>, and the wave runs <b>seakeeping tests</b> made with a <b>wavemaker</b>. The scaling is <b>Froude scaling</b> at equal <b>Froude number</b>, and λ the <b>scale ratio</b>. The coefficients are the <b>total</b>, <b>frictional</b> and <b>wave-making resistance coefficients</b> C<sub>T</sub>, C<sub>F</sub>, C<sub>W</sub>, the plank line the <b>ITTC 1957 model-ship correlation line</b>, the shape share the <b>form factor</b> k, read by the <b>Prohaska method</b>, and the whole the <b>ITTC 1978 performance prediction method</b>, a <b>three-dimensional extrapolation</b>; the trial allowance is the <b>correlation allowance</b> C<sub>A</sub>. The test alone is the <b>open-water test</b>, behind the model the <b>self-propulsion test</b>, and the rope’s pull the <b>skin friction correction</b>. The wake share is the <b>wake fraction</b> w, the thrust share the <b>thrust deduction fraction</b> t, the hull’s gain the <b>hull efficiency</b>, the behind-hull correction the <b>relative rotative efficiency</b>, the tow power the <b>effective power</b> and the power at the propeller the <b>delivered power</b>; their ratio is the <b>quasi-propulsive coefficient</b>. The like-ship figure is the <b>Admiralty coefficient</b>, the trials <b>sea trials</b> over a <b>measured mile</b>, and the shaft gauge a <b>torsionmeter</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0a035d">William Froude built the first towing tank in 1871, at Torquay in England, and set out the split of the push into rub and waves. His son Robert Edmund Froude carried on his work. Hughes proposed the shape share in 1954, Prohaska gave the slow-speed way of reading it in 1966, and the International Towing Tank Conference agreed the plank line in 1957 and the full forecast method in 1978. The like-ship figure was in use among British shipbuilders in the nineteenth century.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·auto5 · Why Does a Car Understeer or Oversteer?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21auto4.html">← 21·auto4 how does a tyre grip while it slips?</a><a href="r21auto6.html">next: 21·auto6 how far must a motorcycle lean in a turn? →</a></p>
+  <div class="tags"><span class="tag vcls">car</span><span class="tag auto">21·auto5 · road vehicles</span></div>
+  <h1>Why Does a Car Understeer or Oversteer?</h1>
+  <p data-pid="5c4c1b">Why does a car understeer or oversteer? 12mech35 named the two ways a car lets go at the limit, running wide and swinging out, and 12mech38 found that a balance point behind the gripping wheels feeds a swerve. This page works the everyday side of the same question, well below the limit. It folds the car’s four wheels into two, finds how much more steering each step of sideways acceleration needs, and finds the speed at which the steering answers most, and, for a car that needs less steering as it goes faster, the speed at which it needs none at all.</p>
+  <p class="gesture" data-pid="a3b0e1">Fold each axle’s pair of tyres into one tyre on the car’s middle line. Share the sideways pull between the axles by their loads, turn each share into a slip angle by the axle’s stiffness, and add the two angles to the steer a slow car would need. Then follow the turning rate each steer buys as the speed grows.</p>
+</header>
+
+<section class="class step" data-step="21auto51">
+  <h2 class="sthead"><span class="stno">21auto51</span>Two Wheels Stand for Four</h2>
+  <p data-pid="235363">Jean drives her car round a steady bend of radius 60 m at 15 m/s. The car has a mass of 1500 kg, 2.7 m between its axles, and its balance point is 1.1 m behind the front axle and 1.6 m ahead of the rear. Seen from above, the two tyres of an axle sit close together beside the bend’s size, and in a gentle bend they turn by nearly the same angle.</p>
+  <p data-pid="facdcd">So fold each axle’s pair into one wheel on the car’s middle line, carrying both tyres’ load and both tyres’ sideways stiffness. From here on, this is the <i>two-wheel car</i>. Its sideways forces must give the pull toward the centre (21phys3), and in a steady bend they must not start the car turning faster, so their lever products about the balance point are equal (12phys3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s car in the bend">
+F_f + F_r = m v^2 \div R @@ 21phys3
+F_f \times 1.1 = F_r \times 1.6 @@ no speeding up of the turning
+F_f = \dfrac{m v^2}{R}\cdot\dfrac{b}{L} = W_f \cdot \dfrac{v^2}{gR} @@ b over L is the front’s share of weight
+15^2 \div 60 = 3.75 \text{ m/s}^2 \approx 0.38\,g @@ the sideways pull
+\htmlClass{new}{F_f \approx 8\,720 \times 0.38 \approx 3\,330 \text{ N}} @@ front axle, carrying 8720 N
+\htmlClass{new}{F_r \approx 5\,995 \times 0.38 \approx 2\,290 \text{ N}} @@ rear axle, carrying 5995 N
+  </pre>
+  <p data-pid="cb6152">Two-wheel technique: <b>in a steady bend, a car folded to one wheel per axle needs sideways forces adding to m v² over R, split so that their lever products about the balance point are equal; each axle then carries the same share of the sideways pull as of the car’s weight, its load times v² over gR.</b> The folding throws away the difference between the inner and outer tyre, which 21auto43 brings back as a loss of the axle’s stiffness. It also leaves out the body’s lean and the air’s push, so it holds best for gentle bends on level road.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·auto5.1.1</span><span class="ph understand">understand</span>Why does each axle of a car in a steady bend carry the same share of the sideways pull as of its weight?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21auto52">
+  <h2 class="sthead"><span class="stno">21auto52</span>Extra Steer for Each Step of Sideways Pull</h2>
+  <p data-pid="857c20">A slow car with no tyre slip steers so that every wheel rolls about one centre (21mech92); with the axles folded, that angle is the wheelbase over the radius, the arc the wheelbase cuts at the centre (21j3), since the angles are small. Jean’s tyres slip: each axle’s wheel travels off its heading by its slip angle, and the slip angle is its force over the axle’s sideways stiffness (21auto43).</p>
+  <p data-pid="bd4861">The front wheel travels at its steer less its slip angle; the rear wheel travels at its slip angle the other way. The angle between those two directions of travel is still the wheelbase over the radius, so the steer must make up the difference of the two slip angles.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s axles, C_f = 100 000, C_r = 110 000 N per radian">
+\delta = \dfrac{L}{R} + \alpha_f - \alpha_r @@ steer and slip
+\alpha = W \cdot \dfrac{a_y}{g} \div C @@ 21auto51, then 21auto43
+\delta = \dfrac{L}{R} + \Big(\dfrac{W_f}{C_f} - \dfrac{W_r}{C_r}\Big)\dfrac{a_y}{g} @@ gathered
+K = 0.0872 - 0.0545 \approx 0.033 \text{ rad per } g @@ about 1.9° for each g
+\htmlClass{new}{\delta \approx 0.045 + 0.033 \times 0.38 \approx 0.058} @@ radians: about 3.3°
+  </pre>
+  <p data-pid="23e809">From here on, K is the car’s <i>extra-steer figure</i>: the steer added for each g of sideways pull. When it is above nothing, the front slips more than the rear and the car needs more steer as the pull grows; that is understeer. At nothing the car is neutral. Below nothing the rear slips more, the car needs less steer as the pull grows, and it oversteers.</p>
+  <p data-pid="a2ab00">Extra-steer technique: <b>a car in a steady bend needs a steer of the wheelbase over the radius, plus K times the sideways pull in shares of g, where K is each axle’s load over its sideways stiffness, front less rear; K above nothing is understeer, at nothing neutral steer, below nothing oversteer.</b> At Jean’s steering ratio of 15, her steering wheel turns about 28° more for each g.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·auto5.2.1</span><span class="ph understand">understand</span>How does the difference between the front and rear slip angles set how much extra steer a car needs as its sideways pull grows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21auto53">
+  <h2 class="sthead"><span class="stno">21auto53</span>Reading the Figure on a Circle, and Setting It</h2>
+  <p data-pid="00d760">Claire tests Jean’s car on a circle of radius 60 m painted on a flat pad. She drives round at a crawl, then faster and faster, holding the line each time, and at each speed reads the steering wheel’s angle and the sideways pull from a meter in the car. The road-wheel angle is the steering wheel’s over the steering ratio.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two of Claire’s readings">
+0.2\,g:\ \ \delta = 0.0515 \text{ rad} @@ road-wheel angle
+0.4\,g:\ \ \delta = 0.0581 \text{ rad} @@ road-wheel angle
+\htmlClass{new}{K = (0.0581 - 0.0515) \div 0.2 = 0.033} @@ the slope of steer against pull
+  </pre>
+  <p data-pid="ddee44">Plotted, the steer climbs on a straight line from the crawl’s value, L over R, with slope K. Near the limit the line bends upward, as the front tyres pass the straight start of their curve (21auto45); the extra-steer figure describes only the straight part, where everyday driving lives.</p>
+  <p data-pid="e098e0">A designer moves K by moving either term. Weight toward the front raises it. Wider or stiffer rear tyres, or more pressure in them, raise the rear’s stiffness and raise K. A stiffer front bar moves more of the load shift to the front axle (12mech35), which lowers that axle’s stiffness (21auto43) and raises K. Road cars are set a little above nothing, so that a driver who lifts off slows and grips again.</p>
+  <p data-pid="40cbff">Circle technique: <b>on a fixed circle, read the road-wheel angle at several steady speeds and plot it against the sideways pull in shares of g; the line starts at the wheelbase over the radius and its slope is K; raise K by moving weight forward, stiffening the rear tyres, or moving load shift to the front.</b> Drive each speed both ways round, as for any circle test, so that a slope or a car that is not the same on both sides averages out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·auto5.3.1</span><span class="ph understand">understand</span>How is a car’s extra-steer figure read from steady runs on a circle, and what can a designer change to raise it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21auto54">
+  <h2 class="sthead"><span class="stno">21auto54</span>The Speed Where Steering Answers Most</h2>
+  <p data-pid="11853f">Jean holds a fixed steer and lets her speed grow. Her turning rate is v over R, and the extra-steer technique gives R for each steer and speed. So the turning rate each radian of steer buys is v over (L + K v²/g). At a crawl it is v over L; as the speed grows, the K part of the bottom grows faster.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s car, K = 0.033">
+\dfrac{v/R}{\delta} = \dfrac{v}{L + K v^2 / g} = \dfrac{1}{L/v + (K/g)\,v} @@ turning rate per radian of steer
+v = \sqrt{gL \div K} @@ 14h2: the two parts equal
+\sqrt{9.81 \times 2.7 \div 0.033} \approx 28 \text{ m/s} @@ about 100 km/h
+\htmlClass{new}{28 \div (2 \times 2.7) \approx 5.3 \text{ per second}} @@ the greatest answer per radian
+  </pre>
+  <p data-pid="b4dd9a">Below that speed, an understeering car answers its steering more for each step of speed; above it, less, and the driver must steer more to turn as fast. A neutral car keeps answering more without end, which makes it nervous at high speed. Designers choose K so that this speed lies within the car’s ordinary range, so it feels steady on a motorway.</p>
+  <p data-pid="546baf">Answer-speed technique: <b>a car with extra-steer figure K above nothing turns at v over (L + K v²/g) for each radian of steer; this is greatest at √(gL/K), where the two parts of the bottom are equal, and there it is v over 2L.</b> The larger K, the lower this speed and the duller the car’s steering above it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·auto5.4.1</span><span class="ph understand">understand</span>Why does an understeering car’s turning answer to a fixed steer rise and then fall as its speed grows, and what sets the speed where it is greatest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21auto55">
+  <h2 class="sthead"><span class="stno">21auto55</span>The Speed Where an Oversteering Car Runs Away</h2>
+  <p data-pid="959457">Terry’s car has its engine behind the rear axle: 1300 kg, 2.4 m between the axles, with four tenths of its weight on the front. With the same tyres front and rear, the rear axle carries more load for its stiffness, and K is below nothing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s car, C_f = 90 000, C_r = 110 000 N per radian">
+K = 5\,101 \div 90\,000 - 7\,652 \div 110\,000 @@ front less rear
+\approx 0.0567 - 0.0696 = -0.0129 \text{ rad per } g @@ oversteer
+L + K v^2 / g = 0 \Rightarrow v = \sqrt{gL \div (-K)} @@ the bottom reaches nothing
+\sqrt{9.81 \times 2.4 \div 0.0129} \approx 43 \text{ m/s} @@ about 154 km/h
+\htmlClass{new}{C_r = 140\,000:\ \ K \approx +0.002} @@ wider rear tyres: just above nothing
+  </pre>
+  <p data-pid="ed04b0">As Terry’s speed nears that figure, the bottom of the turning answer falls toward nothing and the answer to each radian of steer grows without bound: the smallest steer, or a gust, turns the car sharply. Above it the steady bend needs steer the other way, and the car will not hold it by itself: 12mech38’s balance point behind the gripping wheels, now at road speed. That it cannot hold, and how fast the swerve grows, is proved from two rate statements on rung 24.</p>
+  <p data-pid="596166">Runaway-speed technique: <b>a car with extra-steer figure K below nothing has a runaway speed √(gL/(−K)), at which its turning answer to steering grows without bound; at and above it the car cannot hold a steady bend by itself; an understeering or neutral car has none.</b> Rear-engined cars are given wider or harder rear tyres to lift K above nothing, and a stability system that brakes one wheel (12mech37) catches a car that begins to swing out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·auto5.5.1</span><span class="ph understand">understand</span>Why does an oversteering car have a speed at which its answer to steering grows without bound, and why does an understeering car have none?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21auto56">
+  <h2 class="sthead"><span class="stno">21auto56</span>Moves to Watch Out For</h2>
+  <p data-pid="8f129d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+F_f = F_r = \tfrac12\, m v^2 / R\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each axle carries the pull in its share of the weight (21auto51)
+\delta = L / R \text{ at any speed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; add K times the sideways pull in shares of g (21auto52)
+K = W_r / C_r - W_f / C_f\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; front less rear: above nothing is understeer (21auto52)
+\text{the figure holds to the limit}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it describes only the straight start of the tyres’ curves (21auto53)
+\text{more speed, always more answer}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an understeering car’s answer peaks at √(gL/K) (21auto54)
+\text{understeer: runaway at } \sqrt{gL/K}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only an oversteering car has a runaway speed (21auto55)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·auto5.6.1</span><span class="ph understand">understand</span>Which move above gives an understeering car a runaway speed, and what does that speed belong to instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·auto5.7.1</span><span class="tagq">do</span>Choose a car’s mass, its balance point between the axles, and a sideways stiffness for each axle. Find its extra-steer figure, the steer it needs on a bend of your choice at a speed of your choice, and its answer speed or runaway speed.</div>
+  <div class="chq"><span class="chid">21·auto5.7.2</span><span class="tagq">make</span>Make a plan for a circle test that finds a car’s extra-steer figure: the circle, the speeds, what you would read at each, and how you would keep the readings honest.</div>
+  <div class="chq"><span class="chid">21·auto5.7.3</span><span class="tagq">converse</span>An understeering car needs more steer as its sideways pull grows. Decide whether a car that needs more steer as it goes faster round a fixed circle must have its balance point nearer the front, and give a reason or a car that shows otherwise.</div>
+  <div class="chq"><span class="chid">21·auto5.7.4</span><span class="tagq">edge</span>Say what happens to the answer speed as the extra-steer figure shrinks toward nothing from above, and to the runaway speed as it shrinks toward nothing from below.</div>
+  <div class="chq"><span class="chid">21·auto5.7.5</span><span class="tagq">open</span>The two-wheel car leaves out the body’s lean, the give in the suspension and the tyres’ change near their peak. Say how you would decide when a two-wheel model is good enough for a new car’s first design, and what test would tell you it is not.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21auto4.html">← 21·auto4 · how does a tyre grip while it slips?</a><a href="r21auto6.html">21·auto6 · how far must a motorcycle lean in a turn? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1619b4">The two-wheel car is the <b>bicycle model</b> or <b>single-track model</b> of <b>vehicle dynamics</b>, and the steady bend its <b>steady-state cornering</b>. The slow car’s steer, L over R, is the <b>Ackermann angle</b>. The extra-steer figure K is the <b>understeer gradient</b>, quoted in degrees per g; above nothing is <b>understeer</b>, at nothing <b>neutral steer</b>, below nothing <b>oversteer</b>. The axle sideways stiffness is the <b>axle cornering stiffness</b>, and the circle test the <b>constant-radius test</b> on a <b>skidpad</b>. The turning rate is the <b>yaw rate</b>, and the turning answer per radian of steer the <b>yaw rate gain</b> or <b>steady-state yaw velocity gain</b>. The answer speed is the <b>characteristic speed</b>, and the runaway speed the <b>critical speed</b>. The bar across the front is the <b>anti-roll bar</b>, and the system that brakes one wheel <b>electronic stability control</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="86c3b1">Maurice Olley, working at Cadillac in the 1930s, named understeer and oversteer and set out tests for them. Paul Riekert and Theodor Schunck published the single-track model in Germany in 1940. Leonard Segel’s paper of 1956 on a car’s response to steering, written with the Cornell Aeronautical Laboratory, gave the model its modern form, and William and Douglas Milliken gathered it for racing in Race Car Vehicle Dynamics, 1995.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

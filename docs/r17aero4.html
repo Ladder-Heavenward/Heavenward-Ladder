@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·aero4 · How Does a Jet Engine Work?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17aero3.html">← 17·aero3 how do spinning wheels show which way is up?</a><a href="r17aero5.html">next: 17·aero5 when does an aircraft wear out? →</a></p>
+  <div class="tags"><span class="tag vcls">jet aircraft</span><span class="tag aero">17·aero4 · aircraft</span></div>
+  <h1>How Does a Jet Engine Work?</h1>
+  <p data-pid="37d146">How does a jet engine work? It squeezes air, burns fuel in it, and lets the hot gas turn a turbine that drives the squeezing, and what is left over pushes the aircraft. This page builds the core from 17aero’s squeeze-heat rule and fuel share, then sorts the turbojet, turbofan and turboprop by where the leftover power goes, with 14mech31’s rule that more air moved more slowly wastes less. It finds with 17g’s powers how much of the fuel’s heat an ideal engine can turn into work, turns that into the fuel burned for each unit of thrust, and ends at the two ends of the engine: the inlet that slows the air, the nozzle that speeds it, and the doors that turn the jet forward on landing.</p>
+  <p class="gesture" data-pid="aeddbe">The turbine takes just the work that turns the compressor; the rest is leftover power, and thrust is the air each second times the speed it adds. Moving more air, as a fan or propeller does, gives more thrust for the same power, as the square root of one plus the bypass ratio. The ideal loop turns the share 1 − r<sup>−0.286</sup> of the heat into work, and the fuel burned per unit of thrust is the flight speed over the overall efficiency times the fuel’s heat.</p>
+</header>
+
+<section class="class step" data-step="17aero41">
+  <h2 class="sthead"><span class="stno">17aero41</span>Squeeze, Burn, Expand: the Core</h2>
+  <p data-pid="e7da71">Evita studies a cut-away of an early jet airliner’s engine. Air comes in at the front, rows of spinning blades squeeze it, kerosene burns in it in the combustor (17aero’s footing 5), and the hot gas spins a turbine that turns the compressor through a shaft. From here on, those three together are the engine’s <i>core</i>.</p>
+  <p data-pid="f17b6e">The shaft only passes work along, so the turbine takes from the gas just the work that the compressor puts into the air. With nearly the same heat per kilogram per degree, the gas cools through the turbine by about what the air warmed through the compressor. The gas leaving the turbine is still hot and still squeezed: from here on, what it can still give is the core’s <i>leftover power</i>. In a turbojet all of it goes out through the nozzle as one fast jet, and the thrust is the air each second times the speed it adds (14mech31).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s turbojet at cruise">
+c_p\,\Delta T_{\text{turbine}} \approx c_p\,\Delta T_{\text{compressor}} @@ the shaft: work out = work in
+F = \dot m\,(V_j - V) @@ 14mech31
+= 60 \times (600 - 250) @@ kg each second, m/s
+\htmlClass{new}{F = 21\,000\ \text{N}} @@ 
+  </pre>
+  <p data-pid="6e799e">Core technique: <b>a compressor squeezes the air, a combustor heats it at nearly steady pressure, and a turbine takes from the hot gas just the work that turns the compressor, so its temperature drop about matches the compressor’s rise; what is left, still hot and squeezed, is the leftover power, and thrust is the air each second times the speed added to it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero4.1.1</span><span class="ph understand">understand</span>In a jet engine’s core, what fixes how much work the turbine takes from the gas, and what is left to make thrust?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero42">
+  <h2 class="sthead"><span class="stno">17aero42</span>Turbojet, Turbofan, Turboprop</h2>
+  <p data-pid="46764a">In a turbojet the leftover power goes into one fast jet. In a turbofan a second turbine, behind the first, turns a large fan at the front on a shaft that runs inside the first; in a turboprop it turns a propeller through a gearbox. From here on, each shaft with its own compressor and turbine is a <i>spool</i>. The front of the compressor has long blades whose tips must not turn too fast, and the back has short ones that want to turn fast, so most engines have two spools, some three.</p>
+  <p data-pid="35a8e6">Why move more air? For the same thrust, more air moved more slowly wastes less of the power in the jet left behind (14mech31). But a propeller’s blade tips meet the air at the flight speed and their own turning speed together, and near the speed of sound they lose badly. A fan in a duct is shielded better, and a bare jet goes fastest of all.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>kind</th><th>where the leftover power goes</th><th>best cruising speed</th><th>flown on</th></tr>
+    <tr><th>turbojet</th><td>one fast jet</td><td>above the speed of sound</td><td>early jet airliners, and a supersonic airliner</td></tr>
+    <tr><th>turbofan</th><td>a ducted fan, and a slower core jet</td><td>about 0.75 to 0.85 of the speed of sound</td><td>airliners and business jets</td></tr>
+    <tr><th>turboprop</th><td>a propeller through a gearbox</td><td>up to about 0.6 of the speed of sound</td><td>regional airliners, not jets</td></tr>
+  </table></div>
+  <p data-pid="e54389">Three-kinds technique: <b>a turbojet puts all of the core’s leftover power into one fast jet, a turbofan uses a turbine on a second spool to turn a ducted fan, and a turboprop turns a propeller through a gearbox; the more air is moved, the slower and less wasteful the jet, until the blade tips near the speed of sound, which sets each kind’s best cruising speed.</b> A turboprop aircraft is not a jet, and it appears here only to show the far end of the trade.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero4.2.1</span><span class="ph understand">understand</span>Where does each of the three kinds of engine put the core’s leftover power, and what sets the cruising speed each kind suits best?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero43">
+  <h2 class="sthead"><span class="stno">17aero43</span>The Bypass Ratio</h2>
+  <p data-pid="399be5">Randy’s airliner engine sends ten kilograms of air round the core for every kilogram through it. From here on, the <i>bypass ratio</i> B is the air sent round the core over the air sent through it.</p>
+  <p data-pid="f5a8bd">Standing still on the runway, take the same leftover power P and let it throw a mass of air each second, with the fan and core jets at about the same speed. Moving (1 + B) times the core’s air gives more thrust for the same power, as a square root.</p>
+  <pre class="lines" data-k="ember" data-label="this page: thrust for the same leftover power">
+F = \dot m V_j,\quad P = \tfrac12 \dot m V_j^{2} @@ standing still (14mech31)
+F = \sqrt{2P\dot m} @@ take V_j out
+F \propto \sqrt{1 + B} @@ all the air, core and round it
+\htmlClass{new}{B = 0 \to 10:\ F \times \sqrt{11} \approx 3.3} @@ 
+  </pre>
+  <p data-pid="4a9d5d">The price is width. For the same speed of air into the fan, the fan’s width also grows as that root, and with it the weight and drag of the casing round it, and the room needed under a low wing. The bigger fan must also turn slower than the turbine that drives it wants to, or its tips pass the speed of sound; a gearbox between them lets each turn at its own best speed. The slower jet is also far quieter. The first turbofans sent less air round than through; wide-bodied airliners of 1970 sent about five times as much, and the newest about ten to twelve.</p>
+  <p data-pid="f75ebe">Bypass technique: <b>the bypass ratio is the air sent round the core over the air sent through it; for the same leftover power the takeoff thrust grows as the square root of one plus the bypass ratio, and the jet slows and quietens, but the fan’s width grows as the same root, adding weight and drag and pushing its tips toward the speed of sound, which a gearbox to the fan relieves.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero4.3.1</span><span class="ph understand">understand</span>Why does sending more air round the core give more thrust for the same leftover power, and what stops the bypass ratio growing without limit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero44">
+  <h2 class="sthead"><span class="stno">17aero44</span>The Squeeze-and-Burn Loop</h2>
+  <p data-pid="6e4c8d">Follow one kilogram of air through Joy’s engine. It is squeezed quickly by a ratio r and warms by the power 0.286 of r (17aero’s footing 3); it is heated at steady pressure in the combustor; it expands quickly through the turbine and nozzle back to the outside pressure, cooling by the same power; and outside, it gives up its leftover heat at steady pressure. From here on, that is the <i>squeeze-and-burn loop</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the share of heat turned to work">
+\eta = 1 - \dfrac{c_p\,(T_4 - T_1)}{c_p\,(T_3 - T_2)} @@ work = heat in less heat out
+\dfrac{T_2}{T_1} = \dfrac{T_3}{T_4} = r^{0.286} @@ the same squeeze both ways
+T_4 - T_1 = (T_3 - T_2)\,r^{-0.286} @@ 17g
+\htmlClass{new}{\eta = 1 - r^{-0.286}} @@ 
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>squeeze ratio r</th><th>10</th><th>20</th><th>40</th><th>50</th></tr>
+    <tr><th>ideal share η</th><td>0.48</td><td>0.58</td><td>0.65</td><td>0.67</td></tr>
+  </table></div>
+  <p data-pid="f6b268">Real engines fall short: compressor and turbine each waste some work as heat, and the turbine’s temperature cap (17aero’s footing 5) limits the heat that may be added. A higher squeeze makes the air leaving the compressor hotter, so less heat fits under the cap; the share rises but the work from each kilogram can fall, unless the blades can stand more heat. The newest airliner engines squeeze by about 40 to 50.</p>
+  <p data-pid="f2965c">Squeeze-and-burn technique: <b>an ideal jet engine’s loop squeezes, heats at steady pressure, expands and gives up heat at steady pressure, and because squeezing and expanding change the temperature by the same power of the squeeze ratio, its share of heat turned to work is 1 − r<sup>−0.286</sup>, set by the squeeze ratio alone; the turbine’s cap limits how far the ratio can usefully rise.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero4.4.1</span><span class="ph understand">understand</span>Why does the ideal share of heat turned to work depend on the squeeze ratio alone, and what limits how high designers push that ratio?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero45">
+  <h2 class="sthead"><span class="stno">17aero45</span>Fuel Burned for Each Unit of Thrust</h2>
+  <p data-pid="a1783d">Airlines compare engines by the fuel each burns in an hour for each newton of thrust. From here on, that is the engine’s <i>fuel per thrust</i>. The useful power is the thrust times the flight speed, and the fuel’s heat each second is the fuel flow times its heat per kilogram Q (17aero). Their ratio is the overall efficiency: the share of heat turned to leftover power (footing 4, less losses) times the useful share of the jet (14mech31).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s engine at cruise">
+\eta_o = \dfrac{F\,V}{\dot m_f\,Q} = \eta_{\text{heat}} \times \eta_{\text{jet}} @@ 
+\dfrac{\dot m_f}{F} = \dfrac{V}{\eta_o\,Q} @@ fuel per thrust
+= \dfrac{250}{0.36 \times 43 \times 10^{6}} \approx 1.6 \times 10^{-5} @@ kg per N each second
+\htmlClass{new}{\approx 58\ \text{g per N each hour}} @@ times 3600
+  </pre>
+  <p data-pid="0abcea">The flight speed sits on top. An engine just as good, flown faster, shows a higher fuel per thrust while it does more useful work, so engines are compared at the same speed. At airliner cruise, early turbojets burned roughly half as much again as the newest turbofans for each unit of thrust; most of the gain came from the bypass ratio’s jet share, and the rest from higher squeeze and hotter turbines. How far a jet then flies on its fuel is 17aero2’s work.</p>
+  <p data-pid="625b87">Fuel-per-thrust technique: <b>the fuel an engine burns each second for each unit of thrust is the flight speed over the overall efficiency times the fuel’s heat per kilogram, and the overall efficiency is the share of heat turned to leftover power times the jet’s useful share; so it is lowered by squeezing harder, running the turbine hotter and moving more air, and engines are compared at one flight speed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero4.5.1</span><span class="ph understand">understand</span>How is the fuel burned for each unit of thrust built from the share of heat turned to work and the jet’s useful share, and why must engines be compared at one flight speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero46">
+  <h2 class="sthead"><span class="stno">17aero46</span>Inlets and Nozzles</h2>
+  <p data-pid="8e5393">At cruise Sarah’s airliner meets the air at 0.8 of the speed of sound, but its fan works best with the air arriving at about half that. The inlet is a duct that widens toward the fan, so the air slows and its pressure rises, for free. Its lip is thick and rounded, because at takeoff the fan sucks air in from all sides and a sharp lip would let the flow break away. Slowed fully, the air warms by 14nav33’s factor 1 + 0.2M², and the squeeze-heat rule run backward, with 3.5 = 1/0.286, gives the pressure gained.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the ram squeeze at 0.8 of the speed of sound">
+1 + 0.2 \times 0.8^{2} = 1.128 @@ warming, 14nav33
+\htmlClass{new}{1.128^{3.5} \approx 1.52} @@ pressure gained by an ideal inlet
+  </pre>
+  <p data-pid="053214">At the back, a nozzle that narrows speeds the gas up as its pressure falls. At its exit the gas can reach the speed of sound and no faster; that happens when its temperature has fallen to the total over 1 + 0.2, and the same rule gives the pressure ratio then. From here on, a nozzle past that ratio is <i>choked</i>: the extra pressure no longer speeds the gas but pushes on the exit’s area.</p>
+  <pre class="lines" data-k="ember" data-label="this page: when a narrowing nozzle chokes">
+T_{\text{total}} = T\,(1 + 0.2 \times 1^{2}) = 1.2\,T @@ at the speed of sound
+\htmlClass{new}{p_{\text{total}}/p = 1.2^{3.5} \approx 1.89} @@ 
+  </pre>
+  <p data-pid="a64c28">An airliner’s fan nozzle runs near that ratio at cruise. A supersonic jet uses a nozzle that narrows and then widens, with petals that move, to speed its gas past sound. Turbofans let the fan air and core jet out separately or mix them first, and saw-toothed edges on the nozzles mix the jets gently into the outside air to quieten them.</p>
+  <p data-pid="cd9ba4">Inlet-and-nozzle technique: <b>a widening inlet slows the air to the speed the fan wants and gains pressure by the factor (1 + 0.2M²)<sup>3.5</sup> at best, with a rounded lip for takeoff; a narrowing nozzle speeds the gas until it reaches the speed of sound at a pressure ratio of about 1.89, beyond which it is choked and the extra pressure pushes on its exit, and only a nozzle that narrows then widens goes faster.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero4.6.1</span><span class="ph understand">understand</span>How does an inlet gain pressure for free, and what happens in a narrowing nozzle once the pressure ratio across it passes the choking ratio?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero47">
+  <h2 class="sthead"><span class="stno">17aero47</span>Turning the Thrust Forward</h2>
+  <p data-pid="c01079">13mech46 counted the engines’ turned blast in a landing roll. On Terry’s airliner, with its high bypass ratio, only the fan air is turned. A sleeve on the back of the casing slides aft, doors fold down into the fan duct to block it, and the fan air leaves forward and outward through rows of curved vanes that the sleeve uncovered. The core jet still pushes the aircraft forward a little.</p>
+  <p data-pid="2bfc91">Older low-bypass jets turned the whole jet, with two buckets that close behind the nozzle. A turboprop turns its blades past flat, so the propeller blows forward.</p>
+  <p data-pid="689917">The turned air leaves at a slant, partly sideways, so only a share s of its push acts forward, and the core’s push must be taken away. From here on, that share is the vanes’ <i>forward share</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s reverse thrust, as shares of full thrust">
+F_{\text{rev}} = s\,F_{\text{fan}} - F_{\text{core}} @@ 
+= 0.5 \times 0.9 - 0.1 @@ fan 0.9 of full thrust, core 0.1
+\htmlClass{new}{\approx 0.35 \text{ of full thrust}} @@ 
+  </pre>
+  <p data-pid="fa4bdb">An opening in flight would be dangerous, so each reverser has several separate locks and can be opened only with the aircraft’s weight on its wheels. It is used hard at high speed and put away as the aircraft slows, before the turned air and the grit it lifts are drawn back into the inlet.</p>
+  <p data-pid="b0b80b">Reverser technique: <b>a high-bypass engine turns only its fan air forward, through vanes uncovered by a sliding sleeve with doors blocking the duct, so its reverse thrust is the vanes’ forward share of the fan’s thrust less the core’s; it is locked shut in flight and stowed at low speed so that the turned air is not drawn back in.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero4.7.1</span><span class="ph understand">understand</span>How does a high-bypass engine turn its thrust forward, and why is its reverse thrust well short of its forward thrust?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero48">
+  <h2 class="sthead"><span class="stno">17aero48</span>Moves to Watch Out For</h2>
+  <p data-pid="9806f4">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the turbine takes all the gas’s power}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it takes just what turns the compressor; the leftover makes thrust (17aero41)
+F \propto 1 + B\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; for the same leftover power the thrust grows as the square root of one plus B (17aero43)
+\eta = 1 - 1/r\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the squeeze warms the air by a power of r, so the share is 1 − r^−0.286 (17aero44)
+\text{lowest fuel per thrust at any speed is best}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; fuel per thrust grows with flight speed for an equal engine, so compare at one speed (17aero45)
+\text{a narrowing nozzle passes the speed of sound}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it chokes at the speed of sound; only one that narrows then widens goes faster (17aero46)
+\text{hold reverse thrust down to a stop}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it slows the aircraft, but the turned air and grit are drawn back into the inlet (17aero47)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero4.8.1</span><span class="ph understand">understand</span>Which move above takes thrust to grow in proportion to the air moved, and how does it grow for the same leftover power?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·aero4.9.1</span><span class="tagq">do</span>Choose a squeeze ratio, a flight speed and a jet’s useful share, and find an ideal engine’s share of heat turned to work and its fuel per thrust.</div>
+  <div class="chq"><span class="chid">17·aero4.9.2</span><span class="tagq">make</span>Plan a turbofan for a chosen cruising speed: choose its bypass ratio, and say whether it needs a gearbox to its fan, with reasons from the fan’s width and tip speed.</div>
+  <div class="chq"><span class="chid">17·aero4.9.3</span><span class="tagq">converse</span>A higher squeeze ratio gives a higher share of heat turned to work. Decide whether an engine with the higher share must also give more work from each kilogram of air when the turbine’s cap is fixed, and give a reason.</div>
+  <div class="chq"><span class="chid">17·aero4.9.4</span><span class="tagq">edge</span>Say what happens to a fan’s thrust as the flight speed approaches its jet speed, and what that means for a very high bypass ratio at high cruising speed.</div>
+  <div class="chq"><span class="chid">17·aero4.9.5</span><span class="tagq">open</span>Say what you would measure to decide between a ducted fan and an open propeller with many blades for a new airliner, and what each would cost.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17aero3.html">← 17·aero3 · how do spinning wheels show which way is up?</a><a href="r17aero5.html">17·aero5 · when does an aircraft wear out? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="832362">The core is the <b>gas generator</b> or <b>core engine</b>, a spool is a <b>spool</b>, and engines are <b>two-spool</b> or <b>three-spool</b>. The kinds are the <b>turbojet</b>, the <b>turbofan</b>, with its fan in a <b>nacelle</b>, and the <b>turboprop</b> with its <b>reduction gearbox</b>; a turbofan with a gearbox to its fan is a <b>geared turbofan</b>, and an open fan with many blades is a <b>propfan</b> or <b>open rotor</b>. The bypass ratio is the <b>bypass ratio</b>. The squeeze-and-burn loop is the <b>Brayton cycle</b>, also the Joule cycle; its share is the <b>thermal efficiency</b>, the squeeze ratio the <b>overall pressure ratio</b>, the jet’s useful share the <b>propulsive efficiency</b>, and their product the <b>overall efficiency</b>. Fuel per thrust is <b>thrust-specific fuel consumption</b>. The widening inlet is a <b>diffuser</b>, its pressure gain <b>ram recovery</b> or pressure recovery; the narrowing nozzle is a <b>convergent nozzle</b>, its choking is <b>choked flow</b> at the <b>critical pressure ratio</b>, the nozzle that narrows then widens is a <b>convergent-divergent</b> or <b>de Laval nozzle</b>, and the saw-toothed edges are <b>chevrons</b>. The reverser is a <b>thrust reverser</b>: the <b>cascade type</b> with a <b>translating cowl</b> and <b>blocker doors</b>, the <b>target</b> or <b>bucket type</b>, and on a turboprop <b>reverse pitch</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c7fa64">George Brayton built engines on the steady-pressure loop from 1872, and James Joule had described it earlier. Frank Whittle patented a jet engine in 1930, and an aircraft first flew on jet power alone in 1939, on Hans von Ohain’s engine. The first turboprop airliner entered service in 1953. The first turbofans entered airliner service around 1960, with less air round than through; the first high-bypass engines entered service on the first wide-bodied airliner in 1970, and the first geared turbofan in airliner service in 2016.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

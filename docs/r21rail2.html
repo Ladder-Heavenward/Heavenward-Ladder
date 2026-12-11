@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·rail2 · How Does a Train Float on Magnets?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21aero2.html">← 21·aero2 how does a helicopter steer its rotor?</a><a href="r21space2.html">next: 21·space2 how does a rocket fly to orbit? →</a></p>
+  <div class="tags"><span class="tag vcls">maglev</span><span class="tag rail">21·rail2 · trains</span></div>
+  <h1>How Does a Train Float on Magnets?</h1>
+  <p data-pid="f1f6cb">How does a train float on magnets? A maglev train has no wheels on rails at speed: magnets hold it a little off a guideway, and a motor laid out flat pushes it along, with nothing touching. Two ways of floating are in service, one that pulls the car up toward steel from below and one that pushes it up from coils it sweeps past. This page finds why the pulling kind needs a computer to hold its gap and the pushing kind needs speed, how a motor is unrolled flat and either carried on the car or built into the guideway, and how monorails, the older one-beam railways, carry, steady and switch their cars.</p>
+  <p class="gesture" data-pid="9d7e2c">A magnet’s pull is read through 8elec25’s loop: the gap holds back nearly all the flow, so the pull falls fast as the gap opens. A balance is safe only if a small move away from it brings a force back toward it, so read the slope of the force against the gap, as rung 14 read slopes. A flat motor is 14auto31’s walking pull unrolled: its pattern moves two pole steps in every cycle of the supply.</p>
+</header>
+
+<section class="class step" data-step="21rail21">
+  <h2 class="sthead"><span class="stno">21rail21</span>Held Up by a Pull From Below</h2>
+  <p data-pid="20b89c">Evita rides a fast maglev whose cars wrap round the guideway. Arms on each side reach under the guideway’s edges, and on top of each arm sit electromagnets facing up at a steel rail fixed under the edge. The magnets pull up toward the rail, so the car rises until the pull equals its weight, with a gap of about 10 mm. Other magnets on the arms face sideways at a guide rail and keep the car centred.</p>
+  <p data-pid="e9715e">By 8elec25 the gap holds back almost all of the magnet’s flow, so the flow goes as the current over the gap. The pull goes as the square of the flow, a fact of magnets this page uses without proof. From here on, the <i>hold gap</i> is the gap at which the pull equals the car’s weight.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pull against gap, current unchanged">
+F \propto \left(\tfrac{I}{g}\right)^2 @@ flow as current over gap, squared
+10 \to 9 \text{ mm}: \left(\tfrac{10}{9}\right)^2 \approx 1.23 @@ gap closes, pull up a fifth
+10 \to 11 \text{ mm}: \left(\tfrac{10}{11}\right)^2 \approx 0.83 @@ gap opens, pull down a sixth
+\htmlClass{new}{\tfrac{dF}{dg} < 0} @@ the pull grows as the car rises
+  </pre>
+  <p data-pid="d3cdcb">That slope is the trouble. If a bump lifts the car a millimetre, the pull grows past its weight and lifts it further, until it clings to the rail; if the car drops, the pull falls short and it drops further. The hold gap is a balance like a pencil on its point. So sensors read the gap thousands of times a second and a controller changes the current: less as the gap closes, more as it opens, keeping the current in step with the gap, as the first line says it must be for a steady pull.</p>
+  <p data-pid="a07c4d">The pull works at rest, so the car floats standing in a station, and because it wraps round the guideway it cannot leave it. Batteries on board keep the magnets fed long enough to settle the car on its skids if the line’s power fails. Pull-from-below technique: <b>electromagnets under a steel rail lift a car by a pull that goes as the square of the current over the gap; because the pull grows as the gap closes, the balance runs away by itself, so the current is changed thousands of times a second in step with the measured gap; the gap stays small, about a centimetre, so the guideway must be built very true.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·rail2.1.1</span><span class="ph understand">understand</span>Why does a car held up by magnets pulling toward a steel rail need its current changed all the time, and what must the controller do as the gap closes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21rail22">
+  <h2 class="sthead"><span class="stno">21rail22</span>Pushed Up by Speed</h2>
+  <p data-pid="4904b9">Claire rides a maglev of the other kind on a test line. Its bogies carry very strong magnets of wire cooled until it loses all resistance, so a current once started runs on with no supply. The guideway is a trough, and on its side walls sit rows of plain coils with no supply at all, each wound as a figure eight, one loop above the other.</p>
+  <p data-pid="56c984">As a car magnet sweeps past a coil, the field through the coil changes, and that change drives a current in the coil whose own field pushes back against the magnet; 14elec1’s push-back in a spinning motor is the same effect. From here on, a <i>figure-eight coil</i> is one whose two loops are wound opposite ways. When the car magnet passes level with the coil’s middle, both loops see the same field and their pushes cancel: no current, no lift, no loss. When the car sinks below the middle, the lower loop sees more, a current flows, and it pushes the magnet back up. The push grows with the sink, so the balance pulls itself back like a spring, with no controller.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>speed</th><th>lift</th><th>magnetic drag</th></tr>
+    <tr><th>walking pace</th><td>too little to lift</td><td>rising</td></tr>
+    <tr><th>a few tens of km/h</th><td>still short of the weight</td><td>near its largest</td></tr>
+    <tr><th>above lift-off</th><td>the weight, at a smaller sink</td><td>falling, a small share of the lift</td></tr>
+  </table></div>
+  <p data-pid="2793c5">The current made depends on how fast the field changes, so at low speed there is too little. The cars run on rubber tyres until about 150 km/h, then lift off and ride about 100 mm above the trough floor, and lower the tyres again when slowing. The currents warm the coils, which the car feels as drag, largest at low speed and falling as the speed rises, so the lift over the drag grows with speed.</p>
+  <p data-pid="44aa77">The spring has almost no damping of its own, so the car would bounce on it; the bogies carry dampers between the magnets and the body as 16rail3 did. Coils on the two walls are wired to each other, so a car off to one side pushes itself back to the middle. Push-from-speed technique: <b>strong magnets carried past coils of plain wire drive currents in them that push back; figure-eight coils carry no current while the magnet passes their middle and push it back up when it sinks, so the balance steadies itself across a large gap, but the lift needs speed, so the car runs on wheels at low speed, and its bounce needs added damping.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·rail2.2.1</span><span class="ph understand">understand</span>Why does a car floated by currents driven in coils it sweeps past need no controller to hold its height, and why must it still carry wheels?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21rail23">
+  <h2 class="sthead"><span class="stno">21rail23</span>A Motor Unrolled Under the Car</h2>
+  <p data-pid="f64a74">Randy rides a slow city maglev that floats by footing 1’s pull and is driven by a flat motor under each car. Cut 14auto31’s three-coil motor along one side and unroll it: the coils lie in a row under the car, and the pull that walked round the rotor now walks along the row. Beneath it, on the guideway, runs a plate of aluminium backed by steel. The walking pattern drives currents in the plate, and the plate is dragged after the pattern, as the cage of bars was in 14auto31. From here on, the row is the <i>flat stator</i> and the plate the <i>reaction plate</i>.</p>
+  <p data-pid="6dff58">From here on, the <i>pole step</i> τ is the distance from one pole of the walking pattern to the next pole of the other kind. In one cycle of the supply the pattern moves two pole steps, so it runs at 2τf. The plate is pushed only while the car runs slower than the pattern, since only then does the field through the plate change; the shortfall over the pattern’s speed is the <i>slip</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s car">
+v_s = 2\tau f = 2 \times 0.25 \times 30 @@ pole step 0.25 m, 30 cycles a second
+= 15 \text{ m/s} @@ the pattern’s speed
+v = 13.5 \text{ m/s} @@ the car
+\htmlClass{new}{s = \tfrac{15 - 13.5}{15} = 0.1} @@ a slip of a tenth
+  </pre>
+  <p data-pid="b6fbd7">The inverter of 14auto32 raises f as the car speeds up, holding the slip near its best value. The flat shape has a price. The gap must be about ten times a round motor’s, so the car can rise and fall over the plate, and by 8elec25 a gap ten times wider needs about ten times the current for the same flow, so more is lost as heat. The plate also enters the field fresh at the front of the row, which wastes more.</p>
+  <p data-pid="26d876">Designers choose it all the same, and for wheeled metros too, because its push does not rely on the grip of wheel on rail, so trains climb steep grades and brake hard on wet rail, and because a flat slab under the floor lets the cars, and the tunnels, be low. Flat-stator technique: <b>a three-coil motor unrolled along a car drives a conducting plate laid in the track; its pattern moves at twice the pole step times the supply’s cycles a second, the plate is pushed only while the car lags the pattern, and the inverter raises the cycles with the speed; the wide gap costs efficiency, paid back in grip-free push, steep grades and a low car.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·rail2.3.1</span><span class="ph understand">understand</span>How does a motor unrolled under a car push it along a plate in the track, what sets the speed of its pattern, and what does its wide gap cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21rail24">
+  <h2 class="sthead"><span class="stno">21rail24</span>A Motor Laid in the Guideway</h2>
+  <p data-pid="60c43b">On Evita’s fast line the motor is turned the other way about. The flat stator lies in the guideway, its coils in slotted iron packs along the underside of each edge, and the car carries only the field: the very magnets of footing 1 that lift it face these packs. The stator’s walking pattern drags the magnets along locked in step with it, so there is no slip. From here on, this is a <i>guideway stator</i>.</p>
+  <p data-pid="e222d0">Locked in step, the car runs at exactly 2τf, so its speed is set on the ground by the frequency fed to the stator. The car carries no motor supply; power for its magnets at speed comes from extra windings in them that the passing slots stir.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s line at top speed">
+v = 430 \text{ km/h} \approx 119 \text{ m/s} @@ 
+f = \tfrac{v}{2\tau} = \tfrac{119}{2 \times 0.258} @@ pole step 258 mm
+\htmlClass{new}{f \approx 231 \text{ cycles a second}} @@ set by the substation
+  </pre>
+  <p data-pid="2dcc73">Feeding the whole line at once would waste power in stator with no car over it. So the stator is cut into sections a kilometre or more long, and switches beside the line feed only the section under a car and the one ahead. The substations both push the car and brake it, turning the stator into a generator as 14auto34 did with a car’s motor, and the driver’s controls are messages to the ground. Claire’s line of footing 2 is driven the same way, by driving coils on its trough walls beside the figure-eight coils.</p>
+  <p data-pid="9a81e3">Guideway-stator technique: <b>lay the stator along the guideway and carry only the field magnets on the car; the car is held in step with the walking pattern at twice the pole step times the frequency, so its speed is set from the ground; feed the stator in sections switched on just ahead of each car, each sized for the climb and speed of its stretch; the car is light and carries no motor supply, and the guideway carries the cost.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·rail2.4.1</span><span class="ph understand">understand</span>Why is a car driven by a stator laid in the guideway held at a speed set exactly by the supply’s frequency, and why is that stator fed one section at a time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21rail25">
+  <h2 class="sthead"><span class="stno">21rail25</span>One Beam: Monorails</h2>
+  <p data-pid="70d96b">Jean’s city has an airport line of the oldest beam kind still common, a monorail. Its cars sit astride a concrete beam a little under a metre wide. Rubber-tyred load wheels run on the beam’s top, guide wheels press both sides of the beam near the top, and stabilising wheels press both sides lower down. From here on, this is a <i>straddle beam</i>.</p>
+  <p data-pid="be775f">The car stands high on a narrow base, so a side wind or the outward push on a curve tends to tip it as well as slide it. The guide wheels take the sideways push; the guide wheels on one side and the stabilising wheels on the other, a height apart, take the tipping as a pair of pushes whose turning effect matches it. The rubber tyres let the line climb steeper grades than steel wheels would, quietly, at the price of more rolling drag, 14rail31’s first term.</p>
+  <p data-pid="8526c0">Mike’s town has the other kind: cars hang from wheels running along a rail overhead and swing freely sideways. On a curve a hanging car swings out until its lean is the angle whose tangent is v²/(gR), 21nav134’s balance with no shortfall, so its riders feel no sideways push. The swing must be damped, and the structure must leave room for it.</p>
+  <p data-pid="f6e5c5">Rail points move two thin blades (13rail21); a beam cannot be bent so easily. A straddle-beam switch slides or swings a whole section of beam, or bends a jointed one into a curve, and Evita’s maglev switch bends a long steel beam within its spring. Each takes many seconds to throw, far longer than rail points, so beam lines keep switches few. Riders on a car stopped between stations have no track bed to step down onto, so beam lines need walkways, rescue cars or chutes.</p>
+  <p data-pid="608217">One-beam technique: <b>a monorail carries its car on one beam, either astride it, with load wheels on top and guide and stabilising wheels on its sides that take the sideways push and the tipping, or hung below it, free to swing to the curve’s balance angle; the narrow beam needs little ground and rubber tyres climb steeply, but every switch must move a whole beam, slowly, and riders need a planned way off between stations.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·rail2.5.1</span><span class="ph understand">understand</span>How does a car astride one beam stay upright on a curve, why does a hanging car lean by itself, and why are switches the weak point of one-beam lines?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21rail26">
+  <h2 class="sthead"><span class="stno">21rail26</span>Moves to Watch Out For</h2>
+  <p data-pid="30d750">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a stronger current holds the gap steadier}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; any fixed current leaves the balance running away; only a current changed with the gap holds it (21rail21)
+\text{the pushing maglev floats at rest}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; no change of field, no current, no lift: it needs speed, and wheels below it (21rail22)
+\text{flat motor pushes at the pattern’s speed}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the plate is pushed only while it lags the pattern; at that speed the push is gone (21rail23)
+v = \tau f\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the pattern moves two pole steps a cycle: v = 2τf (21rail24)
+\text{feed the whole guideway stator at once}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but wastes power in stator with no car over it; feed it in sections (21rail24)
+\text{a beam switch throws like rail points}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a whole beam must move, taking many seconds, so switches are kept few (21rail25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·rail2.6.1</span><span class="ph understand">understand</span>Which move above forgets how far a walking pattern travels in one cycle of its supply, and how does the footing that catches it find the speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·rail2.7.1</span><span class="tagq">do</span>Choose a pole step and a top speed for a line driven from its guideway, and find the frequency its stator must be fed; then find it at a slow speed of your choice, and say what range the substation must cover.</div>
+  <div class="chq"><span class="chid">21·rail2.7.2</span><span class="tagq">make</span>Drop a strong magnet down a copper or aluminium tube and time it against a plastic tube of the same size; explain what slows it, and how the same effect lifts a magnet carried fast over a metal sheet.</div>
+  <div class="chq"><span class="chid">21·rail2.7.3</span><span class="tagq">converse</span>A balance whose force pushes back against every small move is steady. Decide whether a car resting on a force that pushes back, with nothing to damp it, stays still after a bump, and what that says about steadiness.</div>
+  <div class="chq"><span class="chid">21·rail2.7.4</span><span class="tagq">edge</span>Let a pulling maglev’s gap close toward nothing at a fixed current, and say what the pull does and why designers keep a gap they can measure.</div>
+  <div class="chq"><span class="chid">21·rail2.7.5</span><span class="tagq">open</span>Maglev lines have been built on only a few routes despite their speed. Say what you would compare, for a route of your choice, to decide between a maglev and a fast wheeled train.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21aero2.html">← 21·aero2 · how does a helicopter steer its rotor?</a><a href="r21space2.html">21·space2 · how does a rocket fly to orbit? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="7fc457">Floating by a pull from below is <b>electromagnetic suspension</b> (EMS), used by the German <b>Transrapid</b>; the hold gap is the <b>levitation gap</b>, the controller works by <b>feedback control</b>, and the sideways magnets give <b>guidance</b>. Floating by speed is <b>electrodynamic suspension</b> (EDS), used by Japan’s <b>SCMaglev</b> with <b>superconducting magnets</b>; the figure-eight coils are <b>null-flux coils</b>, the falling drag shows a <b>drag peak</b>, and a form using fixed magnets in <b>Halbach arrays</b> is <b>Inductrack</b>. That no fixed arrangement of magnets can float a body steadily by itself is <b>Earnshaw’s result</b>, which feedback and moving currents get round. The flat motor on the car is a <b>short-stator linear induction motor</b> (LIM), its plate a <b>reaction rail</b> or <b>reaction plate</b>, the pole step the <b>pole pitch</b>, the pattern’s speed the <b>synchronous speed</b>, and the waste at the front the <b>end effect</b>. The guideway stator is a <b>long-stator linear synchronous motor</b> (LSM), fed in <b>motor sections</b>, and the windings that power the car at speed are a <b>linear generator</b>. A car astride a beam is a <b>straddle-beam monorail</b>, of the <b>ALWEG</b> type; a hanging one is a <b>suspended monorail</b>, such as the <b>Wuppertal Schwebebahn</b> or the boxed-beam <b>SAFEGE</b> type; and the moving beam is a <b>monorail switch</b> or <b>beam switch</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="47876e">Samuel Earnshaw showed in 1842 that fixed magnets alone cannot hold a body steady. Hermann Kemper patented a train floated by magnets in Germany in 1934. Eric Laithwaite developed the linear induction motor in Britain from the 1940s to the 1970s. James Powell and Gordon Danby proposed floating a train on superconducting magnets over null-flux coils in the 1960s. The first maglev in public service ran at Birmingham Airport from 1984. A Transrapid line in Shanghai opened in the early 2000s, running at up to about 430 km/h, and a Japanese SCMaglev reached 603 km/h on a test line in 2015. The Wuppertal Schwebebahn opened in 1901 to a design of Eugen Langen. Axel Wenner-Gren’s ALWEG company built test straddle beams in the 1950s, and the Tokyo Monorail opened on that pattern in 1964. Vancouver’s SkyTrain has run on linear induction motors since 1985.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

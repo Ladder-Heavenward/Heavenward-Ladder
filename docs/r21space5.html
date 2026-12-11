@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·space5 · How Does a Spacecraft Know Which Way It Faces?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21space4.html">← 21·space4 how does a spacecraft turn without pushing?</a><a href="r21space6.html">next: 21·space6 how does a capsule survive coming home? →</a></p>
+  <div class="tags"><span class="tag vcls">uncrewed spacecraft</span><span class="tag space">21·space5 · spacecraft</span></div>
+  <h1>How Does a Spacecraft Know Which Way It Faces?</h1>
+  <p data-pid="f599db">How does a spacecraft know which way it faces? There is no up and no north out there, and its antenna, its camera and its panels must each point somewhere exact. A satellite carries three kinds of sense for this: cells that feel the sun, a small camera that reads the stars, and gyros that feel every turn as it happens. This page reads the sun’s direction from cells by 21b5’s cosine, matches a camera’s stars to a catalogue by the angles between them, finds how a fibre coil feels a turn and how its small error grows, blends the gyro with the stars, and closes the loop that turns the craft to where it should face.</p>
+  <p class="gesture" data-pid="802d85">Each sensor gives part of the answer: the sun cells a rough direction that never fails, the stars a fine one that comes slowly and can be blinded, the gyro a smooth one that drifts. Carry the gyro forward between star readings, and at each reading move a share of the way toward the stars. Then push the craft in proportion to how far it is off, and against how fast it is turning.</p>
+</header>
+
+<section class="class step" data-step="21space51">
+  <h2 class="sthead"><span class="stno">21space51</span>Cells That Feel the Sun</h2>
+  <p data-pid="e2bb0a">Jean’s small satellite is a box with a flat solar cell on each of its six faces. A cell facing the sun square on gives its full current; tilted by an angle θ, it catches the sunlight of a patch only cos θ as wide, so it gives cos θ of the full current, as 21comp5 lit a surface by the cosine. Turned away from the sun, it gives nothing.</p>
+  <p data-pid="3a1a44">From here on, a <i>sun cell</i> is a cell used only to feel the sun, and its <i>share</i> is its current over the full current. One share alone gives the angle from that face, but not which way round the face’s outward line: a cone of directions. Three faces at right angles give three cosines, the three parts of the sun’s direction along the box’s edges.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s box, three lit faces">
+\text{shares: } 0.50,\ 0.70,\ 0.51 @@ front, side, top
+\theta_{\text{front}} = \arccos 0.50 = \tfrac{\pi}{3} @@ 21b4, 21m1
+0.50^2 + 0.70^2 + 0.51^2 \approx 1.00 @@ a check on the parts
+\htmlClass{new}{\text{sun along } (0.50,\ 0.70,\ 0.51)} @@ in the box’s own frame
+  </pre>
+  <p data-pid="ae65e5">A fine sun sensor works another way: a narrow slit sits a height h above a strip of light detectors, and the sun throws a line of light that lands a distance x from the point under the slit, so tan θ = x/h. With h = 5 mm and x = 2 mm, θ = arctan 0.4, about 0.381 rad. By 21m3, a slip of 0.01 mm in reading x moves θ by 0.002 over 1.16, about 0.0017 rad, a tenth of a degree.</p>
+  <p data-pid="a864ca">Sun-sensor technique: <b>a cell’s share of its full current is the cosine of the sun’s angle from its face, so three cells on faces at right angles give the three parts of the sun’s direction; a slit over a strip of detectors reads the angle finer, as the arctangent of the spot’s offset over the slit’s height.</b> Cells are cheap and never lose the sun, but light thrown back by the earth adds to their currents, so they give the direction only to a few degrees, and the sun alone cannot tell how the craft is turned about the line to the sun.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space5.1.1</span><span class="ph understand">understand</span>Why do several sun cells at right angles give the sun’s direction when one cell gives only a cone of directions, and what can the sun alone never tell?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space52">
+  <h2 class="sthead"><span class="stno">21space52</span>A Camera That Reads the Stars</h2>
+  <p data-pid="59aaa2">Evita’s probe carries a star camera: a lens with a focal length of 50 mm over a grid of light detectors 5 micrometres apart. A star seen x across and y up from the grid’s centre lies along the direction (x, y, f) in the camera’s frame, f the focal length, so one detector spacing is 0.005 mm over 50 mm, 0.0001 rad, about 21 seconds of arc (21nav5). A star’s light spreads over a few detectors, and the middle of the spot can be read to about a tenth of a spacing.</p>
+  <p data-pid="3a3c47">The catalogue holds the directions of a few thousand bright stars in a frame fixed to the sky. Turning the camera does not change the angle between any two stars, as 20a1’s moves keep distances, so the angle between two stars in the picture can be looked up in a list of the angles between catalogue pairs. From here on, a <i>star match</i> is the set of catalogue stars whose angles between them agree with those in the picture.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two stars on Evita’s grid, in mm">
+a = (2,\ 0,\ 50),\ \ b = (-1,\ 1.5,\ 50) @@ with f = 50
+a \cdot b = -2 + 0 + 2500 = 2498 @@ parts multiplied and added
+|a|\,|b| \approx 50.040 \times 50.032 @@ 
+\cos\theta \approx 0.99775 @@ 
+\htmlClass{new}{\theta \approx 0.0670 \text{ rad}} @@ about 3.84°, looked up
+  </pre>
+  <p data-pid="1a4db5">Many catalogue pairs lie near that angle. A third star makes a triangle of three angles, and that almost always leaves one match; a fourth checks it. Once two stars that are not in line are named, the turn that carries the catalogue’s directions onto the camera’s is fixed, much as 20f2 fixed a move by the points it carries.</p>
+  <p data-pid="8ae502">Star-camera technique: <b>turn each star’s place on the detector grid into a direction by the focal length, find the angles between pairs, and match the triangle they make against a catalogue’s angles; two named stars not in line fix which way the craft faces, to a fraction of a detector spacing over the focal length.</b> The camera reads a few times a second, it is blinded when the sun or a bright planet comes within a few tens of degrees of its view, and it reads the turn about its own line of sight worse than the others, so craft carry two cameras looking different ways.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space5.2.1</span><span class="ph understand">understand</span>How do the angles between stars let a camera name the stars it sees, and why is a picture of two named stars enough to fix which way the craft faces?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space53">
+  <h2 class="sthead"><span class="stno">21space53</span>A Gyro Feels the Turn, and Drifts</h2>
+  <p data-pid="f2d771">Terry’s probe also carries three gyros, one along each edge. A fibre gyro sends light both ways round a coil of glass fibre. If the coil turns while the light goes round, the beam travelling with the turn must go further to reach its start, and the beam against it less far. For one loop of radius R turning at a rate Ω, the light takes 2πR/c, the start moves RΩ times that, and the two beams arrive apart by twice that over c.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s coil, 1 km of fibre on a 5 cm drum">
+\Delta t = 2 \cdot \tfrac{2\pi R \cdot R\Omega}{c^2} = \tfrac{4\pi R^2 \Omega}{c^2} @@ one loop
+N \text{ loops of fibre } L = 2\pi R N:\ \Delta t = \tfrac{2LR\Omega}{c^2} @@ 
+\tfrac{2 \times 1000 \times 0.05}{9 \times 10^{16}} \approx 1.1 \times 10^{-15} @@ seconds per rad/s
+\htmlClass{new}{\text{earth’s turn: } \Delta t \approx 8 \times 10^{-20} \text{ s}} @@ Ω about 0.000073 rad/s
+  </pre>
+  <p data-pid="8532e5">No clock could time such a gap, but the two beams are light waves, and a shift that small changes how their crests line up when they meet again, which a detector reads. From here on, a <i>rate gyro</i> is any sensor that reads how fast the craft turns about one line, and its <i>bias</i> is the small steady rate it reads when the craft is not turning at all.</p>
+  <p data-pid="048ca5">Which way the craft faces is the area under the rate, read many hundreds of times a second and added up. A bias of b adds b to every reading, so the angle wanders off by b times the time, as 9nav26’s clock drifted by its rate times the time. A good fibre gyro with a bias of 0.01° an hour is 0.1° out after ten hours; a small chip gyro with 10° an hour is lost within the hour.</p>
+  <p data-pid="e350b7">Rate-gyro technique: <b>a rate gyro reads how fast the craft turns, a fibre gyro by the gap between two beams sent opposite ways round a coil, which grows with the fibre’s length times the coil’s radius; adding up the readings gives the angle turned, smooth and quick, but every bias adds an error that grows as the time, so a gyro alone keeps its angle only for a while.</b> Its quick, random noise also adds up, growing more slowly, and rung 30 carries how that grows.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space5.3.1</span><span class="ph understand">understand</span>How does a coil of fibre feel a turn, and why does a gyro’s angle wander further off the longer it is trusted alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space54">
+  <h2 class="sthead"><span class="stno">21space54</span>Blending the Gyro With the Stars</h2>
+  <p data-pid="77b430">Randy writes the program that tells Terry’s probe which way it faces. Between star readings he carries the gyro forward: the angle now plus the rate times the time. When the star camera reports, the two disagree by a little, partly the gyro’s drift and partly the camera’s own small scatter. From here on, the <i>miss</i> is the star reading less the carried angle.</p>
+  <p data-pid="ad20be">Randy does not throw the carried angle away, nor ignore the camera. He moves a share k of the way toward the star reading. He also asks what bias would explain the miss, and moves the gyro’s bias guess by a share of that, so the next stretch drifts less.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one star reading, ten seconds after the last">
+20.000 + 0.500 \times 10 = 25.000° @@ carried by the gyro
+25.040 - 25.000 = 0.040° @@ the miss
+25.000 + 0.25 \times 0.040 = 25.010° @@ k = 0.25
+\htmlClass{new}{0.25 \times \tfrac{0.040}{10} = 0.001 \text{ °/s}} @@ added to the gyro’s rate
+  </pre>
+  <p data-pid="d202af">A share of 1 copies every scatter of the camera into the answer; a share of 0 never corrects the drift. Between, the answer is as smooth as the gyro and, over a long time, as steady as the stars. If the camera is blinded, the program carries on by the gyro alone, now with a better bias guess, until the stars return.</p>
+  <p data-pid="fd5dc8">Blending technique: <b>carry the angle forward by the gyro, and at each star reading move it a share of the way toward the reading, and move the gyro’s bias guess by a share of the miss over the time since the last reading; a larger share trusts the stars more, a smaller one trusts the gyro more.</b> Flight programs carry all three angles and three biases this way, with shares worked out from how widely each sensor scatters; working out the best shares is rung 30’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space5.4.1</span><span class="ph understand">understand</span>Why does a craft move only a share of the way toward each star reading, and why does it also correct the gyro’s bias guess rather than only its angle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space55">
+  <h2 class="sthead"><span class="stno">21space55</span>The Loop That Turns the Craft</h2>
+  <p data-pid="f0eece">Claire runs a space telescope that must hold on one patch of sky for an hour. The work is in three parts. From here on, <i>guidance</i> says which way the craft should face, here the patch of sky with the panels kept toward the sun; <i>navigation</i> says which way it faces now, the blend of the last footing; and <i>control</i> turns the gap between them into a push from the turning parts, the spinning wheels and small jets that 21space4 sets out.</p>
+  <p data-pid="5e81fd">The simplest control pushes against the error θ with a turning effect Kθ. Then the craft’s turning inertia I times its angle’s second slope is −Kθ, and by 21g4’s swing technique, with time scaled as 21i2 scaled a period, the angle swings as θ₀ cos(√(K/I) t) for ever. Adding a push −Dω against the rate of turn ω brakes the swing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s telescope, I = 2000 kg m²">
+I\theta'' = -K\theta - D\theta' @@ the control law, with the rate term
+D = 0:\ \sqrt{K/I} = \sqrt{20/2000} = 0.1 @@ K = 20 N m per rad
+\text{swing time } 2\pi / 0.1 \approx 63 \text{ s} @@ and it never stops
+\htmlClass{new}{D = 2\sqrt{KI} = 400} @@ N m s per rad: settles without overshoot
+  </pre>
+  <p data-pid="8227fa">The wheels can give only so much push, here 0.2 N m, which K = 20 reaches at an error of 0.01 rad. A big turn would ask for more, so guidance never hands the loop a big jump: it plans the turn as a steady rate, and the loop only follows the plan closely. If something goes wrong, the craft drops to a safe mode with the plainest loop of all, the sun cells and gyros alone, holding its panels toward the sun until people on the ground take over.</p>
+  <p data-pid="469be5">Turning-loop technique: <b>guidance gives the wanted direction, navigation the present one, and control pushes in proportion to the gap and against the rate of turn; the gap term alone leaves a swing with period 2π√(I/K), the rate term brakes it, and the wanted direction is fed in as a planned path, so the push never asks the turning parts for more than they have.</b> Why D = 2√(KI) is the brake that just stops the swing without overshoot is rung 26’s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space5.5.1</span><span class="ph understand">understand</span>What do guidance, navigation and control each do in turning a craft, and why does a push against the rate of turn have to be added to the push against the error?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space56">
+  <h2 class="sthead"><span class="stno">21space56</span>Moves to Watch Out For</h2>
+  <p data-pid="6731d5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one lit cell fixes the sun’s direction}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one cosine gives a cone; take three faces at right angles (21space51)
+\text{match two stars by brightness alone}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; brightness is rough; match the angles between stars, and check with a third (21space52)
+\text{the gyro’s angle stays as good as at the start}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works for a while, but the bias error grows as the time (21space53)
+\text{set the angle to each star reading}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a share of 1 copies all the camera’s scatter into the answer (21space54)
+\text{correct the angle, leave the bias}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the next stretch drifts just as far; correct the bias guess too (21space54)
+\text{push against the error only}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the craft swings for ever; add a push against the rate of turn (21space55)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space5.6.1</span><span class="ph understand">understand</span>Which move above trusts each star reading completely, and what does that do to the answer the craft uses?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·space5.7.1</span><span class="tagq">do</span>Choose a gyro’s bias and how long its star camera may be blinded, and find the largest angle error the craft can reach before the stars return; then say how a better bias guess from earlier star readings shrinks it.</div>
+  <div class="chq"><span class="chid">21·space5.7.2</span><span class="tagq">make</span>Make up a set of six sun cell shares for a box in which the sun lights three faces, and recover the sun’s direction; then change one share as light thrown back by a planet would, and find how far the direction moves.</div>
+  <div class="chq"><span class="chid">21·space5.7.3</span><span class="tagq">converse</span>Two named stars not in line fix which way a craft faces. Decide whether two stars almost in line do the job just as well, and say which turn is read worst when they are.</div>
+  <div class="chq"><span class="chid">21·space5.7.4</span><span class="tagq">edge</span>Let the share given to each star reading run up toward one and down toward nothing, and say what the craft’s answer looks like at each end and where the gyro’s drift and the camera’s scatter show.</div>
+  <div class="chq"><span class="chid">21·space5.7.5</span><span class="tagq">open</span>Sun cells, star cameras and gyros each fail in their own way. Say how you would design a craft’s senses so that no single failure leaves it unable to find the sun, and what you would still not be able to rule out.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21space4.html">← 21·space4 · how does a spacecraft turn without pushing?</a><a href="r21space6.html">21·space6 · how does a capsule survive coming home? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="55025d">The whole subject is <b>attitude determination and control</b>, and the three parts are <b>guidance, navigation and control</b> (GNC). A sun cell is a <b>coarse sun sensor</b>, a slit over a detector strip a <b>fine sun sensor</b> or <b>digital sun sensor</b>, and the light thrown back by the earth is <b>albedo</b>. The star camera is a <b>star tracker</b>; naming its stars with no earlier guess is the <b>lost-in-space problem</b>, solved by <b>star identification</b> with triangle and pyramid methods, and finding the turn from matched directions is <b>Wahba’s problem</b>, often solved by the <b>QUEST</b> method. The region a tracker must keep the sun out of is its <b>exclusion angle</b>. The fibre gyro is a <b>fibre optic gyroscope</b> working by the <b>Sagnac effect</b>; others are the <b>ring laser gyroscope</b>, the <b>hemispherical resonator gyroscope</b> and the <b>MEMS gyroscope</b>, a set of three is an <b>inertial measurement unit</b>, and the bias wandering is <b>gyro drift</b>. Blending by shares is a <b>complementary filter</b>; with shares worked from the sensors’ scatter it is the <b>Kalman filter</b>, in spacecraft usually the <b>multiplicative extended Kalman filter</b>. The push in proportion to the error and against the rate is <b>proportional derivative control</b> (PD control), a planned turn is a <b>slew</b>, and the fallback is <b>safe mode</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9872cc">Georges Sagnac showed the effect of a turning loop on light in 1913. The fibre optic gyroscope was demonstrated by Victor Vali and Richard Shorthill in 1976. Rudolf Kálmán published his filter in 1960, and Stanley Schmidt’s group at NASA Ames adapted it for the navigation of the Apollo flights. Grace Wahba posed the problem of the best turn from matched directions in 1965, and Malcolm Shuster’s QUEST method followed around 1981. Star trackers that name their own stars with no earlier guess came into general use on satellites in the 1990s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·auto3 · How Does an Electric Car’s Battery Fill and Empty?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17auto2.html">← 17·auto2 what sets a steering wheel’s feel?</a><a href="r17auto4.html">next: 17·auto4 what does a catalytic converter do to the exhaust? →</a></p>
+  <div class="tags"><span class="tag vcls">car</span><span class="tag auto">17·auto3 · road vehicles</span></div>
+  <h1>How Does an Electric Car’s Battery Fill and Empty?</h1>
+  <p data-pid="9b34e7">How does an electric car’s battery fill and empty? The pack under the floor is thousands of small cells, wired so that their pushes add in a row and their stores add side by side, packed into modules and closed in a sealed case with its own switches, cooling and computer. This page builds a pack from its cells, counts the charge in and out as 16g’s area under the current, keeps every cell inside its limits and in step with the rest, and then reads the charge curve: a steady current, then a steady voltage whose current dies away as 17j’s decay, and what limits how fast a public charger can fill the pack.</p>
+  <p class="gesture" data-pid="85fee9">Cells in a row add their voltages and cells side by side add their amp hours, so a pack’s energy is every cell’s energy added up. The charge taken out is the area under the current, reset at rest from the resting voltage; and the last part of a charge, at steady voltage, comes in as a current that falls by equal factors in equal times.</p>
+</header>
+
+<section class="class step" data-step="17auto31">
+  <h2 class="sthead"><span class="stno">17auto31</span>Cells in Rows and Side by Side</h2>
+  <p data-pid="87dad6">Joy’s small electric hatchback carries a pack of flat lithium-ion cells, each a thin stack of coated foils in a hard can. One cell gives about 3.65 V at half full, 4.2 V full and 3.0 V empty, and holds 60 amp hours. Cells in a row add their pushes, as 8chem31 added cells; cells side by side share the current, so their amp hours add.</p>
+  <p data-pid="f961a7">Her pack joins cells two side by side into a group, and puts 96 groups in a row. From here on, a <i>group</i> is a set of cells joined side by side, which the rest of the pack treats as one large cell.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s pack, 96 groups of two">
+96 \times 3.65 \approx 350 \text{ V} @@ groups in a row
+2 \times 60 = 120 \text{ Ah} @@ cells side by side
+350 \times 120 = 42\,000 \text{ Wh} @@ volts times amp hours (17elec32)
+\htmlClass{new}{192 \times 3.65 \times 60 \approx 42 \text{ kWh}} @@ every cell’s energy, added
+  </pre>
+  <p data-pid="1cfb14">The row sets the voltage, and so the current for a given power, since power is current times voltage (7phys6): a higher voltage moves the same power with less current and thinner cables (9elec1). The side-by-side count sets the store. Many cars now use about 96 groups for near 400 V, some twice that for near 800 V.</p>
+  <p data-pid="0f34df">Row-and-side technique: <b>a pack of cells joined side by side into groups, and groups joined in a row, gives the cell’s voltage times the number of groups in the row, and the cell’s amp hours times the number side by side; its energy is the number of cells times one cell’s energy, however they are joined, and the joining only chooses the voltage.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·auto3.1.1</span><span class="ph understand">understand</span>Why does the way cells are joined set a pack’s voltage and store, but not the energy it holds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17auto32">
+  <h2 class="sthead"><span class="stno">17auto32</span>Modules, the Pack Case and Its Switches</h2>
+  <p data-pid="b0a02e">Joy’s 96 groups are not loose. A dozen groups are bolted into a <i>module</i>, from here on a box of groups with its own sensing wires and a frame that holds the cells squeezed flat, about 44 V, low enough to be handled with care in the factory. Eight modules sit in a flat steel and aluminium case that forms part of the car’s floor.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>cell shape</th><th>what it is</th><th>good at</th><th>paid for with</th></tr>
+    <tr><th>small cylinder</th><td>foils rolled in a steel can</td><td>cheap, strong, made by the billion</td><td>many joints and much sensing</td></tr>
+    <tr><th>pouch</th><td>flat foils in a soft foil bag</td><td>light, packs tightly</td><td>needs a frame to hold it</td></tr>
+    <tr><th>hard flat can</th><td>flat foils in a rigid can</td><td>few large cells, simple to join</td><td>heavier can, heat from a thick cell</td></tr>
+  </table></div>
+  <p data-pid="0871da">Under the cells runs a cold plate, a metal plate with channels for a coolant pumped through a radiator or a heat pump, because the cells work best near room temperature. At the pack’s two ends are heavy relays, 9auto23’s key-worked switch made large, that join the pack to the car only when it is switched on, and a fuse in the row that opens on a short.</p>
+  <p data-pid="a6df4c">The motor’s drive box has large capacitors across its input. Closed straight onto the pack, they would draw a surge, as 14elec8’s motor at rest did. So a small relay first closes through a resistor, the capacitors fill as 17phys13’s capacitor does, and only then does the main relay close.</p>
+  <p data-pid="c88ad6">Pack technique: <b>groups are built into modules of a handlable voltage with their sensing wires and frames, the modules into a sealed case with a cooling plate, and the case joined to the car only through relays that close after a resistor has filled the drive’s capacitors, with a fuse in the row.</b> Some newer packs leave out the modules and fix cells straight into the case, to fit more cells in the same floor.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·auto3.2.1</span><span class="ph understand">understand</span>Why does a pack close a small relay through a resistor before it closes its main relays?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17auto33">
+  <h2 class="sthead"><span class="stno">17auto33</span>Counting the Charge In and Out</h2>
+  <p data-pid="ce8310">Mike’s car shows 80 percent when he sets off. From here on, a pack’s <i>charge level</i> is the charge left in it over the charge it holds when full. A sensor on the main cable reads the current many times a second, positive when the pack gives and negative when braking feeds it back (14elec5).</p>
+  <p data-pid="b41072">The charge taken out is the area under the current against time, net of the parts below the axis, as 16g’s net area. Mike drives with 60 A out for half an hour, then brakes down a long hill with 40 A back for six minutes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s 120 Ah pack">
+60 \times 0.5 - 40 \times 0.1 = 26 \text{ Ah} @@ net area under the current
+26 \div 120 \approx 0.22 @@ share of the store
+\htmlClass{new}{0.80 - 0.22 = 0.58} @@ 58 percent left
+  </pre>
+  <p data-pid="cce909">A small steady error in the sensor adds up too: 0.2 A wrong for 100 hours is 20 Ah, a sixth of the store. So the computer also uses the <i>resting voltage</i>, from here on a cell’s voltage after it has stood without current for some time, which a table from the cell’s maker turns into a charge level. Each time the car stands, the count is reset from the table.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>resting voltage, V</th><th>3.3</th><th>3.5</th><th>3.6</th><th>3.7</th><th>3.9</th><th>4.1</th><th>4.2</th></tr>
+    <tr><th>charge level</th><td>0.0</td><td>0.10</td><td>0.30</td><td>0.50</td><td>0.70</td><td>0.90</td><td>1.0</td></tr>
+  </table></div>
+  <p data-pid="9e5652">Charge-count technique: <b>the charge level falls by the net area under the pack’s current over its store, counted as it drives, and is reset from the resting voltage through the cell’s table whenever the pack has stood long enough to settle; the reset is poor where the table is flat, as it is for iron phosphate cells across their middle.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·auto3.3.1</span><span class="ph understand">understand</span>Why must a count of the charge taken out be reset from time to time, and when can the resting voltage do it well?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17auto34">
+  <h2 class="sthead"><span class="stno">17auto34</span>Keeping Every Cell in Step</h2>
+  <p data-pid="23648a">No two groups are quite alike: one holds a little less, one leaks a little faster. Sarah’s pack has a computer, from here on the pack’s <i>keeper</i>, that reads every group’s voltage, a dozen temperatures and the pack current, and tells the car how much current it may draw or feed back at each moment.</p>
+  <p data-pid="abae5e">When Sarah charges, the charge must stop as soon as any one group reaches 4.2 V, and when she drives, the pack is empty as soon as any one group falls to its floor. Say her groups all hold 120 Ah, but one leaks less than the rest and now carries 3 Ah more than they do.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one group 3 Ah high">
+\text{it is full: the rest are } 3 \text{ Ah short} @@ charging stops for all
+\text{the rest are empty: it keeps } 3 \text{ Ah} @@ driving stops for all
+\htmlClass{new}{\text{usable} = 120 - 3 = 117 \text{ Ah}} @@ 
+  </pre>
+  <p data-pid="a346bf">So the keeper drains the groups that run high through a small resistor each while the pack charges, until all reach full together. From here on, that is <i>evening out</i>. Bleeding wastes a little heat; some keepers move charge from high groups to low ones instead. Evening out cannot help a group that simply holds less: the weakest group’s store is the most any row of groups can give.</p>
+  <p data-pid="1558cb">Keeper technique: <b>a pack is full when its fullest group is full and empty when its emptiest group is empty, so the keeper watches every group, evens out their charge by bleeding the high ones, keeps the current inside limits that tighten when the cells are cold or hot, and leaves a margin unused at the top and bottom so that no cell is driven to its ends.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·auto3.4.1</span><span class="ph understand">understand</span>Why does one group that has drifted out of step shrink the whole pack’s usable store, and what does evening out do about it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17auto35">
+  <h2 class="sthead"><span class="stno">17auto35</span>A Steady Current, Then a Steady Voltage</h2>
+  <p data-pid="c60a35">Claire plugs in at a charger that can give her 120 Ah pack 60 A. The charger holds the current steady while the groups’ voltage climbs; once the groups reach 4.2 V, it holds the voltage there instead, and the current falls away by itself. From here on, these are the <i>steady-current</i> and <i>steady-voltage</i> stages.</p>
+  <p data-pid="490b0f">In the steady-voltage stage the current falls by nearly equal factors in equal times, like 17j’s decay and 17phys13’s capacitor. Say Claire’s falls as 60 e to the minus t over 0.4 hours. The charge still to come is the area under that curve out to forever (16i, with 17f’s slope of exp), and the charger stops when the current falls to 3 A.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s steady-voltage stage">
+\int_0^{\infty} 60\,e^{-t/0.4}\,dt = 60 \times 0.4 @@ 
+= 24 \text{ Ah, the last fifth} @@ steady current gave the first 96 Ah
+60\,e^{-t/0.4} = 3 \Rightarrow t = 0.4 \ln 20 @@ logs (17c)
+\htmlClass{new}{t \approx 1.2 \text{ h, against } 1.6 \text{ h for } 96 \text{ Ah}} @@ 
+  </pre>
+  <p data-pid="97c154">The last fifth takes nearly as long as the first four fifths. That is why a car is rated by how long it takes from 10 to 80 percent, and why charging only to 80 percent on a long trip and moving on is often quicker than waiting for full.</p>
+  <p data-pid="c0b321">Two-stage technique: <b>a lithium-ion pack is charged at a steady current until its groups reach their top voltage, then held at that voltage while the current dies away by nearly equal factors in equal times; the charge still to come is the starting current times the time constant, and the time to the cut-off is the time constant times the log of the starting over the cut-off current.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·auto3.5.1</span><span class="ph understand">understand</span>Why does the last part of a charge take so much longer than the first part, and how do logs give the time it takes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17auto36">
+  <h2 class="sthead"><span class="stno">17auto36</span>What Limits a Fast Charger</h2>
+  <p data-pid="5a0bf9">At home Randy’s car charges from the mains through a converter on board, like 15elec’s, of a few kilowatts. At a fast charger on the motorway, the converter is in the roadside cabinet, which feeds direct current straight into his pack through the pack’s relays. Its power is the pack’s voltage times the current, and the cable and plug limit the current.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a plug rated for 500 A">
+400 \text{ V} \times 500 \text{ A} = 200 \text{ kW} @@ a 400 V pack
+800 \text{ V} \times 500 \text{ A} = 400 \text{ kW} @@ an 800 V pack
+\htmlClass{new}{\text{same power, half the current}} @@ a quarter of the heat
+  </pre>
+  <p data-pid="976b97">The heat made in cables and cells is the current squared times their resistance (9elec2), so halving the current for the same power quarters that heat. That is the main reason some makers chose packs near 800 V.</p>
+  <p data-pid="0892b1">Cells limit the current too. Charged too hard, or too cold, the lithium cannot slip into the carbon of the negative foil fast enough and plates out on its face as metal, which is lost for good. So the keeper allows the highest current only when the pack is warm and fairly empty, and lowers it step by step as it fills. When Randy sets the charger as his destination, the car warms the pack on the way.</p>
+  <p data-pid="fd7b01">Fast-charge technique: <b>a fast charger’s power is the pack voltage times a current capped by the cable and plug, so a higher pack voltage gives more power with less heat; the pack takes that current only when warm and part empty, and the keeper lowers it as the pack fills, to keep lithium from plating on the negative foil.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·auto3.6.1</span><span class="ph understand">understand</span>Why can a pack of higher voltage charge faster through the same plug, and why does the charging power fall as the pack fills?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17auto37">
+  <h2 class="sthead"><span class="stno">17auto37</span>Moves to Watch Out For</h2>
+  <p data-pid="f914f8">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{side by side raises the voltage}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; groups in a row add voltage; cells side by side add amp hours (17auto31)
+\text{close the main relay at once}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the drive’s capacitors would draw a surge; fill them through a resistor first (17auto32)
+\text{level from the voltage while driving}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; under current the voltage sags; count the area under the current and reset only at rest (17auto33)
+\text{keep charging the other groups}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; charging stops when the fullest group is full, or it is overcharged; even them out instead (17auto34)
+\text{the last fifth fills as fast}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; at steady voltage the current dies away, so the last fifth is slow (17auto35)
+\text{double the current, double the heat}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; heat goes as the current squared, so it is four times (17auto36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·auto3.7.1</span><span class="ph understand">understand</span>Which move above reads a pack’s charge level off its voltage while current is flowing, and what should be done instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·auto3.8.1</span><span class="tagq">do</span>Choose a cell and a pack voltage and store, and set out how many cells go in a row and side by side, with the pack’s energy.</div>
+  <div class="chq"><span class="chid">17·auto3.8.2</span><span class="tagq">make</span>Make a short record of a drive, current against time, with some braking that feeds back, and work out the charge level at the end from a level at the start.</div>
+  <div class="chq"><span class="chid">17·auto3.8.3</span><span class="tagq">converse</span>Every pack whose groups are evened out reaches full on all of them together. Decide whether a pack whose groups all reach full together must have groups of equal store, and give a reason.</div>
+  <div class="chq"><span class="chid">17·auto3.8.4</span><span class="tagq">edge</span>Say what happens to the time of the steady-voltage stage as the cut-off current is set ever closer to nothing, and what that means for charging to truly full.</div>
+  <div class="chq"><span class="chid">17·auto3.8.5</span><span class="tagq">open</span>Say how you would decide, for a car of a given use, between a pack near the lower voltage and one near the higher, and what you would weigh besides charging speed.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17auto2.html">← 17·auto2 · what sets a steering wheel’s feel?</a><a href="r17auto4.html">17·auto4 · what does a catalytic converter do to the exhaust? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="dbf480">Cells in a row are in <b>series</b> and side by side in <b>parallel</b>; a pack of 96 groups of two is written <b>96s2p</b>. The three shapes are <b>cylindrical</b>, <b>pouch</b> and <b>prismatic</b> cells; a box of groups is a <b>battery module</b>, the whole a <b>battery pack</b> or traction battery, and building cells straight into the case is <b>cell-to-pack</b>. The heavy relays are <b>contactors</b>, and filling the capacitors through a resistor is <b>pre-charge</b>. The charge level is the <b>state of charge</b>, counting the area under the current is <b>coulomb counting</b>, and the resting voltage is the <b>open-circuit voltage</b>. The keeper is the <b>battery management system</b>, evening out is <b>cell balancing</b> (bleeding is <b>passive balancing</b>, moving charge is <b>active balancing</b>), and the unused margins are the <b>buffer</b>. The two stages are <b>constant current, constant voltage</b> charging, the current as a share of the store per hour is the <b>C-rate</b>, the roadside charger gives <b>DC fast charging</b>, the converter on board is the <b>on-board charger</b>, lithium plating out is <b>lithium plating</b>, and warming the pack on the way is <b>preconditioning</b>. Iron phosphate cells are <b>LFP</b>; those with nickel, manganese and cobalt are <b>NMC</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3fe9cd">M. Stanley Whittingham made a working lithium cell in the 1970s. John B. Goodenough found the lithium cobalt oxide positive plate in 1980, and Akira Yoshino built the first cell with a carbon negative plate in 1985; Sony sold the first lithium-ion cells in 1991. The three shared the Nobel Prize in Chemistry in 2019. Iron phosphate cells were reported by Akshaya Padhi, Goodenough and others in 1997.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

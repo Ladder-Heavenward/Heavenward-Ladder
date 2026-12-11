@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·space4 · How Does a Spacecraft Turn Without Pushing?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21space3.html">← 21·space3 how do two spacecraft meet?</a><a href="r21space5.html">next: 21·space5 how does a spacecraft know which way it faces? →</a></p>
+  <div class="tags"><span class="tag vcls">uncrewed spacecraft</span><span class="tag space">21·space4 · spacecraft</span></div>
+  <h1>How Does a Spacecraft Turn Without Pushing?</h1>
+  <p data-pid="10b95d">How does a spacecraft turn without pushing? A telescope in orbit must swing from one star to the next and then hold still to a hair’s breadth for hours, and thrusters would spend propellant on every turn and shake it while they burn. This page sets up the spin store, the spin sum of 17phys14 times the turn rate, and shows that pushes inside a craft cannot change it, so a wheel spun one way turns the craft the other. It finds why the wheels fill up, how a spinning wheel tipped on a gimbal gives far more twist by 17aero31’s swing, why a spinning craft must spin about its widest axis, how a long boom is held pointing at the earth by the slope of gravity (13k4), and how coils of wire push against the earth’s field to empty the wheels and stop a tumble.</p>
+  <p class="gesture" data-pid="541dcc">Inside a closed craft, every twist has an equal twist back, so the spin store of craft and wheels together is kept; spin a wheel and the craft turns the other way, and turn a spinning wheel’s axis and the craft feels the store times the rate of turning. Outside twists are small but they add up, so a craft also needs a way to trade spin with the world: the difference of gravity across its length, or the earth’s magnetic field acting on a coil.</p>
+</header>
+
+<section class="class step" data-step="21space41">
+  <h2 class="sthead"><span class="stno">21space41</span>Kept Spin, and a Wheel Spun the Other Way</h2>
+  <p data-pid="4fd545">From here on, a body’s <i>spin store</i> about an axis is its spin sum (17phys141) times its turn rate. For a body turning about a fixed axis, a bit of mass m at radius r moves round at rω, and a push along its circle changes its momentum (14phys1); the push times r is the bit’s twist, and the twists add to the spin sum times the rate of change of ω. So a twist changes a spin store at its own size each second, as a push changes momentum.</p>
+  <p data-pid="56c121">Pushes between two bits of one body come in equal and opposite pairs along the line between them (14phys2), so their twists cancel. Inside a craft, no motor, spring or person can change the spin store of the whole: only twists from outside can. Kept-spin technique: <b>with no outside twist, the spin store of a craft and everything in it stays the same; a motor that twists a wheel one way twists the craft the other way by the same amount, so the craft’s spin store changes by minus the wheel’s.</b></p>
+  <p data-pid="3dc347">Jean runs an observing satellite whose spin sum about its turning axis is 2000 kg m². She turns it 30° in 120 s: the wheel’s motor speeds the craft’s turn up for the first half and slows it for the second, each half covering half the angle, as 9phys4’s falling distance ½kt².</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s turn of 30° in 120 s">
+\theta = \alpha\,(60)^2:\ \alpha = \tfrac{0.524}{3600} \approx 1.45 \times 10^{-4} @@ rad/s², two halves
+2000 \times 1.45 \times 10^{-4} \approx 0.29 \text{ N m} @@ the motor’s twist
+\omega_{\max} = 1.45 \times 10^{-4} \times 60 \approx 0.0087 @@ rad/s, about 0.5° a second
+2000 \times 0.0087 \approx 17.5 \text{ N m s} @@ store the wheel must take
+\htmlClass{new}{17.5 \div 0.04 \approx 436 \text{ rad/s} \approx 4200 \text{ rpm}} @@ a wheel of spin sum 0.04
+  </pre>
+  <p data-pid="f48a92">From here on, a <i>reaction wheel</i> is a flywheel on a motor, fixed in the craft. Real wheels have a heavy rim on light spokes, run on oiled ball bearings in a sealed case, and are rated by the most twist their motor gives, a few tenths of a newton metre, and the most store they hold, from a fraction to a few tens of newton metre seconds. Once the turn is over, the wheel is back at its starting speed and the craft is still again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space4.1.1</span><span class="ph understand">understand</span>Why can no motor inside a closed craft change its total spin, and how does a reaction wheel use that to turn the craft and stop it again?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space42">
+  <h2 class="sthead"><span class="stno">21space42</span>Four Wheels, and Why They Fill</h2>
+  <p data-pid="78453e">Jean’s satellite must turn about any axis, so it needs wheels on three axes. One wheel per axis leaves an axis lost if any wheel fails. Hers has four, their axes leaning at the same angle from one line and spaced a quarter turn round it, like the edges of a pyramid: any three of them still reach every direction, and with all four the work is shared.</p>
+  <p data-pid="56e65b">Small twists also arrive from outside: sunlight presses harder on one side of an uneven craft, gravity pulls unevenly along its length, and thin air drags on its panels. Those that swing back and forth over a lap cancel out; a steady part does not, and the wheels absorb it by spinning ever faster.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a steady outside twist of 2 × 10⁻⁵ N m">
+2 \times 10^{-5} \times 86\,400 \approx 1.7 \text{ N m s} @@ each day
+20 \div 1.7 \approx 12 \text{ days} @@ to fill a 20 N m s wheel
+\htmlClass{new}{1.7 \div (1 \times 1) \approx 1.7 \text{ s a day}} @@ a 1 N thruster on a 1 m arm
+  </pre>
+  <p data-pid="65fc92">From here on, a wheel is <i>full</i> when it reaches its top safe speed, and <i>emptying</i> it is applying an outside twist while the wheel slows, so the craft stays still while the store is handed to the world. Thrusters can empty it, at a small cost in propellant; coils can do it with none (21space47). Wheel technique: <b>fit wheels so that any three reach every direction, absorb outside twists by letting the wheels speed up, and empty them with an outside twist before they reach their top speed; the steady part of the outside twists, times the time, sets how often.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space4.2.1</span><span class="ph understand">understand</span>Why does a craft turned by reaction wheels still need some outside twist from time to time, and why are four wheels fitted rather than three?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space43">
+  <h2 class="sthead"><span class="stno">21space43</span>A Spinning Wheel Tipped: Control Moment Gyros</h2>
+  <p data-pid="788132">A reaction wheel’s twist is limited by its motor. For larger craft, or for satellites that must swing quickly from one view of the ground to the next, a different device is used. 17aero31 showed that a twist on the axle of a spinning wheel does not tip it but swings it at right angles, at the twist over its store. Turn that round: swing the axle of a wheel holding a store H at a rate Ω, and the frame holding it must give a twist HΩ, so the craft feels HΩ the other way.</p>
+  <p data-pid="fd386a">From here on, a <i>tipping gyro</i> is a wheel kept at a steady high speed inside a frame, the gimbal, that a second motor turns about an axis square to the wheel’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two tipping gyros">
+\tau = H\,\Omega @@ swing of a spinning wheel (17aero31)
+4760 \times 0.05 \approx 238 \text{ N m} @@ a station-sized gyro
+15 \times 1 = 15 \text{ N m} @@ a small one in a satellite
+\htmlClass{new}{\text{against } \approx 0.2 \text{ N m}} @@ a reaction wheel’s motor
+  </pre>
+  <p data-pid="52db3a">The gimbal motor works only against friction and the gimbal’s own spin sum, because the big twist appears on the third axis and is carried by the bearings. So a modest motor releases a twist tens or hundreds of times larger. The price is weight, cost and care in steering: if the stores of all the gyros line up in one plane, no swing of the gimbals gives a twist across it, and the steering computer must plan the gimbal angles to keep away from such settings.</p>
+  <p data-pid="69ad48">Tipping gyros fill up too: when all their stores point the same way, they hold all they can. A large station empties them by holding a slight slant at which gravity’s pull along its length gives back a twist each lap (21space45), with thrusters when that is not enough. Tipping-gyro technique: <b>a wheel of store H swung on its gimbal at rate Ω twists the craft by HΩ, many times what a motor on a wheel could give; steer the gimbals so the stores never line up in one plane, and empty the whole set like wheels when their stores all point one way.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space4.3.1</span><span class="ph understand">understand</span>Why does swinging the axle of a spinning wheel give far more twist than speeding the wheel up, and what must the steering avoid?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space44">
+  <h2 class="sthead"><span class="stno">21space44</span>Spin the Whole Craft: The Widest Axis Wins</h2>
+  <p data-pid="63ab46">The simplest way to hold an axis still is to spin the whole craft about it: a spinning body holds its axle fixed in space (17aero31), and a small outside twist τ acting for a time t swings the axis only by τt over the store. Randy’s spinning satellite holds a store of 62.8 N m s; a steady twist of 10⁻⁵ N m for a day swings its axis by under a degree.</p>
+  <p data-pid="2b62ab">Which axis it spins about matters. The energy of a spinning body is ½Iω², and its store is L = Iω, so its energy is L²/(2I). Whip aerials that flex, fuel that sloshes and joints that rub turn some of that energy into heat, while L, with no outside twist, is kept. With L fixed, the energy can fall only if I grows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s satellite, spin sums 10 and 40 kg m²">
+L = 10 \times 6.28 = 62.8 \text{ N m s} @@ spun at one turn a second about the long axis
+E = \tfrac{62.8^2}{2 \times 10} \approx 197 \text{ J} @@ 
+E = \tfrac{62.8^2}{2 \times 40} \approx 49 \text{ J} @@ same store, widest axis
+\htmlClass{new}{\omega = 62.8 \div 40 \approx 1.57 \text{ rad/s}} @@ end over end
+  </pre>
+  <p data-pid="941eb2">So a long, thin satellite spun about its long axis slowly turns its spin into a tumble end over end, about the axis with the largest spin sum, and its aerials no longer point where they should. Spinning satellites are therefore built as short, wide drums, and carry a damper, a curved tube of fluid or a ball in a tube, that turns any wobble into heat and so settles them more firmly about their widest axis. Widest-axis technique: <b>a spinning craft holds its axis against small twists by the store over the twist, but if any part of it can turn energy into heat it ends spinning about its axis of largest spin sum, since its energy L²/(2I) falls only as I grows; so spin a craft about its widest axis, and add a damper.</b></p>
+  <p data-pid="ff008f">A craft that must also point an aerial or a camera can be built in two parts: a drum that spins, carrying the solar cells round the outside, and a platform on a bearing that a motor holds still toward the earth. With a damper on the still platform, even a tall drum can spin stably about its long axis, which let launchers carry tall, narrow craft of this kind.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space4.4.1</span><span class="ph understand">understand</span>Why does a spinning craft that can turn energy into heat end up spinning about the axis with the largest spin sum, and how are spinning craft built to make use of that?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space45">
+  <h2 class="sthead"><span class="stno">21space45</span>A Long Boom Points Down: Gravity’s Slope</h2>
+  <p data-pid="a73d96">Claire’s research satellite carries a boom 10 m long with a 5 kg mass at its tip, and is meant to keep the boom pointing straight down at the earth with no wheels at all. Look at the satellite from a frame turning with it once a lap, at rate n, where n² = GM/r³ for a circle (21nav21). A bit of mass a height z above the middle feels gravity a little weaker and the frame’s outward pull a little stronger.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a bit at height z above the middle">
+\tfrac{GM}{(r + z)^2} \approx n^2 r - 2n^2 z @@ nearby line (13k4)
+n^2 (r + z) \text{ outward} @@ the turning frame
+\text{net outward} = 3 n^2 z @@ above: out; below: in
+\text{twist} \approx \tfrac32 n^2 \Delta I \sin 2\theta @@ boom at θ from upright (21d4)
+\htmlClass{new}{1.5 (1.04 \times 10^{-3})^2 (500) \sin 20^\circ \approx 2.8 \times 10^{-4}} @@ N m, at 800 km, θ = 10°
+  </pre>
+  <p data-pid="a4a706">The ends of the boom are stretched apart along the vertical, so a tilted boom is twisted back toward upright, by a twist that grows with ΔI, the difference between the spin sums across and along the boom. For a small tilt the twist is in proportion to the tilt, so the boom swings about upright like 21marine31’s rolling ship, with period 2π over n√3 when ΔI is close to the whole spin sum: here about 58 minutes, for a lap of 101.</p>
+  <p data-pid="ed4bcb">From here on, a <i>gravity boom</i> is a long arm with a tip mass that the slope of gravity holds along the vertical. It needs no power, but it brings its own needs. Its swing never dies by itself, so it carries a damper: rods of a magnetic metal that heat as the earth’s field sweeps through them, or a damper at the boom’s tip. Upright and upside down are both rests, so the boom is put out only once the craft faces the right way. And a plain boom does not hold the turn about the vertical; a third arm, or a small wheel spinning across the orbit, holds that.</p>
+  <p data-pid="4d4b2f">Gravity-boom technique: <b>in orbit, each bit of a craft a height z above its middle is pushed outward by 3n²z, so a long boom is twisted toward the vertical by (3/2)n²ΔI sin 2θ; the twist is small and steady, needs a damper to stop the swing, holds two of the three axes, and has two rests, upright and inverted.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space4.5.1</span><span class="ph understand">understand</span>Why does gravity hold a long boom on an orbiting craft pointing at the earth, and what does such a boom leave uncontrolled?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space46">
+  <h2 class="sthead"><span class="stno">21space46</span>Coils That Push on the Earth’s Field</h2>
+  <p data-pid="b307d9">Terry’s small satellite carries three flat coils of wire, at right angles, round the inside of its frame. A coil carrying a current in a field is turned like a compass needle (21nav16): its twist is its turns N times the current I times its area A times the field B times the sine of the angle between the coil’s axis and the field. Why the pushes on the wire’s sides add up to that is a later rung’s magnetism.</p>
+  <p data-pid="8b0211">From here on, a coil’s <i>strength</i> is N times I times A, in amp square metres. Near the earth, in low orbit, the field B is about 20 to 50 microtesla; Terry reads it with a field sensor of the crossed-coil kind (21nav165).</p>
+  <pre class="lines" data-k="ember" data-label="this page: two coils in a field of 30 μT">
+200 \times 0.1 \times 0.01 = 0.2 \text{ A m}^2 @@ a flat coil, no core
+0.2 \times 3 \times 10^{-5} = 6 \times 10^{-6} \text{ N m} @@ its most twist
+10 \times 3 \times 10^{-5} = 3 \times 10^{-4} \text{ N m} @@ a rod with an iron core
+\htmlClass{new}{\text{twist} = 0 \text{ about the field line}} @@ sin 0 = 0
+  </pre>
+  <p data-pid="fb7ecb">The twist is tiny, but it costs only a little electric power and no propellant, and it can run for years. It has one blind spot: it can never twist the craft about the field line, so at any moment one axis is out of reach. As the craft goes round its orbit the field’s direction swings, about twice a lap in an orbit over the poles, so over a lap every axis gets its turn. The coils also disturb the field sensor, so the computer takes turns: it switches the coils off, reads the field, then drives them. A coil wound on a rod of iron alloy, a torque rod, gives far more strength for its weight than an air coil.</p>
+  <p data-pid="044cb3">Coil technique: <b>a coil of strength NIA in the earth’s field B twists the craft by NIAB times the sine of the angle between them, always square to the field; three coils at right angles give any strength, but never a twist about the field line, so the swing of the field round the orbit must supply the missing axis over time.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space4.6.1</span><span class="ph understand">understand</span>How does a coil of wire twist a craft by pushing on the earth’s field, and why can it never twist the craft about the field line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space47">
+  <h2 class="sthead"><span class="stno">21space47</span>Emptying the Wheels and Stopping a Tumble</h2>
+  <p data-pid="0c1ea4">Jean’s satellite of 21space42 takes in about 1.7 N m s a day. Its torque rods can give up to 3 × 10⁻⁴ N m, about half that on average once the blind spot is allowed for. The computer sets each rod’s strength so the twist on the craft opposes the wheels’ store, and at the same time slows the wheels by the same amount, so the craft stays still while the store leaves it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: emptying and stopping">
+1.7 \div (1.5 \times 10^{-4}) \approx 11\,000 \text{ s} @@ about three hours a day
+0.02 \times 0.175 = 0.0035 \text{ N m s} @@ a small craft tumbling 10° a second
+0.0035 \div (3 \times 10^{-6}) \approx 1200 \text{ s} @@ at best
+\htmlClass{new}{\text{a few laps in practice}} @@ the twist is not always lined up
+  </pre>
+  <p data-pid="58d84b">A small satellite thrown out of its carrier tumbles, and before anything else it must stop. Seen from the tumbling craft, the earth’s field swings round at the tumble rate. From here on, <i>field-change braking</i> is driving the coils with a strength opposite to the rate at which the measured field changes. The resulting twist always opposes the tumble, as 13rail7’s magnets dragged over a rail are braked by the currents they stir. It needs only the field sensor, no knowledge of where the craft is, and works with nothing else running.</p>
+  <p data-pid="c79d56">Empty-and-stop technique: <b>to empty wheels, drive the coils so their twist opposes the wheels’ store while the wheels slow by the same amount; to stop a tumble, drive the coils against the rate of change of the measured field, which always brakes the spin; both trade spin with the earth through its field, with no propellant.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space4.7.1</span><span class="ph understand">understand</span>How do coils empty a craft’s wheels without turning the craft, and why does driving them against the change of the measured field stop a tumble?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space48">
+  <h2 class="sthead"><span class="stno">21space48</span>Moves to Watch Out For</h2>
+  <p data-pid="c7fb05">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the wheels can hold every outside twist for ever}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a steady outside twist fills them; they must be emptied by an outside twist (21space42)
+\text{a stronger wheel motor instead of a tipping gyro}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a motor’s twist is tenths of a newton metre; swinging a store gives HΩ, far more (21space43)
+\text{spin a long, thin craft about its long axis}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; energy lost to heat sends it to its widest axis; spin a wide drum, or hold a still platform with a damper (21space44)
+\text{a boom holds all three axes}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; gravity’s slope holds only two; the turn about the vertical needs a wheel or a third arm (21space45)
+\text{coils can twist about any axis at once}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the twist is always square to the field; the field’s swing round the orbit supplies the missing axis (21space46)
+\text{read the field while the coils are on}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the coils’ own field spoils the reading; read with them off, then drive (21space46)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space4.8.1</span><span class="ph understand">understand</span>Which move above expects a craft’s wheels to absorb outside twists without limit, and what must be done instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·space4.9.1</span><span class="tagq">do</span>Choose a craft’s spin sum, a turn and a time for it. Find the wheel twist and store needed, then the gimbal rate a tipping gyro of a chosen store would need for the same twist.</div>
+  <div class="chq"><span class="chid">21·space4.9.2</span><span class="tagq">make</span>Make a schedule for a small satellite with three wheels and three coils: when it empties its wheels, and how long each day, for a steady outside twist of your choice.</div>
+  <div class="chq"><span class="chid">21·space4.9.3</span><span class="tagq">converse</span>A spinning craft that turns energy into heat ends spinning about its widest axis. Decide whether a craft spinning about its widest axis must stay there if it is disturbed, and say why.</div>
+  <div class="chq"><span class="chid">21·space4.9.4</span><span class="tagq">edge</span>Let the boom of a gravity-held craft shrink toward nothing, and let the craft grow nearly round. Say what happens to the twist, to the swing’s period and to the need for a damper.</div>
+  <div class="chq"><span class="chid">21·space4.9.5</span><span class="tagq">open</span>A telescope that has lost two of its wheels might still point by balancing sunlight’s push on its body against its remaining wheels and thrusters. Say what you would have to measure and plan to make such pointing work for months.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21space3.html">← 21·space3 · how do two spacecraft meet?</a><a href="r21space5.html">21·space5 · how does a spacecraft know which way it faces? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d11332">The spin store is <b>angular momentum</b>, the spin sum the <b>moment of inertia</b>, and a twist a <b>torque</b>; keeping the store is <b>conservation of angular momentum</b>, and the whole subject is <b>attitude control</b>. A reaction wheel is also a <b>momentum wheel</b> when it runs at a steady bias speed; the four-wheel layout is a <b>pyramid</b> or <b>tetrahedral</b> array, and emptying is <b>momentum dumping</b> or <b>desaturation</b>; the outside twists are <b>disturbance torques</b> from <b>solar radiation pressure</b>, the <b>gravity gradient</b> and drag. A tipping gyro is a <b>control moment gyroscope</b>, and the bad settings are its <b>singularities</b>; the station’s slant is a <b>torque equilibrium attitude</b>. Spinning a craft is <b>spin stabilisation</b>, the wobble is <b>nutation</b>, the damper a <b>nutation damper</b>, the widest-axis rule the <b>major axis rule</b>, cousin of the <b>tennis racket</b> effect, and the drum with a still platform a <b>dual-spin</b> or <b>gyrostat</b> craft. The gravity boom is <b>gravity-gradient stabilisation</b>, its swing a <b>libration</b>, and the rods <b>hysteresis rods</b>. The coils are <b>magnetorquers</b>, the coil’s strength its <b>magnetic dipole moment</b>, the rod a <b>torque rod</b>, the field sensor a <b>magnetometer</b>, and field-change braking the <b>B-dot</b> law of <b>detumbling</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c6882c">Leonhard Euler set out the equations of a spinning rigid body in the 1750s and 1760s. In 1958 the first American satellite, Explorer 1, a long thin cylinder spun about its long axis, went into a tumble end over end within its first lap, and Ronald Bracewell and Owen Garriott explained it by the energy lost in its flexing aerials. The dual-spin rule came from work by Vernon Landon and Brian Stewart and by Anthony Iorillo in the mid 1960s. Skylab flew three large control moment gyros in 1973, and the International Space Station carries four. The Long Duration Exposure Facility was held by gravity from 1984 to 1990. Magnetic detumbling by field change was set out by A. C. Stickler and K. T. Alfriend in the 1970s. The Hubble Space Telescope points with reaction wheels and empties them with magnetic torquer bars; the Kepler telescope lost its second wheel in 2013 and went on observing by balancing sunlight’s push.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

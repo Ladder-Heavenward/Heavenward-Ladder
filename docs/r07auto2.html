@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7·auto2 · How Does a Spark Get to the Right Cylinder?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r07auto.html">← 7·auto why does the outside wheel need to turn faster?</a><a href="r07auto3.html">next: 7·auto3 how many riders can a bus carry, and how fast do they board? →</a></p>
+  <div class="tags"><span class="tag vcls">car</span><span class="tag auto">7·auto2 · road vehicles</span></div>
+  <h1>How Does a Spark Get to the Right Cylinder?</h1>
+  <p data-pid="c4955d">How does a spark get to the right cylinder? A car battery gives 12 volts, and a spark will not jump the gap of a plug in squeezed mixture for less than many thousands. The spark must also reach each cylinder in its turn, once in every two turns of the crank, and a little before the piston reaches the top, by an amount that changes with speed and load. This page builds the coil that turns 12 volts into a spark with 7phys’s proportion law and 7phys2’s capacitor, routes it with a distributor that follows 5auto’s firing order, finds how long the coil needs to fill, times the spark against the burning of the mixture, and meets the magneto, which makes its own spark with no battery at all.</p>
+  <p class="gesture" data-pid="050b25">Run a current through a coil of few turns round iron, then break it suddenly: a coil of many turns on the same iron gives a push large enough to jump the plug. Break it once per firing gap with a cam turning at half the crank’s speed, and swing a rotor past one terminal per cylinder. Break it early by the crank angle the engine turns while the mixture burns.</p>
+</header>
+
+<section class="class step" data-step="7auto21">
+  <h2 class="sthead"><span class="stno">7auto21</span>A Small Push Made Large: the Coil</h2>
+  <p data-pid="5d7e4d">Sarah’s old car has a battery of 12 V and a coil the size of a drink can bolted beside the engine. Inside, round an iron core, are two windings. The first has a few hundred turns of thick wire and a resistance of about 3 Ω. The second has many thousands of turns of hair-thin wire, about a hundred for every turn of the first.</p>
+  <p data-pid="3b0fa7">From here on, the <i>low side</i> of the coil is its winding of few turns, fed from the battery, and the <i>high side</i> is its winding of many turns, joined to the plugs. A pair of contacts, the <i>points</i>, sits in the low side. While the points are closed, current flows in the low side and the iron becomes a magnet, as in 7elec21’s relay.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the low side with the points closed">
+I = 12 \div 3 = 4\ \text{A} @@ the proportion law (7phys3)
+P = 4 \times 12 = 48\ \text{W} @@ power taken (7phys6)
+  </pre>
+  <p data-pid="2bc049">When the points open, the current cannot simply stop: the magnet in the iron dies away in a moment, and a dying magnet drives a push round every winding on the iron. The low side kicks to a few hundred volts. The high side, with about a hundred times the turns, gets about a hundred times the push.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the push on the high side">
+\approx 300\ \text{V on the low side} @@ the kick as the points open
+\htmlClass{new}{300 \times 100 = 30\,000\ \text{V}} @@ the ratio of turns
+  </pre>
+  <p data-pid="0027f9">A capacitor (7phys21) is joined across the points. Without it, the kick would jump the points themselves as they part, burning them and slowing the collapse; with it, the charge runs into the capacitor for the instant the points take to open wide. Coil technique: <b>store energy as a current in a winding of few turns round iron, then break the current suddenly; a winding of many turns on the same iron gives a push about the ratio of turns times the low side’s kick, enough to jump a plug’s gap, and a capacitor across the break stops the kick from jumping there instead.</b> The law that sizes the kick from a changing magnet waits for rung 28.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·auto2.1.1</span><span class="ph understand">understand</span>How does an ignition coil turn a battery’s low voltage into one that can jump a plug’s gap, and what is the capacitor across the break for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7auto22">
+  <h2 class="sthead"><span class="stno">7auto22</span>One Coil for Every Cylinder: the Distributor</h2>
+  <p data-pid="b9d07d">Sarah’s engine has four cylinders and one coil. The coil’s spark goes to a round cap on top of a shaft driven from the engine. Inside the cap a rotor arm turns with the shaft and passes four brass terminals in turn, each wired to one plug. Under the rotor, a cam on the same shaft has four lobes, and each lobe pushes the points open once.</p>
+  <p data-pid="83d935">Each cylinder fires once in two turns of the crank (5auto1), so the shaft is geared to turn once in two crank turns, at half the crank’s speed. Then one turn of the shaft is one whole cycle of the engine, and every angle on the shaft is half the crank angle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s four">
+720 \div 4 = 180 @@ crank degrees between firings (5auto1)
+180 \div 2 = 90 @@ shaft degrees between firings
+360 \div 90 = 4 @@ four lobes on the cam
+\htmlClass{new}{1,\ 3,\ 4,\ 2} @@ the plugs round the cap (5auto2)
+  </pre>
+  <p data-pid="0cff25">The terminals are not wired round the cap in the order 1, 2, 3, 4. They are wired in the firing order, so that as the rotor turns it meets cylinder 1’s lead, then 3’s, then 4’s, then 2’s. A lead put on the wrong terminal sends a spark into a cylinder that is pushing out burnt gas, and the engine stumbles.</p>
+  <p data-pid="482fb5">From here on, a <i>distributor</i> is the shaft, cam, points, rotor and cap together. Distributor technique: <b>turn one shaft once per engine cycle; a cam with one lobe per cylinder breaks the coil’s current once per firing gap, and a rotor carries each spark to the next terminal round a cap wired in the firing order.</b> Later cars dropped the distributor for a coil on each plug, switched by a computer, which needs no rotor and has no lead to put on the wrong terminal.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·auto2.2.1</span><span class="ph understand">understand</span>Why does a distributor shaft turn at half the crank’s speed, and in what order must the leads be fitted round its cap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7auto23">
+  <h2 class="sthead"><span class="stno">7auto23</span>Time to Fill the Coil</h2>
+  <p data-pid="47977b">The current in the low side does not reach its 4 A the moment the points close. A coil holds back a change in its own current, so the current climbs, and takes about 3 ms to get near its full value. A spark made from half a current is a weak spark.</p>
+  <p data-pid="1bf958">From here on, the <i>closed share</i> is the share of each firing gap for which the points are closed and the coil is filling. On Sarah’s distributor the points are closed for about 54 of each 90 shaft degrees, three fifths of the gap. The gap is a fixed angle, so its time shrinks as the engine speeds up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: time to fill at two speeds">
+3000 \text{ turns a minute} = 50 \text{ a second} @@ units (5j5)
+\text{gap} = \tfrac{1}{2} \div 50 = \tfrac{1}{100}\ \text{s} = 10\ \text{ms} @@ half a crank turn
+\tfrac{3}{5} \times 10 = 6\ \text{ms} \ge 3 @@ a full spark
+6000:\ \tfrac{3}{5} \times 5 = 3\ \text{ms} @@ just enough
+\htmlClass{new}{\text{eight: } \tfrac{3}{5} \times 2.5 = 1.5\ \text{ms}} @@ too short at 6000
+  </pre>
+  <p data-pid="c090bf">Fill technique: <b>the coil needs a fixed time to fill; the time it gets is the closed share times the firing gap’s time, and that time falls as the speed rises and as the cylinders increase, so the closed share sets the top speed at which the spark is full.</b> Engines with eight cylinders were given two sets of points working in turn, and later a transistor that holds the coil on for a set time, not a set angle.</p>
+  <p data-pid="d543ab">Too long a closed share costs too: at idle, with the gap’s time long, the coil sits at its full 48 W for most of every gap and grows hot. A coil left switched on with the engine stopped and the points closed can burn out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·auto2.3.1</span><span class="ph understand">understand</span>What sets the time a coil has to fill before each spark, and why does a fixed closed share give a weaker spark at high speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7auto24">
+  <h2 class="sthead"><span class="stno">7auto24</span>Firing Before the Top</h2>
+  <p data-pid="725ed1">A spark does not burn the charge at once. The flame starts as a small ball at the plug and spreads across the cylinder, and the pressure climbs to its peak a few thousandths of a second later. The push does most good if the peak comes a little after the top, about 15 crank degrees after, when the piston has started down.</p>
+  <p data-pid="b77640">From here on, the <i>advance</i> is how many crank degrees before the top the plug fires. At 1000 turns a minute the crank turns 6 degrees each ms. In Sarah’s engine the flame takes about 4 ms to reach its peak at that speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the advance at idle">
+1000 \times 360 \div 60\,000 = 6 @@ degrees each ms (5j5)
+6 \times 4 = 24 @@ degrees turned while it burns
+\htmlClass{new}{24 - 15 = 9 \text{ before the top}} @@ peak lands 15 after
+  </pre>
+  <p data-pid="c11e54">At three times the speed the crank turns three times as far in the same burning time (5j3). If the burn still took 4 ms, the plug would fire 57 degrees early. In fact the faster engine stirs its charge harder, and the flame reaches its peak in about 2.5 ms.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the advance at 3000 turns a minute">
+18 \times 4 - 15 = 57 @@ if the burn kept its time
+18 \times 2.5 = 45 @@ the burn as it is
+\htmlClass{new}{45 - 15 = 30 \text{ before the top}} @@ less than in proportion
+  </pre>
+  <p data-pid="8092b6">Advance technique: <b>fire the plug early by the crank angle turned while the flame builds to its peak, less the angle after the top where the peak should land; at a fixed burning time that angle grows in proportion to speed, and because faster engines burn faster it grows less than that.</b> Fire too late and the push comes when the piston is already running away; fire too early and the pressure climbs against a piston still rising.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·auto2.4.1</span><span class="ph understand">understand</span>How is the right advance found from the burning time and the speed, and why does it grow less than in proportion to speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7auto25">
+  <h2 class="sthead"><span class="stno">7auto25</span>Weights and a Vacuum Set the Advance</h2>
+  <p data-pid="fa58cf">Sarah’s distributor sets the advance by itself. Under the cam are two small weights on pivots, held in by springs. As the shaft spins faster the weights swing out and turn the cam a little ahead of the shaft, so the lobes open the points earlier. A stop stops the cam turning further once the engine passes a set speed.</p>
+  <p data-pid="1bb144">On the side of the distributor is a round can with a thin rubber skin, joined by a pipe to the air pipe just behind the throttle. When Sarah cruises with the throttle part open, the air there is thin, the skin is drawn in, and it pulls the plate that carries the points round to fire earlier still. A thin, part-throttle charge burns slowly, so it needs that extra advance. At full throttle the pull is gone and the extra goes with it.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>driving</th><th>from the weights</th><th>from the vacuum</th></tr>
+    <tr><th>idle</th><td>little</td><td>little</td></tr>
+    <tr><th>cruising, part throttle</th><td>some</td><td>most</td></tr>
+    <tr><th>climbing, full throttle</th><td>some</td><td>none</td></tr>
+    <tr><th>fast, full throttle</th><td>all, at the stop</td><td>none</td></tr>
+  </table></div>
+  <p data-pid="f4e2f4">From here on, the <i>speed advance</i> is the part set by the weights and the <i>load advance</i> the part set by the vacuum. Two-reading technique: <b>set the advance from two readings, engine speed by weights that swing out against springs and load by the suction behind the throttle on a skin, and add the two; the springs and stops shape each part to the engine.</b></p>
+  <p data-pid="b18cf7">A modern car does the same job with a computer. It reads the speed from a toothed wheel on the crank and the load from the air going in, and looks up the advance in a table of speed against load stored when the engine was tested. The weights and the skin are a table made of springs.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·auto2.5.1</span><span class="ph understand">understand</span>What two readings set the advance in a distributor, and why does a part-throttle charge need more advance than a full one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7auto26">
+  <h2 class="sthead"><span class="stno">7auto26</span>A Spark With No Battery: the Magneto</h2>
+  <p data-pid="c38b88">Mike restores a car built before cars had batteries. On the front of its engine is a magneto, a box that makes its own sparks. Inside, the engine turns a strong magnet between the ends of an iron core, and round the core are a low side and a high side, as in a coil.</p>
+  <p data-pid="8ad523">As the magnet turns, the magnet in the iron swings one way and then the other, and that change drives a current round the low side, closed through the points. The points open just when that current is largest. The current breaks, the iron’s magnet changes suddenly, and the high side gives the spark, as in footing 1. A rotor on the same box sends it round the plugs.</p>
+  <p data-pid="bfaa07">From here on, a <i>magneto</i> is a coil and its own generator in one box, turned by the engine. It needs no battery, so a flat battery cannot stop the engine. But its current grows with its speed, so the spark is weakest when the engine is turned slowly to start it. A spring coupling on the drive holds the magnet back while starting, then lets it snap round fast past the firing point.</p>
+  <p data-pid="cf78f8">Cars moved to the battery and coil once they had batteries for lights and starters, because a coil gives a full spark at any speed. Piston aircraft kept the magneto, and for a reason cars do not share: an engine that stops in the air cannot pull over. Each cylinder has two plugs fed by two separate magnetos, so the failure of any one part leaves the engine running (7eng35), and neither depends on the aircraft’s wiring.</p>
+  <p data-pid="572cb1">Magneto technique: <b>let the engine turn a magnet past a core carrying a low side and a high side; open the points when the low side’s current is largest, and the high side gives the spark with no battery; its spark grows with speed, and two independent magnetos give every cylinder a spare.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·auto2.6.1</span><span class="ph understand">understand</span>How does a magneto make a spark without a battery, and why do piston aircraft fit two of them when cars fit none?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7auto27">
+  <h2 class="sthead"><span class="stno">7auto27</span>Moves to Watch Out For</h2>
+  <p data-pid="17267d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{drive the distributor at crank speed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every cylinder would get a spark in each turn, one of them while it pushes out burnt gas (7auto22)
+\text{wire the cap } 1, 2, 3, 4 \text{ round}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the terminals follow the firing order, not the cylinder numbers (7auto22)
+\text{leave out the capacitor at the points}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the kick arcs across the opening points, burning them and weakening the spark (7auto21)
+\text{the longer the points close, the better}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a full spark at speed is bought with a hot coil at idle (7auto23)
+\text{fire exactly at the top}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the peak then comes late, with the piston already running away (7auto24)
+\text{advance in proportion to speed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a faster engine burns faster, so the advance grows less than that (7auto24)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·auto2.7.1</span><span class="ph understand">understand</span>Which move above fires the plug when the piston is already at the top, and what should the timing have allowed for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">7·auto2.8.1</span><span class="tagq">do</span>Choose a coil’s resistance, its time to fill and a closed share, and find the highest engine speed at which a six-cylinder engine still gets a full spark.</div>
+  <div class="chq"><span class="chid">7·auto2.8.2</span><span class="tagq">make</span>Make an advance table of speed against load for an engine, saying in each cell whether it should be more or less than its neighbours and why.</div>
+  <div class="chq"><span class="chid">7·auto2.8.3</span><span class="tagq">converse</span>A full spark needs the coil to fill. Decide whether a coil that always fills fully always gives a spark that lights the charge, and give a reason or a case where it does not.</div>
+  <div class="chq"><span class="chid">7·auto2.8.4</span><span class="tagq">edge</span>At a very low speed, while the engine is being started, say what the right advance is and why a distributor’s weights and a magneto’s coupling both arrive at it.</div>
+  <div class="chq"><span class="chid">7·auto2.8.5</span><span class="tagq">open</span>An engine could fire each plug from its own coil at a time a computer chooses for each cylinder separately. Say what such an engine could measure to choose a different advance for each cylinder on each cycle.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r07auto.html">← 7·auto · why does the outside wheel need to turn faster?</a><a href="r07auto3.html">7·auto3 · how many riders can a bus carry, and how fast do they board? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3fa23e">The coil is the <b>ignition coil</b>, with a <b>primary winding</b> (low side) and a <b>secondary winding</b> (high side); the push it makes is <b>high tension</b>. The points are the <b>contact breaker</b>, and the capacitor across them is the <b>condenser</b>. Battery, coil and contact breaker together are <b>Kettering ignition</b> or <b>battery and coil ignition</b>. The distributor has a <b>distributor cap</b>, a <b>rotor arm</b> and a <b>breaker cam</b>, and its leads are <b>high-tension leads</b> or <b>spark plug wires</b>. The closed share is the <b>dwell</b>, measured as a <b>dwell angle</b> or a <b>dwell percentage</b>. The setting of the spark is <b>ignition timing</b>; the advance is counted in degrees <b>before top dead centre</b> (BTDC), and the best setting is <b>maximum brake torque timing</b>. The speed advance is <b>centrifugal advance</b> (or <b>mechanical advance</b>) and the load advance is <b>vacuum advance</b>. The computer is the <b>engine control unit</b>, its table the <b>ignition map</b>, and the toothed wheel a <b>crankshaft position sensor</b> reading a <b>reluctor</b>. A coil on each plug is <b>coil-on-plug</b> ignition, and one coil firing two plugs at once is <b>wasted spark</b>. Ignition switched by a transistor is <b>transistorised</b> or <b>electronic ignition</b>. The magneto is a <b>high-tension magneto</b>; the spring drive for starting is an <b>impulse coupling</b>, and two magnetos with two plugs per cylinder are <b>dual ignition</b>. The push from a changing magnet is <b>electromagnetic induction</b>, the ratio of turns makes the coil a kind of <b>transformer</b>, and the kick as the current breaks is <b>inductive kickback</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="71e21e">Robert Bosch’s workshop built a low-tension magneto for a car engine in 1897, and Gottlob Honold, working for Bosch, made the high-tension magneto with a spark plug in 1902. Charles Kettering designed battery and coil ignition with a contact breaker, which Cadillac sold from 1912 together with an electric starter. Electronic ignition replaced contact breakers in most cars during the 1970s and 1980s, and distributors gave way to coil-on-plug systems in the following decades.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

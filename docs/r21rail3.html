@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·rail3 · How Is a Curve Laid Out for Speed?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21space8.html">← 21·space8 how does a station turn without burning fuel?</a><a href="r21space9.html">next: 21·space9 how did the space shuttle come home? →</a></p>
+  <div class="tags"><span class="tag vcls">railway track</span><span class="tag rail">21·rail3 · trains</span></div>
+  <h1>How Is a Curve Laid Out for Speed?</h1>
+  <p data-pid="abbee1">How is a curve laid out for speed? 21nav134 found the rise of the outer rail that balances one speed on one curve, and 21cvl9 eased a road into its bend. A railway curve carries trains of many speeds, from slow loaded freight to fast passenger trains, all on one cant, and its ends must lead each of them from straight to curve without a jolt, or a twist that unloads a wheel. This page chooses one cant for the fastest and slowest trains together, finds how long the easing ramp must be from three limits, finds how far the circle must move in to make room for that ramp, and finds when the gap between the rails must be opened on a sharp curve.</p>
+  <p class="gesture" data-pid="320cdc">Every limit on a cant is a share: a shortfall or surplus of cant over the rail spacing is the sideways push in shares of g (21nav134). A ramp is limited by how fast it changes, per metre of track and per second of a train’s run, and the second is the first times the speed. The circle’s move inward is a difference of two offsets, as 21rail4 found the end swing-out as a difference.</p>
+</header>
+
+<section class="class step" data-step="21rail31">
+  <h2 class="sthead"><span class="stno">21rail31</span>One Cant for Fast and Slow Trains</h2>
+  <p data-pid="990ce9">Jean plans the cant on a curve of radius 1200 m on a line where passenger trains run at 160 km/h and loaded freight trains at 80 km/h. On standard gauge the middles of the two rail heads are about 1500 mm apart. With the speed in km/h, 21nav134’s balancing rise, the spacing times v²/(gR), becomes a working rule once the speed is divided by 3.6 for metres a second and g is put at 9.81.</p>
+  <pre class="lines" data-k="ember" data-label="this page: balancing rise, R = 1200 m">
+E = \tfrac{1500\, v^2}{3.6^2 \times 9.81\, R} \approx \tfrac{11.8\, v^2}{R} @@ mm, with v in km/h
+\text{fast: } \tfrac{11.8 \times 160^2}{1200} \approx 252 \text{ mm} @@ 
+\text{slow: } \tfrac{11.8 \times 80^2}{1200} \approx 63 \text{ mm} @@ 
+  </pre>
+  <p data-pid="56fb38">No one cant suits both. From here on, the <i>shortfall</i> is a fast train’s balancing rise less the cant laid, and the <i>surplus</i> is the cant laid less a slow train’s balancing rise. Each has its limit. The shortfall pushes riders outward and loads the outer rail. The surplus leaves heavy slow wagons leaning on the inner rail, crushing and wearing its head. And the cant itself has a cap, since a train stopped on the curve leans by the whole cant: riders stand awkwardly, loads shift, and a light high-sided wagon in a strong wind is pushed toward the inside.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s window, in mm">
+252 - C \le 110 @@ shortfall limit
+C - 63 \le 110 @@ surplus limit
+C \le 150 @@ cap on cant
+\htmlClass{new}{142 \le C \le 150} @@ Jean lays 145 mm
+  </pre>
+  <p data-pid="4ee7aa">With 145 mm, the fast train runs 107 mm short, a sideways push of 107/1500 of g, about 0.7 m/s², and the freight train leans in with 82 mm of surplus. Had the freight run slower or the passenger train faster, the window would close, and the line must lower one speed or ease the curve. A line of tilting trains (14rail36) may allow a larger shortfall, since riders feel less of it, but the rails and wheels still take it all. The cant is laid by raising the outer rail, the inner rail keeping the line’s level.</p>
+  <p data-pid="513b27">Cant-window technique: <b>find the balancing rise of the fastest and of the slowest train, and lay a cant no higher than its cap, no lower than the fast train’s rise less the shortfall limit, and no higher than the slow train’s rise plus the surplus limit; if no cant meets all three, a speed or the curve must change.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·rail3.1.1</span><span class="ph understand">understand</span>How is one cant chosen for a curve carrying both fast and slow trains, and what does each of its three limits protect?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21rail32">
+  <h2 class="sthead"><span class="stno">21rail32</span>How Long the Ramp Must Be</h2>
+  <p data-pid="5a5b97">Jean’s cant cannot appear all at once where the straight ends. It must rise from nothing on the straight to 145 mm on the circle while the bend grows from nothing to the circle’s, over one stretch, the easing curve of 21cvl9. From here on, that stretch is the <i>ramp</i>, and three limits set its least length L.</p>
+  <p data-pid="92f3f2">First the twist. Along the ramp one rail climbs past the other, so a stiff wagon’s four wheels no longer lie in one plane and one wheel is lightly loaded, which 21rail5 showed is what lets a flange climb. The railway caps the change of cant per metre, the twist 15rail21 measured. Second the roll: a train on the ramp tilts at the cant’s change per metre times its speed, which riders feel. Third the sideways jerk: the shortfall also grows from nothing along the ramp, and riders feel how fast its push builds. Both of these are capped per second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s ramp, 160 km/h = 44.4 m/s">
+\text{twist: } L \ge 400 \times 0.145 = 58 \text{ m} @@ rise of 1 in 400
+\text{roll: } L \ge \tfrac{44.4 \times 145}{35} \approx 184 \text{ m} @@ 35 mm a second
+\text{jerk: } L \ge \tfrac{44.4 \times 107}{35} \approx 136 \text{ m} @@ shortfall, 35 mm a second
+\htmlClass{new}{L \ge 184 \text{ m; Jean lays } 190 \text{ m}} @@ the longest wins
+  </pre>
+  <p data-pid="6d936b">Each limit rules a different line. The twist limit holds at any speed and decides on slow lines. The roll and jerk limits grow with speed, so on a fast line they decide; the freight train, at half the speed, would need only half as long a ramp by the roll. Raising a line’s speed later lengthens every ramp, which is why faster running so often means relaying the ends of curves, footing 3’s subject.</p>
+  <p data-pid="852507">Ramp technique: <b>the ramp must be at least the longest of three: the cant over the allowed twist per metre; the fastest train’s speed times the cant over the allowed roll per second; and that speed times its shortfall over the allowed jerk per second; raise the cant and grow the bend in step along it, so that all three change evenly.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·rail3.2.1</span><span class="ph understand">understand</span>What three limits set the least length of the ramp into a canted curve, and why does a faster line need longer ramps?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21rail33">
+  <h2 class="sthead"><span class="stno">21rail33</span>The Circle Moves In</h2>
+  <p data-pid="158625">21cvl9 showed that an easing curve of length L, whose bend grows in step with distance, turns through L/(2R) and stands s³/(6RL) off the straight at distance s. Jean has an old curve laid as a plain circle joined directly to its straights, and wants a 190 m ramp at each end. The ramp cannot simply be fitted, because at its end it already stands L²/(6R) off the straight, while the old circle, at that same heading, stands off less.</p>
+  <p data-pid="6adc60">Where a circle has turned through a small angle φ from the straight it touches, it has risen R(1 − cos φ) off it. By 21k2’s halves, 1 − cos φ is 2 sin²(φ/2), and for a small arc the sine is nearly the arc (21f), so the rise is about Rφ²/2. Put in φ = L/(2R).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the room the ramp needs">
+\text{ramp’s end: } \tfrac{L^2}{6R} @@ 21cvl9 at s = L
+\text{circle, same heading: } \tfrac{R\varphi^2}{2} = \tfrac{L^2}{8R} @@ φ = L/(2R)
+\htmlClass{new}{\text{shift} = \tfrac{L^2}{6R} - \tfrac{L^2}{8R} = \tfrac{L^2}{24R}} @@ 
+\tfrac{190^2}{24 \times 1200} \approx 1.25 \text{ m} @@ Jean’s curve
+  </pre>
+  <p data-pid="571ee0">From here on, the <i>shift</i> is how far the circle must move in toward its centre so that a ramp fits between it and the straight. The ramp then straddles the old joining point, about half on the old straight and half on the old circle. Jean’s circle must move about 1.25 m inward, or keep its place with a slightly smaller radius, which raises every balancing rise of footing 1 a little. On a line hemmed in by buildings, that metre can decide the whole scheme.</p>
+  <p data-pid="a3f9ec">A straight ramp of cant has a corner at each end, where the roll rate jumps from nothing to its full value. On the fastest lines the cant is raised along an S-shaped ramp that starts and ends gently, at the price of a steeper middle or a longer ramp.</p>
+  <p data-pid="ba9c8a">Shift technique: <b>a ramp of length L into a circle of radius R needs the circle moved in by about L²/(24R), the ramp’s end offset less the circle’s rise at the same heading; the ramp then straddles the old joining point, half on each side, and longer ramps for faster running cost a shift that grows as the square of their length.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·rail3.3.1</span><span class="ph understand">understand</span>Why must a circle move in toward its centre when an easing ramp is added at its ends, and how does the move grow with the ramp’s length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21rail34">
+  <h2 class="sthead"><span class="stno">21rail34</span>Opening the Gauge on a Sharp Curve</h2>
+  <p data-pid="3d4d14">Mike runs a heritage line with curves as tight as 100 m, and a tank engine with three driving axles in one stiff frame, the end axles 4 m apart. 21rail2 found that the track at the middle of such a frame stands off it by the middle offset and gave the engine side play to cope. Here the track makes the room instead.</p>
+  <p data-pid="e1e291">The end axles can shift toward the inner rail and the middle axle toward the outer rail, each by its flange play, 8 mm a side, before a flange is pressed. So the frame takes up twice the flange play by itself. Whatever the middle offset asks beyond that must come from opening the gap between the rails.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s engine, R = 100 m">
+\tfrac{b^2}{8R} = \tfrac{16}{800} = 0.02 \text{ m} @@ middle offset, 21nav131
+20 - 2 \times 8 = 4 \text{ mm} @@ beyond the flange play
+\htmlClass{new}{\text{open the gauge by } 4 \text{ mm}} @@ and a little for the slant
+  </pre>
+  <p data-pid="ae3e6c">From here on, <i>gauge opening</i> is the widening of the gap between the rails on a curve, laid by setting one rail, usually the inner, a little further in. The slant of 21rail3 adds to it: a wheelset meeting the rail at an angle touches with its flange ahead of the axle, where the flange reaches below the rail’s top, so the flange stands a little further out than when square.</p>
+  <p data-pid="ecb7a3">The opening has a ceiling. A wheel rests on its rail by the width of its tread, and if the gap grows too far, the inner wheel of a wheelset pressed out against the outer rail can slip off the inner rail’s head and drop between the rails. So openings are kept to a few tens of millimetres at most and ramped in and out at the curve’s ends, and the sharpest curves also carry a check rail (13rail23) beside the inner rail to hold the wheelset off the outer one. Modern bogie stock, with short stiff wheelbases, needs little or none, and a wide gap lets wheelsets sway more, so many railways now open the gauge only on their very sharpest curves.</p>
+  <p data-pid="143dd2">Gauge-opening technique: <b>a stiff frame of axles takes up twice its flange play on a curve; where its middle offset, b²/(8R), asks for more, open the gap between the rails by the difference, plus a little for the flange touching ahead of the axle; never open it so far that a wheel pressed against one rail can leave the other’s head, and ramp it in and out.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·rail3.4.1</span><span class="ph understand">understand</span>When must the gap between the rails be opened on a curve, by how much, and what sets the most it may be opened?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21rail35">
+  <h2 class="sthead"><span class="stno">21rail35</span>Moves to Watch Out For</h2>
+  <p data-pid="01df5b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{lay the fast train’s balancing rise}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the slow trains then press the inner rail far past the surplus limit, and the cap may be passed (21rail31)
+\text{the cap on cant guards the fast trains}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the cap is for a train stopped on the curve, leaning by the whole cant (21rail31)
+\text{ramp length} = \tfrac{\text{cant}}{\text{twist limit}}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; on a fast line the roll and jerk per second decide; take the longest of three (21rail32)
+\text{fit the ramp, leave the circle}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the ramp ends L²/(6R) off the straight, the circle only L²/(8R): it must shift L²/(24R) (21rail33)
+\text{twice the ramp, twice the shift}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the shift grows as the square: twice the ramp, four times the shift (21rail33)
+\text{open the gauge by the whole middle offset}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the frame’s flange play takes twice its value first, and every extra millimetre brings a wheel nearer the edge of the head (21rail34)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·rail3.5.1</span><span class="ph understand">understand</span>Which move above forgets that the circle has already turned away from the straight where the ramp ends, and how does the footing that catches it find the true shift?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·rail3.6.1</span><span class="tagq">do</span>Choose a radius, a fast and a slow speed, and limits for the shortfall, the surplus and the cap, and find whether a cant exists; if it does, find the ramp length and the shift.</div>
+  <div class="chq"><span class="chid">21·rail3.6.2</span><span class="tagq">make</span>Bend a strip of card into a curve on a table, once joined sharply to a straight and once eased in, run a toy car along each with a little water in a shallow dish on top, and say where the water slops and why.</div>
+  <div class="chq"><span class="chid">21·rail3.6.3</span><span class="tagq">converse</span>A ramp long enough for the fastest train by the roll and jerk limits is long enough for every slower train by those limits. Decide whether a ramp long enough by the twist limit alone is long enough for the fastest train, and why.</div>
+  <div class="chq"><span class="chid">21·rail3.6.4</span><span class="tagq">edge</span>Let a curve’s radius grow without end, and say what happens to the balancing rise, the least ramp length, the shift and the gauge opening.</div>
+  <div class="chq"><span class="chid">21·rail3.6.5</span><span class="tagq">open</span>Trains of very different speeds share many lines. Say how you would decide, for one busy curve, whether to slow the fast trains, speed up the slow ones, or rebuild the curve, and what you would need to measure.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21space8.html">← 21·space8 · how does a station turn without burning fuel?</a><a href="r21space9.html">21·space9 · how did the space shuttle come home? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="873a20">The raised outer rail is <b>cant</b> or <b>superelevation</b>; the balancing rise is <b>equilibrium cant</b>, the shortfall <b>cant deficiency</b>, the surplus <b>cant excess</b>, and the push riders feel the <b>unbalanced lateral acceleration</b>. The working rule E = 11.8v²/R is the usual form in millimetres with v in km/h on standard gauge. The ramp is the <b>transition curve</b> with its <b>cant transition</b> or <b>superelevation runoff</b>; the twist limit is the <b>cant gradient</b>, the roll limit the <b>rate of change of cant</b>, and the jerk limit the <b>rate of change of cant deficiency</b>. The easing shape is the <b>clothoid</b> or <b>Euler spiral</b>, in its small-angle form the <b>cubic parabola</b>; the S-shaped ramp is a <b>curved cant ramp</b>, such as the <b>Bloss transition</b>. The circle’s move inward is the <b>shift</b> of the curve, and the point where the old circle met the straight the <b>tangent point</b>. The gauge opening is <b>gauge widening</b>; the room a wheelset has between the rails is its <b>flangeway clearance</b> or <b>lateral play</b>, the flange touching ahead of the axle is <b>flange lead</b>, and the rail beside the inner rail is a <b>check rail</b> or <b>guard rail</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="31d887">Railway engineers in Britain began easing curves with transitions in the 1840s and 1850s, and William Froude is often credited with early use (not yet revisited). Arthur N. Talbot’s book The Railway Transition Spiral of 1890 set out the spiral for American lines. Leonhard Euler studied the curve whose bend grows with length in 1744 (21cvl’s cellar). The S-shaped cant ramp is named after the German engineer Bloss, who proposed it in the 1930s (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

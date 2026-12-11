@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·rail · How Do Computers Keep Trains Apart?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17aero7.html">← 17·aero7 how does a drone stay level?</a><a href="r17space2.html">next: 17·space2 how much fuel does a rocket need? →</a></p>
+  <div class="tags"><span class="tag vcls">passenger train</span><span class="tag rail">17·rail · trains</span></div>
+  <h1>How Do Computers Keep Trains Apart?</h1>
+  <p data-pid="a4be52">How do computers keep trains apart? 2rail locked signals and points with bars, 7rail found trains by currents in the rails, and 14rail drew the braking curves a cab computer polices. On a modern line these pieces are computers that talk: one in the cab that knows the train’s speed and place, one beside the line that sets routes, and a radio link that carries permission between them. This page finds how the cab computer knows where the train is, how permission reaches it by beacon or by radio, how a train proves it is whole, how a block can move with the train, how a program sets and frees a route, and how safety computers are built so that their faults show as danger.</p>
+  <p class="gesture" data-pid="20c381">Every place a train knows is a stretch, not a point: its front is taken at the far end of the stretch when braking, and its rear at the near end when giving room to the train behind. Every permission is an end point and the speeds up to it, policed by 14rail4’s curves. Every safety rule is an if, as in 2rail1, whose failure must leave the line at danger.</p>
+</header>
+
+<section class="class step" data-step="17rail1">
+  <h2 class="sthead"><span class="stno">17rail1</span>Where the Train Thinks It Is</h2>
+  <p data-pid="2039b7">Joy drives a passenger train with a cab computer. It counts the turns of two axles by sensors on their ends, multiplies by the wheel’s roll length, and checks the result against a small radar aimed at the track. Now and then the train passes over a beacon between the rails, a sealed box with no battery that the train’s antenna powers as it passes and that answers with a message giving its own fixed place on the line. Beacons are laid in groups of two or more, so the order in which they are passed also tells the train its direction.</p>
+  <p data-pid="6563dd">The counted distance drifts. A worn wheel rolls less far each turn, and a wheel that spins when starting or slides when braking counts turns the train did not make. So the computer does not keep one place. From here on, the train’s <i>place stretch</i> is the run of track within which it knows its front lies: a few metres wide at a beacon, wider with every metre run, until the next beacon narrows it again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s train, 2 km past a beacon">
+\text{allowance} = 5 \text{ m} + 5\% \text{ of the run} @@ a typical rule
+5 + 0.05 \times 2000 = 105 \text{ m} @@ 
+\htmlClass{new}{\text{front within } 105 \text{ m either way}} @@ of the counted place
+  </pre>
+  <p data-pid="c61fc6">The computer uses each end of the stretch where it is the safe guess. When braking toward the end of its permission it takes its front at the far end of the stretch, so it brakes early, never late. When telling the line how much track it has left behind, it takes its rear at the near end. From here on, the <i>safe front</i> and the <i>safe rear</i> are those two ends.</p>
+  <p data-pid="a676e3">Place-stretch technique: <b>a train finds its place by counting wheel turns, checked by radar or by sensing its own speeding up, and resets it at beacons of known place; it keeps an allowance that grows with distance run, brakes from its farthest possible front, and reports its nearest possible rear; beacons laid closer, or just before stopping points, keep the allowance small where it matters.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·rail.1.1</span><span class="ph understand">understand</span>How does a train’s computer know where it is, why does it keep a stretch of places in place of one, and which end of the stretch does it use for each job?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17rail2">
+  <h2 class="sthead"><span class="stno">17rail2</span>Permission Sent to the Cab</h2>
+  <p data-pid="22f3db">Joy’s line still has coloured signals. At each one a group of beacons is wired to the signal, and its message changes with the signal: how far the train may go, to an end of permission, and what speeds hold along the way. The cab computer draws 14rail4’s curves back from that end and shows Joy the speed she may run on a screen in the cab. Between beacons it learns nothing new, so before a stop it needs 14rail5’s release speed.</p>
+  <p data-pid="d9ffe9">Sarah’s line goes further. Each train reports its safe front and safe rear by radio every few seconds to a <i>radio block computer</i>, from here on the computer beside the line that also hears from the interlocking which routes are set and from the track detectors which blocks are clear. It sends each train its permission by radio, as far as the line ahead is set and clear, and changes it the moment anything changes. The beacons now only reset the place stretch, and the lineside signals can be taken away.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>kind of line</th><th>permission by</th><th>track shown clear by</th><th>lineside signals</th></tr>
+    <tr><th>beacons at signals</th><td>beacons, at points</td><td>rail circuits or axle tallies</td><td>kept</td></tr>
+    <tr><th>radio</th><td>radio, all along</td><td>rail circuits or axle tallies</td><td>can go</td></tr>
+    <tr><th>radio, trains prove they are whole</th><td>radio, all along</td><td>the trains’ own reports</td><td>gone</td></tr>
+  </table></div>
+  <p data-pid="5d3fe1">Many North American freight lines kept their signals and added a layer on top: a cab computer with a map of the line, a satellite fix checked against wheel counts, and messages from the signals and from a central office about speed limits and work zones. It stops the train if the driver does not, and otherwise leaves the driving to the signals. From here on, such a layer is an <i>overlay</i>.</p>
+  <p data-pid="21a4e0">Cab-permission technique: <b>the line sends each train an end of permission and the speed limits up to it, and the cab computer polices them with braking curves from its safe front; sent by beacons tied to signals, the permission can change only at the next beacon; sent by radio from a computer that knows every set route and every clear block, it changes at once, and the lineside signals are no longer needed; an overlay adds the policing to an old signalled line without replacing its signals.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·rail.2.1</span><span class="ph understand">understand</span>What does a line send a train’s computer as its permission, and what changes when it is sent by radio in place of beacons tied to signals?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17rail3">
+  <h2 class="sthead"><span class="stno">17rail3</span>Is the Whole Train Still There?</h2>
+  <p data-pid="b6e420">On Sarah’s radio line the track itself still says which blocks hold a train, by 7rail’s rail circuits and axle tallies. A wagon that broke away and stopped would leave its block showing occupied, and no permission would be sent into it. Take the track detectors away and that knowledge must come from the train: it must report not only where its front is but that its rear is still joined to it.</p>
+  <p data-pid="f35f14">Claire’s passenger trains are fixed sets of cars joined by couplers that carry wires and the brake pipe of 13rail1. A loop of wire runs the length of the set and back; a parted coupling breaks the loop and empties the pipe, and either tells the cab computer at once. From here on, <i>whole-train proof</i> is the train’s own report that its last vehicle is still attached.</p>
+  <p data-pid="364043">Freight trains are made up of different wagons each trip and carry no wire through. They carry a box on the last wagon that reads the brake pipe’s pressure and sends it by radio to the cab. A steady pressure at the rear, matching what the front expects, shows the pipe unbroken, so the train is whole. A box that falls silent, or reads a fall the driver did not make, leaves the train unproven.</p>
+  <p data-pid="5878f2">Only while a train is proven whole may its safe rear be worked out as its safe front less its listed length less its place allowance. Unproven, the line keeps the track behind it closed to the next train until it is proven again or the track is checked.</p>
+  <p data-pid="02750c">Whole-train technique: <b>a line that drops its track detectors must learn from each train that its last vehicle is attached, by a loop of wire or the brake pipe through a fixed set, or by a rear box reporting brake-pipe pressure on a made-up train; until a train is proven whole, the track it seems to have left is not given to the train behind.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·rail.3.1</span><span class="ph understand">understand</span>Why must a train prove that it is whole before a line may stop watching the track behind it, and how can a fixed set and a made-up freight train each prove it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17rail4">
+  <h2 class="sthead"><span class="stno">17rail4</span>A Block That Moves With the Train</h2>
+  <p data-pid="a94189">Terry’s metro line has no fixed blocks. Twice a second each train sends its safe front and safe rear to a <i>zone computer</i>, from here on the computer that looks after one stretch of line. It gives each train an end of permission just short of the safe rear of the train ahead, less a fixed margin, and as the train ahead moves on the end moves with it. 14logi34 found how many trains an hour this allows; here is what goes into the gap.</p>
+  <p data-pid="ad1f6f">The gap is more than the braking distance. The leader’s report is old by the time it is used: it was measured, sent, worked on, and the new permission sent back, while the follower ran on at speed. The follower’s brakes take time to build up. And both place allowances add, since the end of permission sits at the leader’s safe rear and the follower brakes from its safe front.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s metro at 20 m/s">
+\tfrac{v^2}{2b} = \tfrac{400}{2 \times 1} = 200 \text{ m} @@ braking, 14rail4
+20 \times 1.5 = 30 \text{ m} @@ brake build-up
+20 \times 2 = 40 \text{ m} @@ a report two seconds old
+10 + 10 = 20 \text{ m} @@ both allowances
+25 \text{ m} @@ fixed margin
+\htmlClass{new}{\text{gap} \approx 315 \text{ m}} @@ behind the leader’s rear
+  </pre>
+  <p data-pid="732308">Braking is the largest part, and every time term grows with speed, so a quick radio link and close beacons pay for themselves in trains an hour. If a train’s reports stop, the zone computer cannot see it move, so it treats it as standing where last seen and gives the trains behind no permission past that place. Trains without radio, or with a failed set, are worked in fixed blocks by track detectors kept for that purpose.</p>
+  <p data-pid="438f03">Moving-gap technique: <b>in a moving block each follower’s end of permission is the leader’s safe rear less a margin, renewed with every report; the gap is the follower’s braking distance, plus its speed times its brake build-up and the age of the leader’s report, plus both place allowances and the margin; a train that stops reporting is held to be where it was last seen.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·rail.4.1</span><span class="ph understand">understand</span>What makes up the gap behind a train in a moving block besides the braking distance, and what does the line do when a train stops reporting?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17rail5">
+  <h2 class="sthead"><span class="stno">17rail5</span>Setting a Route by Program</h2>
+  <p data-pid="89ae28">Mike works a signal box where 2rail’s levers are gone. He picks an entrance signal and an exit signal on a screen, and the interlocking computer does the rest in order. From here on, a <i>route</i> is the path between those two signals with every set of points on it.</p>
+  <p data-pid="e7b141">First it checks that no piece of the route is held by another route and that no route crossing or joining it is set, 2rail2’s clash pairs. Then it moves each set of points that lies the wrong way and waits for 13rail25’s detection. It also sets points off the route so that they lead away from it, so that a train running past a red on a joining line is turned aside, not into Mike’s train. From here on, those are <i>side guards</i>. It reserves a stretch beyond the exit signal, 14rail5’s clear stretch, in case the train runs a little past.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the order the program keeps">
+\text{free} \wedge \lnot\, \text{clash} @@ the route may be called
+\to \text{points set and proved} @@ on route and side guards
+\to \text{route and overlap locked} @@ no point may move
+\wedge\ \text{track clear} \to \text{signal clears} @@ and only then
+  </pre>
+  <p data-pid="5f614c">Freeing the route is the other half. 13rail26 held the points until the train had gone. A program does better: as Joy’s train passes each piece of the route and that piece shows clear behind it, its points are freed for the next route, while the pieces ahead stay locked. From here on, that is <i>piece-by-piece release</i>. The overlap is freed once the train has stopped at the exit signal, or after a timer longer than any stop takes.</p>
+  <p data-pid="6623dd">Route technique: <b>an interlocking program calls a route only when it is free and no clashing route is set; it sets and proves the points on the route and the side guards off it, reserves an overlap beyond the exit, locks them all, and clears the entrance signal only while the track is clear; as the train passes, each piece is freed behind it, so the next route can be set without waiting for the whole route to clear.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·rail.5.1</span><span class="ph understand">understand</span>In what order does an interlocking program set, lock and free a route, and why does it also set points that lie off the route?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17rail6">
+  <h2 class="sthead"><span class="stno">17rail6</span>Computers That Must Agree</h2>
+  <p data-pid="4c13ac">7rail3’s relay falls to danger when it loses current: its own weight pulls its contacts open. A computer has no such fall. A bad memory cell or a stuck output can show a clear signal as easily as a red one. So Mike’s interlocking runs on three computers that work the same inputs in step and compare every output. From here on, a <i>two-of-three vote</i> sends an output only when at least two of the three agree on it.</p>
+  <p data-pid="eb699d">One faulty computer is outvoted and shut out, and the other two carry on, so the line keeps running while it is repaired. If the two left ever disagree, both stop and every output they drive drops to danger. Some railways use two computers that must both agree, running two programs written by different teams, so that a mistake in one program is unlikely to be the same mistake in the other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two separate faults at once">
+p = \tfrac{1}{10\,000} @@ one computer wrong in an hour
+3p^2 = \tfrac{3}{100\,000\,000} @@ some two of three, same hour
+\htmlClass{new}{\text{and wrong the same way: rarer still}} @@ 
+  </pre>
+  <p data-pid="82da8e">The vote guards only against faults in the machines. A fault in the rules themselves, a missing row in the table, is copied faithfully by all three. So each station’s data are checked against its track plan by a second team and tried on a model of the station before use.</p>
+  <p data-pid="dea071">Vote technique: <b>a computer cannot fall to danger by its own weight, so safety computers run in parallel and an output is sent only when enough of them agree; three that vote two of three keep running with one failed, two that must agree stop safe at any difference; separate faults must then come together to do harm, but faults in the shared rules must be caught by checking the data, not by the vote.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·rail.6.1</span><span class="ph understand">understand</span>Why can a computer not be trusted to fail safe the way a relay does, how does running several in parallel make up for it, and what can the vote not guard against?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17rail7">
+  <h2 class="sthead"><span class="stno">17rail7</span>Moves to Watch Out For</h2>
+  <p data-pid="8ecaca">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{brake from the counted front}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the front may be farther on by the whole allowance; brake from the safe front (17rail1)
+\text{radio permission, so no beacons}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; beacons still reset the place stretch, which grows with every metre run (17rail2)
+\text{no track detectors, front reports only}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; without whole-train proof a wagon left behind is invisible to the line (17rail3)
+\text{moving-block gap} = \tfrac{v^2}{2b}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; add the build-up, the report’s age, both allowances and the margin (17rail4)
+\text{clear the signal, then lock the points}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; points are set, proved and locked before the signal clears (17rail5)
+\text{three computers, so the rules are safe}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a fault in the shared data is copied by all three (17rail6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·rail.7.1</span><span class="ph understand">understand</span>Which move above forgets that a report is already old when it is used, and how does the footing that catches it build up the true gap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·rail.8.1</span><span class="tagq">do</span>Choose a speed, a braking rate, a brake build-up time, a report age, a place allowance and a margin, and find the gap a moving block needs; then say which part you would most want to shrink, and how.</div>
+  <div class="chq"><span class="chid">17·rail.8.2</span><span class="tagq">make</span>Draw a small station plan of your own, list its routes, their clash pairs and the side guards each needs, and have a friend try to set two routes that should not both be set.</div>
+  <div class="chq"><span class="chid">17·rail.8.3</span><span class="tagq">converse</span>Every train that keeps inside its permission stops short of the train ahead. Decide whether every train that stops short of the train ahead must have kept inside its permission, and what that says about judging a protection system by watching trains.</div>
+  <div class="chq"><span class="chid">17·rail.8.4</span><span class="tagq">edge</span>Let the distance since a train’s last beacon grow without end, and say what happens to its place stretch, to its permission and to the trains behind it.</div>
+  <div class="chq"><span class="chid">17·rail.8.5</span><span class="tagq">open</span>A protection program’s data hold every route, point and speed limit of a large station. Say how you would convince yourself, short of trying every case, that no row is missing.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17aero7.html">← 17·aero7 · how does a drone stay level?</a><a href="r17space2.html">17·space2 · how much fuel does a rocket need? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6cea3a">The general name for a cab computer that enforces permission is <b>automatic train protection</b> (ATP). Counting wheel turns is <b>odometry</b>, checked by a <b>Doppler radar</b> or <b>accelerometer</b>; the place stretch is the <b>confidence interval</b>, and the safe front and safe rear are the <b>max safe front end</b> and <b>min safe rear end</b>. The beacons are <b>balises</b>, in Europe <b>Eurobalises</b>, laid in <b>balise groups</b>. Permission is the <b>movement authority</b>, shown on the <b>driver machine interface</b> as <b>cab signalling</b>. The European system is the <b>European Train Control System</b> (ETCS), part of <b>ERTMS</b>: with beacons at signals it is <b>ETCS Level 1</b>, by radio <b>ETCS Level 2</b>, and with trains proving themselves whole <b>Level 3</b>, now treated as Level 2 with moving block; the radio block computer is the <b>Radio Block Centre</b> (RBC), over <b>GSM-R</b> radio, to be followed by <b>FRMCS</b>. The North American overlay is <b>positive train control</b> (PTC). Whole-train proof is <b>train integrity monitoring</b>, and the rear box an <b>end-of-train device</b> (EOT). A metro’s moving block is worked by <b>communications-based train control</b> (CBTC), and its zone computer is the <b>zone controller</b>. The interlocking computer is a <b>computer-based interlocking</b>, in Britain first <b>Solid State Interlocking</b> (SSI); side guards are <b>flank protection</b>, the reserved stretch the <b>overlap</b>, and piece-by-piece release <b>sectional route release</b>. The vote is <b>two-out-of-three</b> (2oo3) or <b>triple modular redundancy</b>, the pair that must agree <b>two-out-of-two</b> (2oo2), two programs by different teams <b>N-version programming</b> or <b>software diversity</b>, and the highest grade of such systems <b>safety integrity level</b> 4.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9df4ff">The Great Western Railway began fitting its own automatic train control, which warned and braked at signals, in 1906. Germany’s LZB, which talked to trains through a cable along the track, was first shown in 1965 (14rail’s cellar). Solid State Interlocking was developed by British Rail with partners and first used at Leamington Spa in 1985. Moving block came into regular metro service in the 1980s, Vancouver’s SkyTrain of 1985 among the first. ETCS was specified in the 1990s and came into service in the 2000s. A United States law of 2008 required positive train control on main lines carrying passengers or certain hazardous goods, and it was in service on every required line by the end of 2020. John von Neumann studied machines that outvote their own faulty parts in 1956, and Algirdas Avižienis and Liming Chen set out N-version programming in 1977.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

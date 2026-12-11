@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·space5 · How Does a Spacecraft Keep Its Temperature?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17space4.html">← 17·space4 how do ion engines push so gently?</a><a href="r17space6.html">next: 17·space6 how far can a spacecraft talk? →</a></p>
+  <div class="tags"><span class="tag vcls">uncrewed spacecraft</span><span class="tag space">17·space5 · spacecraft</span></div>
+  <h1>How Does a Spacecraft Keep Its Temperature?</h1>
+  <p data-pid="e1ed65">How does a spacecraft keep its temperature? Its electronics make kilowatts of heat, the Sun bakes one side while the other faces cold sky, and in the Earth’s shadow everything cools at once. There is no air to carry heat away, so every watt must leave as glow. 9space found the balance of heat in and heat out, sized a radiator and set a hot and a cold case; 13mech24 showed why sheets of foil stop glow. This page builds the real parts: mirror tiles that glow but barely warm in sunlight, radiator faces chosen where the Sun barely reaches, heaters sized for the cold case, blankets of many shiny layers and why they leak more than the sum says, and heat pipes that carry heat across a panel by boiling and condensing, with a wick to bring the liquid back.</p>
+  <p class="gesture" data-pid="14561d">Keep the Sun’s heat out and let the craft’s own heat glow away. Choose coatings by their two shares and plan with their aged values; size the radiator for the hottest case and the heaters for the coldest. Wrap what must stay warm in shiny layers, each gap a geometric sum of bounces; and spread heat to the radiator by a fluid that boils where it is hot and condenses where it is cool, pulled home by a wick.</p>
+</header>
+
+<section class="class step" data-step="17space51">
+  <h2 class="sthead"><span class="stno">17space51</span>Mirror Tiles on the Radiator Face</h2>
+  <p data-pid="b81efa">Mike designs the thermal system of a communications satellite that hangs over one spot of the equator. It is a box with its antennas facing the Earth and its solar panels sticking out north and south, turning to follow the Sun. Its electronics make 3000 W of heat that must glow away.</p>
+  <p data-pid="8f7c76">The box has six faces. The east and west faces get the Sun full on, once each day; the Earth face is crowded with antennas. The north and south faces get sunlight only at a glancing slant, because the Earth’s axis is tilted: at most about four tenths of full-on, at the solstices, and none at all near the equinoxes. So the radiators go on the north and south faces.</p>
+  <p data-pid="6beded">They are not painted. They are tiled with small squares of quartz glass, silvered on the back. Glass glows heat well, with a glow share near 0.8; the silver behind it sends nearly all the sunlight back out through the glass, so the soak share is under a tenth. From here on, a <i>mirror tile</i> is a glass tile silvered on its back, set on a radiator so that the glass glows and the silver turns the sunlight away. 9space5’s white paint soaks up 0.2 when new and twice that when aged; a mirror tile starts near 0.08 and ages to about 0.15, since the glass protects the silver from the light that darkens paint.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one square metre of Mike’s south face, at 300 K">
+0.8 \times 5.67 \times 10^{-8} \times 300^4 \approx 367\ \text{W} @@ glowed away (9space6)
+0.15 \times 1361 \times 0.4 \approx 82\ \text{W} @@ sun soaked up, aged, solstice
+\htmlClass{new}{367 - 82 = 285\ \text{W net}} @@ against 323 when new
+  </pre>
+  <p data-pid="aa29de">Mirror-tile technique: <b>put radiators on the faces the Sun reaches least, and cover them with glass silvered on the back, which glows nearly as well as black paint but soaks up very little sunlight and keeps that low share far longer than paint; plan with the aged soak share, since it is what the last year will see.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space5.1.1</span><span class="ph understand">understand</span>Why are the radiators of a craft over one spot of the equator put on its north and south faces, and why are they tiled with silvered glass instead of painted white?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space52">
+  <h2 class="sthead"><span class="stno">17space52</span>Radiator Sized Hot, Heaters Sized Cold</h2>
+  <p data-pid="85bf46">Mike’s hot case, by 9space7, is the solstice, late in the satellite’s life, with all its electronics on. His cold case is the longest pass through the Earth’s shadow, about 70 minutes, near the equinox, when some electronics may be switched off and the boxes must not fall below their least safe temperature.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sizing for the hot case">
+A = \tfrac{3000}{367 - 82} @@ heat over net glow per m²
+\htmlClass{new}{A \approx 10.5\ \text{m}^2} @@ north and south together
+  </pre>
+  <p data-pid="40b6cd">Now the cold case. In shadow the boxes make only 1800 W, yet the same 10.5 m² keeps glowing. At 273 K, just above freezing, it sheds more than the boxes make, so the radiator would drag them colder. The gap must be filled by heaters, small strips of resistance wire glued to the panels, each switched on by a thermostat when its spot cools below a set point.</p>
+  <pre class="lines" data-k="ember" data-label="this page: sizing the heaters for the cold case">
+0.8 \times 5.67 \times 10^{-8} \times 273^4 \times 10.5 @@ glow at the least safe temperature
+\approx 2650\ \text{W} @@ 
+\htmlClass{new}{2650 - 1800 \approx 850\ \text{W of heaters}} @@ drawn from the batteries in shadow
+  </pre>
+  <p data-pid="c730f5">Heater power in shadow comes from the batteries, and batteries weigh, so designers work to shrink the gap: they let the boxes run over a wide band of temperatures, link the north and south panels so that the shaded one helps the sunlit one, or fit rows of slats over the radiator, each turned by a coil of two metals that opens them as it warms and closes them as it cools, to hide the radiator when it is cold. Two-case technique: <b>size the radiator so that it sheds the most heat in the hottest case, with aged coatings, and size the heaters to make up what that same radiator sheds beyond the craft’s own heat in the coldest case; every degree the equipment may run colder, and every share of the radiator that can be hidden, cuts the heater power.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space5.2.1</span><span class="ph understand">understand</span>Why is a radiator sized in the hottest case and its heaters in the coldest, and how can a designer reduce the heater power needed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space53">
+  <h2 class="sthead"><span class="stno">17space53</span>Blankets of Many Shiny Layers</h2>
+  <p data-pid="2f2113">Every face of Mike’s satellite that is not a radiator wears a blanket, and so do the fuel tank and the pipes, which must not freeze. 13mech24 showed that N black sheets divide the glow by N + 1. The blanket’s sheets are not black: each is a plastic film a few thousandths of a millimetre thick, coated with aluminium on both faces, with a glow share near 0.03.</p>
+  <p data-pid="4b63a8">Between two shiny sheets, glow bounces. Of what leaves the hot sheet, the cold one soaks up the share ε and sends the rest back; the hot sheet soaks up ε of that and sends the rest out again. The heat that crosses is an endless geometric sum (15i3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one gap between two shiny sheets">
+\varepsilon \textstyle\sum_{n \ge 0} \big((1-\varepsilon)^2\big)^n @@ bounces, each kept share
+= \dfrac{\varepsilon}{1 - (1-\varepsilon)^2} = \dfrac{1}{2/\varepsilon - 1} @@ endless sum (15i3)
+\varepsilon = 0.03:\ \ \tfrac{1}{65.7} @@ of a black gap’s glow
+\htmlClass{new}{10 \text{ sheets: } \tfrac{1}{11 \times 65.7} \approx \tfrac{1}{720}} @@ eleven shiny gaps
+  </pre>
+  <p data-pid="8e3a6c">From here on, a blanket’s <i>leak share</i> is the heat it lets through over what would cross between two black surfaces at the same temperatures. By the sum, ten shiny sheets should give a leak share near 0.0014. Tested blankets give from about 0.005, for large smooth ones, to 0.03, for small ones full of seams: up to twenty times worse.</p>
+  <p data-pid="d7dbab">The reasons are in how a blanket is built. The sheets touch, so heat also crosses by contact; makers lay a fine net of polyester between them to keep the touch to points. The seams, the pins and buttons that hold it on, and the holes where cables pass all leak. Every sheet is punched with tiny holes so that the air between them can escape during launch without ballooning the blanket. Its outside is a tougher film or a cloth of glass fibres, and every layer is wired to the craft’s frame so that charge cannot build up. Blanket technique: <b>a blanket of N shiny sheets, each with glow share ε, ideally passes 1/((N + 1)(2/ε − 1)) of the glow between black surfaces, but contact between sheets, seams, fasteners and holes raise the true leak share many times, so it is measured on each blanket, and past about twenty layers more sheets buy little.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space5.3.1</span><span class="ph understand">understand</span>Why does each gap between two shiny sheets pass so little glow, and why does a real blanket leak far more than the sum predicts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space54">
+  <h2 class="sthead"><span class="stno">17space54</span>A Pipe That Boils and Condenses</h2>
+  <p data-pid="887073">Mike’s busiest boxes, the amplifiers that send the signal home, sit in a row on the south panel and make most of its heat. Aluminium alone would leave them hot and the far corners of the panel cool and wasted. So aluminium tubes run inside the panel’s honeycomb core, under the boxes and out to the corners.</p>
+  <p data-pid="67748a">Each tube is sealed, with its air pumped out and a little ammonia put in, part liquid and part vapour. Its inside wall has fine grooves running its length. Where a box warms the tube, the liquid in the grooves boils; the vapour rushes along the tube to the cooler parts, where it condenses and gives its heat to the panel; the liquid creeps back along the grooves. From here on, a <i>heat pipe</i> is a sealed tube that carries heat as vapour from where it boils to where it condenses, and brings the liquid back through a wick or grooves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one heat pipe carrying 100 W">
+Q = \dot m\, L @@ flow times heat to boil (11chem4)
+L \approx 1.2 \times 10^6\ \text{J/kg} @@ ammonia, near room temperature
+\htmlClass{new}{\dot m = \tfrac{100}{1.2 \times 10^6} \approx 0.3\ \text{kg an hour}} @@ a little fluid carries a lot
+  </pre>
+  <p data-pid="2bce31">Inside the pipe there is almost no air, only the fluid and its own vapour, so the vapour’s pressure is the boiling push at the pipe’s temperature (17chem121). The vapour needs only a tiny pressure drop to flow, so the whole pipe sits within a degree or two of one temperature. That is the point: the panel works as one even radiator. Heat-pipe technique: <b>a sealed tube holding a fluid at its own boiling push carries heat as vapour from the hot end to the cool end at the flow times the heat to boil, with almost no fall in temperature, and a wick or grooves return the liquid; choose a fluid whose boiling push suits the working temperatures, such as ammonia near room temperature.</b></p>
+  <p data-pid="179c5c">Add a store of a gas that does not condense at the cold end, and the gas pushes back the vapour to cover more or less of the pipe as the heat load changes, holding the temperature steadier still. For longer runs, a loop of smooth tubing with the wick only at the hot end carries heat several metres; a station’s far larger loads need pumps (17space7).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space5.4.1</span><span class="ph understand">understand</span>How does a heat pipe carry heat with almost no fall in temperature, and what sets how much fluid must flow to carry a given heat?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space55">
+  <h2 class="sthead"><span class="stno">17space55</span>How Far the Wick Can Lift</h2>
+  <p data-pid="fe4351">Before Mike’s panel flies, Sarah tests it on the ground, where gravity pulls the returning liquid. She finds that if one end of a pipe is raised a centimetre or two above the other, the pipe stops carrying heat: the hot end dries out and its temperature climbs.</p>
+  <p data-pid="cd9b12">The liquid is pulled along by the curve of its surface in the narrow grooves, the same pull that draws water up a thin tube. From here on, the <i>wick pull</i> is that pull as a pressure: about twice the liquid’s surface pull, per metre of edge, over the groove’s radius. It must pay for the liquid’s flow along the pipe and for any height it must climb.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s grooves">
+\Delta p = \tfrac{2 \times 0.021}{0.0002} = 210\ \text{Pa} @@ ammonia, grooves 0.2 mm in radius
+h = \tfrac{210}{610 \times 9.8} \approx 0.035\ \text{m} @@ the most it can lift, with no flow
+\htmlClass{new}{\text{tilt 1 cm: } 1 - \tfrac{1}{3.5} \approx 0.71} @@ of the pull left for flow
+  </pre>
+  <p data-pid="0c9a53">The loss from the flow grows in step with the flow and with the length it travels. So a pipe is rated by the heat it carries times the distance, in watt metres, and that rating falls in step with the wick pull left after the climb. A finer wick pulls harder but also resists the flow more; grooves are coarse but smooth, and suit long, level runs. Wick-limit technique: <b>the wick pull, twice the surface pull over the pore or groove radius, must cover the flow loss, which grows with the heat times the length, plus any climb against gravity; so a pipe carries at most its rating in watt metres, reduced by the share of the pull a climb uses, and on the ground it is tested level or with its hot end lowest.</b></p>
+  <p data-pid="8b725a">In orbit there is no climb, so the full pull goes to flow. That is why the panel is laid out and tested with its pipes level to within a millimetre or so, and why a pipe that works in space may be useless standing on end in a laboratory.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space5.5.1</span><span class="ph understand">understand</span>What limits how much heat a heat pipe can carry, and why does tilting it on the ground reduce that limit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space56">
+  <h2 class="sthead"><span class="stno">17space56</span>Moves to Watch Out For</h2>
+  <p data-pid="2cc995">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{put the radiator on the east face}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the Sun shines full on the east and west faces each day; north and south see only a slant (17space51)
+\text{size the radiator with new coatings}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the last year sees aged coatings that soak up more sunlight; size for those (17space51)
+\text{a bigger radiator is always safer}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it sheds more in the cold case too, and the heaters must make that up from the batteries (17space52)
+\text{ten sheets cut the leak by ten}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; ten shiny sheets ideally cut it by hundreds, but seams and contact raise the true leak many times; the leak share is measured (17space53)
+\text{test the heat pipe standing on end}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; gravity takes the wick pull; test it level or with its hot end lowest (17space55)
+\text{a heat pipe cools the box below the panel}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it only moves heat at nearly one temperature; the radiator must still glow it away (17space54)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space5.6.1</span><span class="ph understand">understand</span>Which move above sizes a thermal part for one case only, and what does the other case then demand?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·space5.7.1</span><span class="tagq">do</span>Choose a craft’s heat load, a coating’s new and aged soak shares and its glow share, and size its radiator for the hot case and its heaters for the cold case.</div>
+  <div class="chq"><span class="chid">17·space5.7.2</span><span class="tagq">make</span>Make a blanket design for a fuel line, saying how many sheets, what goes between them and how it is held on, and estimate how its true leak share compares with the ideal.</div>
+  <div class="chq"><span class="chid">17·space5.7.3</span><span class="tagq">converse</span>A shiny surface is a poor glower and a poor soaker of glow. Say whether a surface that glows poorly must also soak up sunlight poorly, and give a coating that shows why or why not.</div>
+  <div class="chq"><span class="chid">17·space5.7.4</span><span class="tagq">edge</span>Say what happens to a heat pipe when its fluid freezes or when it is heated above the temperature at which its liquid and vapour can no longer be told apart, and how a designer chooses a fluid for a craft going far from the Sun.</div>
+  <div class="chq"><span class="chid">17·space5.7.5</span><span class="tagq">open</span>The true leak share of a blanket is measured, not predicted, because its seams and contacts are hard to model. Say what you would measure, on what shapes of blanket, to build a rule that predicts it from the design.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17space4.html">← 17·space4 · how do ion engines push so gently?</a><a href="r17space6.html">17·space6 · how far can a spacecraft talk? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="610b24">The soak share is the <b>solar absorptance</b> α and the glow share the <b>infrared emittance</b> ε. Mirror tiles are <b>optical solar reflectors</b>, a kind of <b>second-surface mirror</b>; silvered or aluminised plastic film used the same way is <b>silvered Teflon</b> or <b>second-surface film</b>. The craft over one spot of the equator is a <b>geostationary satellite</b>, its north and south faces its <b>radiator panels</b>; values for new and aged coatings are <b>beginning of life</b> and <b>end of life</b>. Thermostatic heaters are <b>survival heaters</b>, and the slats are <b>thermal louvers</b>, turned by a <b>bimetallic spring</b>. A blanket is <b>multi-layer insulation</b>, its sheets often <b>aluminised Kapton</b> or <b>Mylar</b>, its net a <b>polyester spacer</b>, its outer cloth <b>beta cloth</b>, and its leak share its <b>effective emittance</b>. The gap formula is the <b>parallel-plate radiation exchange</b> formula. The heat pipe’s grooved form is an <b>axial groove heat pipe</b>, the gas-buffered one a <b>variable conductance heat pipe</b>, the loop a <b>loop heat pipe</b>; the pipes in the panel are <b>embedded heat pipes</b>. The wick pull is the <b>capillary pressure</b>, its limit the <b>capillary limit</b>, the rating the <b>transport capacity</b>, and the boiling push the <b>vapour pressure</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="dc8558">Richard Gaugler of General Motors patented the heat pipe idea in 1944. George Grover at Los Alamos built heat pipes in 1963 and gave them the name, and they first flew in space in the 1960s. Optical solar reflectors came into use on satellites in the 1960s and 1970s. Multi-layer insulation grew out of the shiny-layer insulation of tanks for very cold liquids in the 1950s, and has wrapped nearly every spacecraft since.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

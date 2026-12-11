@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·aero · Where Must the Weight Sit for a Plane to Fly Straight?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13marine.html">← 13·marine how does a ship trim when you load it?</a><a href="r13aero2.html">next: 13·aero2 what systems keep an airliner running? →</a></p>
+  <div class="tags"><span class="tag vcls">prop aircraft</span><span class="tag aero">13·aero · aircraft</span></div>
+  <h1>Where Must the Weight Sit for a Plane to Fly Straight?</h1>
+  <p data-pid="9acebf">Where must the weight sit for a plane to fly straight? A light plane is a bar balanced in the air: its weight pulls down at its balance point, and its wing and tail lift it at their own places. When a gust tips the nose up, both surfaces gain lift, and whether the plane tips back or tips further depends on where those gains act compared with the balance point. This page finds a real plane’s balance point from three scales and a loading sheet, as 12phys3 added turning effects, finds the place where its gains of lift act, takes the slope of the turning effect against the angle, as rung 13 takes slopes, and reads the limits a pilot must load inside.</p>
+  <p class="gesture" data-pid="b1078d">Measure every arm from one datum, multiply each weight by its arm, and divide the total moment by the total weight to get the balance point. Do the same with the lifts each surface gains for one degree more angle, and you get the neutral point. Keep the balance point ahead of it, by a share of the wing’s chord, and the plane returns of itself.</p>
+</header>
+
+<section class="class step" data-step="13aero1">
+  <h2 class="sthead"><span class="stno">13aero1</span>Weighing the Plane on Three Scales</h2>
+  <p data-pid="88d4d0">Claire’s flying club has fitted new radios to its four-seat plane, so the plane must be weighed again. It is rolled onto three scales, one under each wheel, and levelled by the marks in its book. The nose wheel reads 1,800 N and each main wheel 2,600 N.</p>
+  <p data-pid="344e04">The maker’s book fixes an upright plane across the aircraft, here the front face of the firewall behind the engine. From here on, that plane is the <i>datum</i>, a place’s <i>arm</i> is its distance behind the datum, negative ahead of it, and a weight’s <i>moment</i> is the weight times its arm. The nose wheel sits at an arm of minus 0.30 m and the main wheels at 1.45 m.</p>
+  <p data-pid="cd8602">The whole weight acts as if it hung at one place, 12phys4’s balance point. Turning effects about one place add with their signs, as in 12phys3, so the total weight times the balance point’s arm must equal the sum of the moments.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the club’s plane, empty">
+1800 + 2 \times 2600 = 7000 \text{ N} @@ the empty weight
+1800 \times (-0.30) = -540 \text{ N m} @@ the nose wheel’s moment
+2 \times 2600 \times 1.45 = 7540 \text{ N m} @@ the main wheels’ moment
+\htmlClass{new}{7000 \div 7000 = 1.00 \text{ m}} @@ the empty balance point’s arm
+  </pre>
+  <p data-pid="cc6b85">Datum technique: <b>measure every arm from one fixed datum, multiply each weight by its arm, add the weights and add the moments; the balance point’s arm is the total moment over the total weight.</b> The datum may be put anywhere, and some makers put it ahead of the nose so that every arm is positive. An arm means nothing without the datum it was measured from, which is why the book names it first. The empty weight and its arm are written into the plane’s records and used for every flight until the plane is changed and weighed again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·aero.1.1</span><span class="ph understand">understand</span>Why is a plane’s balance point found as its total moment over its total weight, and why must every arm be measured from one datum?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13aero2">
+  <h2 class="sthead"><span class="stno">13aero2</span>Loading It, and Burning the Fuel</h2>
+  <p data-pid="bc6ae1">Randy fills in the loading sheet for a trip. Two people sit in the front seats at an arm of 0.95 m, two in the back at 1.85 m, bags go in the locker at 2.40 m, and the fuel sits in the wings at 1.20 m. Each line of the sheet is a weight, its arm and its moment, and the sheet adds them as Claire’s scales were added.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>item</th><th>weight</th><th>arm</th><th>moment</th></tr>
+    <tr><th>empty plane</th><td>7000 N</td><td>1.00 m</td><td>7000 N m</td></tr>
+    <tr><th>front seats</th><td>1500 N</td><td>0.95 m</td><td>1425 N m</td></tr>
+    <tr><th>back seats</th><td>1400 N</td><td>1.85 m</td><td>2590 N m</td></tr>
+    <tr><th>fuel</th><td>1000 N</td><td>1.20 m</td><td>1200 N m</td></tr>
+    <tr><th>bags</th><td>300 N</td><td>2.40 m</td><td>720 N m</td></tr>
+    <tr><th>total</th><td>11 200 N</td><td></td><td>12 935 N m</td></tr>
+  </table></div>
+  <p data-pid="028838">The book gives its limits as shares of the wing’s chord, not as arms. From here on, the <i>mean chord</i> is the chord of a plain rectangular wing that stands in for the real one; on this plane it is 1.60 m long and starts at an arm of 0.70 m. The balance point is given as its distance behind that start, as a share of the mean chord.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s loading">
+12\,935 \div 11\,200 \approx 1.155 \text{ m} @@ the balance point’s arm
+(1.155 - 0.70) \div 1.60 \approx 0.284 @@ about 28 percent of the chord
+  </pre>
+  <p data-pid="5e38ca">As fuel burns, its weight and moment leave together. Write the arm after burning a weight f of fuel at arm a as (M less a times f) over (W less f), and take its slope at f equal to 0 by 13i’s quotient technique: it comes to the balance point’s arm less a, over W.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the slope as fuel burns">
+\tfrac{d}{df}\,\tfrac{M - a f}{W - f} = \tfrac{M - aW}{(W - f)^2} @@ 13i, then tidy the top
+\text{at } f = 0:\ \tfrac{1.155 - 1.20}{11\,200} @@ balance arm less fuel arm, over W
+\htmlClass{new}{\approx -0.004 \text{ m per } 1000 \text{ N burned}} @@ it creeps forward
+  </pre>
+  <p data-pid="5e2569">Fuel-burn technique: <b>burning fuel moves the balance point away from the fuel’s arm, at a rate of the balance point’s arm less the fuel’s arm, over the weight, for each newton burned; fuel behind the balance point moves it forward as it burns, and fuel ahead of it moves it back.</b> On Randy’s trip the change is small. A plane whose tank sits far from its balance point can move a long way between take-off and landing, so both must be checked.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·aero.2.1</span><span class="ph understand">understand</span>How is a loading sheet turned into a balance point, and which way does the balance point move as fuel burns?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13aero3">
+  <h2 class="sthead"><span class="stno">13aero3</span>Where the Extra Lift Acts</h2>
+  <p data-pid="75a816">Jean flies the club’s plane level at cruise speed when a gust tips the nose up by one degree. The wing now meets the air one degree more steeply and gains 2,800 N of lift; the tailplane gains 200 N. Within the range a plane flies in, each gain is the same for every extra degree, so each lift is a linear function of the angle, and its slope (13a4) is its gain per degree.</p>
+  <p data-pid="455906">Measured on wings of every ordinary shape, a change of lift acts at about a quarter of the chord back from the leading edge, whatever the angle. From here on, that place is the surface’s <i>lift-change point</i>. On this plane the wing’s is at an arm of 0.70 plus 0.40 m, and the tailplane’s is 4.80 m further back. The tailplane gains little because it is small, and because the air the wing throws down tips with the wing, so the tail feels only part of each degree.</p>
+  <p data-pid="a300f0">From here on, the <i>neutral point</i> is the balance point of the gains: the place where the wing’s and the tail’s gains of lift together act. It is found exactly as the loading sheet found the balance point, with gains in place of weights.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gains for one degree">
+2800 \times 1.10 = 3080 @@ the wing’s gain times its arm
+200 \times 5.90 = 1180 @@ the tail’s gain times its arm
+(3080 + 1180) \div 3000 = 1.42 \text{ m} @@ the neutral point’s arm
+\htmlClass{new}{(1.42 - 0.70) \div 1.60 = 0.45} @@ 45 percent of the mean chord
+  </pre>
+  <p data-pid="ff017c">Neutral-point technique: <b>weight each lifting surface’s lift-change point by the lift it gains for one degree, add the moments and divide by the total gain; that place, the neutral point, is set by the plane’s shape and not by its load.</b> A bigger tailplane, or one on a longer arm, moves the neutral point back. The engine’s pull and the propeller’s stream move it a little too, which is why makers find it in flight tests as well as on paper.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·aero.3.1</span><span class="ph understand">understand</span>What is a plane’s neutral point, how is it found from its wing and tail, and why does loading the plane not move it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13aero4">
+  <h2 class="sthead"><span class="stno">13aero4</span>The Balance Point Ahead of the Neutral Point</h2>
+  <p data-pid="fcdc8d">Back to Jean’s gust. The total gain of 3,000 N for each degree acts at the neutral point, at 1.42 m. With Randy’s loading the balance point is at 1.155 m, so the gain acts 0.265 m behind it. A lift behind the balance point turns the nose down: the gust is undone.</p>
+  <p data-pid="bb5e04">Write the turning effect about the balance point, nose up counted positive, as a function of the angle. Its slope is the total gain times the arm from the neutral point forward to the balance point, which is negative when the neutral point lies behind.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s plane with Randy’s loading">
+\text{slope} = 3000 \times (1.155 - 1.42) @@ gain times arm, signs kept
+\approx -795 \text{ N m per degree} @@ each degree up brings a turn down
+\htmlClass{new}{(1.42 - 1.155) \div 1.60 \approx 0.17} @@ the margin: about 17 percent
+  </pre>
+  <p data-pid="a2abd3">From here on, the <i>margin</i> is the distance from the balance point back to the neutral point, as a share of the mean chord. A balance point on the neutral point gives a slope of 0: the plane holds any angle it is put at, with nothing to bring it back. A balance point behind it gives a positive slope, and each gust grows.</p>
+  <p data-pid="284428">Margin technique: <b>the turning effect about the balance point changes with the angle at a slope of the total lift gained per degree times the balance point’s arm less the neutral point’s; the plane returns of itself only when that slope is negative, with the balance point ahead, and the margin says how firmly.</b> The pilot feels the margin in the stick. A large margin takes a large elevator movement, and a heavy pull, to change the angle; a small one makes the plane light and quick, and a margin near 0 leaves it with no feel at all.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·aero.4.1</span><span class="ph understand">understand</span>Why must the balance point lie ahead of the neutral point, and what does a pilot feel as the margin grows or shrinks?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13aero5">
+  <h2 class="sthead"><span class="stno">13aero5</span>Limits for Take-Off and for Landing</h2>
+  <p data-pid="44ca95">The book for Claire’s plane allows the balance point between 15 and 35 percent of the mean chord. The back limit, 35 percent, leaves a margin of at least 10 percent, so the plane always returns of itself. The front limit is set by the elevator: with the balance point far forward, the tail must push down hard to hold the nose up at the slowest speeds of a landing, and below some point it cannot.</p>
+  <p data-pid="a0264a">Mike flies with the other front seat empty, two passengers in the back, 800 N of bags and 1,000 N of fuel, and will burn 800 N on the way. Fuel ahead of the balance point moves it back as it burns, by 13aero2’s fuel-burn technique, so landing is the worse case.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s loading">
+7000 + 760 + 3700 + 1920 + 1200 = 14\,580 @@ moments: plane, pilot, back, bags, fuel
+14\,580 \div 11\,600 \approx 1.257 \to 34.8\% @@ at take-off: just inside
+13\,620 \div 10\,800 \approx 1.261 \to 35.1\% @@ at landing: outside
+\htmlClass{new}{13\,770 \div 11\,600 \approx 1.187 \to 30.4\%} @@ one passenger moved to the front
+  </pre>
+  <p data-pid="438466">Moving one passenger of 900 N from the back seats to the empty front seat brings the balance point to 30 percent, inside the limits at both ends of the trip. Limits are drawn as an area in the book, with weight up the side and balance point across: at heavy weights the front limit is often moved back, because more weight on the nose asks more of the elevator.</p>
+  <p data-pid="c7faa7">Envelope technique: <b>check the balance point at take-off, at landing and wherever the load changes between, against the front and back limits for the weight; the back limit keeps a least margin for steadiness, and the front limit keeps enough elevator to raise the nose at the slowest speeds.</b> Inside the limits a forward balance point still has a price: the tail’s downward push adds to what the wing must lift, so the plane stalls a little faster and drags a little more.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·aero.5.1</span><span class="ph understand">understand</span>What sets the front and the back limits on a plane’s balance point, and why must the loading be checked for landing as well as for take-off?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13aero6">
+  <h2 class="sthead"><span class="stno">13aero6</span>Moves to Watch Out For</h2>
+  <p data-pid="c6cc13">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{balance arm} = \text{average of the arms}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; each arm counts by its weight: total moment over total weight (13aero1)
+\text{arms taken from two datums, added}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every arm comes from one datum, or the moments mean nothing (13aero1)
+\text{fuel burns: balance point moves toward the tank}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it moves away from the fuel’s arm (13aero2)
+\text{neutral point moves with the load}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is set by the shape; the load moves only the balance point (13aero3)
+\text{balance point behind neutral point: steadier}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the slope turns positive and each gust grows (13aero4)
+\text{inside limits at take-off, so at landing}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; burning fuel moves the balance point, so check landing too (13aero5)
+\text{as far forward as the limit allows} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; allowed, but the tail pushes down, so stall speed and drag rise (13aero5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·aero.6.1</span><span class="ph understand">understand</span>Which move above lets the balance point drift outside its limits during a flight, and what check catches it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·aero.7.1</span><span class="tagq">do</span>Choose a plane’s empty weight and arm, a loading of seats, fuel and bags, and its limits, and find whether the balance point lies inside them at take-off and at landing.</div>
+  <div class="chq"><span class="chid">13·aero.7.2</span><span class="tagq">make</span>Make a loading rule a pilot could use without a sheet, such as which seats to fill first, for a plane whose fuel sits behind the balance point, and show it keeps the balance point inside the limits.</div>
+  <div class="chq"><span class="chid">13·aero.7.3</span><span class="tagq">converse</span>A plane whose balance point sits ahead of its neutral point returns of itself after a gust. Decide whether a plane that returns of itself must have its balance point ahead of its neutral point, and give a reason.</div>
+  <div class="chq"><span class="chid">13·aero.7.4</span><span class="tagq">edge</span>Say what happens to the margin, to the stick force and to the stall speed as the balance point is moved forward to the front limit and then back toward the neutral point.</div>
+  <div class="chq"><span class="chid">13·aero.7.5</span><span class="tagq">open</span>Some aircraft are built with the balance point behind the neutral point and kept straight by a computer moving the controls many times a second. Say what such a design gains, and what you would test before trusting it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13marine.html">← 13·marine · how does a ship trim when you load it?</a><a href="r13aero2.html">13·aero2 · what systems keep an airliner running? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="bfb1f7">The balance point is the <b>centre of gravity</b> (CG). The datum, arm and moment keep their names, <b>datum</b>, <b>arm</b> and <b>moment</b>, and finding the CG from them is <b>weight and balance</b>; the weighed figure is the <b>basic empty weight</b>, and the loading sheet a <b>load and trim sheet</b> or <b>loading manifest</b>. The mean chord is the <b>mean aerodynamic chord</b> (MAC), and a CG given as a share of it is in <b>percent MAC</b>. The lift-change point is the <b>aerodynamic centre</b>, near the <b>quarter-chord</b> point; the lift gained per degree is the <b>lift curve slope</b>, and the wing’s thrown-down air is its <b>downwash</b>. The balance point of the gains is the <b>neutral point</b> (strictly the <b>stick-fixed neutral point</b>), the turning effect about the CG is the <b>pitching moment</b>, and its slope against angle of attack is <b>C<sub>mα</sub></b>; a negative slope is <b>positive longitudinal static stability</b>, and the margin is the <b>static margin</b>. The allowed area of weight and CG is the <b>CG envelope</b>, with its <b>forward</b> and <b>aft CG limits</b>, and holding the plane at an angle with the elevator is <b>trim</b>. A plane kept straight by a computer with its CG behind the neutral point has <b>relaxed stability</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1ae9c1">George Cayley gave his gliders a tail for steadiness, in a model glider of 1804. Alphonse Pénaud flew his rubber-driven Planophore in 1871, with its tailplane set at a smaller angle than its wing, and showed that it flew steadily. G. H. Bryan worked out the motions of a plane after a gust in his book Stability in Aviation in 1911. Max Munk showed in the 1920s that a thin wing’s change of lift acts at its quarter chord. S. B. Gates set out the neutral point and the static margin at the Royal Aircraft Establishment in the late 1930s and 1940s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

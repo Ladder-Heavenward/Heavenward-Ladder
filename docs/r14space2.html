@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·space2 · How Does a Rover Cross Rough Ground?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14space.html">← 14·space how is a spacecraft powered?</a><a href="r14marine4.html">next: 14·marine4 how is a craft powered under water? →</a></p>
+  <div class="tags"><span class="tag vcls">lander and rover</span><span class="tag space">14·space2 · spacecraft</span></div>
+  <h1>How Does a Rover Cross Rough Ground?</h1>
+  <p data-pid="96ce60">How does a rover cross rough ground? No one can walk out to free it, so every rock, slope and patch of sand is judged from far away and crossed slowly. 12auto3 shared a rover’s weight among six wheels on pinned beams. This page puts that suspension to work: how it climbs a rock, steers and leans on a slope; then the wheels themselves, how far they sink and slip in loose ground and how a rover knows it is stuck; and last the lander that sets it down, its crushing legs, its footpads, and the other ways down when legs will not do.</p>
+  <p class="gesture" data-pid="96f420">Let the beams keep every wheel on the ground and every wheel push. Spread the weight over enough wheel to keep it from sinking, watch the slip, and stop before the wheel digs in. To land, spend the energy of motion and of the last drop crushing something over a long enough stroke, and stand on feet wide enough not to sink or tip.</p>
+</header>
+
+<section class="class step" data-step="14space21">
+  <h2 class="sthead"><span class="stno">14space21</span>Six Wheels Over a Rock</h2>
+  <p data-pid="314625">Evita drives a rover of about 900 kg on Mars, where g is about 3.71 N for each kilogram. Its six wheels, each 0.5 m across, hang on 12auto3’s rocker and bogie on each side, so on level ground each wheel carries about a sixth of the weight.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s rover on level ground">
+900 \times 3.71 \approx 3340 \text{ N} @@ its weight on Mars
+\htmlClass{new}{3340 \div 6 \approx 557 \text{ N each}} @@ every wheel (12auto3)
+  </pre>
+  <p data-pid="352ea1">Every wheel has its own motor inside its hub. When the front wheel meets a rock, it cannot roll up the face by itself: the middle and back wheels push it hard against the rock, and its own motor turns it up the face. The bogie tips on its pin so the middle wheel stays down; when the middle wheel meets the rock the rocker tips and the bogie carries the front wheel on. Because no wheel is lifted or pressed hard, each keeps its share of grip all the way over. Such a rover climbs rocks a little taller than its wheels are across.</p>
+  <p data-pid="c5b329">There are no springs. A sprung car bounces at speed, but Evita’s rover drives at a few centimetres a second, so nothing bounces and the beams alone set the loads. The body rides on 12auto3’s averaging bar, so it tilts half as much as one rocker does. For the cruise to Mars the beams fold under the body, and they lock open as it lands.</p>
+  <p data-pid="8d87d3">Climbing technique: <b>on a rocker and bogie every driven wheel keeps its share of the weight as it rises, so the wheels behind push a blocked wheel into a rock while its own motor turns it up the face; the rover climbs a rock about as tall as a wheel is across, and needs no springs because it moves too slowly to bounce.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·space2.1.1</span><span class="ph understand">understand</span>How do the beams and the wheel motors of a rocker and bogie together get a wheel over a rock, and why does the rover need no springs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14space22">
+  <h2 class="sthead"><span class="stno">14space22</span>Steering at the Corners, Leaning on a Slope</h2>
+  <p data-pid="ef95c7">Evita’s four corner wheels each have a second motor that turns the wheel about an upright axis; the middle pair cannot steer. To turn on the spot she sets the four corner wheels square to the lines joining each one to the middle of the rover. All six turn about that middle, and the middle wheels, nearest it, scrub a little. To bend a path she steers the corners so that every wheel’s axle points to one turning point, as 12auto5’s turning point did for two speeds.</p>
+  <p data-pid="c08da1">On a slope across her path the balance point moves toward the lower wheels. By 12mech3’s tip technique the rover tips over when the slope rises, for each metre across, more than half the track over the balance point’s height. Her track is 2.8 m and her balance point about 1 m up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita across a slope">
+2.8 \div 2 = 1.4 \text{ m} @@ half the track
+1.4 \div 1.0 = 1.4 @@ rise per metre across that tips it
+\htmlClass{new}{1.4 > 1} @@ stands even on a 45 degree slope
+  </pre>
+  <p data-pid="f0965f">Loose sand slides from under the wheels long before that, so drivers keep tilts to well under half that much. They map the ground from the rover’s own pictures and check the tilt the rover would take at every step of a planned path before they send it.</p>
+  <p data-pid="cf4d30">Corner-steering technique: <b>steer a six-wheeled rover by its four corner wheels, pointing every axle at one turning point, or at the middle to turn on the spot; it tips on a cross-slope that rises more than half the track over the balance point’s height for each metre across, and is driven well inside that, where the ground still holds.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·space2.2.1</span><span class="ph understand">understand</span>How does a rover steered only at its corners turn on the spot, and what sets the cross-slope on which it would tip?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14space23">
+  <h2 class="sthead"><span class="stno">14space23</span>Wheels Made for Loose Ground</h2>
+  <p data-pid="fba171">A rover’s wheel has no air in it: air would leak into empty space and stiffen in the cold. Evita’s wheels are drums cut from one block of aluminium, 0.4 m wide, with a thin skin and raised ribs across the tread, like 9auto53’s grousers. Thin curved spokes join drum to hub and give a little over sharp stones. The rover that crews drove on the Moon used tyres of woven steel wire with metal strips across the tread instead.</p>
+  <p data-pid="675525">A wheel sinks until the soil under it bears its load. By 9auto52 the push on the soil is the load over the area of the wheel touching it. Say each wheel of Evita’s touches a patch 0.4 m wide and 0.15 m long.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one wheel’s push on the soil">
+0.4 \times 0.15 = 0.06 \text{ m}^2 @@ the patch
+557 \div 0.06 \approx 9300 \text{ Pa} @@ on Mars
+\htmlClass{new}{1470 \div 0.06 \approx 24\,500 \text{ Pa}} @@ the same rover on Earth
+  </pre>
+  <p data-pid="340c06">Low gravity helps sinking but not grip. Mars sand is loose and hardly sticky, so by 9auto53 its push is its grip share times the weight: about three eighths of the weight gives about three eighths of the push, and the share of push to weight is the same as on Earth. So a rover is tested on Earth sand with a stripped copy of about three eighths of its mass, which presses and pushes as the real one will on Mars. A wheel that sinks also climbs out of its own rut all the time, so wide wheels that sink less roll with less drag.</p>
+  <p data-pid="171100">Rover-wheel technique: <b>a rover wheel is a stiff metal drum with ribs, made wide so that its load over its patch stays low and it sinks little; in loose ground the push it gets is the grip share times its load, so low gravity cuts the push in step with the weight, and a copy of the same weight tests it on Earth.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·space2.3.1</span><span class="ph understand">understand</span>Why is a rover wheel made wide and with no air in it, and why does low gravity not change the share of push to weight in loose sand?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14space24">
+  <h2 class="sthead"><span class="stno">14space24</span>Slip, and Knowing When You Are Stuck</h2>
+  <p data-pid="4b5bb8">Evita sends a drive of ten turns of the wheels. One turn rolls the rim π times 0.5 m. The rover’s cameras compare the ground in pictures taken before and after, and find how far it truly moved. From here on, that is the rover’s <i>seen distance</i>. With 9auto54’s slip as the shortfall over the rim distance:</p>
+  <pre class="lines" data-k="ember" data-label="this page: a drive up a sandy rise">
+10 \times \pi \times 0.5 \approx 15.7 \text{ m} @@ what the rims rolled
+9.4 \text{ m} @@ the seen distance
+\htmlClass{new}{(15.7 - 9.4) \div 15.7 \approx 40\%} @@ slip
+  </pre>
+  <p data-pid="2cee3e">Past the bend of 9auto54’s curve more slip buys no push and the ribs dig in. So the rover drives in short steps, checks its slip after each, and stops by itself when the slip passes the limit Evita set. Then she backs it out the way it came, on ground that held. One rover dug in to its hubs on a sand ripple and took weeks to free; another broke through a crust into soft sand and never left.</p>
+  <p data-pid="e8cb98">Sharp rocks are the other danger: the thin skin can tear. When the front wheel climbs, the wheels behind push it into the rock. So a rover can slow the wheels behind a climbing wheel just enough that it is not rammed, and the drivers choose paths across smooth sand between rocky patches.</p>
+  <p data-pid="982e00">Seen-slip technique: <b>a rover finds its slip by comparing what its rims rolled with the distance its cameras see it move; it drives in short steps, stops by itself when the slip passes a set limit, and backs out on its own tracks, since past the bend more slip only digs it in.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·space2.4.1</span><span class="ph understand">understand</span>How does a rover far from any driver find its own slip, and what does it do when the slip grows too large?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14space25">
+  <h2 class="sthead"><span class="stno">14space25</span>Legs That Crush to Stop</h2>
+  <p data-pid="ec6cb4">Jean’s team designs a lander of 2,000 kg for the Moon, where g is about 1.62 N for each kilogram. It brakes on its engine (14nav2) and comes down the last metres at about 2 m/s, then shuts the engine off as probes under its feet touch the ground. Its four legs must take up the rest.</p>
+  <p data-pid="9adfbe">Each leg is a strut that slides inside a tube packed with aluminium honeycomb, a metal comb of thin cells. Pressed end on, the comb crushes at a nearly steady force, so it stops the lander gently and does not throw it back up as a spring would. It works once. From here on, the slide of the strut as the comb crushes is the <i>stroke</i>. By 13mech43 the comb must take the energy of motion and the drop through the stroke.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s lander, stroke 0.2 m">
+\tfrac{1}{2} \times 2000 \times 2^2 = 4000 \text{ J} @@ energy of motion
+2000 \times 1.62 \times 0.2 \approx 650 \text{ J} @@ the drop through the stroke
+4650 \div 0.2 \approx 23\,000 \text{ N} @@ crushing force
+\htmlClass{new}{4650 \div 0.4 \approx 11\,600 \text{ N}} @@ stroke 0.4 m: about half
+  </pre>
+  <p data-pid="d50589">On a slope one leg lands first and takes most of the work, so each leg is sized for nearly all of it. A longer stroke halves the force, as 14phys6’s helmet spread the blow, but makes the legs longer and heavier and leaves the lander lower; the comb’s length is chosen for the fastest touch and the worst slope the team allows.</p>
+  <p data-pid="b69ed1">Crushing-leg technique: <b>a landing leg stops the lander by crushing a comb at a nearly steady force through a stroke; the force is the energy of motion plus the weight times the stroke, over the stroke, so a longer stroke softens the stop; size each leg for nearly the whole of it, since one leg may land first.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·space2.5.1</span><span class="ph understand">understand</span>How does a crushing leg take up a lander’s energy of motion, and what does a longer stroke buy and cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14space26">
+  <h2 class="sthead"><span class="stno">14space26</span>Footpads, Spread, and Other Ways Down</h2>
+  <p data-pid="76b4e4">Jean’s lander stands on round footpads nearly a metre across. As 9auto52’s tracks spread a machine, the pads spread the lander’s weight so that each foot presses lightly on dust whose depth no one knows. Each pad turns on a ball joint, so it lies flat on a tilted rock.</p>
+  <p data-pid="f8f7f0">The legs splay far out from the body. By 12mech3’s tip technique, the lander tips if the ground rises, for each metre across, more than half the spread of its feet over the height of its balance point; and it can tip if it is still drifting sideways when it lands, or if one foot lands on a rock. So the spread is chosen against the worst slope and drift allowed, and the heavy tanks sit low.</p>
+  <p data-pid="97d4f7">A large rover cannot stand on a lander and drive down a ramp onto unknown rocks without great extra mass. Smaller rovers for Mars rode down inside clusters of airbags that bounced across the ground, then deflated, and the rover drove off its folded base. The largest were lowered on cables from a rocket stage hovering a few metres up, landed on their own six wheels and rocker and bogie, and the stage flew off to crash at a distance.</p>
+  <p data-pid="ccbf1e">Landing-stance technique: <b>a lander spreads its weight on wide footpads that swivel to lie flat, and splays its legs so that half their spread over the balance point’s height beats the worst cross-slope and drift; where a craft is too large to stand on legs and drive down, it lands inside airbags or is lowered on cables onto its own wheels.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·space2.6.1</span><span class="ph understand">understand</span>What do a lander’s footpads and the spread of its legs each guard against, and why might a large rover be landed on its own wheels instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14space27">
+  <h2 class="sthead"><span class="stno">14space27</span>Moves to Watch Out For</h2>
+  <p data-pid="84b172">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{fit springs: rough ground needs them}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; at a few centimetres a second nothing bounces; the beams set the loads (14space21)
+\text{steer the middle wheels too} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; possible, but more motors and mass; corner steering turns it on the spot (14space22)
+\text{lower gravity, more grip per newton}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; in loose sand the grip share is the same; push falls with the weight (14space23)
+\text{keep driving: more slip, more push}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; past the bend it only digs in; stop and back out (14space24)
+\text{a stiff spring in each leg}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a spring throws the lander back up; a crushing comb keeps the energy (14space25)
+\text{share the landing over four legs}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; one leg may land first; size each for nearly all of it (14space25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·space2.7.1</span><span class="ph understand">understand</span>Which move above expects a rover to get more push from loose sand where gravity is weaker, and how does the push really change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·space2.8.1</span><span class="tagq">do</span>Choose a lander’s mass, the gravity where it lands, its touchdown speed and a stroke, and find the crushing force its legs need and how that force changes if the stroke is doubled.</div>
+  <div class="chq"><span class="chid">14·space2.8.2</span><span class="tagq">make</span>Design the wheels for a small rover meant for a world with very low gravity and fine dust, and say how you would choose their width, ribs and material.</div>
+  <div class="chq"><span class="chid">14·space2.8.3</span><span class="tagq">converse</span>A rover with a rocker and bogie keeps all six wheels on the ground. Decide whether a rover with all six wheels on the ground can always move forward, and give a case where it cannot.</div>
+  <div class="chq"><span class="chid">14·space2.8.4</span><span class="tagq">edge</span>Say what happens to a crushing leg’s force as its stroke shrinks toward nothing, and what that says about landing on rigid legs.</div>
+  <div class="chq"><span class="chid">14·space2.8.5</span><span class="tagq">open</span>Rover drivers judge sand from pictures before they send a drive. Say how you would predict, from pictures and a few test drives, which patches of loose ground a rover could cross without getting stuck.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14space.html">← 14·space · how is a spacecraft powered?</a><a href="r14marine4.html">14·marine4 · how is a craft powered under water? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="898031">The suspension is the <b>rocker-bogie</b>, its averaging bar the <b>differential bar</b> or <b>differential</b>, and the hub motors <b>wheel drive actuators</b>; the corner wheels are steered by <b>steering actuators</b>, and turning on the spot is a <b>point turn</b>. The tipping limit is the <b>static stability</b> of the rover, against a <b>tip-over angle</b>, and the planned check is part of <b>terrain assessment</b> and <b>hazard avoidance</b>. The ribs are <b>grousers</b>, and the study of wheels in soft ground is <b>terramechanics</b>; the sinking is <b>sinkage</b>, the drag of climbing out of the rut <b>compaction resistance</b> or <b>rolling resistance</b>, and the push less the drags the <b>drawbar pull</b>. The Moon rover was the <b>Lunar Roving Vehicle</b>, its tyres a <b>wire mesh</b>; a weight-matched test copy is a <b>mass-reduced test rover</b>. The seen distance comes from <b>visual odometry</b>, and the rover’s own stop is a <b>slip check</b>; slowing the wheels behind a climbing one is <b>traction control</b>. The crushing comb is <b>crushable honeycomb</b>, a <b>crushable energy absorber</b>, in the leg’s <b>primary strut</b>; the probes are <b>lunar surface sensing probes</b>, the pads <b>footpads</b>, and the spread the <b>landing gear footprint</b>. The airbags are an <b>airbag landing system</b>, and the cable lowering the <b>sky crane</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="fe553a">Donald Bickler designed the rocker-bogie at the Jet Propulsion Laboratory in the late 1980s; it first went to Mars on Sojourner in 1997, and then on Spirit, Opportunity, Curiosity and Perseverance. Mieczysław Bekker founded the study of vehicles in soft ground in the 1950s and 1960s and worked on the wheels of the Lunar Roving Vehicle, driven on the Moon by Apollo crews in 1971 and 1972. The Apollo Lunar Module landed on legs with crushable honeycomb from 1969. Opportunity was dug into a ripple for weeks in 2005, and Spirit, caught in soft soil in 2009, never drove free. Mars Pathfinder landed on airbags in 1997, and Curiosity was lowered by sky crane in 2012.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12·aero5 · How Does a Piston Aero Engine Cope With Height?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r12aero4.html">← 12·aero4 how does a plane know its speed and height?</a><a href="r12rail2.html">next: 12·rail2 how does a steam locomotive push? →</a></p>
+  <div class="tags"><span class="tag vcls">prop aircraft</span><span class="tag aero">12·aero5 · aircraft</span></div>
+  <h1>How Does a Piston Aero Engine Cope With Height?</h1>
+  <p data-pid="3cc35d">How does a piston aero engine cope with height? A light plane’s engine is close kin to a car’s, but a car rarely climbs far, while a plane spends its working life high in thin air. Each turn, the engine can burn only the fuel the air it swallows will burn, and higher up that air is thinner. This page finds how fast the power falls with the air’s density, shows why the fuel meter feeds too much fuel as the plane climbs, finds the right mix by the hottest exhaust, and fits a pump driven by the exhaust that holds sea-level air at the engine up to the height where the pump runs out.</p>
+  <p class="gesture" data-pid="4bf840">The power made in the cylinders follows the mass of air swallowed each turn, 9phys38’s fuel in a fixed ratio to the air; take off the engine’s own rub, which does not fall. For the fuel meter, use 12mech2’s half the density times the speed squared, and 12f’s roots. For the pump, the squeeze needed is sea-level pressure over the outside pressure, read against the standard air’s table (12aero35).</p>
+</header>
+
+<section class="class step" data-step="12aero51">
+  <h2 class="sthead"><span class="stno">12aero51</span>Power Falls With the Air</h2>
+  <p data-pid="c93a1a">Terry’s plane has a four-cylinder engine with no pump on its intake. At full throttle near the sea it gives 150 kW to the propeller. Its cylinders make more than that, 170 kW, and 20 kW goes in turning the engine itself: rubbing pistons, the oil pump, and pushing air in and out.</p>
+  <p data-pid="f40f5c">At full throttle the pipe that feeds the cylinders, the intake pipe, holds nearly the outside air’s pressure, and a gauge in the panel reads it. Each turn a cylinder fills with that air, so the mass it swallows goes with the outside density, and 9phys38’s engine gives fuel in a fixed ratio to the air. So the power made in the cylinders goes with the density; the rub does not. Terry climbs to a density height of 8000 ft (12aero35).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s engine at 8000 ft">
+0.963 \div 1.225 \approx 0.786 @@ the density ratio
+170 \times 0.786 \approx 134 \text{ kW} @@ made in the cylinders
+134 - 20 = 114 \text{ kW} @@ less the rub, which stays
+\htmlClass{new}{114 \div 150 = 0.76} @@ the share left at the propeller
+  </pre>
+  <p data-pid="62da33">Thin-air-power technique: <b>an engine without a pump on its intake makes power in its cylinders in proportion to the air’s density, since the air it swallows each turn falls with the density and the fuel follows the air; its own rub does not fall, so the power at the propeller falls faster than the density.</b> Terry’s engine keeps about three quarters of its power at 8000 ft, where the air keeps nearly four fifths of its density.</p>
+  <p data-pid="dba183">The intake gauge is the pilot’s way to see this. At full throttle it falls by about 34 hPa, an inch of mercury on most dials, for each 1000 ft low down. The pilot sets power by that gauge and the engine’s turns each minute, and from about 8000 ft up even full throttle gives three quarters of the power or less.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·aero5.1.1</span><span class="ph understand">understand</span>Why does a piston engine without a pump lose power as it climbs, and why does the power at the propeller fall faster than the air’s density?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12aero52">
+  <h2 class="sthead"><span class="stno">12aero52</span>The Mix Grows Rich With Height</h2>
+  <p data-pid="783986">Terry’s fuel meter is a carburettor. The intake air runs through a narrow throat, where it speeds up and its pressure falls by half its density times its speed squared, 12mech2’s energy of motion per cubic metre. That fall draws fuel through a small jet into the throat. Near the sea, with the mixture knob full in, the meter gives 1 kg of fuel for each 12 kg of air.</p>
+  <p data-pid="85d4a5">From here on, the <i>mix</i> is the mass of air for each mass of fuel. Fuel is a liquid of fixed density, so by the same energy rule its speed through the jet, and so its mass each second, goes as the square root of the fall. The air’s mass each second is its density times the throat’s area times its speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the meter feeds too much">
+\text{fall} = \tfrac12 \rho v^2 @@ the throat’s pressure fall
+\text{fuel} \propto \sqrt{\text{fall}} \propto \sqrt{\rho}\, v @@ through the jet
+\text{air} \propto \rho\, v @@ through the throat
+\tfrac{\text{fuel}}{\text{air}} \propto \tfrac{\sqrt{\rho}\,v}{\rho\,v} = \tfrac{1}{\sqrt{\rho}} @@ fuel for each kilogram of air
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Terry at 8000 ft, knob untouched">
+\sqrt{1.225 \div 0.963} \approx 1.128 @@ fuel for each kilogram, up by this
+\htmlClass{new}{12 \div 1.128 \approx 10.6} @@ the mix: 10.6 kg of air for each kg
+  </pre>
+  <p data-pid="c4854c">Rich-with-height technique: <b>a carburettor meters fuel by the pressure fall in its throat, which follows the air’s speed more than its mass, so with the knob untouched the fuel for each kilogram of air grows as one over the square root of the density ratio; the mixture knob takes back the extra.</b> Too rich a mix wastes fuel, coats the spark plugs with soot until they misfire, and loses power. The fuel injection on many light planes meters by pressures in the same way and needs the knob too.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·aero5.2.1</span><span class="ph understand">understand</span>Why does a carburettor feed more fuel for each kilogram of air as a plane climbs, and how is the extra taken back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12aero53">
+  <h2 class="sthead"><span class="stno">12aero53</span>Leaning by the Hottest Exhaust</h2>
+  <p data-pid="1252fc">Terry cruises at 8000 ft and pulls the red mixture knob out slowly, watching a gauge wired to a heat probe in one exhaust pipe. The exhaust warms as he pulls, stops warming, and then cools. Rich of that point, the spare fuel takes heat to turn it to vapour and leaves unburned; lean of it, the spare air soaks up heat.</p>
+  <p data-pid="80331c">The exhaust’s temperature, as the knob moves from fully in to fully out, is continuous on a closed range, so by 12c’s highest-and-lowest technique it reaches a greatest value, and the pilot finds it by watching it pass. The hottest exhaust comes very near the mix that has just enough air to burn all the fuel (5chem107), about 15 to 1 for aviation petrol. The table shows Terry’s engine; fuel use is in shares of the full-rich flow, the same air each second over the mix.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>mix, air to fuel</th><th>exhaust, °C</th><th>power, share of most</th><th>fuel use, share of full rich</th></tr>
+    <tr><th>11</th><td>680</td><td>0.97</td><td>1.00</td></tr>
+    <tr><th>12.5</th><td>715</td><td>1.00</td><td>0.88</td></tr>
+    <tr><th>14</th><td>745</td><td>0.98</td><td>0.79</td></tr>
+    <tr><th>15.5</th><td>760</td><td>0.94</td><td>0.71</td></tr>
+    <tr><th>17</th><td>740</td><td>0.86</td><td>0.65</td></tr>
+  </table></div>
+  <p data-pid="4ec2ac">Hottest-exhaust technique: <b>lean slowly until the exhaust stops warming and begins to cool; that peak marks the mix that burns all the fuel; for most power richen until the exhaust is about 50 °C below the peak, and for least fuel run at the peak, but only where the engine is giving three quarters of its power or less.</b> Leaned from full rich to the peak, Terry burns about seven tenths of the fuel for less than a tenth less power.</p>
+  <p data-pid="7bdff9">Near the sea at full power the knob stays fully in. The extra fuel cools the cylinders and holds off knock, the sudden uneven burning that hammers the pistons. Climbing above about 5000 ft density height, pilots lean only to the most-power setting.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·aero5.3.1</span><span class="ph understand">understand</span>How does the hottest exhaust temperature show the right mix, and why is a plane leaned for most power on one side of it and for least fuel at it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12aero54">
+  <h2 class="sthead"><span class="stno">12aero54</span>A Pump Driven by the Exhaust</h2>
+  <p data-pid="aba62b">Randy’s plane has the same engine with a pump added. Its hot exhaust spins a small wheel of blades, a turbine, fixed on one shaft with a second wheel that squeezes the intake air. A valve beside the turbine lets some exhaust go round it. From here on, this is the <i>exhaust pump</i>, and the valve is the <i>spill valve</i>.</p>
+  <p data-pid="fdfc48">A controller closes the spill valve little by little as the plane climbs, sending more exhaust through the turbine, so that the intake pipe at full throttle holds the pressure it would hold at the sea, about 1000 hPa, and no more. From here on, that is <i>sea-level holding</i>. The squeeze needed is that pressure over the outside pressure, from the standard air’s table.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s squeeze at three heights">
+1000 \div 942 \approx 1.06 @@ at 2000 ft
+1000 \div 812 \approx 1.23 @@ at 6000 ft
+\htmlClass{new}{1000 \div 697 \approx 1.43} @@ at 10,000 ft
+  </pre>
+  <p data-pid="45f8ca">Sea-level-holding technique: <b>an exhaust pump squeezes the intake air by sea-level intake pressure over the outside pressure, and the spill valve lets past the turbine whatever exhaust that squeeze does not need; the engine then swallows nearly sea-level air, and gives nearly sea-level power, at every height until the valve is fully shut.</b></p>
+  <p data-pid="b8c441">Designers chose to hold sea level rather than squeeze harder because the engine needs nothing new: the cylinders, the cooling and the margin against knock are those it was built with. Squeezing warms the air, so at the same pressure it is a little less dense than sea-level air and the power a little less; a cooler between the pump and the engine takes some heat back, and rung 17’s annex works out how much. A relief valve opens if the controller ever lets the pressure run past its mark.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·aero5.4.1</span><span class="ph understand">understand</span>How does an exhaust-driven pump with a spill valve hold sea-level air at the engine as a plane climbs, and why do designers stop at sea level?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12aero55">
+  <h2 class="sthead"><span class="stno">12aero55</span>The Full-Boost Height, and Above It</h2>
+  <p data-pid="a7c6ed">Randy’s pump can squeeze at most 1.5 times, with the spill valve fully shut. From here on, the <i>full-boost height</i> is the height where the valve closes completely. Above it, nothing more can be sent through the turbine, and the intake pressure falls with the outside pressure. The standard air gives the pressures higher up.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>height, ft</th><th>pressure, hPa</th></tr>
+    <tr><th>8000</th><td>753</td></tr>
+    <tr><th>10,000</th><td>697</td></tr>
+    <tr><th>12,000</th><td>644</td></tr>
+    <tr><th>14,000</th><td>595</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s full-boost height">
+1000 \div 1.5 \approx 667 \text{ hPa} @@ outside, when the valve shuts
+\tfrac{697 - 667}{697 - 644} \approx 0.57 @@ of the way from 10,000 to 12,000 ft
+\htmlClass{new}{10\,000 + 0.57 \times 2000 \approx 11\,100 \text{ ft}} @@ the full-boost height
+1.5 \times 595 \approx 893 \text{ hPa} @@ the intake at 14,000 ft
+  </pre>
+  <p data-pid="cad41f">Full-boost technique: <b>the full-boost height is where the outside pressure times the pump’s greatest squeeze falls to the sea-level intake pressure; find that outside pressure and read its height from the standard air’s table; above it the intake pressure falls with the outside pressure, and the power with it as in an engine without a pump.</b> The exact height from the law by which pressure falls with height waits for rung 17’s logs, in 17aero.</p>
+  <p data-pid="e7b6c2">At 14,000 ft Randy’s intake holds about nine tenths of the sea-level pressure, where Terry’s, with no pump, holds less than six tenths. So Randy’s plane climbs at nearly its sea-level rate all the way to 11,100 ft, and its climb line of 12aero34 starts falling only there.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·aero5.5.1</span><span class="ph understand">understand</span>What sets the height where an exhaust pump runs out, and what happens to the engine’s power above it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12aero56">
+  <h2 class="sthead"><span class="stno">12aero56</span>Moves to Watch Out For</h2>
+  <p data-pid="1fb89a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{power at height} = 150 \times 0.786\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the engine’s own rub stays, so the power falls faster than the density (12aero51)
+\text{climb high, leave the mixture knob alone}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the mix grows rich as the plane climbs (12aero52)
+\text{fuel for each kg grows as } 1 \div \rho\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it grows as one over the square root of the density (12aero52)
+\text{lean to the hottest exhaust for most power}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; most power comes a little rich of the peak (12aero53)
+\text{lean at full power on a field by the sea} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it saves fuel but heats the cylinders and invites knock (12aero53)
+\text{valve shuts where outside} = 1000 \times 1.5\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the outside pressure is the intake pressure over the squeeze (12aero55)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·aero5.6.1</span><span class="ph understand">understand</span>Which move above leaves out the engine’s own rub when finding its power in thin air, and what does the rub do to the answer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">12·aero5.7.1</span><span class="tagq">do</span>Choose an engine’s power at the propeller, its rub and a density height, and find the share of its power left; then find how much richer its carburettor runs there with the knob untouched.</div>
+  <div class="chq"><span class="chid">12·aero5.7.2</span><span class="tagq">make</span>Make a climbing schedule for the mixture knob of an engine without a pump, saying how far to lean at each height so that the mix stays near the most-power setting.</div>
+  <div class="chq"><span class="chid">12·aero5.7.3</span><span class="tagq">converse</span>An engine without a pump loses power as its air thins. Decide whether an engine with an exhaust pump at sea-level holding loses no power at all below its full-boost height, and name what still takes a little away.</div>
+  <div class="chq"><span class="chid">12·aero5.7.4</span><span class="tagq">edge</span>Say what happens to the exhaust pump’s spill valve, and to the power, as the plane climbs through its full-boost height, and what the pilot sees on the intake gauge there.</div>
+  <div class="chq"><span class="chid">12·aero5.7.5</span><span class="tagq">open</span>Some pilots run their engines with more air than the peak mix asks for, on the lean side of the hottest exhaust. Say what you would measure on a running engine to decide whether that side is gentler on the cylinders, and what could make the answer differ between engines.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r12aero4.html">← 12·aero4 · how does a plane know its speed and height?</a><a href="r12rail2.html">12·rail2 · how does a steam locomotive push? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d19df6">An engine with no pump on its intake is <b>normally aspirated</b>. The power at the propeller is <b>brake power</b>, the power made in the cylinders <b>indicated power</b>, and the rub <b>friction power</b>; the share of power left at height is often worked by the <b>Gagg and Farrar</b> formula, about 1.13 times the density ratio less 0.13. The intake gauge reads <b>manifold pressure</b>, in inches of mercury or hPa. The fuel meter is the <b>carburettor</b>, its throat the <b>venturi</b>; the mix is the <b>air-fuel ratio</b>, the mix that just burns all the fuel is <b>stoichiometric</b>, the knob is the <b>mixture control</b>, and setting it is <b>leaning</b>. The heat probe and gauge read <b>exhaust gas temperature</b> (EGT); the settings are <b>best power</b>, <b>rich of peak</b> and <b>lean of peak</b>, and knock is <b>engine knocking</b>. The exhaust pump is a <b>turbocharger</b>, the spill valve the <b>wastegate</b>, sea-level holding is <b>turbonormalizing</b>, squeezing harder is <b>turbosupercharging</b>, the full-boost height is the <b>critical altitude</b>, the cooler is an <b>intercooler</b>, and too much squeeze is <b>overboost</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c39c70">Alfred Büchi patented a pump turned by an engine’s own exhaust in 1905. Sanford Moss ran an exhaust-driven pump on an aero engine at the top of Pikes Peak in 1918, showing it held the engine’s power in thin air. The formula for power falling with density was published by Gagg and Farrar in 1934.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

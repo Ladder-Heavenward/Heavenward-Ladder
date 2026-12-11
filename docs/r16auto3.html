@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·auto3 · How Do Wings and Diffusers Push a Car Down?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16auto2.html">← 16·auto2 how do cams open the valves?</a><a href="r16auto4.html">next: 16·auto4 how does a car crumple to save its riders? →</a></p>
+  <div class="tags"><span class="tag vcls">car</span><span class="tag auto">16·auto3 · road vehicles</span></div>
+  <h1>How Do Wings and Diffusers Push a Car Down?</h1>
+  <p data-pid="178429">How do wings and diffusers push a car down? A single-seat racing car at full speed is pressed onto the road by the air with more than its own weight, so it can take a fast bend far quicker than its tyres alone would allow. Part of that push comes from wings, which are aircraft wings turned upside down, and part from the car’s floor, which runs the air under it fast and lets it out through a widening tail. 12mech36 showed that air pressed down raises grip without raising the mass to be turned. This page turns 12aero2’s lift rule upside down, shows why a spoiler is not a wing, runs the air under the floor through 15meas3’s narrowing, finds the push and where it acts by 16’s antiderivatives, works the speed a bend allows with the push, and weighs the push against the drag it costs.</p>
+  <p class="gesture" data-pid="16a3b1">A wing turned over pushes down by half the density times the speed squared times its area times its share; a spoiler only stops the body lifting. The floor and the road make a narrowing where the air runs fast and its pressure falls, and the diffuser behind lets the air slow gently back to the outside pressure. The push is the area under the pressure fall along the floor, and it acts at that area’s balance point. In a bend the grip grows with the push, so the bend’s speed squared is the grip’s share times g times the radius, over one less the push’s share; every push costs drag, whose power grows as the cube of the speed.</p>
+</header>
+
+<section class="class step" data-step="16auto31">
+  <h2 class="sthead"><span class="stno">16auto31</span>A Wing Turned Upside Down</h2>
+  <p data-pid="022076">Claire races a single-seat car of 640 kilograms with her in it. High at the back, out of the rough air behind her helmet, sits a wing of 0.8 square metres. Its section is 12aero21’s, turned over: the curved side faces the road and the sharp back edge throws the air upward. So the lift rule (12aero22) gives a push down.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s rear wing at 50 metres a second">
+\tfrac12 \times 1.2 \times 50^2 = 1500 \text{ Pa} @@ half the density times speed squared
+1500 \times 0.8 \times 1.5 = 1800 \text{ N} @@ area 0.8, push share 1.5
+640 \times 9.8 \approx 6270 \text{ N} @@ her car’s weight
+\htmlClass{new}{\text{at } 25 \text{ m/s: } 1800 \div 4 = 450 \text{ N}} @@ a quarter at half the speed
+  </pre>
+  <p data-pid="d56ccb">From here on, a wing’s <i>push share</i> is its lift share with the sign turned, so the push down is half the density times the speed squared times the area times the push share. A plain wing tilted more pushes harder only until the air lets go of its underside, as in 12aero24. So racing wings have two or three pieces with slots between, as an aircraft’s slots and flaps (16aero2, 16aero3) feed fresh air over the back piece and let the whole turn the air further. A small strip standing up along the back edge adds push for a little drag.</p>
+  <p data-pid="7dfc2b">Claire’s wing is short and wide, so at its ends the air would slip round from the high-pressure top to the low-pressure underside and roll into the tip swirls of 14aero3, losing much of the push. Flat plates on each end stop the slipping. Wing technique: <b>a car’s wing is an aircraft’s section turned over, pushing down by half the density times the speed squared times its area times its push share; slots between two or three pieces let it turn the air further without letting go, and plates at its ends keep the air from slipping round the short span.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·auto3.1.1</span><span class="ph understand">understand</span>How does a wing turned upside down push a car down, and why do racing wings have slots between pieces and plates at their ends?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16auto32">
+  <h2 class="sthead"><span class="stno">16auto32</span>A Spoiler Spoils Lift</h2>
+  <p data-pid="7f5220">Jean’s road car has no wing at all, but its body is curved over the top like a wing’s section, flat underneath, and the air over the roof and down the back window runs fast. Its pressure falls, and at speed the back of the car is lifted. A car whose back is lightened loses grip there first and swings its tail out in a fast bend (12mech35).</p>
+  <pre class="lines" data-k="ember" data-label="this page: lift at the back of Jean’s car at 40 metres a second">
+\tfrac12 \times 1.2 \times 40^2 = 960 \text{ Pa} @@ 
+960 \times 2.2 \times 0.15 \approx 320 \text{ N} @@ front area 2.2, lift share 0.15
+\htmlClass{new}{\text{with the lip: } 960 \times 2.2 \times 0.05 \approx 110 \text{ N}} @@ lift share 0.05
+  </pre>
+  <p data-pid="d3cee4">From here on, a <i>spoiler</i> is a short lip standing up across the back edge of the boot. It turns no air of its own. The air running down the back meets it and slows, so the pressure on the boot lid in front of it rises, and the air leaves the body cleanly at one sharp edge instead of curling down behind. Some road cars raise theirs only at speed and fold it flat in town.</p>
+  <p data-pid="7fb10d">Spoiler technique: <b>a car’s body is itself a lifting shape, lifted at the back at speed; a lip across the back edge slows the air on the boot lid, raising its pressure, and makes the air leave at one edge, which cuts the lift, often with less drag, but cannot push down as a wing does.</b> A spoiler spoils lift; a wing makes push.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·auto3.2.1</span><span class="ph understand">understand</span>How does a lip across the back of a car cut its lift, and how does that differ from what a wing does?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16auto33">
+  <h2 class="sthead"><span class="stno">16auto33</span>The Floor and the Road Make a Narrowing</h2>
+  <p data-pid="5d989e">Under Claire’s car, the flat floor and the road make a channel a few centimetres deep. Seen from the car, the road and the air both stream backward at the car’s speed. The air that enters under the nose must pass through the low gap under the middle of the car, and 15meas3’s narrowing applies: the same air through a smaller gap runs faster.</p>
+  <p data-pid="789a95">By 15meas1, where the air runs faster its pressure falls by half the density times the gain in its speed squared. The air above the car is at nearly the outside pressure, so the floor is pushed down.</p>
+  <pre class="lines" data-k="ember" data-label="this page: under Claire’s floor at 50 metres a second">
+v_{\text{under}} = 1.3 \times 50 = 65 \text{ m/s} @@ taken as given
+\tfrac12 \times 1.2 \times (65^2 - 50^2) @@ 
+= 0.6 \times 1725 \approx 1035 \text{ Pa} @@ the fall in pressure
+\htmlClass{new}{1035 \times 3 \approx 3100 \text{ N}} @@ if all 3 m² felt it
+  </pre>
+  <p data-pid="6866cf">From here on, <i>ground effect</i> is the push the floor gets from air run fast between it and the road. Lower the car and the gap narrows, the air runs faster, and the push grows, until the gap is so small that the slow layers of air on floor and road fill it, the air chokes, and the push falls away. Air leaking in at the sides spoils the fall, so cars once had skirts sliding on the road; now the floor’s edges are shaped to curl the side air into swirls that seal it.</p>
+  <p data-pid="e18aa1">Ground-effect technique: <b>the floor and the road form a narrowing in which the air runs faster than the car and its pressure falls by half the density times the gain in speed squared, pushing the floor down; the push grows as the gap narrows, until the slow air at the surfaces chokes it, and the sides must be sealed against air leaking in.</b> A car so low that its push fails when it dips can bounce at speed: it drops, loses push, rises, regains it, and drops again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·auto3.3.1</span><span class="ph understand">understand</span>Why does air run fast under a car’s floor and push it down, and why does the push grow as the car is lowered only up to a point?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16auto34">
+  <h2 class="sthead"><span class="stno">16auto34</span>The Diffuser, and Where the Push Acts</h2>
+  <p data-pid="26b3cf">Behind the narrowest point, the back of Claire’s floor sweeps up into a widening channel. From here on, that widening is the <i>diffuser</i>. The air under the car must end at the outside pressure where it leaves. The diffuser slows it gently over a long rise, so its pressure climbs back, and the air in the narrow part can run fast. Too steep a rise and the air lets go of the upswept floor, as it does off a wing too steeply tilted (12aero24), and the diffuser stops working.</p>
+  <p data-pid="881ef9">So the fall in pressure is not even along the floor. It builds from the nose of the floor, peaks near the start of the diffuser, and dies away to nothing at the exit. Measured with small holes along the floor, Claire’s fits a curve: with x the metres back from the floor’s front edge, over a floor 2 metres long and 1.5 wide, the fall is 1350 times x squared times 2 less x pascals.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the push and where it acts (16c)">
+\int_0^2 1350\,x^2(2 - x)\,dx @@ push per metre of width
+= 1350\big[\tfrac{2x^3}{3} - \tfrac{x^4}{4}\big]_0^2 = 1350 \times \tfrac43 @@ 
+= 1800 \text{ N/m};\ \times 1.5 = 2700 \text{ N} @@ the push
+\int_0^2 1350\,x^3(2 - x)\,dx = 1350 \times 1.6 @@ turning effect about the front
+\htmlClass{new}{\text{acts } 1.6 \div \tfrac43 = 1.2 \text{ m back}} @@ balance point (15phys2)
+  </pre>
+  <p data-pid="a84805">The peak is where the curve’s slope is zero (14a), at four thirds of a metre, at about 1600 pascals: the diffuser lets the air under the middle run faster than footing 3’s even guess, and the floor’s ends give little. Where the push acts decides how it is shared between the axles. The engineers move it, with the floor and the front wing’s angle, so the front and back let go together (12mech35).</p>
+  <p data-pid="a45681">Diffuser technique: <b>a gently widening floor behind the narrowest point lets the air under the car slow back to the outside pressure without letting go, so the narrow part can run fast; the floor’s push is the area under the pressure fall along its length times its width, and it acts at that area’s balance point, which sets the share each axle gets.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·auto3.4.1</span><span class="ph understand">understand</span>What does a diffuser do for the air under a car, and how are the floor’s push and the point where it acts found from the pressure fall along it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16auto35">
+  <h2 class="sthead"><span class="stno">16auto35</span>Faster Through a Bend</h2>
+  <p data-pid="e28d27">Claire’s wings and floor together push down about 5000 N at 50 metres a second, so the push is 2 N for each square of a metre a second. Her tyres’ grip share is 1.6. Take as given that a car going round a bend of radius r at speed v needs a sideways acceleration of v squared over r; rung 21 shows why. Her tyres can give the grip share times her weight plus the push (12mech36).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a bend of 100 metres radius">
+\mu\,(m g + k v^2) = \dfrac{m v^2}{r} @@ grip meets need
+v^2 = \dfrac{\mu g r}{1 - \mu k r / m} @@ 
+\mu g r = 1.6 \times 9.8 \times 100 = 1568 @@ 
+\mu k r / m = 1.6 \times 2 \times 100 / 640 = 0.5 @@ 
+\htmlClass{new}{v^2 = 3136,\ v = 56 \text{ m/s}} @@ without push: about 39.6
+  </pre>
+  <p data-pid="b3bd71">In a slow bend of 20 metres, the bottom of the fraction is 0.9, and the speed rises only from about 17.7 to 18.7 metres a second. The push grows with the speed squared, so it helps most where the car is fast. For bends wider than 640 over 3.2, 200 metres, the bottom of the fraction reaches zero: grip no longer limits Claire there at all, only her engine and the drag.</p>
+  <p data-pid="64bc27">Bend technique: <b>with a push that grows as the speed squared, the tyres’ grip grows with the speed in a bend, and the speed squared the grip allows is the grip share times g times the radius, over one less the grip share times the push per speed squared times the radius over the mass; the push helps most in fast, wide bends, and past a radius of the mass over the grip share times the push figure, grip sets no limit.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·auto3.5.1</span><span class="ph understand">understand</span>How does a push that grows with the speed squared change the speed a bend allows, and why does it help more in fast, wide bends than in slow, tight ones?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16auto36">
+  <h2 class="sthead"><span class="stno">16auto36</span>What the Push Costs in Drag</h2>
+  <p data-pid="709a7d">No push is free. To push the car down, the wings must throw air up, and the energy left in that thrown air is drag, as 14aero1 found for a wing holding a plane up; it grows with the square of the push share (14aero4). The floor makes its push with much less drag than a wing, so designers take as much as they can from the floor.</p>
+  <p data-pid="067f74">From here on, a car’s <i>drag figure</i> is its drag over its speed squared. With full wings, Claire’s is 1.0 N for each square of a metre a second; with the wings set nearly flat, 0.6. Drag times speed is the power it takes (13mech2), which grows as the cube of the speed (12mech3). Her engine puts 512 kW through the wheels.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s top speed">
+P = c\,v^3 @@ drag figure times speed cubed
+\text{full wings: } v^3 = 512\,000 \div 1.0 @@ 
+v = 80 \text{ m/s} @@ 
+\text{flat wings: } v^3 = 512\,000 \div 0.6 \approx 853\,000 @@ 
+\htmlClass{new}{v \approx 95 \text{ m/s}} @@ faster on the straight
+  </pre>
+  <p data-pid="0ea527">So the wing’s angle is chosen for each track. A track of long straights and few fast bends is run with small, flat wings; a slow, twisty one with the largest wings allowed, since every bend repays them and the straights are short. Some racing cars may open a flap in the rear wing on set straights, shedding push and drag together, and some road cars tilt their wing up hard when braking and lay it flat when cruising.</p>
+  <p data-pid="6b9529">Drag technique: <b>every push made by throwing air costs drag, which takes power growing as the cube of the speed and lowers the top speed as the cube root of the drag figure; take push from the floor first, where it costs least drag, set the wings for where the lap is won, the bends or the straights, and where the rules allow, change them while driving.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·auto3.6.1</span><span class="ph understand">understand</span>Why does every push made by a wing cost drag, and how is the wing’s setting chosen between speed in the bends and speed on the straights?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16auto37">
+  <h2 class="sthead"><span class="stno">16auto37</span>Moves to Watch Out For</h2>
+  <p data-pid="c1ed00">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{push doubles when speed doubles}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it grows as the speed squared: four times (16auto31)
+\text{a spoiler is a small wing}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it turns no air of its own; it slows the air on the boot and cuts lift (16auto32)
+\text{lower is always more push}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; only until the slow air chokes the gap; then the push falls away (16auto33)
+\text{steeper diffuser, more push}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; too steep and the air lets go of the floor (16auto34)
+v^2 = \mu g r\,(1 + \mu k r/m)\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the push grows with the speed itself, so it is over one less that share (16auto35)
+\text{the floor’s push is free}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it costs less drag than a wing, but not none (16auto36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·auto3.7.1</span><span class="ph understand">understand</span>Which move above forgets that the push in a bend grows with the very speed being found, and what form does the bend’s speed take when it is put right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·auto3.8.1</span><span class="tagq">do</span>Choose a pressure fall along a car’s floor as a polynomial that is zero at both ends, find the floor’s push and the point where it acts by antiderivatives, and say how the push is shared between the axles.</div>
+  <div class="chq"><span class="chid">16·auto3.8.2</span><span class="tagq">make</span>Make up a car’s mass, grip share, push figure and drag figure, and two tracks, one of fast bends and one of slow ones, and decide for each whether more push is worth its drag.</div>
+  <div class="chq"><span class="chid">16·auto3.8.3</span><span class="tagq">converse</span>A larger push always raises the speed a bend allows. Decide whether a larger push must always shorten a lap, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">16·auto3.8.4</span><span class="tagq">edge</span>Say what the speed a bend allows does as the radius approaches the mass over the grip share times the push figure, and what limits the car past it.</div>
+  <div class="chq"><span class="chid">16·auto3.8.5</span><span class="tagq">open</span>The air behind one racing car is rough and slow, so a car following closely loses push in the bends just when it is near enough to pass. Say what you would change in the shape of the leading car, or the following one, to ease this, and how you would test it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16auto2.html">← 16·auto2 · how do cams open the valves?</a><a href="r16auto4.html">16·auto4 · how does a car crumple to save its riders? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a3b199">The push down is <b>downforce</b>, the push share the <b>downforce coefficient</b> (a negative <b>lift coefficient</b>), and a wing turned over an <b>inverted wing</b>; with slots it is a <b>multi-element wing</b>, the plates are <b>endplates</b>, and the strip on the back edge a <b>Gurney flap</b>. A <b>spoiler</b> is so named because it spoils the flow, and one that rises at speed is <b>active aerodynamics</b>. Push from the floor is <b>ground effect</b>; the narrowing is a <b>Venturi tunnel</b>, the widening the <b>diffuser</b>, the sliding seals <b>skirts</b>, the side swirls <b>vortex</b> seals, the choking <b>flow stall</b> at low <b>ride height</b>, and the bouncing <b>porpoising</b>. The balance point of the push is the <b>centre of pressure</b>, and its share between the axles the <b>aerodynamic balance</b>. The drag figure is the <b>drag area</b> times half the density, push over drag the <b>lift-to-drag ratio</b> or aerodynamic efficiency, and the flap opened on straights the <b>drag reduction system</b> (DRS); a wing tilted for braking is an <b>air brake</b>. The rough air behind a car is its <b>dirty air</b> or wake.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="0fee24">Michael May fitted a wing above a racing Porsche in 1956. Richie Ginther, testing for Ferrari in 1961, added a lip to a car’s tail and found the first racing spoiler. Jim Hall’s Chaparral 2E of 1966 raced a high wing on struts that worked the suspension directly. Dan Gurney put the strip on his cars’ wings around 1971. Colin Chapman and Peter Wright built the floor of the Lotus 78 of 1977 as an upturned wing with skirts. Sliding skirts were barred in the early 1980s and flat floors required from 1983. Formula One brought in the opening flap in 2011 and returned to shaped floors in 2022, when porpoising came back with them.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

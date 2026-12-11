@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·marine2 · How Is the Air Kept Fit to Breathe in a Sealed Hull?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13space.html">← 13·space what do rockets burn?</a><a href="r13space2.html">next: 13·space2 how does a station recycle its air and water? →</a></p>
+  <div class="tags"><span class="tag vcls">submersible</span><span class="tag marine">13·marine2 · boats and ships</span></div>
+  <h1>How Is the Air Kept Fit to Breathe in a Sealed Hull?</h1>
+  <p data-pid="02c258">How is the air kept fit to breathe in a sealed hull? A submarine under water takes in no air. Its crew breathe out carbon dioxide and use up oxygen, its batteries give off hydrogen, and its engines, if they burn fuel, want air of their own. 5chem14 sized an absorbent for carbon dioxide, and 9nav510 sized a chemical oxygen supply. This page goes to the boat itself: how fast the air goes bad, the scrubbers and canisters that clean it, the cells that make oxygen from sea water, the burners and filters that take out the rest, the mast that lets diesel engines breathe near the surface, and the drives that need no outside air at all.</p>
+  <p class="gesture" data-pid="1c9e0b">Treat the hull’s air as a budget of gases, each with its own push, 9chem10’s share of the whole. Each gas’s share changes at the rate it is made less the rate it is taken out, over the free air’s volume; size every machine so the two rates meet at a share the boat can live with, and count its chemistry by moles and its electricity by 7chem’s charge.</p>
+</header>
+
+<section class="class step" data-step="13marine21">
+  <h2 class="sthead"><span class="stno">13marine21</span>How Fast the Air Goes Bad</h2>
+  <p data-pid="bd6e43">Claire’s survey submarine carries a crew of 40 in about 2,000 m³ of free air. As 5chem14 gave, each person breathes out about 1 kg of carbon dioxide a day. With its cleaning switched off, how fast does the carbon dioxide build up?</p>
+  <p data-pid="150344">From here on, a gas’s <i>share</i> in the hull is its volume over the free air’s, so, by 9chem10, its push over the whole air’s push. The carbon dioxide made each day, as a volume at room conditions, over the free air, is the rate at which its share climbs: a slope against time, in rung 13’s sense, which stays the same while the crew’s work does.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s boat, 40 people, 2,000 m³">
+40\,000 \div 44 \approx 909 \text{ mol a day} @@ carbon dioxide breathed out
+909 \times 24 \text{ L} \approx 21.8 \text{ m}^3 @@ its volume, 9chem10
+21.8 \div 2000 \approx 1.1\% \text{ a day} @@ the share’s rate of climb
+\htmlClass{new}{(0.5 - 0.04) \div 1.1 \times 24 \approx 10 \text{ h}} @@ from fresh air to a 0.5% limit
+  </pre>
+  <p data-pid="53834d">The boat runs to a set air standard, a highest share of carbon dioxide and a band for oxygen. What the standard really limits is each gas’s own push, not its share: if leaks from the boat’s high-pressure air raise the whole push inside the hull, the same push of oxygen is a smaller share. So the boat’s analysers report pushes.</p>
+  <p data-pid="6af6e7">Air-budget technique: <b>in a sealed hull each gas’s share changes at the rate it is made less the rate it is taken out, as a volume at the hull’s conditions, over the free air’s volume; the time to reach a limit is the gap to the limit over that rate, and limits are set on each gas’s own push.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·marine2.1.1</span><span class="ph understand">understand</span>How is the rate at which a gas builds up in a sealed hull found, and why are limits set on a gas’s own push rather than its share?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13marine22">
+  <h2 class="sthead"><span class="stno">13marine22</span>Scrubbing the Carbon Dioxide</h2>
+  <p data-pid="7ecb6f">Claire’s boat cleans its air in a scrubber. A fan blows hull air up a tower against a falling liquid, an amine dissolved in water, which takes up carbon dioxide. The liquid is pumped to a second tower, heated, and gives the gas back; a compressor then pushes the gas overboard against the sea’s push at that depth, 9nav57’s push growing with depth. It is 5chem14’s loop, run all day at sea.</p>
+  <p data-pid="f887c1">How big must the flow of air through the scrubber be? The share settles where the scrubber takes out what the crew make. The scrubber takes out its air flow times the share times the share of the gas it catches on one pass.</p>
+  <pre class="lines" data-k="ember" data-label="this page: hold the share at 0.4%, catch 0.9 on a pass">
+21.8 \div 24 \approx 0.91 \text{ m}^3 \text{ an hour} @@ carbon dioxide made
+\text{flow} \times 0.004 \times 0.9 = 0.91 @@ taken out matches made
+\htmlClass{new}{\text{flow} \approx 253 \text{ m}^3 \text{ an hour}} @@ air through the scrubber
+  </pre>
+  <p data-pid="300f17">A small deep-diving submersible has no room for towers. Its crew of three breathe through a fan box of lithium hydroxide canisters, used once, 5chem14’s 1.09 kg a person a day. Every submarine also carries such canisters to spread out by hand if its scrubber stops.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three people, three days in reserve">
+\htmlClass{new}{3 \times 3 \times 1.09 \approx 9.8 \text{ kg}} @@ lithium hydroxide aboard
+  </pre>
+  <p data-pid="977c48">Scrubber technique: <b>the share of carbon dioxide settles where the scrubber’s air flow times the share times its catch on one pass equals the rate the crew make it; so the flow needed is that rate over the share wanted times the catch, and the lower the share wanted, the larger the flow.</b> A regenerating scrubber spends heat and pumping power and discharges against the sea’s push; canisters spend mass, carried for the whole trip.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·marine2.2.1</span><span class="ph understand">understand</span>How is the air flow a scrubber needs found from the share of carbon dioxide the crew want to keep?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13marine23">
+  <h2 class="sthead"><span class="stno">13marine23</span>Making Oxygen From Water</h2>
+  <p data-pid="194725">Claire’s boat makes its oxygen by passing a current through pure water, made from sea water by the boat’s still. At one plate the water gives up oxygen and at the other hydrogen, which is compressed and pumped overboard. Each molecule of oxygen takes four electrons, as 7chem8 counted.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 40 people, 0.84 kg of oxygen each a day, 9nav510">
+40 \times 840 \div 32 = 1050 \text{ mol a day} @@ oxygen needed
+4 \times 1050 \times 96\,500 \approx 4.05 \times 10^8 \text{ C} @@ charge, 7chem3
+4.05 \times 10^8 \div 86\,400 \approx 4690 \text{ A} @@ current through one cell
+\htmlClass{new}{2 \times 1050 \times 18 \approx 37.8 \text{ kg}} @@ water used a day
+  </pre>
+  <p data-pid="867ff6">No one wires a single cell for 4,690 A. The cells are stacked so the same current passes through each in turn, and each makes its own share: fifty cells in a stack need only about 94 A, at fifty times one cell’s voltage. At about 2 V a cell the stack takes about 9.4 kW, by 7phys6’s current times voltage.</p>
+  <p data-pid="10bf21">A small submersible carries its oxygen instead, in bottles, bled into the cabin at the crew’s rate. For three people for three days, 7.6 kg, which is about 236 mol, or 5.7 m³ at room push; at 200 times room push, by 9chem5, that fits in about 28 L of bottle. Chemical candles, 9nav510’s chlorate, are carried as a reserve.</p>
+  <p data-pid="aa06a0">Oxygen-making technique: <b>oxygen made from water takes four moles of electrons for each mole of oxygen and two moles of water; the current is that charge over the time, shared down a stack of cells in series, and the power is the current times the stack’s voltage; a boat without the power stores oxygen in bottles sized by the gas law, with candles in reserve.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·marine2.3.1</span><span class="ph understand">understand</span>How is the current and power needed to make a crew’s oxygen from water found, and why are the cells stacked in series?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13marine24">
+  <h2 class="sthead"><span class="stno">13marine24</span>Burning and Filtering Out the Rest</h2>
+  <p data-pid="f20ad3">Carbon dioxide and oxygen are not the only gases that matter. Claire’s boat charges its lead batteries, and near the end of a charge each cell gives off hydrogen: by 7chem’s counting, one mole of hydrogen for every two moles of electrons that go into making gas instead of charge.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 120 cells, 100 A making gas for an hour">
+100 \times 3600 \div 96\,500 \approx 3.73 \text{ mol} @@ electrons through each cell
+3.73 \div 2 \times 120 \approx 224 \text{ mol} @@ hydrogen from the battery
+224 \times 24 \text{ L} \approx 5.4 \text{ m}^3 @@ its volume
+\htmlClass{new}{5.4 \div 2000 \approx 0.27\% \text{ an hour}} @@ the share’s rate of climb
+  </pre>
+  <p data-pid="2ec97e">Hydrogen burns in air above a few percent, so it must never be let build up. Fans draw air from the battery space to a <i>burner</i>, from here on a hot bed of catalyst that joins the hydrogen with oxygen to make water, and carbon monoxide with oxygen to make carbon dioxide, which the scrubber then takes. Beds of charcoal catch the oily and smelly vapours that cooking, paint and machinery give off. An analyser samples the air all day and reports each gas’s push.</p>
+  <p data-pid="7ee97b">Trace-gas technique: <b>for every gas the hull makes, find the rate it is given off from its source, by moles, and turn it into a rate of climb of its share; then size a burner, filter or vent so that it is taken out faster than it is made, and watch it with an analyser.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·marine2.4.1</span><span class="ph understand">understand</span>How is the rate at which a battery’s hydrogen builds up in a hull found, and what keeps it from building up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13marine25">
+  <h2 class="sthead"><span class="stno">13marine25</span>A Mast to Breathe Through</h2>
+  <p data-pid="fe9894">Claire’s boat also has diesel engines to charge its batteries. They need air, a lot of it: an engine of 1,000 kW burns about 0.2 kg of fuel for each kWh, with about thirty times that mass of air. Rather than surface, the boat runs just under the water and raises a hollow mast, from here on its <i>breathing mast</i>, through which air comes down to the engines, while the exhaust is pushed out against the sea’s push.</p>
+  <p data-pid="3c5a40">Waves wash over the mast’s head, so a float valve there shuts when it is covered. The engines keep drawing, now from the hull’s own air, and the push inside falls. A sensor stops the engines if the push falls by a set amount.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 1,000 kW engine, head valve shut">
+1000 \times 0.2 \times 30 = 6000 \text{ kg an hour} @@ air the engine draws
+6000 \div 1.2 \div 3600 \approx 1.4 \text{ m}^3 \text{ a second} @@ as a volume
+1.4 \div 2000 \times 1000 \approx 0.7 \text{ mbar a second} @@ rate the push falls
+\htmlClass{new}{100 \div 0.7 \approx 140 \text{ s}} @@ until a 100 mbar trip
+  </pre>
+  <p data-pid="5b2313">Breathing-mast technique: <b>an engine run through a mast draws air at its fuel rate times its air-to-fuel ratio; when the head valve shuts, the hull’s push falls at that volume rate over the free air’s volume, times the push, so the trip setting over that rate is how long the engines may run on the hull’s air.</b> The mast also changes the hull’s air while it runs, which clears the carbon dioxide and hydrogen of footings 1 and 4.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·marine2.5.1</span><span class="ph understand">understand</span>When the valve at the top of a breathing mast shuts, how fast does the push inside the hull fall, and what decides it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13marine26">
+  <h2 class="sthead"><span class="stno">13marine26</span>Drives That Need No Outside Air</h2>
+  <p data-pid="15e181">Evita’s long-range survey submarine must stay down for weeks with no mast. It carries its oxygen as liquid in insulated tanks, and its hydrogen soaked into blocks of metal, and joins them in a fuel cell, which makes electricity directly, footing 3 run backwards. Each cell gives about 0.7 V.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one kWh from fuel cells at 0.7 V">
+3\,600\,000 \div 0.7 \approx 5.14 \times 10^6 \text{ C} @@ charge, 7phys2
+5.14 \times 10^6 \div 96\,500 \approx 53.3 \text{ mol} @@ moles of electrons
+53.3 \div 4 \times 32 \approx 426 \text{ g} @@ oxygen used
+\htmlClass{new}{53.3 \div 2 \times 2 \approx 53 \text{ g}} @@ hydrogen used
+  </pre>
+  <p data-pid="f4f29d">At 100 kW for 14 days, 33,600 kWh, that is about 14.3 t of oxygen and 1.8 t of hydrogen. The water the cells make weighs what the two gases weighed, 5chem1’s weighing ledger, and is kept aboard, so the boat’s weight and trim barely change as it runs. Another design burns diesel with the stored oxygen in a hot-air engine and dissolves the exhaust into sea water at high push before pumping it overboard.</p>
+  <p data-pid="eaf5cf">Air-free drive technique: <b>a fuel cell’s oxygen and hydrogen for each unit of energy are the energy over the cell’s voltage, as charge, then moles of electrons, a quarter of them as moles of oxygen and half as moles of hydrogen; the stores for a trip are that times the energy needed, and keeping the water made holds the boat’s weight steady.</b> A lower cell voltage at high power means more gas for each kWh, so such boats cruise slowly on these drives and keep their batteries for bursts.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·marine2.6.1</span><span class="ph understand">understand</span>How are the oxygen and hydrogen a fuel cell drive needs for each unit of energy found, and why does keeping its water matter to the boat?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13marine27">
+  <h2 class="sthead"><span class="stno">13marine27</span>Moves to Watch Out For</h2>
+  <p data-pid="cb00ec">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{limit on the oxygen share alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; limits are set on each gas’s own push, which changes with the hull’s push (13marine21)
+\text{scrubber flow} = \text{rate made} \div \text{catch}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; divide by the share wanted times the catch (13marine22)
+\text{one big cell at the full current}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but a stack in series makes the same oxygen at a small current (13marine23)
+\text{oxygen} = \text{charge} \div 96\,500 \times 32\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; four moles of electrons make one mole of oxygen (13marine23)
+\text{let the head valve fail open} @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it must shut when covered, and the engines then trip as the push falls (13marine25)
+\text{pump the cell water overboard} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it saves room but the boat grows lighter as the gases are used (13marine26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·marine2.7.1</span><span class="ph understand">understand</span>Which move above forgets how many electrons each molecule of oxygen takes, and how is the oxygen counted from the charge instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·marine2.8.1</span><span class="tagq">do</span>Choose a crew, a free air volume and a limit on carbon dioxide, and find how long the air lasts with no scrubbing and what scrubber flow holds it at the limit.</div>
+  <div class="chq"><span class="chid">13·marine2.8.2</span><span class="tagq">make</span>Make an air plan for a small submersible of your own design: oxygen bottles, canisters and a reserve, sized for a chosen crew and time down.</div>
+  <div class="chq"><span class="chid">13·marine2.8.3</span><span class="tagq">converse</span>A scrubber with a larger flow holds the carbon dioxide share lower. Decide whether holding the share lower always needs a larger flow, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">13·marine2.8.4</span><span class="tagq">edge</span>Say what happens to the scrubber flow needed as the share of carbon dioxide wanted is pushed down toward nothing, and what that means for the boat.</div>
+  <div class="chq"><span class="chid">13·marine2.8.5</span><span class="tagq">open</span>Fuel cells, hot-air engines and large batteries can each keep a boat down for a long time. Say what you would compare to choose among them for a given mission and hull, and what you could not settle without building one.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13space.html">← 13·space · what do rockets burn?</a><a href="r13space2.html">13·space2 · how does a station recycle its air and water? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="8c783d">The whole system is <b>atmosphere control</b> or <b>environmental control</b> of a <b>closed environment</b>, and the push of each gas is its <b>partial pressure</b>, by <b>Dalton’s law</b>. The tower scrubber is an <b>amine scrubber</b>, using <b>monoethanolamine</b> (<b>MEA</b>) in an <b>absorber</b> and a <b>stripper</b>, an example of <b>carbon dioxide scrubbing</b>; the single-use absorbent is <b>lithium hydroxide</b> in <b>canisters</b>, with <b>soda lime</b> as another. Making oxygen from water is <b>electrolysis of water</b> in an <b>electrolytic oxygen generator</b>; the cells in series are an <b>electrolyser stack</b>; the chlorate candle is a <b>chemical oxygen generator</b>. The burner is a <b>CO/H₂ burner</b> with a catalyst such as <b>hopcalite</b>; the charcoal beds are <b>activated carbon</b> filters; the analyser is an <b>atmosphere monitoring system</b>, often a <b>mass spectrometer</b>; gas given off by a charging battery is <b>gassing</b>. The breathing mast is a <b>snorkel</b>, running on it is <b>snorting</b>, and the valve is the <b>head valve</b>. Drives needing no outside air are <b>air-independent propulsion</b> (<b>AIP</b>): <b>fuel cells</b>, often <b>proton-exchange membrane</b> cells, with hydrogen in a <b>metal hydride</b> store and <b>liquid oxygen</b> (<b>LOX</b>); the hot-air engine is a <b>Stirling engine</b>; others are <b>closed-cycle diesel</b> and closed-cycle steam turbines.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f476bf">William Grove built the first gas battery, an early fuel cell, around 1842. Robert Stirling patented his hot-air engine in 1816. William Nicholson and Anthony Carlisle split water by an electric current in 1800, weeks after the first battery was made.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

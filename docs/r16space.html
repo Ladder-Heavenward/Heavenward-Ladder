@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·space · How Do Rocket Engines Feed Themselves?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16rail.html">← 16·rail how does a rail car ride?</a><a href="r16space2.html">next: 16·space2 what does launch do to a spacecraft? →</a></p>
+  <div class="tags"><span class="tag vcls">launch vehicle</span><span class="tag space">16·space · spacecraft</span></div>
+  <h1>How Do Rocket Engines Feed Themselves?</h1>
+  <p data-pid="547887">How do rocket engines feed themselves? A liquid rocket engine burns hundreds of kilograms of propellant each second, forced into its chamber against a pressure of many times the air’s. Something must push it in. This page starts with the simplest way, gas pressing on the tanks, and finds why it makes tanks heavy (16mech7). Then it builds the pump that lets the tanks stay light, and follows the three ways a launch vehicle’s engines find the gas to spin it: burn a little and throw it away, burn it twice, or borrow the heat of the engine’s own walls. Last, the small thrusters that steer a craft, which need no pump at all.</p>
+  <p class="gesture" data-pid="3d6d67">The propellant must reach the chamber at more than the chamber’s pressure. Gas in the tanks can supply that, at the price of thick tank walls. A pump supplies it with power equal to the pressure it adds times the volume it moves, and the power for the pump’s turbine comes from a small burn, from the main burn, or from the heat of the walls. Each choice trades simplicity against propellant thrown away or pressure the engine can reach.</p>
+</header>
+
+<section class="class step" data-step="16space1">
+  <h2 class="sthead"><span class="stno">16space1</span>Pushed by Gas Alone</h2>
+  <p data-pid="a83a7e">Mike’s team builds a small upper stage. Its engine’s chamber runs at 1 MPa, about ten times the air’s pressure. Each propellant must cross the injector, the plate of small holes at the top of the chamber, at a jet speed of √(2p/ρ) by 15meas1, so the tank must hold more than the chamber’s pressure: say 2 MPa. A bottle of helium at far higher pressure feeds the tanks through a regulator that holds them at 2 MPa as they empty.</p>
+  <p data-pid="a44693">From here on, an engine fed this way is <i>gas-fed</i>. It has no moving parts but valves, so it is simple and starts again and again. Its price is in the tanks. By 16mech3 a ball holds pressure best, with its wall pulled pr/2t, so its wall must be pr over twice the allowed stress, and its mass follows.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a 2 m³ ball tank of titanium">
+m = 4\pi r^2 \cdot \tfrac{p r}{2\sigma} \cdot \rho_m @@ skin area times wall times density
+= \tfrac{3}{2}\, p\, V\, \tfrac{\rho_m}{\sigma} @@ since V is four thirds π r³
+1.5 \times 2\,000\,000 \times 2 \times \tfrac{4500}{600\,000\,000} = 45 \text{ kg} @@ at 2 MPa
+\htmlClass{new}{\text{at } 0.3 \text{ MPa: about } 7 \text{ kg}} @@ a pump-fed tank
+  </pre>
+  <p data-pid="3be905">The tank’s mass grows as its pressure times its volume. For a small stage that is a fair price for simplicity, and gas-fed engines move spacecraft and upper stages. A first stage carries hundreds of cubic metres: tanks at that pressure would weigh more than the stage can lift. And a gas-fed chamber stays near the tank pressure, low, so the engine is large for its thrust.</p>
+  <p data-pid="ef7518">Gas-fed technique: <b>a gas-fed engine pushes its propellants into the chamber by gas held in the tanks above the chamber’s pressure; it is simple and restarts easily, but its tanks’ mass grows as their pressure times their volume, so it suits small stages and keeps its chamber pressure low.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space.1.1</span><span class="ph understand">understand</span>Why must a gas-fed engine’s tanks be held above its chamber pressure, and why does that make it unsuited to a large first stage?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space2">
+  <h2 class="sthead"><span class="stno">16space2</span>The Pump on a Turbine’s Shaft</h2>
+  <p data-pid="87db44">Mike’s next engine is for a first stage. Its tanks are held at only about 0.3 MPa, and a pump raises the liquid oxygen by 15 MPa. The pump is an impeller: a wheel of curved vanes that flings the liquid outward into a spiral casing. By 12mech1 to 12mech3 its flow grows as its speed, its pressure rise as the speed squared, and its power as the cube. On the same shaft sits a turbine, a wheel of blades spun by hot gas.</p>
+  <p data-pid="099b58">Pushing a volume V into a pipe against a pressure p is the push pA through a length V over A, so the work is pV: the pump’s power is the pressure it adds times the volume it moves each second. Mike’s pump moves 0.2 m³ of oxygen a second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the oxygen pump">
+15\,000\,000 \times 0.2 = 3\,000\,000 \text{ W} @@ pressure added times flow
+\htmlClass{new}{3\,000\,000 \div 0.7 \approx 4.3 \text{ MW}} @@ turbine power, pump share 0.7
+  </pre>
+  <p data-pid="0e15c1">That is the power of thousands of cars, from a machine the size of a large suitcase, so it spins at tens of thousands of turns a minute. Liquid hydrogen is sixteen times lighter than liquid oxygen, and an impeller’s pressure rise goes as the density times the speed squared, so hydrogen pumps spin faster still and use two or three impellers in a row. Where the liquid enters, its pressure dips; if it dips below 15meas6’s vapour push the liquid boils into bubbles that collapse and eat the vanes. So a screw-shaped wheel ahead of the impeller lifts the pressure a little first, and the tanks need only that small pressure.</p>
+  <p data-pid="fc2377">Pump-feed technique: <b>a turbopump raises the propellant to above the chamber’s pressure with an impeller whose rise grows as the density times the speed squared, driven by a turbine on its shaft whose power is the pressure added times the volume moved each second over the pump’s share; a screw ahead of it keeps the liquid from boiling, so the tanks stay at low pressure and light.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space.2.1</span><span class="ph understand">understand</span>How is the power a rocket engine’s pump needs found, and how does the pump let the tanks stay light?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space3">
+  <h2 class="sthead"><span class="stno">16space3</span>A Small Burn Thrown Away</h2>
+  <p data-pid="086899">Mike’s turbine needs about 4 MW of hot gas, and more for the fuel pump. The simplest source is a small burner beside the engine. From here on, it is the <i>side burner</i>. It takes a few percent of the propellants from the pump outlets and burns them with far too much fuel, so the gas is cool enough for the turbine’s blades. The gas spins the turbine and is then let out through its own pipe, or into the nozzle’s wall.</p>
+  <p data-pid="83044f">That gas leaves slowly, since it is cool and has spent its pressure in the turbine. By 15meas2 a jet’s push is its mass each second times its speed. Say 3 percent of the flow goes through the side burner and leaves at half the main exhaust speed of 3,000 m/s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: push per kilogram each second">
+0.97 \times 3000 + 0.03 \times 1500 = 2955 @@ side burner’s gas included
+\htmlClass{new}{(3000 - 2955) \div 3000 = 1.5\%} @@ push lost
+  </pre>
+  <p data-pid="e74367">The loss grows with the turbine’s power, and the turbine’s power grows with the chamber pressure the pumps must reach. So a side-burner engine keeps its chamber pressure moderate. In return it is the easiest pumped engine to build and test: the turbine sees mild gas, and the pumps, the turbine and the chamber can each be worked on alone. Many first-stage engines use it.</p>
+  <p data-pid="099e61">Side-burner technique: <b>a gas-generator engine spins its turbine on gas from a small burner fed a few percent of the propellants, run rich in fuel to keep the gas cool, and throws that gas away; the slow dumped gas costs a percent or two of push, more as the chamber pressure rises, in return for the simplest pumped engine.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space.3.1</span><span class="ph understand">understand</span>Where does a gas-generator engine’s turbine get its gas, and what does throwing that gas away cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space4">
+  <h2 class="sthead"><span class="stno">16space4</span>Burn It Twice</h2>
+  <p data-pid="929cf3">Sarah’s team wants more push from a smaller engine, so a higher chamber pressure: 20 MPa instead of 10. They send the whole of one propellant, with a little of the other, through a burner ahead of the chamber. From here on, it is the <i>pre-burner</i>. Its gas spins the turbine and then goes on into the main chamber, where it burns with the rest. Nothing is thrown away.</p>
+  <p data-pid="9bbae0">The price is in the pumps. Their liquid must reach the pre-burner above the chamber’s pressure, and the turbine takes a drop of its own, so the pumps deliver far above the chamber. With 16space2’s power as pressure added times volume, and figures chosen to show the shape:</p>
+  <pre class="lines" data-k="ember" data-label="this page: pressure the pumps must add">
+10 + 2 = 12 \text{ MPa} @@ side burner, chamber 10 MPa
+20 + 15 = 35 \text{ MPa} @@ pre-burner, chamber 20 MPa
+\htmlClass{new}{35 \div 12 \approx 3 \text{ times the power}} @@ for each unit of flow
+  </pre>
+  <p data-pid="442a4f">All that power comes back in the chamber, so it costs no push, only harder parts: hotter, higher-pressure turbines and pipes. A pre-burner rich in fuel is easier on metals; one rich in oxygen needs special coatings, because hot oxygen gas burns most metals. In the fullest form each propellant has its own pre-burner and turbine, and both enter the chamber as gas, which mixes and burns well. A higher chamber pressure lets a smaller throat pass the same flow, so the engine is shorter and lighter for its push.</p>
+  <p data-pid="52ea3e">Burn-twice technique: <b>a staged-combustion engine sends its turbine gas from a pre-burner into the main chamber, so none is lost and the chamber pressure can be high; its pumps must deliver well above the chamber’s pressure, so it needs far more pump power and hotter, harder turbines, pipes and seals.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space.4.1</span><span class="ph understand">understand</span>Why does a staged-combustion engine waste no turbine gas, and what does it ask of its pumps in return?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space5">
+  <h2 class="sthead"><span class="stno">16space5</span>Heat Borrowed From the Walls</h2>
+  <p data-pid="16c381">Joy’s upper stage burns liquid hydrogen and liquid oxygen. The chamber and nozzle walls would melt, so the hydrogen flows through channels in them first, cooling them. It leaves the channels as a warm gas under high pressure. From here on, an engine that spins its turbine on that gas alone is a <i>heat-fed</i> engine. The gas then goes into the chamber and burns: nothing is thrown away and there is no burner for the turbine at all.</p>
+  <p data-pid="0591b4">So the engine is gentle and easy to start again in space, and suits upper stages that light several times. Its limit is the heat. The heat picked up grows with the area of the walls, while the hydrogen to be warmed grows with the volume inside them. Scale the engine up by a factor in every length:</p>
+  <pre class="lines" data-k="ember" data-label="this page: the engine twice the size">
+2^2 = 4 @@ heat from the walls
+2^3 = 8 @@ hydrogen to warm
+\htmlClass{new}{4 \div 8 = \tfrac{1}{2}} @@ heat for each kilogram
+  </pre>
+  <p data-pid="d086e2">So a heat-fed engine has a largest useful size and a moderate chamber pressure, and the largest built give a small share of a first-stage engine’s push. Some engines let a little of the warmed hydrogen out after the turbine, as the side burner does, to reach a higher pressure. Hydrogen suits the method: it is a gas well below the turbine’s working heat and carries much heat for its mass.</p>
+  <p data-pid="b41d3b">Heat-fed technique: <b>an expander-cycle engine warms its fuel in the cooling channels of its chamber and nozzle and spins its turbine on that gas before burning it; it needs no turbine burner and restarts easily, but the heat grows with the walls’ area while the fuel grows with the volume, so it is held to moderate size and pressure.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space.5.1</span><span class="ph understand">understand</span>Where does an expander-cycle engine’s turbine get its power, and why can such an engine not be made as large as one likes?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space6">
+  <h2 class="sthead"><span class="stno">16space6</span>Thrusters With No Pumps</h2>
+  <p data-pid="d7efe1">Terry’s spacecraft must turn and nudge itself with small, exact pushes. The simplest thruster is a valve and a small nozzle on a bottle of nitrogen at high pressure. From here on, it is a <i>gas puffer</i>. It burns nothing, so it is clean and safe near instruments, but its exhaust is slow, so it carries little push for its mass.</p>
+  <p data-pid="efd840">For more, a <i>one-liquid thruster</i> passes a single liquid, hydrazine, over a warmed bed of grains coated with a metal that breaks it down. It turns at once into hot gas, with no second propellant and no spark, and leaves about three times as fast as the nitrogen. Its tank is gas-fed, but with no regulator: the liquid sits behind a rubber sheet, with gas on the other side, and as the liquid is used the gas spreads out. At a steady temperature, by 15chem2’s gas law, the pressure falls as the gas’s volume grows, and the push falls with it. The liquid is hazardous to handle, so loading it is slow and careful work.</p>
+  <p data-pid="c152ae">A firing’s total push over time is the area under its push against time (16phys2). Say late in the mission one firing’s push falls from 20 N by 2 N each second, over 5 seconds:</p>
+  <pre class="lines" data-k="ember" data-label="this page: one firing’s impulse">
+\int_0^5 (20 - 2t)\,dt @@ area under the push (16c)
+= \big[20t - t^2\big]_0^5 @@ antiderivative
+\htmlClass{new}{= 100 - 25 = 75 \text{ N s}} @@ the change of momentum
+  </pre>
+  <p data-pid="e0e09a">One-liquid technique: <b>small thrusters need no pump: a gas puffer lets out stored gas, clean but slow, and a one-liquid thruster breaks a single liquid down on a warmed bed into fast hot gas; both are fed by gas pressure that falls as the tank empties, so the push and each firing’s impulse, the area under the push, are planned for the falling pressure.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space.6.1</span><span class="ph understand">understand</span>How does a thruster with a single liquid make hot gas with no second propellant, and why does its push fall as its tank empties?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space7">
+  <h2 class="sthead"><span class="stno">16space7</span>Moves to Watch Out For</h2>
+  <p data-pid="f757a2">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{gas-feed the first stage: no pumps to fail}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its tanks’ mass grows as pressure times volume; too heavy (16space1)
+\text{pump power is pressure alone}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it is the pressure added times the volume moved each second (16space2)
+\text{the side burner’s gas costs nothing}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it leaves slowly and costs a percent or two of push (16space3)
+\text{staged combustion: free extra pressure}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; none is thrown away, but the pumps must reach far above the chamber (16space4)
+\text{heat-fed engine scaled to a first stage}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the walls’ heat grows as the square, the fuel as the cube (16space5)
+\text{a thruster’s push is fixed for life}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; with no regulator its tank pressure, and push, fall as it empties (16space6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space.7.1</span><span class="ph understand">understand</span>Which move above treats the gas that spins a gas-generator engine’s turbine as free, and what does it really cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·space.8.1</span><span class="tagq">do</span>Choose a chamber pressure, a flow and a pump share, and find the turbine power a pump-fed engine needs; then find the mass of a gas-fed ball tank holding the same propellant at a pressure of your choosing.</div>
+  <div class="chq"><span class="chid">16·space.8.2</span><span class="tagq">make</span>Choose a way of feeding the engine for a stage that must light several times in space over a few hours, and say why you chose it over the others.</div>
+  <div class="chq"><span class="chid">16·space.8.3</span><span class="tagq">converse</span>A staged-combustion engine throws no propellant away. Decide whether that makes it the best choice for every stage, and give a case where it is not.</div>
+  <div class="chq"><span class="chid">16·space.8.4</span><span class="tagq">edge</span>Say what happens to a gas-generator engine’s lost push as its chamber pressure is raised higher and higher, and why the method has a natural top.</div>
+  <div class="chq"><span class="chid">16·space.8.5</span><span class="tagq">open</span>Engine makers try to print whole turbopumps and chambers in metal. Say what you would test to decide whether such parts could take the speeds, pressures and heats this page describes for many flights.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16rail.html">← 16·rail · how does a rail car ride?</a><a href="r16space2.html">16·space2 · what does launch do to a spacecraft? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6d2863">A gas-fed engine is a <b>pressure-fed engine</b>, its helium the <b>pressurant</b>; the plate of holes is the <b>injector</b>, and the drop across it the <b>injector pressure drop</b>. The pump and its turbine are a <b>turbopump</b>, its wheel a <b>centrifugal pump</b> <b>impeller</b> in a <b>volute</b>, and the screw ahead of it an <b>inducer</b>, which prevents <b>cavitation</b>; the needed inlet margin is the <b>net positive suction head</b>. The three ways to spin the turbine are <b>power cycles</b>: the side burner is a <b>gas generator</b> in the <b>gas-generator cycle</b>, an <b>open cycle</b>; burning twice is the <b>staged combustion cycle</b>, a <b>closed cycle</b>, with a <b>preburner</b> that is <b>fuel-rich</b> or <b>oxidizer-rich</b>, and with a preburner for each propellant the <b>full-flow staged combustion cycle</b>; the heat-fed engine uses the <b>expander cycle</b>, its channels <b>regenerative cooling</b>, and letting some gas out is the <b>expander bleed cycle</b>. The gas puffer is a <b>cold gas thruster</b>, the one-liquid thruster a <b>monopropellant</b> thruster with a <b>catalyst bed</b>, and its tank, losing pressure as it empties, works in <b>blowdown mode</b> behind a <b>diaphragm</b>; the small steering thrusters together are the <b>reaction control system</b>, and the area under the push is the <b>total impulse</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="dc14c3">Robert Goddard flew the first liquid-fuelled rocket, gas-fed, in Massachusetts in 1926, and later built pump-fed engines. The gas-generator cycle drove the F-1 engines of the Saturn V first stage, flown from 1967. Staged combustion was worked out in the Soviet Union in the late 1950s and 1960s, and flew in the RD-170 family and on the Space Shuttle’s main engines, fuel-rich, from 1981; the full-flow form first flew on SpaceX’s Raptor in 2019. The RL10, built by Pratt and Whitney and first flown in 1963, was the first expander-cycle engine and the first hydrogen engine to fly. Hydrazine thrusters over an iridium catalyst bed came into wide use on spacecraft from the 1960s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

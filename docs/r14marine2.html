@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·marine2 · How Does a Propeller Push Water?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14marine.html">← 14·marine how fast can a hull go?</a><a href="r14marine3.html">next: 14·marine3 how does a speedboat climb onto the plane? →</a></p>
+  <div class="tags"><span class="tag vcls">large watercraft</span><span class="tag marine">14·marine2 · boats and ships</span></div>
+  <h1>How Does a Propeller Push Water?</h1>
+  <p data-pid="326473">How does a propeller push water? 14mech31 showed that any disc gives thrust by throwing fluid back, and 14mech32 named an aircraft propeller’s pitch and advance ratio. A ship’s propeller is a heavier machine with harder work: a single cast bronze wheel, as tall as a house, turned slowly by an engine bolted straight to its shaft, working in water the hull has already dragged along, close under a surface where the water can boil without heat. This page follows the blade as a screw in water, finds the slip that gives it thrust and the hull’s wake that hides that slip, reads the propeller’s chart of thrust and turning effect, finds where hull and propeller settle together, and then follows the water on the back of the blade until it turns to vapour, and what designers do about it.</p>
+  <p class="gesture" data-pid="6d26ff">Measure the propeller’s turns and the water’s speed into it, not the ship’s. Divide thrust by the density, the turns squared and the diameter to the fourth, and the turning effect by the same with the diameter to the fifth: two figures that depend only on the advance ratio. The hull asks for a thrust that grows as the speed squared, so it draws one curve on the same chart; where the curves cross, the ship runs. Then compare the push left over the water’s vapour push with the push of stopped water at the blade: when the blade lowers the pressure by more than that share, the water boils.</p>
+</header>
+
+<section class="class step" data-step="14marine21">
+  <h2 class="sthead"><span class="stno">14marine21</span>A Screw Cut Into Water</h2>
+  <p data-pid="0f8a35">Terry is chief engineer of a bulk carrier. Its propeller is one bronze casting with four blades, 7 m across, bolted to a shaft that runs straight to a slow two-stroke engine; there is no gearbox, so propeller and engine turn together, here 90 times a minute, 1.5 times a second. Turning so slowly lets the propeller be large, and by 14mech31 a large disc throwing water back slowly wastes least.</p>
+  <p data-pid="161e5e">Each blade’s face is cut as part of a screw thread. From here on, the propeller’s <i>pitch</i> is how far that thread advances in one turn, as 14mech32 set out; Terry’s is 5 m. Its <i>pitch ratio</i> is the pitch over the diameter, about 0.71 here. Big slow ships use pitch ratios a little under 1; fast small craft use more.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s propeller">
+5 \div 7 \approx 0.71 @@ pitch ratio
+5 \times 1.5 = 7.5 \text{ m/s} @@ the thread’s advance each second
+\htmlClass{new}{7.5 \div 0.514 \approx 14.6 \text{ knots}} @@ if water were a nut
+  </pre>
+  <p data-pid="058eb3">A thread of one pitch climbs the same 5 m in every turn, but a point near the hub goes round a small circle and a point at the tip a large one. So the face is steep near the hub and nearly flat at the tip: each section climbs 5 m for every circumference it travels, 2π times its radius. The blade is twisted along its length for that reason. Makers quote the pitch at seven tenths of the radius, and some vary it a little toward the tip and the hub to spread the load.</p>
+<div class="eqline c6" data-tex="\text{slope of section} = \dfrac{P}{2\pi r}"></div>
+  <p data-pid="954bc2">Pitch technique: <b>a ship’s propeller blade is a piece of a screw thread whose pitch is the distance it would advance in one turn through a solid nut; to keep one pitch, each section climbs the pitch over its own circumference, so the blade is twisted, steep at the hub and flat at the tip, and the pitch ratio, pitch over diameter, sets the speed of water the propeller suits.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·marine2.1.1</span><span class="ph understand">understand</span>What is a ship propeller’s pitch, and why must the blade be twisted along its length to keep one pitch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14marine22">
+  <h2 class="sthead"><span class="stno">14marine22</span>Slip, and the Water the Hull Drags Along</h2>
+  <p data-pid="1fff8b">Terry’s log shows the ship making 13 knots, 6.69 m/s, at that turn rate, short of the 7.5 m/s the thread would make in a nut. From here on, a propeller’s <i>slip</i> is the share of the thread’s advance it does not make. Water is not a nut: a blade gives thrust only by meeting the water at an angle, so some slip is the price of any thrust at all, and a propeller with none would push nothing.</p>
+  <p data-pid="40d7f0">The ship’s own speed is the wrong one to use. The hull drags a layer of water forward with it, and the propeller sits in the stern where that layer is thickest. From here on, the <i>wake share</i> is the share of the ship’s speed the water at the propeller has lost; on a full bulk carrier it is about 0.35, on a slim fast ship about 0.15 to 0.25. The water arrives at the speed of advance, the ship’s speed times one less the wake share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the slip Terry sees and the slip the blade feels">
+1 - 6.69 \div 7.5 \approx 0.11 @@ slip on the ship’s speed
+V_A = 6.69 \times (1 - 0.35) \approx 4.35 @@ m/s, the speed of advance
+\htmlClass{new}{1 - 4.35 \div 7.5 \approx 0.42} @@ the slip the blade works with
+  </pre>
+  <p data-pid="32fe2c">The first figure, read from the log, is what ships’ engineers watch from voyage to voyage. It hides the wake, and can even come out below nothing in a strong wake or a following sea, as if the ship outran its screw; it never does. A rise in it at the same turns and the same draught tells Terry the hull has grown weed or the blades are damaged.</p>
+  <p data-pid="6c40d2">Slip technique: <b>slip is one less the speed made over the pitch times the turns each second; taken on the ship’s speed it is the apparent slip the log shows, and taken on the speed of advance, the ship’s speed times one less the wake share, it is the real slip the blade works with, which is always larger, since the hull drags water along to the propeller.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·marine2.2.1</span><span class="ph understand">understand</span>Why must a propeller slip to give thrust, and why is the slip worked out from the ship’s speed smaller than the slip the blade actually works with?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14marine23">
+  <h2 class="sthead"><span class="stno">14marine23</span>Two Figures That Read the Whole Propeller</h2>
+  <p data-pid="ff1264">Before the ship was built, a scale model of Terry’s propeller was run alone in a towing tank, in water with no hull ahead of it, at many speeds of advance. 14mech32 said a propeller’s thrust grows as the turns squared and its power as the turns cubed; for a ship it is the turning effect on the shaft, 12phys3’s weight times distance, that the engine must supply. Divide each by the density, the turns squared and a power of the diameter, and what is left depends only on the advance ratio J.</p>
+  <p data-pid="eada07">From here on, the <i>thrust figure</i> is the thrust over ρn²D⁴, and the <i>turning figure</i> is the turning effect over ρn²D⁵. Each turn, a force at radius r goes round 2πr, so the work each turn is 2π times the turning effect, and the power is that times n. The useful power is the thrust times the speed of advance (13mech2), so the share that is useful needs only the two figures and J.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the figures and the open-water share">
+K_T = \dfrac{T}{\rho n^2 D^4},\ \ K_Q = \dfrac{Q}{\rho n^2 D^5} @@ thrust, turning effect
+P = 2\pi n Q @@ power on the shaft
+\eta_0 = \dfrac{T V_A}{2\pi n Q} @@ useful over spent
+\htmlClass{new}{\eta_0 = \dfrac{J K_T}{2\pi K_Q}} @@ since V_A = J n D
+  </pre>
+  <p data-pid="aa0b2b">The tank chart for Terry’s propeller, with made-up numbers of the usual shape:</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>J</th><th>thrust figure</th><th>ten times turning figure</th><th>useful share</th></tr>
+    <tr><th>0.2</th><td>0.255</td><td>0.300</td><td>0.27</td></tr>
+    <tr><th>0.3</th><td>0.212</td><td>0.258</td><td>0.39</td></tr>
+    <tr><th>0.4</th><td>0.170</td><td>0.210</td><td>0.52</td></tr>
+    <tr><th>0.5</th><td>0.126</td><td>0.162</td><td>0.62</td></tr>
+    <tr><th>0.6</th><td>0.080</td><td>0.110</td><td>0.69</td></tr>
+    <tr><th>0.7</th><td>0.032</td><td>0.055</td><td>0.65</td></tr>
+  </table></div>
+  <p data-pid="f2c50f">At 13 knots Terry’s J is 4.35 over 1.5 times 7, about 0.414, where the chart gives a thrust figure of about 0.164 and a turning figure of about 0.0203. In sea water of 1025 kg/m³:</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s propeller at 13 knots">
+\rho n^2 = 1025 \times 2.25 \approx 2306 @@ 
+T = 0.164 \times 2306 \times 7^4 \approx 908 \text{ kN} @@ thrust
+Q = 0.0203 \times 2306 \times 7^5 \approx 787 \text{ kN m} @@ turning effect
+P = 2\pi \times 1.5 \times 787 \approx 7.4 \text{ MW} @@ engine power at the shaft
+\htmlClass{new}{\eta_0 \approx 0.414 \times 0.164 \div 0.128 \approx 0.53} @@ useful share in open water
+  </pre>
+  <p data-pid="ad1ddd">Open-water technique: <b>a propeller’s thrust over ρn²D⁴ and its turning effect over ρn²D⁵ depend only on its advance ratio, so one chart from a model in a tank gives the full-size propeller’s thrust, turning effect and power at any turns and speed of advance; its useful share is the advance ratio times the thrust figure over 2π times the turning figure, and it peaks a little below the advance ratio where thrust falls to nothing.</b> Charts for whole families of propellers, varied in blade count, blade area and pitch ratio, let a designer pick one without a new model.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·marine2.3.1</span><span class="ph understand">understand</span>What do a propeller’s thrust figure and turning figure measure, and how do they give its useful share at any advance ratio?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14marine24">
+  <h2 class="sthead"><span class="stno">14marine24</span>Where Hull and Propeller Settle</h2>
+  <p data-pid="eaf5f0">Behind the hull, the propeller sucks on the stern as it draws water in, and the hull’s drag rises. From here on, the <i>thrust deduction</i> is the share of the propeller’s thrust spent on that extra drag; on Terry’s ship it is about 0.2, so his 908 kN of thrust pushes against about 726 kN of drag in calm water. The wake gives some back: the propeller works in slow water, and the hull’s share, one less the thrust deduction over one less the wake share, is 0.8 over 0.65, about 1.23.</p>
+  <p data-pid="9a24f6">A ship’s drag at these speeds grows about as the speed squared, so the thrust the hull asks for over ρD²V_A² is one fixed number for the hull and its draught, call it c. Since V_A is J n D, that says the thrust figure the hull asks for is c times J squared: a curve through the origin on the propeller’s chart. The ship runs where it meets the propeller’s own thrust figure.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the hull’s curve on the chart">
+c = \dfrac{908\,000}{1025 \times 49 \times 4.35^2} \approx 0.956 @@ clean hull, laden
+K_T = c J^2 \text{ meets the chart at } J \approx 0.414 @@ 
+1.2c \approx 1.147 \text{ meets it at } J \approx 0.39 @@ a fifth more drag
+\htmlClass{new}{0.0215 \div 0.0203 \approx 1.06} @@ turning effect, same turns
+  </pre>
+  <p data-pid="03cc1a">After a year without cleaning, weed and shell on the hull add about a fifth to its drag. At the same 90 turns a minute the ship slows to about 12.3 knots, and the engine must give about 6 percent more turning effect. A slow diesel can give only so much turning effect at each turn rate, so the engine is now held near that limit at lower turns. From here on, a propeller that asks for more turning effect than the engine was matched to is <i>running heavy</i>. So designers match a new propeller a few percent light, leaving room for fouling, wind and waves.</p>
+  <p data-pid="228efc">Working-point technique: <b>with drag growing as the speed squared, a hull asks for a thrust figure equal to a fixed number times the advance ratio squared; the ship runs where that curve meets the propeller’s thrust figure, which fixes the speed for each turn rate and the turning effect the engine must give; more drag, from fouling, a deeper draught or weather, moves the point to a lower advance ratio and makes the propeller run heavy.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·marine2.4.1</span><span class="ph understand">understand</span>How do the hull’s drag and the propeller’s chart together fix where a ship runs, and what happens to that point when the hull grows foul?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14marine25">
+  <h2 class="sthead"><span class="stno">14marine25</span>When the Water Boils on the Blade</h2>
+  <p data-pid="7a66e7">Water speeds up over the back of each blade, the side facing forward, and its pressure there falls below the pressure around it; that low pressure is what pulls the blade forward. If it falls to the water’s vapour push, 6chem23’s push at which a liquid boils, the water boils at sea temperature: bubbles of vapour form, grow and are swept into higher pressure behind, where they collapse. From here on, that is <i>cavitation</i>.</p>
+  <p data-pid="521e9a">Compare the push that keeps it from boiling with the push of stopped water at the blade, 14nav32’s half the density times the speed squared. The first is the air above plus the depth (8cvl2), less the vapour push, about 1.7 kPa in sea water at 15 °C. The second uses the speed the section feels, round and forward together. From here on, their ratio is the <i>boiling figure</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: seven tenths out on Terry’s blade, shaft 5 m deep">
+2\pi \times 2.45 \times 1.5 \approx 23.1 @@ m/s round
+\tfrac12 \times 1025 \times (23.1^2 + 4.35^2) \approx 283 \text{ kPa} @@ stopped water
+\text{top: } 101 + 26 - 1.7 \approx 126 \text{ kPa} @@ 2.55 m deep
+\text{bottom: } 101 + 76 - 1.7 \approx 176 \text{ kPa} @@ 7.45 m deep
+\htmlClass{new}{\sigma \approx 0.44 \text{ top},\ 0.62 \text{ bottom}} @@ the boiling figure
+  </pre>
+  <p data-pid="ffb6dc">Tunnel tests give the fall of pressure on the back of a section as a share of the stopped-water push; the water boils where that share passes the boiling figure. Why the speeding water loses pressure is rung 29’s pressure along a stream. Terry’s blade is worst at the top of each turn, where it is shallowest, and the hull above makes the wake slowest there, so the blade meets the water at a steeper angle and its fall of pressure is largest. The bubbles come and go once a turn, and each collapse knocks on the hull above.</p>
+  <p data-pid="005040">The kinds have names a surveyor uses. A thin <i>sheet</i> of vapour clings to the back near the leading edge; a twisting thread of vapour trails from each tip in the low pressure at the centre of the tip’s spinning water; scattered bubbles grow and burst in mid-blade; and a blade meeting the water at too small an angle boils on its face. Collapsing bubbles hammer the bronze, pitting it like a sponge; they make noise, shake the stern, and, if the sheet covers the whole back, the thrust falls away.</p>
+  <p data-pid="c9bc83">Boiling-figure technique: <b>water on a blade boils when its pressure falls to the vapour push, so a section is judged by the air plus depth push less the vapour push, over half the density times the square of the speed it feels; cavitation starts where the measured fall of pressure, as a share of that stopped-water push, passes this figure, and it is worst where the section is fast, shallow and heavily loaded.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·marine2.5.1</span><span class="ph understand">understand</span>What makes water boil on a propeller blade without heat, and which figure tells a designer whether a blade section is in danger?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14marine26">
+  <h2 class="sthead"><span class="stno">14marine26</span>Keeping the Vapour Away</h2>
+  <p data-pid="6854c4">A designer cannot remove the fall of pressure that makes thrust, but can spread it. The same thrust over a larger blade area asks less of each square metre. From here on, the <i>blade area share</i> is the blades’ area spread flat over the area of the whole disc. A rule from tank tests gives the least share that keeps a ship propeller free of serious cavitation, with Z the number of blades and the pushes taken at the shaft.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s least blade area share">
+\tfrac{A_E}{A_0} = \tfrac{(1.3 + 0.3Z)\,T}{(p_0 - p_v) D^2} + k @@ k = 0.2 behind one screw
+p_0 - p_v \approx 101 + 51 - 1.7 \approx 151 \text{ kPa} @@ at 5 m
+2.5 \times 908 \div (151 \times 49) \approx 0.31 @@ four blades
+\htmlClass{new}{A_E / A_0 \approx 0.51} @@ adding k
+  </pre>
+  <p data-pid="8cef58">Wider blades cost: more blade area means more friction, and the useful share falls by a point or two, so designers take the least share the rule allows, then check in a cavitation tunnel, where the water’s pressure is lowered until the model’s boiling figure matches the ship’s.</p>
+  <p data-pid="98229f">Other tools are shape and place. Blades swept back along their length, <i>skewed</i>, enter the slow water at the top of the turn a little at a time, which softens the knock. Easing the pitch near the tips lowers their load and the tip threads. A deeper shaft, a larger and slower propeller, and a hull shaped to even out the wake all raise the boiling figure or lower the fall. Fast craft that cannot avoid it use blades shaped to boil fully, with the vapour sheet closing behind the trailing edge so the bubbles collapse in open water, not on the bronze.</p>
+  <p data-pid="039c47">Blade-area technique: <b>cavitation is kept down by spreading the thrust over more blade area, by a share the tank rule gives from the thrust, the blade count and the air plus depth push less the vapour push; by skewing and unloading the tips; and by placing the propeller deep, large, slow and in even water; each costs some useful share or some weight, so the least that works is chosen and then checked in a cavitation tunnel.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·marine2.6.1</span><span class="ph understand">understand</span>How does a designer keep cavitation off a propeller, and what does each remedy cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14marine27">
+  <h2 class="sthead"><span class="stno">14marine27</span>Moves to Watch Out For</h2>
+  <p data-pid="b6a3cb">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a good propeller has no slip}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; without slip the blade meets the water at no angle and gives no thrust (14marine22)
+\text{slip from the ship’s speed is the blade’s}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the hull drags water along; use the speed of advance (14marine22)
+\text{one chart per ship size}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the two figures depend only on J, so one model chart serves every size (14marine23)
+\text{same turns, foul hull, same speed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the point moves to lower J: slower, with more turning effect (14marine24)
+\text{match the propeller exactly to the new hull} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; allowed, but it will run heavy as the hull fouls; match it light (14marine24)
+\text{boiling needs heat}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it needs only the pressure to fall to the vapour push (14marine25)
+\text{widest blades always best}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; they stop cavitation but add friction; take the least the rule allows (14marine26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·marine2.7.1</span><span class="ph understand">understand</span>Which move above treats a fouled hull as if it changed nothing at the same turns, and what really happens to the working point?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·marine2.8.1</span><span class="tagq">do</span>Choose a ship’s propeller diameter, pitch, turns, speed and wake share, and find its apparent slip, its real slip and its advance ratio.</div>
+  <div class="chq"><span class="chid">14·marine2.8.2</span><span class="tagq">make</span>Make a small chart of thrust figure against advance ratio for a propeller of your own design, draw a hull’s curve on it, and show how the working point moves when the hull’s drag grows.</div>
+  <div class="chq"><span class="chid">14·marine2.8.3</span><span class="tagq">converse</span>A propeller with more blade area cavitates less. Decide whether a propeller that does not cavitate must therefore have a large blade area, and name the other ways to reach the same end.</div>
+  <div class="chq"><span class="chid">14·marine2.8.4</span><span class="tagq">edge</span>Say what the thrust figure, the turning figure and the useful share do when the ship is held still at the quay with the propeller turning, and why the useful share alone cannot judge that case.</div>
+  <div class="chq"><span class="chid">14·marine2.8.5</span><span class="tagq">open</span>A blade’s wear from collapsing bubbles depends on how and where they collapse. Say what you would measure on a propeller in service, over years, to learn which shapes and conditions do the most harm.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14marine.html">← 14·marine · how fast can a hull go?</a><a href="r14marine3.html">14·marine3 · how does a speedboat climb onto the plane? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e898ed">The propeller is a <b>screw propeller</b>, a fixed-pitch one cast in <b>nickel-aluminium bronze</b> for most large ships, turned by a <b>low-speed two-stroke diesel</b> in <b>direct drive</b>. Pitch over diameter is the <b>pitch ratio</b> P/D, quoted at 0.7R. Slip on the ship’s speed is <b>apparent slip</b>, on the speed of advance <b>real slip</b> (or <b>true slip</b>); the wake share is the <b>wake fraction</b> w (Taylor’s), and the propeller’s suck on the stern the <b>thrust deduction</b> t; (1 − t)/(1 − w) is the <b>hull efficiency</b>. The thrust figure is the <b>thrust coefficient</b> K<sub>T</sub>, the turning figure the <b>torque coefficient</b> K<sub>Q</sub>, J the <b>advance ratio</b>, and the useful share in the tank the <b>open-water efficiency</b> η<sub>0</sub>; the tank test is an <b>open-water test</b>, and the families of charts are <b>propeller series</b> such as the <b>Wageningen B-series</b>. Running heavy is a <b>heavy-running propeller</b>, and matching light leaves a <b>light running margin</b> beside the <b>sea margin</b>. The boiling is <b>cavitation</b>, its figure the <b>cavitation number</b> σ, and the fall of pressure as a share of the stopped-water push the <b>pressure coefficient</b>; its kinds are <b>sheet</b>, <b>tip vortex</b>, <b>bubble</b> and <b>face cavitation</b>, and the damage <b>cavitation erosion</b>. The blade area share is the <b>expanded area ratio</b> A<sub>E</sub>/A<sub>0</sub>, the rule <b>Keller’s formula</b>, the swept blade a <b>skewed propeller</b>, the blade made to boil fully a <b>supercavitating propeller</b>, and the test rig a <b>cavitation tunnel</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="921767">Francis Pettit Smith and John Ericsson each patented a screw propeller for ships in 1836. Charles Parsons found that the propellers of his fast turbine launch Turbinia lost their thrust to cavitation in the 1890s, and built one of the first cavitation tunnels in 1895. Robert Edmund Froude and others built up the model propeller tests of the late nineteenth century, and David Watson Taylor set out the wake fraction and thrust deduction in his book on ship speed and power in 1910. The Wageningen B-series of propeller charts was built up at the Netherlands Ship Model Basin from the 1930s, and J. Auf’m Keller gave his blade area rule in 1966.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

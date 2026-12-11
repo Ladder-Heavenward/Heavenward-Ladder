@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·rail · How Does a Rail Car Ride?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16aero3.html">← 16·aero3 what holds a wing on?</a><a href="r16space.html">next: 16·space how do rocket engines feed themselves? →</a></p>
+  <div class="tags"><span class="tag vcls">passenger train</span><span class="tag rail">16·rail · trains</span></div>
+  <h1>How Does a Rail Car Ride?</h1>
+  <p data-pid="92127f">How does a rail car ride? A passenger coach rolls on steel wheels on steel rails, with no tyres to soak up the joints and dips, and its wheels must stay square to the track while its riders sit still enough to read. Between the rail and the seat a coach has two stages of springs, the second often bags of air, dampers to stop it bouncing on, and at each end a coupler and buffers that tie it to its neighbours and take the shocks between them. This page sizes the two stages by how far each sinks under its load, finds why an air spring rides the same empty or full, prices a damper and a buffer by the area under a force graph, and follows the shock that runs down a train when the play in its couplings is taken up.</p>
+  <p class="gesture" data-pid="046552">A spring is read by how far it sinks under its load: a body’s bounce depends on that sag alone, so the soft second stage sets the ride and the stiff first stage holds the wheels. Anything that takes energy, a damper or a buffer, is read as the area under its force against its travel, and the energy lost is the area between the push and the return. A shock between two cars is worked in the frame where their total motion is zero.</p>
+</header>
+
+<section class="class step" data-step="16rail1">
+  <h2 class="sthead"><span class="stno">16rail1</span>Two Stages of Springs</h2>
+  <p data-pid="4f4880">Claire’s coach rides on two bogies, each a short frame with two wheelsets. From here on, the <i>primary springs</i> are the stiff coil springs or rubber blocks between each axle box and the bogie frame, and the <i>secondary springs</i> are the soft springs between the bogie frame and the coach body, one on each side of each bogie.</p>
+  <p data-pid="aac22a">Each secondary spring carries a quarter of the body, about 88 kN, and sinks 200 mm under it. Each primary spring, one at each of a bogie’s four axle boxes, carries a quarter of that bogie’s share of the body and of its own frame, about 52 kN, and sinks 52 mm. The body sits on both stages, one above the other, so their sags add.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s coach, sag by stage">
+\text{secondary: } 88 \div 0.44 = 200 \text{ mm} @@ kN over kN per mm
+\text{primary: } 52 \div 1.0 = 52 \text{ mm} @@ 
+\htmlClass{new}{\text{body: } 200 + 52 \approx 250 \text{ mm}} @@ stages in a stack add
+\text{bounce: about once a second} @@ from the sag alone
+  </pre>
+  <p data-pid="4ae2be">Why the sag alone sets the bounce: 12phys27 found a load on a spring swings slower with more mass and faster with a stiffer spring, and in fact it depends only on the mass over the stiffness, which rung 21 proves. Mass over stiffness is the sag over g. A sag of about 250 mm gives about one bounce a second, close to a walking pace, which riders barely notice; 52 mm alone would give about two.</p>
+  <p data-pid="966603">Two-stage technique: <b>set the soft secondary stage for the ride, so that the body’s whole sag gives a slow bounce near once a second, and the stiff primary stage for the wheels, so that each wheelset is held square in the bogie and its axle boxes move only a little.</b> The heavy wheelsets sit below both stages, so a dip in the rail jolts them, not the riders, and the secondary springs sit at the bogie’s middle so the bogie can swivel under the body on a curve.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·rail.1.1</span><span class="ph understand">understand</span>Why does a rail coach use a soft stage over a stiff one, and why does a body’s sag alone set how fast it bounces?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16rail2">
+  <h2 class="sthead"><span class="stno">16rail2</span>Air Springs That Ride the Same Full or Empty</h2>
+  <p data-pid="899a3e">Claire’s newer coaches ride on air springs in place of coils: rubber bags of air between bogie and body, with a height valve that fills or vents each bag to keep the floor at platform height, as 9auto42 did for a bus. The bus page used the bag’s push. Here the question is its stiffness.</p>
+  <p data-pid="a457a7">Squeeze the bag down a distance z and its volume V falls by A z, A the bag’s working area. Slowly squeezed, pressure times volume stays the same (9chem5), with p measured from a full vacuum. The bag’s stiffness is its change of push per change of height, a derivative.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stiffness of a bag of air">
+p = \tfrac{C}{V},\quad V = V_0 - A z @@ squeeze rule (9chem5)
+\tfrac{dp}{dz} = \tfrac{C A}{V^2} = \tfrac{p A}{V} @@ the slope of C over V (rung 13)
+\htmlClass{new}{k = A\,\tfrac{dp}{dz} = \tfrac{p A^2}{V}} @@ 
+\text{push} = (p - p_0)A @@ p₀ the outside air
+\text{sag} = \tfrac{\text{push}}{k} = \tfrac{(p - p_0)V}{pA} @@ nears V over A
+  </pre>
+  <p data-pid="802b0d">Take a bag of working area 0.2 m², joined by a short pipe to a tank so that bag and tank hold 0.1 m³ of air. Empty, each bag carries 72 kN at 460 kPa, counted from a vacuum; crowded, 110 kN at 650 kPa. The height valve adds air, which raises p, which raises the stiffness in step with the load.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one bag, empty and crowded">
+\text{empty: } 460\,000 \times 0.04 \div 0.1 @@ 
+= 184 \text{ kN/m},\ \ 72 \div 184 \approx 0.39 \text{ m} @@ sag that sets the bounce
+\text{crowded: } 650\,000 \times 0.04 \div 0.1 @@ 
+\htmlClass{new}{= 260 \text{ kN/m},\ \ 110 \div 260 \approx 0.42} @@ nearly the same
+\text{steel coil: } 164 \to 250 \text{ mm} @@ the coil’s sag grows by half
+  </pre>
+  <p data-pid="11b7fc">Air-spring technique: <b>a bag of air has stiffness pressure times area squared over volume, so as the height valve raises the pressure with the load the stiffness rises with it, and the bounce stays nearly the same full or empty; a larger tank joined to the bag lowers the stiffness and softens the ride.</b> A fast squeeze warms the air and makes it about a third stiffer. Inside each bag sits a rubber spring that carries the coach if the bag loses its air, a valve between the two sides lets out air if one side’s pressure runs far above the other’s, and the bag pressure tells the brakes how heavy the coach is.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·rail.2.1</span><span class="ph understand">understand</span>Why does an air spring kept at one height by a valve bounce at nearly the same rate however heavy its load, and what does a tank joined to it change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16rail3">
+  <h2 class="sthead"><span class="stno">16rail3</span>Dampers Take the Bounce Away</h2>
+  <p data-pid="b10d84">Springs alone would let Claire’s coach bounce on long after a dip. From here on, a <i>damper</i> is a tube of oil with a piston that forces the oil through small holes: it pushes back in proportion to how fast it is squeezed or pulled, not how far, and turns the energy into heat.</p>
+  <p data-pid="53d4d8">On a test rig a vertical damper is pushed in 50 mm and pulled back out at a steady 0.1 m/s, and the rig draws its force against its travel. Going in it pushes back with 2 kN, coming out it pulls with 2 kN. The energy it takes is the area between the two graphs, as 16g1 measured the region between two graphs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one stroke in and out">
+\textstyle\int (F_{\text{in}} - F_{\text{out}})\,dx @@ the region between (16g1)
+= (2 - (-2)) \times 0.05 @@ kN times m
+\htmlClass{new}{= 0.2 \text{ kJ} = 200 \text{ J}} @@ lost as heat each cycle
+  </pre>
+  <p data-pid="c25987">A passenger bogie carries dampers each way: upright ones at both stages against bounce, crosswise ones against sway, and long ones from the bogie to the body against the bogie’s swivel, which hold it steady at speed. Too little damping lets the body bounce; too much and the damper itself carries every jolt, like a stiff spring.</p>
+  <p data-pid="4a4a67">Damper technique: <b>a damper pushes back in proportion to its speed, and the energy it takes from each bounce is the area enclosed by its force against its travel; choose it so the body’s bounce dies within one or two swings without the damper itself passing on sharp jolts.</b> At speed the coned wheelsets of 21rail1 sway from side to side, and the long dampers hold that sway back.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·rail.3.1</span><span class="ph understand">understand</span>How is the energy a damper takes in one cycle read from a graph of its force, and why can a damper be too strong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16rail4">
+  <h2 class="sthead"><span class="stno">16rail4</span>Couplers and Buffers</h2>
+  <p data-pid="3b857e">Claire’s coaches are hauled by a locomotive. Each end carries a hook with a screw coupling between two side buffers: sprung plungers that meet the next coach’s. From here on, the <i>coupler</i> carries the pull, as 16mech23 sized it, and the <i>buffers</i> take the push. Her railway’s newer trains of fixed coaches use an automatic coupler instead, a single head that latches by pushing two ends together and joins the air pipes and wires in the same move.</p>
+  <p data-pid="97034d">In a yard one coach rolls at 1.5 m/s into a standing coach of the same mass, 40 t. Seen from the zero-total frame of 14phys21, each comes in at 0.75 m/s, and all of that motion must be taken by the four buffers between them before they stop together.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a coach meets a coach">
+2 \times \tfrac12 \times 40\,000 \times 0.75^2 @@ energy in the zero-total frame (13mech43)
+= 22\,500 \text{ J},\ \ \tfrac14: 5625 \text{ J} @@ each buffer
+\tfrac12 F_{\max} \times 0.105 = 5625 @@ area of a straight-line spring’s graph
+\htmlClass{new}{F_{\max} \approx 107 \text{ kN}} @@ within a 105 mm stroke
+  </pre>
+  <p data-pid="30a506">A plain steel spring hands the energy back and the coaches spring apart. So buffers are built of stacked steel rings that rub as they squeeze, or of rubber, or of oil, and push back less on the way out than on the way in. As in footing 3, the area between the way in and the way out is the energy kept as heat.</p>
+  <p data-pid="67f1fe">Buffer technique: <b>find the energy two cars bring together in the frame where their total motion is zero, share it among the buffers that meet, and choose each buffer so that the area under its force against its stroke takes its share within the stroke; make the return weaker than the push so the cars do not spring apart.</b> Cars too fast for the buffers’ stroke meet hard ends, and the coach frame takes the rest.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·rail.4.1</span><span class="ph understand">understand</span>How do you find the energy a buffer must take when two cars meet, and why are buffers built to push back less on the way out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16rail5">
+  <h2 class="sthead"><span class="stno">16rail5</span>Slack Runs Down the Train</h2>
+  <p data-pid="944b25">From here on, <i>slack</i> is the free play in a coupling: how far one car moves before it pulls or pushes the next. On a long freight train each knuckle coupler with its sprung draw gear has about 25 mm. A freight driver starting from rest pulls the cars into motion one after another, which is why freight is coupled loose: it lets a locomotive start a train it could not move all at once.</p>
+  <p data-pid="669e32">Say the front of a train is moving at 0.2 m/s each second as it takes up the slack. After k couplings the front has moved k times the slack, and by 15rail1’s area under the run graph its speed squared is twice the rate times that distance. The car that is picked up then is snatched from rest to that speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the snatch on the k-th car">
+v^2 = 2 a\,(k s) @@ speed after the slack k s
+k = 1:\ \sqrt{2 \times 0.2 \times 0.025} = 0.1 @@ m/s
+\htmlClass{new}{k = 50:\ \sqrt{0.5} \approx 0.71} @@ about seven times harder
+\text{grows as } \sqrt{k} @@ worst at the back
+  </pre>
+  <p data-pid="0b2d22">That is an upper bound, since each car picked up shares and slows the front; but the shape holds, the back of a long train takes the hardest snatch. Braking does the same the other way: the brakes apply from the front first (14rail2), the back runs in on the front, and the slack closes in a wave from front to back.</p>
+  <p data-pid="a2df19">Slack technique: <b>free play in each coupling adds along the train, so the car picked up after k couplings is snatched to a speed that grows as the square root of k; a passenger train is therefore coupled tight, its screw couplings turned until the buffers are pressed together, or its coaches joined by tight-locking couplers or solid bars, so there is no play to run in or out.</b> Comfort, not starting, rules a passenger train, and its engines are strong enough to start it all at once.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·rail.5.1</span><span class="ph understand">understand</span>Why does the jolt from free play in the couplings grow toward the back of a train, and how is a passenger train kept free of it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16rail6">
+  <h2 class="sthead"><span class="stno">16rail6</span>Moves to Watch Out For</h2>
+  <p data-pid="4f10df">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{softer primary, softer ride}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the primary holds the wheelsets; the ride is set by the soft secondary on top (16rail1)
+\text{more load, more bounce on air}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the valve raises pressure and stiffness with the load, so the bounce hardly changes (16rail2)
+\text{the stiffer the damper, the better}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a damper too strong passes every jolt like a stiff spring (16rail3)
+\text{buffer energy} = F_{\max} \times \text{stroke}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a straight-line spring takes half that, the area of a triangle (16rail4)
+\text{energy} = \tfrac12 m v^2 \text{ of the moving car}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the share in the zero-total frame is taken by the buffers (16rail4)
+\text{slack is the same jolt everywhere}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it adds along the train, so the back is snatched hardest (16rail5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·rail.6.1</span><span class="ph understand">understand</span>Which move above counts all of a moving car’s energy against its buffers, and what share do they really take?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·rail.7.1</span><span class="tagq">do</span>Choose primary and secondary spring rates for a coach of a given body mass and bogie mass so that the whole sag gives about one bounce a second, and check the primary sag against a small limit you set.</div>
+  <div class="chq"><span class="chid">16·rail.7.2</span><span class="tagq">make</span>Make up an air spring with a tank joined to it, and choose the tank’s size so that its stiffness at the crowded load equals a steel spring’s stiffness at the empty load.</div>
+  <div class="chq"><span class="chid">16·rail.7.3</span><span class="tagq">converse</span>Two cars of equal mass share their energy equally in the zero-total frame. Decide whether a light car running into a heavy one at rest brings more or less energy to the buffers than a heavy car running into a light one at the same speed, and give a reason.</div>
+  <div class="chq"><span class="chid">16·rail.7.4</span><span class="tagq">edge</span>Say what an air spring’s stiffness becomes as its joined tank grows without limit, and what then holds the coach at its height.</div>
+  <div class="chq"><span class="chid">16·rail.7.5</span><span class="tagq">open</span>Some trains now control their secondary suspension with motors that push against the body’s sway as it begins. Say what you would measure on a ride to decide whether such a system is worth its weight and power.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16aero3.html">← 16·aero3 · what holds a wing on?</a><a href="r16space.html">16·space · how do rocket engines feed themselves? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="151b3e">The two stages are <b>primary suspension</b> and <b>secondary suspension</b>; the sag is the <b>static deflection</b>, and the bounce rate the body’s <b>natural frequency</b>. The bags are <b>air springs</b> or <b>air bellows</b> with an <b>auxiliary reservoir</b>, held by <b>levelling valves</b>; the valve between the sides is a <b>differential pressure valve</b> (duplex check valve), the rubber spring inside an <b>emergency spring</b>, and the pressure read by the brakes a <b>load-weigh</b> or <b>variable-load</b> signal. Dampers are <b>hydraulic dampers</b> (shock absorbers): <b>vertical</b>, <b>lateral</b> and <b>yaw dampers</b>, the last against <b>hunting oscillation</b>. The screw coupling is the <b>buffers and chain</b> or <b>screw coupling</b>; the automatic coupler on fixed trains is commonly the <b>Scharfenberg coupler</b>; the North American one is the <b>Janney coupler</b> or <b>knuckle coupler</b>, with <b>tightlock</b> types for passenger cars. The ring buffers are <b>ring spring</b> or <b>friction spring</b> buffers. Free play is <b>slack</b>, and its jolt is <b>slack action</b>, <b>run-in</b> when braking and <b>run-out</b> when pulling; the sprung part behind a coupler is the <b>draft gear</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b6f869">Eli Janney patented the knuckle coupler in 1873, and United States law required automatic couplers on its railways from 1893. Karl Scharfenberg patented his coupler in Germany in the early 1900s. Air springs came into railway service in the 1950s and spread with fast trains from the 1960s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·space4 · How Do Ion Engines Push So Gently?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17space3.html">← 17·space3 how does a nozzle make thrust?</a><a href="r17space5.html">next: 17·space5 how does a spacecraft keep its temperature? →</a></p>
+  <div class="tags"><span class="tag vcls">uncrewed spacecraft</span><span class="tag space">17·space4 · spacecraft</span></div>
+  <h1>How Do Ion Engines Push So Gently?</h1>
+  <p data-pid="b41568">How do ion engines push so gently? A probe bound for the asteroid belt can carry an engine whose push is about the weight of a sheet of paper on your hand, and still reach places a chemical rocket of the same mass could not. 17phys25 met the ion engine as a fast exhaust in the rocket equation. This page opens it up: how a gridded ion engine and a Hall thruster make and throw their ions, why every watt of power buys less push as the exhaust gets faster, how a designer picks the exhaust speed from the trip time, and how a sail of thin film, pushed by sunlight (14nav21), is built, unfolded and steered with no propellant at all.</p>
+  <p class="gesture" data-pid="b37e9d">An ion falling through a voltage V leaves at √(2qV/m), so the voltage sets the exhaust speed. The jet’s power is half the thrust times the exhaust speed, so at fixed power the thrust is 2ηP/u: fast exhaust saves propellant and costs thrust, and the trip time decides where to stop. A sail takes its push from the Sun’s light, so its only limits are its mass per square metre and how well it is steered.</p>
+</header>
+
+<section class="class step" data-step="17space41">
+  <h2 class="sthead"><span class="stno">17space41</span>A Gridded Ion Engine</h2>
+  <p data-pid="2c5d9d">Evita’s team builds the main engine for a probe bound for the asteroid belt. Xenon gas trickles into a chamber the size of a cooking pot. A hot tube at the back, the cathode, sends out electrons, and ring magnets round the chamber make them spiral, so each one travels far and knocks electrons off many xenon atoms. From here on, a <i>plasma</i> is a gas in which many atoms have lost an electron, so it holds charged atoms, called ions, and free electrons together.</p>
+  <p data-pid="98c0fd">The open end of the chamber is closed by two grids of carbon or molybdenum, each drilled with thousands of holes lined up with the other’s. The inner grid sits at about 1100 V above the space round the craft, the outer one a little below it. An ion that drifts to the inner grid is pulled through the gap and out of the craft, and by 16phys6 each one gains its charge times the voltage as energy of motion.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s xenon ion">
+qV = \tfrac12 m u^2 @@ work-energy (16phys6)
+u = \sqrt{2qV/m} @@ 
+m = 131 \times 1.66 \times 10^{-27}\ \text{kg} @@ one xenon atom
+\htmlClass{new}{u \approx 40\ \text{km/s}} @@ at 1100 V
+  </pre>
+  <p data-pid="de2402">Each ion carries one charge q, so a beam current I is I/q ions each second, a mass flow of I m/q. Force is momentum each second (14phys1), so the thrust is the mass flow times u. With 1.76 A in the beam that is less than a tenth of a newton.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the thrust">
+F = \tfrac{I m}{q}\, u = I \sqrt{2mV/q} @@ mass flow times speed
+\htmlClass{new}{F \approx 1.76 \times 0.055 \approx 0.096\ \text{N}} @@ about 2 mg of xenon a second
+  </pre>
+  <p data-pid="e7e43a">Two more parts make it work. From here on, the <i>neutralizer</i> is a second cathode outside the grids that sends out as many electrons each second as ions leave; without it the craft would charge up and pull its own beam back. And xenon is chosen because it is heavy, so each amp of beam gives more thrust; it gives up an electron easily for so heavy an atom; it does not react with anything; and it packs densely into a tank. Gridded ion technique: <b>an ion engine makes a plasma of a heavy gas and draws its ions through grids held at a voltage V; each ion leaves at √(2qV/m), the thrust is the beam current times √(2mV/q), and a neutralizer sends out an equal current of electrons so that the craft stays uncharged.</b> The measured exhaust, about 30 km/s (17phys25), is below the ideal because some gas leaves without being ionised and the beam spreads a little; slow ions wearing away the grids set the engine’s life.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space4.1.1</span><span class="ph understand">understand</span>How does a gridded ion engine turn a voltage into an exhaust speed and a thrust, and why does it need a neutralizer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space42">
+  <h2 class="sthead"><span class="stno">17space42</span>A Hall Thruster</h2>
+  <p data-pid="d6c4d4">Jean’s team must lift a communications satellite from the low orbit its rocket leaves it in up to its working height, using only electric engines. They choose Hall thrusters: a ring-shaped channel of ceramic, open at the front, with the gas fed in at its floor beside a ring held at about 300 V, the anode.</p>
+  <p data-pid="fc4f56">A cathode outside sends electrons toward the anode, and magnet coils make a field across the mouth of the channel. The field turns the light electrons so that they circle round and round the ring instead of reaching the anode. That trapped cloud does two jobs: it knocks electrons off the incoming gas, and it holds the voltage drop near the mouth. The ions are hundreds of thousands of times heavier, so the field hardly turns them, and they fall through the drop and out. The push a magnet gives a moving charge waits for rung 28’s magnetism.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s Hall thruster">
+u = \sqrt{2qV/m},\ \ V = 300 @@ the same rule as 17space41
+\text{xenon: } u \approx 21\ \text{km/s} @@ 
+\htmlClass{new}{\text{krypton: } u \approx 26\ \text{km/s}} @@ lighter, so faster, less thrust per amp
+  </pre>
+  <p data-pid="071f04">With no grids, nothing limits how many ions can cross the accelerating region at once, so a Hall thruster gives more thrust for its size, and its lower voltage gives more thrust per watt, as the next footing shows. Its weak point is the channel wall: ions wear it away. Newer designs shape the field so that it keeps ions off the walls, and their life grows from thousands of hours to tens of thousands. Hall technique: <b>a Hall thruster traps electrons circling in a magnetic field across a ring-shaped channel, and that cloud ionises the gas and holds the voltage that throws the ions out; with no grids it gives more thrust for its size, at a lower exhaust speed, and its life is set by wear of the channel walls.</b> Krypton costs far less than xenon, so fleets of hundreds of small satellites use it and accept a little less thrust.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space4.2.1</span><span class="ph understand">understand</span>How does a Hall thruster accelerate its ions without grids, and what does it gain and lose against a gridded ion engine?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space43">
+  <h2 class="sthead"><span class="stno">17space43</span>Thrust Bought by the Watt</h2>
+  <p data-pid="336d77">Evita’s ion engine draws 2.3 kW from the probe’s solar arrays and gives 0.092 N at an exhaust speed of 31 km/s. Where does the power go? Each second the jet carries away its mass flow times ½u² as energy of motion (16phys3), and its mass flow times u is the thrust.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the jet’s power">
+F = \dot m\, u,\ \ P_{\text{jet}} = \tfrac12 \dot m\, u^2 @@ 
+P_{\text{jet}} = \tfrac12 F u @@ divide one by the other
+\tfrac12 \times 0.092 \times 31\,000 \approx 1430\ \text{W} @@ 
+\htmlClass{new}{\eta = \tfrac{1430}{2300} \approx 0.62} @@ the share that becomes jet
+  </pre>
+  <p data-pid="742512">From here on, an engine’s <i>jet share</i> η is the share of the electric power it draws that ends up as energy of motion in the jet; the rest goes to making ions, to heat and to gas that leaves slowly. So the thrust is 2ηP/u, and each watt buys less thrust the faster the exhaust.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two engines on one craft’s power">
+F = \dfrac{2 \eta P}{u} @@ 
+\text{ion: } \tfrac{2 \times 0.62}{31\,000} \approx 40\ \text{mN per kW} @@ 
+\htmlClass{new}{\text{Hall: } \tfrac{2 \times 0.55}{18\,000} \approx 61\ \text{mN per kW}} @@ slower exhaust, more push
+  </pre>
+  <p data-pid="7d47f5">The power comes from sunlight, which spreads over the skin of a ball (8phys43): the arrays give one over the distance squared as much. In the asteroid belt, near 2.8 times the Earth’s distance, they give about an eighth of their power at home, and the engine is turned down in step. Power-limited technique: <b>an electric engine’s thrust is 2ηP/u, so at fixed power a faster exhaust gives less thrust in the same proportion; with solar arrays the power, and so the thrust, falls as one over the distance from the Sun squared.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: far from the Sun">
+\tfrac{1}{2.8^2} \approx 0.13 @@ one over the distance squared
+\htmlClass{new}{40 \times 0.13 \approx 5\ \text{mN per kW at home}} @@ counted on the arrays’ size at the Earth
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space4.3.1</span><span class="ph understand">understand</span>Why does each watt of electric power buy less thrust as the exhaust gets faster, and what happens to that thrust as a solar-powered craft moves away from the Sun?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space44">
+  <h2 class="sthead"><span class="stno">17space44</span>Choosing the Exhaust Speed</h2>
+  <p data-pid="39f3c2">Claire plans a craft of 1000 kg that must gain 5 km/s, with 2 kW going into its jet. A faster exhaust needs less propellant by the rocket equation (17phys21), but each kilogram takes longer to throw: the burn lasts the propellant’s energy, ½m<sub>p</sub>u², over the jet power.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>exhaust speed, km/s</th><th>propellant, kg</th><th>thrust, N</th><th>burn, days</th></tr>
+    <tr><th>3, chemical</th><td>811</td><td>1.33</td><td>21</td></tr>
+    <tr><th>20</th><td>221</td><td>0.20</td><td>256</td></tr>
+    <tr><th>30</th><td>154</td><td>0.13</td><td>400</td></tr>
+    <tr><th>50</th><td>95</td><td>0.08</td><td>688</td></tr>
+  </table></div>
+  <p data-pid="62ffdc">Neither column alone picks the speed. What closes the question is the mass of the power system: arrays, wiring and the electronics that feed the engine weigh about a fixed amount per kilowatt, α. A faster exhaust in a fixed trip time needs more power, and power weighs. For a gain small beside u, the propellant is about m₀Δv/u, and the power to throw it in a time t is its energy over ηt.</p>
+  <pre class="lines" data-k="ember" data-label="this page: propellant plus power plant">
+m_p \approx m_0 \tfrac{\Delta v}{u},\ \ P = \tfrac{m_p u^2}{2 \eta t} @@ 
+m_p + \alpha P \approx m_0 \Delta v \big(\tfrac1u + \tfrac{\alpha u}{2 \eta t}\big) @@ 
+-\tfrac{1}{u^2} + \tfrac{\alpha}{2 \eta t} = 0 @@ slope zero (14a)
+\htmlClass{new}{u^* = \sqrt{2 \eta t / \alpha}} @@ the best exhaust speed
+  </pre>
+  <p data-pid="5ce019">Take α as 25 kg per kW, 0.025 kg per watt, and η as 0.6. A burn of a year gives a best exhaust near 39 km/s, an ion engine’s; a burn of three months gives half that, near 19 km/s, a Hall thruster’s. Exhaust-choice technique: <b>a faster exhaust saves propellant but needs more power, or a longer burn, to throw it; for a burn time t and a power system of α kilograms per watt, the total of propellant and power plant is least near u = √(2ηt/α), so long trips favour the fastest exhaust and short ones a slower, stronger one.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: two trips">
+t = 1 \text{ year}:\ \ \sqrt{\tfrac{2 \times 0.6 \times 3.15 \times 10^7}{0.025}} \approx 39\ \text{km/s} @@ 
+\htmlClass{new}{t = \tfrac14 \text{ year}:\ \ \approx 19\ \text{km/s}} @@ a quarter of the time, half the speed
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space4.4.1</span><span class="ph understand">understand</span>What fixes the best exhaust speed for an electric engine, and why do long trips favour a faster exhaust than short ones?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space45">
+  <h2 class="sthead"><span class="stno">17space45</span>A Film on Four Booms</h2>
+  <p data-pid="afffb0">Terry’s team builds a small satellite of 5 kg with a sail of 32 m². 14nav21 found that sunlight at the Earth’s distance pushes a perfect mirror facing it with 9.1 × 10⁻⁶ N on each square metre. A real sail does a little worse: its film soaks up about a tenth of the light, and wrinkles and a slight billow send some of the rest off at a slant.</p>
+  <p data-pid="588960">The sail is a plastic film a few thousandths of a millimetre thick, coated on its sunward face with a film of aluminium that reflects about nine tenths of the light, and often on its back with a dark layer that glows away the heat it soaks up. Four thin booms hold it flat. At launch each boom is flattened and rolled onto a spool, like a steel tape measure, and the four sail pieces are folded between them; in orbit a motor unrolls the booms, and they spring back into stiff tubes, pulling the film out.</p>
+  <p data-pid="eeab3a">From here on, a sail’s <i>sunward pull</i> is the push per kilogram it gets facing the Sun at the Earth’s distance, its real push per square metre times its area over its mass.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s sail">
+0.9 \times 9.1 \times 10^{-6} \times \tfrac{32}{5} @@ push per kg, facing the Sun
+\approx 5.2 \times 10^{-5}\ \text{m/s}^2 @@ the sunward pull
+\times 86\,400 \approx 4.5\ \text{m/s a day} @@ 
+\htmlClass{new}{\text{a year: about } 1.6\ \text{km/s}} @@ if it could face the Sun all the time
+  </pre>
+  <p data-pid="e13871">Sail technique: <b>a sail is a reflecting film held flat by booms, and its sunward pull, about nine tenths of a perfect mirror’s push per square metre times its area over its mass, is a small acceleration that never runs out; the designer’s whole game is a lighter craft per square metre and a flatter, more reflective film.</b> The film’s own mass is about 6 to 10 g on each square metre; the craft, its booms and spools make up the rest. Years of sunlight slowly darken the film, so the pull fades with age.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space4.5.1</span><span class="ph understand">understand</span>What sets the push per kilogram of a real solar sail, and why is it less than that of a perfect mirror of the same size and mass?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space46">
+  <h2 class="sthead"><span class="stno">17space46</span>Steering Without Propellant</h2>
+  <p data-pid="570873">Terry’s sail must turn to the angle 14nav23 found best, and turn again as it moves round the Earth. Firing small thrusters would spend the propellant a sail is chosen to avoid. So a sail steers with the light itself.</p>
+  <p data-pid="59dfbd">The push of the light acts at the middle of the sail’s area. If the craft’s mass is centred there, the push turns nothing. Slide a weight along a boom, or tilt the whole body on a hinge, and the push now passes beside the centre of mass, and turns the sail, with a turning effect of the push times the gap between them. Small tilting vanes at the boom tips, or panels near the edges that can be switched between shiny and dull, do the same by making one side’s push bigger than the other’s. Small craft often add a spinning wheel inside, which turns the body by spinning the other way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a weight moved one centimetre">
+0.9 \times 9.1 \times 10^{-6} \times 32 \approx 2.6 \times 10^{-4}\ \text{N} @@ the whole push
+\htmlClass{new}{\times 0.01\ \text{m} \approx 2.6 \times 10^{-6}\ \text{N m}} @@ small, but it never stops
+  </pre>
+  <p data-pid="3c8645">Near the Earth the sail can only push away from the Sun, so it cannot simply speed up all the way round. On the half of each orbit where the craft is moving away from the Sun, it faces the Sun and gains speed; on the half where it moves toward the Sun, it turns edge on and the push vanishes. Two quarter turns each orbit, every orbit, raise the far side of the orbit a little at a time. Sail-steering technique: <b>a sail steers without propellant by moving the push off its centre of mass, with a shifting weight, tip vanes or edges that change their shine, and near a planet it gains energy by facing the Sun while it moves away from it and turning edge on while it moves toward it.</b> Low down, thin air drags on so large a sail more than the light pushes it, so sails start high.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space4.6.1</span><span class="ph understand">understand</span>How can a sail turn itself without propellant, and how must it be turned during each orbit round a planet to gain energy from the light?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space47">
+  <h2 class="sthead"><span class="stno">17space47</span>Moves to Watch Out For</h2>
+  <p data-pid="8534af">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{raise the voltage for more thrust per watt}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a higher voltage gives a faster exhaust, and the thrust per watt is 2η/u, so it falls (17space43)
+\text{a lighter gas gives more thrust per amp}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; thrust per amp is √(2mV/q), so a heavier ion gives more (17space41)
+\text{no neutralizer needed in empty space}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; without it the craft charges up and pulls its own ions back (17space41)
+\text{the fastest exhaust is always best}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it saves propellant but needs more power or a longer burn; the best is near √(2ηt/α) (17space44)
+\text{face the Sun all the way round the orbit}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; on the half moving toward the Sun the push slows the craft; turn edge on there (17space46)
+\text{the sail pushes like a perfect mirror}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a real film soaks up some light and wrinkles; count about nine tenths (17space45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space4.7.1</span><span class="ph understand">understand</span>Which move above trades a faster exhaust for thrust as if the two rose together, and what rule shows they pull opposite ways at fixed power?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·space4.8.1</span><span class="tagq">do</span>Choose a gas, a voltage and a beam current, and find an ion engine’s exhaust speed, its thrust and the least electric power it must draw.</div>
+  <div class="chq"><span class="chid">17·space4.8.2</span><span class="tagq">make</span>Make a plan for a solar-powered probe going outward from the Sun, and say how its thrust and its best exhaust speed change as the arrays’ power falls.</div>
+  <div class="chq"><span class="chid">17·space4.8.3</span><span class="tagq">converse</span>A faster exhaust needs less propellant. Say whether a trip that needs less propellant must therefore have used a faster exhaust, and give a case that shows why or why not.</div>
+  <div class="chq"><span class="chid">17·space4.8.4</span><span class="tagq">edge</span>Say what happens to the best exhaust speed as the power system becomes almost weightless, and what then limits a real design.</div>
+  <div class="chq"><span class="chid">17·space4.8.5</span><span class="tagq">open</span>Sails have flown near the Earth, but none has yet carried a craft far across the solar system on light alone. Say what you would need to measure on a large sail in flight to show it could.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17space3.html">← 17·space3 · how does a nozzle make thrust?</a><a href="r17space5.html">17·space5 · how does a spacecraft keep its temperature? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a86aca">Engines that throw charged gas with electric power are <b>electric propulsion</b>; the gridded engine is a <b>gridded ion thruster</b>, its chamber the <b>discharge chamber</b>, its grids the <b>screen grid</b> and <b>accelerator grid</b>, its electron source a <b>hollow cathode</b>, and the outside one the <b>neutralizer</b>. The Hall thruster is a <b>Hall-effect thruster</b>, also a <b>stationary plasma thruster</b>; the circling electrons are the <b>Hall current</b>, and fields shaped to spare the walls are <b>magnetic shielding</b>. The jet share is the <b>thrust efficiency</b> or <b>total efficiency</b>, thrust per kilowatt the <b>thrust-to-power ratio</b>, α the <b>specific mass</b> of the power system, and the best exhaust speed the <b>optimum specific impulse</b>. A craft powered by its arrays uses <b>solar electric propulsion</b>. A sail is a <b>solar sail</b> or <b>light sail</b>; its sunward pull is its <b>characteristic acceleration</b>, its mass per area its <b>sail loading</b>; the booms are <b>deployable booms</b>, often <b>tape-spring</b> booms; the switching edge panels are <b>reflectivity control devices</b>, and a weight moved to steer is a <b>centre of mass to centre of pressure offset</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="24c3aa">Robert Goddard noted the idea of electric propulsion in 1906, and Konstantin Tsiolkovsky wrote of it in 1911. Harold Kaufman built the first working gridded ion engine at NASA’s Lewis laboratory about 1960, and SERT 1 tested one in space in 1964. Hall thrusters were developed in the Soviet Union, with Alexey Morozov among the leaders, and first flew on a Meteor satellite in 1971. Deep Space 1, launched in 1998, was the first probe driven by an ion engine as its main engine; Dawn, launched in 2007, used three to orbit both Vesta and Ceres. Johannes Kepler suggested in 1619 that sunlight pushes comet tails; Tsiolkovsky and Friedrich Zander proposed sails in the 1920s. Japan’s IKAROS unfurled the first sail in deep space in 2010 and steered with switching panels; The Planetary Society’s LightSail 2 raised its orbit by sail in 2019.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

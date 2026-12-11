@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·aero2 · How Far and How Long Can a Jet Fly?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17marine2.html">← 17·marine2 what turns the propeller?</a><a href="r17aero3.html">next: 17·aero3 how do spinning wheels show which way is up? →</a></p>
+  <div class="tags"><span class="tag vcls">jet aircraft</span><span class="tag aero">17·aero2 · aircraft</span></div>
+  <h1>How Far and How Long Can a Jet Fly?</h1>
+  <p data-pid="9d1550">How far and how long can a jet fly? A jet airliner burns fuel to make thrust, the thrust answers the drag, and the drag depends on how heavy the jet is and how fast it goes. As it burns fuel it gets lighter, and needs less thrust, so it burns more slowly. This page splits the drag into two parts that pull opposite ways with speed, sets the engines’ thrust against it to find the top speed, the ceiling and the climb, and then uses 17f3’s proportional slope to find how long a load of fuel lasts and how far it carries, with a log of the weights. It ends by finding the speed and height at which a jet goes farthest.</p>
+  <p class="gesture" data-pid="21aacc">Drag is a part that grows as the speed squared plus a part that falls as one over the speed squared; it is least where the two are equal. Fuel burned each hour is a fixed share of the thrust, and in level flight the thrust is the weight over lift-to-drag, so the weight falls by a fixed factor over each equal time, and each equal distance. So the time aloft and the distance flown are each a fixed number times the log of the starting weight over the ending weight.</p>
+</header>
+
+<section class="class step" data-step="17aero21">
+  <h2 class="sthead"><span class="stno">17aero21</span>Drag in Two Parts</h2>
+  <p data-pid="b870fb">Sarah plans flights for a narrow-body jet airliner of 65,000 kg, with a wing of 122.6 m² whose span squared over its area is 9.5. She looks at its book of drag at about 9,500 m, where the air’s density is 0.44 kg per m³. From here on, the <i>thrust needed</i> is the drag in steady level flight, since the thrust must equal it.</p>
+  <p data-pid="1c06bf">The drag has two parts. Skin rubbing and the shape of the body give a part like 14mech34’s: ½ρv²S times a drag number, here 0.02. Making lift costs a second part, measured on wings and explained by wing theory: its drag number is the lift number squared over π times 0.8 times the span ratio. In level flight the lift number is the weight over ½ρv²S, so this part falls as the speed rises.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s jet, W = 637.7 kN">
+D = a v^2 + b / v^2 @@ 
+a = \tfrac12 \rho S \times 0.02 \approx 0.539 @@ rubbing and shape
+b = \dfrac{W^2}{\tfrac12 \rho S \cdot \pi \cdot 0.8 \cdot 9.5} \approx 6.32 \times 10^8 @@ making lift
+D' = 2av - 2b/v^3 = 0 @@ least drag (14)
+a v^2 = b / v^2,\ \ v_{md} = (b/a)^{1/4} @@ the parts are equal
+\htmlClass{new}{v_{md} \approx 185 \text{ m/s},\ D_{md} \approx 36.9 \text{ kN}} @@ 
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>speed, m/s</th><th>150</th><th>185</th><th>200</th><th>243</th><th>280</th></tr>
+    <tr><th>rubbing part, kN</th><td>12.1</td><td>18.5</td><td>21.6</td><td>31.9</td><td>42.3</td></tr>
+    <tr><th>lift part, kN</th><td>28.1</td><td>18.5</td><td>15.8</td><td>10.7</td><td>8.1</td></tr>
+    <tr><th>drag, kN</th><td>40.2</td><td>36.9</td><td>37.4</td><td>42.5</td><td>50.3</td></tr>
+  </table></div>
+  <p data-pid="69f3e0">Least-drag technique: <b>the drag of a jet in level flight is av² + b/v², a rubbing part rising as the speed squared and a lift part falling as one over it; the drag is least where the two parts are equal, and that least drag is the weight over the best lift-to-drag, ½√(π · 0.8 · span ratio over the rubbing drag number), whatever the height.</b> Only the speed of least drag changes with height: it grows as one over the square root of the density. Sarah’s jet has a best lift-to-drag of 637.7 over 36.9, about 17.3.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero2.1.1</span><span class="ph understand">understand</span>Why does the drag of a jet in level flight have a least value, and where is it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero22">
+  <h2 class="sthead"><span class="stno">17aero22</span>What the Engines Can Give</h2>
+  <p data-pid="a7a428">Sarah’s two engines, at their top cruise setting at this height and speed, give about 50 kN together. A jet engine’s thrust changes little with speed in cruise, but falls with height, roughly in step with the air’s density. From here on, the <i>thrust on hand</i> is the most the engines can give at a given height and speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where thrust on hand meets the drag">
+0.539 v^2 + 6.32 \times 10^8 / v^2 = 50\,000 @@ 
+0.539 x^2 - 50\,000 x + 6.32 \times 10^8 = 0 @@ x = v², 8i’s formula
+x \approx 15\,100 \text{ or } 77\,700 @@ 
+\htmlClass{new}{v \approx 123 \text{ or } 279 \text{ m/s}} @@ the slowest and fastest level flight
+  </pre>
+  <p data-pid="f0c215">The sum puts the top speed at 279 m/s, but the speed of sound here is about 301 m/s, and near it the drag climbs steeply as shock waves form on the wing; the jet is limited to about 0.82 of the speed of sound, 247 m/s. At 123 m/s it is below its least-drag speed, where flying slower needs more thrust, not less: a jet slowed there keeps slowing unless thrust is added, which is why airliners carry a system that sets the thrust to hold a speed.</p>
+  <p data-pid="3b0f49">Spare thrust climbs. By 16phys6 power is force times speed, so the spare thrust times the speed, over the weight, is the rate of climb: at 185 m/s, (50 − 36.9) × 185 / 637.7, about 3.8 m/s. The least drag does not change with height but the thrust on hand falls, so there is a height where they meet and the climb stops. If thrust falls in step with density, that is where the density has fallen to 36.9/50 of 0.44, about 0.32, near 11,700 m.</p>
+  <p data-pid="fed884">Thrust-balance technique: <b>steady level flight is where the thrust on hand meets the thrust needed; the two crossings are the slowest and fastest level speeds, the spare thrust times the speed over the weight is the rate of climb, and the height where the thrust on hand falls to the least drag is the ceiling.</b> In practice the ceiling is taken where the climb has fallen to about 1.5 m/s.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero2.2.1</span><span class="ph understand">understand</span>How do the thrust on hand and the thrust needed together set the fastest speed, the rate of climb and the ceiling, and why is flight below the least-drag speed unsteady?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero23">
+  <h2 class="sthead"><span class="stno">17aero23</span>How Long a Load of Fuel Lasts</h2>
+  <p data-pid="91cbb5">Sarah must carry enough fuel to circle for 30 minutes at 450 m above the airport at the end of any flight, at a weight of 60,000 kg. In that low circling the jet makes a lift-to-drag of about 17. From here on, an engine’s <i>fuel rate</i> c is the weight of fuel it burns each hour for each newton of thrust; low and slow, Sarah’s engines have about 0.6 per hour.</p>
+  <p data-pid="2911aa">In level flight the thrust is the drag, which is the weight over the lift-to-drag. So the fuel burned each hour, which is the weight lost each hour, is a fixed share of the weight itself. That is 17f3’s proportional slope, and the weight falls by equal factors in equal times.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s circling, L/D = 17, c = 0.6 per hour">
+W' = -c\,T = -\dfrac{c}{L/D}\,W @@ thrust = drag = W over L/D
+W = W_0\,e^{-ct/(L/D)} @@ 17f3
+t = \dfrac{L/D}{c}\,\ln \dfrac{W_0}{W_1} @@ 17c
+\tfrac12 \text{ h: } 60\,000\,(1 - e^{-0.6 \times 0.5/17}) @@ 
+\htmlClass{new}{\approx 1050 \text{ kg of fuel}} @@ 
+  </pre>
+  <p data-pid="a95654">Endurance technique: <b>a jet flying level with lift-to-drag L/D and fuel rate c stays up for (L/D)/c times the log of its starting weight over its ending weight; it stays up longest at its least-drag speed, where L/D is best, slowing as it lightens to stay there.</b> With 6,000 kg to spare at 60,000 kg, Sarah’s jet could circle for 17/0.6 × ln(60/54), about 3 hours. A propeller plane differs: its fuel follows power, drag times speed, so it stays up longest at a speed slower than its least-drag speed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero2.3.1</span><span class="ph understand">understand</span>Why does the time a jet can stay up depend on the log of its starting weight over its ending weight, and at what speed is that time longest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero24">
+  <h2 class="sthead"><span class="stno">17aero24</span>How Far a Load of Fuel Carries</h2>
+  <p data-pid="b6f273">Sarah’s jet starts its cruise at 69,000 kg and must end it at 60,000 kg, keeping its reserves. Her book gives a cruise speed of 243 m/s, 875 km/h, with a lift-to-drag of 15, and a fuel rate at that speed of 0.55 per hour. How far does the fuel take it?</p>
+  <p data-pid="08be5f">Each hour the jet flies v kilometres, so the weight lost over each kilometre is the weight lost each hour over v. That is again a fixed share of the weight, now per kilometre. From here on, the <i>range factor</i> is v over c times L/D: the distance over which the weight falls by the factor e.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s cruise">
+\dfrac{dW}{dx} = -\dfrac{c}{v\,(L/D)}\,W @@ per kilometre
+R = \dfrac{v}{c}\,\dfrac{L}{D}\,\ln \dfrac{W_0}{W_1} @@ 17f3, 17c
+\dfrac{875}{0.55} \times 15 \approx 23\,900 \text{ km} @@ the range factor
+\htmlClass{new}{23\,900 \times \ln \tfrac{69}{60} \approx 3340 \text{ km}} @@ 
+  </pre>
+  <p data-pid="2efd51">More fuel helps by less than its share, because it must itself be carried. Starting at 78,000 kg, twice the fuel, carries the jet 23,900 × ln(78/60), about 6,270 km, not 6,680.</p>
+  <p data-pid="50da17">Range technique: <b>a jet cruising at a fixed speed v, lift-to-drag L/D and fuel rate c flies (v/c)(L/D) times the log of its starting weight over its ending weight; the speed, the engines’ thrift and the wing’s lift-to-drag multiply together, and fuel adds range by the log, not in proportion.</b> For the speed and the lift-to-drag to stay fixed while the weight falls, the lift number must stay fixed, so the air must thin in step with the weight: the jet climbs slowly as it burns fuel.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero2.4.1</span><span class="ph understand">understand</span>What three things multiply together in the distance a jet can fly, and why does doubling the fuel not double that distance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero25">
+  <h2 class="sthead"><span class="stno">17aero25</span>The Speed and Height That Go Farthest</h2>
+  <p data-pid="8b7fef">Why 243 m/s? At the least-drag speed the jet stays up longest, but it is slow. Distance per kilogram of fuel goes as speed over drag, so Sarah wants the least drag over speed, not the least drag.</p>
+  <pre class="lines" data-k="ember" data-label="this page: least drag per metre flown">
+D/v = a v + b / v^3 @@ 
+a - 3b / v^4 = 0 @@ its slope is zero
+v^4 = 3b/a = 3\,v_{md}^4 @@ 
+v = 3^{1/4}\,v_{md} \approx 1.32\,v_{md} @@ 17g
+\htmlClass{new}{1.316 \times 185 \approx 243 \text{ m/s},\ D \approx 42.6 \text{ kN}} @@ L/D about 15
+  </pre>
+  <p data-pid="fe14d9">At that speed the rubbing part is three times the lift part, the drag is about 1.15 times the least, and the speed is 1.32 times the least-drag speed, so the jet goes about 1.14 times as far on each kilogram. For a propeller plane, whose fuel follows power, the farthest-going speed is the least-drag speed itself.</p>
+  <p data-pid="300c24">Height decides where that speed falls. At about 9,500 m Sarah’s 243 m/s is 0.81 of the speed of sound, just under where the drag rises steeply. As fuel burns, the speed for least drag falls with the square root of the weight, so to keep the same speed the jet climbs; air traffic control allows climbs in steps of about 600 m, so Sarah plans step climbs.</p>
+  <p data-pid="b17897">Best-cruise technique: <b>a jet goes farthest at about 1.32 times its least-drag speed, where the rubbing drag is three times the lift drag, at the height that puts that speed just below the steep rise of drag near the speed of sound; as it lightens it climbs to keep the speed.</b> Airlines often fly a little faster still, trading about one part in a hundred of range for a few parts in a hundred of time, as the cost of the crew’s hours and the aircraft’s use sets.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero2.5.1</span><span class="ph understand">understand</span>Why does a jet go farthest at a speed above its least-drag speed, and why must it climb as it burns fuel?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero26">
+  <h2 class="sthead"><span class="stno">17aero26</span>Moves to Watch Out For</h2>
+  <p data-pid="afddb1">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{farthest at the least-drag speed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that speed gives the longest time; the farthest-going speed is about 1.32 times it (17aero25)
+\text{twice the fuel, twice the range}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the range grows as the log of the weights, and the extra fuel must be carried (17aero24)
+\text{the least drag grows with height}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the least drag is the weight over the best lift-to-drag at any height; only its speed changes (17aero21)
+\text{slower always needs less thrust}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; below the least-drag speed, slower needs more (17aero22)
+\text{fuel per hour stays at its starting rate}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the burn falls as the weight falls, a proportional slope, which gives the log (17aero23)
+\text{hold one height for the whole cruise}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but the jet goes farther climbing in steps as it lightens (17aero25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero2.6.1</span><span class="ph understand">understand</span>Which move above confuses the speed for the longest time aloft with the speed for the farthest distance, and how are the two related for a jet?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·aero2.7.1</span><span class="tagq">do</span>Choose a jet’s weight, wing, drag numbers and fuel rate, find its least-drag speed and farthest-going speed at a chosen height, and find how far a chosen load of fuel carries it.</div>
+  <div class="chq"><span class="chid">17·aero2.7.2</span><span class="tagq">make</span>Make a fuel plan for a flight: the trip fuel from the range rule run backwards, fuel to reach an alternate airport, and a reserve for circling, and say in what order each is worked out.</div>
+  <div class="chq"><span class="chid">17·aero2.7.3</span><span class="tagq">converse</span>A jet that stays up longer on a load of fuel also flies farther on it, if both are flown at their best speeds. Decide whether the converse holds for two different jets, and give a reason from the range and endurance rules.</div>
+  <div class="chq"><span class="chid">17·aero2.7.4</span><span class="tagq">edge</span>Say what the range rule gives when the fuel rate is not fixed but rises with speed, and which way that moves the farthest-going speed.</div>
+  <div class="chq"><span class="chid">17·aero2.7.5</span><span class="tagq">open</span>Say what you would measure on a jet in service to decide whether a cleaner wing or a thriftier engine would add more range for the same cost.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17marine2.html">← 17·marine2 · what turns the propeller?</a><a href="r17aero3.html">17·aero3 · how do spinning wheels show which way is up? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="cd4e1c">The thrust needed is <b>thrust required</b>, and the thrust on hand <b>thrust available</b>. The rubbing part is <b>parasitic</b> or <b>zero-lift drag</b>, with its <b>zero-lift drag coefficient</b> C<sub>D0</sub>; the lift part is <b>lift-induced drag</b>, the 0.8 the <b>Oswald efficiency factor</b>, and the span squared over the area the <b>aspect ratio</b>; the two parts together make the <b>drag polar</b>. The least-drag speed is the <b>minimum drag speed</b> V<sub>md</sub>, where the <b>lift-to-drag ratio</b> is best; flight below it is on the <b>back side of the drag curve</b>, the <b>region of reversed command</b>, and the system that holds a speed is <b>autothrottle</b> or <b>autothrust</b>. The ceilings are the <b>absolute ceiling</b> and the <b>service ceiling</b>. The fuel rate is the <b>thrust-specific fuel consumption</b>, the time aloft the <b>endurance</b>, circling a <b>holding pattern</b>, and the half hour the <b>final reserve fuel</b>. The range rule is the <b>Breguet range equation</b>, and the range factor sometimes the <b>range parameter</b>. Climbing as fuel burns is a <b>cruise climb</b> and in steps a <b>step climb</b>; the slightly faster airline cruise is <b>long-range cruise</b>, set through a <b>cost index</b>; the steep rise near the speed of sound begins at the <b>drag divergence Mach number</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="bfc8b9">Ludwig Prandtl gave the theory of lift-induced drag from his lifting-line work around 1918, and W. Bailey Oswald set out the efficiency factor for whole aircraft in 1932. The range rule is named for Louis Charles Breguet, who used it for long-distance flights in the 1920s; the endurance rule follows from the same step.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

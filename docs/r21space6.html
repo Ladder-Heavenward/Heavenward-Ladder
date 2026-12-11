@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·space6 · How Does a Capsule Survive Coming Home?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21space5.html">← 21·space5 how does a spacecraft know which way it faces?</a><a href="r21space7.html">next: 21·space7 why does a station have to be pushed back up? →</a></p>
+  <div class="tags"><span class="tag vcls">crewed spacecraft</span><span class="tag space">21·space6 · spacecraft</span></div>
+  <h1>How Does a Capsule Survive Coming Home?</h1>
+  <p data-pid="4d00ab">How does a capsule survive coming home? It arrives at the top of the air at about 7.8 km/s from orbit, faster still from the moon, and must reach the ground or the sea at the pace of a brisk walk, with its crew in their seats. Almost all of that speed is handed to the air, as heat and as a hard, steady slowing. This page finds how hard and how high a capsule slows from one number, its mass over its drag area, fixes the narrow band of angles it must enter at, sizes the shield that burns away to carry the heat off, opens the parachutes in stages, lights the last-moment motors that soften a landing on the ground, and shows how a probe uses the same air over months to shrink its orbit.</p>
+  <p class="gesture" data-pid="9aedf9">Drag slows a craft by the air’s density times its speed squared, over twice its mass per drag area; the air thickens by e every e-fold height, so the slowing peaks at one height, and how hard it peaks depends on the speed and the entry angle, not on the craft. Enter too steeply and the peak is too hard; too shallowly and the capsule does not lose enough speed. Then burn the heat away, open small canopies before big ones, and fire the last push at a measured height.</p>
+</header>
+
+<section class="class step" data-step="21space61">
+  <h2 class="sthead"><span class="stno">21space61</span>One Number for How a Capsule Slows</h2>
+  <p data-pid="970324">Sarah’s capsule weighs 2900 kg, is 2.2 m across and meets the air broad face first. By 17mech2, drag is ½CρAv², with C about 1.3 for a blunt face at these speeds, so the slowing is the drag over the mass. From here on, a craft’s <i>mass per drag area</i> is β = m/(CA), and the slowing is ρv²/(2β).</p>
+  <p data-pid="be4cda">Falling in along a straight path at an angle γ below the level, the capsule drops v sin γ each second, and by 17aero1 the density is ρ₀e^(−h/H). Divide the slowing by the drop to get the change of speed per metre of height, and add up from the top of the air.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a straight, steep entry">
+\tfrac{dv}{dh} = \tfrac{\rho v}{2\beta \sin\gamma} @@ slowing over drop
+\ln\tfrac{v}{v_e} = -\tfrac{\rho H}{2\beta\sin\gamma} @@ adding up, ∫ of e^(−h/H)
+a = \tfrac{v_e^2 \sin\gamma}{2H}\, x e^{-x},\ \ x = \tfrac{\rho H}{\beta \sin\gamma} @@ the slowing
+(x e^{-x})' = (1 - x)e^{-x} = 0 \text{ at } x = 1 @@ the peak (21l3)
+\htmlClass{new}{a_{\max} = \tfrac{v_e^2 \sin\gamma}{2eH}} @@ at ρ = β sin γ / H
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>capsule</th><th>β, kg per m²</th><th>peak slowing</th><th>height of peak</th></tr>
+    <tr><th>2900 kg, 2.2 m across</th><td>about 590</td><td>about 8.5 g</td><td>about 39 km</td></tr>
+    <tr><th>5560 kg, 3.9 m across</th><td>about 360</td><td>about 8.5 g</td><td>about 43 km</td></tr>
+  </table></div>
+  <p data-pid="003029">Both rows use 7.8 km/s, an angle of 3° and an e-fold height of 7 km. The peak slowing has no β in it: a heavier capsule for its size is not slowed harder, it is slowed lower down, in thicker air, where it is still faster at each height. At the peak the speed is v_e e^(−1/2), about 0.61 of the entry speed.</p>
+  <p data-pid="f09b9f">Mass-per-area technique: <b>a capsule falling straight into air that thickens by e every H is slowed hardest where the density reaches β sin γ / H, with β its mass over its drag area, and the peak slowing is v² sin γ / (2eH), the same for every β; a larger β only moves the peak lower.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space6.1.1</span><span class="ph understand">understand</span>Why does a capsule’s mass per drag area decide how high it is slowed hardest but not how hard?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space62">
+  <h2 class="sthead"><span class="stno">21space62</span>The Narrow Band of Entry Angles</h2>
+  <p data-pid="84561e">The peak slowing grows with sin γ, so a crew’s limit sets a steepest angle. A capsule from the moon arrives at about 11 km/s, faster than it needs to leave the earth again (16phys5): if it skims the air too shallowly, it loses too little speed and climbs back out into a long loop. From here on, the <i>entry corridor</i> is the band of entry angles, measured where the capsule meets the top of the air, between too steep and too shallow.</p>
+  <pre class="lines" data-k="ember" data-label="this page: steepest straight entry for a 10 g limit, H = 7 km">
+\sin\gamma \le \tfrac{2eH \cdot 98.1}{v_e^2} @@ a_max at most 10 g
+v_e = 7.8 \text{ km/s}:\ \gamma \le 3.5° @@ from orbit
+\htmlClass{new}{v_e = 11.0 \text{ km/s}:\ \gamma \le 1.8°} @@ from the moon
+  </pre>
+  <p data-pid="d49f47">A straight fall from the moon leaves almost no band at all. So capsules fly with their mass centre set a little off the middle. The capsule then rides tilted, and the air gives it a sideways lift of about a third of its drag. Rolling the capsule points that lift up or down: lift down holds a shallow capsule in the air, and lift up stretches a steep one’s slowing over a longer path, so the peak is gentler than the straight-fall rule says. With lift, a capsule from the moon can enter at about 5.5° to 7.5° and still keep its crew under about 7 g.</p>
+  <p data-pid="9d1a8e">Corridor technique: <b>the entry angle must lie in a band: steep enough that the capsule loses the speed it must lose on its pass, shallow enough that the peak slowing and heating stay within the crew’s and the shield’s limits; a straight fall’s steep edge is where v² sin γ / (2eH) reaches the limit, and lift, steered by rolling the capsule, widens the band.</b> The shallow edge, and the path flown with lift, must be worked step by step along the curve, and rung 24, which fixes rates and functions, carries that.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space6.2.1</span><span class="ph understand">understand</span>What sets the steep edge of an entry corridor and what sets the shallow edge, and how does a capsule’s lift widen the band between them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space63">
+  <h2 class="sthead"><span class="stno">21space63</span>A Shield That Burns Away</h2>
+  <p data-pid="2713bb">Mike’s capsule comes home from the moon. By 17mech49, the heat flowing into its face per square metre grows as √ρ times v³, and a broad, gently curved face takes the least. Along the straight entry the speed is v_e e^(−x/2) and √ρ grows as √x, so the heating grows as √x times e^(−3x/2): it peaks at x = 1/3, a third of the density of the peak slowing, about H ln 3 higher, at about 0.85 of the entry speed. The heating comes first, the hardest slowing after.</p>
+  <p data-pid="43bc5a">The heat that matters for the shield is the whole amount taken in per square metre over the entry: the area under the heating against time. Model the heating as a triangle rising to 1.5 MW per square metre and falling again over 300 s. From here on, an <i>ablator</i> is a shield material that chars and is carried away, and its <i>heat per kilogram</i> is the heat each kilogram carries off as it goes.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s shield, per square metre of face">
+\tfrac12 \times 1.5 \times 300 = 225 \text{ MJ} @@ area under the triangle
+225 \div 40 \approx 5.6 \text{ kg} @@ at 40 MJ per kg carried off
+\htmlClass{new}{5.6 \div 500 \approx 0.011 \text{ m}} @@ about 11 mm burned, density 500 kg per m³
+  </pre>
+  <p data-pid="8e16af">The resin in the ablator breaks down into gas as it heats; the gas seeps out through the char and blows a cooler layer over the face, the char glows and sheds heat as light, and the burned surface is carried away. Only about a centimetre goes, but the shield is made several centimetres thick, because the char and the untouched layer below it must also keep the heat from soaking through to the capsule’s shell until long after landing. Reusable tiles, 17space8’s, suit a winged craft that enters gently; a capsule from the moon meets heating too fierce for them, and its shield is used once.</p>
+  <p data-pid="aa1b5c">Ablator technique: <b>size a capsule’s shield by the whole heat it takes in per square metre, the area under its heating against time, divided by the heat each kilogram carries off as it chars and is blown away; then add enough thickness below that for the char and the material to keep the heat from the shell until the heat has gone.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space6.3.1</span><span class="ph understand">understand</span>Why is a capsule’s shield sized by the whole heat of the entry and not only by the fiercest moment, and why is it made much thicker than the layer that burns away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space64">
+  <h2 class="sthead"><span class="stno">21space64</span>Small Canopies First, Then Big Ones</h2>
+  <p data-pid="8cb0df">Joy’s capsule, 5000 kg after its shield is done, is still falling at about 100 m/s some 7 km up. Its three main canopies are 25 m across. By 17mech7, a body under a canopy falls steadily at √(2mg/(CρA)), with C about 0.8 for a round canopy, and the canopy’s pull is ½CρAv².</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s three mains, A = 491 m² each, ρ = 1.2">
+\sqrt{\tfrac{2 \times 5000 \times 9.81}{0.8 \times 1.2 \times 3 \times 491}} \approx 8.3 \text{ m/s} @@ all three
+\text{two of three: } \approx 10.2 \text{ m/s} @@ still a safe splash
+\htmlClass{new}{\tfrac12 \times 0.8 \times 1.2 \times 491 \times 100^2 \approx 2.4 \text{ MN}} @@ one main opened at 100 m/s
+  </pre>
+  <p data-pid="e6f8ce">2.4 MN is about 48 times the capsule’s weight on one canopy: it would tear. So two small drogue canopies open first, high up, to steady the capsule and slow it to about 50 m/s. The mains then open with a line round each skirt that holds it to about a tenth of its area; at 50 m/s that pulls about 59 kN each, a little more than the weight. Cutters on a timer free the line a few seconds later, and each canopy opens fully at a speed that is already low. From here on, holding a canopy part open this way is <i>reefing</i>.</p>
+  <p data-pid="b265c5">Canopy technique: <b>size the main canopies so the steady fall speed √(2mg/(CρA)) is gentle with one canopy lost; because the opening pull grows as the square of the speed, slow the craft first with small drogues and open the mains reefed, in stages, so no stage pulls much more than the craft’s weight times a few.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space6.4.1</span><span class="ph understand">understand</span>Why are a capsule’s main canopies never opened fully at high speed, and how do drogues and reefing keep each pull within bounds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space65">
+  <h2 class="sthead"><span class="stno">21space65</span>A Push in the Last Metre</h2>
+  <p data-pid="720b41">Randy’s capsule lands on the ground, not the sea. Its one main canopy brings it down at about 7 m/s, too hard for the crew even in shock-absorbing seats. Under the dropped heat shield sit small solid motors, which burn for a fixed short time and cannot be throttled. A height sensor under the capsule fires them when the ground is a set distance below. From here on, the <i>firing height</i> is that distance.</p>
+  <p data-pid="335034">By 14nav2’s speed-squared link, a steady net slowing a brings v₀ down to v over a height (v₀² − v²)/(2a). To reach the ground at 1.5 m/s from 7 m/s over 0.8 m:</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s landing motors, capsule 2800 kg">
+a = \tfrac{7^2 - 1.5^2}{2 \times 0.8} \approx 29.2 \text{ m/s}^2 @@ net slowing
+(29.2 + 9.8) \times 2800 \approx 109 \text{ kN} @@ the motors’ push, weight added
+\text{lit at } 0.66 \text{ m}:\ v = \sqrt{49 - 2 \times 29.2 \times 0.66} \approx 3.2 @@ too low
+\htmlClass{new}{\text{lit at } 0.94 \text{ m: stops } 0.1 \text{ m up}} @@ then drops
+  </pre>
+  <p data-pid="8d7c5c">A few centimetres of error in the firing height doubles the landing speed or wastes the push in the air. So the height sensor must read the ground itself, not the time since the canopy opened, and must not be fooled by tall grass or a slope. Capsules that come down in the sea need no such motors; one design lands on the ground on airbags instead.</p>
+  <p data-pid="03671c">Last-push technique: <b>for a short fixed push that cannot be throttled, set the firing height to the squared speed under the canopy, less the squared landing speed wanted, over twice the net slowing; because the landing speed hangs on that height, it must be measured from the ground itself at the last moment.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space6.5.1</span><span class="ph understand">understand</span>Why must the firing height of a capsule’s landing motors be measured from the ground at the last moment rather than timed, and what goes wrong if it is read too high or too low?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space66">
+  <h2 class="sthead"><span class="stno">21space66</span>Many Shallow Passes Instead of a Burn</h2>
+  <p data-pid="dca2bd">Aerobraking has so far been flown only by probes without crews, because it takes months, and a crew’s time and supplies are too dear for that. Terry’s orbiter reaches Mars on a long ellipse: lowest point 100 km up, 3490 km from the centre, highest point 48 390 km out. Dropping that far point by a rocket would cost much of its fuel. Instead, every lap it dips its lowest point into the top of the thin air and loses a little speed there.</p>
+  <p data-pid="35ccd5">From here on, a <i>pass</i> is one dip through the air at the lowest point. By 21nav187, 1/a = 2/r − v²/GM. Hold r at the lowest point and take the slope in v, as 21p1 took the slope of a tie: a small loss of speed dv shrinks a by 2a²v dv/GM, and with the lowest point fixed, the far point drops by twice that.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s orbiter, Mars GM = 4.28 × 10¹³">
+a = \tfrac{3490 + 48\,390}{2} = 25\,940 \text{ km} @@ half the long axis
+v = \sqrt{GM\big(\tfrac{2}{r} - \tfrac{1}{a}\big)} \approx 4.78 \text{ km/s} @@ at the lowest point
+da = \tfrac{2a^2 v}{GM}\,dv \approx 150 \text{ km per m/s} @@ 
+\htmlClass{new}{\text{far point: about } 300 \text{ km lower each pass}} @@ at 1 m/s per pass
+  </pre>
+  <p data-pid="bed939">As a shrinks, a² shrinks with it, so later passes need more slowing each for the same drop, and the orbiter must dip deeper. It steps its lowest point down with small burns at the far point, keeping each pass’s heating within what its panels can bear, and when the far point is where it wants it, one burn at the far point lifts the lowest point clear of the air. The pull of the air on each pass is the capsule’s drag of the first footing, ρv²/(2β), with the solar panels turned to face the flow so that they add to the drag area. A crewed craft would do it in one deep pass, which no craft has yet flown.</p>
+  <p data-pid="93fa9d">Air-pass technique: <b>to shrink an orbit without fuel, dip its lowest point into thin air on every lap; each pass’s small loss of speed dv lowers the far point by 4a²v dv/GM, so as the orbit shrinks the passes must be made deeper, stepped down by small burns at the far point within the craft’s heating limit, and ended by a burn at the far point that lifts the lowest point out of the air.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space6.6.1</span><span class="ph understand">understand</span>Why does each pass through the air lower the far point less as the orbit shrinks, and how is the depth of the passes kept within what the craft can bear?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space67">
+  <h2 class="sthead"><span class="stno">21space67</span>Moves to Watch Out For</h2>
+  <p data-pid="04cfb3">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a heavier capsule is slowed harder}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the peak slowing has no β in it; a heavier one is slowed lower down (21space61)
+\text{steeper is always safer}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it cannot skip out, but the peak slowing and heating grow with the angle (21space62)
+\text{a sharp nose cuts through the heat}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a broad face stands its hot layer off and takes less (21space63)
+\text{open the mains at full speed}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; drogues first, then mains reefed, since the pull grows as the speed squared (21space64)
+\text{fire the landing motors on a timer}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the firing height must be measured from the ground itself (21space65)
+\text{one deep pass to drop the far point}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it saves time but meets fierce heating; step the passes down instead (21space66)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space6.7.1</span><span class="ph understand">understand</span>Which move above expects a heavier capsule for its size to meet a harder slowing, and what does its mass per drag area change instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·space6.8.1</span><span class="tagq">do</span>Choose a capsule’s mass, width and entry speed, and an angle inside the corridor, and find its mass per drag area, its peak slowing and the height of that peak; then find how much higher its heating peaks.</div>
+  <div class="chq"><span class="chid">21·space6.8.2</span><span class="tagq">make</span>Make up a canopy plan for a capsule of your choosing: drogues, reefed mains and full mains, with the speed and the pull at each stage, and the steady speed with one main lost.</div>
+  <div class="chq"><span class="chid">21·space6.8.3</span><span class="tagq">converse</span>The peak slowing of a straight entry does not depend on the mass per drag area. Decide whether the whole heat taken in per square metre is also the same for every capsule, and give a reason.</div>
+  <div class="chq"><span class="chid">21·space6.8.4</span><span class="tagq">edge</span>Let the entry angle shrink toward nothing for a capsule arriving faster than it needs to leave, and say what happens to the peak slowing, to where it comes, and to whether the capsule stays in the air at all.</div>
+  <div class="chq"><span class="chid">21·space6.8.5</span><span class="tagq">open</span>No craft has yet shrunk its orbit in one deep pass through a planet’s air. Say what a crew’s craft would have to sense and steer during such a pass, and what would decide whether it is safe to try.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21space5.html">← 21·space5 · how does a spacecraft know which way it faces?</a><a href="r21space7.html">21·space7 · why does a station have to be pushed back up? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="832e8e">Mass per drag area is the <b>ballistic coefficient</b>, the straight-fall result is the <b>Allen and Eggers</b> solution of <b>atmospheric entry</b>, the band of angles is the <b>entry corridor</b>, and the top of the air where entry is counted to begin is the <b>entry interface</b>, about 120 km up. A capsule flown tilted by an offset mass centre makes a <b>lifting entry</b>, steered by <b>bank angle</b>; an entry that dips out and in again is a <b>skip entry</b>. The burned shield is an <b>ablative heat shield</b>, with materials such as <b>Avcoat</b> in a honeycomb and <b>PICA</b>; the gas blowing out is <b>pyrolysis</b> gas, and the heat per kilogram is the <b>effective heat of ablation</b>. Reusable tiles are a <b>thermal protection system</b>. The canopies are <b>drogue parachutes</b> and <b>main parachutes</b>, held part open by <b>reefing</b> lines freed by <b>reefing cutters</b>. The landing motors are <b>soft landing engines</b> or <b>retrorockets</b>, fired by a height sensor, on Soyuz a <b>gamma-ray altimeter</b>. Shrinking an orbit over many passes is <b>aerobraking</b>, and doing it in one pass is <b>aerocapture</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d154fb">H. Julian Allen and Alfred Eggers at NACA Ames worked out the straight-fall entry and the case for blunt bodies in the early 1950s, published in 1958. The Vostok and Mercury capsules of 1961 came home on ablative or heat-sink shields; Apollo used an Avcoat shield from 1968, flying a lifting entry with a corridor about two degrees wide. Apollo landed in the sea under three mains after two drogues, and Apollo 15 in 1971 came down safely with one of its three mains collapsed. Soyuz has landed on the ground with soft landing engines fired just above the ground since the late 1960s. Magellan tried aerobraking at Venus in 1993, Mars Global Surveyor used it at Mars from 1997, followed by Mars Odyssey in 2001 and Mars Reconnaissance Orbiter in 2006. Orion flew a skip entry on Artemis I in 2022.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

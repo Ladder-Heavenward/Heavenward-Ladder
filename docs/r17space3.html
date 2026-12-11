@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·space3 · How Does a Nozzle Make Thrust?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17space2.html">← 17·space2 how much fuel does a rocket need?</a><a href="r17space4.html">next: 17·space4 how do ion engines push so gently? →</a></p>
+  <div class="tags"><span class="tag vcls">launch vehicle</span><span class="tag space">17·space3 · spacecraft</span></div>
+  <h1>How Does a Nozzle Make Thrust?</h1>
+  <p data-pid="9590c4">How does a nozzle make thrust? A rocket engine burns its propellants in a chamber at a high, steady pressure, squeezes the hot gas through a narrow throat, and lets it swell out through a widening bell. The bell is not decoration: on a kerosene engine it adds a third or more to the thrust the throat alone would give, and its shape decides whether the engine suits the ground or the edge of space. This page draws a boundary round an engine to find its thrust, shows how the chamber pressure sets the flow through the throat, finds with 17i’s log slope why the nozzle must narrow and then widen, reads the exhaust speed from the expansion ratio with 17phys12’s heat drop, and finds the height at which a bell gives its most thrust. It ends with the ways designers make one engine suit many heights.</p>
+  <p class="gesture" data-pid="43a528">Thrust is the momentum thrown out each second plus the exit’s pressure less the air’s, times the exit’s area. The throat runs at the speed of sound, so the chamber pressure and the throat set the flow. Past the throat the gas thins faster than it speeds up, so the passage must widen. A wider exit lowers the exit pressure; thrust grows with the exit while the exit pressure is above the air’s, and is greatest where they match.</p>
+</header>
+
+<section class="class step" data-step="17space31">
+  <h2 class="sthead"><span class="stno">17space31</span>Momentum Out and Pressure on the Exit</h2>
+  <p data-pid="150b82">Sarah draws a boundary round a kerosene engine on its test stand, as 14phys27 drew one round a sprinkler. Gas crosses the boundary only at the nozzle’s exit: it leaves at speed v<sub>e</sub>, at pressure p<sub>e</sub>, across the exit’s area A<sub>e</sub>. Everywhere else on the boundary the open air presses with its pressure p<sub>a</sub>.</p>
+  <p data-pid="f63960">Each second the exhaust carries out momentum ṁv<sub>e</sub>. The air’s pressure all round the boundary would cancel, except over the exit, where the gas presses with p<sub>e</sub> instead. From here on, the <i>pressure part</i> of the thrust is (p<sub>e</sub> − p<sub>a</sub>)A<sub>e</sub>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s engine, flow 300 kg/s">
+F = \dot m\,v_e + (p_e - p_a)\,A_e @@ momentum plus pressure
+\dot m\,v_e = 300 \times 2995 \approx 898.5 \text{ kN} @@ 
+p_e = 67.7 \text{ kPa},\ \ A_e = 0.851 \text{ m}^2 @@ 
+\text{vacuum: } 898.5 + 57.6 \approx 956 \text{ kN} @@ p_a = 0
+\htmlClass{new}{\text{sea level: } 898.5 - 28.6 \approx 870 \text{ kN}} @@ p_a = 101.3 kPa
+  </pre>
+  <p data-pid="076de4">These are 17space22’s two measures of one engine: the momentum part is set inside the engine, and only the pressure part changes as the rocket climbs. Thrust technique: <b>an engine’s thrust is the momentum its exhaust carries out each second, ṁv<sub>e</sub>, plus the exit pressure less the open air’s pressure, times the exit’s area; the first part is fixed by the chamber and the nozzle, and the second grows as the air thins.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space3.1.1</span><span class="ph understand">understand</span>What two parts make up a rocket engine’s thrust, and which of them changes as the rocket climbs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space32">
+  <h2 class="sthead"><span class="stno">17space32</span>Chamber Pressure Sets the Flow Through the Throat</h2>
+  <p data-pid="6d93d7">Inside Sarah’s engine the propellants burn at 10 MPa, about a hundred times the air’s pressure, and 3500 K. The gas then squeezes through the throat. 17aero46 found that a narrowing passage speeds a gas up to the speed of sound at its narrowest point, and no faster: the throat is choked. Hot rocket gas, with its many-atom molecules, has γ near 1.2, so 14nav33’s ram-rise factor is 1 + 0.1M², and 17aero3’s power for pressure, 3.5 for air, is γ/(γ − 1) = 6.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the throat, γ = 1.2">
+T^{*} = T_c / 1.1 \approx 3182 \text{ K} @@ M = 1
+p^{*} = p_c / 1.1^{6} \approx 0.564\,p_c \approx 5.64 \text{ MPa} @@ 
+a^{*} = \sqrt{\gamma R T^{*}} \approx 1201 \text{ m/s} @@ R = 378, exhaust of 22 g/mol
+\rho^{*} = \tfrac{p^{*}}{R T^{*}} \approx 4.69 \text{ kg/m}^3 @@ the gas law
+\htmlClass{new}{\tfrac{\dot m}{A_t} = \rho^{*} a^{*} \approx 5640 \text{ kg/s per m}^2} @@ 
+  </pre>
+  <p data-pid="55d532">Every number in that working is the chamber pressure times something the propellant sets. From here on, the <i>flow figure</i> c* is p<sub>c</sub>A<sub>t</sub> over ṁ, here about 1773 m/s, fixed by the flame’s heat and the exhaust’s lightness (17nav1); and the <i>nozzle figure</i> C<sub>F</sub> is the thrust over p<sub>c</sub>A<sub>t</sub>, fixed by the nozzle’s shape and the air outside.</p>
+  <pre class="lines" data-k="ember" data-label="this page: thrust from the chamber">
+\dot m = p_c A_t / c^{*} @@ 
+A_t = 300 / 5640 \approx 0.0532 \text{ m}^2 @@ Sarah’s throat
+\htmlClass{new}{F = C_F\,p_c A_t} @@ 532 kN times C_F
+C_F \approx 1.80 \text{ in vacuum},\ 1.64 \text{ at sea level} @@ 
+  </pre>
+  <p data-pid="ebd95e">So doubling the chamber pressure doubles the flow and the thrust through the same throat: a smaller, lighter engine for the same push. The price is pumps that must push harder (17nav3) and chamber walls that take more heat. Kerosene engines that drive their pumps with a separate gas generator run near 10 MPa; the Space Shuttle’s main engine ran near 20 MPa, and recent methane engines near 30 MPa. Chamber-pressure technique: <b>the throat runs at the speed of sound, so the flow through it is the chamber pressure times the throat area over a flow figure c* that the propellant sets, and the thrust is a nozzle figure times the chamber pressure times the throat area; raising the chamber pressure raises the thrust for the same size of engine.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space3.2.1</span><span class="ph understand">understand</span>Why does the flow through a rocket engine’s throat depend on the chamber pressure and the throat area, and what does a designer buy by raising the chamber pressure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space33">
+  <h2 class="sthead"><span class="stno">17space33</span>Narrow, Then Wide</h2>
+  <p data-pid="155116">Past the throat the bell widens, and the gas goes on speeding up. That seems backwards: water slows where a hose widens. Mike follows the gas through a thin slice of the nozzle. The same mass crosses every slice each second, so ρvA is the same everywhere along it. Take logs and then slopes along the nozzle (17i1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same flow through every slice">
+\ln \rho + \ln v + \ln A = \text{fixed} @@ log of a product (17c)
+\tfrac{dA}{A} = -\tfrac{dv}{v} - \tfrac{d\rho}{\rho} @@ slopes of the logs (17i1)
+  </pre>
+  <p data-pid="a62373">The slice is pushed by the pressure behind it less the pressure ahead, and that is what speeds it up: dp = −ρv dv (14phys27). The gas moves too fast to trade heat with the walls, so its pressure goes as a power of its density, and the slope of that power is the speed of sound squared (17g3, 17mech48).</p>
+  <pre class="lines" data-k="ember" data-label="this page: speed against area">
+p \propto \rho^{\gamma}:\ \ \tfrac{dp}{d\rho} = \tfrac{\gamma p}{\rho} = a^2 @@ slope of a power
+\tfrac{d\rho}{\rho} = -\tfrac{v^2}{a^2}\,\tfrac{dv}{v} = -M^2\,\tfrac{dv}{v} @@ dp = −ρv dv
+\htmlClass{new}{\tfrac{dA}{A} = (M^2 - 1)\,\tfrac{dv}{v}} @@ 
+  </pre>
+  <p data-pid="2c1d00">Below the speed of sound, M<sup>2</sup> − 1 is negative: a narrowing passage speeds the gas. Above it, the gas thins faster than it speeds up, so the passage must widen to let it go faster. Only at the narrowest point can M be one. From here on, the <i>bell</i> is the widening part after the throat. Early bells were straight cones of about 15 degrees; most now are curved, turning the flow straight back in about four fifths of the cone’s length, which saves mass.</p>
+  <p data-pid="0ecc39">Narrow-then-wide technique: <b>along a nozzle, the change in area over the area is (M<sup>2</sup> − 1) times the change in speed over the speed; below the speed of sound a narrowing passage speeds the gas, above it a widening one does, and the speed of sound is reached only at the narrowest point, the throat.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space3.3.1</span><span class="ph understand">understand</span>Why must a rocket nozzle narrow and then widen to speed its gas past the speed of sound, and where does the gas reach the speed of sound?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space34">
+  <h2 class="sthead"><span class="stno">17space34</span>How Wide the Exit: the Expansion Ratio</h2>
+  <p data-pid="48ca8e">From here on, the <i>expansion ratio</i> ε is the exit’s area over the throat’s. The narrow-then-wide rule, added up from the throat, gives each ε its own sound-speed ratio M at the exit (17mech48), and with it the exit pressure as a share of the chamber’s. The exhaust speed then follows from 17phys12’s heat drop, with the temperature falling as the pressure share to the power 1/6 (17aero3 with γ = 1.2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s gas, T_c = 3500 K">
+v_e = \sqrt{2 c_p (T_c - T_e)} @@ heat drop (17phys12)
+\tfrac{T_e}{T_c} = \big(\tfrac{p_e}{p_c}\big)^{1/6} @@ 
+c_p = 6R \approx 2270 \text{ J per kg K} @@ 
+\htmlClass{new}{v_e \to \sqrt{2 c_p T_c} \approx 3980 \text{ m/s}} @@ the ceiling, never reached
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>expansion ratio</th><th>4</th><th>10</th><th>16</th><th>40</th><th>80</th><th>150</th></tr>
+    <tr><th>exit pressure share</th><td>0.044</td><td>0.013</td><td>0.0068</td><td>0.0021</td><td>0.00087</td><td>0.0004</td></tr>
+    <tr><th>exhaust speed, m/s</th><td>2540</td><td>2870</td><td>3000</td><td>3190</td><td>3310</td><td>3400</td></tr>
+  </table></div>
+  <p data-pid="d61ee3">Each doubling of the ratio adds less. Going from 16 to 150 gains about 13% in exhaust speed, but the exit grows about three times wider, since its width goes as the square root of the ratio, and the bell grows longer with it: heavier, and harder to fit inside the stage below (17space21). Sarah’s engine, with ε = 16, has the ratio of a first-stage engine; an upper-stage engine of the same family may have ε near 150.</p>
+  <p data-pid="7f8316">Expansion technique: <b>the expansion ratio of exit area to throat area fixes how far the gas expands: the exit pressure falls to a small share of the chamber’s, and the exhaust speed climbs by the heat drop toward the ceiling √(2c<sub>p</sub>T<sub>c</sub>), more and more slowly, while the bell’s width, length and mass keep growing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space3.4.1</span><span class="ph understand">understand</span>What does the expansion ratio of a rocket nozzle fix, and why do larger ratios give less and less extra exhaust speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space35">
+  <h2 class="sthead"><span class="stno">17space35</span>Best Thrust Where the Exit Matches the Air</h2>
+  <p data-pid="c3125b">Joy asks which exit, for a given chamber and throat, gives the most thrust in air at pressure p<sub>a</sub>. Grow the exit by a sliver. The last slice of gas speeds up and its pressure falls: ṁ dv = −A dp, footing 3’s push on a slice times the slice’s area. The pressure part changes too.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the slope of thrust in the exit’s area">
+F = \dot m v_e + (p_e - p_a) A_e @@ footing 1
+d(\dot m v_e) = -A_e\,dp_e @@ the last slice
+dF = -A_e dp_e + (p_e - p_a) dA_e + A_e dp_e @@ 
+\htmlClass{new}{\tfrac{dF}{dA_e} = p_e - p_a} @@ 
+  </pre>
+  <p data-pid="f8c1cb">So the thrust grows with the exit while the exit pressure is above the air’s and falls after: it is greatest where they are equal (14a). From here on, a nozzle is <i>under-expanded</i> when its exit pressure is above the air’s, and its plume balloons outward; and <i>over-expanded</i> when it is below, and the air pinches the plume in.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where Sarah’s bell is matched">
+p_a = 101.3\,e^{-h/H},\ \ H \approx 7.5 \text{ km} @@ thinning air (17aero1)
+101.3\,e^{-h/H} = 67.7 @@ 
+\htmlClass{new}{h = 7.5 \ln \tfrac{101.3}{67.7} \approx 3.0 \text{ km}} @@ 
+  </pre>
+  <p data-pid="016ae5">Below about 3 km the bell is slightly over-expanded; above, under-expanded, leaving speed unused. Pushed too far the other way, the air at the exit forces its way up inside the bell and the flow tears away from the wall, unevenly, putting side loads on the bell that can break it. A rough guide puts this near an exit pressure of a third of the air’s. A bell of ratio 150 fired at sea level would have an exit pressure about a twenty-fifth of the air’s, so upper-stage engines are fired on the ground only in test stands that pump the air away from the exit.</p>
+  <p data-pid="d2bcf4">Matched-exit technique: <b>widening the exit changes the thrust at the rate p<sub>e</sub> − p<sub>a</sub>, so a fixed nozzle gives its most thrust at the height where its exit pressure equals the air’s; below that it is over-expanded and loses thrust, and far below it the flow tears from the wall; above it the nozzle is under-expanded and leaves speed unused.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space3.5.1</span><span class="ph understand">understand</span>Why does a nozzle give its most thrust where its exit pressure equals the outside air pressure, and what happens below and above that height?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space36">
+  <h2 class="sthead"><span class="stno">17space36</span>One Engine for Every Height</h2>
+  <p data-pid="e59e7d">A first stage climbs from the full pressure of the air to almost none, and a fixed bell is matched at only one height. The table sets Sarah’s bell of ratio 16 beside a bell of ratio 150 and beside a bell matched to the air at each height, all on her chamber and throat.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>air pressure, kPa</th><th>101.3</th><th>50</th><th>10</th><th>0</th></tr>
+    <tr><th>bell of ratio 16, kN</th><td>870</td><td>914</td><td>948</td><td>956</td></tr>
+    <tr><th>bell of ratio 150, kN</th><td>tears away</td><td>653</td><td>972</td><td>1052</td></tr>
+    <tr><th>bell matched there, kN</th><td>874</td><td>915</td><td>988</td><td>grows without end</td></tr>
+  </table></div>
+  <p data-pid="01f344">Designers answer in several ways. The plainest: give the first stage short bells and the upper stage a long one, since staging already splits the flight by height. A higher chamber pressure raises the exit pressure for the same ratio, so a larger bell stays attached at sea level: the Space Shuttle’s main engines, with a ratio near 69, ran from the ground to orbit. Some upper-stage engines carry a nozzle extension folded up around the bell that slides down once the stage has separated. A bell with a step in its wall lets the flow break away cleanly at the step low down and fill the outer part higher up.</p>
+  <p data-pid="3adc50">The most radical leaves the outer wall off. In a spike nozzle the gas flows along a central spike, and the outside of the jet is bounded by the air itself, so the jet widens on its own as the air thins. It has been run on test stands at full size but has not yet flown on an orbital launcher; it is hard to cool and heavy. From here on, a nozzle whose working exit changes with the air is <i>height-matching</i>.</p>
+  <p data-pid="a58fcd">Height-matching technique: <b>a fixed bell matches the air at only one height, so a launcher gives its first stage short bells and its upper stage a long one, raises the chamber pressure so a larger bell stays attached low down, or uses a nozzle whose exit grows with height: a sliding extension, a bell with a step, or a spike whose outer edge is the air itself.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space3.6.1</span><span class="ph understand">understand</span>Why can no fixed bell suit a first stage from the ground to the edge of space, and in what ways do engine designers answer that?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space37">
+  <h2 class="sthead"><span class="stno">17space37</span>Moves to Watch Out For</h2>
+  <p data-pid="dd7708">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{thrust} = \dot m\,v_e\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it leaves out the pressure part, (p_e − p_a) times the exit’s area (17space31)
+\text{a wider throat, the same thrust, less pressure}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; thrust is the nozzle figure times the chamber pressure times the throat; the same thrust from a wider throat needs a bigger, heavier engine (17space32)
+\text{a widening passage always slows a gas}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only below the speed of sound; above it a widening passage speeds the gas (17space33)
+\text{double the ratio, double the gain}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the exhaust speed creeps toward its ceiling more and more slowly (17space34)
+\text{the biggest bell gives the most thrust}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the most is where the exit pressure matches the air’s; below that height a big bell loses thrust and may tear away (17space35)
+\text{test the vacuum engine in open air}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; its flow would tear from the wall at sea level; it is fired where the air is pumped away (17space35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space3.7.1</span><span class="ph understand">understand</span>Which move above treats a widening passage as always slowing a gas, and when does a widening passage speed a gas instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·space3.8.1</span><span class="tagq">do</span>Pick a chamber pressure, a flame temperature and an expansion ratio of your own, and find the exit pressure, the exhaust speed and the thrust at sea level and in vacuum.</div>
+  <div class="chq"><span class="chid">17·space3.8.2</span><span class="tagq">make</span>Make a table of thrust against height for a fixed bell of your choosing and for a bell matched at every height, and find where the fixed bell falls furthest behind.</div>
+  <div class="chq"><span class="chid">17·space3.8.3</span><span class="tagq">converse</span>A matched exit gives the most thrust for a given chamber and throat. Decide whether the matched bell must also be the best bell for a whole stage, once the bell’s mass and length are counted.</div>
+  <div class="chq"><span class="chid">17·space3.8.4</span><span class="tagq">edge</span>Say what the narrow-then-wide rule gives exactly at the speed of sound, and why a gas cannot pass the speed of sound in a passage that only narrows.</div>
+  <div class="chq"><span class="chid">17·space3.8.5</span><span class="tagq">open</span>Say what you would measure on a test stand and in flight to decide whether a spike nozzle earns its extra cooling and mass on a first stage.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17space2.html">← 17·space2 · how much fuel does a rocket need?</a><a href="r17space4.html">17·space4 · how do ion engines push so gently? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e60bff">The nozzle that narrows then widens is the <b>de Laval nozzle</b> or <b>convergent-divergent nozzle</b>; its narrowest point is the <b>throat</b>, where the flow is <b>choked</b>. The thrust with its pressure part is the <b>rocket thrust equation</b>; γ is the <b>heat capacity ratio</b>. The flow figure is the <b>characteristic velocity</b> c*, the nozzle figure the <b>thrust coefficient</b> C<sub>F</sub>, and the chamber pressure the <b>combustion chamber pressure</b>. The expansion ratio is the <b>nozzle area ratio</b>. Fast flow with no heat traded is <b>isentropic flow</b>, and the area rule the <b>area-velocity relation</b>. The curved bell is a <b>bell nozzle</b> or <b>contoured nozzle</b>, with the shortened <b>80% bell</b>. Nozzles are <b>under-expanded</b> or <b>over-expanded</b>, and the tearing away is <b>flow separation</b>, judged roughly by the <b>Summerfield criterion</b>. Height-matching nozzles are <b>altitude-compensating nozzles</b>: the <b>nozzle extension</b>, the <b>dual-bell nozzle</b> and the <b>aerospike engine</b>, whose spike may be round or a long straight <b>linear aerospike</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e790ef">Gustaf de Laval used the narrowing then widening nozzle in his steam turbines in the 1880s. Robert Goddard put it on rocket engines in the 1910s and showed that it raised their exhaust speed sharply. G. V. R. Rao set out a way to shape the shortest bell in 1958. Martin Summerfield and his colleagues studied flow separation in over-expanded nozzles in 1954. Aerospike engines were developed from the 1960s; a full-size linear aerospike for the X-33 was test-fired around 2000 but never flew. The RL10B-2 upper-stage engine flies with a nozzle extension that slides down in flight.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12·auto4 · What Holds a Car Together?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r12auto3.html">← 12·auto3 how does weight move when a car brakes or turns?</a><a href="r12auto5.html">next: 12·auto5 how does a truck and trailer turn? →</a></p>
+  <div class="tags"><span class="tag vcls">car</span><span class="tag auto">12·auto4 · road vehicles</span></div>
+  <h1>What Holds a Car Together?</h1>
+  <p data-pid="b6eeb1">What holds a car together? A pickup sits its cab and its load bed on two long steel rails, a racing car hangs its skin on a cage of tubes, and nearly every other car has no frame at all: its welded steel shell is the frame. Each must carry the car’s weight between its axles, as 12strc5’s spread load bent a shelf, and must also resist being twisted when one wheel rides over a bump and the diagonal one does not. This page sizes a ladder frame’s rails, counts the tubes a spaceframe needs, sees why a shell is built from closed boxes, measures how stiff a whole car is in twist and why it matters to the suspension, and follows the bare shell, the body in white, through the factory.</p>
+  <p class="gesture" data-pid="dfa041">Ask two questions of any car’s structure: how it carries the weight between the axles, which is bending, and how it carries a twist from one corner to the opposite one. Bending is answered by depth; twist by triangles, or by boxes closed all the way round. Then ask what each part’s job is, strength or stiffness, before choosing its material.</p>
+</header>
+
+<section class="class step" data-step="12auto41">
+  <h2 class="sthead"><span class="stno">12auto41</span>Two Rails and Their Rungs</h2>
+  <p data-pid="55bd10">Mike’s pickup is built on a frame of two deep steel rails running the length of the truck, joined by cross pieces, like a ladder laid flat. The cab and the load bed are separate bodies bolted to the rails through rubber mounts. Its bed carries 9,000 N spread over the 3 m between its axles.</p>
+  <p data-pid="cfb3fc">From here on, this is a <i>ladder frame</i>. Each rail is a beam on two supports, the axles, so it carries half the load as 12strc5’s spread load and bends hardest at its middle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s pickup, two rails">
+9000 \div 2 = 4500 \text{ N} @@ each rail’s share
+4500 \div 3 = 1500 \text{ N per m} @@ spread along the span
+\htmlClass{new}{1500 \times 3^2 \div 8 \approx 1690 \text{ N m}} @@ bending at the middle, 12strc5
+  </pre>
+  <p data-pid="f7449f">That is why the rails are deep. But the rails are far apart and joined only by the cross pieces, so when one front wheel rises over a rock the frame twists easily. On a truck that is wanted: the frame flexes to keep all four wheels on rough ground, and the rubber mounts let the cab and bed ride over it without being twisted themselves.</p>
+  <p data-pid="f354f4">Ladder technique: <b>a ladder frame carries the vehicle’s weight as two deep rails bending between the axles, with the body bolted on separately; it is strong in bending, easy to lengthen, load and repair, and twists easily, so it suits trucks and working vehicles, at the cost of weight and a floor that sits above the rails.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·auto4.1.1</span><span class="ph understand">understand</span>How does a ladder frame carry a vehicle’s weight, and why is its ease of twisting useful on a truck but not on a car?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12auto42">
+  <h2 class="sthead"><span class="stno">12auto42</span>Every Bay a Triangle</h2>
+  <p data-pid="798958">Randy’s club racing car is built on a cage of thin steel tubes welded at their ends, with a light skin that carries nothing. Each tube is light and strong along its length, and bends easily across it, so the cage holds its shape only where the tubes meet in triangles. 12strc28 showed that rectangles with no diagonals carry a cross force only by bending their bars.</p>
+  <p data-pid="d386bd">From here on, this is a <i>tube cage</i>. A joint free to move in space can move three ways, and the whole cage may move six ways as one stiff body without changing shape. So a cage of tubes loaded only along their lengths needs at least three bars for each joint, less six, before it can hold its shape. A box of tubes has eight joints and twelve edges.</p>
+  <pre class="lines" data-k="ember" data-label="this page: counting bars">
+3 \times 8 - 6 = 18 @@ needed for one box
+18 - 12 = 6 @@ one diagonal on each face
+3 \times 12 - 6 = 30 @@ two boxes end to end
+\htmlClass{new}{30 - 20 = 10} @@ the outer faces; the shared one may stay open
+  </pre>
+  <p data-pid="7973ed">Count-the-bars technique: <b>a cage of bars loaded only along their lengths holds its shape only if it has at least three times its joints, less six, bars, with every face of its outer skin cut into triangles; each bay left open for a door, a driver or an engine must be made stiff another way, at a cost in weight or in stiffness.</b> The count is needed, not enough: the diagonals must be where the triangles are, not doubled on one face. A tube cage is stiff for its weight and easy to build in small numbers, so racing cars and small sports cars use it, but its tubes take room and slow the making of each car.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·auto4.2.1</span><span class="ph understand">understand</span>How many bars does a cage of bars need to hold its shape, and why must each open bay be stiffened another way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12auto43">
+  <h2 class="sthead"><span class="stno">12auto43</span>A Shell of Closed Boxes</h2>
+  <p data-pid="dabc71">Sarah’s small car has no frame. Its floor, sides, roof and bulkheads are pressed steel sheets welded together, and the shell they make carries every load. From here on, this is a <i>load-bearing shell</i>. Along each side under the doors runs a sill: two pressed channels welded face to face into a closed box. The pillars round the doors and screen are closed boxes too.</p>
+  <p data-pid="24285e">Why boxes? Take a square tube of thin steel and a second one just like it but slit along one corner, and twist both the same amount. The closed tube resists thousands of times harder. Its wall carries the twist as a flow round and round the box; slit it, and each wall can only twist as a thin flat strip. How much each resists is worked on rung 16 (16mech36, 16mech37).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>piece of the shell</th><th>what it is</th><th>what it carries</th></tr>
+    <tr><th>sill</th><td>closed box under each door</td><td>bending and twist along the side</td></tr>
+    <tr><th>pillars</th><td>closed boxes round doors and screen</td><td>roof to floor, and the roof if it rolls</td></tr>
+    <tr><th>floor and tunnel</th><td>pressed sheet with ribs, a raised channel down the middle</td><td>the seats, and twist across the car</td></tr>
+    <tr><th>bulkheads</th><td>walls in front of and behind the cabin</td><td>ties the two sides together</td></tr>
+  </table></div>
+  <p data-pid="257d5e">Shell technique: <b>a load-bearing shell makes its frame from the body’s own panels, welded into closed boxes along the sills, pillars and roof edges and tied across by the floor and bulkheads; a closed box resists twist many times better than the same sheet left open, so every opening, a door, a sunroof, a cut for a pipe, costs stiffness that the boxes round it must make up.</b> It is lighter and stiffer than a ladder frame with a body on top, lets the floor sit low, and can be pressed and welded by machines in large numbers, so nearly all cars are built this way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·auto4.3.1</span><span class="ph understand">understand</span>Why is a load-bearing shell built from closed boxes, and what does an opening in a box cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12auto44">
+  <h2 class="sthead"><span class="stno">12auto44</span>Twisting a Whole Car</h2>
+  <p data-pid="367ecb">Engineers measure Terry’s car’s shell on a rig. The back is held level; at the front, one side is pushed up and the other pulled down, 4,000 N each, 1.5 m apart; a level gauge on the shell reads how far it twists. Then the same test is run on a version with the roof cut away, sold as an open car.</p>
+  <p data-pid="8386e5">From here on, the <i>twist stiffness</i> is the turning effect over the twist it makes, in N m per degree. The two forces make 12phys3’s turning effect, one force times the distance between them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s car on the rig">
+4000 \times 1.5 = 6000 \text{ N m} @@ the turning effect
+6000 \div 0.3 = 20\,000 @@ closed: N m per degree
+\htmlClass{new}{6000 \div 0.8 = 7500} @@ roof cut away
+  </pre>
+  <p data-pid="255c28">Why does it matter? The front springs and bars resist the body’s lean with 1,500 N m per degree, so on their own they lean one degree under 1,500 N m. That turning effect also passes through the shell to the back, so the shell’s twist adds to the springs’ lean, and the front acts softer than it was built.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 1,500 N m on the front">
+1 + 1500 \div 20\,000 \approx 1.08 \text{ degrees} @@ closed shell
+1 + 1500 \div 7500 = 1.2 \text{ degrees} @@ open car
+\htmlClass{new}{1500 \div 1.2 = 1250} @@ the front acts a sixth softer
+  </pre>
+  <p data-pid="e6bf56">Twist-stiffness technique: <b>a car’s twist stiffness is the turning effect put across one axle over the twist it makes, with the other axle held; the shell’s twist adds to the suspension’s lean, so only a shell many times stiffer than the suspension lets the springs and bars set the split of 12mech35.</b> A soft shell also lets doors rub their openings and parts creak; an open car makes back some stiffness with braces under the floor and stronger sills, at a cost in weight.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·auto4.4.1</span><span class="ph understand">understand</span>How is a car’s twist stiffness measured, and why must the shell be much stiffer than the suspension?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12auto45">
+  <h2 class="sthead"><span class="stno">12auto45</span>The Body in White</h2>
+  <p data-pid="c55656">Jean visits a car plant. Coils of steel sheet are cut and pressed into about three hundred parts; robots clamp them in fixtures and join them with thousands of spot welds, each a small spot melted through two or three sheets by a large current, helped by glue along the seams. The bare welded shell rolls out with no doors, paint, glass, seats or engine.</p>
+  <p data-pid="0728aa">From here on, that bare shell is the <i>white body</i>. It is dipped in a bath that coats it inside and out against rust, then painted; doors, bonnet and boot lid are hung on it, and the engine, axles and trim go in later. The white body sets the car’s strength and stiffness, so its steels are chosen part by part.</p>
+  <pre class="lines" data-k="ember" data-label="this page: parts sized two ways">
+1.8 \times 400 \div 600 = 1.2 \text{ mm} @@ a door ring part, sized by strength
+\text{floor panel: } 0.7 \text{ mm in either steel} @@ sized by stiffness
+\htmlClass{new}{4500 \div 30 = 150 \text{ welds}} @@ a seam 4.5 m long, every 30 mm
+  </pre>
+  <p data-pid="d8e9cd">Every steel stretches the same amount under the same load, however strong it is, so a stronger steel lets a part that must not give way be made thinner, but does nothing for a part whose job is not to flex. A part of steel with 600 N/mm² strength instead of 400 can be two thirds as thick for the same strength, and a third lighter; a floor panel stays as it was.</p>
+  <p data-pid="a63e10">White-body technique: <b>the white body is the welded shell before closures, paint and running gear; it carries the car’s loads, so each part is made of the steel its job needs: the strongest steels, thin, where a part must not give way, such as the pillars and the door rings, and ordinary steel at the thickness stiffness asks, where the job is not to flex.</b> The strongest are heated red hot, pressed and cooled in the die, and are too hard to press cold. Aluminium, a third as dense as steel and a third as stiff, saves weight where its thicker panels still fit.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·auto4.5.1</span><span class="ph understand">understand</span>What is a car’s white body, and why is a stronger steel used in some of its parts and not in others?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12auto46">
+  <h2 class="sthead"><span class="stno">12auto46</span>Moves to Watch Out For</h2>
+  <p data-pid="4bc882">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the stiffer the frame, the better the truck}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a stiff frame lifts a wheel off rough ground; a truck’s frame is meant to flex (12auto41)
+\text{a box of tubes is stiff as it stands}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it needs three bars for each joint less six, a diagonal on each face (12auto42)
+\text{cut the sill open along its length} @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a slit box resists twist only as thin strips (12auto43)
+\text{cut the roof away, change nothing else} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it drives, but its twist stiffness falls and the springs act softer (12auto44)
+\text{stronger steel makes the floor stiffer}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; every steel is equally stiff; strength only lets a part be thinner (12auto45)
+\text{hang the doors, then dip the shell} @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the white body is welded and coated first, closures hung after (12auto45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·auto4.6.1</span><span class="ph understand">understand</span>Which move above expects a stronger steel to make a panel flex less, and what does a stronger steel change instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">12·auto4.7.1</span><span class="tagq">do</span>Choose a cage of tubes for a small car’s cabin, count its joints and bars, and say which bays you would triangulate and which leave open.</div>
+  <div class="chq"><span class="chid">12·auto4.7.2</span><span class="tagq">make</span>Make a test plan for a car’s twist stiffness: what you would push, where, how hard, and what you would read.</div>
+  <div class="chq"><span class="chid">12·auto4.7.3</span><span class="tagq">converse</span>A frame with every face triangulated holds its shape. Decide whether a frame that holds its shape must have every face triangulated, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">12·auto4.7.4</span><span class="tagq">edge</span>Say what happens to the front’s working stiffness against lean as the shell’s twist stiffness falls toward that of the suspension, and why.</div>
+  <div class="chq"><span class="chid">12·auto4.7.5</span><span class="tagq">open</span>Makers mix steel, aluminium and fibre panels in one white body. Say how you would choose the material of each part for the least weight at a set strength and stiffness, and what would make the choice hard.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r12auto3.html">← 12·auto3 · how does weight move when a car brakes or turns?</a><a href="r12auto5.html">12·auto5 · how does a truck and trailer turn? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="898c7a">The ladder frame carries a <b>body-on-frame</b> design, with <b>frame rails</b> (chassis rails), <b>crossmembers</b> and <b>body mounts</b>; its flexing on rough ground is <b>frame flex</b> or <b>articulation</b>. A frame along the middle alone is a <b>backbone chassis</b>. The tube cage is a <b>spaceframe</b> (tubular space frame), and its bar count is <b>Maxwell’s rule</b> or the <b>Maxwell stability criterion</b>. The load-bearing shell is a <b>monocoque</b> or <b>unibody</b> (unitized body; strictly a <b>semi-monocoque</b>), with its <b>sills</b> (rocker panels), <b>A-, B- and C-pillars</b>, <b>transmission tunnel</b> and <b>bulkheads</b>; the flow round a closed box is <b>shear flow</b>. Twist stiffness is <b>torsional stiffness</b> or <b>torsional rigidity</b>, in N m per degree, measured on a <b>torsion rig</b>; a soft open car’s shake is <b>scuttle shake</b>. The white body is the <b>body in white</b> (BIW); doors, bonnet and boot lid are <b>closures</b>. It is made by <b>stamping</b>, <b>resistance spot welding</b>, <b>structural adhesive</b> and <b>laser welding</b>, coated by <b>electrophoretic deposition</b> (e-coat), from <b>mild steel</b>, <b>advanced high-strength steels</b> and <b>press-hardened</b> or <b>hot-stamped</b> boron steel; steel’s equal stiffness is its common <b>Young’s modulus</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="82db9f">James Clerk Maxwell gave the rule for counting the bars of a stiff frame in 1864. The Lancia Lambda of 1922 had a load-bearing body, and the Citroën Traction Avant of 1934 brought one to a car made in large numbers. The Mercedes-Benz 300 SL of 1954 was built on a tube spaceframe, whose high sills gave it its upward-opening doors. The Audi A8 of 1994 carried an aluminium body built as a frame of extrusions and castings.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

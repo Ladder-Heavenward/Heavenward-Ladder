@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·space · How Is a Spacecraft Powered?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14rail3.html">← 14·rail3 what holds a train back?</a><a href="r14space2.html">next: 14·space2 how does a rover cross rough ground? →</a></p>
+  <div class="tags"><span class="tag vcls">uncrewed spacecraft</span><span class="tag space">14·space · spacecraft</span></div>
+  <h1>How Is a Spacecraft Powered?</h1>
+  <p data-pid="4bface">How is a spacecraft powered? Nothing can be plugged in once it is launched. Near the Sun it lives on sunlight caught by wings of cells, and on a battery through every pass into the Earth’s shadow. Far from the Sun, or on a dusty world with long nights, it lives on the heat of a lump of metal whose cores break by themselves. This page sizes a satellite’s wings for the light it gets and the shadow it must cross, sizes its battery by how deep it may be drained, and then turns to the power unit that 14phys54 met in passing: where its heat comes from, how fast that heat fades, and how a rover plans its days on a small, steady supply.</p>
+  <p class="gesture" data-pid="f5fef7">Count energy, not just power. The wings must earn in the sunlit part of each orbit what the craft spends in all of it, with the losses of storing it. The battery must give the shadow’s energy while drained no deeper than its number of cycles allows. A decay unit gives a steady trickle, so its day is its power times the day’s length.</p>
+</header>
+
+<section class="class step" data-step="14space1">
+  <h2 class="sthead"><span class="stno">14space1</span>Sunlight on the Wings</h2>
+  <p data-pid="4e131e">Claire’s team is building a small satellite to photograph the ground from a low orbit. It needs 400 W, day and night. Above the air, sunlight at the Earth’s distance brings about 1,361 W on every square metre held square to it. From here on, that figure is the <i>sunlight figure</i>.</p>
+  <p data-pid="195fd5">Her wings are flat panels, hinged together and folded against the body for launch; springs swing them open once in orbit. Each panel is tiled with cells of three thin layers of gallium arsenide and related crystals, each layer taking its own band of colours (8phys53), under a thin cover glass that shields them. Such cells turn about 30 percent of the light into electricity. Gaps and wiring leave about 85 percent of the panel covered, and years of fast particles from the Sun wear the cells to about 85 percent of their first output by the end of the mission.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one square metre of Claire’s wing, end of life">
+1361 \times 0.30 \approx 408 \text{ W} @@ what the cells turn
+408 \times 0.85 \approx 347 \text{ W} @@ share of the panel covered
+\htmlClass{new}{347 \times 0.85 \approx 295 \text{ W}} @@ after the wear
+  </pre>
+  <p data-pid="b42805">A panel tilted from the Sun catches light only on its shadow, a share of the full amount, as 14nav23’s sail did. So a motor at the root of each wing turns it once per orbit to keep it facing the Sun, passing the current across the turning joint on rubbing rings. Hot cells give less, so the backs of the panels are made to shed heat (9space6). Further out the light falls as one over the distance squared (14nav21): at Mars, about one and a half times as far from the Sun, each square metre gets under half.</p>
+  <p data-pid="6d871c">Wing technique: <b>a solar wing gives the sunlight figure at its distance, times its area, times the cells’ share turned, times the share of the panel covered, times the share left after wear, times its share of facing the Sun; size it for the end of the mission, and turn it to face the Sun to keep the last share near one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·space.1.1</span><span class="ph understand">understand</span>What chain of shares turns the sunlight falling on a spacecraft’s wing into the power it gives, and why is the wing sized for the end of the mission?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14space2">
+  <h2 class="sthead"><span class="stno">14space2</span>Sizing the Wings Around the Shadow</h2>
+  <p data-pid="4c988b">Claire’s orbit takes about 95 minutes. For about 36 of them the satellite is in the Earth’s shadow, and the wings give nothing. From here on, that part of each orbit is the <i>shadow pass</i>. The 400 W must still flow, so the battery gives it, and the wings must refill the battery in the 59 sunlit minutes as well as run the satellite.</p>
+  <p data-pid="1fa864">Power taken straight from the wings to the load loses a little in the wiring and the regulator: call the share that arrives the <i>through share</i>, about 0.85. Power stored and given back loses more, in charging, in the battery and in its regulator: call the share that arrives the <i>storage share</i>, about 0.65. The wings’ energy in the sun must cover both.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s wings, 400 W, in watt-minutes">
+400 \times 36 \div 0.65 \approx 22\,150 @@ for the shadow pass
+400 \times 59 \div 0.85 \approx 27\,760 @@ for the sunlit part
+(22\,150 + 27\,760) \div 59 \approx 846 \text{ W} @@ earned in the sun alone
+\htmlClass{new}{846 \div 295 \approx 2.9 \text{ m}^2} @@ wing area (14space1)
+  </pre>
+  <p data-pid="620828">So a low satellite needs wings for about twice its load. A satellite that keeps pace with the turning Earth, far higher, meets the shadow only for some weeks around each equinox, and then for at most about 72 minutes a day: the same sum gives about 503 W for 400 W, little more than the through loss. Early in the mission, and whenever the battery is full, the wings give more than is wanted. A regulator shorts the surplus strings of cells across themselves, so the spare power stays on the wing as heat, and holds the supply line at its set voltage.</p>
+  <p data-pid="e6ee98">Shadow-sizing technique: <b>the wings must give, in the sunlit part of each orbit, the shadow load times the shadow time over the storage share plus the sunlit load times the sunlit time over the through share, divided by the sunlit time; a long shadow pass nearly doubles the wings, and a regulator sheds whatever they give beyond the need.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·space.2.1</span><span class="ph understand">understand</span>Why must a spacecraft’s wings give far more than its load in a low orbit, and how are the losses of storing energy counted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14space3">
+  <h2 class="sthead"><span class="stno">14space3</span>How Deep to Drain the Battery</h2>
+  <p data-pid="37887e">Claire’s battery must give 400 W for 36 minutes, 0.6 hours, every orbit. 9auto21 counted a battery’s store, and 14auto45 used only a part of it to spare the cells. From here on, the share of the full store taken in one shadow pass is the <i>drain depth</i>. A cell drained shallowly lasts many more charge and drain cycles than one drained deeply; the figures below are chosen to show the shape for one kind of lithium cell.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>drain depth</th><th>cycles before the store falls too far</th></tr>
+    <tr><th>20 percent</th><td>about 40,000</td></tr>
+    <tr><th>40 percent</th><td>about 15,000</td></tr>
+    <tr><th>60 percent</th><td>about 6,000</td></tr>
+    <tr><th>80 percent</th><td>about 3,000</td></tr>
+  </table></div>
+  <p data-pid="b48dd8">A low orbit brings about 15 shadow passes a day, about 5,500 a year, about 27,000 in five years: Claire must drain no deeper than about a quarter. A satellite that keeps pace with the Earth meets about 90 shadow passes a year, about 1,350 in fifteen years, and may be drained to about seven tenths. About 0.9 of what the battery gives reaches the supply line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two batteries for 400 W">
+400 \times 0.6 = 240 \text{ Wh} @@ low orbit: one shadow pass
+240 \div (0.25 \times 0.9) \approx 1070 \text{ Wh} @@ drained a quarter
+400 \times 1.2 = 480 \text{ Wh} @@ high orbit: the longest shadow
+\htmlClass{new}{480 \div (0.7 \times 0.9) \approx 760 \text{ Wh}} @@ drained seven tenths
+  </pre>
+  <p data-pid="9bd4fd">So the low satellite carries the larger battery for the shorter shadow. The battery also runs the craft from launch until the wings open, and through any spell when it tumbles and loses the Sun. It is kept between about freezing and room warmth by its own heaters, and a charge regulator stops charging at the set top so the cells are not overfilled.</p>
+  <p data-pid="992894">Drain-depth technique: <b>a spacecraft battery’s store is the shadow load times the longest shadow time, over the drain depth times the share it delivers; the drain depth is set by the number of shadow passes in the mission, shallow for the thousands of a low orbit and deep for the few of a high one.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·space.3.1</span><span class="ph understand">understand</span>Why is a spacecraft battery in a low orbit drained less deeply than one in a high orbit, and how does the drain depth set its size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14space4">
+  <h2 class="sthead"><span class="stno">14space4</span>Heat From Breaking Cores</h2>
+  <p data-pid="02a822">Randy’s team is building a rover for Mars, where dust settles on wings and winter days are short. They choose the power unit 14phys54 met: a row of thermoelectric couples with a hot side and a cold side. Its hot side holds eight bricks of graphite, each holding pellets of a heavy metal’s oxide that warms itself as its cores break (14phys3). From here on, the unit is the <i>decay power unit</i>.</p>
+  <p data-pid="ab34c1">Each pellet is sealed in a thin metal can, and the cans in graphite shells, so that the oxide stays whole through a launch that fails or a fall back through the air. The pellets give about 2,000 W of heat; the couples, between that heat and the fins on the outside, turn about 110 W into electricity, a share near a twentieth. The fins shed the rest, and on Randy’s rover pipes carry some of it to keep the instruments warm at night.</p>
+  <p data-pid="2ee210">The metal’s half-life is about 88 years, so 14phys3’s halving gives half the heat after 88 years and a quarter after 176. On a mission of 14 years the heat falls by about a tenth; the exact share between whole half-lives is rung 17’s. The couples wear too, so the electric output falls faster than the heat, and the unit is sized for the end of the mission, as the wing was.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the outer planets use decay power">
+5.2^2 \approx 27 @@ Jupiter: about a 27th of the light
+9.5^2 \approx 90 @@ Saturn: about a 90th
+\htmlClass{new}{\text{wings 27 or 90 times the area}} @@ for the same power (14space1)
+  </pre>
+  <p data-pid="3019f6">Decay-power technique: <b>a decay power unit gives a steady electric power, about a twentieth of its heat, day and night and at any distance from the Sun, with no moving parts; its heat halves each half-life and its couples wear, so it is sized for the end of the mission, and its leftover heat is shed by fins or used to keep the craft warm.</b> It is heavy, costly and made in small amounts, so craft that can use sunlight do: one probe reached Jupiter on wings of more than 60 m².</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·space.4.1</span><span class="ph understand">understand</span>Where does a decay power unit’s electricity come from, why does its output fall over a mission, and when is it chosen over solar wings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14space5">
+  <h2 class="sthead"><span class="stno">14space5</span>A Day on a Steady Trickle</h2>
+  <p data-pid="c69d48">Randy’s rover gets about 110 W, all day and all night. A Mars day is about 24.66 hours, so each day brings a fixed store of energy. Driving, the arm and the radio together draw several hundred watts, more than the unit gives. So the unit charges a battery all the time, and the battery carries the peaks.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s energy for one Mars day">
+110 \times 24.66 \approx 2710 \text{ Wh} @@ the day’s store
+2710 - 1200 = 1510 \text{ Wh} @@ less heaters and quiet running
+1510 \div 450 \approx 3.4 \text{ hours} @@ at 450 W of work
+\htmlClass{new}{\text{about three hours of driving or arm work}} @@ the day’s plan
+  </pre>
+  <p data-pid="f5b1e2">From here on, the <i>day’s energy plan</i> is the list of the day’s tasks with the energy each takes. The team writes it each day so that the battery ends the day no lower than it started, never below its least allowed charge, and the heaters always have their share. A cold night takes more for heaters, so a winter day leaves less for work. A solar rover’s plan is the same, but its day’s store rises and falls with the season and the dust on its wings.</p>
+  <p data-pid="d1140f">Steady-trickle technique: <b>a craft on a steady source has a fixed store each day, its power times the day’s length; run the peaks from a battery that the source refills, and plan each day’s tasks so that their energy, with the heaters and the quiet running, is within that store and the battery never falls below its floor.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·space.5.1</span><span class="ph understand">understand</span>How does a craft whose power source gives less than its peak load still do its heavy work, and what limits how much it can do in a day?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14space6">
+  <h2 class="sthead"><span class="stno">14space6</span>Moves to Watch Out For</h2>
+  <p data-pid="194d4b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{size the wings for the load alone}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; they must also refill the battery in the sunlit part (14space2)
+\text{wings sized at launch: enough for life}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the cells wear, so size them for the end of the mission (14space1)
+\text{longer shadow, bigger battery always}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the number of passes sets the drain depth, so a low orbit may need more (14space3)
+\text{drain the battery fully each pass} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; allowed, but it wears out in a small share of the passes (14space3)
+\text{decay unit for any craft near the Sun} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it works, but it is heavy, costly and scarce; wings serve there (14space4)
+\text{run the arm straight from the decay unit}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its power is below the peak; the battery carries the peaks (14space5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·space.6.1</span><span class="ph understand">understand</span>Which move above treats the longest shadow as the only thing that sizes a spacecraft battery, and what else sets its size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·space.7.1</span><span class="tagq">do</span>Choose a load, an orbit’s sunlit and shadow times, a through share, a storage share and the end-of-life output of a square metre of wing, and find the wing area and the battery store the craft needs.</div>
+  <div class="chq"><span class="chid">14·space.7.2</span><span class="tagq">make</span>Plan the power system for a lander on the Moon that must stay alive through a night that lasts many Earth days, and say whether you would use wings and a battery, a decay unit, or both, and why.</div>
+  <div class="chq"><span class="chid">14·space.7.3</span><span class="tagq">converse</span>A decay power unit gives a steady supply. Decide whether a craft on such a unit can never run short of power, and give a case where it does.</div>
+  <div class="chq"><span class="chid">14·space.7.4</span><span class="tagq">edge</span>Say what happens to the wing area a low satellite needs as the shadow pass grows toward the whole orbit, and what that says about craft that pass long spells out of the light.</div>
+  <div class="chq"><span class="chid">14·space.7.5</span><span class="tagq">open</span>Battery wear depends on drain depth, temperature and charging rate together. Say how you would test cells on the ground to predict, within a few years’ time, how they will hold up over fifteen years in orbit.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14rail3.html">← 14·rail3 · what holds a train back?</a><a href="r14space2.html">14·space2 · how does a rover cross rough ground? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f7e30a">The wings are <b>solar arrays</b> or <b>solar panels</b>, made of <b>triple-junction</b> <b>multi-junction solar cells</b> of <b>gallium arsenide</b> and related crystals under a <b>cover glass</b>; the motor that turns them is the <b>solar array drive</b>, passing current on <b>slip rings</b>. The sunlight figure is the <b>solar constant</b>, or <b>solar irradiance</b> at 1 AU; the shares give the array’s <b>beginning-of-life</b> and <b>end-of-life</b> power, the wear is <b>radiation degradation</b>, and the share of facing the Sun is the <b>cosine loss</b>. The shadow pass is an <b>eclipse</b>, in the <b>umbra</b>; the weeks of shadow for a geostationary satellite are its <b>eclipse seasons</b>. The through and storage shares are the <b>path efficiencies</b> of direct and stored power, the regulator that sheds the surplus is a <b>shunt regulator</b>, and the supply line is the <b>power bus</b>, often a <b>regulated bus</b>. The drain depth is the <b>depth of discharge</b> (DoD), the number of cycles the <b>cycle life</b>, and the charge regulator a <b>battery charge regulator</b>; the cells are <b>lithium-ion</b>, earlier <b>nickel-hydrogen</b>. The decay power unit is a <b>radioisotope thermoelectric generator</b> (RTG); the one on recent Mars rovers is the <b>Multi-Mission Radioisotope Thermoelectric Generator</b> (MMRTG), its bricks <b>General Purpose Heat Source</b> modules holding <b>plutonium-238</b> dioxide pellets in <b>iridium</b> cans; the couples work by the <b>Seebeck effect</b>. A Mars day is a <b>sol</b>, and the day’s energy plan part of the <b>power budget</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="972384">Thomas Johann Seebeck found the voltage across joined metals at different temperatures in 1821. Daryl Chapin, Calvin Fuller and Gerald Pearson made the first practical silicon solar cell at Bell Laboratories in 1954, and Vanguard 1, launched in 1958, was the first satellite powered by sunlight. Decay power units ran the experiments left on the Moon by the Apollo crews from 1969, and power both Voyager probes, launched in 1977. The MMRTG first flew on the Curiosity rover, which landed on Mars in 2012. The space station’s nickel-hydrogen batteries were replaced by lithium-ion ones from 2017. Juno reached Jupiter in 2016 on solar arrays.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

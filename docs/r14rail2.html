@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·rail2 · How Do Electric and Diesel-Electric Locomotives Drive?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14aero3.html">← 14·aero3 how does a glider stay up?</a><a href="r14rail3.html">next: 14·rail3 what holds a train back? →</a></p>
+  <div class="tags"><span class="tag vcls">locomotive</span><span class="tag rail">14·rail2 · trains</span></div>
+  <h1>How Do Electric and Diesel-Electric Locomotives Drive?</h1>
+  <p data-pid="829d2f">How do electric and diesel-electric locomotives drive? A locomotive must pull a heavy train from rest, where an engine gives nothing, up to speed, where it must give all its power, and it must do it through a few small patches where steel wheels touch steel rails. 14elec built the motor’s push-back, its field and its braking, 14auto the torque converter, 14auto3 the inverter and 14auto4 the trolleybus’s two wires. This page puts them on a locomotive. It finds why a diesel locomotive drives its wheels through a generator and motors, and when oil does the job instead; how a wire is hung so a fast pantograph can follow it, and why a rail at the trackside works at a low voltage; how the motors sit on the axles; and how the current is controlled from rest to full speed and back into braking.</p>
+  <p class="gesture" data-pid="c2c8f4">A diesel engine turns a generator at a speed the driver picks, and a regulator holds the engine’s power steady, so the pull at the rails is the least of the grip and the power over the speed. Oil in torque converters, filled and emptied in turn, can do the same job more lightly. An electric locomotive takes its power from a wire held level and taut, whose waves must outrun the train, or from a rail beside the track at a voltage low enough to be near people, paid for in current. Series motors hung on the axles give their strongest pull at the start, and grouping them in series and then in parallel cuts the starting loss from a half to a third.</p>
+</header>
+
+<section class="class step" data-step="14rail21">
+  <h2 class="sthead"><span class="stno">14rail21</span>An Engine That Drives the Wheels Through Wires</h2>
+  <p data-pid="2d13f6">Mike drives a diesel locomotive of 120 t whose engine makes 2500 kW. The engine cannot drive the wheels through a clutch and gearbox like a car’s: it gives nothing at rest, a clutch slipping under that much power would burn, and a gearbox strong enough would be huge. So the engine turns a generator, and the generator’s current runs through cables to a motor on every axle.</p>
+  <p data-pid="b045e7">Mike’s handle has eight notches, and each sets an engine speed. A regulator then sets the generator’s field so that the engine is loaded to just the power it gives at that speed: as the train speeds up the voltage rises and the current falls, with their product held. The power reaching the rails, after the generator, cables and motors, is about four fifths of the engine’s. By 13mech2 the pull is that power over the speed, but never more than the grip, 9rail4’s grip share times the weight on the driving wheels.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s pull at the rails">
+0.8 \times 2500 = 2000 \text{ kW} @@ power at the rails
+0.3 \times 120\,000 \times 9.8 \approx 353 \text{ kN} @@ grip, every axle driven
+F(v) = \min\big(353 \text{ kN},\ \tfrac{2000 \text{ kW}}{v}\big) @@ the least of the two
+v = 2000 / 353 \approx 5.7 \text{ m/s} @@ where the two meet
+\htmlClass{new}{F(30) = 2000 / 30 \approx 67 \text{ kN}} @@ at 108 km/h
+  </pre>
+  <p data-pid="ed1af9">Below the meeting speed the motors carry a large current, and their heat goes as its square (9elec2), so a locomotive has a lowest speed it may hold for long, and a heavy train on a long climb must not drop below it. From here on, the <i>pull curve</i> is the pull at the rails against the speed: flat at the grip, then falling as one over the speed.</p>
+  <p data-pid="eee0b3">Electric-transmission technique: <b>a diesel-electric locomotive turns a generator at an engine speed set by the driver’s notch and loads it to the engine’s power at that speed, so its pull at the rails is the grip share times the weight on its driving wheels up to the meeting speed, and the rail power over the speed above it.</b> The same wiring lets one driver work several locomotives coupled together, and lets the motors brake the train (footing 6).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·rail2.1.1</span><span class="ph understand">understand</span>Why does a diesel locomotive drive its wheels through a generator and motors, and what sets its pull at low speed and at high speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14rail22">
+  <h2 class="sthead"><span class="stno">14rail22</span>Oil in Place of Wires</h2>
+  <p data-pid="29faa0">Sarah’s railcar and the shunting engine in her yard do the same job with oil. 14auto2’s torque converter multiplies the turning effect most with its turbine held and passes power best over a narrow band of speeds. A car pairs one converter with a gearbox. A locomotive transmission instead holds two or three converters of different sizes on one shaft, each matched to one band of the train’s speed, and changes from one to the next by emptying the first of oil and filling the second.</p>
+  <p data-pid="821f6e">From here on, a <i>fill change</i> is that swap. Since one converter fills as the other empties, the pull never breaks, as it would at a clutch. At the top band a fluid coupling, 14auto1’s, or a lock-up clutch (14auto4) takes over, passing power with little slip. Filled the other way, a converter churns the oil against the motion and brakes the train, its heat carried off in the oil cooler.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>electric transmission</th><th>oil transmission</th></tr>
+    <tr><th>weight for the power</th><td>heavier: generator and motors</td><td>lighter</td></tr>
+    <tr><th>share of power passed</th><td>high over the whole range</td><td>high near each converter’s best, lower between</td></tr>
+    <tr><th>grip at low speed</th><td>each axle’s motor easy to control</td><td>all axles driven together through shafts</td></tr>
+    <tr><th>braking</th><td>motors as generators</td><td>a converter run against the motion</td></tr>
+    <tr><th>where it is used</th><td>almost every large locomotive</td><td>railcars, shunting engines, some locomotives</td></tr>
+  </table></div>
+  <p data-pid="7bc412">Oil technique: <b>a hydraulic transmission drives the wheels through two or three torque converters, each matched to a band of speed, and changes band by emptying one and filling the next, so the pull never breaks; it is lighter than an electric transmission, but passes less of the power between its bands, and the electric one won almost every large locomotive.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·rail2.2.1</span><span class="ph understand">understand</span>How does a locomotive’s oil transmission change from one band of speed to the next without breaking the pull, and what does it give up against an electric transmission?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14rail23">
+  <h2 class="sthead"><span class="stno">14rail23</span>A Wire Held Level and Taut</h2>
+  <p data-pid="4de666">Evita drives an electric locomotive under a wire at 25 000 V. The wire the pantograph slides on, the contact wire, is not hung pole to pole: it would sag between poles, and a fast pantograph would be flung up and down. So a second wire above it, the messenger, sags freely between poles, and hangers of carefully graded lengths hang the contact wire from it dead level. Both wires grow and shrink with the weather (12rail1), so each run of a kilometre or so ends at a pulley with a stack of weights that keeps their pull the same in summer and winter. The contact wire also zigzags a little from side to side so that it wears the pantograph’s carbon strip evenly.</p>
+  <p data-pid="0f3e27">The pantograph is a hinged frame pressed upward with a steady push by springs or air, topped by a light head carrying the carbon strip. Where it pushes, the wire lifts, and the lift runs along the wire as a wave. If the train ran as fast as that wave, the lift would pile up in front of the pantograph and contact would be lost. 6phys13 gives the wave’s speed: on a string a wave runs there and back, twice the length, in one swing, so its speed is 2Lf, and the law of strings becomes T = μc².</p>
+  <pre class="lines" data-k="ember" data-label="this page: how fast the wire’s wave runs">
+c = 2Lf,\quad T = \mu (2Lf)^2 @@ 6phys13’s law
+\htmlClass{new}{c = \sqrt{T / \mu}} @@ the wave speed
+\mu = 1.07,\ T = 15\,000:\ c \approx 118 \text{ m/s} @@ an ordinary main line
+0.7\,c \approx 83 \text{ m/s},\ \text{about } 300 \text{ km/h} @@ the usual margin
+\mu = 1.34,\ T = 27\,000:\ c \approx 142 \text{ m/s} @@ a high-speed line
+0.7\,c \approx 100 \text{ m/s},\ \text{about } 360 \text{ km/h} @@ 
+  </pre>
+  <p data-pid="e86536">So a line built for faster trains pulls its contact wire harder, which needs a stronger wire of copper mixed with a little silver or magnesium. A second pantograph meets a wire still swinging from the first, so a fast train raises only one, or keeps two far apart. Where the supply changes from one part of the grid to another, a short dead piece of wire, a neutral section, keeps the two apart; the train cuts its power and coasts through.</p>
+  <p data-pid="d352a4">Overhead technique: <b>hang the contact wire level from a sagging messenger by graded hangers, tension both by weights so the pull holds in every weather, and zigzag it across the pantograph; a pantograph pressed up with a steady push keeps contact only while the train runs well below the wire’s wave speed, the square root of its pull over its mass per metre, so faster lines pull harder.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·rail2.3.1</span><span class="ph understand">understand</span>How is a contact wire hung so it stays level and taut, and why must a train run well below the speed of a wave along the wire?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14rail24">
+  <h2 class="sthead"><span class="stno">14rail24</span>A Rail Beside the Track, at a Low Voltage</h2>
+  <p data-pid="fc8972">Jean’s suburban trains take their power from a third rail: a steel rail laid on insulators beside the running rails, at 750 V, touched by sprung shoes on the bogies. The current returns through the running rails, as 7rail1’s rail circuits use them. Some city lines add a fourth rail for the return, so no current leaks into the ground to eat buried pipes, as 14auto41 refused to let it. The third rail must break at points and crossings, so each train has shoes on both sides and along its length to bridge the gaps.</p>
+  <p data-pid="787138">A rail at the trackside, where a person could step, cannot carry 25 000 V; a wire overhead can. But a train needs the same power either way, and by 7phys6 the power is the voltage times the current, while the heat lost in the supply goes as the current squared (9elec2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one 4 MW train, two supplies">
+I = \tfrac{4\,000\,000}{750} \approx 5300 \text{ A} @@ third rail
+I = \tfrac{4\,000\,000}{25\,000} = 160 \text{ A} @@ overhead wire
+\big(\tfrac{25\,000}{750}\big)^2 \approx 1100 @@ heat, same resistance
+\htmlClass{new}{\text{low voltage: heavy rail, close feeds}} @@ 
+  </pre>
+  <p data-pid="4f8f23">So third rail lines need a thick steel or aluminium rail and a feeding station every few kilometres, where a 25 000 V line is fed every few tens of kilometres. Overhead lines of 1500 or 3000 V, a choice of the early twentieth century, sit between. Third rail suits tunnels and city lines where there is no room for wires, and the trains run slower; ice on the rail and the gaps at junctions are its standing faults.</p>
+  <p data-pid="6148a1">Third-rail technique: <b>a third rail on insulators beside the track feeds a train through sprung shoes, with the running rails or a fourth rail for the return; it must work at a low voltage, so for the same power it carries many times the current, loses heat as that current squared, and needs a heavy rail and close feeds.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·rail2.4.1</span><span class="ph understand">understand</span>Why must a rail at the trackside work at a low voltage, and what does that cost compared with an overhead wire carrying the same power?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14rail25">
+  <h2 class="sthead"><span class="stno">14rail25</span>Motors Hung on the Axles</h2>
+  <p data-pid="f5fdc9">Under Terry’s older electric locomotive each axle has its own direct-current motor, wound so that the whole current passes through the field as well as the turning part. From here on, that is a <i>series motor</i>. 14elec1’s push-back and 14elec2’s turning effect were each a constant times the speed or the current, with the field held fixed. In a series motor the field grows with the current, so the constant itself grows with the current.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a series motor, field in proportion to current">
+E = k\,I\,\omega,\quad T = k\,I^2 @@ push-back, turning effect
+V = E + IR = k\,I\,\omega + IR @@ 14elec1
+\htmlClass{new}{\omega = \tfrac{V - IR}{kI}} @@ speed falls as the current rises
+\text{twice the current: } T \text{ four times} @@ the starting pull
+  </pre>
+  <p data-pid="3ae5cd">That is what a train asks for: a pull at the start that grows as the current squared, and a speed that falls by itself as the load grows, so motors on wheels of slightly different sizes share the load. The motor hangs on the axle: one side rests on the axle in bearings, and a sprung nose on the other side rests on the bogie frame. A small gear on the motor drives a large gear on the axle. About half the motor’s weight rides on the axle with no spring under it, and at high speed it hammers the track, so fast trains carry their motors wholly on the springs, driving the axle through a hollow shaft that lets it move.</p>
+  <p data-pid="77043e">Newer locomotives use three-phase motors fed by inverters, 14auto31’s and 14auto32’s: no brushes to wear, more power from a lighter motor, and a computer that sets each motor’s current so finely that it can pull right up to the grip and catch a slipping wheel at once.</p>
+  <p data-pid="8dff65">Traction-motor technique: <b>a series motor’s field carries its whole current, so its turning effect grows as the current squared, strongest at the start, and its speed falls as its load rises; hung on the axle with a sprung nose it is simple and strong, but half its weight hammers the track, so fast trains carry their motors on the springs, and inverter-fed three-phase motors now replace it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·rail2.5.1</span><span class="ph understand">understand</span>Why is a series motor suited to starting a train, and what does hanging the motor on the axle cost at high speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14rail26">
+  <h2 class="sthead"><span class="stno">14rail26</span>From Rest to Full Speed, and Back Into Braking</h2>
+  <p data-pid="f4525f">Joy drives an older electric train with two motors on the same supply. At rest the motors make no push-back, so by 14elec8 resistors in a row with them hold the current down, and are cut out step by step as the speed rises. Every volt across a resistor is heat. Joy’s controller saves some of it: at first it joins the two motors in a row, each seeing half the supply, and only at half speed does it join them side by side.</p>
+  <p data-pid="48f032">Take a steady current I in each motor and a speed rising evenly to full in a time T, with each motor’s push-back rising evenly to the supply V at full speed. A quantity rising evenly averages half way, as 9phys4’s distance did.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the starting resistors waste">
+\text{side by side throughout: in } 2VIT @@ current I in each
+\text{to motion: } \tfrac{V}{2} \cdot 2I \cdot T = VIT @@ push-back averages half
+\text{in a row, then side by side: in } \tfrac{VIT}{2} + VIT @@ one path, then two
+\text{to motion: } \tfrac{VIT}{4} + \tfrac{3VIT}{4} = VIT @@ the same motion
+\htmlClass{new}{\text{lost: a half falls to a third}} @@ 
+  </pre>
+  <p data-pid="d718f4">Above full voltage, the controller weakens the field (14elec4) to run faster at steady power. To brake, the motors are turned into generators (14elec5): their current heats grids of resistors on the roof, or, where the supply can take it, goes back into the wire for another train to use. Newer trains do all of this with fast switches in place of resistors, and waste almost none of it.</p>
+  <p data-pid="816bee">Control technique: <b>start a train’s motors through resistors cut out as the push-back grows, join the motors first in a row and then side by side so the resistors waste a third of the starting energy instead of a half, weaken the field to go faster, and brake by turning the motors into generators feeding resistors or the supply.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·rail2.6.1</span><span class="ph understand">understand</span>How does joining a train’s motors first in a row and then side by side cut what the starting resistors waste, and how do the same motors brake the train?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14rail27">
+  <h2 class="sthead"><span class="stno">14rail27</span>Moves to Watch Out For</h2>
+  <p data-pid="a3a783">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{drive the wheels through a clutch and gearbox}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it can be done for small railcars, but at a locomotive’s power the generator and motors win (14rail21)
+\text{pull} = \tfrac{P}{v} \text{ all the way from rest}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; below the meeting speed the pull is capped by the grip (14rail21)
+\text{a slacker wire follows the pantograph better}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a harder pull raises the wire’s wave speed √(T/μ), and with it the safe train speed (14rail23)
+\text{a third rail at the overhead voltage}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a rail at the trackside must stay at a low voltage, paid for in current (14rail24)
+\text{series motor: turning effect in proportion to current}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; its field grows with its current, so the turning effect grows as the current squared (14rail25)
+\text{side by side from the start saves the most}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; in a row first, then side by side, wastes a third instead of a half (14rail26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·rail2.7.1</span><span class="ph understand">understand</span>Which move above would let a locomotive’s pull at the rails exceed its grip, and what caps the pull at low speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·rail2.8.1</span><span class="tagq">do</span>For a diesel-electric locomotive of a power, a weight and a grip share of your choosing, write its pull curve and find the speed where the grip limit and the power limit meet; then say how a heavier locomotive of the same power changes it.</div>
+  <div class="chq"><span class="chid">14·rail2.8.2</span><span class="tagq">make</span>Make up a contact wire, with a mass per metre and a pull, and find the fastest train it can serve with the usual margin; then find the pull needed to serve a speed you choose.</div>
+  <div class="chq"><span class="chid">14·rail2.8.3</span><span class="tagq">converse</span>A series motor’s speed falls as its load rises. Decide whether a motor whose speed falls as its load rises must have its field in series, and name another kind of direct-current motor that also slows under load.</div>
+  <div class="chq"><span class="chid">14·rail2.8.4</span><span class="tagq">edge</span>Say what the starting resistors would waste if the motors could be regrouped not once but many times, and what a supply with no resistance would mean for the choice between a third rail and an overhead wire.</div>
+  <div class="chq"><span class="chid">14·rail2.8.5</span><span class="tagq">open</span>A locomotive pulls best right at the edge of its grip, and the grip changes with weather and the state of the rail. Say how its controller could find that edge on the run without losing it, and what it would trade.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14aero3.html">← 14·aero3 · how does a glider stay up?</a><a href="r14rail3.html">14·rail3 · what holds a train back? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e8cdf4">The engine, generator and motors are a <b>diesel-electric transmission</b>; the generator is the <b>main generator</b>, or a <b>traction alternator</b> with a <b>rectifier</b>; the notches are <b>throttle notches</b> and the regulator the <b>load regulator</b> in the <b>governor</b>. The pull is <b>tractive effort</b> and its curve the <b>tractive effort curve</b>; the grip is <b>adhesion</b> and its share the <b>coefficient of adhesion</b>; the lowest speed for long running is the <b>minimum continuous speed</b>, and one driver working several engines is <b>multiple-unit</b> control. The oil transmission is a <b>diesel-hydraulic</b> or <b>hydrodynamic transmission</b>, best known as the <b>Voith turbo transmission</b>, and its braking a <b>hydrodynamic brake</b>. The wires are the <b>overhead line</b> or <b>overhead catenary</b>: <b>contact wire</b>, <b>messenger wire</b> or catenary wire, and <b>droppers</b>; the weights are <b>balance weights</b> giving <b>auto-tensioning</b>, the zigzag is <b>stagger</b>, the dead piece a <b>neutral section</b> or <b>phase break</b>, and the wave speed the <b>wave propagation speed</b>. The frame is a <b>pantograph</b> with a <b>carbon strip</b>. The trackside rail is the <b>third rail</b> or <b>conductor rail</b>, its shoes <b>contact shoes</b> or collector shoes, and the return rail a <b>fourth rail</b>. The motor is a <b>traction motor</b>; the series one a <b>series-wound DC motor</b>, hung by a <b>nose-suspended</b> or axle-hung mounting, with <b>unsprung mass</b>; the hollow shaft is a <b>quill drive</b>, and the newer motor a <b>three-phase induction motor</b> or asynchronous motor fed by an <b>inverter</b>. Footing 6 is <b>resistance control</b>, <b>series-parallel control</b>, <b>field weakening</b>, <b>chopper control</b>, <b>dynamic braking</b> or <b>rheostatic braking</b>, and <b>regenerative braking</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="9bc7f8">Werner von Siemens showed an electric railway at the Berlin trade fair of 1879. Frank Sprague electrified the street railway of Richmond, Virginia, in 1888, with nose-suspended motors, and brought out multiple-unit control in 1897. Hermann Lemp’s control for a generator driving motors from an engine was patented around 1914, and the first diesel-electric locomotives sold for regular work ran in New York and New Jersey yards from 1925. Hermann Föttinger patented the hydraulic coupling and converter from 1905, and Voith built locomotive transmissions on it from the 1930s. The French railways tried 25 000 V at the mains frequency on the line from Aix-les-Bains to Annecy from 1951, and it spread worldwide. Three-phase motors fed by inverters came to main-line locomotives with the German Class 120 of 1979.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

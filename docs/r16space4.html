@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·space4 · How Does a Station Shield Itself From Debris?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16space3.html">← 16·space3 how are station modules built and joined?</a><a href="r16rail2.html">next: 16·rail2 how does a rail carry a wheel? →</a></p>
+  <div class="tags"><span class="tag vcls">space station</span><span class="tag space">16·space4 · spacecraft</span></div>
+  <h1>How Does a Station Shield Itself From Debris?</h1>
+  <p data-pid="42b475">How does a station shield itself from debris? 16mech4 noted that a station’s walls are thicker to stop flying debris than to hold its air. Grains of rock from space and scraps of old hardware cross a station’s orbit at many kilometres a second, and at that speed a grain the size of a pea carries the energy of a small car on a road. No wall a station can lift stops the largest pieces, so a station answers each size in its own way. It shields against the smallest, mostly with a thin sheet set out ahead of its wall and layers in the gap, placed where the hits come from. It steps aside from the largest, which are tracked from the ground. And for the band between, it keeps its crew ready to close hatches and leave.</p>
+  <p class="gesture" data-pid="dce399">At orbital speeds the energy of motion per kilogram is several times what it takes to melt and boil metal, so a thin sheet turns a grain into a spreading cloud, and the wall behind takes the cloud spread over a wide spot. Layers of tough cloth in the gap break and slow the cloud further, and shields are thickest on the faces that meet the most grains. For tracked objects, the chance of a hit is roughly the station’s hard area over the area of the patch the object could be in; above a set threshold the station fires its thrusters a little, hours ahead.</p>
+</header>
+
+<section class="class step" data-step="16space41">
+  <h2 class="sthead"><span class="stno">16space41</span>What Flies Into a Station</h2>
+  <p data-pid="b844df">Two kinds of grain cross a station’s path. Grains of rock and ice shed by comets and asteroids come from every direction at about 20 km/s on average; scraps of old satellites and rocket stages, flakes of paint and droplets of coolant circle the Earth as the station does, and meet it at about 10 km/s on average, since their orbits cross its own at an angle (not yet revisited).</p>
+  <pre class="lines" data-k="ember" data-label="this page: an aluminium ball 1 cm across, 1.4 g">
+\tfrac12 \cdot 0.0014 \cdot 10\,000^2 \approx 70\,000 \text{ J} @@ 14phys5’s energy of motion
+\text{a } 1000 \text{ kg car at } 12 \text{ m/s: } 72\,000 \text{ J} @@ about the same
+\htmlClass{new}{\text{per kg: } 5 \times 10^{7} \text{ J}} @@ half of 10 000 squared
+  </pre>
+  <p data-pid="3f2fc2">Heating aluminium until it melts and then boils it away takes about 1.3 × 10⁷ J for each kilogram (not yet revisited). A grain arriving at 10 km/s carries several times that, so whatever it meets, it and the bit it hits do not stay solid.</p>
+  <p data-pid="a20fb0">The number of pieces rises steeply as their size falls. Pieces bigger than about 10 cm are few enough to be tracked from the ground by radar; pieces under about 1 cm are too many to track but small enough to shield against; between them lies a band that can be neither tracked well nor stopped (not yet revisited). Debris technique: <b>sort what may hit a station by size: shield against the many small grains, step aside from the large tracked pieces, and plan for the band between by readiness, since at orbital speeds even a small grain carries enough energy per kilogram to melt and boil what it hits.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space4.1.1</span><span class="ph understand">understand</span>Why does a station answer small, middle and large pieces of debris in three different ways?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space42">
+  <h2 class="sthead"><span class="stno">16space42</span>Where the Hits Come From</h2>
+  <p data-pid="843d72">Debris circles the Earth at about the station’s height and speed, so it meets the station mostly from the front and the sides, as rain meets a runner; very little comes from behind or from the Earth below. Grains from space come from everywhere but are fewer. Evita, planning the shields for a new module, splits its outside into faces.</p>
+  <p data-pid="48f011">Expected values add (5stat3), so the expected number of holes through one face is the count of grains each square metre meets each year that its shield cannot stop, times its area, times the years; the module’s total is the sum over its faces.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>face</th><th>area, m²</th><th>grains it cannot stop, per m² per year</th><th>expected holes in 10 years</th></tr>
+    <tr><th>front</th><td>20</td><td>0.0002</td><td>0.04</td></tr>
+    <tr><th>sides</th><td>60</td><td>0.00005</td><td>0.03</td></tr>
+    <tr><th>top</th><td>30</td><td>0.00001</td><td>0.003</td></tr>
+    <tr><th>back and Earth face</th><td>60</td><td>0.000002</td><td>0.0012</td></tr>
+  </table></div>
+  <p data-pid="5530db">Made-up figures, of the usual shape. The front, a small share of the area, carries most of the risk, so Evita thickens its shield first; the face toward the Earth can be left light. Each module gets a share of the station’s whole allowance of risk, and shields are thickened face by face where each kilogram removes most risk. How the expected count turns into a chance of no hole at all is 17·space’s.</p>
+  <p data-pid="b0338c">Facing technique: <b>split a module’s outside into faces, find each face’s expected holes as the count it meets beyond its shield’s reach times its area times the years, and spend shield mass first on the faces toward the direction of flight and the sides, where the debris comes from, until the total is within the module’s share of risk.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space4.2.1</span><span class="ph understand">understand</span>Why are a station’s shields thickest on its front and sides, and how is the expected number of holes added over its faces?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space43">
+  <h2 class="sthead"><span class="stno">16space43</span>A Thin Sheet Ahead of the Wall</h2>
+  <p data-pid="f91134">Evita’s module has its pressure wall, a few millimetres of aluminium, and in front of it, held out on short posts about 10 cm away, a thin aluminium sheet (not yet revisited). From here on, that sheet is the <i>bumper</i>. A grain striking it breaks up, with the bit of sheet it hits, into a cloud of molten droplets and vapour, which spreads in a cone as it crosses the gap.</p>
+  <pre class="lines" data-k="ember" data-label="any bumper set a gap S out from the wall">
+\text{spot width} \propto S @@ the cone keeps its angle
+\text{spot area} \propto S^2 @@ 
+\htmlClass{new}{\text{push per area} \propto \tfrac{1}{S^2}} @@ twice the gap, a quarter the push
+  </pre>
+  <p data-pid="8e7004">The bumper is matched to the grains it must stop: too thin and the grain passes it nearly whole; thicker than needed, and it only adds mass, since all it must do is break the grain up. A common rule makes it a tenth to a fifth of the width of the largest grain to be stopped (not yet revisited). There is a weak middle: a grain at 3 km/s carries only about 4.5 × 10⁶ J per kilogram, too little to melt it, so it breaks into solid chunks that pierce more easily than a cloud. Tested against speed, such a shield stops the largest grains at low and at high speeds and the smallest in between.</p>
+  <p data-pid="32f6fd">Bumper technique: <b>set a thin sheet out ahead of the wall, sized only to break the largest grain to be stopped; at orbital speeds the grain becomes a cloud of droplets and vapour that spreads across the gap, so the wall takes a push whose strength per area falls as one over the gap squared; check the middle speeds, where the grain breaks into solid chunks instead.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space4.3.1</span><span class="ph understand">understand</span>How does a thin sheet set out ahead of a wall protect it, and why is such a shield weakest at middle speeds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space44">
+  <h2 class="sthead"><span class="stno">16space44</span>Layers in the Gap</h2>
+  <p data-pid="378bbe">Where a thin sheet is not enough, the gap is filled. Between the bumper and the wall, the station’s busiest faces carry blankets of woven ceramic cloth, which breaks the cloud up further, and of tough plastic fibre, the kind woven into cut-proof gloves, which catches and slows what is left. The shiny heat blankets of 13mech24 lie in the gap too, and each of their layers helps a little.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one filled shield, outside in">
+\text{thin aluminium bumper} @@ breaks the grain
+\text{ceramic cloth} @@ breaks the cloud again
+\text{plastic fibre cloth} @@ catches the pieces
+\htmlClass{new}{\text{pressure wall}} @@ takes a weak, wide push
+  </pre>
+  <p data-pid="69d902">Several thin layers spaced apart, each breaking and spreading the cloud further, beat the same mass in one sheet, since each new gap spreads the push again by the square of its width. Every kind of shield is tested by throwing small aluminium balls at sample panels with a laboratory launcher at up to about 7 km/s, a speed at the low end of what is met in orbit (not yet revisited). From the results, each shield gets a curve: the largest ball it stops at each speed. Above the speeds a launcher can reach, the curve is carried on by computer models of the impact. The largest station carries over a hundred different shield designs, each fitted to the shape and risk of its place (not yet revisited).</p>
+  <p data-pid="6c1b53">Filled-gap technique: <b>where a single bumper is not enough, fill the gap with spaced layers, cloth that breaks the cloud and cloth that catches it, since each spaced layer spreads the push again; test each design against balls thrown at known speeds and carry its stopping curve past what tests can reach by models.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space4.4.1</span><span class="ph understand">understand</span>Why do spaced layers of cloth in the gap stop more than the same mass in one sheet, and how is a shield’s stopping curve found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space45">
+  <h2 class="sthead"><span class="stno">16space45</span>Stepping Aside From Tracked Objects</h2>
+  <p data-pid="52725e">Radar and telescopes on the ground track tens of thousands of large pieces (not yet revisited). Each day, a computer runs every tracked orbit forward several days and flags any that will pass close to the station. Each flagged pass comes with a patch in which the piece could be, wider the less well it is tracked. Spread the chance evenly over that patch, and the chance of a hit is the share of the patch the station would fill.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a station 0.01 km² edge-on, made-up patches">
+\text{patch } 100 \text{ km}^2:\ \tfrac{0.01}{100} = 10^{-4} @@ one in ten thousand
+\text{patch } 10 \text{ km}^2:\ 10^{-3} @@ better tracking, higher chance
+\htmlClass{new}{\text{patch } 1 \text{ km}^2, \text{ station outside it: near } 0} @@ better still: clear
+  </pre>
+  <p data-pid="1667ef">So better tracking can first raise the chance, then drop it to nothing once the patch shrinks off the station. Above a threshold of about one in ten thousand, the station steps aside: hours ahead, the thrusters of the station or of a docked craft give it a push of a fraction of a metre a second (not yet revisited). Even a push of 0.5 m/s, given 1.5 hours ahead, moves the station at least 0.5 times 5400, about 2.7 km, by the meeting time, far more than the station’s size; the orbit’s own working moves it further, and rung 21 counts how much. Each step aside costs propellant and disturbs the work aboard, so the threshold is a trade.</p>
+  <p data-pid="335034">Stepping-aside technique: <b>run every tracked orbit forward, and for each close pass take the chance of a hit as the station’s area over the area of the patch the piece could be in; when it passes a set threshold, give the station a small push hours ahead, since even a fraction of a metre a second moves it kilometres by the meeting.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space4.5.1</span><span class="ph understand">understand</span>How is the chance of a tracked piece hitting a station estimated, and why can better tracking make that chance rise before it falls?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space46">
+  <h2 class="sthead"><span class="stno">16space46</span>When There Is No Time, and After a Hit</h2>
+  <p data-pid="2bcd30">Sometimes a piece is spotted too late to plan a push. Then the crew close the hatches between parts of the station and wait in the craft that brought them up, ready to undock and leave if the station loses its air. For pieces in the middle band, too small to track and too big to stop, this readiness is all there is.</p>
+  <p data-pid="4209ef">If a small hole does open, the pressure falls slowly enough to work: a hole of a few millimetres takes many hours or days to empty a large station (not yet revisited). The crew find the leaking part by halving. Close the hatch between two halves of the station and watch which half’s pressure falls; then halve that half.</p>
+  <pre class="lines" data-k="ember" data-label="this page: finding one leaking module of sixteen">
+16 \to 8 \to 4 \to 2 \to 1 @@ one hatch closing each
+\htmlClass{new}{2^4 = 16:\ \text{four closings}} @@ not sixteen
+  </pre>
+  <p data-pid="5365e7">Inside the leaking module, a listening tool that hears the hiss of the escaping air, beyond what ears catch, points to the hole, which is then sealed with a patch and a sealant from the station’s kit. Readiness technique: <b>for a piece found too late, close the hatches and wait in the return craft, ready to leave; after a hole, find the leaking part by closing hatches to halve the suspects, find the hole by its hiss, and seal it with a patch.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space4.6.1</span><span class="ph understand">understand</span>What does a station’s crew do when a piece is found too late to step aside, and how do they find a leak quickly after a hit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space47">
+  <h2 class="sthead"><span class="stno">16space47</span>Moves to Watch Out For</h2>
+  <p data-pid="c9e3c4">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a thicker bumper is always better}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it only needs to break the grain; extra thickness is mass with little gain (16space43)
+\text{shield every face alike}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; debris comes from the front and sides; spend mass there first (16space42)
+\text{a shield that stops a fast grain stops a slower one}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; at middle speeds the grain stays in solid chunks and pierces more easily (16space43)
+\text{lay the cloth against the wall}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; spaced layers spread the push again across each gap (16space44)
+\text{better tracking always lowers the chance}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a shrinking patch first raises the chance, then drops it off the station (16space45)
+\text{check every module for the leak in turn}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; close hatches to halve the suspects each time (16space46)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space4.7.1</span><span class="ph understand">understand</span>Which move above expects a shield that stops a fast grain to stop every slower one, and what happens to a grain at middle speeds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·space4.8.1</span><span class="tagq">do</span>Make up a module’s faces, their areas and the counts each meets beyond its shield, find the expected holes face by face, and say where you would add shield mass first.</div>
+  <div class="chq"><span class="chid">16·space4.8.2</span><span class="tagq">make</span>Make up a filled shield of your own, from bumper to wall, and say what job each layer does and in what order the cloud meets them.</div>
+  <div class="chq"><span class="chid">16·space4.8.3</span><span class="tagq">converse</span>A wider gap behind a bumper spreads the push further. Decide whether a shield with the wider gap must stop more, and name what else could decide it.</div>
+  <div class="chq"><span class="chid">16·space4.8.4</span><span class="tagq">edge</span>Say what the chance of a hit from a tracked piece becomes as its patch shrinks toward a point, once on the station and once beside it.</div>
+  <div class="chq"><span class="chid">16·space4.8.5</span><span class="tagq">open</span>Some designers propose removing large dead satellites from orbit to slow the growth of debris. Say what you would need to know to judge how many removals a year would keep the count of pieces from rising.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16space3.html">← 16·space3 · how are station modules built and joined?</a><a href="r16rail2.html">16·rail2 · how does a rail carry a wheel? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="7d26bd">The grains from space are <b>micrometeoroids</b>, the scraps <b>space debris</b> or <b>orbital debris</b>, and the whole field <b>micrometeoroid and orbital debris</b> (MMOD). The band too small to track and too big to stop is the <b>lethal non-trackable</b> population. The bumper is a <b>Whipple shield</b>; the filled kind a <b>stuffed Whipple shield</b>, its ceramic cloth <b>Nextel</b> and its plastic fibre <b>Kevlar</b>; several spaced layers a <b>multi-shock shield</b>. The curve of the largest ball stopped at each speed is a <b>ballistic limit curve</b>, and the chance of no hole the <b>probability of no penetration</b>. The tracking is done by the <b>Space Surveillance Network</b>; a flagged close pass is a <b>conjunction</b>, the patch an <b>uncertainty ellipse</b> from a <b>covariance</b>, the chance the <b>probability of collision</b>, and the push a <b>debris avoidance manoeuvre</b>. Waiting in the return craft is <b>shelter in place</b>, and the listening tool an <b>ultrasonic leak detector</b>. The fear that collisions breed more debris faster than it falls away is the <b>Kessler syndrome</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8d5787">Fred Whipple proposed the spaced bumper in 1947, before any satellite flew. Donald Kessler and Burton Cour-Palais warned in 1978 that debris could breed itself by collisions. Eric Christiansen and his colleagues at NASA developed the filled and multi-shock shields in the 1990s. The International Space Station made its first step aside from debris in 1999 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

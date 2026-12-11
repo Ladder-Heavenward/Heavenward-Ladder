@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·aero2 · How Does a Helicopter Steer Its Rotor?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21marine3.html">← 21·marine3 why does a ship roll, pitch and heave?</a><a href="r21rail2.html">next: 21·rail2 how does a train float on magnets? →</a></p>
+  <div class="tags"><span class="tag vcls">rotary wing</span><span class="tag aero">21·aero2 · aircraft</span></div>
+  <h1>How Does a Helicopter Steer Its Rotor?</h1>
+  <p data-pid="b6ed14">How does a helicopter steer its rotor? The pilot’s hands never touch the spinning blades, yet every blade must take more bite to climb and must change its bite through every turn to lean the rotor and fly forward. This page follows the controls up through the swashplate, writes each blade’s pitch as one sine wave a turn with 21d’s sum formulas, and shows with 21g’s slopes why a flapping blade answers a quarter turn late. It then finds why the advancing side of a rotor meets faster air than the retreating side, where the retreating blade runs out of lift, and how a tail rotor, a fan in the fin or air blown along the boom answers the turning effect that 12aero sized.</p>
+  <p class="gesture" data-pid="dd070e">Measure every blade by its place round the turn. A tilted plate gives each pitch link a height that is a cosine plus a sine of that place, which 21d folds into one wave with a peak and a place. Then add the forward speed to each part of the blade by 21b5’s sine, square it for the lift, and ask where it falls to nothing or the blade runs out of angle.</p>
+</header>
+
+<section class="class step" data-step="21aero21">
+  <h2 class="sthead"><span class="stno">21aero21</span>One Plate Turns, One Plate Stays</h2>
+  <p data-pid="9cbc8a">Jean flies a light helicopter with a three-blade rotor. Each blade’s root sits in a bearing that lets the blade twist about its own length. An arm, the pitch horn, sticks out from the root, and a pushrod, the pitch link, runs down from it toward the mast. Push the link up and the blade twists to a bigger angle against the air, more bite; pull it down and the bite falls.</p>
+  <p data-pid="0ebb68">The links spin with the rotor, and the pilot’s controls do not. So the link ends meet a pair of rings on one bearing round the mast, the swashplate. The lower ring is kept from turning by a hinged link to the body and is moved by three pushrods from the controls; in bigger helicopters each rod is driven by an oil-pressure ram. The upper ring is turned with the mast by a pair of scissor links and carries the pitch links. Both rings ride on a ball that slides up and down the mast, so they rise and tilt together.</p>
+  <p data-pid="71241d">The collective lever, at the pilot’s left hand, raises or lowers the whole swashplate. Every pitch link rises by the same amount, so every blade turns by the same angle. Jean raises the plate 10 mm, and her pitch horns are 0.1 m long.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s collective, horn 0.1 m">
+\sin \Delta\theta = 0.01 \div 0.1 = 0.1 @@ the link’s rise over the horn
+\Delta\theta \approx 0.1 @@ small arc: sin h is close to h (21f3)
+\htmlClass{new}{0.1 \times \tfrac{180}{\pi} \approx 5.7^\circ} @@ radians to degrees (21j2)
+  </pre>
+  <p data-pid="3b3b2d">Collective technique: <b>raising the whole swashplate raises every pitch link by the same amount and turns every blade by the same angle, close to the rise over the pitch horn’s length in radians; so the collective changes the rotor’s lift without tilting it.</b> More bite means more drag on the blades, so the same lever also opens the engine’s throttle through a linked cam, and a governor trims it, keeping the rotor turning at nearly one speed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·aero2.1.1</span><span class="ph understand">understand</span>Why does a swashplate need one ring that turns and one that does not, and what does raising the whole plate do to the blades?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21aero22">
+  <h2 class="sthead"><span class="stno">21aero22</span>Pitch That Swings Once a Turn</h2>
+  <p data-pid="7d9098">The cyclic stick, between Jean’s knees, tilts the lower ring, and the upper ring tilts with it. From here on, a blade’s <i>place in the turn</i>, ψ, is the angle it has turned through since pointing straight back over the tail, counted the way the rotor turns. Take x back along the tail and y out to the side where the blades move forward, and write the tilted ring as a flat surface whose height is p x + q y.</p>
+  <p data-pid="fbfd0f">A pitch link fixed to the upper ring at a distance a from the mast sits at (a cos ψ, a sin ψ), so its height is a(p cos ψ + q sin ψ). Over a short horn, the blade’s pitch changes by that height over the horn’s length (footing 1), so each blade’s pitch is the collective setting plus a cosine and a sine of its place. 21d’s difference formula folds them into one wave.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one blade’s pitch round the turn">
+\theta = \theta_0 + A \cos \psi + B \sin \psi @@ collective plus the tilt
+C\cos(\psi - \varphi) = C\cos\psi\cos\varphi + C\sin\psi\sin\varphi @@ 21d3
+C = \sqrt{A^2 + B^2},\ \cos\varphi = \tfrac{A}{C},\ \sin\varphi = \tfrac{B}{C} @@ turn and reach (21r1)
+\htmlClass{new}{\theta = \theta_0 + C\cos(\psi - \varphi)} @@ one wave, one peak
+  </pre>
+  <p data-pid="b81a51">Jean holds a tilt that gives θ₀ = 8°, A = 3° and B = 4°. Then C = 5° and tan φ = 4/3, so φ is about 53°. Each blade’s pitch swings from 3° to 13° and back once every turn, with its greatest bite 53° past the tail. The three blades ride the same wave, each a third of a turn behind the one before.</p>
+  <p data-pid="37ab5b">Cyclic technique: <b>tilting the swashplate makes every blade’s pitch the collective setting plus one wave a turn, θ₀ + C cos(ψ − φ); how far the plate tilts sets the size C, which way it tilts sets the place φ of greatest pitch, and the collective sets θ₀.</b> The wave repeats every whole turn (21i2), so the rotor, though always spinning, holds a steady pattern of bite in the body’s frame.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·aero2.2.1</span><span class="ph understand">understand</span>How does tilting a swashplate make each blade’s pitch swing once a turn, and what about the tilt sets the size and the place of the greatest pitch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21aero23">
+  <h2 class="sthead"><span class="stno">21aero23</span>The Blade Answers a Quarter Turn Late</h2>
+  <p data-pid="d71d33">Jean’s blades are hinged at the root so they can flap up and down. From here on, a blade’s <i>flap</i>, β, is the angle it stands above the level of the hub. The spin flings each blade outward, which pulls a raised blade back toward level; the air’s push on the blade lifts it, more with more bite.</p>
+  <p data-pid="148a38">Measured with the place ψ as the clock, a blade hinged at the mast obeys β″ + kβ′ + β = k times its swinging pitch, where k is a number near 1 that grows with the air’s push on the blade over its heaviness. With no air, k = 0 and 21g4’s swing technique says the blade, nudged, swings up and down exactly once a turn. The pitch wave drives it at exactly that rate. Try a sine.</p>
+  <pre class="lines" data-k="ember" data-label="this page: flap driven by C cos(ψ − φ)">
+\beta = C \sin(\psi - \varphi) @@ a guess
+\beta'' + \beta = 0 @@ slopes of sin and cos (21g1, 21g2)
+k\beta' = kC\cos(\psi - \varphi) @@ matches k times the pitch
+\htmlClass{new}{\beta = C\cos\big(\psi - \varphi - \tfrac{\pi}{2}\big)} @@ a quarter turn late (21e3)
+  </pre>
+  <p data-pid="bf3b09">Phase technique: <b>a blade hinged at the mast and driven by a pitch wave once a turn flaps by as much as its pitch swings, highest a quarter turn after its greatest pitch, whatever its heaviness and the air; so the whole disc swept by the blades tilts down a quarter turn after the place of least pitch, and the swashplate is rigged a quarter turn ahead of where the pilot wants the disc to lean.</b></p>
+  <p data-pid="0a42e2">To lean the disc forward, low over the nose at ψ = 180°, the least pitch must come at ψ = 90°, on the side where the blades move forward, and the greatest at 270°. When the hinges are set out from the mast, as most are, the blade swings a little faster than once a turn, and the lag is a little less than a quarter turn; the rigging allows for it.</p>
+  <p data-pid="0461e0">The lift stands square to the disc, so leaning the disc by an angle a leans the lift too. By 21b5’s next-and-facing technique, a lift T gives T cos a upward, to hold the weight, and T sin a along the lean, to pull the helicopter that way. That is how the cyclic flies it forward, back or sideways.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·aero2.3.1</span><span class="ph understand">understand</span>Why does a blade hinged at the mast flap a quarter turn after its greatest pitch, and how does that decide where the controls are rigged?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21aero24">
+  <h2 class="sthead"><span class="stno">21aero24</span>The Advancing Side Meets Faster Air</h2>
+  <p data-pid="97228b">Jean flies forward at 60 m/s. Her rotor is 5 m from mast to tip and turns at 40 radians each second, so by 21j3 a point r metres out moves at 40r m/s, and the tip at 200 m/s. The oncoming air adds to that. At place ψ the blade moves at right angles to its length, and the share of the forward speed along that motion is V sin ψ (21b5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s rotor, 40 rad/s, 60 m/s forward">
+u = \Omega r + V \sin \psi @@ air met by a part r out
+\text{tip at } \psi = 90^\circ:\ 200 + 60 = 260 \text{ m/s} @@ the advancing side
+\text{tip at } \psi = 270^\circ:\ 200 - 60 = 140 \text{ m/s} @@ the retreating side
+\htmlClass{new}{(260 \div 140)^2 \approx 3.45} @@ lift goes as the speed squared (14mech34)
+  </pre>
+  <p data-pid="ec3533">Dissymmetry technique: <b>in forward flight a part of the blade r out from the mast meets air at Ωr + V sin ψ, fastest on the advancing side and slowest on the retreating side; since lift grows as the square of that speed, a rotor with the same pitch all round would lift far more on the advancing side and roll the helicopter toward the retreating side.</b></p>
+  <p data-pid="e64410">Two things even it out. The hinged blades flap: the advancing blade rises, so the air comes at it a little from above and its angle to the air falls; the retreating blade sinks and its angle grows. By footing 3 that flapping, greatest lift at ψ = 90°, leans the disc back, so Jean holds the stick forward, which lowers the pitch on the advancing side and raises it on the retreating side.</p>
+  <p data-pid="d15d94">Below the stall the lift on a part of the blade goes as its speed squared times its angle to the air. Three quarters of the way out, at 3.75 m, the speeds are 150 + 60 = 210 and 150 − 60 = 90 m/s. For two such parts to lift alike, the retreating one needs (210/90)², about 5.4, times the angle of the advancing one. A real rotor balances its two sides as a whole, not part by part, so the true angles are milder; the retreating blade still works far harder.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·aero2.4.1</span><span class="ph understand">understand</span>Why does a rotor in forward flight meet faster air on one side than the other, and how do flapping and cyclic pitch even out the lift?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21aero25">
+  <h2 class="sthead"><span class="stno">21aero25</span>Where the Retreating Blade Runs Out</h2>
+  <p data-pid="502a73">Measured on blade sections, lift grows in proportion to the angle to the air only up to about 15°. Past that the air breaks away from the top surface and the lift falls: the section stalls. As Jean flies faster, the retreating blade’s angle climbs toward that limit, first on its outer part, where it carries most of the lift.</p>
+  <p data-pid="1d5588">Near the mast on the retreating side Ωr + V sin ψ is below 0: the air meets the blade from its back edge. That patch ends where r = −(V/Ω) sin ψ, a graph in turn and reach. By 21r2, multiply through by r and put x² + y² for r² and y for r sin ψ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the patch where the air comes from behind">
+r = -\tfrac{V}{\Omega}\sin\psi @@ its edge
+r^2 = -\tfrac{V}{\Omega}\, r\sin\psi @@ times r
+x^2 + y^2 + \tfrac{V}{\Omega}\, y = 0 @@ a circle through the mast
+\htmlClass{new}{\tfrac{V}{\Omega} = 60 \div 40 = 1.5 \text{ m across}} @@ on the retreating side
+  </pre>
+  <p data-pid="2e5402">From here on, a rotor’s <i>speed share</i> is the forward speed over the tip speed, V/(ΩR). It is also the width of the backward patch over the rotor’s radius. Jean’s is 60/200 = 0.3. Helicopters with one plain rotor reach a speed share of about 0.4 to 0.5 at most: the retreating side loses too much, and the advancing tip nears the speed of sound, about 340 m/s, so spinning faster cannot help.</p>
+  <p data-pid="cb2e5e">Retreating-stall technique: <b>the retreating blade’s angle rises with the speed share, so a helicopter’s top speed is set where the retreating blade reaches its stall angle, and it comes sooner when the helicopter is heavy, high, in a steep turn, in rough air or with the rotor turning slowly; the warning is a growing shake, then the nose pitching up and a roll toward the retreating side, and the cure is less collective and less speed.</b></p>
+  <p data-pid="0e8c4f">Why the nose rises: lift lost near ψ = 270° shows, by footing 3, as the lowest flap a quarter turn later, over the tail, which leans the disc back. So the stall the pilot feels points straight back to where it began.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·aero2.5.1</span><span class="ph understand">understand</span>What sets the top speed of a helicopter with one plain rotor, and why does its warning include the nose pitching up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21aero26">
+  <h2 class="sthead"><span class="stno">21aero26</span>A Tail Rotor’s Own Drive, and a Fan in the Fin</h2>
+  <p data-pid="9d25a1">12aero2 sized the tail rotor’s push. Here is how it is driven and steered. A long shaft runs back along the boom from the main gearbox, through a small gearbox where the boom bends up into the fin, to a tail gearbox that turns the drive through a right angle. Gears all the way, so the tail rotor always turns at a fixed multiple of the main rotor’s rate.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s tail rotor, 0.8 m from hub to tip">
+\Omega_{\text{tail}} = 200 \div 0.8 = 250 \text{ rad/s} @@ tips at the main tips’ 200 m/s
+\htmlClass{new}{250 \div 40 = 6.25} @@ the fixed ratio
+  </pre>
+  <p data-pid="0d8e20">With its speed fixed, the tail rotor’s push is changed only through its pitch. A rod from the pedals runs through the hollow tail rotor shaft to a slider that twists all the tail blades together: a collective with no cyclic. In forward flight the oncoming air sweeps across the tail rotor’s disc edgewise, so its blades too meet faster air on one side (footing 4). A two-blade tail rotor hangs on one see-saw hinge, set slanting across the blades so that a blade that rises also loses bite, which calms the flapping.</p>
+  <p data-pid="d46d18">Some helicopters put the tail rotor inside a round duct in the fin, with about ten short blades. The duct carries part of the push (14mech33) and keeps the blades away from people and the ground. A rotor with n blades at f turns each second sounds a tone of nf each second (21i2); spacing the blades unevenly round the hub spreads that sound over several nearby tones, so no one tone stands out.</p>
+  <p data-pid="bd5f31">Tail-drive technique: <b>a tail rotor is geared to the main rotor at a fixed ratio, chosen so its tips run near the main tips’ speed, and is steered only by changing the pitch of all its blades together; its own uneven air is met by a slanted see-saw hinge, or the rotor is ducted in the fin with many blades spaced unevenly.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·aero2.6.1</span><span class="ph understand">understand</span>Why is a tail rotor’s rate tied to the main rotor’s, and how is its push changed and its own uneven air met?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21aero27">
+  <h2 class="sthead"><span class="stno">21aero27</span>No Tail Rotor: Air Blown Along the Boom</h2>
+  <p data-pid="c4cd94">Sarah’s helicopter has a smooth round tailboom and no tail rotor. Inside the boom, just behind the main gearbox, a fan driven from that gearbox blows air into the hollow boom; the pedals set the bite of the fan’s blades, and so how much it blows.</p>
+  <p data-pid="d8b80c">In a hover the main rotor’s downwash pours down past the boom. Two long slots along one side of the boom blow thin sheets of air down its curved skin, and a jet along a curved wall follows the wall (4comp36). The sheets drag the downwash on that side round the boom, so the air leaves turned toward the other side. Like a wing in the downwash, the boom is pushed the opposite way.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the push on a blown boom">
+\text{sideways speed given} = w \sin \chi @@ air at w, turned through χ (21b5)
+\text{push} = \dot m\, w \sin\chi @@ air each second times speed given (12aero3)
+\htmlClass{new}{\text{push} \times \text{arm} = \text{rotor’s turning effect}} @@ the balance of 12aero2
+  </pre>
+  <p data-pid="ba4d54">At the end of the boom the rest of the fan’s air leaves through a jet thruster, a cone with a slotted sleeve that the pedals turn to open the jet to one side or the other; it adds to the push and gives the pilot fine control. In forward flight the downwash streams back behind the boom and its share fades, and fins on the tail, one of them moved by the pedals, take over with the jet.</p>
+  <p data-pid="59349c">Blown-boom technique: <b>a tailboom blown along one side by thin slots turns the rotor’s downwash sideways and is pushed the other way, carrying much of the turning effect in a hover; a steerable jet at its end adds the rest and gives control, and in forward flight fins and jet do the work.</b> There are no open blades on the tail to touch people or branches, and it is quieter, at the cost of a fan and ducting inside the boom.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·aero2.7.1</span><span class="ph understand">understand</span>How does air blown along one side of a tailboom answer the rotor’s turning effect, and what does the work in forward flight?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21aero28">
+  <h2 class="sthead"><span class="stno">21aero28</span>Moves to Watch Out For</h2>
+  <p data-pid="4532b0">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the collective tilts the disc}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it raises every pitch link alike, so it changes lift and not lean (21aero21)
+A\cos\psi + B\sin\psi \text{ peaks at } A + B\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the peak is the root of A squared plus B squared (21aero22)
+\text{disc lowest where pitch is least}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the flap answers a quarter turn later (21aero23)
+\text{retreating side meets } \Omega r - V \text{ all along}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it meets Ωr + V sin ψ, which is Ωr − V only at ψ = 270° (21aero24)
+\text{spin the rotor faster to fly faster} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it helps the retreating blade but brings the advancing tip near the speed of sound (21aero25)
+\text{pedals speed up the tail rotor}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its rate is geared to the main rotor; the pedals change its pitch (21aero26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·aero2.8.1</span><span class="ph understand">understand</span>Which move above looks for the lowest point of the rotor disc where the blade pitch is least, and where is that point really?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·aero2.9.1</span><span class="tagq">do</span>Choose a rotor’s radius, its turn rate and a forward speed, and find the air speed met by the tips on each side, the speed share, and the size and place of the patch where the air comes from behind.</div>
+  <div class="chq"><span class="chid">21·aero2.9.2</span><span class="tagq">make</span>Make a swashplate tilt that would lean a rotor disc toward one side, and say where in the turn the pitch must be greatest and least.</div>
+  <div class="chq"><span class="chid">21·aero2.9.3</span><span class="tagq">converse</span>A blade hinged at the mast flaps a quarter turn after its greatest pitch. Decide whether a blade whose flapping hinge is set out from the mast must also lag by exactly a quarter turn, and give a reason.</div>
+  <div class="chq"><span class="chid">21·aero2.9.4</span><span class="tagq">edge</span>Say what happens to the backward patch and to the retreating blade as the forward speed nears the tip speed, and what a rotor that slows its turning in fast flight would gain and lose.</div>
+  <div class="chq"><span class="chid">21·aero2.9.5</span><span class="tagq">open</span>Say how you would compare the power taken by a tail rotor, a ducted fan in the fin and a blown tailboom on the same helicopter, and what you would measure in a hover and in forward flight.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21marine3.html">← 21·marine3 · why does a ship roll, pitch and heave?</a><a href="r21rail2.html">21·rail2 · how does a train float on magnets? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="309ddc">The rings are the <b>swashplate</b>: the <b>stationary</b> or <b>non-rotating swashplate</b> and the <b>rotating swashplate</b>, on a <b>spherical bearing</b> or <b>uniball</b>, with <b>pitch links</b> to the <b>pitch horns</b>, <b>scissor links</b> (a <b>drive link</b> above and an <b>anti-rotation link</b> below), and <b>servo actuators</b>. The lever is the <b>collective pitch control</b>, its cam the <b>throttle correlator</b>, and the rotor’s turns are held by the <b>governor</b>. The stick is the <b>cyclic pitch control</b>, and changing a blade’s pitch as it turns is <b>feathering</b>. The place in the turn is the <b>azimuth angle</b>, and the wave θ₀ + θ₁c cos ψ + θ₁s sin ψ is <b>first-harmonic cyclic pitch</b>, with <b>lateral</b> and <b>longitudinal cyclic</b>. The root hinge is the <b>flapping hinge</b>; the flap equation’s k is the <b>Lock number</b> over 8, and its natural rate of one a turn is the <b>flap frequency</b>. The quarter-turn lag is the <b>phase lag</b>, often called <b>gyroscopic precession</b> by pilots, the rigging’s lead is the <b>phase angle</b> or <b>advance angle</b>, and a hinge set out from the mast has <b>hinge offset</b>. The disc is the <b>tip-path plane</b>. Uneven lift is <b>dissymmetry of lift</b>, between the <b>advancing</b> and <b>retreating blade</b>; the backward lean is <b>blowback</b> or <b>flapback</b>; the speed share is the <b>advance ratio</b> μ; the backward patch is the <b>reverse flow region</b>; the limit is <b>retreating blade stall</b>, and the speed limit <b>V<sub>NE</sub></b>, the never-exceed speed. The advancing tip’s trouble is <b>compressibility</b>. The tail drive has a <b>tail rotor driveshaft</b>, an <b>intermediate gearbox</b> and a <b>tail rotor gearbox</b>, a <b>pitch change slider</b>, and a <b>teetering</b> hub on a <b>delta-three hinge</b>. The fan in the fin is a <b>Fenestron</b> or <b>fantail</b>, and its tone is the <b>blade-passing frequency</b>. The blown boom is <b>NOTAR</b> (no tail rotor), its boom a <b>circulation control tailboom</b> using the <b>Coandă effect</b>, and its end a <b>direct jet thruster</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8f8cc2">Boris Yuriev described a swashplate for collective and cyclic pitch in 1911. Juan de la Cierva put flapping hinges on the blades of his autogiro after his first rotors rolled the craft over toward the retreating side, and his C.4 flew in 1923. C. N. H. Lock worked out the flapping of such rotors in the late 1920s. Igor Sikorsky’s VS-300 of 1939 flew with cyclic and collective control on one main rotor and a tail rotor. Sud Aviation first flew the Fenestron in 1968. Henri Coandă studied jets that follow curved walls in the 1930s, and Hughes Helicopters first flew the NOTAR tail in 1981; the MD 520N carried it into service in 1991.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

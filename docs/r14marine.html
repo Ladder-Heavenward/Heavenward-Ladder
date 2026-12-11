@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·marine · How Fast Can a Hull Go?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14auto6.html">← 14·auto6 how is a bicycle frame sized and built?</a><a href="r14marine2.html">next: 14·marine2 how does a propeller push water? →</a></p>
+  <div class="tags"><span class="tag vcls">large watercraft</span><span class="tag marine">14·marine · boats and ships</span></div>
+  <h1>How Fast Can a Hull Go?</h1>
+  <p data-pid="2d474c">How fast can a hull go? A ship floating on the surface makes waves as it moves, and the waves cost it power. A long ship can go faster than a short one before its waves get out of hand, and a ship’s designer tests a small model in a tank to learn what the full ship will need. This page finds the speed of a water wave from its length by 13phys21’s unit matching, sets the hull speed where the bow wave grows as long as the hull, packs speed and length into one number, splits a ship’s drag into the part that rubs and the part that makes waves, scales a model test up to the ship, and sizes a bulb under the bow to cancel part of the bow wave, using rung 14’s slopes to find the best size.</p>
+  <p class="gesture" data-pid="69cab4">Ask how long the waves are at the ship’s speed, and compare that length with the hull’s: their ratio, through a square root, is the one number that sets the wave pattern. Hulls of one shape at the same number make scaled copies of the same waves, so their wave drag scales as the cube of the size, while the rubbing drag must be worked out on its own.</p>
+</header>
+
+<section class="class step" data-step="14marine1">
+  <h2 class="sthead"><span class="stno">14marine1</span>Waves Set the Pace</h2>
+  <p data-pid="fabf49">Randy skippers a supply vessel 40 m long at the waterline. Push her harder and harder, and her speed climbs ever more slowly while the engines roar: she sits in a hollow between a big wave at her bow and another at her stern, and seems to be climbing her own bow wave.</p>
+  <p data-pid="0ba83c">A ship’s waves travel with it, so they move at the ship’s speed. In deep water a wave’s speed depends only on its length and on g, the pull of the earth. 13phys21’s unit matching then fixes it: the only speed made from a length in metres and g in metres per second squared is the square root of g times the length, times a pure number. Measured, and later found from the motion of water, that number is about 0.40.</p>
+  <pre class="lines" data-k="ember" data-label="this page: waves in deep water">
+c = 0.40\sqrt{g\,\lambda} @@ λ the wave’s length
+0.40 \times \sqrt{9.81 \times 100} \approx 12.5 \text{ m/s} @@ a 100 m wave
+\lambda = c^2 \div (0.40^2 \times g) @@ the same, run backwards
+  </pre>
+  <p data-pid="769646">So a faster ship makes longer waves. When the wave’s length reaches the hull’s, the crest at the bow and the next crest fall at bow and stern, with the hull sagging into the hollow between, trimmed up at the bow. From here on, the speed where that happens is the <i>hull speed</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s 40 m vessel">
+0.40 \times \sqrt{9.81 \times 40} \approx 7.9 \text{ m/s} @@ wave as long as the hull
+\htmlClass{new}{7.9 \div 0.514 \approx 15.4 \text{ knots}} @@ her hull speed
+  </pre>
+  <p data-pid="27d707">Hull-speed technique: <b>a ship’s waves move with it, and a deep-water wave moves at about 0.40 times the square root of g times its length; the hull speed is where that length equals the hull’s waterline length, so it grows as the square root of the length, and past it a hull that floats by displacing water needs power that rises very steeply.</b> Light, flat-bottomed boats get past it by rising onto the water and skimming, which needs other pages.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·marine.1.1</span><span class="ph understand">understand</span>Why does a hull’s length set the speed at which its own waves begin to hold it back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14marine2">
+  <h2 class="sthead"><span class="stno">14marine2</span>One Number for Speed and Length</h2>
+  <p data-pid="93a5ef">Claire’s cargo ship is 150 m at the waterline and cruises at 15 knots, 7.72 m/s. Is she near her hull speed? Compare her speed with the square root of g times her length. From here on, that ratio is her <i>wave-length number</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s ship and Randy’s vessel">
+\text{number} = v \div \sqrt{g\,L} @@ speed over root of g times length
+7.72 \div \sqrt{9.81 \times 150} \approx 0.20 @@ Claire at 15 knots
+7.9 \div \sqrt{9.81 \times 40} \approx 0.40 @@ Randy at hull speed
+  </pre>
+  <p data-pid="ffe7f9">Claire’s ship runs at half the wave-length number of hull speed, so her waves are only a quarter as long as her hull, since length goes as speed squared. Big cargo ships run between about 0.15 and 0.30; fast ferries run faster, with long thin hulls to keep their waves down.</p>
+  <p data-pid="03b7ad">The number does more than compare. Two hulls of one shape, one a scaled copy of the other, at the same wave-length number make waves that are scaled copies too: every wave length is in the same proportion to the hull, so the same pattern of crests sits along each.</p>
+  <p data-pid="7e8454">Wave-length-number technique: <b>a ship’s speed over the square root of g times its waterline length sets its wave pattern; hull speed is near 0.40, slow full ships run far below it, and hulls of one shape at the same number make scaled copies of the same waves.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·marine.2.1</span><span class="ph understand">understand</span>What does a ship’s speed over the square root of g times its length tell a designer, and why does it let two hulls of different sizes be compared?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14marine3">
+  <h2 class="sthead"><span class="stno">14marine3</span>Two Kinds of Drag</h2>
+  <p data-pid="a608aa">The water holds Claire’s ship back in two ways. Water clings to her plating and is dragged along in a thin layer, and shearing that layer takes force; from here on that is the <i>rubbing drag</i>. And she spends energy building the waves that spread out behind her; that is the <i>wave drag</i>. A third, smaller part from the water’s swirl behind the stern is counted with the wave drag here.</p>
+  <p data-pid="703052">The rubbing drag grows with the wetted area and roughly as the speed squared, whatever the wave-length number. The wave drag is small at low numbers and climbs far faster as the number heads toward hull speed. Her designer’s figures show the split.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>knots</th><th>number</th><th>rubbing, kN</th><th>waves, kN</th><th>waves’ share</th></tr>
+    <tr><th>10</th><td>0.13</td><td>187</td><td>30</td><td>14%</td></tr>
+    <tr><th>12</th><td>0.16</td><td>269</td><td>70</td><td>21%</td></tr>
+    <tr><th>15</th><td>0.20</td><td>420</td><td>192</td><td>31%</td></tr>
+    <tr><th>18</th><td>0.24</td><td>605</td><td>520</td><td>46%</td></tr>
+    <tr><th>20</th><td>0.27</td><td>747</td><td>950</td><td>56%</td></tr>
+  </table></div>
+  <p data-pid="7a9a95">Power is drag times speed, 13mech2. At low speeds, where rubbing rules, the power goes nearly as the speed cubed, 14logi36’s law. As waves take over, the power climbs faster than the cube, which is why a full ship is given a modest service speed.</p>
+  <p data-pid="6e835b">Two-drags technique: <b>a ship’s drag is a rubbing part, set by its wetted area and roughly the speed squared, and a wave part, small at low wave-length numbers and climbing ever more steeply toward hull speed; slow full ships lose most to rubbing, and fast ones to waves.</b> Smooth, clean plating cuts the rubbing part, and paint that keeps growth off the hull is chosen for it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·marine.3.1</span><span class="ph understand">understand</span>What are the two ways water holds a ship back, and how does the share between them change with speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14marine4">
+  <h2 class="sthead"><span class="stno">14marine4</span>Scaling a Model Test up to the Ship</h2>
+  <p data-pid="c1a082">Before Claire’s ship was built, Sarah’s test tank towed a 6 m wooden copy, a twenty-fifth of the size. To make the same waves, the model must run at the same wave-length number, so at the ship’s speed over the square root of 25.</p>
+  <p data-pid="d575d1">The wave drag then scales simply. The waves are a copy 25 times smaller; pushes go as depth, 9nav57, so 25 times smaller; areas 625 times smaller; so forces 25 cubed times smaller. The rubbing drag does not obey this rule, because the clinging layer does not scale with the hull. So the tank measures the model’s whole drag, takes off its rubbing drag found from towing flat planks of the same wetted area at the same speed, and scales only the rest. The ship’s rubbing drag is found from planks again, at full size and speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: model 1 to 25, tank of fresh water">
+7.72 \div \sqrt{25} \approx 1.54 \text{ m/s} @@ model speed
+40.0 - 28.0 = 12.0 \text{ N} @@ model drag less its rubbing
+12.0 \times 25^3 \times 1.025 \approx 192 \text{ kN} @@ ship’s wave drag, in sea water
+192 + 420 = 612 \text{ kN} @@ plus the ship’s rubbing drag
+\htmlClass{new}{612 \times 7.72 \approx 4720 \text{ kW}} @@ power to tow the hull
+  </pre>
+  <p data-pid="60423f">Model-test technique: <b>run the model at the ship’s wave-length number, so at the ship’s speed over the square root of the scale; take the rubbing drag of flat planks off its measured drag, scale the rest by the cube of the scale and the ratio of the waters’ densities, and add the ship’s own rubbing drag.</b> The power to tow the bare hull is less than the engine’s: the propeller and the shafts take their shares, as 13mech9 passed power down a chain.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·marine.4.1</span><span class="ph understand">understand</span>Why is a model hull towed at the speed it is, and why are its two kinds of drag scaled up in different ways?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14marine5">
+  <h2 class="sthead"><span class="stno">14marine5</span>A Bulb That Cancels the Bow Wave</h2>
+  <p data-pid="d52f89">Claire’s ship has a rounded bulb sticking forward under the water at her bow. The bulb pushes water up and over itself, making a wave of its own. Placed right, the bulb’s hollow falls where the bow’s crest would be, and the two partly cancel.</p>
+  <p data-pid="641b30">The energy a wave carries goes as its height squared. Say the bow wave alone costs 100 kN, and the bulb cancels a share s of its height: the wave drag left is 100 times one less s, squared. But a bigger bulb, needed to cancel more, adds rubbing and swirl of its own, say 60 kN times s. Choose s by rung 14: the best size is where the total’s slope is zero (14a2), and the second slope says whether it is a bottom (14f2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s bulb, design speed 15 knots">
+T(s) = 100(1 - s)^2 + 60\,s @@ total drag, kN
+T'(s) = -200(1 - s) + 60 = 0 @@ flat at the best size
+s = 0.7, \quad T'' = 200 > 0 @@ a bottom
+\htmlClass{new}{T(0.7) = 9 + 42 = 51 \text{ kN}} @@ against 100 kN with no bulb
+  </pre>
+  <p data-pid="1764ae">The saving is about 8% of the ship’s 612 kN. But it holds only at the design speed. Wave length goes as speed squared, so at 10 knots the waves are less than half as long, the bulb’s hollow no longer lies under the bow’s crest, and the bulb may add more drag than it saves. Owners who slowed their ships down have had their bulbs reshaped for the new speed.</p>
+  <p data-pid="cc7a23">Bulb technique: <b>a bulb at the bow makes its own wave, placed so its hollow cancels part of the bow’s crest; the wave drag falls as the square of the height left, while the bulb adds drag of its own, so the best bulb is where the total’s slope is zero, and it is best only near the speed it was shaped for.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·marine.5.1</span><span class="ph understand">understand</span>How does a bulb under the bow reduce a ship’s drag, how is its best size chosen, and why does it help only near one speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14marine6">
+  <h2 class="sthead"><span class="stno">14marine6</span>Moves to Watch Out For</h2>
+  <p data-pid="8b0d8b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{hull speed grows as the length}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it grows as the square root of the length (14marine1)
+\text{model speed} = \text{ship speed} \div 25\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; divide by the square root of the scale, to keep the wave-length number (14marine4)
+\text{scale the model’s whole drag by } 25^3\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only the wave part scales by the cube; the rubbing part is found from planks (14marine4)
+\text{slow ships lose most to waves}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; at low wave-length numbers the rubbing drag is the larger part (14marine3)
+\text{the biggest bulb saves the most}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its own drag grows; the best size is where the total’s slope is zero (14marine5)
+\text{keep the bulb after slowing the ship down} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it was shaped for one speed and may now add drag (14marine5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·marine.6.1</span><span class="ph understand">understand</span>Which move above keeps the speed in the same ratio as the size, and how should a model’s speed be chosen instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·marine.7.1</span><span class="tagq">do</span>Choose a hull length and a speed, find the wave-length number and the hull speed, and say whether rubbing or waves is likely to be the larger drag.</div>
+  <div class="chq"><span class="chid">14·marine.7.2</span><span class="tagq">make</span>Make a plan for a tank test of a ship of your own: the model’s size, its towing speeds, and the steps from its measured drag to the ship’s power.</div>
+  <div class="chq"><span class="chid">14·marine.7.3</span><span class="tagq">converse</span>Hulls of one shape at the same wave-length number make scaled copies of the same waves. Decide whether two hulls that make copies of the same waves must be of one shape, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">14·marine.7.4</span><span class="tagq">edge</span>Say what happens to the best bulb size as the bulb’s own drag for each share of cancelling grows toward the bow wave’s whole cost, and what that means for whether a bulb is worth fitting.</div>
+  <div class="chq"><span class="chid">14·marine.7.5</span><span class="tagq">open</span>A model cannot match both the wave-length number and the clinging layer of the full ship at once. Say what you would compare to judge how far a model test can be trusted for a new kind of hull, and what you could not settle without the ship’s own trials.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14auto6.html">← 14·auto6 · how is a bicycle frame sized and built?</a><a href="r14marine2.html">14·marine2 · how does a propeller push water? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="aa08da">The wave’s speed from its length is the <b>dispersion relation</b> of <b>deep-water waves</b>, c equal to the square root of g λ over 2π, so the pure number is one over the square root of 2π. The ship’s waves are its <b>Kelvin wake</b>. The hull speed is <b>hull speed</b>, often written as 1.34 times the square root of the waterline length in feet, in knots; a hull that floats by displacing water is a <b>displacement hull</b>, and one that rises and skims is <b>planing</b>. The wave-length number is the <b>Froude number</b>, Fr. The rubbing drag is <b>frictional resistance</b> or <b>skin friction</b>, set with the <b>Reynolds number</b>; the wave drag is <b>wave-making resistance</b>, and with the swirl it makes up the <b>residuary resistance</b>. Model testing is done in a <b>towing tank</b> by <b>Froude’s method</b>, today with the <b>ITTC 1957 model-ship correlation line</b> in place of planks; the power to tow the bare hull is the <b>effective power</b>. The bulb is a <b>bulbous bow</b>; growth on the hull is <b>fouling</b>, kept off by <b>anti-fouling paint</b>; running a ship slowly to save fuel is <b>slow steaming</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="21b6b6">William Froude towed planks and models at Torquay in the 1860s and 1870s, set out the law that models at the same speed-to-root-length ratio make like waves, and split drag into friction and the rest; the number is named for him. Lord Kelvin worked out the shape of a moving ship’s wave pattern in 1887. The naval architect David W. Taylor tried a bulb at the bow in the early twentieth century, and bulbs spread to cargo ships from the 1950s and 1960s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

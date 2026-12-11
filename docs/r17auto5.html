@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·auto5 · How Do ABS and Stability Control Catch a Skid?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17auto4.html">← 17·auto4 what does a catalytic converter do to the exhaust?</a><a href="r17marine.html">next: 17·marine how does a model in a tank predict a ship? →</a></p>
+  <div class="tags"><span class="tag vcls">car</span><span class="tag auto">17·auto5 · road vehicles</span></div>
+  <h1>How Do ABS and Stability Control Catch a Skid?</h1>
+  <p data-pid="1616af">How do ABS and stability control catch a skid? 13mech42 showed that a tyre grips best at a little slip and that a loop which lets a wheel’s brake off as it starts to lock stops shorter and keeps the steering. This page builds that loop as a car carries it: toothed rings and sensors that read every wheel, a guess at the car’s own speed, a block of valves and a pump that hold, lower and raise each brake, and the rules for the back wheels and for roads that grip differently on each side. Then the same parts stop a driven wheel spinning, and, with sensors for steering and turning, brake single wheels to turn a skidding car back onto the line its driver asked for.</p>
+  <p class="gesture" data-pid="4e0508">Read each wheel’s speed from a toothed ring, guess the car’s speed from the wheels, and work out each wheel’s slip; hold, lower or raise each brake to keep its slip near the peak. For a spinning driven wheel, brake it and cut the engine; for a car turning more or less than its steering asks, brake the one wheel whose turning effect pushes it back.</p>
+</header>
+
+<section class="class step" data-step="17auto51">
+  <h2 class="sthead"><span class="stno">17auto51</span>Reading Every Wheel’s Speed</h2>
+  <p data-pid="c6c55c">Sarah’s car has a ring of 48 teeth on each wheel’s hub, and beside each ring a small sensor that gives a pulse each time a tooth passes. The computer counts the pulses: so many a second, over the teeth in one turn, gives turns a second, and times the distance the tyre rolls in one turn, the speed of the tyre’s rim over the road.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one wheel while braking">
+400 \div 48 \approx 8.33 \text{ turns a second} @@ 400 pulses a second
+8.33 \times 1.9 \approx 15.8 \text{ m/s} @@ rim speed, 1.9 m a turn
+\htmlClass{new}{\tfrac{20 - 15.8}{20} \approx 0.21} @@ slip, with the car at 20 m/s
+  </pre>
+  <p data-pid="b00df5">No sensor reads the car’s own speed over the road. So the computer makes a guess, from here on the <i>car-speed guess</i>: it follows the fastest wheel, but never lets the guess fall faster than the best grip could slow the car. A wheel well below the guess is slipping, by 13mech42’s slip, the shortfall over the car’s speed.</p>
+  <p data-pid="9c9bb9">The computer also watches how fast each wheel is slowing. A wheel that slows faster than the car could, with no grip to spare, has passed the peak of the grip curve and is running away to lock (13mech42). That warning comes before the slip itself grows large.</p>
+  <p data-pid="7cf614">Wheel-reading technique: <b>each wheel’s speed is its pulse rate over the teeth in its ring, times the distance it rolls in a turn; the car’s speed is guessed from the fastest wheel, never falling faster than grip allows; and a wheel is past its peak when its slip against that guess, or its slowing, passes a set limit.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·auto5.1.1</span><span class="ph understand">understand</span>How does a car with no sensor for its own speed over the road tell that a braked wheel is about to lock?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17auto52">
+  <h2 class="sthead"><span class="stno">17auto52</span>Hold, Lower and Raise: the Valve Block</h2>
+  <p data-pid="3e1d16">Between the master cylinder that Sarah’s pedal pushes and each wheel’s brake sits a block of valves. Each wheel’s line has an inlet valve, open when no current flows, and an outlet valve, shut when no current flows. The outlet leads to a small store and a pump that returns the fluid to the master cylinder.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>stage</th><th>inlet valve</th><th>outlet valve</th><th>brake pressure</th></tr>
+    <tr><th>raise</th><td>open</td><td>shut</td><td>follows the pedal</td></tr>
+    <tr><th>hold</th><td>shut</td><td>shut</td><td>kept as it is</td></tr>
+    <tr><th>lower</th><td>shut</td><td>open</td><td>falls, fluid to the store</td></tr>
+  </table></div>
+  <p data-pid="e1fbd8">When a wheel passes its limit, the computer first holds its pressure; if it still slows, it lowers the pressure until the wheel speeds up again; then it raises the pressure in small steps until the wheel nears its limit once more. From here on, one hold, lower and raise is a <i>round</i>. A round takes a fraction of a second, so the pressure works near the peak of grip, and the pump’s returning fluid makes the pedal pulse under Sarah’s foot.</p>
+  <p data-pid="fdfac4">With no current, the inlets are open and the outlets shut: the brakes work as plain brakes. So if the computer finds a fault it switches the valves off and lights a lamp, and Sarah still has her ordinary brakes.</p>
+  <p data-pid="e70027">Valve-block technique: <b>each wheel’s brake is fed through an inlet valve open at rest and drained through an outlet valve shut at rest, so the computer can raise, hold or lower each brake on its own; a pump returns the drained fluid, the rounds repeat many times a second, and with the power off the brakes work as ordinary brakes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·auto5.2.1</span><span class="ph understand">understand</span>Why are a wheel’s inlet valve open and its outlet valve shut when no current flows, and what do the three stages let the computer do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17auto53">
+  <h2 class="sthead"><span class="stno">17auto53</span>One Road, Two Grips</h2>
+  <p data-pid="29039a">Early systems worked the two back brakes as one. Mike’s car has a line and a valve pair for every wheel, but at the back it still sets both brakes by the wheel with less grip. From here on, that is the <i>weaker-wheel rule</i>. The back wheels then never lock first, and a car whose back wheels grip has its balance point ahead of the gripping wheels and stays straight (12mech38, 12auto2).</p>
+  <p data-pid="cb64d1">Now Mike brakes hard with his left wheels on ice and his right on dry road. Each front wheel gets the most it can grip, so the right front brakes far harder than the left, and by 12mech37 that difference turns the car toward the right. So the computer lets the difference in pressure build up slowly over the first second, giving Mike time to steer against it, and then lets each front wheel have its own.</p>
+  <p data-pid="17ac23">On loose snow or gravel a locked wheel pushes up a wedge in front of it, and can stop a little shorter than an anti-lock wheel. The anti-lock wheel still lets the car steer, which by 12mech34 a locked one cannot. Systems for such roads allow more slip, and some off-road cars let the driver choose.</p>
+  <p data-pid="a3121e">Split-road technique: <b>the back brakes are set by the back wheel with less grip so the back never locks first; each front brake gets its own, but on a road that grips differently each side the difference is let build slowly so the driver can steer against the turn it makes; on loose ground a locked wheel may stop shorter, and anti-lock keeps the steering in exchange.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·auto5.3.1</span><span class="ph understand">understand</span>Why are both back brakes set by the back wheel with less grip, and why is the difference between the front brakes let build slowly on a road that grips differently on each side?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17auto54">
+  <h2 class="sthead"><span class="stno">17auto54</span>Stopping a Driven Wheel From Spinning</h2>
+  <p data-pid="80cb39">Joy pulls away from a junction with her left driven wheel on ice. A driven wheel that spins also slips, the other way: its rim runs faster than the road. Her open differential gives both driven wheels the same turning effect (12auto4), so the dry wheel gets only what the icy one can grip.</p>
+  <p data-pid="b8c1d2">Her car uses the same sensors and valve block, with valves that let the pump push fluid into a brake without the pedal. The computer brakes the spinning wheel. The differential still gives both wheels the same turning effect, but now the icy wheel’s share is its grip plus the brake, and the dry wheel receives the same.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the icy wheel grips 100, the dry 600 (N m)">
+100 + 100 = 200 @@ no help: the icy wheel sets both
+100 + 300 = 400 \text{ to each} @@ brake the icy wheel with 300
+\htmlClass{new}{100 + 400 = 500 \text{ to the road}} @@ the brake’s 300 becomes heat
+  </pre>
+  <p data-pid="72a672">If both wheels spin, braking only wastes work. Then the computer cuts the engine’s turning effect instead: it closes the electrically worked throttle, fires the sparks later (7auto24), or skips fuel to some cylinders. An electric car simply asks its motor for less, within a few thousandths of a second.</p>
+  <p data-pid="327bb5">Spin-catching technique: <b>a driven wheel spinning faster than the car-speed guess is caught by braking it, which through an open differential passes the same turning effect to the other wheel, and by cutting the engine’s turning effect when both spin; the brake turns part of the engine’s work into heat, so it is used briefly, at low speed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·auto5.4.1</span><span class="ph understand">understand</span>How does braking a spinning driven wheel help the other driven wheel push the car, and when must the engine be cut instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17auto55">
+  <h2 class="sthead"><span class="stno">17auto55</span>The Turn Asked For and the Turn Made</h2>
+  <p data-pid="3f5b38">Stability control adds three sensors to the anti-lock parts: one on the steering column reading how far the wheel is turned, a small sensor at the car’s middle reading how fast the car turns about its upright, and one reading its sideways acceleration. From here on, the <i>turning rate</i> is how many degrees the car’s heading turns in a second.</p>
+  <p data-pid="48a694">A car going steadily round a circle turns its heading through one whole turn each lap. Terry drives at 20 m/s round a bend of 80 m radius.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s bend">
+2\pi \times 80 \approx 503 \text{ m a lap} @@ 
+20 \div 503 \approx 0.040 \text{ laps a second} @@ 
+\htmlClass{new}{0.040 \times 360 \approx 14 \text{ degrees a second}} @@ the turning rate
+  </pre>
+  <p data-pid="7d19da">The computer holds a table, filled on the test track, of the turning rate a well-gripping car makes for each steering position and speed: the rate asked for. It caps it at what the road’s grip allows at that speed, which the sideways reading tells it. If the sensor reads well above the rate asked for, the back has let go and the car is swinging round; well below, the front has let go and the car is running wide (12mech35).</p>
+  <p data-pid="a0604a">Asked-and-made technique: <b>stability control compares the turning rate the steering and speed ask for, from a table of a well-gripping car and capped by the grip the sideways reading shows, with the turning rate its sensor measures; too much turn means the back has let go, too little means the front has.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·auto5.5.1</span><span class="ph understand">understand</span>How does stability control tell whether the back or the front of a car has let go in a bend?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17auto56">
+  <h2 class="sthead"><span class="stno">17auto56</span>Braking One Wheel to Turn the Car Back</h2>
+  <p data-pid="fe0d45">Terry’s car swings round too far, its back sliding out. The computer brakes the outer front wheel alone. A braking force on one side of the car turns it about its balance point by that force times half the track (12mech37), and on the outer side it turns the car outward, against the swing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one front wheel braked">
+3000 \text{ N} \times 0.8 \text{ m} @@ half of a 1.6 m track
+\htmlClass{new}{= 2400 \text{ N m against the swing}} @@ 
+  </pre>
+  <p data-pid="d47788">When the front runs wide instead, the computer brakes the inner back wheel, which turns the car inward, and cuts the engine to slow it, since a slower car needs less grip for the same bend. The braking lasts only as long as the two turning rates disagree, a fraction of a second at a time, while Terry keeps steering where he wants to go.</p>
+  <p data-pid="f90dd9">Stability control cannot add grip: a car taken into a bend far too fast still leaves the road, more slowly. It is required on new cars in many countries, because it catches most slides before the driver could.</p>
+  <p data-pid="85d9ee">One-wheel technique: <b>to stop a car swinging round, brake the outer front wheel, whose force times half the track turns it outward; to stop it running wide, brake the inner back wheel and cut the engine; brake only while the measured turning rate and the rate asked for disagree, and remember that no braking adds grip.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·auto5.6.1</span><span class="ph understand">understand</span>Which wheel does stability control brake when the back slides out, which when the front runs wide, and why those?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17auto57">
+  <h2 class="sthead"><span class="stno">17auto57</span>Moves to Watch Out For</h2>
+  <p data-pid="dc30c5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{read the car’s speed from a sensor}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; no sensor reads it; the computer guesses it from the fastest wheel (17auto51)
+\text{lower the pressure at once}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; hold first, lower only if the wheel still slows, then raise in steps (17auto52)
+\text{anti-lock always stops shorter}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; on loose snow or gravel a locked wheel may stop shorter; anti-lock keeps the steering (17auto53)
+\text{only cut the engine}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with one wheel spinning, braking it passes turning effect to the other (17auto54)
+\text{brake both front wheels}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; equal forces on both sides turn nothing; brake the one outer wheel (17auto56)
+\text{stability control adds grip}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it only shares the grip there is; braking slows the car as it turns it (17auto56)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·auto5.7.1</span><span class="ph understand">understand</span>Which move above expects braking both wheels of one axle to turn a sliding car back, and what does the turning effect of the forces say instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·auto5.8.1</span><span class="tagq">do</span>Choose a toothed ring, a tyre and a car speed, and work out the pulse rate at which a braked wheel’s slip reaches a chosen limit.</div>
+  <div class="chq"><span class="chid">17·auto5.8.2</span><span class="tagq">make</span>Make a table of the valve settings and pressure changes through one round of hold, lower and raise, and say what the wheel’s speed does in each stage.</div>
+  <div class="chq"><span class="chid">17·auto5.8.3</span><span class="tagq">converse</span>A car swinging round turns faster than its steering asks. Decide whether a car that turns faster than its steering asks must have its back sliding out, and give a reason.</div>
+  <div class="chq"><span class="chid">17·auto5.8.4</span><span class="tagq">edge</span>Say what happens to the car-speed guess when all four wheels slip at once, and how a car might still tell its own speed then.</div>
+  <div class="chq"><span class="chid">17·auto5.8.5</span><span class="tagq">open</span>Say how you would decide how much slip a stability system should allow on a road whose grip it does not know, and what you would measure on a test track to settle it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17auto4.html">← 17·auto4 · what does a catalytic converter do to the exhaust?</a><a href="r17marine.html">17·marine · how does a model in a tank predict a ship? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="5e3377">The toothed ring is a <b>tone ring</b> or reluctor ring, the sensor a <b>wheel speed sensor</b>, and the car-speed guess the <b>reference speed</b>. The whole is an <b>anti-lock braking system</b> (ABS), its valve block the <b>hydraulic modulator</b> or hydraulic control unit, its three stages <b>pressure build-up</b>, <b>pressure hold</b> and <b>pressure release</b>, and its rounds <b>control cycles</b>. The weaker-wheel rule is <b>select-low</b> control, a line and valve pair per wheel is a <b>four-channel</b> system, a road that grips differently each side is a <b>split-mu</b> surface, and letting the difference build slowly is <b>yaw moment build-up delay</b>. Stopping a spinning wheel is a <b>traction control system</b> (TCS), its brake on the spinning wheel a <b>brake-based limited slip</b>. Stability control is <b>electronic stability control</b> (ESC, also ESP or VSC); its sensors are the <b>steering angle sensor</b>, the <b>yaw rate sensor</b>, a gyroscope, and the <b>lateral accelerometer</b>. The turning rate is the <b>yaw rate</b>, swinging round is <b>oversteer</b> and running wide is <b>understeer</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c75555">Anti-lock brakes were used on aircraft from the 1950s. Bosch and Mercedes-Benz brought an electronic four-wheel anti-lock system to a series production car in 1978. Electronic traction control followed in the later 1980s. Bosch and Mercedes-Benz introduced electronic stability control on a production car in 1995, and it became required on new cars in the United States from 2012 and in the European Union from 2014.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

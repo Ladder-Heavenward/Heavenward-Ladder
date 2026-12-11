@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·space2 · How Much Fuel Does a Rocket Need?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17rail.html">← 17·rail how do computers keep trains apart?</a><a href="r17space3.html">next: 17·space3 how does a nozzle make thrust? →</a></p>
+  <div class="tags"><span class="tag vcls">launch vehicle</span><span class="tag space">17·space2 · spacecraft</span></div>
+  <h1>How Much Fuel Does a Rocket Need?</h1>
+  <p data-pid="687a71">How much fuel does a rocket need? 17phys2 found the bare answer: the speed a burn adds is the working speed of the exhaust times the log of the mass ratio, and dropping empty tanks multiplies modest ratios into a large one. A real launcher asks more. Its empty stages are tanks, engines, pipes, bottles and the propellant that cannot be drawn out, and that empty share caps what each stage can do. Its engines are measured on a test stand, at sea level and in vacuum, and the two measures differ. Gravity takes speed the whole time the engines burn. This page sizes a two-stage kerosene launcher from the top down, finds the split of speed that makes it lightest, and shows when boosters strapped beside the core pay.</p>
+  <p class="gesture" data-pid="92a61f">Every stage carries its own dry share, and its payload share is what the mass ratio leaves after that. Work from the payload down, one stage at a time: each loaded stage is the mass above it over its payload share. Then take off gravity’s toll, the burn time times g, and use the working speed the engine really gives where it burns.</p>
+</header>
+
+<section class="class step" data-step="17space21">
+  <h2 class="sthead"><span class="stno">17space21</span>What an Empty Stage Weighs</h2>
+  <p data-pid="9a37a8">Terry builds the upper stage of a two-stage launcher that burns kerosene and liquid oxygen. Empty, it is far more than two tanks. There are the tanks themselves, often sharing one dome between them; the engine and the frame that carries its push into the tanks; pipes and valves; bottles of helium that keep the tanks pressed as they drain; batteries and the flight computer; the adapter that holds the payload; and the propellant left in the lines and sumps that the pumps cannot draw out. All of that rides to the end of the burn.</p>
+  <p data-pid="5c6d10">From here on, the <i>dry share</i> ε of a stage is its empty mass over its empty mass plus the propellant it burns, and its <i>payload share</i> π is the mass it carries over its loaded mass. 17nav6 met the dry share for a stage that flies alone; here it sizes each stage of a launcher.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the empty mass, in shares">
+m_0 = P + S + B,\ \ m_1 = P + S @@ payload, structure, burned
+\varepsilon = \tfrac{S}{S + B},\ \ \pi = \tfrac{P}{m_0} @@ 
+\tfrac{m_1}{m_0} = \pi + \varepsilon(1 - \pi) @@ S + B = m₀ − P
+\htmlClass{new}{\pi = \dfrac{1/R - \varepsilon}{1 - \varepsilon}} @@ R the mass ratio
+  </pre>
+  <p data-pid="104c1c">Terry’s stage has a dry share of 0.07, an engine with a working speed of 3.4 km/s, and must add 5.4 km/s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s upper stage">
+R = e^{5.4/3.4} \approx 4.90,\ \ 1/R \approx 0.204 @@ rocket equation (17phys22)
+\pi = \tfrac{0.204 - 0.07}{0.93} \approx 0.144 @@ payload share
+\pi = 0 \iff 1/R = \varepsilon @@ nothing left to carry
+\htmlClass{new}{\Delta v_{\max} = u \ln \tfrac{1}{\varepsilon} = 3.4 \ln \tfrac{1}{0.07} \approx 9.0} @@ km/s, the stage’s ceiling
+  </pre>
+  <p data-pid="a9aa82">So this stage, even carrying nothing, cannot reach the 9.4 km/s that orbit costs (17phys23). That is why designers fight the dry share: tanks of aluminium lithium alloy, walls kept thin and stiffened by the gas pressure inside them (16mech1), one shared dome between the two tanks instead of two domes and a gap, and drains shaped to leave little behind. A hydrogen stage has a larger dry share than a kerosene one, because hydrogen is so bulky that its tanks are large (17nav2).</p>
+  <p data-pid="27c2bd">Dry-share technique: <b>a stage’s empty mass over its loaded mass is its dry share ε plus (1 − ε) times its payload share π; so the payload share is (1/R − ε)/(1 − ε), it falls to zero at a speed of u ln(1/ε), and every kilogram saved in tanks, engines, bottles, adapters and undrained propellant goes straight to the payload.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space2.1.1</span><span class="ph understand">understand</span>How does the dry share of a stage limit both its payload share and the most speed it can ever add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space22">
+  <h2 class="sthead"><span class="stno">17space22</span>Thrust and Flow on the Test Stand</h2>
+  <p data-pid="fed3f8">Jean runs a kerosene engine on a test stand. A load cell under the frame reads its push; meters in the feed lines, checked against the fall of the tank levels, read the propellant it uses each second. Nobody measures the exhaust speed with a probe in the flame. The thrust is the flow each second times the speed it is given (14mech31), so the speed is read as thrust over flow.</p>
+  <p data-pid="c1fd7d">From here on, an engine’s <i>working speed</i> u is its thrust over its propellant flow; 17phys27’s measure is u over g. Jean fires the engine at sea level, then in a chamber with the air pumped out, at the same flow.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s engine, flow 300 kg/s">
+u = F / \dot m @@ thrust over flow
+\text{sea level: } \tfrac{870\,000}{300} = 2900 \text{ m/s} @@ measure about 296 s
+\text{vacuum: } \tfrac{956\,000}{300} \approx 3187 \text{ m/s} @@ measure about 325 s
+\htmlClass{new}{A_e \approx \tfrac{86\,000}{101\,300} \approx 0.85 \text{ m}^2} @@ the air pushes on the exit
+  </pre>
+  <p data-pid="acbd9c">The same engine at the same flow pushes harder in vacuum, because at sea level the open air presses on the nozzle’s exit and pushes back; the difference over the air’s pressure is the exit’s area. 17space3 shows why the nozzle sets this. So a first-stage engine carries two measures, and the u in its rocket equation is an average over its climb. An upper stage, lit above nearly all the air, uses its vacuum measure and wears a much larger nozzle.</p>
+  <p data-pid="729b3b">In many kerosene engines a small part of the propellant burns apart to drive the turbine that turns the pumps, and is thrown out through a small duct at low speed. Jean’s engine sends 9 kg/s that way at about 1000 m/s; the main chamber takes the other 291 kg/s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the turbine’s exhaust, in vacuum">
+\text{main: } 947\,000 / 291 \approx 3254 \text{ m/s} @@ 
+u = \tfrac{947\,000 + 9\,000}{291 + 9} \approx 3187 \text{ m/s} @@ total thrust over total flow
+\htmlClass{new}{3187 / 3254 \approx 0.98} @@ two parts in a hundred lost
+  </pre>
+  <p data-pid="d8460d">Engines that feed the turbine’s gas into the main chamber instead lose none of it, at the price of pumps that run hotter and at higher pressure. Measure technique: <b>an engine’s working speed is its thrust over its propellant flow, both read on a test stand; quote it at sea level and in vacuum, since at sea level the open air pushing on the nozzle’s exit takes off its pressure times the exit area; and where part of the flow leaves apart, as a turbine’s exhaust does, the working speed is the total thrust over the total flow.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space2.2.1</span><span class="ph understand">understand</span>How is an engine’s working speed found on a test stand, and why does the same engine have a larger one in vacuum than at sea level?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space23">
+  <h2 class="sthead"><span class="stno">17space23</span>Gravity Takes Its Toll While the Engines Burn</h2>
+  <p data-pid="897318">The rocket equation counts no push from outside (17phys21). On the way up, gravity pulls on the rocket the whole time its engines burn. Claire flies the booster below Terry’s stage: 320 t at liftoff, of which it burns 235 t, at a steady thrust 1.4 times its liftoff weight, with a working speed of 3.0 km/s. From here on, the <i>thrust-to-weight</i> n is the liftoff thrust over the liftoff weight.</p>
+  <p data-pid="92cb53">Straight up, the speed gained is the area under the thrust over the mass, less g each second (16phys2). The flow is the thrust over u, so the burn time is the propellant over the flow.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the toll, climbing straight up">
+\tfrac{dv}{dt} = \tfrac{F}{m} - g @@ 
+\Delta v = u \ln R - g\,t_b @@ area under each part (16phys2)
+t_b = \tfrac{m_0(1 - 1/R)}{F/u} = \tfrac{u}{n g}(1 - \tfrac1R) @@ F = n m₀ g
+\htmlClass{new}{g\,t_b = \tfrac{u}{n}\big(1 - \tfrac1R\big)} @@ the toll
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s booster">
+R = 320 / 84.3 \approx 3.79 @@ 
+u \ln R = 3.0 \times 1.33 \approx 4.0 \text{ km/s} @@ 
+\tfrac{3.0}{1.4}(1 - 0.264) \approx 1.58 \text{ km/s} @@ burn about 161 s
+\htmlClass{new}{\Delta v \approx 2.4 \text{ km/s straight up}} @@ 
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>thrust-to-weight</th><th>1.2</th><th>1.4</th><th>2.0</th><th>3.0</th></tr>
+    <tr><th>toll straight up, km/s</th><td>1.84</td><td>1.58</td><td>1.10</td><td>0.74</td></tr>
+  </table></div>
+  <p data-pid="94b4c0">More thrust shortens the burn and the toll, but engines are heavy in step with their thrust, and their mass comes out of the dry share. A fast climb through thick air also raises drag and the squeeze of the oncoming air on the structure, so the engines are eased back near the point where that squeeze peaks. Launchers settle near a thrust-to-weight of 1.2 to 1.5 at liftoff. And no launcher climbs straight up for long: soon after it clears the tower it tilts over, gravity takes only its share along the path, and an upper stage flying nearly sideways may light with n below one. The 9.4 km/s to low orbit already holds a toll of this kind (17phys23).</p>
+  <p data-pid="221632">Gravity-toll technique: <b>a stage climbing straight up at steady thrust gains u ln R less g times its burn time, and g times its burn time is (u/n)(1 − 1/R); a higher liftoff thrust-to-weight cuts the toll, heavier engines and thicker air push back, and a path that tilts over pays only the share of g along it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space2.3.1</span><span class="ph understand">understand</span>Why does gravity take speed from a climbing stage, and how does the thrust-to-weight at liftoff set the size of that toll?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space24">
+  <h2 class="sthead"><span class="stno">17space24</span>Splitting the Speed Between Two Stages</h2>
+  <p data-pid="021346">17phys24 split one mass ratio into two equal ones. Real stages are not alike. Mike sizes Terry’s two-stage launcher for 10 t to low orbit: the booster has a working speed of 3.0 km/s, an average over its climb, and a dry share of 0.06; the upper stage, with its vacuum nozzle, 3.4 km/s and 0.07. Together they must add 9.4 km/s. He works from the top down, as 17nav7 ran a plan backwards: the upper stage’s loaded mass is the payload over its payload share, and the booster’s payload is the whole loaded upper stage.</p>
+  <pre class="lines" data-k="ember" data-label="this page: from the top down">
+m_2 = 10 / \pi_2,\ \ m_1 = m_2 / \pi_1 @@ each π from footing 1
+\Delta v_1 = 4.0:\ \ \pi_2 \approx 0.144,\ m_2 \approx 69.3 @@ tonnes
+\pi_1 = \tfrac{e^{-4.0/3.0} - 0.06}{0.94} \approx 0.217 @@ 
+\htmlClass{new}{m_1 \approx 69.3 / 0.217 \approx 320 \text{ t}} @@ Claire’s booster
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>booster’s speed, km/s</th><th>3.0</th><th>3.5</th><th>4.0</th><th>4.5</th><th>5.0</th><th>5.5</th></tr>
+    <tr><th>loaded upper stage, t</th><td>113</td><td>87</td><td>69</td><td>56</td><td>46</td><td>38</td></tr>
+    <tr><th>liftoff mass, t</th><td>345</td><td>327</td><td>320</td><td>322</td><td>332</td><td>354</td></tr>
+  </table></div>
+  <p data-pid="b898ce">The liftoff mass is least with the booster adding about 4.0 to 4.3 km/s, and the bottom is flat (14a): a split half a kilometre a second either way costs only a few tonnes. So designers move off it for other reasons at little cost. A booster that flies home stops early and keeps propellant for the trip (9space2), handing more speed to the upper stage. From here on, the <i>growth factor</i> is the liftoff mass over the payload: about 32 here.</p>
+  <p data-pid="5f9e18">Why not three stages? A third adds less each time, and brings another engine, another separation and another thing that can go wrong; most launchers to low orbit use two, with strapped-on boosters where they need more. Stage-split technique: <b>size stages from the top down, each loaded stage being all the mass above it over its own payload share; the liftoff mass is the payload times the product of one over each payload share, the best split of speed is found by trying splits, and it is flat enough at its bottom that a designer can move off it, as a returning booster does, at small cost.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space2.4.1</span><span class="ph understand">understand</span>How are two stages sized from the top down, and why can a designer move away from the lightest split of speed at little cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space25">
+  <h2 class="sthead"><span class="stno">17space25</span>Boosters Strapped Alongside</h2>
+  <p data-pid="8af63e">Some launchers set boosters beside the core stage instead of stacking more stages. All the engines light on the ground; the boosters drop away when they are empty, and the core burns on. Evita studies such a launcher: a core and two side boosters, each 120 t loaded and 8 t dry, all with a working speed of 3.0 km/s, under an upper stage and payload of 30 t. From here on, boosters set beside the core are <i>side boosters</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: every engine at full">
+390 \to 390 - 3 \times 112 = 54 @@ all three empty together
+\htmlClass{new}{3.0 \ln \tfrac{390}{54} \approx 5.93 \text{ km/s}} @@ no better than one stage
+  </pre>
+  <p data-pid="dd270c">If every engine runs at full, all three tanks empty at the same moment, and the boosters’ empty mass has been carried all the way: nothing was gained by dropping it. So the core’s engines are eased back, here to 60% of their flow, and the core still holds propellant when the boosters are dropped.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the core eased to 60%">
+390 \to 390 - 224 - 67.2 = 98.8 @@ boosters empty
+3.0 \ln \tfrac{390}{98.8} \approx 4.12 @@ first phase
+82.8 \to 82.8 - 44.8 = 38.0 @@ boosters’ 16 t dropped
+3.0 \ln \tfrac{82.8}{38.0} \approx 2.34 @@ second phase
+\htmlClass{new}{4.12 + 2.34 \approx 6.46 \text{ km/s}} @@ against 5.93
+  </pre>
+  <p data-pid="36942d">Where the boosters and the core have different working speeds, as solid boosters beside a liquid core do, the working speed while they burn together is the total thrust over the total flow, footing 2’s rule. The boosters hang on struts and are pushed clear by springs or gas-driven rams once their thrust tails off.</p>
+  <p data-pid="56ec81">Side-booster technique: <b>side boosters pay only by being dropped while the core still holds propellant, so the core is throttled back or carries more propellant per engine; each phase gains its working speed times the log of its own mass ratio, and while boosters and core burn together the working speed is their total thrust over their total flow.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space2.5.1</span><span class="ph understand">understand</span>Why do side boosters gain speed only when they empty before the core, and how is the working speed found while they burn together?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space26">
+  <h2 class="sthead"><span class="stno">17space26</span>Moves to Watch Out For</h2>
+  <p data-pid="fef7b5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{one stage, dry share } 0.07, \text{ to orbit}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its ceiling u ln(1/ε) is about 9.0 km/s, short of orbit even with no payload (17space21)
+\text{one measure for a first-stage engine}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; sea level and vacuum differ by the air’s push on the exit; the climb averages them (17space22)
+\Delta v = u \ln R \text{ straight up}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; gravity takes g times the burn time, (u/n)(1 − 1/R) (17space23)
+\text{more thrust, always more speed}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the toll falls, but the engines’ mass comes out of the dry share and thick air pushes back (17space23)
+\text{size the booster first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; stages are sized from the top down: a stage’s payload is everything above it (17space24)
+\text{side boosters at full throttle pay}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; all tanks empty together and no dry mass is dropped early (17space25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space2.6.1</span><span class="ph understand">understand</span>Which move above sizes the stages in the wrong order, and in what order are they sized instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·space2.7.1</span><span class="tagq">do</span>Pick a dry share and a working speed for an upper stage of your own, find its payload share for a speed of your choosing, and find its ceiling.</div>
+  <div class="chq"><span class="chid">17·space2.7.2</span><span class="tagq">make</span>Make a two-stage launcher of your own, size it from the top down for several splits of speed, and find the split that gives the least liftoff mass.</div>
+  <div class="chq"><span class="chid">17·space2.7.3</span><span class="tagq">converse</span>A higher liftoff thrust-to-weight always shortens the burn. Decide whether it must always raise the speed a stage adds once the engines’ own mass is counted in its dry share, and give a reason.</div>
+  <div class="chq"><span class="chid">17·space2.7.4</span><span class="tagq">edge</span>Say what the payload-share formula gives when the speed asked equals the stage’s ceiling, and what it gives when more is asked.</div>
+  <div class="chq"><span class="chid">17·space2.7.5</span><span class="tagq">open</span>Say what you would weigh to decide between two stages and three for a new launcher, given that each stage adds engines, a separation and one more thing that can go wrong.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17rail.html">← 17·rail · how do computers keep trains apart?</a><a href="r17space3.html">17·space3 · how does a nozzle make thrust? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="5b2a11">The dry share is the <b>structural coefficient</b> or <b>structural mass fraction</b>, the payload share the <b>payload fraction</b>, and the propellant the pumps cannot draw out the <b>residual propellant</b> or <b>unusable propellant</b>; a dome shared by two tanks is a <b>common bulkhead</b>. The working speed is the <b>effective exhaust velocity</b>, and its measure in seconds the <b>specific impulse</b>, quoted at <b>sea level</b> and in <b>vacuum</b>; the frame and load cell are a <b>rocket engine test stand</b>. An engine that throws its turbine gas overboard uses the <b>gas-generator cycle</b>, and one that feeds it into the chamber the <b>staged combustion cycle</b>. Gravity’s toll is the <b>gravity loss</b> or <b>gravity drag</b>, the thrust-to-weight the <b>thrust-to-weight ratio</b>, the tilt after the tower the <b>gravity turn</b>, and the peak squeeze of the oncoming air <b>max q</b>. Stacked stages are <b>serial</b> or <b>tandem staging</b>, side boosters <b>parallel staging</b> with <b>strap-on boosters</b>; the liftoff mass over the payload is the launcher’s <b>growth factor</b> or <b>mass ratio to payload</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="941fc7">Konstantin Tsiolkovsky wrote of rocket trains, stages in series and side by side, in 1929. Robert Goddard patented a rocket of several stages in 1914. Hermann Oberth discussed the speed lost to gravity during a slow climb in 1923. The common bulkhead flew on the Centaur upper stage from the 1960s. The Space Shuttle, flown from 1981 to 2011, burned two solid boosters beside its main engines, and Falcon Heavy, first flown in 2018, throttles its core while its two side boosters burn.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

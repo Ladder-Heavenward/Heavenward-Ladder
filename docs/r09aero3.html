@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·aero3 · How Do Balloons and Airships Float?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09aero2.html">← 9·aero2 how do the controls move the plane?</a><a href="r09rail2.html">next: 9·rail2 how does a tram share the street? →</a></p>
+  <div class="tags"><span class="tag vcls">balloon and airship</span><span class="tag aero">9·aero3 · aircraft</span></div>
+  <h1>How Do Balloons and Airships Float?</h1>
+  <p data-pid="d9675c">How do balloons and airships float? Each is a float in air: 8cvl21’s rule says the air round it pushes it up with the weight of the air it pushes aside, and what it may carry is that push less its own weight, gas included. A hot air balloon makes its gas light by heating air, an airship carries a gas lighter than air, and both lean on 9chem’s gas law to say how light. This page finds a hot air balloon’s lift, the load chart that a warm day or a high field cuts, the lift of hydrogen and helium and what impure gas costs, the air bags inside an airship that make room as its gas swells, and how hard the pressure inside pulls on the envelope’s cloth.</p>
+  <p class="gesture" data-pid="9e9afd">Lift each cubic metre by the outside air’s density less the gas’s. For hot air at the outside pressure, the density falls as one over the temperature counted from 9chem2’s zero; for a lifting gas, density goes with molar mass (9chem6). As the outside pressure falls, a fixed amount of gas swells as one over the pressure (9chem5). For the cloth, the pressure times the area of a cut is the force the cloth along the cut must hold (9mech1).</p>
+</header>
+
+<section class="class step" data-step="9aero31">
+  <h2 class="sthead"><span class="stno">9aero31</span>Hot Air Lifts by Being Thinner</h2>
+  <p data-pid="782e0b">Mike flies a hot air balloon whose envelope holds 3000 m³. Its mouth at the bottom is open, so the air inside stays at the outside pressure. On a morning at 15 °C the outside air weighs 1.225 kg each cubic metre. The burner, a ring of propane jets above the basket, heats the air inside to an average of 100 °C.</p>
+  <p data-pid="5733f9">By the gas law at a fixed pressure (9chem4), a gas’s density goes as one over its temperature counted from 9chem2’s zero. From here on, the <i>lift each cubic metre</i> is the outside air’s density less the inside gas’s, and the <i>gross lift</i> is that times the envelope’s volume.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s balloon on a cool morning">
+1.225 \times \tfrac{288}{373} \approx 0.946\ \tfrac{\text{kg}}{\text{m}^3} @@ the hot air inside
+1.225 - 0.946 = 0.279\ \text{kg} @@ lift each cubic metre
+0.279 \times 3000 \approx 837\ \text{kg} @@ gross lift
+\htmlClass{new}{837 - 340 = 497\ \text{kg}} @@ less envelope, basket, burner and fuel
+  </pre>
+  <p data-pid="fd87a7">Mike climbs by firing the burner and comes down by letting the air cool, or by pulling a cord that opens a round flap at the top of the envelope, the <i>top vent</i>, to let hot air out. He cannot steer: he rises or sinks to find a wind going his way. Flights start soon after dawn, when the air is cool and still.</p>
+  <p data-pid="80b020">Hot-air technique: <b>an envelope open at its mouth holds hot air at the outside pressure, so its density is the outside air’s times the outside temperature over the inside one, both counted from the zero of temperature; each cubic metre lifts the difference, and the load is the lift each cubic metre times the volume, less the balloon’s own mass.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·aero3.1.1</span><span class="ph understand">understand</span>Why does hot air in an envelope open at its mouth lift, and how is the load it may carry found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9aero32">
+  <h2 class="sthead"><span class="stno">9aero32</span>A Load Chart for the Day’s Air</h2>
+  <p data-pid="a365bd">Mike’s envelope is nylon cloth, which weakens when it is hot. The maker caps the temperature at the top of the envelope, where it is hottest, and a sensor there reads to a dial in the basket; a strip of cloth that melts at the cap is sewn in as a record. Mike plans each flight for an average inside of 100 °C, below the cap.</p>
+  <p data-pid="694bc7">That fixes the inside’s density, whatever the day: 0.946 kg each cubic metre at sea level. A warm day does not heat the inside more; it only lightens the outside air. On an afternoon at 30 °C:</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same balloon at 30 °C">
+1.225 \times \tfrac{288}{303} \approx 1.164 @@ the outside air, lighter
+(1.164 - 0.946) \times 3000 \approx 654\ \text{kg} @@ gross lift
+\htmlClass{new}{837 - 654 = 183\ \text{kg}} @@ lost: two passengers stay on the ground
+  </pre>
+  <p data-pid="f4e40f">From here on, a balloon’s <i>load chart</i> is its maker’s table of the load allowed by the outside temperature and the field’s height. On high ground the air is thinner, inside and out alike, so both densities shrink by the same share and so does the lift. The pilot reads the chart before anyone boards.</p>
+  <p data-pid="d2e2cf">Load-chart technique: <b>the inside’s density is set by the hottest the envelope may run, not by the day, so the lift falls as the outside air warms or thins; the load allowed is a function of the day’s temperature and the field’s height (9a), read from the chart before boarding.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·aero3.2.1</span><span class="ph understand">understand</span>Why does a hot air balloon lift less on a warm day, when the inside is no hotter, and what does the pilot read before boarding?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9aero33">
+  <h2 class="sthead"><span class="stno">9aero33</span>Gases Lighter Than Air</h2>
+  <p data-pid="81fa86">Terry’s club flies a small airship filled with helium. Equal volumes of gas at the same pressure and temperature hold equal counts of molecules (9chem6), so a gas’s density is the air’s times its molar mass over air’s. Air averages 29 g a mole, helium 4, hydrogen 2.</p>
+  <pre class="lines" data-k="ember" data-label="this page: lift each cubic metre at 15 °C">
+1.225 \times \tfrac{29 - 4}{29} \approx 1.056\ \text{kg} @@ helium
+1.225 \times \tfrac{29 - 2}{29} \approx 1.141\ \text{kg} @@ hydrogen
+\htmlClass{new}{1.056 \div 1.141 \approx 0.93} @@ helium lifts 93 in 100 of hydrogen
+  </pre>
+  <p data-pid="62906b">Halving the molar mass gains little, since each gas lifts only the air less itself. Hydrogen is cheap and lifts a little more, but it burns in air over a wide range of mixtures, and it has not carried passengers since the 1930s. Helium does not burn, but it is scarce, drawn from a few natural gas fields, and costly. Its small atoms seep slowly through the envelope, and air seeps in.</p>
+  <pre class="lines" data-k="ember" data-label="this page: helium mixed with air">
+0.95 \times 4 + 0.05 \times 29 = 5.25 @@ share-weighted molar mass (9chem10)
+\htmlClass{new}{1.225 \times \tfrac{29 - 5.25}{29} \approx 1.003} @@ five in a hundred of the lift lost
+  </pre>
+  <p data-pid="c22cb1">From here on, the gas’s <i>purity</i> is the share of it that is the lifting gas. Lifting-gas technique: <b>a lifting gas lifts, in each cubic metre, the air’s density times the air’s molar mass less the gas’s, over the air’s; a mixture takes the share-weighted molar mass, so air seeping in cuts the lift, and the crew checks the purity and cleans or tops up the gas.</b> Helium lifts nearly four times what hot air at 100 °C does.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·aero3.3.1</span><span class="ph understand">understand</span>How is the lift of each cubic metre of a lifting gas found from its molar mass, and why does air mixed into it cut the lift?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9aero34">
+  <h2 class="sthead"><span class="stno">9aero34</span>Air Bags That Make Room for the Gas</h2>
+  <p data-pid="dc7a7e">Claire flies a blimp: an envelope of 5000 m³ with no frame inside, holding its shape by the pressure of its helium. Inside the envelope, at the front and the back, are two bags of air. On the ground the helium fills three quarters of the envelope and the bags fill the rest.</p>
+  <p data-pid="7630aa">From here on, these are the <i>ballonets</i>. As Claire climbs, the outside pressure falls, about 11 in 100 for each kilometre, steps that multiply (9h). The helium swells as one over the pressure (9chem5), and valves let air out of the ballonets so the envelope keeps its shape and pressure. The height where the ballonets are empty is the <i>pressure height</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the helium as Claire climbs">
+3750 \div 0.89 \approx 4210\ \text{m}^3 @@ at 1 km
+3750 \div 0.79 \approx 4750\ \text{m}^3 @@ at 2 km
+3750 \div 0.70 \approx 5360 \gt 5000 @@ at 3 km: too much
+\htmlClass{new}{\text{pressure share } \tfrac{3750}{5000} = 0.75} @@ pressure height, between 2 and 3 km
+  </pre>
+  <p data-pid="3fd6a5">Above the pressure height the envelope would burst, so valves let helium out, and that gas is lost. Coming down, the helium shrinks, and fans, fed with air scooped from behind the propellers, blow air back into the ballonets to hold the pressure. Claire also trims with them: more air in the front ballonet makes the nose heavier, by 9nav52’s weight times distance. Sun on the envelope warms the helium and swells it too, so the book allows a margin.</p>
+  <p data-pid="913956">Ballonet technique: <b>air bags inside the envelope give way as the lifting gas swells and fill again as it shrinks, so the envelope keeps its shape and pressure; the gas swells as one over the outside pressure, so if it fills one share of the envelope on the ground, the ship can climb until the outside pressure falls to that share of the ground’s, its pressure height, before gas must be let go.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·aero3.4.1</span><span class="ph understand">understand</span>What do ballonets do as an airship climbs and descends, and how is the pressure height found from the share of the envelope they take up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9aero35">
+  <h2 class="sthead"><span class="stno">9aero35</span>How Hard the Envelope Is Pulled</h2>
+  <p data-pid="c9e2cb">Claire’s fans hold the helium 400 N on each square metre above the outside air, enough to keep the envelope’s nose round against the air pushing on it in flight. The envelope is a long round body 12 m across. Picture it cut in half along its length: the gas pushes the halves apart with the pressure times the flat area of the cut (9mech1), and the cloth along the two cut edges must hold them together.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pull in the cloth, for each metre">
+400 \times 12 = 4800\ \text{N} @@ pushing the halves apart, each metre of length
+\htmlClass{new}{4800 \div 2 = 2400\ \text{N}} @@ round the hoop: pressure times radius, 400 times 6
+400 \times 3.14 \times 6^2 \approx 45\,200\ \text{N} @@ on a cut across the body
+\htmlClass{new}{45\,200 \div (2 \times 3.14 \times 6) \approx 1200} @@ along the length: half as much
+  </pre>
+  <p data-pid="fc4363">From here on, the cloth’s <i>pull</i> is the force each metre of it carries. The maker’s cloth here holds 15,000 N a metre, and is used at no more than a fifth of that, 3000 N: the hoop pull of 2400 N is within it. The cloth is woven with its strongest threads laid round the hoop. The cabin hangs from a curtain of cloth sewn along the inside of the top, so its weight is spread over a long seam.</p>
+  <p data-pid="4a33fd">Other kinds differ. A hot air balloon is open at its mouth and holds almost no extra pressure; its weight runs down tapes sewn from top to basket. A rigid airship carries everything on a metal frame, with its gas in loose bags inside that need no pressure.</p>
+  <p data-pid="7bba68">Envelope-pull technique: <b>a round envelope held at an extra pressure pulls its cloth round the hoop with the pressure times the radius in each metre, and along its length with half that; so a fatter ship or a higher pressure needs stronger cloth, and the pressure must stay high enough to keep the shape against the air and the loads hung from it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·aero3.5.1</span><span class="ph understand">understand</span>How is the pull in an envelope’s cloth found from its pressure and size, and why is the pull round the hoop the larger one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9aero36">
+  <h2 class="sthead"><span class="stno">9aero36</span>Moves to Watch Out For</h2>
+  <p data-pid="53688e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{lift} = \text{air density} \times \text{volume}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the gas inside weighs something too; each cubic metre lifts the difference (9aero31)
+\text{warm day: hotter inside, more lift}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the inside is capped by the cloth, so a warm day only lightens the air outside and cuts the lift (9aero32)
+\text{hydrogen lifts twice what helium does}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each lifts the air less itself, so the two are close (9aero33)
+\text{fill with helium, never check it}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; air seeps in, the share-weighted molar mass rises, and lift is lost (9aero33)
+\text{climb past the pressure height}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it can be done, but the valves let costly gas go (9aero34)
+\text{strongest threads along the length}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the cloth is pulled twice as hard round the hoop as along the length (9aero35)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·aero3.6.1</span><span class="ph understand">understand</span>Which move above forgets that the gas inside has weight of its own, and what does the footing it cites give instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·aero3.7.1</span><span class="tagq">do</span>Choose an envelope’s volume, its own mass, the day’s temperature and the hottest the inside may run, and find the load a hot air balloon may carry; then find the day’s temperature at which it can carry nothing.</div>
+  <div class="chq"><span class="chid">9·aero3.7.2</span><span class="tagq">make</span>Make a load chart for a hot air balloon, with a row for each of several outside temperatures, and say what the pilot reads from it before a flight.</div>
+  <div class="chq"><span class="chid">9·aero3.7.3</span><span class="tagq">converse</span>A gas with a smaller molar mass lifts more. Decide whether halving a lifting gas’s molar mass can ever double its lift, and say why.</div>
+  <div class="chq"><span class="chid">9·aero3.7.4</span><span class="tagq">edge</span>Say what happens to the ballonets, and to the lifting gas, when an airship sits exactly at its pressure height and the sun warms the gas.</div>
+  <div class="chq"><span class="chid">9·aero3.7.5</span><span class="tagq">open</span>Hydrogen lifts more than helium and costs far less, and helium is scarce. Say what would have to be shown before people might again be carried under hydrogen, and how you would test it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09aero2.html">← 9·aero2 · how do the controls move the plane?</a><a href="r09rail2.html">9·rail2 · how does a tram share the street? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="85a0e2">The rule that a float is pushed up by the weight of what it pushes aside is <b>Archimedes’ principle</b>, and in air it is <b>buoyancy</b>. The hot air balloon’s parts are the <b>envelope</b>, the <b>burner</b>, the <b>basket</b> or <b>gondola</b>, the <b>crown</b> at the top, and the <b>parachute valve</b> or <b>parachute vent</b>; the melting strip is a <b>temperature flag</b> or <b>tell-tale</b>, and the cap is the <b>maximum envelope temperature</b>. Gross lift less the craft’s mass is <b>net lift</b> or <b>useful load</b>. Hydrogen and helium are <b>lifting gases</b>, and their share is the <b>gas purity</b>. A blimp is a <b>non-rigid airship</b>; there are also <b>semi-rigid</b> and <b>rigid airships</b>, whose gas sits in <b>gas cells</b>. The air bags are <b>ballonets</b>, the height where they are empty is the <b>pressure height</b>, sun-warmed gas is <b>superheat</b>, and letting gas go is <b>valving</b>. The cloth’s pulls are the <b>hoop stress</b> and the <b>longitudinal stress</b> of a thin-walled pressure vessel, the cloth’s pull is measured as <b>tension per unit length</b>, the cabin hangs from a <b>catenary curtain</b>, and a balloon’s tapes are its <b>load tapes</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="16a4e0">Archimedes stated his principle in the third century BC. The Montgolfier brothers flew a hot air balloon in public in June 1783, and Jean-François Pilâtre de Rozier and the Marquis d’Arlandes made the first flight carrying people under one in November 1783; Jacques Charles flew a hydrogen balloon in December of that year. Jean Baptiste Meusnier proposed ballonets in 1784, and Henri Giffard flew the first powered airship in 1852. The burning of the hydrogen airship Hindenburg in 1937 ended hydrogen for carrying passengers. Ed Yost flew the first modern hot air balloon with a propane burner in 1960.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

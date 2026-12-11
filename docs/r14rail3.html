@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·rail3 · What Holds a Train Back?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14rail2.html">← 14·rail2 how do electric and diesel-electric locomotives drive?</a><a href="r14space.html">next: 14·space how is a spacecraft powered? →</a></p>
+  <div class="tags"><span class="tag vcls">passenger train</span><span class="tag rail">14·rail3 · trains</span></div>
+  <h1>What Holds a Train Back?</h1>
+  <p data-pid="d8e790">What holds a train back? Steel wheels on steel rails roll with a tenth of a tyre’s loss, so a train’s pull-back is mostly air, and a train is a long thin body that runs into tunnels a little wider than itself and past people standing on platforms. 14auto21 wrote a car’s road load as three numbers. This page does it for a train, where the numbers are found per axle, per tonne and per metre of length, and asks what changes when the air has nowhere to go. It prices a train’s pull-back and power, finds why a long train pays little more for air, squeezes the air through a tunnel, follows the pressure wave a train sends ahead, measures the gust it drags past a platform, and leans the train into its curves.</p>
+  <p class="gesture" data-pid="e586fa">A train’s pull-back at a steady speed is A + Bv + Cv², with A and B growing with its weight and axles and C with its two ends and its length; its power is that times the speed, and its top speed is where its power meets it. In a tunnel the air swept by the train must squeeze back past it, so the air’s part grows, and the nose sends a pressure step ahead at the speed of sound, at most the air’s density times that speed times the share of the tunnel the train fills times its speed; its steepness, not its size, makes the bang at the far end. Air dragged along beside the train is a gust on the platform. A train that leans its body into curves runs faster through them without raising the track.</p>
+</header>
+
+<section class="class step" data-step="14rail31">
+  <h2 class="sthead"><span class="stno">14rail31</span>A Train’s Pull-Back in Three Numbers</h2>
+  <p data-pid="d59081">Evita’s high-speed train is 200 m long and weighs 400 t. Its maker’s sheet gives three numbers in 14auto21’s form: A = 4000 N, B = 40 N for each metre per second, C = 7 N for each metre per second squared. A is mostly the rolling of steel wheels and the bearings, about a thousandth of the weight against a car tyre’s hundredth (14auto22). B is the flanges brushing the rails as the wheelsets sway, and the air the train takes in for cooling. C is the air.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s train">
+R(v) = 4000 + 40v + 7v^2 @@ pull-back in newtons
+7v^2 = 4000 + 40v \Rightarrow v \approx 27 \text{ m/s} @@ air equals the rest
+R(83) \approx 4000 + 3320 + 48\,200 \approx 55.5 \text{ kN} @@ at 300 km/h
+P = Rv \approx 4.6 \text{ MW} @@ force times speed (13mech2)
+  </pre>
+  <p data-pid="8df82c">At 300 km/h the air takes seven eighths of it. The power is P(v) = Av + Bv² + Cv³, so its slope, 13mech4’s way, says what one more metre per second costs. And the train’s top speed on the level is where the power at its wheels meets P(v), the high end of 14rail21’s pull curve.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one more metre per second, and the top speed">
+P^\prime(v) = A + 2Bv + 3Cv^2 @@ polynomial slope (13d3)
+P^\prime(83) \approx 4000 + 6640 + 144\,700 @@ 
+\approx 155 \text{ kW for each m/s more} @@ at 300 km/h
+\htmlClass{new}{8 \text{ MW at the wheels: } v \approx 101 \text{ m/s}} @@ about 360 km/h
+  </pre>
+  <p data-pid="bf30ad">Train-resistance technique: <b>a train’s pull-back at a steady speed is A + Bv + Cv², where A comes from the wheels rolling and the bearings, B from flanges and the air taken in, and C from the air flowing past; its power is that times the speed, the slope of the power prices each extra unit of speed, and the top speed is where the power at the wheels equals it.</b> The numbers are found as 14auto23 found a car’s: by letting the train coast on a level line and timing how it slows.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·rail3.1.1</span><span class="ph understand">understand</span>What do a train’s three resistance numbers stand for, and how do they give the power a speed costs and the train’s top speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14rail32">
+  <h2 class="sthead"><span class="stno">14rail32</span>A Long Train Pays Little More for the Air</h2>
+  <p data-pid="9e403b">The old rule for trains wrote A per tonne and per axle and C per vehicle, because each part grows with a different thing. A and B grow with the train’s weight and its axles. C has two parts: the nose and the tail, which push the air aside and let it close up again once for the whole train, and the length, along which the air rubs on sides and roof, eddies in the gaps between cars and tumbles round the bogies and the pantograph.</p>
+  <p data-pid="a8c5ba">From here on, a train’s <i>ends share</i> of C is the part paid once, and its <i>length share</i> the part paid for every metre. Say Evita’s C of 7 is 3 for the ends and 0.02 for each metre. Build a train twice as long, as one train with one nose and one tail.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one length and two, at 83 m/s">
+C = 3 + 0.02 \times 400 = 11 @@ not 14
+R = 8000 + 6640 + 11 \times 6890 \approx 90.4 \text{ kN} @@ twice the weight
+55.5 / 400 \approx 139 \text{ N/t} @@ one length
+\htmlClass{new}{90.4 / 800 \approx 113 \text{ N/t}} @@ twice the length
+  </pre>
+  <p data-pid="b00b4a">Each tonne of the longer train costs about a fifth less to move. That is why freight trains are as long as the loops and signals allow, why passenger trains are run as long as the platforms allow, and why a gap, an open wagon or an empty car in the middle of a freight train costs more than its weight: it turns smooth length into ends.</p>
+  <p data-pid="1cfa9a">Length technique: <b>split a train’s air number into an ends share paid once and a length share paid per metre; a longer train adds weight in full but air only through the length share, so its pull-back per tonne falls, and every gap or blunt shape along it adds ends where there were none.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·rail3.2.1</span><span class="ph understand">understand</span>Why does a train’s air number not grow in proportion to its length, and what does that mean for the pull-back of each tonne in a long train?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14rail33">
+  <h2 class="sthead"><span class="stno">14rail33</span>Air Squeezed Past a Train in a Tunnel</h2>
+  <p data-pid="32bee1">Evita’s train enters a tunnel. In the open the air it sweeps aside goes anywhere; in the tunnel it must go forward ahead of the nose or squeeze back through the ring of space between the train and the wall. From here on, the <i>filled share</i> β is the train’s front area over the tunnel’s.</p>
+  <p data-pid="a5f942">Take the rough case in which all the swept air flows back past the train. Each second the train sweeps its front area times v; that air must pass through the ring, whose area is the tunnel’s less the train’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: air through the ring, a rough model">
+A_t\, v = (A_T - A_t)\, u @@ swept volume equals flow back
+u = \tfrac{\beta}{1 - \beta}\, v @@ divide by the tunnel’s area
+v + u = \tfrac{v}{1 - \beta} @@ air past the train’s sides
+\htmlClass{new}{\text{length share grows by } \tfrac{1}{(1 - \beta)^2}} @@ as the square
+\beta = 0.2:\ 1.56,\quad \beta = 0.4:\ 2.78 @@ 
+  </pre>
+  <p data-pid="34e74b">Some of the air is pushed ahead instead, so the true rise lies below the model’s. Even so a train in a narrow single-track tunnel can need half again or twice its open-air power for the air, and its motors and cooling must be sized for the longest tunnel on the line. So tunnels for fast lines are bored much wider than the train needs to fit: the extra rock pays back in power for as long as the line runs.</p>
+  <p data-pid="2acb19">Tunnel technique: <b>in a tunnel the air a train sweeps must pass back through the ring between train and wall, so the air rubs along the train faster, at most by one over one less the filled share, and the length share of its air number grows by up to the square of that; fast lines bore wide tunnels to keep the filled share small.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·rail3.3.1</span><span class="ph understand">understand</span>Why does a train need more power in a tunnel than in the open, and how does the share of the tunnel it fills set how much more?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14rail34">
+  <h2 class="sthead"><span class="stno">14rail34</span>The Wave That Runs Ahead of the Nose</h2>
+  <p data-pid="021d83">As the nose enters, it sets the air ahead moving forward, and that start runs down the tunnel at the speed of sound, about 340 m/s, much faster than the train. It is 14mech23’s surge run in reverse: there water was stopped, here air is started, and the pressure step is the air’s density times the wave speed times the speed given. The air ahead can be given at most βv, if none slips back past the nose.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the step at the nose, as a ceiling">
+u \le \beta v @@ swept air all sent forward
+\Delta p \le \rho\, c\, \beta v @@ 14mech23’s surge
+1.2 \times 340 \times 0.15 \times 83 @@ β = 0.15, 300 km/h
+\htmlClass{new}{\Delta p \le 5100 \text{ Pa},\ \text{about } 5\%} @@ of the air’s pressure
+  </pre>
+  <p data-pid="b312a7">The wave bounces off the far portal as a falling step and runs back; tail waves follow; passengers meet a string of rises and falls within seconds, enough to hurt the ears. So fast trains are sealed: doors press into seals, and air vents close in tunnels. The bigger the tunnel, the smaller β, and the smaller every step.</p>
+  <p data-pid="05beb7">In a long tunnel with concrete track, the high-pressure back of the step is warmer and its sound faster, so it catches up with the front: the step grows steeper as it runs. At the far portal part of it bursts out as a bang, and the bang’s strength goes with the steepness, the slope of the pressure against time, not with the size of the step. By 14c3, a rise of Δp spread over a time τ has somewhere a slope of exactly Δp/τ, so to soften the bang the rise must be spread. Japanese fast lines do it with long tapered noses, and with hoods with side openings built onto the tunnel entrances, which let the pressure rise in stages.</p>
+  <p data-pid="501dce">Pressure-wave technique: <b>a nose entering a tunnel starts a pressure step that runs ahead at the speed of sound, no larger than the air’s density times that speed times the filled share times the train’s speed; sealed cars and wide tunnels keep it from passengers’ ears, and since the bang at the far portal goes with the step’s steepness, long noses and entrance hoods spread the rise over a longer time.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·rail3.4.1</span><span class="ph understand">understand</span>How large can the pressure step ahead of a train in a tunnel be, and why does the bang at the far portal depend on how fast the pressure rises and not on how much?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14rail35">
+  <h2 class="sthead"><span class="stno">14rail35</span>The Gust a Train Drags Past the Platform</h2>
+  <p data-pid="44c66e">Claire waits on a platform while a fast train runs through without stopping. First the nose shoves the air at her, then pulls it back. Then comes a wind along the train. The air touching the train is carried with it, the layer of dragged air thickens toward the tail, and behind the tail the thick layer rolls into a gust that can blow a few metres from the track for seconds after the train has gone. From here on, that dragged air is the <i>slipstream</i>.</p>
+  <p data-pid="7bf56f">The gust grows roughly in proportion to the train’s speed, and the push it gives a person or a pushchair goes, as 14auto22’s air number did, with half the air’s density times the gust speed squared, times the shape share and the area. A blunt freight train, with open wagons and loads that stand proud, drags far more air than a smooth passenger train at the same speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the push of one gust on a standing person">
+\tfrac12 \times 1.2 \times 15^2 = 135 \text{ Pa} @@ a 15 m/s gust
+135 \times 1.0 \times 0.7 \approx 95 \text{ N} @@ shape share about 1, area 0.7 m²
+\htmlClass{new}{\approx \text{the weight of } 10 \text{ kg}} @@ enough to stagger
+  </pre>
+  <p data-pid="c1dfde">So rules for new trains cap the gust they may raise at a set place beside the track and a set height, measured over many runs; platforms are marked with a line to stand behind, farther back where trains run through fast; and people working on the track must stand farther off, or the line must be closed, as the speed rises. Two trains passing push and pull on each other’s sides and windows the same way, worst in a tunnel, so tracks for fast trains are laid farther apart.</p>
+  <p data-pid="2d8984">Slipstream technique: <b>a train drags a layer of air that thickens toward its tail and leaves a gust beside the track, growing with the speed, with a push that grows as its square and is worst for blunt, open trains; it is held in check by a cap on new trains, a standing line on platforms, distances for track workers, and spacing between tracks.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·rail3.5.1</span><span class="ph understand">understand</span>What makes the gust beside a passing train, what sets how hard it pushes a person, and how do railways keep people out of its reach?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14rail36">
+  <h2 class="sthead"><span class="stno">14rail36</span>Leaning Into the Curve</h2>
+  <p data-pid="7191f2">Joy’s train runs on an old line full of curves. A curve pushes every passenger toward its outside, harder the faster the train goes; rung 21 says exactly how hard. The track already helps: its outer rail is raised so the whole train leans inward. But slow freight trains and stopped trains use the same track, and leaned too far they would press on the inner rail and tip their loads and passengers inward. So the raised rail is limited, and above some speed on each curve the rest of the push is felt.</p>
+  <p data-pid="5b542c">Joy’s train leans its body farther, up to about 8 degrees beyond the track’s lean, on its bogies. The passengers feel a smaller sideways push, so the train may take the same curves about a quarter to a third faster with no work on the track. The wheels and rails still carry the whole sideways load, so how much faster is set as much by the track and the bogie as by comfort. A tilting car is narrowed toward its roof, so that leaning it stays inside the outline that bridges and platforms clear.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>kind</th><th>how the body leans</th><th>what it buys, and what it costs</th></tr>
+    <tr><th>hung like a swing</th><td>body hung from above its weight, swings out by itself</td><td>simple, no power; leans late and only a little</td></tr>
+    <tr><th>driven</th><td>rams or motors lean it, told by sensors or a map</td><td>larger lean, at the right time; machinery to keep up</td></tr>
+  </table></div>
+  <p data-pid="e37cf0">Timing is the hard part. A lean that starts after the curve has begun lets the sideways push rise steeply and then fall back as the body catches up. Passengers feel the slope of that push against time as a jolt, so a driven tilt must lean as the curve begins, not after: the first car’s sensors are already late for itself, so the cars behind take their timing from it, and newer trains lean from a stored map of the line and the train’s known place on it.</p>
+  <p data-pid="c7e712">Tilting technique: <b>a train that leans its body into curves beyond the track’s own lean cuts the sideways push its passengers feel, so it can run curves faster without raising the outer rail, which slow trains forbid; the wheels and track still take the full load, the body must be narrowed to clear the outline, and the lean must come on time, from sensors ahead or a map, or the push rises in a jolt.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·rail3.6.1</span><span class="ph understand">understand</span>Why can a train that leans its body run faster through curves than one that relies on the track’s raised outer rail, and why must the lean be timed to the start of the curve?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14rail37">
+  <h2 class="sthead"><span class="stno">14rail37</span>Moves to Watch Out For</h2>
+  <p data-pid="05d781">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{double the train, double its air number}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; only the length share grows with length; the ends are paid once (14rail32)
+\text{a tunnel costs nothing once the train fits}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the swept air must squeeze back past the train, so the air’s part grows (14rail33)
+\text{a smaller pressure step means a smaller portal bang}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the bang follows the steepness, so the rise must be spread in time (14rail34)
+\text{the gust is over when the train has passed}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the dragged layer rolls into a gust behind the tail (14rail35)
+\text{raise the outer rail until no push is felt}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; slow and stopped trains on the same track limit the raised rail; lean the body instead (14rail36)
+\text{tilting lightens the load on the rails}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it eases the passengers only; wheels and track still take the whole load (14rail36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·rail3.7.1</span><span class="ph understand">understand</span>Which move above treats the bang at a tunnel’s far end as fixed by the size of the pressure step, and what really sets it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·rail3.8.1</span><span class="tagq">do</span>For a train whose three resistance numbers and power you choose, find the speed where the air’s part equals the rest, the cost in power of one more unit of speed at a speed of your choosing, and its top speed on the level.</div>
+  <div class="chq"><span class="chid">14·rail3.8.2</span><span class="tagq">make</span>Make up a train and a tunnel with a filled share of your choosing, and find the rough rise in the length share of its air number and the ceiling on the pressure step at the nose; then find the filled share that halves both.</div>
+  <div class="chq"><span class="chid">14·rail3.8.3</span><span class="tagq">converse</span>A smooth, sealed passenger train raises a small slipstream. Decide whether a train that raises a small slipstream must be smooth, and say what else about a train or its speed keeps the gust down.</div>
+  <div class="chq"><span class="chid">14·rail3.8.4</span><span class="tagq">edge</span>Say what the rough tunnel model gives as the filled share grows toward the whole tunnel, and why a real train in such a tunnel would still move.</div>
+  <div class="chq"><span class="chid">14·rail3.8.5</span><span class="tagq">open</span>A tilting train is cheaper than straightening an old line but limits what else may run on it and how it is maintained. Say how a railway could weigh tilting trains against rebuilding the curves, and what would decide it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14rail2.html">← 14·rail2 · how do electric and diesel-electric locomotives drive?</a><a href="r14space.html">14·space · how is a spacecraft powered? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="245cf3">A train’s three-number pull-back is the <b>Davis equation</b> or <b>Davis formula</b>, its numbers the <b>Davis coefficients</b>, and the pull-back <b>train resistance</b> or <b>running resistance</b>; the speed where power meets it is the <b>balancing speed</b>. Coasting to find the numbers is a <b>coast-down test</b>. The rubbing along the length is <b>skin friction</b>, the ends’ part <b>pressure drag</b> or form drag. The filled share is the <b>blockage ratio</b>, the ring the <b>annulus</b>, and the air pushed ahead the <b>piston effect</b>; the ratio of tunnel to open-air resistance is the <b>tunnel factor</b>. The step at the nose is the <b>compression wave</b> or <b>pressure wave</b>; ears hurting is <b>aural discomfort</b>, and sealed cars are <b>pressure-sealed</b> or <b>pressure-tight</b>. The steepening is <b>nonlinear wave steepening</b>, the bang a <b>micro-pressure wave</b> or <b>tunnel boom</b>, and the entrance hood a <b>tunnel entrance hood</b>. The dragged air is <b>slipstream</b>, its layer the <b>boundary layer</b>, and the shove and pull at the nose the <b>head pressure pulse</b>. The raised outer rail is <b>cant</b> or <b>superelevation</b>, the push left over is set by the <b>cant deficiency</b>, and the leaning body makes a <b>tilting train</b>: <b>passive tilt</b> or pendular tilt for the swing, <b>active tilt</b> for the driven kind. The outline that bridges and platforms clear is the <b>loading gauge</b>, and the slope of the push against time is <b>jerk</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e5a6ef">W. J. Davis Jr. published his formula for the resistance of electric locomotives and cars in 1926. The tunnel boom became a problem on Japan’s Sanyo Shinkansen in the 1970s, where long tunnels with concrete track steepened the wave, and entrance hoods and long noses followed (not yet revisited). Talgo of Spain ran swing-hung tilting coaches from 1980; Italy’s Fiat built driven tilting trains, the Pendolino, from the 1970s, Britain tried its Advanced Passenger Train around 1980, and Sweden’s X2000 entered service in 1990 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

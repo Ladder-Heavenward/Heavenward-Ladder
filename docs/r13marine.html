@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·marine · How Does a Ship Trim When You Load It?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13auto4.html">← 13·auto4 how does a macerating pump grind and push?</a><a href="r13aero.html">next: 13·aero where must the weight sit for a plane to fly straight? →</a></p>
+  <div class="tags"><span class="tag vcls">large watercraft</span><span class="tag marine">13·marine · boats and ships</span></div>
+  <h1>How Does a Ship Trim When You Load It?</h1>
+  <p data-pid="fceb34">How does a ship trim when you load it? 9nav52 took a cargo ship’s tipping rate from its book and shared each change of trim half on the bow, half off the stern. A ship’s officer planning a load needs more than that: where the tipping rate comes from, the true point the ship tips about, what a weight off the centreline does, why a half-full tank makes a ship less steady, and how a whole loading plan is added up and finished with ballast. This page builds each from 12phys3’s turning effects and 12marine4’s righting arm, and reads the ship’s book as a table of rates, in the spirit of rung 13.</p>
+  <p class="gesture" data-pid="3f1360">Every weight aboard is a weight and a place: a height above the keel, a distance along the ship, a distance off the centreline. Add the weights, add their turning effects, and divide to find where the ship’s balance point is; the ship then settles until the centre of the water it pushes aside is under that point, and the book’s steadying heights turn the gap into trim or list.</p>
+</header>
+
+<section class="class step" data-step="13marine1">
+  <h2 class="sthead"><span class="stno">13marine1</span>Where the Tipping Rate Comes From</h2>
+  <p data-pid="7d321e">Evita is chief officer of a cargo ship 120 m long between its marks at bow and stern, floating at 12,000 t. Her ship’s book gives a tipping rate, 9nav52’s tonnes times metres per centimetre of trim, of 150. Where does that figure come from?</p>
+  <p data-pid="5f41bb">Move a load forward and the ship’s balance point moves forward by the load times the distance moved over the ship’s weight, as 12phys3’s turning effects add. The ship tips until the centre of the water it pushes aside sits under the new balance point. The book gives a height, measured above the balance point, about which a small tip seems to swing the centre of the water pushed aside. From here on, that is the <i>long steadying height</i>: the further up it lies, the more a small tip moves the water’s centre, and the stiffer the ship is against tipping.</p>
+  <p data-pid="0a2444">For a small tip the keel’s slope, the trim over the length, equals the balance point’s shift over the long steadying height. Evita’s book gives that height as 150 m.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s ship, 12,000 t, 120 m, height 150 m">
+\text{trim} \div L = \text{shift} \div \text{height} @@ two slopes, one tip
+\text{shift} = M \div 12\,000 @@ M in tonnes times metres
+\text{trim} = 120 \times M \div (12\,000 \times 150) @@ in metres
+\htmlClass{new}{12\,000 \times 150 \div (100 \times 120) = 150} @@ t m for one centimetre
+  </pre>
+  <p data-pid="20462d">Tipping-rate technique: <b>a turning effect moves the balance point by itself over the ship’s weight, and the ship tips until the trim over its length equals that shift over the long steadying height; so the turning effect for one centimetre of trim is the weight times the long steadying height over a hundred times the length.</b> The long steadying height comes from the shape of the waterline, a sum over its slices that needs rung 15’s areas; the book tables it, and the tipping rate, against draught, because both change as the ship sinks, as rates read off a table at the draught she floats at.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·marine.1.1</span><span class="ph understand">understand</span>Where does a ship’s tipping rate come from, and what in the ship makes it larger?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13marine2">
+  <h2 class="sthead"><span class="stno">13marine2</span>The Point the Ship Tips About</h2>
+  <p data-pid="3e0136">Evita loads 100 t into a hold 30 m forward of the middle. 9nav52 split the change of trim half and half, as if the ship tipped about her middle. But a ship tips about the balance point of her waterline’s area, and a ship fuller aft than forward has that point aft of the middle. From here on, it is the <i>tipping centre</i>. Evita’s book puts it 2 m aft of the middle, so 57 m from the stern mark and 63 m from the bow mark.</p>
+  <p data-pid="880056">A load placed right over the tipping centre sinks the ship evenly and tips it not at all. So the turning effect that tips the ship is the load times its distance from the tipping centre, not from the middle. The bow and stern then move in the shares of their distances from the tipping centre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 100 t, 30 m forward of the middle">
+100 \times (30 + 2) = 3200 \text{ t m} @@ about the tipping centre
+3200 \div 150 \approx 21.3 \text{ cm} @@ change of trim
+21.3 \times 63 \div 120 \approx 11.2 \text{ cm} @@ more at the bow
+\htmlClass{new}{21.3 \times 57 \div 120 \approx 10.1 \text{ cm}} @@ less at the stern
+  </pre>
+  <p data-pid="223fd1">Tipping-centre technique: <b>a ship tips about the balance point of its waterline area, so a load changes the trim by its weight times its distance from that point over the tipping rate, and the bow and stern share the change in proportion to their distances from it; a load placed over the point sinks the ship evenly with no change of trim.</b> On top of the tip, the ship sinks evenly by the load over the sinking rate, as 9nav51 found.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·marine.2.1</span><span class="ph understand">understand</span>What point does a ship tip about when a load is added, and how is the change at bow and at stern found from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13marine3">
+  <h2 class="sthead"><span class="stno">13marine3</span>A Weight Off the Centreline Lists the Ship</h2>
+  <p data-pid="be3a0e">Evita’s ship lifts a 30 t container with its own crane and swings it 8 m out to starboard. The ship leans to starboard. From here on, that steady lean is a <i>list</i>, as the trim is a lean along the ship.</p>
+  <p data-pid="447f79">It works the same way, turned crosswise. 12marine4’s righting arm grows as a ship heels; for small heels it grows in step with the heel, and the rate is the <i>steadying height</i>: the height between the balance point and a point the book gives above the keel, about which the centre of the water pushed aside seems to swing for a small heel. Evita’s book gives that point 7.6 m above the keel; her balance point is 6.8 m up, so her steadying height is 0.8 m.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 30 t, 8 m out, beam 20 m">
+7.6 - 6.8 = 0.8 \text{ m} @@ steadying height
+30 \times 8 \div 12\,030 \approx 0.02 \text{ m} @@ balance point moves out
+0.02 \div 0.8 = 0.025 @@ slope of the deck
+\htmlClass{new}{20 \times 0.025 = 0.5 \text{ m}} @@ one deck edge below the other
+  </pre>
+  <p data-pid="346265">A crane’s load acts from the head of its arm the moment it leaves the deck, so swinging it out lists the ship as if the weight were already there. Weight raised high also lifts the balance point and shrinks the steadying height, which makes the same turning effect list the ship further.</p>
+  <p data-pid="ec42a3">List technique: <b>a weight off the centreline moves the balance point sideways by its weight times its distance out over the ship’s weight, and for a small list the deck’s side-to-side slope is that shift over the steadying height, the gap from the balance point up to the book’s swing point.</b> A ship whose balance point is above the swing point has no steadying height: she will not stand upright, and lolls to one side. Lists measured as angles wait for rung 21.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·marine.3.1</span><span class="ph understand">understand</span>How does a weight placed off the centreline list a ship, and what in the ship decides how far?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13marine4">
+  <h2 class="sthead"><span class="stno">13marine4</span>A Half-Full Tank Makes a Ship Less Steady</h2>
+  <p data-pid="076dad">Evita’s ship has a fuel tank 20 m long and 10 m wide, half full. When the ship leans, the fuel runs to the low side, and its balance point goes with it. The ship behaves as if her own balance point had risen. From here on, that seeming rise is the <i>slack-tank loss</i> of steadying height.</p>
+  <p data-pid="33a932">The loss is the liquid’s density times a stiffness of the free surface, over the ship’s weight. For a rectangular surface the stiffness is its length times its width cubed, over twelve; why the twelve and the cube is a sum over slices, waiting for rung 15. The width enters cubed, so a wall down the middle of the tank, making two tanks each half as wide, cuts the loss to a quarter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: fuel of density 0.9 t per cubic metre">
+20 \times 10^3 \div 12 \approx 1667 @@ one tank, 20 m by 10 m
+0.9 \times 1667 \div 12\,000 \approx 0.125 \text{ m} @@ loss of steadying height
+2 \times (20 \times 5^3 \div 12) \approx 417 @@ two tanks, 5 m wide
+\htmlClass{new}{0.9 \times 417 \div 12\,000 \approx 0.031 \text{ m}} @@ a quarter of the loss
+  </pre>
+  <p data-pid="60c45f">A tank pressed full or pumped empty has no free surface and costs nothing. So a careful plan keeps as few tanks slack as it can, and takes fuel from one tank at a time.</p>
+  <p data-pid="dfb848">Slack-tank technique: <b>liquid free to run in a part-full tank lowers the steadying height by its density times its surface’s stiffness over the ship’s weight; for a rectangular surface the stiffness is length times width cubed over twelve, so dividing a tank lengthwise into n tanks divides the loss by n squared, and a full or empty tank loses nothing.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·marine.4.1</span><span class="ph understand">understand</span>Why does a part-full tank make a ship less steady, and why does a wall down its middle help so much?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13marine5">
+  <h2 class="sthead"><span class="stno">13marine5</span>Adding up a Loading Plan, and Finishing It With Ballast</h2>
+  <p data-pid="ba9572">Before loading, Evita adds up the plan: each weight with its height above the keel and its distance forward of the middle, aft counted negative. Summed turning effects over the summed weight place the balance point, as 12phys4 found a balance point.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>item</th><th>tonnes</th><th>height, m</th><th>forward, m</th></tr>
+    <tr><th>empty ship</th><td>4000</td><td>8.0</td><td>−3</td></tr>
+    <tr><th>hold 1</th><td>2500</td><td>5.0</td><td>35</td></tr>
+    <tr><th>hold 2</th><td>2500</td><td>5.0</td><td>5</td></tr>
+    <tr><th>hold 3</th><td>2000</td><td>5.5</td><td>−25</td></tr>
+    <tr><th>fuel and water</th><td>800</td><td>2.0</td><td>−40</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s plan">
+4000 + 2500 + 2500 + 2000 + 800 = 11\,800 \text{ t} @@ the ship’s weight
+69\,600 \div 11\,800 \approx 5.90 \text{ m} @@ balance point’s height
+6000 \div 11\,800 \approx 0.51 \text{ m} @@ forward of the middle
+7.4 - 5.90 - 0.10 = 1.40 \text{ m} @@ steadying height, slack tanks off
+  </pre>
+  <p data-pid="8d34a7">At 11,800 t the book puts the centre of the water pushed aside on an even keel at the middle, the swing point 7.4 m up, the tipping rate 150 and the tipping centre 2 m aft. The balance point lies 0.51 m forward of that centre, so the ship would trim by the bow, which lifts the propeller and makes her steer badly. Evita wants her 30 cm deeper at the stern than the bow. She fills the after end tank, 56 m aft of the middle, and fills it full so it adds no slack-tank loss.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ballast to finish the trim">
+11\,800 \times 0.51 \div 150 \approx 40 \text{ cm} @@ by the bow as planned
+(40 + 30) \times 150 = 10\,500 \text{ t m} @@ turning effect needed
+\htmlClass{new}{10\,500 \div (56 - 2) \approx 195 \text{ t}} @@ ballast in the after tank
+  </pre>
+  <p data-pid="368818">Loading-plan technique: <b>add every weight with its height and its distance along the ship; the sums over the total weight place the balance point; the steadying height is the book’s swing point less its height less the slack-tank losses, and the trim is the weight times the gap between the balance point and the even-keel centre of the water pushed aside, over the tipping rate; ballast then corrects the trim by its weight times its distance from the tipping centre.</b> A ship’s loading computer does these sums, and also checks how the plan bends the hull, which waits for the beam pages.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·marine.5.1</span><span class="ph understand">understand</span>How does a loading plan find where a ship’s balance point lies, and how is ballast then chosen to set the trim?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13marine6">
+  <h2 class="sthead"><span class="stno">13marine6</span>Moves to Watch Out For</h2>
+  <p data-pid="1e0108">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{tip} = \text{load} \times \text{distance from the middle}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the ship tips about the balance point of its waterline, not its middle (13marine2)
+\text{trim change shared half and half}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; bow and stern share it by their distances from the tipping centre (13marine2)
+\text{a crane load lists the ship only once landed}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it acts from the head of the crane’s arm as soon as it lifts (13marine3)
+\text{a half-full tank is as steady as a full one}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; its free surface lowers the steadying height (13marine4)
+\text{list slope} = \text{steadying height} \div \text{shift}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the slope is the shift over the steadying height (13marine3)
+\text{fill the ballast tank half way} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it sets the trim but adds a slack-tank loss; press it full (13marine5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·marine.6.1</span><span class="ph understand">understand</span>Which move above turns the list’s fraction upside down, and how is the slope of a listing deck found instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·marine.7.1</span><span class="tagq">do</span>Choose a ship’s weight, length, long steadying height and tipping centre, then a load and where it goes, and find the new draughts at bow and stern.</div>
+  <div class="chq"><span class="chid">13·marine.7.2</span><span class="tagq">make</span>Make a loading plan for a ship of your own design, with cargo, fuel and ballast, that floats with a chosen trim and keeps its steadying height above a chosen least value.</div>
+  <div class="chq"><span class="chid">13·marine.7.3</span><span class="tagq">converse</span>A load over the tipping centre changes no trim. Decide whether a load that changes no trim must have been placed over the tipping centre, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">13·marine.7.4</span><span class="tagq">edge</span>Say what happens to a ship’s list for a given turning effect as its balance point rises toward the swing point, and what happens when it passes it.</div>
+  <div class="chq"><span class="chid">13·marine.7.5</span><span class="tagq">open</span>A plan can be steady enough to be safe yet so steady that the ship rolls sharply and hard. Say what you would compare to choose a steadying height for a given ship and cargo, and what you could not settle without trials at sea.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13auto4.html">← 13·auto4 · how does a macerating pump grind and push?</a><a href="r13aero.html">13·aero · where must the weight sit for a plane to fly straight? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1ad563">The tipping rate is the <b>moment to change trim one centimetre</b> (<b>MCTC</b>), and the long steadying height is the <b>longitudinal metacentric height</b> (<b>GM<sub>L</sub></b>), close to the distance from the centre of buoyancy up to the <b>longitudinal metacentre</b>, <b>BM<sub>L</sub></b>, which is the waterplane’s <b>second moment of area</b> over the volume displaced. The tipping centre is the <b>centre of flotation</b> (<b>LCF</b>); the marks at bow and stern are the <b>forward and after perpendiculars</b>, and the distance between them the <b>length between perpendiculars</b>. The balance point is the <b>centre of gravity</b>, G, with its height <b>KG</b> and its place along the ship <b>LCG</b>; the centre of the water pushed aside is the <b>centre of buoyancy</b>, B, at <b>LCB</b>. A steady lean is a <b>list</b>, as opposed to a <b>heel</b> from wind or turning; the swing point is the <b>transverse metacentre</b>, M, at height <b>KM</b>, and the steadying height is the <b>metacentric height</b>, <b>GM</b>. A ship with G above M is unstable upright and lies at an <b>angle of loll</b>. The slack-tank loss is the <b>free surface effect</b> or <b>free surface correction</b>, and the stiffness is the free surface’s <b>second moment of area</b>; a tank pressed full is <b>pressed up</b>. Trim by the stern is <b>trim by the stern</b>, the tanks at the ends are the <b>forepeak</b> and <b>afterpeak</b> tanks, and the sums are the <b>loading plan</b> or <b>stowage plan</b>, checked by a <b>loading computer</b>, which also finds <b>shear forces</b> and <b>bending moments</b>. Footings 1, 2 and 5 together are <b>ship stability</b> and <b>trim</b> calculation.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="fde644">Pierre Bouguer named the metacentre in his book on ships of 1746, and Leonhard Euler worked on the stability of ships in the same years. Rules for a least metacentric height are set by the International Maritime Organization’s Intact Stability Code, which in its 2008 form asks for at least 0.15 m in the upright condition.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

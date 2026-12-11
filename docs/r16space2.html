@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·space2 · What Does Launch Do to a Spacecraft?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16space.html">← 16·space how do rocket engines feed themselves?</a><a href="r16marine3.html">next: 16·marine3 how does a hull hold back the deep? →</a></p>
+  <div class="tags"><span class="tag vcls">launch vehicle</span><span class="tag space">16·space2 · spacecraft</span></div>
+  <h1>What Does Launch Do to a Spacecraft?</h1>
+  <p data-pid="89dcda">What does launch do to a spacecraft? For about ten minutes a satellite rides on top of a rocket, bolted to a cone at its tip, under a fairing that keeps the wind off. In that time it is pressed down harder and harder as the rocket burns away its own mass, shaken by the engines and the air, and battered by sound loud enough to flex its panels. The air round it is pumped out by the climb itself. Then, in orbit, it meets two things that never stop: fast particles that wear its electronics and flip its memory, and the vacuum, which draws gas out of its own materials. This page follows each load in turn, from the steady push to the last whiff of gas, and how designers size for it and prove it on the ground before the craft ever leaves.</p>
+  <p class="gesture" data-pid="ed5ef8">The steady push is thrust over mass, so it climbs to a peak just before each stage shuts down, and engines are throttled to cap it. The craft must also be stiff enough that its own shaking rate stays clear of the rocket’s, which by units goes as the square root of stiffness over mass. Shaker tables, sound chambers and vacuum chambers each test one of the loads above the expected level. Particles are handled by thickness, tough parts, memory that corrects itself and spare power; air is let out through vents on the way up, and materials are chosen and baked so that what seeps out cannot fog the optics.</p>
+</header>
+
+<section class="class step" data-step="16space21">
+  <h2 class="sthead"><span class="stno">16space21</span>The Steady Push, Counted in g</h2>
+  <p data-pid="bb9149">Randy’s team builds a satellite of 1000 kg that rides on a two-stage rocket. On the pad the satellite rests on its cone with its own weight, one g in 16mech41’s count. Once the rocket lifts off, what presses the satellite onto the cone is not gravity, which pulls the rocket and the satellite alike, but the engines’ thrust passed up through the structure. By the second law (13phys5), the push felt is the thrust over the whole rocket’s mass.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a made-up first stage, thrust 7000 kN">
+n = \tfrac{T}{m g} @@ the push felt, in g
+\text{lift-off, } m = 500 \text{ t}:\ n \approx 1.4 @@ 7000 over 500 times 9.8
+\text{near burn-out, } m = 150 \text{ t}:\ n \approx 4.8 @@ the same thrust, a third of the mass
+\htmlClass{new}{\text{cone load: } 1000 \cdot 4.8 \cdot 9.8 \approx 47 \text{ kN}} @@ what the cone must carry
+  </pre>
+  <p data-pid="3e7693">Because the propellant is most of the mass, the push climbs all the way to the moment each stage shuts down, then drops almost to nothing, and the next stage starts it again. To keep it under a cap, rockets throttle back their engines or shut some down before the end of the burn. Winds aloft and steering add a smaller push sideways. Each rocket’s guide for its customers prints these as a few boxes of axial and sideways g that must be carried at the same time, and the satellite’s cone, frame and brackets are sized for every box, with 12strc6’s margin on top.</p>
+  <p data-pid="c549f8">From here on, a <i>steady push</i> is the part of a launch load that changes slowly enough to be treated as a weight: the mass times n times g.</p>
+  <p data-pid="bb6fb4">Steady-push technique: <b>a craft riding a rocket is pressed down by the thrust over the rocket’s whole mass, so the push in g rises as propellant burns and peaks just before each stage shuts down; the rocket caps it by throttling, and the craft is sized to carry its own mass times the axial and sideways g of each combined case, with a margin.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space2.1.1</span><span class="ph understand">understand</span>Why does the push on a payload grow during a stage’s burn, and why is gravity not part of what presses it onto its mount?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space22">
+  <h2 class="sthead"><span class="stno">16space22</span>Stiff Enough to Stay Out of Step</h2>
+  <p data-pid="d72524">Sized for strength alone, Randy’s cone could be a few tenths of a millimetre of aluminium. It is far thicker, because the rocket asks something else: that the satellite on its cone ring at its own rate well above the rocket’s low shaking. A mass on a spring, nudged, swings back and forth at a rate fixed by the spring and the mass (16phys4). Match units as in 13phys21: the rate, in swings per second, can depend only on the spring’s rate k in newtons per metre and the mass m.</p>
+  <pre class="lines" data-k="ember" data-label="any mass on a spring">
+f = C\,k^{a}\,m^{b} @@ C a pure number
+\text{kg: } 0 = a + b,\ \ \text{s: } {-1} = -2a @@ N is kg m per s squared
+\htmlClass{new}{f = C \sqrt{k/m}} @@ four times the stiffness, twice the rate
+  </pre>
+  <p data-pid="18ab32">The pure number C is one over twice π; rung 21’s arcs show why. Say the rocket asks for at least 35 swings a second along its length, a typical floor (not yet revisited).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stiffness Randy’s cone needs">
+k \ge m\,(2\pi f)^2 @@ turned round
+= 1000 \cdot 220^2 \approx 4.8 \times 10^{7} \text{ N/m} @@ 2π · 35 ≈ 220
+\htmlClass{new}{\text{twice the mass: } \sqrt2 \text{ times lower rate}} @@ so heavy craft need stiffer cones
+  </pre>
+  <p data-pid="494a98">Why the floor? The rocket shakes most at low rates: its long body bends slowly, and its engines can fall into step with the fuel lines, each surge of thrust squeezing the lines and feeding the next surge. A satellite that rang at the same rate would take each push in step and swing ever wider. Above the floor, the two models are joined and run together, the rocket maker’s and the satellite maker’s, to find the loads that really pass between them. Own-rate technique: <b>a craft on its mount rings at a rate that grows as the square root of the mount’s stiffness over the craft’s mass, so keep that rate above the floor the rocket sets, by stiffening the mount and the craft or by lightening it; the floor keeps the craft out of step with the rocket’s slow bending and engine surges.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space2.2.1</span><span class="ph understand">understand</span>Why does a launch vehicle demand that its payload ring above a set rate, and how do stiffness and mass move that rate?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space23">
+  <h2 class="sthead"><span class="stno">16space23</span>On the Shaker Table</h2>
+  <p data-pid="eb908d">Before Randy’s satellite is shipped, it is bolted to a shaker table: a heavy plate driven by a giant loudspeaker coil, which can shake a tonne of satellite along one direction at a time. Three runs are made, one along each direction, with the table turned or the satellite turned on it.</p>
+  <p data-pid="010bfa">First a gentle sweep from a few swings a second up to a hundred or so finds the satellite’s own rates, read from small sensors glued to it: at each own rate the sensor’s motion leaps above the table’s. Then comes the hard run. A slow sweep at the launch levels copies the engines’ and the body’s shaking; a burst of random shaking, every rate at once, copies the roar passed up through the structure. Last, the gentle sweep is repeated.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the order of one run">
+\text{gentle sweep: own rates} @@ the fingerprint
+\text{hard sweep, then random} @@ above flight levels
+\htmlClass{new}{\text{gentle sweep again: compare}} @@ a moved rate means something loosened
+  </pre>
+  <p data-pid="01767d">The first unit built, which never flies, is shaken at twice the shaking power expected in flight for twice as long; flight units get the flight level only, so the test does not wear them out (not yet revisited). Near each own rate the table’s input is cut back, so the satellite is not driven harder there than the coupled models say the rocket can drive it. Shaker technique: <b>prove a craft against launch shaking on a table, one direction at a time: record its own rates with a gentle sweep, shake it with a sweep and random shaking above the expected level, cutting back at its own rates to the predicted loads, then sweep gently again; a rate that has moved shows a joint or part that has given.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space2.3.1</span><span class="ph understand">understand</span>How does a shaker table test show that a craft survived, beyond its still working afterwards?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space24">
+  <h2 class="sthead"><span class="stno">16space24</span>Sound That Shakes Panels</h2>
+  <p data-pid="3e35f6">At lift-off the engines’ roar bounces off the pad and comes back up round the rocket, and again near the speed of sound the air rushing over the fairing roars. Inside the fairing the sound reaches about 140 decibels, a pressure that swings above and below the air’s by about 200 pascals, hundreds of times a second (not yet revisited).</p>
+  <p data-pid="8872aa">A pressure on a face is a force on it (12phys32). Randy’s satellite has a folded solar panel of 4 m² that weighs 2 kg on each square metre, and a box of electronics of 100 kg with a face of 1 m².</p>
+  <pre class="lines" data-k="ember" data-label="this page: what a 200 Pa swing does">
+\text{panel: } \tfrac{200 \cdot 4}{8} = 100 \text{ m/s}^2 @@ about 10 g, back and forth
+\text{box: } \tfrac{200 \cdot 1}{100} = 2 \text{ m/s}^2 @@ about a fifth of a g
+\htmlClass{new}{a = \tfrac{p}{\text{mass per area}}} @@ area cancels
+  </pre>
+  <p data-pid="fb41b7">So sound matters for whatever is wide and light: solar panels, dish antennas, thin covers and large flat mirrors. Pads spray a flood of water under the engines at lift-off to soak up the roar, and the fairing is lined with thick blankets; both lower the level inside. Sound technique: <b>launch noise drives each part by the swinging pressure times its area, so its shaking goes as that pressure over its mass per area; wide light parts feel it most, and the level is lowered at the pad by water and inside the fairing by blankets.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space2.4.1</span><span class="ph understand">understand</span>Why does launch noise shake a wide light panel far more than a compact heavy box?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space25">
+  <h2 class="sthead"><span class="stno">16space25</span>In the Sound Chamber</h2>
+  <p data-pid="3940de">A shaker table pushes through the bolts at the base, so it cannot copy sound landing on every panel at once. For that, Randy’s satellite is wheeled into a sound chamber: a tall room with hard, slanted walls and no two walls parallel, so that sound bounces round it until it comes from every direction evenly. Horns in one wall, blown by a stream of nitrogen gas, fill it with roar at the launch level and above.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one acoustic test">
+\text{low run, then full run} @@ a step at a time
+\text{microphones round the craft} @@ the level is controlled
+\htmlClass{new}{\text{sensors on the panels}} @@ their shaking is what counts
+  </pre>
+  <p data-pid="58f9ce">Sound is split into bands of pitch (6phys1), and the chamber is driven so that each band matches the level the rocket maker prints for the inside of its fairing, plus the margin for the first unit. A newer method sets a ring of large loudspeakers round the craft in an ordinary hall, with microphones steering each band; it is cheaper, but the sound comes from a ring, not from everywhere, and its spread must be checked.</p>
+  <p data-pid="170f95">Acoustic technique: <b>test a craft against launch noise by filling a hard-walled room with sound that comes from every direction, driven band by band of pitch to the level printed for the fairing plus a margin, and read the panels’ sensors for their shaking; a shaker table cannot do this, since it drives only through the base.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space2.5.1</span><span class="ph understand">understand</span>Why is a craft tested in a sound chamber as well as on a shaker table, and what does the chamber control?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space26">
+  <h2 class="sthead"><span class="stno">16space26</span>Letting the Air Out on the Way Up</h2>
+  <p data-pid="dc5e1b">The fairing starts full of air at the pad’s pressure. Within two or three minutes the rocket is above nearly all the air, and the fairing’s vents have let its air out (not yet revisited). Any closed space on the satellite, a box, a blanket, a hollow strut, still holds air at the pad’s pressure, and now has nothing pressing back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a sealed box lid 0.3 m square">
+\Delta p \cdot A = 10^{5} \cdot 0.09 @@ 12phys32: difference times area
+\htmlClass{new}{= 9000 \text{ N on the lid}} @@ nearly a tonne’s weight
+  </pre>
+  <p data-pid="f00704">So every enclosed space is given vent holes big enough that the air leaves almost as fast as the fairing’s does. Blankets of shiny layers (13mech24) are pierced or slit for the same reason. Inside the fairing, the vents themselves are sized so that the fairing’s pressure falls smoothly, never pressing its walls outward too hard.</p>
+  <p data-pid="632d45">One more thing changes as the air thins. Between two wires at high voltage, a spark jumps most easily not at full pressure nor in a good vacuum but at a thin pressure in between, where the gas is sparse enough for its charged particles to speed up and dense enough for them to knock more loose. So high-voltage parts stay switched off during the climb, and until their own trapped gas has had time to leave. Venting technique: <b>give every closed space on a craft a vent big enough to follow the fairing’s fall in pressure, since an unvented space presses outward with the difference times its area; keep high-voltage parts off until the gas round them has gone, because a thin gas sparks more easily than air or vacuum.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space2.6.1</span><span class="ph understand">understand</span>Why must every closed space on a payload be vented, and why are high-voltage parts kept off during the climb?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space27">
+  <h2 class="sthead"><span class="stno">16space27</span>What Seeps Out in a Vacuum</h2>
+  <p data-pid="c5be03">Glues, paints, plastics and wire coatings hold water and light leftovers from their making. In a vacuum these seep out for weeks. Most drift away, but some land on the coldest surfaces nearby, often a camera’s lens, a star sensor’s window, or the cells of a solar panel, and stick as a thin film that blurs, darkens and changes how a coating takes in sunlight and glows heat away (9space5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the standard screening test, per material">
+\text{a day in vacuum at } 125\,^{\circ}\text{C} @@ a small sample
+\text{mass lost} \le 1\% @@ weighed before and after
+\htmlClass{new}{\text{caught on a plate at } 25\,^{\circ}\text{C} \le 0.1\%} @@ the part that would fog optics
+  </pre>
+  <p data-pid="aabaab">Materials that pass go on an approved list. The finished satellite is then baked in a vacuum chamber, warmer than it will run in orbit, while a cold plate catches what comes off and is weighed, until the rate has fallen low (9space7). Lenses are given covers that open only after the first weeks. Carbon fibre parts (9strc) take up water from the air on the ground and shrink a little as it leaves in orbit, which can throw a telescope out of focus, so they are dried and kept under dry nitrogen until launch.</p>
+  <p data-pid="a0508a">Seepage technique: <b>in a vacuum, materials give off trapped water and light leftovers that condense on the coldest nearby surfaces, so screen every material by the mass it loses and the share that condenses on a cool plate, bake the finished craft in vacuum before launch, keep cold optics covered at first, and keep fibre parts dry so they do not shrink in orbit.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space2.7.1</span><span class="ph understand">understand</span>Why do materials matter to a spacecraft’s optics in a vacuum, and how are they screened and treated before launch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space28">
+  <h2 class="sthead"><span class="stno">16space28</span>Fast Particles: Slow Wear and Sudden Flips</h2>
+  <p data-pid="4691bd">In orbit, Randy’s satellite flies through particles far faster and more energetic than any light lump of 8phys5: protons and electrons held by the Earth’s magnetism in two belts round it, bursts of protons thrown out by the Sun, and a thin rain of bare nuclei from far beyond the Sun. They do harm in two ways.</p>
+  <p data-pid="2ff621">Slowly, each particle passing through a chip leaves a little charge trapped in its insulating layers, and each passing through a solar cell knocks atoms out of place. Year by year chips drift until they fail, and the cells give less power. Suddenly, one heavy particle can leave a trail of charge that flips a stored bit from 0 to 1, or switches on a hidden path through a chip that draws a large current until the power is cut.</p>
+  <pre class="lines" data-k="ember" data-label="this page: made-up figures of the usual shape">
+\text{flips} = \text{rate per bit} \times \text{bits} \times \text{days} @@ counting
+10^{-7} \cdot 10^{9} \cdot 1 = 100 \text{ a day} @@ one gigabit of memory
+\text{cells: } 0.97^{15} \approx 0.63 @@ 3% lost each year, 15 years
+\htmlClass{new}{\text{need } 1 \text{ kW at the end: fit } 1.6 \text{ kW}} @@ size for the end of life
+  </pre>
+  <p data-pid="007b32">Remedies come in layers. A few millimetres of aluminium round the electronics stop most belt electrons and slow protons, but thicker walls buy less and less, and the heaviest nuclei pass through any wall a craft can carry; how fast a wall cuts the flow is an exponential, rung 17’s. Chips are chosen or made to bear the wear. Memory stores extra check bits in each word, so a single flip is found and put right, and a sweep reads and rewrites every word often enough that two flips rarely land in one word between sweeps. Power lines carry limiters that cut and restore power when a chip draws too much.</p>
+  <p data-pid="b5a2b0">Particle technique: <b>fast particles in orbit wear chips and solar cells slowly and flip bits or open current paths suddenly; size power for the end of life, shield with a few millimetres where it pays, choose tough parts, store check bits and sweep the memory faster than flips pile up, and guard power lines so a stuck chip is reset.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space2.8.1</span><span class="ph understand">understand</span>What are the two ways fast particles in orbit harm a spacecraft’s electronics, and what remedy answers each?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space29">
+  <h2 class="sthead"><span class="stno">16space29</span>Moves to Watch Out For</h2>
+  <p data-pid="edb4df">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the push is greatest at lift-off}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it climbs as propellant burns and peaks just before shut-down (16space21)
+\text{double the mount’s stiffness, double the rate}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the rate goes as the square root of stiffness over mass (16space22)
+\text{strong enough, so stiff enough}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the rocket also sets a floor on the own rate; stiffness, not strength, sizes the cone (16space22)
+\text{the shaker table covers the noise too}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it drives only through the base; wide light panels need the sound chamber (16space25)
+\text{seal the boxes to keep them clean}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; an unvented box presses out with the pressure difference times its area (16space26)
+\text{a thicker wall stops every particle}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; returns shrink and the heaviest nuclei pass any wall; use check bits and tough parts too (16space28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space2.9.1</span><span class="ph understand">understand</span>Which move above mistakes how a launch vehicle’s push on its payload changes during a burn, and when is that push greatest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·space2.10.1</span><span class="tagq">do</span>Make up a two-stage rocket’s thrust and masses, find the push in g on its payload at the start and end of each burn, and say what throttle setting would hold the peak under a cap of your choosing.</div>
+  <div class="chq"><span class="chid">16·space2.10.2</span><span class="tagq">make</span>Make up a craft with one wide light part and one compact heavy part, find the shaking each feels from a given launch noise, and say which test would find a weakness in each.</div>
+  <div class="chq"><span class="chid">16·space2.10.3</span><span class="tagq">converse</span>A craft whose own rate is above the floor is stiff enough. Decide whether a craft that passes the shaker test must also have its own rate above the floor, and give a reason.</div>
+  <div class="chq"><span class="chid">16·space2.10.4</span><span class="tagq">edge</span>Say what the push in g on a payload becomes as a stage’s propellant runs out to nothing, and why rockets never let it get there at full thrust.</div>
+  <div class="chq"><span class="chid">16·space2.10.5</span><span class="tagq">open</span>Some designers propose mounts that damp the rocket’s shaking with soft springs and rubbing parts between rocket and payload. Say what you would need to know to judge whether such a mount could let a craft be built lighter.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16space.html">← 16·space · how do rocket engines feed themselves?</a><a href="r16marine3.html">16·marine3 · how does a hull hold back the deep? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="ea9d74">The steady push is the <b>quasi-static load</b>, given as <b>load factors</b> in a <b>payload user’s guide</b>; the cone is the <b>payload adapter</b>, often held by a <b>clamp band</b>; the joined rocket and payload models run in a <b>coupled loads analysis</b>. The own rate is the <b>natural frequency</b> or <b>fundamental frequency</b>, the floor a <b>minimum frequency requirement</b>, and the engines falling into step with the fuel lines is <b>pogo oscillation</b>. The shaker table is an <b>electrodynamic shaker</b>; its runs are a <b>low-level sine survey</b> or <b>signature</b>, a <b>sine vibration test</b> and a <b>random vibration test</b>, the cut-backs are <b>notching</b>, and the first unit and flight units are tested to <b>qualification</b> and <b>acceptance</b> levels. The sound chamber is a <b>reverberant acoustic chamber</b>, the loudspeaker method <b>direct field acoustic testing</b>, the bands <b>octave bands</b>, the pad flood the <b>sound suppression system</b> and the level the <b>sound pressure level</b>. The spark at a thin pressure follows <b>Paschen’s law</b> and is called <b>corona</b> or <b>arcing</b>. The seeping is <b>outgassing</b>, the film <b>molecular contamination</b>, the screening test <b>ASTM E595</b>, measuring <b>total mass loss</b> and <b>collected volatile condensable material</b>, and the baking a <b>bakeout</b>. The belts are the <b>Van Allen radiation belts</b>, the Sun’s bursts <b>solar particle events</b>, the nuclei <b>galactic cosmic rays</b>; the slow wear is a <b>total ionizing</b> effect and <b>displacement damage</b>, the flips <b>single-event upsets</b>, the current paths <b>single-event latch-up</b>; tough parts are <b>radiation-hardened</b>, the check bits an <b>error-correcting code</b>, and the sweep <b>memory scrubbing</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c16224">James Van Allen’s team found the belts in 1958 from the counts of the first American satellites. Pogo shook rockets in the early 1960s and badly on an uncrewed test flight in 1968, after which accumulators were fitted to the fuel lines. J. T. Wallmark and S. M. Marcus predicted in 1962 that single particles could upset small circuits, and D. Binder, E. C. Smith and A. B. Holman reported upsets aboard a satellite in 1975. Friedrich Paschen measured the spark law in 1889. The outgassing screening test was standardised in the 1970s (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

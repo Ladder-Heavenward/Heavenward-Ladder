@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12·aero2 · How Does a Wing Make Lift?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r12marine5.html">← 12·marine5 how does a hovercraft float on air?</a><a href="r12aero3.html">next: 12·aero3 how long a runway, and how fast a climb? →</a></p>
+  <div class="tags"><span class="tag vcls">prop aircraft</span><span class="tag aero">12·aero2 · aircraft</span></div>
+  <h1>How Does a Wing Make Lift?</h1>
+  <p data-pid="5a29be">How does a wing make lift? A wing moving through the air turns the air passing it downward, and the air pushes the wing up the other way, as 12aero1’s rotor pushed back on its body. How much it lifts depends on the shape of its section, the angle at which it meets the air, the air’s density, its speed and its area. 12mech36 met the rule for a car’s wing pressing down; this page turns it right way up and asks what keeps an aircraft in the air. It names the parts of a wing’s section, solves the rule for the share of lift a wing must give at each speed, finds the angle that gives it, shows where the air lets go and the wing stops lifting, and finds the slowest speed at which an aircraft can stay up.</p>
+  <p class="gesture" data-pid="4b25c3">In level flight the lift equals the weight. Write the lift as 12mech36 did: half the air’s density times the speed squared, times the area, times a share set by the wing’s shape and angle; solve for whichever is wanted. Below the stall the share grows on a straight line with the angle (9e4). At the stall the share is at its greatest, and the speed comes out of a square root, taken by 12f’s averaging.</p>
+</header>
+
+<section class="class step" data-step="12aero21">
+  <h2 class="sthead"><span class="stno">12aero21</span>A Wing’s Section</h2>
+  <p data-pid="6416ba">Sarah walks round the wing of her light training aircraft, which has one propeller and weighs about 10,000 N, using 5mech35’s 10 N for each kilogram. Seen from the tip, the wing is rounded at the front, sharp at the back, and curved more on top than below. It is 1.5 m from front to back.</p>
+  <p data-pid="2080ce">From here on, the wing’s <i>section</i> is its shape cut front to back; its <i>chord line</i> is the straight line from the front edge to the back edge; its <i>middle line</i> runs halfway between the top and bottom surfaces; and its <i>camber</i> is how far the middle line rises above the chord line at its highest, as a share of the chord. Her wing’s section is 12 in 100 thick and has a camber of 2 in 100.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s wing section">
+1.5 \times \tfrac{12}{100} = 0.18\ \text{m} @@ thickness, room for the spar and fuel
+1.5 \times \tfrac{2}{100} = 0.03\ \text{m} @@ camber, about 40 in 100 back from the front
+\htmlClass{new}{10\,000 \div 16 = 625\ \text{N each m}^2} @@ the push the 16 m² wing must carry
+  </pre>
+  <p data-pid="5be69a">Each part has its job. The rounded front lets the wing meet air coming from a range of directions without the air tearing away at the edge. The sharp back edge makes the air from top and bottom leave together, in one direction, angled down. The camber turns the air down even when the chord line meets the air head on. Below the wing the pressure is a little higher than the open air’s, above it a little lower; 625 N on each square metre is well under 1 in 100 of the open air’s pressure (12phys3).</p>
+  <p data-pid="db93df">Section technique: <b>a wing’s section is described by its chord line, from front edge to back edge, its thickness and its camber, each as a share of the chord; the rounded front takes the air from a range of directions, the sharp back edge sends it off downward in one stream, and the camber turns the air down even when the chord line meets the air head on.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·aero2.1.1</span><span class="ph understand">understand</span>What do the chord line, thickness and camber describe about a wing’s section, and what job does each part of the section do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12aero22">
+  <h2 class="sthead"><span class="stno">12aero22</span>The Lift Rule, Right Way Up</h2>
+  <p data-pid="fb709a">Sarah cruises level at 50 m/s through air of 1.2 kg each cubic metre. 12mech36 found a wing’s push as half the air’s density times the speed squared, times the area, times a share set by the wing. From here on, that share is the wing’s <i>lift share</i>. In level flight the lift must equal the weight.</p>
+<div class="eqline c6" data-tex="\text{lift} = \tfrac12 \rho v^2 \times S \times \text{lift share}"></div>
+  <pre class="lines" data-k="ember" data-label="this page: the share Sarah’s wing must give">
+\tfrac12 \times 1.2 \times 50^2 = 1500\ \text{N each m}^2 @@ at 50 m/s
+1500 \times 16 = 24\,000\ \text{N} @@ what a share of 1 would give
+10\,000 \div 24\,000 \approx 0.42 @@ the share needed at cruise
+\htmlClass{new}{10\,000 \div (375 \times 16) \approx 1.67} @@ at 25 m/s: a quarter of the push
+  </pre>
+  <p data-pid="010034">Half the speed needs four times the share, since the push per square metre goes as the speed squared (12mech2). The pilot cannot change the air’s density or the wing’s area in flight, and the weight falls only slowly as fuel burns, so the speed and the share trade against each other. In thinner air, on a hot day or a high field, the same share needs more speed; rung 14 takes that up (14nav3).</p>
+  <p data-pid="b0ba71">Lift-rule technique: <b>a wing’s lift is half the air’s density times the speed squared, times its area, times its lift share; in level flight the lift equals the weight, so the share needed is the weight over half the density times the speed squared times the area, and it grows four times when the speed halves.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·aero2.2.1</span><span class="ph understand">understand</span>How is the lift share a wing must give in level flight found, and how does it change as the speed falls?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12aero23">
+  <h2 class="sthead"><span class="stno">12aero23</span>The Angle the Wing Meets the Air</h2>
+  <p data-pid="0d1a4b">Sarah climbs with the chord line tilted 10 degrees above the horizon, while the aircraft’s path rises at 6 degrees. The air comes at the wing along the path, so the wing meets it at 4 degrees. From here on, that is the <i>angle of attack</i>: the angle between the chord line and the oncoming air, not the horizon and not where the nose points.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the angle of attack">
+10 - 6 = 4^\circ @@ climbing: chord less path
+\htmlClass{new}{0 - (-3) = 3^\circ} @@ gliding down at 3 degrees with the chord level
+  </pre>
+  <p data-pid="cbd573">For Sarah’s wing, from the maker’s wind tunnel, the lift share grows on a straight line with the angle (9e4), by about 0.1 for each degree, and is zero at 2 degrees below the chord line, because the camber lifts even when the chord meets the air head on. A wing with no camber gives no lift at an angle of zero.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the angle for each share">
+\text{share} = 0.1 \times (\text{angle} + 2) @@ the straight line
+0.42 = 0.1 \times (\text{angle} + 2) \Rightarrow 2.2^\circ @@ cruise at 50 m/s
+\htmlClass{new}{1.67 \Rightarrow 14.7^\circ} @@ at 25 m/s, if the line held: footing 4
+  </pre>
+  <p data-pid="5724fc">Angle technique: <b>the angle of attack is the angle between the chord line and the oncoming air, the chord’s angle above the horizon less the path’s; below the stall the lift share grows on a straight line with it, from zero at a small angle below the chord for a cambered section, or at the chord for one without camber.</b> To fly slower and stay level, the pilot raises the nose and so the angle.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·aero2.3.1</span><span class="ph understand">understand</span>What is a wing’s angle of attack measured from, and how does the lift share follow it below the stall?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12aero24">
+  <h2 class="sthead"><span class="stno">12aero24</span>Where the Air Lets Go</h2>
+  <p data-pid="cb1bac">Sarah slows further, raising the nose to keep level. The straight line holds only so far. Past about 15 degrees the air flowing over the top can no longer follow the curve to the back edge; it breaks away, starting at the back and spreading forward, and swirls behind the wing. The share stops rising and falls, and the drag climbs steeply.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>angle, degrees</th><th>0</th><th>4</th><th>8</th><th>12</th><th>15</th><th>17</th><th>20</th></tr>
+    <tr><th>lift share</th><td>0.2</td><td>0.6</td><td>1.0</td><td>1.35</td><td>1.5</td><td>1.3</td><td>1.0</td></tr>
+  </table></div>
+  <p data-pid="e5e2bc">From here on, the wing is <i>stalled</i> when its angle is past the one that gives the greatest share, the <i>stalling angle</i>. Sarah feels the aircraft shake as the swirls reach the tail, and the nose drops. Since the greatest share is 1.5, footing 2’s 1.67 at 25 m/s can never be reached: she cannot fly level that slowly with the wing as it is.</p>
+  <p data-pid="faf0e8">A small vane on the front edge, pushed up as the angle grows, sounds a horn a little before the stall. The wing is twisted so its tips meet the air at a smaller angle than its root, so the root stalls first and the roll strips (9aero2) near the tips keep working. The cure is to lower the nose and so the angle; pulling back only deepens the stall.</p>
+  <p data-pid="c26bf0">Stall technique: <b>the lift share rises with the angle only up to the stalling angle, about 15 degrees on a plain wing; past it the air leaves the top surface, the share falls and the drag climbs, so a stall is set by the angle, at any speed, and the cure is to lower the angle; wings are twisted so the part near the body stalls first and the roll strips keep working.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·aero2.4.1</span><span class="ph understand">understand</span>What happens to the air and to the lift share when a wing passes its stalling angle, and why is the cure to lower the angle and not to pull back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12aero25">
+  <h2 class="sthead"><span class="stno">12aero25</span>The Slowest Speed That Holds the Aircraft Up</h2>
+  <p data-pid="321395">From here on, the <i>stall speed</i> is the slowest level flight: the speed at which the share needed reaches the greatest the wing can give. Solving footing 2’s rule for the speed puts it under a square root, taken by 12f’s averaging. With flaps lowered, the hinged strips along the back of the wing near the body tilt down, adding camber, and the greatest share rises to 2.0.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s stall speeds">
+v^2 = \tfrac{2 \times 10\,000}{1.2 \times 16 \times 1.5} \approx 694 @@ flaps up
+v \approx 26.4\ \text{m/s} @@ square root by averaging (12f)
+v^2 = \tfrac{20\,000}{1.2 \times 16 \times 2.0} \approx 521 @@ flaps down
+\htmlClass{new}{v \approx 22.8\ \text{m/s}} @@ slower, so a shorter landing
+  </pre>
+  <p data-pid="0a4f5c">Sarah approaches to land at 1.3 times the flaps-down stall speed, about 30 m/s, a margin the book sets for gusts and turns. Lighter, the aircraft stalls slower: the speed goes as the square root of the weight, so at 8000 N it is 26.4 times the square root of 0.8, about 23.6 m/s. In a turn the wing must lift more than the weight; a turn that asks twice the weight raises the stall speed by the square root of 2. The angles of a banked turn are carried by rung 21.</p>
+  <p data-pid="6662be">Stall-speed technique: <b>the stall speed is the square root of twice the weight over the air’s density times the wing’s area times the greatest lift share; flaps raise the greatest share and lower the stall speed, a lighter aircraft stalls slower as the square root of the weight, and any lift asked beyond the weight raises the stall speed as the square root of that ratio.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·aero2.5.1</span><span class="ph understand">understand</span>How is the stall speed found from the greatest lift share, and how do flaps, weight and a turn each move it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12aero26">
+  <h2 class="sthead"><span class="stno">12aero26</span>Moves to Watch Out For</h2>
+  <p data-pid="c45447">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{no camber, no lift}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a wing without camber lifts once it meets the air at an angle (12aero23)
+\text{half the speed, twice the share}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the push goes as the speed squared, so half the speed needs four times the share (12aero22)
+\text{angle of attack} = \text{nose above horizon}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it is measured from the oncoming air, the chord’s angle less the path’s (12aero23)
+\text{a stall happens only when slow}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a stall is set by the angle, and can happen at any speed (12aero24)
+\text{pull back to climb out of a stall}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; lower the angle first; pulling back deepens the stall (12aero24)
+\text{twice the weight, twice the stall speed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the stall speed grows as the square root of the weight (12aero25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·aero2.6.1</span><span class="ph understand">understand</span>Which move above takes a speed for what is really set by an angle, and what does the footing it cites say instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">12·aero2.7.1</span><span class="tagq">do</span>Choose an aircraft’s weight, wing area and greatest lift share with and without flaps, and find its stall speeds and the approach speed with the book’s margin.</div>
+  <div class="chq"><span class="chid">12·aero2.7.2</span><span class="tagq">make</span>Make a table of lift share against angle of attack for a wing with no camber and one with camber, past the stall, and say where the two differ.</div>
+  <div class="chq"><span class="chid">12·aero2.7.3</span><span class="tagq">converse</span>Below the stall, a greater angle gives a greater lift share. Decide whether a greater lift share always comes from a greater angle, across the whole range of angles, and say why.</div>
+  <div class="chq"><span class="chid">12·aero2.7.4</span><span class="tagq">edge</span>Say what lift share a wing gives when the aircraft flies level at exactly its stall speed, and what its angle of attack is then.</div>
+  <div class="chq"><span class="chid">12·aero2.7.5</span><span class="tagq">open</span>Just how and where the air first breaks away from a wing’s top surface is still hard to predict from first principles. Say what you would measure on a wing in a wind tunnel to see where the air first lets go as the angle grows.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r12marine5.html">← 12·marine5 · how does a hovercraft float on air?</a><a href="r12aero3.html">12·aero3 · how long a runway, and how fast a climb? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="5a840a">A wing’s section is an <b>airfoil</b> or <b>aerofoil</b>, with a <b>leading edge</b> and a <b>trailing edge</b>; the chord line is the <b>chord line</b>, the middle line the <b>mean camber line</b>, and its rise the <b>camber</b>; the thickness share is the <b>thickness-to-chord ratio</b>. That air leaves a sharp trailing edge smoothly is the <b>Kutta condition</b>. The lift share is the <b>lift coefficient</b>, written C<sub>L</sub>, and the rule is the <b>lift equation</b>; half the density times the speed squared is the <b>dynamic pressure</b>, and weight over wing area is the <b>wing loading</b>. The oncoming air is the <b>relative wind</b>, the angle is the <b>angle of attack</b>, the straight line’s step is the <b>lift curve slope</b>, and its zero is the <b>zero-lift angle of attack</b>. Air breaking away is <b>flow separation</b>, the stalling angle the <b>critical angle of attack</b>, the greatest share the <b>maximum lift coefficient</b>, the shaking <b>buffet</b>, the vane a <b>stall warning</b> vane, and the twist <b>washout</b>. The stall speeds are <b>V<sub>S</sub></b> and, with flaps, <b>V<sub>S0</sub></b>; the approach speed is <b>V<sub>REF</sub></b>, flaps are <b>high-lift devices</b>, and lift over weight is the <b>load factor</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a1d5b2">George Cayley set out lift, drag and thrust as separate forces around 1799 and studied cambered wings. Horatio Phillips patented cambered wing sections, tested in a wind tunnel, in 1884, and Otto Lilienthal measured cambered wings in his book on bird flight in 1889. Wilbur and Orville Wright measured some two hundred small wing shapes in their own wind tunnel in 1901. Martin Kutta in 1902 and Nikolai Zhukovsky in 1906 tied a wing’s lift to the swirl of air round it, and Ludwig Prandtl’s school at Göttingen worked out thin wing sections and the lift of whole wings around 1918. The United States’ NACA published its families of wing sections from the 1930s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

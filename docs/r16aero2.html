@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·aero2 · How Hard Can a Plane Be Pulled?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16aero.html">← 16·aero how do flaps and slats let a plane land slowly?</a><a href="r16aero3.html">next: 16·aero3 what holds a wing on? →</a></p>
+  <div class="tags"><span class="tag vcls">prop aircraft</span><span class="tag aero">16·aero2 · aircraft</span></div>
+  <h1>How Hard Can a Plane Be Pulled?</h1>
+  <p data-pid="2a15bd">How hard can a plane be pulled? In a steep turn or a pull out of a dive the wing must lift more than the plane weighs, and every part of the plane, its engine, its fuel and its people, presses on what holds it by the same multiple. This page counts that multiple for a light propeller plane, reads the limits its makers must design to, finds from 14mech34’s lift how much pull the wing can give at each speed, draws all of it on one chart of speed against pull, and finds the speed below which a full pull on the stick stalls the wing before it can bend the plane.</p>
+  <p class="gesture" data-pid="6b6bc9">Pull is lift over weight. The most lift a wing can give grows as the square of the speed, so the most pull is the speed over the stall speed, squared. Where that square reaches the pull the structure was built for is the manoeuvring speed: below it the wing gives way first, above it the structure does.</p>
+</header>
+
+<section class="class step" data-step="16aero21">
+  <h2 class="sthead"><span class="stno">16aero21</span>Load Factor: Lift Over Weight</h2>
+  <p data-pid="a15c8e">Claire flies a four-seat propeller plane of 1,100 kg. In straight and level flight the wing lifts exactly the weight. She rolls into a steady turn, banked so the wings slope at 60°, and holds her height. A small dial on the panel, an accelerometer that reads in g as 16mech41’s jolt did, swings from 1 to 2. She feels pressed into her seat twice as hard.</p>
+  <p data-pid="464463">In the turn the lift leans over with the wing. Only its upward share holds the weight; the rest pulls the plane round the turn. At a 60° bank the upward share is exactly half the lift: fold an equal-sided triangle down its middle and the short side is half the long one. So the lift must be twice the weight.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s turn, banked 60°">
+\text{upward share} = \tfrac12 L = W @@ holds the height
+L = 2W @@ 
+\htmlClass{new}{n = L / W = 2} @@ the load factor
+  </pre>
+  <p data-pid="5e09a3">From here on, the <i>load factor</i> n is the lift over the weight. Every part of the plane is pressed on its supports by n times its own weight: at n = 2 the 140 kg engine pulls on its mount with about 2,750 N, and the wing roots carry twice the weight of everything in the body. Other banks give other factors; the rule between bank and load factor needs rung 21’s cos.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>bank</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>70°</th><th>75°</th></tr>
+    <tr><th>load factor</th><td>1</td><td>1.15</td><td>1.41</td><td>2</td><td>2.92</td><td>3.86</td></tr>
+  </table></div>
+  <p data-pid="faf833">Load-factor technique: <b>the load factor is lift over weight; it is what an accelerometer in the plane reads, every part is pressed on its supports by that many times its weight, and in a level turn it grows with the bank, reaching 2 at 60°.</b> A pull out of a dive raises it the same way; a push over the top of 13phys32’s arc takes it to 0, and a harder push makes it negative, with the people hanging in their straps.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·aero2.1.1</span><span class="ph understand">understand</span>What does the load factor measure, and why must the lift exceed the weight in a level banked turn?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16aero22">
+  <h2 class="sthead"><span class="stno">16aero22</span>What the Structure Must Hold</h2>
+  <p data-pid="731bfb">Randy designs light planes. Before he draws a single rib he must know the load factor his plane must take, and the rules give it by how the plane will be flown. From here on, the <i>limit load factor</i> is the largest the plane is expected ever to meet in service, and the <i>breaking load</i> is the limit times a margin of 1.5.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>kind of plane</th><th>pull up, limit</th><th>push down, limit</th></tr>
+    <tr><th>everyday flying</th><td>3.8</td><td>−1.52</td></tr>
+    <tr><th>light aerobatics, spins</th><td>4.4</td><td>−1.76</td></tr>
+    <tr><th>full aerobatics</th><td>6</td><td>−3</td></tr>
+    <tr><th>jet airliner</th><td>2.5</td><td>−1</td></tr>
+    <tr><th>light plane, flaps down</th><td>2</td><td>0</td></tr>
+  </table></div>
+  <p data-pid="66d032">At the limit the structure must bend and spring back with nothing left bent. At the breaking load it may bend for good but must not break, and hold for at least three seconds. Makers prove it on the ground: a whole airframe is hung in a rig and pulled by many jacks through levers that spread the pull like the lift, up to 1.5 times the limit.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s plane, everyday flying">
+W = 1100 \times 9.81 \approx 10\,800 \text{ N} @@ 
+3.8 \times 10\,800 \approx 41\,000 \text{ N} @@ limit lift
+\htmlClass{new}{1.5 \times 41\,000 \approx 61\,500 \text{ N}} @@ breaking lift
+  </pre>
+  <p data-pid="c1467c">Limit technique: <b>a plane is built so that, at its heaviest, it springs back unharmed from its limit load factor and does not break below 1.5 times it; the limit is set by how it will be flown, and the push-down limit is smaller, because pilots rarely push hard and a wing shaped to lift upward lifts downward poorly.</b> A heavier plane gets no extra margin: the same g on more weight is more load, so its maximum weight is written into its limits.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·aero2.2.1</span><span class="ph understand">understand</span>What is the difference between the limit load factor and the breaking load, and why is the push-down limit smaller than the pull-up one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16aero23">
+  <h2 class="sthead"><span class="stno">16aero23</span>The Most Pull at Each Speed</h2>
+  <p data-pid="fa36fd">Claire slows to 30 m/s and pulls back hard. The nose rises, the dial reaches only about 1.3, the stall warning sounds and the wing stops lifting more. At low speed the wing cannot make a large load factor at all.</p>
+  <p data-pid="faba4e">By 14mech34 the lift is ½ρ times the wing’s area times the speed squared times the lift number, and the lift number has a top value: tilt the wing past it and the air breaks away from the top surface. From here on, the <i>stall speed</i> is the speed at which the top lift number just holds the weight, at load factor 1. At any other speed, the most lift over the weight is the ratio of the squares.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s wing, 16 m², top lift number 1.6">
+W = \tfrac12 \rho\, v_s^2\, S\, C_{\max} @@ stall speed, at n = 1
+v_s = \sqrt{\dfrac{2 \times 10\,800}{1.225 \times 16 \times 1.6}} @@ 
+v_s \approx 26.2 \text{ m/s} @@ about 94 km/h
+n_{\max} = \dfrac{\tfrac12 \rho v^2 S C_{\max}}{\tfrac12 \rho v_s^2 S C_{\max}} @@ 
+\htmlClass{new}{n_{\max} = (v / v_s)^2} @@ 
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>speed, m/s</th><th>26.2</th><th>30</th><th>40</th><th>51</th><th>60</th></tr>
+    <tr><th>most load factor</th><td>1</td><td>1.31</td><td>2.33</td><td>3.79</td><td>5.24</td></tr>
+  </table></div>
+  <p data-pid="7f37e0">Most-pull technique: <b>a wing at speed v can give at most (v/v_s)² times the weight in lift, where v_s is its stall speed at load factor 1; read the other way, a plane held at load factor n stalls at √n times v_s.</b> In Claire’s 60° turn the wing stalls at √2 × 26.2, about 37 m/s, well above the stall speed in her book. Flaps raise the top lift number and lower v_s, which is why they come out for landing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·aero2.3.1</span><span class="ph understand">understand</span>Why does the most load factor a wing can give grow as the square of the speed, and how does the stall speed change when the plane is held at a higher load factor?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16aero24">
+  <h2 class="sthead"><span class="stno">16aero24</span>The Envelope: Speed Against Load Factor</h2>
+  <p data-pid="6e15fd">Randy draws one chart for Claire’s plane: speed across, load factor up. Every way the plane may be flown is a point on it. From here on, the <i>envelope</i> is the region of the chart the plane is built for, and he fixes its edges one by one.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>edge</th><th>where it runs</th><th>what sets it</th></tr>
+    <tr><th>top left</th><td>curve n = (v/26.2)² up to 3.8</td><td>the wing stalls</td></tr>
+    <tr><th>top</th><td>n = 3.8 out to the dive speed</td><td>the limit load factor</td></tr>
+    <tr><th>right</th><td>upright line at the dive speed, 85 m/s</td><td>flutter, controls, the windscreen</td></tr>
+    <tr><th>bottom left</th><td>curve n = −(v/33.1)² down to −1.52</td><td>the wing stalls upside down</td></tr>
+    <tr><th>bottom</th><td>n = −1.52 to the cruise speed, 66 m/s, then a straight line up to 0 at the dive speed</td><td>the push-down limit</td></tr>
+  </table></div>
+  <p data-pid="f3a455">Upside down the wing’s top lift number is only about 1, not 1.6, so its stall speed is √1.6 times larger, 33.1 m/s. From here on, the <i>dive speed</i> is the fastest the makers test and design for, and the <i>cruise design speed</i> is the speed at which the plane must meet strong gusts and stay within its limits. The pilot is given a never-exceed speed no more than 0.9 of the dive speed, here 76 m/s, to keep a margin.</p>
+  <p data-pid="8f5c3e">A gust from below tips the wing to meet the air more steeply, and its lift jumps. The jump grows in step with the speed, so a gust adds a load factor that fans out from 1 on the chart; strong gusts are allowed for at the cruise design speed, half as strong at the dive speed. Their size needs the lift number’s growth with angle, which rung 21 carries.</p>
+  <p data-pid="91b93f">Envelope technique: <b>bound the chart of speed against load factor by the two stall curves ±(v/v_s)², the pull-up and push-down limit lines, and the dive speed; the plane is built for every point inside, and the pilot is kept inside by speed limits and the stall.</b> The airspeed dial shows the edges in colour: a green arc from the stall speed to the top speed for rough air, a yellow arc above it for smooth air only, and a red line at the never-exceed speed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·aero2.4.1</span><span class="ph understand">understand</span>What sets each edge of the chart of speed against load factor that a plane is built for, and why does a gust matter more at high speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16aero25">
+  <h2 class="sthead"><span class="stno">16aero25</span>The Manoeuvring Speed</h2>
+  <p data-pid="ec4e51">Claire flies into rough air and slows down. Her book says to fly no faster than about 51 m/s here, or to pull the stick full back only below it. Why that speed?</p>
+  <p data-pid="6970b0">On the chart the stall curve meets the limit line at one point. Slower than that, the most the wing can give is less than the limit: a full pull stalls the wing and it sheds its load before the structure is overloaded. Faster, a full pull can carry the plane past the limit. From here on, that corner speed is the <i>manoeuvring speed</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s manoeuvring speed">
+(v_A / v_s)^2 = 3.8 @@ the stall curve meets the limit
+v_A = 26.2 \times \sqrt{3.8} @@ 
+\htmlClass{new}{v_A \approx 51 \text{ m/s}} @@ at 1,100 kg
+  </pre>
+  <p data-pid="747277">Light, it is lower. At 900 kg the stall speed falls by √(900/1100), and the manoeuvring speed with it, to about 46 m/s. The lighter plane is lifted by the same air at the same speed, but has less mass for that lift to pull, so it meets the limit load factor sooner.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire alone, 900 kg">
+v_s = 26.2 \times \sqrt{900/1100} \approx 23.7 @@ m/s
+\htmlClass{new}{v_A = 23.7 \times \sqrt{3.8} \approx 46 \text{ m/s}} @@ 
+  </pre>
+  <p data-pid="49979a">Manoeuvring-speed technique: <b>the manoeuvring speed is the stall speed times the square root of the limit load factor; below it a full pull on one control stalls the wing before the limit, above it the structure can be overloaded; it falls as the square root of the weight, so a light plane must be flown slower.</b> It protects against one full movement of one control, not against full movements back and forth or several at once, and the books now say so.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·aero2.5.1</span><span class="ph understand">understand</span>Why does flying below the manoeuvring speed protect the structure from a full pull, and why does that speed fall when the plane is lighter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16aero26">
+  <h2 class="sthead"><span class="stno">16aero26</span>Moves to Watch Out For</h2>
+  <p data-pid="78390f">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a steady level turn has } n = 1\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only the lift’s upward share holds the weight, so the lift must be more than the weight (16aero21)
+\text{limit load} = \text{the load it breaks at}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; at the limit it must spring back; it must not break below 1.5 times the limit (16aero22)
+\text{twice the speed, twice the pull}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the most load factor grows as the square of the speed over the stall speed (16aero23)
+\text{yellow arc in rough air}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; legal, but that range is for smooth air: a gust’s load grows with the speed (16aero24)
+\text{lighter plane, higher manoeuvring speed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it falls as the square root of the weight (16aero25)
+\text{below } v_A \text{, rock the controls freely}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it covers one full movement of one control, not full movements back and forth (16aero25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·aero2.6.1</span><span class="ph understand">understand</span>Which move above takes the most load factor a wing can give to grow in step with the speed, and how does it really grow?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·aero2.7.1</span><span class="tagq">do</span>Choose a plane’s weight, wing area, top lift number upright and upside down, limit load factors and dive speed, and list the corners of its chart of speed against load factor, with its manoeuvring speed.</div>
+  <div class="chq"><span class="chid">16·aero2.7.2</span><span class="tagq">make</span>Make a card for a pilot that gives the manoeuvring speed at several weights from empty to full, and say how the card should be read between them.</div>
+  <div class="chq"><span class="chid">16·aero2.7.3</span><span class="tagq">converse</span>A plane stalls at the manoeuvring speed only at its limit load factor. Decide whether every stall above the ordinary stall speed means the plane was being pulled harder than one g, and give a reason.</div>
+  <div class="chq"><span class="chid">16·aero2.7.4</span><span class="tagq">edge</span>Say what happens to the manoeuvring speed if flaps are lowered, given that they raise the top lift number but bring a smaller limit load factor.</div>
+  <div class="chq"><span class="chid">16·aero2.7.5</span><span class="tagq">open</span>Say what you would measure in service to decide whether the limit load factors set for everyday flying are larger than they need to be.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16aero.html">← 16·aero · how do flaps and slats let a plane land slowly?</a><a href="r16aero3.html">16·aero3 · what holds a wing on? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d850dc">Lift over weight is the <b>load factor</b>, and the dial is a <b>g-meter</b> or <b>accelerometer</b>. The limit load factor is the <b>limit load</b>; the breaking load is the <b>ultimate load</b>, and 1.5 the <b>factor of safety</b>. The kinds of plane are the <b>normal</b>, <b>utility</b> and <b>acrobatic categories</b>, and the ground pull is a <b>static test</b> with a <b>whiffletree</b>. The top lift number is the <b>maximum lift coefficient</b>, the stall speed is <b>V<sub>S</sub></b>, and a stall above it at higher load factor is an <b>accelerated stall</b>. The chart is the <b>V-n diagram</b> or <b>V-g diagram</b>, and its region the <b>flight envelope</b> or <b>manoeuvring envelope</b>; with gusts added it is the <b>gust envelope</b>, and the gust’s load the <b>gust load factor</b>. The dive speed is the <b>design diving speed V<sub>D</sub></b>, the cruise design speed <b>V<sub>C</sub></b>, the never-exceed speed <b>V<sub>NE</sub></b>, and the top of the green arc the <b>maximum structural cruising speed V<sub>NO</sub></b>. The manoeuvring speed is the <b>design manoeuvring speed V<sub>A</sub></b> (in American spelling, maneuvering); for airliners in rough air there is a <b>turbulence penetration speed</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="553da0">Engineers at the American advisory committee for aeronautics measured loads in flight on fighters and transports through the 1920s and 1930s, and Richard Rhode set out the sharp-edged gust rule there. Load factors by category, the factor of 1.5 and the coloured airspeed arcs come from the airworthiness rules for light planes, written in the United States and Europe in the mid twentieth century and revised since.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

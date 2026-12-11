@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·space7 · How Is a Station Powered and Cooled?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17marine3.html">← 17·marine3 how does a craft know where it is under water?</a><a href="r17space8.html">next: 17·space8 how did the shuttle take the heat? →</a></p>
+  <div class="tags"><span class="tag vcls">space station</span><span class="tag space">17·space7 · spacecraft</span></div>
+  <h1>How Is a Station Powered and Cooled?</h1>
+  <p data-pid="7c91a7">How is a station powered and cooled? A large station in low orbit lives on sunlight caught by long wings of cells, turned to face the Sun by two kinds of joint, stored in batteries for the part of each orbit spent in the Earth’s shadow, and every watt it uses ends up as heat that must be carried out by pumped liquid and glowed away into space from radiator wings. This page builds on 17elec3’s panel and battery sizing and 9space’s radiator, and goes to the real parts: the folding wings and their high voltage, the turning joints and the rings that carry power across them, the cycle count that sets how deep a battery may be drained, the water loops inside and the ammonia loops outside, and the radiators kept edge-on to the Sun.</p>
+  <p class="gesture" data-pid="302a9c">Sunlight in, heat out, with a loop of the orbit in between. The wings make power only in sunlight and only while they face the Sun, so joints turn them and batteries carry the night side. Every watt used inside becomes a watt of heat: water carries it to the wall, ammonia carries it outside, and radiators glow it away at their own temperature to the fourth power.</p>
+</header>
+
+<section class="class step" data-step="17space71">
+  <h2 class="sthead"><span class="stno">17space71</span>Wings of Cells on a Long Truss</h2>
+  <p data-pid="f38900">Terry follows the build of a large station in low orbit. Its power comes from eight long wings at the ends of a beam of open framework, the truss, far from the living modules so that they neither shade each other nor the modules shade them. Each wing is two thin blankets of solar cells, folded like a paper fan into a flat box for launch. In orbit a folding mast between the blankets stretches them out to a sheet some 35 metres long.</p>
+  <p data-pid="68f759">The cells on a blanket are wired in long strings, each string many cells in a row (17auto31), and many strings side by side feed one wing. From here on, the <i>bus voltage</i> is the voltage at which a wing’s power is carried to the station. The station’s designers chose about 160 volts, where many small satellites use 28. The reason is the cables: for the same power, the current is the power over the voltage, and the heat a cable makes goes as the current squared times its resistance (9elec2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one wing’s power, two bus voltages">
+I = \tfrac{P}{V} = \tfrac{31\,000}{160} \approx 194 \text{ A} @@ about 31 kW from a new wing
+I = \tfrac{31\,000}{28} \approx 1110 \text{ A} @@ at a small satellite’s voltage
+\text{heat} \propto I^2 R @@ 9elec2
+\htmlClass{new}{(160/28)^2 \approx 33 \text{ times less heat}} @@ same cable, higher voltage
+  </pre>
+  <p data-pid="944fcb">Inside the modules, boxes turn the 160 volts down to about 124 volts for the equipment, and a separate supply for each half of the station means one failure leaves the other running. Wing technique: <b>a station’s solar wings are thin folding blankets of cells in strings, set far out on a truss where nothing shades them, and their power is carried at a high bus voltage so the current, and the cable heat that goes as its square, stay small; the voltage is stepped down near the equipment.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space7.1.1</span><span class="ph understand">understand</span>Why does a large station carry its array power at a high voltage, and where does it step that voltage down?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space72">
+  <h2 class="sthead"><span class="stno">17space72</span>Two Joints That Follow the Sun</h2>
+  <p data-pid="3966c0">Sarah watches the station’s wings from the ground through a telescope over several passes. The whole outer part of the truss, wings and all, turns slowly once each orbit, about 92 minutes, so that the wings keep facing the Sun as the station circles the Earth. Each wing also turns about its own long axis, a few degrees at a time over days, as the Sun’s angle to the orbit drifts with the seasons.</p>
+  <p data-pid="228829">From here on, the <i>orbit joint</i> is the large rotating joint in the truss that turns the outer truss once per orbit, and a <i>wing joint</i> is the small joint at the root of each wing that turns it about its long axis. A tilted wing catches less light; the share kept at each tilt comes from a table here, and rung 21’s angles give its rule.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>tilt from facing the Sun</th><th>share of the light caught</th></tr>
+    <tr><th>0°</th><td>1.00</td></tr>
+    <tr><th>10°</th><td>0.98</td></tr>
+    <tr><th>20°</th><td>0.94</td></tr>
+    <tr><th>30°</th><td>0.87</td></tr>
+    <tr><th>45°</th><td>0.71</td></tr>
+    <tr><th>60°</th><td>0.50</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: how fast the orbit joint turns">
+\tfrac{360^\circ}{92 \text{ min}} \approx 3.9^\circ \text{ a minute} @@ one turn per orbit
+\htmlClass{new}{20^\circ \text{ off } \to 6\% \text{ lost}} @@ from the table
+  </pre>
+  <p data-pid="fb45dd">Power and signals must cross a joint that turns for years without stopping. Wires would wind up, so the orbit joint carries them on rings that roll between turning and fixed races, and the joint itself rides a large toothed ring on rollers. On the night side, when the wings make nothing, they can be turned edge-on to the thin air ahead, cutting the drag that slowly lowers the orbit (17mech1). Tracking technique: <b>a station keeps its wings facing the Sun with two joints: a large joint that turns the outer truss once per orbit and small joints that turn each wing about its long axis to follow the seasonal angle; power crosses the turning joint on rolling rings, and on the night side the wings can be set edge-on to cut drag.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space7.2.1</span><span class="ph understand">understand</span>What do the two kinds of joint each follow, and how does power cross a joint that never stops turning?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space73">
+  <h2 class="sthead"><span class="stno">17space73</span>Batteries Through the Night Side</h2>
+  <p data-pid="71c822">Jean plans the stores for the station’s night side. Of each orbit of about 92 minutes, up to about 36 are spent in the Earth’s shadow. 17elec3’s footing 7 sized panels to run the load and refill the store in sunlight; this footing is about what that cycle does to the store itself.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one night’s draw and a year’s cycles">
+80 \text{ kW} \times \tfrac{36}{60} \text{ h} = 48 \text{ kWh} @@ a round planning load
+\tfrac{24 \times 60}{92} \approx 15.7 \text{ orbits a day} @@ 
+15.7 \times 365 \approx 5700 \text{ cycles a year} @@ 
+\htmlClass{new}{\tfrac{48}{0.35} \approx 137 \text{ kWh installed}} @@ drained to a third, not to empty
+  </pre>
+  <p data-pid="71cda7">From here on, the <i>drain share</i> is the share of a battery’s store used in one night. A car battery may be emptied a thousand times in its life; a station battery is cycled thousands of times a year, and the number of cycles a cell survives falls steeply as the drain share grows. So the station carries several times the store one night needs and drains it only to about a third, and a unit between each battery and the bus manages its charging in sunlight and its discharging at night.</p>
+  <p data-pid="9b8560">Early in each sunlit stretch the wings make more than the load and the refill need. The spare current is not wasted into the batteries: a shunt unit short-circuits whole strings of cells, one string at a time, to hold the bus voltage steady. The station first flew nickel-hydrogen batteries, and from 2016 replaced them with lithium-ion units, one new unit doing the work of two old ones (17auto3). Night-side technique: <b>the store must carry the night’s load, but its size is set by the cycles: a battery cycled every orbit is drained only to a small share so it survives thousands of cycles a year, a charge unit manages each battery, and spare array current is shunted away string by string to hold the bus voltage.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space7.3.1</span><span class="ph understand">understand</span>Why is a station battery drained only to a small share of its store each night, and what happens to spare array power in sunlight?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space74">
+  <h2 class="sthead"><span class="stno">17space74</span>Water Inside, Ammonia Outside</h2>
+  <p data-pid="30913f">Mike follows the heat from one rack of equipment. Every watt the station uses, from computers to lights, ends as heat, and in weightlessness warm air does not rise, so nothing carries heat away unless it is pumped. The rack sits on a cold plate, a metal plate with channels through which water flows.</p>
+  <p data-pid="81135c">From here on, a <i>coolant loop</i> is a closed ring of pipe in which a pump drives a liquid past the heat sources and then to where it gives the heat up. The heat a loop carries is the flow times the heat per kilogram per degree times the rise in temperature (14phys55). Inside the modules the liquid is water: harmless if it leaks into the cabin, and it holds more heat per kilogram than almost anything.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the flow one loop needs">
+Q = \dot m\,c\,\Delta T @@ flow times heat per kg per degree times rise (14phys55)
+\dot m = \tfrac{35\,000}{4700 \times 14} @@ ammonia, a round 14 degree rise
+\htmlClass{new}{\dot m \approx 0.53 \text{ kg each second}} @@ one outside loop
+  </pre>
+  <p data-pid="45265d">Water cannot go outside: in shadow the outside pipes grow far colder than its freezing point. So at the wall each water loop hands its heat, through a heat exchanger, to a second loop of liquid ammonia, which freezes only at about −78 °C. Ammonia must never reach the cabin air, which is why it stays outside the wall. There are two separate ammonia loops, each with its own pump module, so one can fail and the station still sheds about half its heat. Two-loop technique: <b>inside, pumped water loops gather heat from cold plates where a leak would be harmless; at the wall, heat exchangers pass it to pumped ammonia loops outside, chosen because ammonia stays liquid in deep cold; the flow is the heat over the heat per kilogram per degree times the temperature rise, and two loops give a spare.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space7.4.1</span><span class="ph understand">understand</span>Why does a station use one liquid in its inside loops and another outside, and what fixes the flow a loop needs?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space75">
+  <h2 class="sthead"><span class="stno">17space75</span>Radiator Wings Turned Edge-On</h2>
+  <p data-pid="9c1484">Claire looks at the station’s other set of wings: smaller, white, and set at right angles to the solar wings. These are its radiators. The ammonia flows through tubes bonded to each panel, and the panels glow the heat away from both faces into space (9space6).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one loop’s radiator, glowing both faces">
+\varepsilon\sigma T^4 = 0.9 \times 5.67 \times 10^{-8} \times 275^4 @@ a cold radiator, 2 °C
+\approx 292 \text{ W per m}^2 \text{ each face} @@ 
+\htmlClass{new}{A \approx \tfrac{35\,000}{2 \times 292} \approx 60 \text{ m}^2} @@ before sunlight and earthshine
+  </pre>
+  <p data-pid="310564">The radiators run cold because the cabin must stay cool, and a cold radiator needs a large area, by the fourth power (9space6). Sunlight landing on a face would add heat, so a third kind of joint turns each radiator wing to stay edge-on to the Sun, and the panels are painted with a white coating that takes in little sunlight but glows well (9space5). The Earth below still warms whichever face looks at it, so the real area is larger than the bare sum. From here on, the <i>radiator joint</i> is that joint. The power electronics on each solar wing run warmer and have their own small radiator and loop.</p>
+  <p data-pid="b556a2">Radiator technique: <b>a station’s radiators are wings of white panels with coolant tubes, glowing heat from both faces; because the cabin needs a cold loop they run cold and must be large, and a joint keeps them edge-on to the Sun so that sunlight does not add to the heat they must shed.</b> The radiator wings fold up for launch and open on a scissor frame in orbit.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space7.5.1</span><span class="ph understand">understand</span>Why are a station’s radiators large, and why are they turned edge-on to the Sun rather than face-on like the solar wings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space76">
+  <h2 class="sthead"><span class="stno">17space76</span>Moves to Watch Out For</h2>
+  <p data-pid="2c4c74">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{carry the power at a low voltage}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the current grows and the cable heat with its square; a high bus voltage keeps both small (17space71)
+\text{bolt the wings fixed to the truss}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the station circles the Earth; only a joint turning once per orbit keeps the wings on the Sun (17space72)
+\text{size the battery for one night, drained to empty}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; thousands of cycles a year allow only a shallow drain; the store must be several times one night’s need (17space73)
+\text{run water through the outside pipes}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; outside lines fall far below water’s freezing point; water stays inside, ammonia goes outside (17space74)
+\text{face the radiators to the Sun}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; sunlight adds to the heat they must shed; they are kept edge-on (17space75)
+\text{run the radiators hot to shrink them}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the cabin needs a cold loop, so the radiator runs cold and its area is set at that temperature (17space75)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space7.6.1</span><span class="ph understand">understand</span>Which move above forgets that the battery is cycled every orbit, and what does the cycle count do to its size?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·space7.7.1</span><span class="tagq">do</span>For a load and a night length of your own, find the energy a station store must give each night, the cycles in a year, and the store to install at a chosen drain share.</div>
+  <div class="chq"><span class="chid">17·space7.7.2</span><span class="tagq">make</span>Sketch a station of your own with solar wings, radiators and the joints for each, and say which way each joint turns and how often.</div>
+  <div class="chq"><span class="chid">17·space7.7.3</span><span class="tagq">converse</span>A high bus voltage cuts cable heat. Say what a designer gives up by raising the voltage further, and why a station does not carry its power at the highest voltage it could.</div>
+  <div class="chq"><span class="chid">17·space7.7.4</span><span class="tagq">edge</span>Say what happens to the heat a station must shed if a solar wing joint jams facing away from the Sun, and whether the radiators must then work harder or less hard.</div>
+  <div class="chq"><span class="chid">17·space7.7.5</span><span class="tagq">open</span>Some designs carry heat outside by letting the liquid boil in the cold plates and condense in the radiators. Say what would have to be measured to decide whether such a loop beats a pumped liquid one on a station.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17marine3.html">← 17·marine3 · how does a craft know where it is under water?</a><a href="r17space8.html">17·space8 · how did the shuttle take the heat? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="769738">The wings are <b>solar array wings</b> on <b>photovoltaic modules</b> of the <b>Integrated Truss Structure</b>, stretched by an extendable <b>mast</b>; the bus voltage is the <b>primary power</b> at about 160 V, stepped down to <b>secondary power</b> at about 124 V by <b>DC-to-DC converter units</b>. The orbit joint is the <b>solar alpha rotary joint</b>, the wing joint the <b>beta gimbal assembly</b>, and the rolling rings are <b>roll rings</b>; the angle of the Sun to the orbit is the <b>beta angle</b>, and the wings set edge-on at night fly in <b>night glider mode</b>. The drain share is the <b>depth of discharge</b>; the charge unit is the <b>battery charge/discharge unit</b>, and the shunt unit the <b>sequential shunt unit</b>. The loops are the <b>Internal Active Thermal Control System</b> and the <b>External Active Thermal Control System</b>, with <b>cold plates</b>, an <b>interface heat exchanger</b> and <b>pump modules</b>; the radiators are the <b>Heat Rejection System</b> radiators, turned by the <b>thermal radiator rotary joint</b>, and the small ones on the solar wings the <b>photovoltaic radiators</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="683f11">The International Space Station’s first solar wings flew in 2000, and its last of the original eight in 2009. Nickel-hydrogen batteries were replaced by lithium-ion units in spacewalks from 2016 to 2021, and from 2021 new roll-out solar arrays were laid over the old wings. Its power system was designed by NASA’s Glenn Research Center with industry partners; the ammonia cooling loops outside were adapted from the cooling designs for the earlier Space Station Freedom plan of the 1980s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

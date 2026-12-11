@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·marine2 · Why Does a Ship Bend Over Waves?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16marine.html">← 16·marine how do you measure a curved hull?</a><a href="r16aero.html">next: 16·aero how do flaps and slats let a plane land slowly? →</a></p>
+  <div class="tags"><span class="tag vcls">large watercraft</span><span class="tag marine">16·marine2 · boats and ships</span></div>
+  <h1>Why Does a Ship Bend Over Waves?</h1>
+  <p data-pid="fc58f7">Why does a ship bend over waves? 16strc27 showed a hull is a beam with free ends: weight less buoyancy, run backwards twice, gives the bending, hogging with a crest amidships and sagging with crests at the ends. This page takes that to a real ship. It finds the bending in calm water from how the holds are loaded, adds the wave the rules prescribe, adds up the hull’s fore-and-aft steel into the girder’s bending sum and the two figures that turn bending into stress, checks them against the rules’ smallest figure and stronger steel, and shows why ships are stiffened by frames across, by stiffeners along, or by both.</p>
+  <p class="gesture" data-pid="e10d29">For the bending, cut the ship into blocks, take weight less buoyancy in each, run the shear along as a sum and the bending as the area under it. For the strength, list every piece of steel that runs the ship’s length with its area and height, and let 16strc22’s sums give the balance line and the bending sum.</p>
+</header>
+
+<section class="class step" data-step="16marine21">
+  <h2 class="sthead"><span class="stno">16marine21</span>Bending in Calm Water, Hold by Hold</h2>
+  <p data-pid="f58254">Terry’s cargo ship is 100 m long, 16 m wide, and floats 7,500 t when loaded. Cut her into five blocks of 20 m. Take the buoyancy as even, 1,500 t a block; the true share follows each block’s station areas, 16marine4. Weights are in tonnes, as a ship’s officer keeps them; times 10 gives kN. With heavy cargo in the middle hold, each block weighs, from the stern, 1,200, 1,350, 2,400, 1,350 and 1,200 t.</p>
+  <p data-pid="2c4b22">As 16strc27 did, take weight less buoyancy in each block, run it along from the stern as a sum for the shear, and take the area under the shear for the bending. In each block the load is even, so the shear changes in a straight line and each area is the block’s length times the mean of its end shears. The shear crosses zero amidships, where 16strc3 says the bending is greatest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: middle hold heavy">
+-300,\ -150,\ +900,\ -150,\ -300 \text{ t} @@ weight less buoyancy, block by block
+0,\ -300,\ -450 \text{ at } 40 \text{ m} @@ the shear, run from the stern
+20 \times \tfrac{0 - 300}{2} + 20 \times \tfrac{-300 - 450}{2} = -10\,500 @@ area to 40 m
+\htmlClass{new}{-10\,500 + 10 \times \tfrac{-450 + 0}{2} = -12\,750 \text{ t m}} @@ amidships: she sags
+  </pre>
+  <p data-pid="c24826">Load the end holds and leave the middle light, as an engine room and fuel aft and a full forward hold do, and the same sums give 9,500 t m the other way: she hogs. A tanker crossing the sea empty, its ballast in the ends, hogs; a bulk carrier with ore in alternate holds bends one way and the other along its length. So a loaded ship carries a loading computer that runs these sums for each plan, and cargo goes in by steps, hold by hold in turn, so the bending stays inside its limit at every stage, not only at the end.</p>
+  <p data-pid="28c2fc">Calm-water technique: <b>the bending a ship carries in calm water comes from how weight is spread against buoyancy: weight heavy amidships sags her, weight heavy at the ends hogs her; it is found block by block as the area under the running shear, and is kept inside a permitted value at every stage of loading and on every voyage, not only for the final plan.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·marine2.1.1</span><span class="ph understand">understand</span>How does the way a ship’s holds are loaded decide whether she hogs or sags in calm water, and why is the bending checked at every stage of loading?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16marine22">
+  <h2 class="sthead"><span class="stno">16marine22</span>The Wave the Rules Set</h2>
+  <p data-pid="285e28">At sea, a wave as long as the ship adds its own bending on top. Classification societies, which set the rules ships are built to, have agreed a common figure for it from long records of waves. For a ship of length L and width B, with block share <i>C</i><sub>b</sub> (16marine6), it grows as the length squared times the width, times a wave factor C read from a table, 7.92 for a 100 m ship.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rules’ wave bending, in kN m">
+\text{hog: } 0.19\, C L^2 B\, C_b @@ 
+\text{sag: } 0.11\, C L^2 B\, (C_b + 0.7) @@ 
+0.19 \times 7.92 \times 100^2 \times 16 \times 0.75 \approx 181\,000 @@ Terry’s ship hogging
+\htmlClass{new}{0.11 \times 7.92 \times 100^2 \times 16 \times 1.45 \approx 202\,000} @@ and sagging
+  </pre>
+  <p data-pid="a38ffd">Why the length squared? The wave’s uneven lift per metre grows with the ship’s width, and its turning effect about amidships grows with the length twice over: the lift’s length, and its arm. Sagging is larger, because real crests are sharper than their troughs, and because a crest under a flared bow lifts more than one under a fine one.</p>
+  <pre class="lines" data-k="ember" data-label="this page: calm water plus wave, times 10 for kN">
+127\,500 + 202\,000 \approx 330\,000 \text{ kN m} @@ sagging, middle hold heavy
+\htmlClass{new}{95\,000 + 181\,000 = 276\,000 \text{ kN m}} @@ hogging, ends heavy
+  </pre>
+  <p data-pid="3566ec">Wave-bending technique: <b>a ship’s design bending is its calm-water bending plus the wave bending the rules set for its length, width and fullness, taken in hogging and in sagging, with sagging the larger; the calm-water limit in the loading computer is set so that the sum stays within what the hull can carry.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·marine2.2.1</span><span class="ph understand">understand</span>Why does the wave bending the rules set grow with the square of a ship’s length, and why is it larger in sagging?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16marine23">
+  <h2 class="sthead"><span class="stno">16marine23</span>Adding Up the Hull Girder</h2>
+  <p data-pid="19feaf">Now the hull’s side. List every piece of steel that runs fore and aft through the middle of the ship: deck, sides, inner and outer bottom, girders and the stiffeners on them. Only steel that runs on for a good part of the length counts. The deck between the hatch openings is cut off at each hatch, so only the deck outside the hatches is listed; frames that run across count nothing.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>fore-and-aft steel</th><th>area, m²</th><th>height, m</th><th>area × height</th><th>area × height²</th></tr>
+    <tr><th>deck outside the hatches, with stiffeners</th><td>0.22</td><td>9.0</td><td>1.980</td><td>17.82</td></tr>
+    <tr><th>side shell, both sides</th><td>0.25</td><td>4.5</td><td>1.125</td><td>5.06</td></tr>
+    <tr><th>inner bottom</th><td>0.22</td><td>1.2</td><td>0.264</td><td>0.32</td></tr>
+    <tr><th>bottom girders and stiffeners</th><td>0.11</td><td>0.5</td><td>0.055</td><td>0.03</td></tr>
+    <tr><th>bottom shell</th><td>0.26</td><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th>total</th><td>1.06</td><td></td><td>3.424</td><td>23.23</td></tr>
+  </table></div>
+  <p data-pid="4eda5e">The balance line is the sum of area times height over the area (12phys4). The bending sum about the keel is the last column plus the sides’ own bending sum, 0.25 × 9²/12, about 1.69, by 16strc22; shifting it to the balance line takes off the area times the line’s height squared, since the cross term is twice that height times a sum that equals the area times it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s midship section, 9 m deep">
+n = 3.424 \div 1.06 \approx 3.23 \text{ m} @@ balance line above the keel
+I = 23.23 + 1.69 - 1.06 \times 3.23^2 \approx 13.86 \text{ m}^4 @@ bending sum about it
+\tfrac{13.86}{9 - 3.23} \approx 2.40 \text{ m}^3,\ \ \tfrac{13.86}{3.23} \approx 4.29 \text{ m}^3 @@ deck and keel figures
+\htmlClass{new}{\tfrac{330\,000}{2.40} \approx 137\,500 \text{ kN/m}^2 = 137.5 \text{ MPa}} @@ deck, squeezed, in sagging
+  </pre>
+  <p data-pid="5ecbac">From here on, a <i>section figure</i> is the bending sum over the distance to the deck or to the keel, so that stress is bending over section figure. Section-figure technique: <b>list each continuous fore-and-aft piece with its area and height; the balance line is the sum of area times height over the area, the bending sum is the sum of area times height squared, plus each piece’s own, less the area times the balance line’s height squared, and the deck and keel figures are that bending sum over each one’s distance from the line; the deck’s, the smaller, sets the largest stress.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·marine2.3.1</span><span class="ph understand">understand</span>Which steel counts in a hull’s bending sum, and how are the deck and keel figures found from a list of its pieces?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16marine24">
+  <h2 class="sthead"><span class="stno">16marine24</span>The Smallest Figure, and Stronger Steel</h2>
+  <p data-pid="0f199a">The rules ask two things of the section. First, a smallest section figure, at deck and at keel alike, whatever the loading: in cubic centimetres, C L² B (<i>C</i><sub>b</sub> + 0.7), with lengths in metres. Second, that the design bending over the deck figure stays within 175 MPa in ordinary ship steel.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s ship against the rules">
+7.92 \times 100^2 \times 16 \times 1.45 \approx 1\,840\,000 \text{ cm}^3 @@ the smallest figure
+= 1.84 \text{ m}^3 @@ 
+330\,000 \div 175\,000 \approx 1.89 \text{ m}^3 @@ needed for the stress
+\htmlClass{new}{2.40 \ge 1.89 \ge 1.84} @@ her deck figure, the smaller, meets both
+  </pre>
+  <p data-pid="b78371">A stronger steel takes more stress, and the rules let it shrink both demands by a factor k: 0.78 for a steel that yields at 315 MPa, 0.72 at 355 MPa. Built in that, the deck and bottom of Terry’s ship could be thinner and lighter, and large ships use it there, where the stress is greatest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: with steel of k = 0.72">
+175 \div 0.72 \approx 243 \text{ MPa} @@ stress allowed
+\htmlClass{new}{330\,000 \div 243\,000 \approx 1.36 \text{ m}^3} @@ figure needed, against 1.89 before
+  </pre>
+  <p data-pid="fdf921">Stronger-steel technique: <b>a hull’s deck figure must meet both the rules’ smallest figure for its size and fullness and its design bending over the allowed stress; stronger steel shrinks both by its factor and saves weight in deck and bottom, but it is no stiffer, so the lighter hull bends further, its thinner plates wrinkle at lower squeeze, and its welds crack sooner under the repeated bending of the waves.</b> So those three are checked again for every hull built of stronger steel.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·marine2.4.1</span><span class="ph understand">understand</span>What two demands must a hull’s deck figure meet, and what does building it in stronger steel gain and cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16marine25">
+  <h2 class="sthead"><span class="stno">16marine25</span>Frames Across the Ship</h2>
+  <p data-pid="c604fb">Sarah’s small coaster is built the old way. Ribs of steel run round the hull every 0.6 m from keel to deck, each joined by brackets to a plate across the bottom and a beam under the deck, so that each forms a closed ring. The shell plating spans from ring to ring, and a few deep girders run fore and aft.</p>
+  <p data-pid="852e66">From here on, a hull with its main stiffening running across, in rings, is <i>framed across</i>. The rings hold the sides against the push of the sea, which grows with depth (9nav57), keep the hull’s shape when it is lifted on a wave, and leave the holds with smooth sides that are easy to load and clean. They are simple to bend and set up.</p>
+  <p data-pid="e95c7f">But a ring runs across the ship, so it adds nothing to the fore-and-aft bending sum. And in sagging the deck is squeezed along the ship; each deck plate is held only at frames close together along its short side, the way a wide strip squeezed end to end is held, and it wrinkles at a low squeeze. For a short ship that hardly matters, since its bending, growing with the length squared, is small and water pressure sets its plating.</p>
+  <p data-pid="ed824a">Frames-across technique: <b>a hull framed across carries the sea’s push and keeps its shape with closed rings of frame, floor and beam, and gives clean holds, but its rings add nothing to the hull girder and its squeezed deck and bottom plates wrinkle early, so it suits short ships, where bending is small and water pressure sets the steel.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·marine2.5.1</span><span class="ph understand">understand</span>What does stiffening a hull with rings across it do well, and why does it suit short ships better than long ones?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16marine26">
+  <h2 class="sthead"><span class="stno">16marine26</span>Stiffeners Along the Ship</h2>
+  <p data-pid="d78744">Jean’s tanker is 250 m long. Her deck, bottom and sides are stiffened instead by bars running fore and aft, about 0.8 m apart, carried every 4 or 5 m by deep frames across. From here on, a hull stiffened mainly by such bars is <i>framed along</i>.</p>
+  <p data-pid="600f54">Every bar runs the ship’s length, so it counts in the bending sum, as the deck’s stiffeners did in footing 3: the same steel both stiffens the plate and carries the hull girder’s bending. And each plate is now held along its two long edges, in the direction of the squeeze. Tests and plate working show that such a plate takes about four times the squeeze before it wrinkles as one held only at its short ends at the same spacing. Long ships, whose wave bending grows with the length squared, need exactly that.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th></th><th>framed across</th><th>framed along</th><th>mixed</th></tr>
+    <tr><th>counts in the hull girder</th><td>plating only</td><td>plating and bars</td><td>deck and bottom bars</td></tr>
+    <tr><th>squeezed plate wrinkles</th><td>early</td><td>about four times later</td><td>later in deck and bottom</td></tr>
+    <tr><th>holds</th><td>smooth sides</td><td>deep frames intrude</td><td>smooth sides</td></tr>
+    <tr><th>suits</th><td>short ships</td><td>tankers</td><td>bulk and cargo ships</td></tr>
+  </table></div>
+  <p data-pid="72e54a">The deep frames intrude into the holds, which matters little for oil but is awkward for dry cargo. So bulk carriers and many cargo ships are mixed: framed along in the deck and bottom, far from the balance line, where the bending stress is greatest, and framed across in the sides, near the balance line, where it is small and the sea’s push is what the steel must carry.</p>
+  <p data-pid="3f350a">Frames-along technique: <b>a hull framed along has bars running its length, carried by deep frames across, so the same steel stiffens the plating and adds to the hull girder, and each squeezed plate, held along its long edges, takes far more squeeze before it wrinkles; long ships are framed along at least in deck and bottom, and mixed framing keeps frames across in the sides, near the balance line, for clean holds.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·marine2.6.1</span><span class="ph understand">understand</span>Why do long ships stiffen their deck and bottom with bars running fore and aft, and why are their sides often still framed across?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16marine27">
+  <h2 class="sthead"><span class="stno">16marine27</span>Moves to Watch Out For</h2>
+  <p data-pid="22b004">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{ends heavy, middle light: she sags}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; weight heavy at the ends hogs her; heavy amidships sags her (16marine21)
+\text{check the bending once the hold plan is full} @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it must stay inside its limit at every stage of loading (16marine21)
+\text{count the whole deck, hatches and all}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only steel that runs on counts, so the deck between hatches is left out (16marine23)
+I = \sum A z^2 \text{ about the keel}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; shift it to the balance line: take off the area times its height squared (16marine23)
+\text{stronger steel, so thinner plates are safe} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it is no stiffer, so the hull bends more and thin plates wrinkle sooner (16marine24)
+\text{add rings across to raise the bending sum} @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; steel across the ship adds nothing to the fore-and-aft bending sum (16marine25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·marine2.7.1</span><span class="ph understand">understand</span>Which move above finds a hull’s bending sum about the keel and stops there, and how is it moved to the balance line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·marine2.8.1</span><span class="tagq">do</span>Choose a ship’s length, its buoyancy and the weights of its holds in blocks, and find the largest bending in calm water and whether she hogs or sags; then reorder the cargo to bring it down.</div>
+  <div class="chq"><span class="chid">16·marine2.8.2</span><span class="tagq">make</span>Make a midship section from a list of fore-and-aft plates and stiffeners that meets a chosen design bending with the least steel, and say where you put the steel and why.</div>
+  <div class="chq"><span class="chid">16·marine2.8.3</span><span class="tagq">converse</span>Steel far from the balance line raises the deck figure most. Decide whether adding steel anywhere in a section always raises its deck figure, and give the reason or a case.</div>
+  <div class="chq"><span class="chid">16·marine2.8.4</span><span class="tagq">edge</span>Say what happens to the bending in calm water when the weight of every block exactly matches its buoyancy, and what still bends the ship at sea.</div>
+  <div class="chq"><span class="chid">16·marine2.8.5</span><span class="tagq">open</span>The rules’ wave comes from records of past waves. Say how you would judge whether a ship of a new shape, or on a new route, needs a different wave, and what you could not settle without measuring at sea.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16marine.html">← 16·marine · how do you measure a curved hull?</a><a href="r16aero.html">16·aero · how do flaps and slats let a plane land slowly? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="92c4c3">The hull treated as a beam is the <b>hull girder</b>, and its check is <b>longitudinal strength</b>. Bending in calm water is the <b>still water bending moment</b> (SWBM), and the added part the <b>wave bending moment</b>; the onboard computer is a <b>loading instrument</b> or loading computer, and its limits are set in the <b>loading manual</b>; cargo in alternate holds is <b>alternate hold loading</b>, and loading by steps is loading in <b>pours</b>. The bodies that set the rules are <b>classification societies</b>, and their common rules the <b>IACS unified requirements</b>: S11 for the wave bending and the 175 MPa limit, S7 for the smallest figure, S4 for the material factor <b>k</b>. C is the <b>wave coefficient</b>. The balance line is the <b>neutral axis</b>, the bending sum the <b>moment of inertia</b> or <b>second moment of area</b>, and the section figure the <b>section modulus</b>, at deck and at keel. The stronger steels are <b>higher tensile steel</b>, grades such as AH32 and AH36. Wrinkling of plating is <b>buckling</b>, and cracking under repeated bending <b>fatigue</b>. Framing across is <b>transverse framing</b>, with <b>frames</b>, <b>floors</b> and <b>beams</b>; framing along is <b>longitudinal framing</b>, with <b>longitudinals</b> carried by <b>web frames</b>; the mixed way is <b>combined framing</b> or the mixed system.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="6cfe96">Wooden ships hogged as they aged, and builders of long hulls fitted fore-and-aft trusses and diagonal braces against it; Robert Seppings added diagonal timber bracing to ships’ hulls in the early 1800s. Isambard Kingdom Brunel’s Great Eastern of 1858 used fore-and-aft stiffening and a double hull. Joseph Isherwood patented the longitudinal framing system in 1907, and the tanker Paul Paix of 1908 was the first ship built to it. The classification societies agreed common rules for longitudinal strength through IACS from the 1970s onward.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

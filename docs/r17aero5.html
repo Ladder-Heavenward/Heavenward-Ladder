@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·aero5 · When Does an Aircraft Wear Out?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17aero4.html">← 17·aero4 how does a jet engine work?</a><a href="r17aero6.html">next: 17·aero6 how does a helicopter hover? →</a></p>
+  <div class="tags"><span class="tag vcls">jet aircraft</span><span class="tag aero">17·aero5 · aircraft</span></div>
+  <h1>When Does an Aircraft Wear Out?</h1>
+  <p data-pid="e55c5b">When does an aircraft wear out? Not when it has flown so many hours, but when its structure has been through so many swings of load that cracks could have grown in it, and when the air flowing past could shake it apart faster than it is meant to fly. This page counts the swing a cabin takes each flight with 16mech’s hoop stress, carries 17strc’s crack-growth sums to an airliner built to hold with a crack in it, chooses between aluminium alloys and carbon fibre with 17g’s powers, and ends with a wing that twists further than the air pushes it and a wing that shakes, and how a flight test reads the shaking with 17c’s logs.</p>
+  <p class="gesture" data-pid="a5c3d4">Every flight swings the cabin skin through pR/t and the wing from resting to lifting, so life is counted in flights. Build so that a broken part hands its load on, and inspect at a share of the crack-growth count from the smallest crack you can find. A thin skin in compression weighs as ρ/E<sup>1/3</sup>, so light metals and carbon win. A wing runs away in twist above q = K/(eSa), and flutter is cleared by showing the log of successive peaks stays above zero at every speed.</p>
+</header>
+
+<section class="class step" data-step="17aero51">
+  <h2 class="sthead"><span class="stno">17aero51</span>One Flight, One Pressure Swing</h2>
+  <p data-pid="b74be5">Sarah’s airliner cruises with the cabin held at the pressure of about 2400 m while the air outside is that of 11 km. The gap is about 0.55 bar. On the ground the gap is nothing; at cruise it is full; on landing it is nothing again. From here on, that is the cabin’s <i>pressure swing</i>, one each flight.</p>
+  <p data-pid="342bf9">The round cabin is a thin pipe, and its skin carries the round stress pR/t (16mech). Sarah’s cabin is 2.0 m in radius with a skin 1.6 mm thick.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s cabin skin, each flight">
+\sigma = \dfrac{pR}{t} = \dfrac{55\,000 \times 2.0}{0.0016} @@ 16mech
+\htmlClass{new}{\approx 69\ \text{MPa}} @@ from nothing to this and back
+  </pre>
+  <p data-pid="a8eec2">That is far below what the alloy can stand once. But at the edge of a round hole in a wide sheet, a rivet hole or a window, the stress is about three times the stress far away, and fatigue counts swings (17strc). The wing swings too: on the ground it hangs down under its own weight and fuel, in flight it is bent upward by the lift, and gusts add small swings on top.</p>
+<div class="eqline c6" data-tex="3 \times 69 \approx 210\ \text{MPa at a hole’s edge}"></div>
+  <p data-pid="72e5f5">Pressure-swing technique: <b>each flight takes the cabin skin through one swing of pR/t and the wing through one swing from resting to lifting, so an airliner’s fatigue life is counted in flights, not hours; the swing that drives cracks is raised about threefold at holes and corners, which is why windows are rounded and the skin round them is thickened.</b> Each type is designed for a stated number of flights, for a narrow-bodied airliner some tens of thousands.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero5.1.1</span><span class="ph understand">understand</span>Why is an airliner’s fatigue life counted in flights rather than in hours, and where on the cabin does the swing of stress grow largest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero52">
+  <h2 class="sthead"><span class="stno">17aero52</span>Built to Hold With a Crack in It</h2>
+  <p data-pid="b8cf44">17strc’s footing 6 set out two ways to keep a part safe: retire it by a count, or assume a crack is there and inspect before it runs. An airliner’s structure is built the second way, and more. The cabin skin is held on frames round it and stringers along it, with straps of tougher metal under the skin at each frame to turn a running crack. From here on, a structure that still holds its full load with a large crack, or with one member broken, is <i>crack-tolerant</i>: a cabin must hold its pressure with a crack two frame bays long and the frame between them broken.</p>
+  <p data-pid="20cc5e">The inspection count comes from 17strc’s growth sum. What is new on an airliner is the method that finds the crack: a look from a distance, a close look with a light, a probe that reads eddy currents in the metal, or sound sent into it. The smaller the crack a method finds, the longer the crack takes to grow from there to the size that runs, and the longer the interval.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two methods, a crack that runs at 100 mm">
+N \propto a_d^{-1/2} - a_c^{-1/2} @@ 17strc6, growth as the cube
+\text{by eye, } a_d = 25\ \text{mm}:\ 6.32 - 3.16 = 3.16 @@ a in metres
+\text{eddy currents, } a_d = 2\ \text{mm}:\ 22.4 - 3.16 = 19.2 @@ 
+\htmlClass{new}{19.2 \div 3.16 \approx 6} @@ six times the interval
+  </pre>
+  <p data-pid="246b89">With age, many small cracks can start at once along a row of rivets. Each is too small to find, but they join, and the row lets go at a crack length far shorter than one crack alone would need. So each airliner type has an age, in flights, beyond which its structure has not been shown free of this, and it must not fly past it without more work.</p>
+  <p data-pid="3464ce">Crack-tolerance technique: <b>an airliner is built so that a cracked or broken member hands its load to its neighbours and straps turn a running crack, so it still holds its full load with a large crack; it is inspected at a share of the crack-growth count from the smallest crack the chosen method finds, and it is held to an age at which many small cracks could start together.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero5.2.1</span><span class="ph understand">understand</span>Why does a method that finds smaller cracks allow longer between inspections, and why is a crack-tolerant airliner still given an age limit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero53">
+  <h2 class="sthead"><span class="stno">17aero53</span>Two Families of Aluminium</h2>
+  <p data-pid="323bd7">Claire’s airliner is mostly aluminium, made strong by heat: alloyed, heated, quenched in water, then left while tiny particles form inside and stiffen it. Its cabin skin and the lower skin of its wing are one family, with copper added; the upper skin of its wing is another, with zinc. In flight the lower wing is pulled and the upper wing is squeezed. A pulled skin grows cracks, so it wants the tougher alloy with slow crack growth; a squeezed skin closes its cracks, so it wants the stronger one.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>alloy family</th><th>added metal</th><th>holds before yielding</th><th>cracks</th><th>used for</th></tr>
+    <tr><th>copper family</th><td>copper</td><td>about 345 MPa</td><td>grow slowly</td><td>cabin skin, lower wing skin</td></tr>
+    <tr><th>zinc family</th><td>zinc</td><td>about 500 MPa</td><td>grow faster</td><td>upper wing skin, stringers</td></tr>
+    <tr><th>lithium family</th><td>lithium and copper</td><td>similar</td><td>grow slowly</td><td>newer skins and floor beams: lighter and stiffer</td></tr>
+  </table></div>
+  <p data-pid="9eab5b">Why not steel, which holds far more? A thin skin squeezed along its length does not break, it bows out sideways, and its stiffness per width grows as E times t cubed (16strc2’s bending sum). Hold the load and the panel fixed, and the thickness needed, and so the weight, follow from that; rung 21’s sines carry where the bowing load comes from.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the weight of a squeezed skin">
+N \propto \dfrac{E\,t^{3}}{b^{2}} @@ load per width at bowing
+t \propto \Big(\dfrac{N b^{2}}{E}\Big)^{1/3} @@ 17g
+\text{weight} \propto \rho\,t \propto \dfrac{\rho}{E^{1/3}} @@ same load, same panel
+\text{aluminium: } 2.8 \div 70^{1/3} \approx 0.68 @@ ρ in tonnes per cubic metre, E in GPa
+\htmlClass{new}{\text{steel: } 7.85 \div 200^{1/3} \approx 1.34} @@ about twice the weight
+  </pre>
+  <p data-pid="0f0a98">Alloy-choice technique: <b>a pulled skin is made of the tough copper-family alloy whose cracks grow slowly, a squeezed skin of the stronger zinc-family alloy; and because a thin squeezed skin is sized by bowing, its weight goes as density over the cube root of stiffness, which makes light metals win over steel.</b> The skin is coated with a thin layer of pure aluminium, which corrodes slowly and spares the alloy beneath (17eng3).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero5.3.1</span><span class="ph understand">understand</span>Why does the pulled lower skin of a wing use a different aluminium alloy from the squeezed upper skin, and why does a light metal make a lighter squeezed skin than steel?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero54">
+  <h2 class="sthead"><span class="stno">17aero54</span>Carbon Fibre Laid in Layers</h2>
+  <p data-pid="a27f52">Mike’s wide-bodied airliner is about half carbon fibre by weight: its cabin barrels and its wings. Stiff carbon fibres sit in a hard glue, laid in sheets at four angles, along, across and the two slants between, so the skin carries pull in every direction and shear (9strc2). Mixed that way it is less stiff than aluminium, but much lighter, and footing 3’s rule still favours it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a squeezed carbon skin">
+1.6 \div 55^{1/3} \approx 0.42 @@ mixed angles
+\htmlClass{new}{0.42 \div 0.68 \approx 0.6} @@ of the aluminium skin’s weight
+  </pre>
+  <p data-pid="626cd5">Carbon sheets hardly grow cracks under swings of pull, which is their great gain. Their weakness is a blow: a dropped tool, hail or a service vehicle can split the layers inside while leaving barely a mark outside. So the rule is that such hidden damage must not grow under service loads, and the skin must still hold its full load with it. The strains allowed are kept low, which takes back part of the weight saved.</p>
+  <p data-pid="aba1a5">There are other costs. Carbon carries lightning current poorly, so a fine copper mesh is laid in the outer layer. Carbon touching aluminium makes the aluminium corrode (17eng3), so fasteners are titanium and a glass-fibre layer keeps the two apart. Damp and heat weaken the glue, so parts are tested hot and wet. But a carbon cabin neither rusts nor cracks by fatigue the way aluminium does, so it can be held at a lower cabin height and with damper air.</p>
+  <p data-pid="3f4b81">Laid-carbon technique: <b>carbon fibre in glue, laid in sheets at several angles, makes a squeezed skin about two thirds the weight of aluminium and hardly grows fatigue cracks; it is designed so that hidden damage from a blow does not grow, with low allowed strains, and it needs a copper mesh for lightning, insulation from aluminium, and testing hot and wet.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero5.4.1</span><span class="ph understand">understand</span>Why is a carbon-fibre skin designed around damage from a blow rather than around fatigue cracks, and what else must it be given that a metal skin need not?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero55">
+  <h2 class="sthead"><span class="stno">17aero55</span>A Wing That Twists Further Than the Air Pushes</h2>
+  <p data-pid="829143">Jean studies a straight wing that twists, against its own stiffness K, about a line along its span. The lift acts a distance e ahead of that line, so it twists the leading edge up; more twist means more lift, and more lift means more twist. From here on, q = ½ρV² is the air’s <i>speed pressure</i>, S the wing’s area and a its lift slope, how fast its lift figure grows with its angle (14nav3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: lift that feeds its own twist">
+L = q\,S\,a\,(\alpha_0 + \theta) @@ lift grows with twist θ
+K\,\theta = e\,L @@ the stiffness holds the lift’s turn
+\theta = \dfrac{e\,q\,S\,a\,\alpha_0}{K - e\,q\,S\,a} @@ 
+\htmlClass{new}{q_D = \dfrac{K}{e\,S\,a}} @@ here no twist holds
+  </pre>
+  <p data-pid="0a0891">As q nears q_D the twist grows without limit, and the wing tears itself off. Since q goes as the square of the speed, the runaway speed goes as the square root of K: twice the twisting stiffness gives about 1.41 times the speed. An airliner’s wing is swept back, and a swept-back wing that bends up twists its tips nose down, which removes the runaway; a wing swept forward suffers it worse.</p>
+  <p data-pid="a3c120">Runaway-twist technique: <b>when lift acts ahead of the line a wing twists about, the twist raises the lift and the lift raises the twist; the wing holds only while the speed pressure stays below K/(eSa), so the runaway speed grows as the square root of the twisting stiffness, and moving the lift behind that line, or sweeping the wing back, removes it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero5.5.1</span><span class="ph understand">understand</span>Why does the twist of a wing run away above a certain speed pressure, and how do stiffness and sweeping the wing back change that?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero56">
+  <h2 class="sthead"><span class="stno">17aero56</span>Flutter: Bending and Twisting in Step</h2>
+  <p data-pid="496058">At higher speed a wing can do worse than twist: it can bend and twist together in a swing that takes energy from the air each cycle and grows within seconds. From here on, that is <i>flutter</i>. A wing’s bending swing is slow and its twisting swing fast; as the speed rises the air draws their rates together, and when the twist leads the bend just so, each upstroke meets more lift and each downstroke less. Rung 21’s sines carry the sums of such swings.</p>
+  <p data-pid="beaffa">Designers delay it. They keep the wing’s mass ahead of, or near, its twisting line: engines hung on pylons ahead of the wing serve as such weights. They put weights ahead of each aileron’s and elevator’s hinge, so its mass sits on the hinge line or ahead of it. And they make the wing a stiff closed box of two spars and two skins. The rule is that the aircraft must be free of flutter up to 1.15 times its design diving speed.</p>
+<div class="eqline c6" data-tex="V_{\text{free of flutter}} \ge 1.15\,V_{\text{dive}}"></div>
+  <p data-pid="5875b8">In flight tests, vanes or pulses shake the wing at each step of speed, and the shaking is left to die away. From here on, a swing’s <i>dying log</i> is the log of one peak over the next (17c). As speed rises it falls; drawn against speed and carried forward, it points to the speed where it would reach zero, and the test stops well short.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s flight test">
+250\ \text{kt}:\ \ln 1.6 \approx 0.47 @@ peak over the next peak
+300\ \text{kt}:\ \ln 1.4 \approx 0.34 @@ 
+350\ \text{kt}:\ \ln 1.2 \approx 0.18 @@ falling about 0.16 for 50 kt
+\htmlClass{new}{\text{zero near } 350 + 50 \times 0.18/0.16 \approx 406\ \text{kt}} @@ stop well short
+  </pre>
+  <p data-pid="6e1a81">Flutter technique: <b>flutter is a swing in which a wing’s bending and twisting draw into step and take energy from the air; it is delayed by keeping mass ahead of the twisting line, weighting control surfaces ahead of their hinges and stiffening the wing in twist, and it is cleared by showing that the dying log of the swing stays above zero at every speed up to 1.15 times the design diving speed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero5.6.1</span><span class="ph understand">understand</span>How do bending and twisting combine to make flutter, and how does a flight test read from its shaking how close the aircraft is to it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero57">
+  <h2 class="sthead"><span class="stno">17aero57</span>Moves to Watch Out For</h2>
+  <p data-pid="71ef6c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{fatigue life counted in flight hours}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each flight is one big swing of cabin and wing, so life is counted in flights (17aero51)
+\text{a crack too small to find is safe}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; many small cracks can join along a rivet row, so each type has an age limit (17aero52)
+\text{steel, being stronger, makes a lighter skin}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a thin squeezed skin is sized by bowing, its weight going as ρ over the cube root of E, and steel is about twice aluminium (17aero53)
+\text{no visible mark, no damage}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a blow can split carbon layers inside with barely a mark outside (17aero54)
+\text{twice as stiff, twice the runaway speed}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the speed pressure goes as the speed squared, so the speed grows as the square root of the stiffness (17aero55)
+\text{fly to the speed where the swing stops dying}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; that speed is found by carrying the dying log forward from below, stopping well short (17aero56)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero5.7.1</span><span class="ph understand">understand</span>Which move above sizes a thin squeezed skin by strength alone, and what sets its weight instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·aero5.8.1</span><span class="tagq">do</span>Choose a cabin pressure gap, a radius and a skin thickness, find the swing of stress each flight, and find how much longer the inspection interval becomes when a method finds cracks of a chosen smaller length.</div>
+  <div class="chq"><span class="chid">17·aero5.8.2</span><span class="tagq">make</span>Plan the materials for an airliner wing’s upper skin, lower skin and spars, giving for each the load it mainly carries and the property that decides its material.</div>
+  <div class="chq"><span class="chid">17·aero5.8.3</span><span class="tagq">converse</span>A wing that is stiffer in twist runs away at a higher speed. Decide whether a wing that runs away at a higher speed must be stiffer in twist, and give a reason.</div>
+  <div class="chq"><span class="chid">17·aero5.8.4</span><span class="tagq">edge</span>Say what happens to the runaway twist speed as the point where the lift acts moves onto the line the wing twists about, and what happens when it moves behind it.</div>
+  <div class="chq"><span class="chid">17·aero5.8.5</span><span class="tagq">open</span>Say how you would decide when an ageing airliner should be retired, and what you would measure across the fleet to decide.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17aero4.html">← 17·aero4 · how does a jet engine work?</a><a href="r17aero6.html">17·aero6 · how does a helicopter hover? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b16a79">The pressure swing is the <b>ground-air-ground cycle</b> under the cabin’s <b>pressure differential</b>, the cabin’s height the <b>cabin altitude</b>, the round stress the <b>hoop stress</b>, the threefold rise a <b>stress concentration factor</b> of 3, and the number of flights a type is built for its <b>design service goal</b>. Crack tolerance is <b>damage tolerance</b>, a structure with more than one path for its load is <b>fail-safe</b>, and retiring by a count is <b>safe-life</b>; the straps are <b>tear straps</b>, and the cabin’s test crack the <b>two-bay crack</b>. Finding cracks without harm is <b>non-destructive testing</b>, by <b>eddy-current testing</b> or <b>ultrasonic testing</b>. Many small cracks starting together is <b>multiple-site damage</b>, part of <b>widespread fatigue damage</b>, and the age limit is the <b>limit of validity</b>. Strengthening by tiny particles is <b>precipitation hardening</b> or age hardening; the copper family is the <b>2000 series</b> such as <b>2024</b>, the zinc family the <b>7000 series</b> such as <b>7075</b>, the lithium family the <b>aluminium-lithium alloys</b>, and the pure coating <b>Alclad</b>; bowing is <b>buckling</b>. Laid carbon is <b>carbon-fibre-reinforced polymer</b>, the four angles a <b>quasi-isotropic layup</b>, hidden damage <b>barely visible impact damage</b>, the rule that it must not grow the <b>no-growth</b> approach, the mesh <b>lightning protection</b>, and the corrosion <b>galvanic corrosion</b>. Air bending structures is <b>aeroelasticity</b>; the runaway twist is <b>divergence</b> and the speed pressure the <b>dynamic pressure</b>; <b>flutter</b> is flutter, the hinge weights are <b>mass balance</b>, the diving speed is <b>V<sub>D</sub></b>, the dying log is the <b>logarithmic decrement</b>, and the tests are <b>ground vibration tests</b> and <b>flight flutter testing</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="b46019">Alfred Wilm found in 1906 that aluminium alloyed with copper hardens as it rests after quenching, which gave duralumin. Early jet airliners were lost in 1954 to fatigue cracks from the corners of cut-outs in the cabin, and whole cabins were then tested in water tanks. Rules for damage tolerance came into force for airliners in the late 1970s. In 1988 an ageing airliner lost part of its cabin roof to many small cracks along a rivet row, which led to the ageing-aircraft programmes and later to the limit of validity. High-strength carbon fibre was made in Britain in the 1960s, and the first airliner about half carbon fibre by weight entered service in 2011. Theodore Theodorsen gave a theory of flutter in 1935, and Arthur Collar drew aeroelasticity as a triangle of the air’s forces, stiffness and mass in 1946.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

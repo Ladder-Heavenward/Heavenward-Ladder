@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·space2 · How Does a Rocket Fly to Orbit?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21rail2.html">← 21·rail2 how does a train float on magnets?</a><a href="r21space3.html">next: 21·space3 how do two spacecraft meet? →</a></p>
+  <div class="tags"><span class="tag vcls">launch vehicle</span><span class="tag space">21·space2 · spacecraft</span></div>
+  <h1>How Does a Rocket Fly to Orbit?</h1>
+  <p data-pid="f2e863">How does a rocket fly to orbit? It leaves the pad pointing straight up, yet orbit is a level path at nearly 8 km/s. Between the two it must lean over, push through the thickest of the air at the speed where the air pushes back hardest, and end in the right plane at the right moment. This page swings the engines on their mounts to steer, with 21f’s small arcs, follows the lean of a gravity turn from 21nav21’s pull toward the centre, and adds up what the climb costs with 15h’s strips. It finds the moment of greatest air push by the slope of a log (17b1), shows why the engines are throttled back there, and reads the earth’s turn with 21b’s cosine to choose the heading and the minute of lift-off.</p>
+  <p class="gesture" data-pid="d1243a">The engine’s push is the only steering a rocket has in thin air, so swing the engine: its sideways part is the push times the sine of the swing, and the turning effect is that times the arm to the balance point. Gravity bends a moving path at its sideways pull over the speed, so a small lean at low speed grows into a level path by itself. The air’s push is half the density times the speed squared; the density falls by equal factors as the rocket climbs and the speed rises, and the log of their product has zero slope at the peak.</p>
+</header>
+
+<section class="class step" data-step="21space21">
+  <h2 class="sthead"><span class="stno">21space21</span>Engines on Swinging Mounts</h2>
+  <p data-pid="615358">Sarah runs the steering tests for a two-stage launcher. Its first stage has nine engines giving 7.6 MN together. Each engine hangs from a gimbal: a cross-shaped bearing block on top of its thrust chamber, between the injector and the stage’s thrust frame, that lets the whole engine swing a few degrees about two axes at right angles while it burns. Two actuators, rams set a quarter turn apart round the engine, push on the chamber 0.5 m below the pivot. One swings it in pitch, the other in yaw.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s stage, all engines swung 5°">
+7.6 \times \sin 5^\circ \approx 0.66 \text{ MN} @@ the sideways part
+0.66 \times 30 \approx 20 \text{ MN m} @@ arm to the balance point
+1 - \cos 5^\circ \approx 0.004 @@ push lost along the axis
+\htmlClass{new}{0.5 \times \sin 5^\circ \approx 44 \text{ mm}} @@ stroke of the ram
+  </pre>
+  <p data-pid="e2989a">A swing of a few degrees costs less than half a percent of the push along the axis, because the cosine of a small arc is close to 1 (21f4), but its sideways part, close to the push times the swing in radians (21f3), acts 30 m from the stage’s balance point and turns the whole vehicle. The pitch ram swings the engine by δ<sub>p</sub> and the yaw ram by δ<sub>y</sub>; for small swings the engine leans by about √(δ<sub>p</sub>² + δ<sub>y</sub>²), toward the direction whose tangent is δ<sub>y</sub>/δ<sub>p</sub>, a turn and reach (21r1). Rams of 3° and 4° lean it 5°.</p>
+  <p data-pid="e9c3d4">From here on, an engine’s <i>swing</i> is the angle its push line makes with the vehicle’s long axis. Swing technique: <b>a swung engine adds a sideways push of its thrust times the sine of the swing, which turns the vehicle with that push times the distance from the pivot to the balance point, while losing only one less the cosine of the swing from the push along the axis; two rams a quarter turn apart set the swing’s pitch and yaw parts.</b></p>
+  <p data-pid="047fdc">A launcher needs this all the time, not only to turn. Most have no fins, and the air pushes on the nose ahead of the balance point, so any small slant to the air grows unless the engines answer it, many times a second, from the guidance computer’s gyros. As the tanks drain the balance point moves, and the arm and the swing needed change with it. Some first stages drive the rams with oil pressure from a turbine or a pump; several have used the fuel itself, tapped at high pressure from the engine’s pump, as the working fluid; newer stages often use electric rams.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space2.1.1</span><span class="ph understand">understand</span>Why does a small swing of an engine steer a rocket strongly while costing almost none of its push, and what sets how far the rams must move?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space22">
+  <h2 class="sthead"><span class="stno">21space22</span>Rolling, and Nozzles That Cannot Swing</h2>
+  <p data-pid="6ec8c9">Swinging one engine on the centre line cannot roll a rocket: its push line still passes through the long axis. Sarah’s stage rolls by swinging two engines on its outer ring the opposite way sideways, so their sideways pushes form a pair that twists the stage about its axis without pushing it off course.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two outer engines, 845 kN each">
+845 \times \sin 2^\circ \approx 29.5 \text{ kN} @@ each sideways push
+2 \times 29.5 \times 1.3 \approx 77 \text{ kN m} @@ a pair 1.3 m out
+\htmlClass{new}{\text{sum of pushes} = 0} @@ a pure twist
+  </pre>
+  <p data-pid="eba779">Roll technique: <b>with several engines, roll by swinging engines on opposite sides of the axis in opposite directions across it, so their sideways pushes cancel and their turning effects add to the pushes times their distance from the axis; a stage with one engine must roll by other means.</b></p>
+  <p data-pid="237c7e">Other means exist. A single-engine upper stage carries small thrusters, cold gas or a fuel that burns on a catalyst, set round its side to roll and to steer while coasting; some swing the turbine’s exhaust pipe. Older stages carried small swivelling vernier engines beside the main ones. A large solid booster cannot swing a burning case, so its nozzle sits on a flexible bearing, rings of rubber and steel stacked like a bowl, that lets the nozzle tilt a few degrees under its rams while holding the chamber’s full pressure. Strap-on boosters steer in step with the core.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space2.2.1</span><span class="ph understand">understand</span>Why can a single engine on the axis not roll a rocket, and how do vehicles with several engines, one engine or a solid booster each steer in roll?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space23">
+  <h2 class="sthead"><span class="stno">21space23</span>The Pitch Kick and the Gravity Turn</h2>
+  <p data-pid="310542">Sarah’s launcher rises straight up to clear its tower. A few seconds later it rolls to face its chosen heading and swings its engines to lean over by a degree or two: the pitch kick. Then the steering does something surprising: it holds the engines’ push along the path through the air and lets gravity do the turning.</p>
+  <p data-pid="621b75">From here on, the <i>path angle</i> γ is the angle of the velocity above level. Gravity’s pull g splits into g sin γ against the motion and g cos γ square to it. A pull a square to a path of speed v turns it at a/v, since on a circle a = v²/r and the turn rate is v/r (21nav21). So gravity alone bends the path down at g cos γ over v.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>speed</th><th>path angle</th><th>turn rate</th></tr>
+    <tr><th>50 m/s</th><td>89°</td><td>about 0.2° a second</td></tr>
+    <tr><th>100 m/s</th><td>85°</td><td>about 0.5° a second</td></tr>
+    <tr><th>400 m/s</th><td>55°</td><td>about 0.8° a second</td></tr>
+    <tr><th>2000 m/s</th><td>25°</td><td>about 0.25° a second</td></tr>
+  </table></div>
+  <p data-pid="1b1fa6">Straight up, cos γ is 0 and gravity never turns the path; the kick starts it. Slow and nearly upright, the turn is gentle; past the steepest stage it quickens, and then slows again as the speed builds. Near orbit speed the turn gravity gives a level path, g over v, matches the curve of the earth’s surface, v over r: that is orbit. Gravity-turn technique: <b>after a small lean at low speed, hold the push along the velocity; gravity turns the path at g cos γ over v, so the lean grows into a level path by itself, and the size and moment of the kick, set by planning runs before flight, decide where the path ends level.</b></p>
+  <p data-pid="5e442f">The reason is the air. A long, thin rocket flying with its nose along its path meets the air head on, and the air presses along its length, which the tanks carry well. A slant to the air would press across the tanks and bend them. So in the thick air the rocket flies at zero slant and gives up direct control of its path.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space2.3.1</span><span class="ph understand">understand</span>Why does a rocket need a small kick before gravity can turn it, and why does it then let gravity do the turning while it is in thick air?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space24">
+  <h2 class="sthead"><span class="stno">21space24</span>What the Climb Costs, and Steering Above the Air</h2>
+  <p data-pid="ac0611">Every second the path is tilted up, the engines must hold up the weight as well as add speed. Along the path, the speed grows at the push over the mass, less the drag over the mass, less g sin γ. From here on, the <i>gravity loss</i> is the speed the engines would have added with no g sin γ term: the area under g sin γ against time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s climb by strips (15h4)">
+9.8 \times \sin 90^\circ \times 10 \approx 98 @@ first 10 s, upright
+9.8 \times \sin 75^\circ \times 50 \approx 473 @@ to 60 s
+9.8 \times \sin 45^\circ \times 60 \approx 416 @@ to 120 s
+9.8 \times \sin 25^\circ \times 40 \approx 166 @@ to 160 s
+9.8 \times \sin 5^\circ \times 340 \approx 290 @@ second stage
+\htmlClass{new}{\text{gravity loss} \approx 1440 \text{ m/s}} @@ m/s
+  </pre>
+  <p data-pid="75aa90">This, with a smaller loss to drag, is why 17phys23’s price of orbit is well above the orbit speed itself. A steep climb pays more gravity loss; a flat one spends longer in thick air and pays more drag and heating. The gravity turn sits between, and the rocket gets out of the air quickly and then lays its path flat.</p>
+  <p data-pid="a31aa1">Above the thick air the slant no longer matters, so the guidance steers the push above the path to hold the climb while the level speed builds. It works in a closed loop: every second or two it measures where the stage is and how fast it moves, and solves again for the steering that reaches the wanted height, speed and path angle with the propellant left. For a flat earth with no air, the best such steering changes the tangent of the pointing angle in a straight line with time; showing that it is best needs the sums over whole paths of a much later rung.</p>
+  <p data-pid="6bdaec">Climb-cost technique: <b>the gravity loss is the area under g sin γ over the burn, so it grows with the time spent climbing steeply; fly a gravity turn through the air, leave it quickly, then steer in a closed loop above it, pointing the push above the path to hold height while the level speed is built.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space2.4.1</span><span class="ph understand">understand</span>What is the gravity loss of a climb, how is it added up, and why does the steering change once the rocket is above the thick air?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space25">
+  <h2 class="sthead"><span class="stno">21space25</span>Max Q: The Peak of the Air’s Push</h2>
+  <p data-pid="ebd4f4">From here on, the <i>air push</i> q is half the air’s density times the speed squared, the push of the stopped air that 12aero41’s facing tube reads. On the pad the air is thick but the speed is zero; high up the speed is great but there is almost no air. Between, q rises to a peak, called Max Q. With the density falling by equal factors as in 17aero1, ρ = ρ₀e<sup>−h/H</sup>, Sarah’s planning run gives this.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>time</th><th>height</th><th>speed</th><th>air push</th></tr>
+    <tr><th>40 s</th><td>5 km</td><td>230 m/s</td><td>about 17 kPa</td></tr>
+    <tr><th>50 s</th><td>7.5 km</td><td>300 m/s</td><td>about 20 kPa</td></tr>
+    <tr><th>60 s</th><td>10.5 km</td><td>380 m/s</td><td>about 22 kPa</td></tr>
+    <tr><th>70 s</th><td>14 km</td><td>470 m/s</td><td>about 21 kPa</td></tr>
+    <tr><th>80 s</th><td>18 km</td><td>570 m/s</td><td>about 18 kPa</td></tr>
+  </table></div>
+  <p data-pid="a27cf8">Take the log first (17i1): the product becomes a sum, and its slope is easy. Write a for the rate the speed grows and w for the climb rate, the rate the height grows. At a peak the slope is zero (14a).</p>
+  <pre class="lines" data-k="ember" data-label="this page: where q peaks, H = 7.5 km">
+\ln q = \ln \tfrac12 \rho_0 - \tfrac{h}{H} + 2 \ln v @@ logs of a product (17c)
+\text{slope} = -\tfrac{w}{H} + \tfrac{2a}{v} @@ slope of ln (17b1), chain (13e)
+\text{at 60 s: } \tfrac{2 \times 8.5}{380} \approx 0.045 @@ a from the table
+\tfrac{325}{7500} \approx 0.043 @@ w from the table
+\htmlClass{new}{\tfrac{2a}{v} = \tfrac{w}{H} \text{ at Max Q}} @@ the peak, near 60 s
+  </pre>
+  <p data-pid="6aac9f">Max Q technique: <b>the air push half ρ v² grows while twice the rate of gaining speed over the speed beats the climb rate over the e-fold height of the air, and peaks where the two are equal; on most launchers this comes about a minute after lift-off, ten to fifteen kilometres up, near or just past the speed of sound.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space2.5.1</span><span class="ph understand">understand</span>Why does the air’s push on a rocket rise to a peak and fall again, and what balance between gaining speed and climbing marks the peak?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space26">
+  <h2 class="sthead"><span class="stno">21space26</span>Throttling Down and Watching the Wind</h2>
+  <p data-pid="9c3794">The fairing over the payload, the rings between the stages and the long tanks are sized for the push at Max Q and for the bending that any slant to the air adds there. So many launchers throttle their engines back as they approach it. Less push means a smaller a, so the slope of ln q falls to zero sooner and the peak is lower; once past it, the engines go back to full.</p>
+  <p data-pid="bef7a7">From here on, the <i>slant</i> α is the angle between the vehicle’s axis and the air flowing past it. The sideways load on the vehicle grows as q times α. Even with the nose held along the path, a crosswind w<sub>c</sub> at height makes a slant of about w<sub>c</sub>/v radians (21f3), largest where the wind is fast and the rocket is still slow.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s launch day">
+\alpha \approx \tfrac{30}{400} = 0.075 \text{ rad} \approx 4.3^\circ @@ a high wind near Max Q
+q\alpha \approx 22 \times 4.3 \approx 95 \text{ kPa deg} @@ 
+\text{allowed: } 80 \text{ kPa deg} @@ from the structure’s tests
+\htmlClass{new}{\text{steer into the wind, or wait}} @@ 
+  </pre>
+  <p data-pid="337d83">So the team sends up weather balloons in the hours before lift-off and loads the measured winds into the steering, turning the planned path a little into the wind to cut the slant. In flight, sensors that feel sideways pushes let the computer ease the nose into gusts, called load relief. If the winds aloft would still take qα over its limit, the launch waits.</p>
+  <p data-pid="60b085">Throttle technique: <b>throttle the engines back as the air push nears its peak, so the rocket gains speed more slowly and the peak comes sooner and lower; keep the product of air push and slant under the structure’s limit by steering the planned path into the measured winds, easing into gusts, and waiting when the winds aloft are too strong.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space2.6.1</span><span class="ph understand">understand</span>Why are a rocket’s engines throttled back near the peak of the air’s push, and how do the winds high above the pad limit a launch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space27">
+  <h2 class="sthead"><span class="stno">21space27</span>Which Way to Launch</h2>
+  <p data-pid="c5a17b">The ground turns with the earth: at the equator it moves east at 2π times the earth’s radius per sidereal day, an arc by 21j3, and at latitude φ at that times cos φ. Joy plans a flight from a site at 28.5° north to a station whose orbit is tilted 51.6° to the equator.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s site at 28.5° north">
+\tfrac{2\pi \times 6378}{86\,164} \approx 0.465 \text{ km/s} @@ at the equator
+0.465 \times \cos 28.5^\circ \approx 0.409 \text{ km/s} @@ at the site
+\cos i = \cos\varphi \,\sin\beta @@ tilt i, heading β from north
+\sin\beta = \tfrac{\cos 51.6^\circ}{\cos 28.5^\circ} \approx 0.707 @@ 
+\htmlClass{new}{\beta \approx 45^\circ \text{ or } 135^\circ} @@ north-east or south-east
+  </pre>
+  <p data-pid="1674e1">From here on, the <i>tilt</i> i of an orbit is the angle its plane makes with the equator, and the <i>launch heading</i> β is the compass bearing of the path at lift-off. The rule in the rows ties them: it holds because, along any great circle, the cosine of the latitude times the sine of the heading stays the same, and at the orbit’s farthest point north it heads due east at latitude i; why that product stays fixed needs sphere geometry from a later rung. Due east, β = 90°, gives the least tilt, the site’s own latitude; no heading reaches a tilt below it without a costly turn of the plane later.</p>
+  <p data-pid="903777">The earth’s help is its speed along the path: 0.465 cos φ sin β, which by the rule is 0.465 cos i, the same from any site. Joy’s flight gets about 0.29 km/s; due east from her site would get 0.41. A flight into a near-polar orbit gets almost none, and one tilted past 90°, going a little west, pays some back. Headings are also limited by what lies downrange: spent stages must fall into open sea or empty land, so each site has a fan of allowed headings.</p>
+  <p data-pid="979f68">Heading technique: <b>the launch heading β from a site at latitude φ reaches the tilt i where cos i = cos φ sin β, with one heading north of east and one south of east; due east gives the least tilt, equal to the latitude, and the earth adds 0.465 cos i km/s whatever the site, so low tilts are cheapest, and the land and sea downrange limit which headings are allowed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space2.7.1</span><span class="ph understand">understand</span>How does a site’s latitude limit which orbit tilts it can reach directly, and why does the earth’s help depend only on the tilt chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space28">
+  <h2 class="sthead"><span class="stno">21space28</span>When to Launch: The Daily Window</h2>
+  <p data-pid="98f6e0">An orbit’s plane stays nearly fixed in space while the earth turns under it, so a site at a latitude below the tilt is carried through the plane twice a day, once where the plane’s path runs north-east over it and once where it runs south-east. Only near those moments can Joy’s launcher fly straight up into the station’s plane.</p>
+  <p data-pid="db68ee">Launch a few minutes late and the site has moved east along its latitude circle, off the plane. The earth turns 0.2507° of longitude a minute; the site moves that times cos φ along the ground, and its distance square to a path heading β is that times cos β. Turning a velocity v through a small angle θ needs a sideways push of about vθ, an arc by 21j3.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s flight, a minute late">
+0.2507 \times \cos 28.5^\circ \times \cos 45^\circ @@ degrees off the plane
+\approx 0.156^\circ \approx 0.0027 \text{ rad} @@ each minute
+7660 \times 0.0027 \approx 21 \text{ m/s} @@ to turn the plane back
+\htmlClass{new}{100 \text{ m/s spare} \Rightarrow \text{about } \pm 5 \text{ min}} @@ the window
+  </pre>
+  <p data-pid="174f5c">From here on, the <i>launch window</i> is the span of lift-off times from which the vehicle can still reach the wanted orbit with the propellant it has spare. Window technique: <b>a site below the orbit’s tilt passes through the orbit’s plane twice a day; each minute away from that moment leaves it off the plane by the earth’s turn per minute times cos φ times cos β, and the spare change of speed divided by the cost of each minute sets how wide the window is.</b></p>
+  <p data-pid="e02845">A crewed flight to a station has a second condition: the station must be at the right place round its orbit when the craft arrives, which the phasing on 21·space3 handles. Matching both at once leaves a window of an instant, so such launches lift off on the second. A probe to another planet adds 21nav24’s window, which opens only every few years, on top of the daily one.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space2.8.1</span><span class="ph understand">understand</span>Why can a rocket fly straight into a chosen orbit’s plane only near two moments each day, and what decides how many minutes either side of them it may still go?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space29">
+  <h2 class="sthead"><span class="stno">21space29</span>Moves to Watch Out For</h2>
+  <p data-pid="611891">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{fly straight up until the air is thin, then turn}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a fast rocket turns slowly and every steep second costs g; kick early and let gravity turn it (21space23)
+\text{one engine on the axis can roll the stage}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its push line passes through the axis; roll needs a pair of engines swung opposite ways, or thrusters (21space22)
+\text{Max Q comes on the pad, where the air is thickest}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the push is half ρ v², and on the pad v is zero; it peaks where 2a/v equals w/H (21space25)
+\text{throttle down for the whole climb to keep q small}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a slow climb pays far more gravity loss; throttle only through the peak (21space24)
+\text{launch due east, whatever the orbit}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; due east gives a tilt equal to the latitude; other tilts need the heading from cos i = cos φ sin β (21space27)
+\text{lift off late and simply arrive late}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the site has turned off the orbit’s plane, and turning the plane back costs speed each minute (21space28)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space2.9.1</span><span class="ph understand">understand</span>Which move above holds the rocket upright too long, and what does each extra second of steep climbing cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·space2.10.1</span><span class="tagq">do</span>Choose a site’s latitude and an orbit’s tilt at least as large. Find the two launch headings, the earth’s help along the path, and how much speed each minute of delay costs.</div>
+  <div class="chq"><span class="chid">21·space2.10.2</span><span class="tagq">make</span>Make a simple planning run of a climb in steps of a few seconds: push, mass, gravity and a gravity turn. Find where the air push peaks and the gravity loss to the end of the first stage, then try a larger and a smaller kick.</div>
+  <div class="chq"><span class="chid">21·space2.10.3</span><span class="tagq">converse</span>A peak of the air push comes where twice the rate of gaining speed over the speed equals the climb rate over the e-fold height. Decide whether every moment where those two are equal is a peak, and say what else must be checked.</div>
+  <div class="chq"><span class="chid">21·space2.10.4</span><span class="tagq">edge</span>Follow the launch heading rule as the orbit’s tilt comes down toward the site’s latitude, and as the site’s latitude comes up toward the tilt. Say what happens to the two headings and to the daily window.</div>
+  <div class="chq"><span class="chid">21·space2.10.5</span><span class="tagq">open</span>The best steering above the air is known for a flat earth with no air. Say what changes when the earth is round, the stages drop off and the air is still there, and how you would judge a steering rule that is not proved best.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21rail2.html">← 21·rail2 · how does a train float on magnets?</a><a href="r21space3.html">21·space3 · how do two spacecraft meet? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a77c2c">Steering by swinging the engine is <b>thrust vectoring</b> or <b>thrust vector control</b>; the mount is a <b>gimbal</b> and the engine is <b>gimballed</b>, and the rams are <b>actuators</b>, hydraulic or <b>electromechanical</b>. The small swivelling engines are <b>vernier thrusters</b>, the side thrusters the <b>reaction control system</b>, and the solid booster’s bearing a <b>flexible bearing</b> or <b>flex seal nozzle</b>. The roll to the heading is the <b>roll program</b>, the kick the <b>pitch-over manoeuvre</b> or <b>pitch kick</b>, and the turn with zero slant a <b>gravity turn</b> or <b>zero-lift turn</b>; the path angle is the <b>flight path angle</b>, the gravity loss <b>gravity drag</b>, and the straight-line rule for the tangent the <b>linear tangent steering law</b>, used in closed-loop schemes such as the <b>iterative guidance mode</b> and <b>powered explicit guidance</b>. The air push is <b>dynamic pressure</b> and its peak <b>max q</b>; the e-fold height is the <b>scale height</b>; the throttling is the <b>throttle bucket</b>; the slant is the <b>angle of attack</b>, the product is <b>q-alpha</b>, and easing into gusts is <b>load relief</b>. The tilt is the <b>orbital inclination</b> and the heading the <b>launch azimuth</b>; the rule tying them comes from <b>Clairaut’s relation</b> on the sphere, the allowed fan of headings is set by <b>range safety</b>, a turn of the plane during the climb is a <b>dogleg manoeuvre</b>, and a window of one moment is an <b>instantaneous launch window</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="53e63c">Robert Goddard steered his rockets in the 1930s, first with vanes in the exhaust and then with a swinging tail section. Konstantin Tsiolkovsky and Hermann Oberth wrote of the climbing path to orbit in the early 1900s and 1920s. Alexis Clairaut gave the rule for great circles on a turning body in the 1740s. The Saturn V’s first-stage engines of the 1960s swung on rams driven by their own fuel; the Space Shuttle, flying from 1981 to 2011, throttled its main engines back through max q and steered its solid boosters on flexible bearings. The iterative guidance mode flew on the Saturn rockets, and powered explicit guidance on the Shuttle. The station at 51.6° is the International Space Station, whose tilt was chosen so that it can be reached from Baikonur as well as from Florida, at about 28.5° north.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

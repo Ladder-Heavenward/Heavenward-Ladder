@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·space3 · How Are Station Modules Built and Joined?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16marine3.html">← 16·marine3 how does a hull hold back the deep?</a><a href="r16space4.html">next: 16·space4 how does a station shield itself from debris? →</a></p>
+  <div class="tags"><span class="tag vcls">space station</span><span class="tag space">16·space3 · spacecraft</span></div>
+  <h1>How Are Station Modules Built and Joined?</h1>
+  <p data-pid="cb883d">How are station modules built and joined? 16mech4 found that a station needs only millimetres of aluminium to hold its air. A real station is far more than one can: it is a string of cans, each the size its rocket could carry, joined end to end and side to side through ports, hung on a long open frame that carries its solar panels and radiators, and put together in orbit over years, piece by piece. This page builds the can with its ends, hatches and windows, and a can that unfolds; then the two ways of joining a new arrival, by flying it in or by an arm placing it; then the frame; and last the order and the means of building it all where no crane can stand.</p>
+  <p class="gesture" data-pid="96caf0">A module is a pressure can sized by its launcher, its wall set by the pull round it and thickened for handling and impacts, its ends pushed out by the pressure times their area, and its openings seated so the air presses them shut. A docking craft flies in and is caught softly, its motion soaked up by springs and dampers, then pulled tight; a berthing craft is held still and placed by an arm, then bolted. The frame is a truss, stiff for its weight because its chords sit far from its middle line. The order of building keeps every half-built stage working, and every joint is tried together on the ground first.</p>
+</header>
+
+<section class="class step" data-step="16space31">
+  <h2 class="sthead"><span class="stno">16space31</span>A Can Sized by Its Rocket</h2>
+  <p data-pid="582c8c">Claire’s team designs a laboratory module for a station. It must ride to orbit inside a rocket’s fairing or a cargo bay about 4.6 m across, so the module is a cylinder a little under that, about 4.3 m (not yet revisited), and as long as the rocket can lift. Each end closes in a short cone or dome holding a port, where the next module joins.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s module at sea-level air, 10⁵ Pa">
+\text{round its side: } \tfrac{pr}{t} @@ 16mech2, the larger pull
+\text{on each end: } p\,\pi r^2 @@ 12phys32
+= 10^{5} \cdot \pi \cdot 2.15^2 \approx 1.45 \times 10^{6} \text{ N} @@ about 148 tonnes’ weight
+\htmlClass{new}{\text{along the side: } \tfrac{pr}{2t}} @@ what holds each end on
+  </pre>
+  <p data-pid="4ffdd9">The wall is far thicker than 16mech4’s few millimetres where it must be: it bears launch loads in the bay (16space21), it is handled and bolted to on the ground, and it carries every shelf and pipe inside. So the shell is machined from thick aluminium plate into a thin skin with a grid of ribs left standing, 16strc210’s ribbed skin, and the pieces are welded into rings and joined into the cylinder.</p>
+  <p data-pid="d7c79d">A station module fills and empties only a few times in its life, unlike an airliner’s body, which does so every flight. Its designers instead make sure that a crack in its wall grows through to a slow leak, which the crew hear and measure by a falling pressure, long before it could grow long enough to split the wall open. Shell technique: <b>a pressure module is a cylinder as wide as its launcher allows, closed by domes or cones that the pressure pushes out with its value times their area; the side is sized by the pull round it, then thickened and ribbed for launch, handling and fittings, and chosen so that a crack leaks before it can split the wall.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space3.1.1</span><span class="ph understand">understand</span>What sets a pressure module’s width, what force acts on its ends, and why is its wall made to leak before it can split?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space32">
+  <h2 class="sthead"><span class="stno">16space32</span>Hatches and Windows</h2>
+  <p data-pid="e050eb">Between two of Claire’s modules is a square hatch about 1.3 m on a side, with rounded corners (not yet revisited). With full air on one side and none on the other, the pressure presses it with the difference times its area (12phys32).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a hatch of about 1.6 m²">
+10^{5} \cdot 1.6 = 160\,000 \text{ N} @@ full pressure on one side
+10^{3} \cdot 1.6 = 1600 \text{ N} @@ a difference of 1%
+\htmlClass{new}{\text{open only after the sides are equal}} @@ through a small valve
+  </pre>
+  <p data-pid="10f95f">So a hatch is seated so that the higher pressure presses it onto its seal, never off it: the air holds it shut, as the water above a bath plug presses it into the drain. Each hatch carries a small valve, opened by hand, that lets the two sides come to the same pressure before the hatch can be swung; it also lets the crew check, by a gauge, that the far side holds air at all. Every cut in the wall, for a hatch or a window, leaves the pull round the cylinder with nowhere to go but round the hole, so each opening is ringed by a thick collar left standing in the machined plate.</p>
+  <p data-pid="c4d35e">A window is a stack of panes: two that each hold the full pressure alone, so one can crack without loss of air, an outer pane that takes the scratches and pits of flying dust (16·space4), and an inner one that takes the crew’s knocks. Large windows carry outer shutters closed when not in use. Opening technique: <b>seat every hatch so the higher pressure presses it onto its seal, fit it with a valve to bring both sides to one pressure before it is opened, ring every cut in the wall with a thick collar, and build each window from panes that each alone can hold the air, guarded by a pane outside and inside.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space3.2.1</span><span class="ph understand">understand</span>Why are a station’s hatches seated to one side of their seals, and how are its windows built so one broken pane loses no air?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space33">
+  <h2 class="sthead"><span class="stno">16space33</span>A Module That Unfolds</h2>
+  <p data-pid="0dd7b2">A rocket’s width limits a metal can. A module made of cloth can be folded tight for launch and filled with air in orbit to several times its packed size. Its innermost layer, a bladder, only holds the air in; the pull round it is carried by a woven layer of strong straps outside it, and many layers of cloth and foam outside that stop dust and keep heat in (13mech24).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a made-up cloth module 3.2 m across">
+\text{pull per metre round} = p\,r @@ 16mech1, before dividing by t
+= 10^{5} \cdot 1.6 = 1.6 \times 10^{5} \text{ N/m} @@ about 16 tonnes’ weight per metre
+\htmlClass{new}{\text{straps every } 2.5 \text{ cm: } 4000 \text{ N each}} @@ forty to the metre
+  </pre>
+  <p data-pid="462308">The straps are woven so each crossing lets them slide a little, so they share the pull and none takes it alone. A hard metal core carries the hatch and the fittings, since cloth cannot hold a bolt. Cloth technique: <b>a module that unfolds splits its jobs among layers: a bladder holds the air, a woven layer of straps carries the pull round it, which per metre is the pressure times the radius, and outer layers stop dust and heat; a metal core carries the hatch and fittings.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space3.3.1</span><span class="ph understand">understand</span>How does a cloth module carry its air pressure, and why are its jobs split among layers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space34">
+  <h2 class="sthead"><span class="stno">16space34</span>Docking: Catching a Craft That Flies In</h2>
+  <p data-pid="0e66ad">A crew craft of 12 t, flown by Jean, closes on the station of 420 t at about a tenth of a metre a second (not yet revisited), aiming its docking ring at the station’s. The rings are alike, so any one can meet any other: guide petals round each slide the two into line, and latches catch, holding them loosely. From here on, that first loose hold is the <i>soft catch</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two stick together, 14phys4">
+v = \tfrac{12 \cdot 0.1}{432} \approx 0.0028 \text{ m/s} @@ momentum is kept
+\text{before: } \tfrac12 \cdot 12\,000 \cdot 0.1^2 = 60 \text{ J} @@ 14phys5’s energy of motion
+\text{after: } \tfrac12 \cdot 432\,000 \cdot 0.0028^2 \approx 1.7 \text{ J} @@ 
+\htmlClass{new}{\text{about } 58 \text{ J to soak up}} @@ over 0.1 m: about 580 N
+  </pre>
+  <p data-pid="7e97e0">The ring on the station stands on springs and dampers that let it tilt and sink as the craft pushes in, soaking up that energy over a short stroke, as 16mech45’s landing leg does. Then the ring is drawn back, pulling the two faces together, and a ring of hooks on each side closes and squeezes a seal between them. From here on, that tight joint is the <i>hard catch</i>. Older ports use a probe on the craft that slides into a cone on the station; the steps are the same.</p>
+  <p data-pid="2148ee">Docking technique: <b>a docking craft flies in slowly under its own control; guides line it up, latches make a soft catch, and springs and dampers soak up the energy the joining takes, the difference between the two bodies’ energies of motion before and after they move together; then the ring draws them in and hooks make a hard catch on a seal.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space3.4.1</span><span class="ph understand">understand</span>Why must a docking port soak up energy when a craft joins a station, and what sets how much?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space35">
+  <h2 class="sthead"><span class="stno">16space35</span>Berthing: Bolting On What the Arm Holds</h2>
+  <p data-pid="ae633b">A cargo craft does not fly into the station. It stops about ten metres away and holds still, the station’s robot arm takes it by a grip fixture, and Terry, at the arm’s controls inside, moves it slowly onto an open port (not yet revisited). From here on, joining by arm is <i>berthing</i>.</p>
+  <p data-pid="db692d">The berthing port has two halves. The station’s half carries four latches that reach out and pull the craft’s half in, then sixteen powered bolts that drive into nuts on the other half and pull the faces down on a seal (not yet revisited). The air inside then pushes the two apart, and the bolts must hold the seal closed against it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a seal ring of about 2 m²">
+10^{5} \cdot 2 = 2 \times 10^{5} \text{ N} @@ the push apart
+\tfrac{2 \times 10^5}{16} = 12\,500 \text{ N a bolt} @@ shared
+\htmlClass{new}{\text{preload each bolt well above it}} @@ 12mech24: the seal stays shut
+  </pre>
+  <p data-pid="5fc116">Berthing’s gain is room: with no petals or probe in the way, its passage is a square about 1.3 m across, wide enough for whole cabinets of equipment to pass between modules, where a docking passage is a circle of about 0.8 m (not yet revisited). Its cost is the arm and a crew to drive it. Berthing technique: <b>a berthing craft holds still and is placed by the station’s arm; latches draw it in and a ring of powered bolts, each preloaded above its share of the pressure’s push apart, hold the seal; it trades a flown approach for an arm, and gains a passage wide enough for large cargo.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space3.5.1</span><span class="ph understand">understand</span>What does berthing gain and give up against docking, and what must its bolts hold?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space36">
+  <h2 class="sthead"><span class="stno">16space36</span>The Truss Backbone</h2>
+  <p data-pid="d67c07">A station’s solar panels and radiators are huge and need no air, so they are hung on a long open frame, a truss of tubes in square boxes, running across the modules (12strc2). On the largest station it spans about 109 m (not yet revisited). It also carries power cables and cooling pipes, and rails along which the robot arm rides.</p>
+  <p data-pid="8a9f5a">Why a truss? Bending is resisted by metal far from the middle line, by its distance squared (16strc22). A truss of square boxes puts all its metal in four corner tubes far out, and diagonals make them work as one; with no diagonals it would fold like 12strc28’s frame.</p>
+  <pre class="lines" data-k="ember" data-label="this page: four corner tubes of 2000 mm², 1 m out">
+I \approx 4 \cdot 2000 \cdot 1000^2 = 8 \times 10^{9} \text{ mm}^4 @@ about either axis
+\text{solid bar of } 8000 \text{ mm}^2:\ \tfrac{89^4}{12} \approx 5.2 \times 10^{6} @@ side 89 mm
+\htmlClass{new}{\text{same metal, about } 1500 \text{ times stiffer}} @@ 
+  </pre>
+  <p data-pid="70f6fb">The panels must face the Sun while the station keeps one face to the Earth, so the outer truss turns on a large rotating joint once each orbit, and each panel wing turns on a smaller one. Power and signals cross each turning joint through rings and sliding contacts. Sunlit and shaded tubes swell and shrink by different amounts, so the truss is checked for the bow that brings, and its slow own rate (16space22) is kept clear of the thrusters’ pushes.</p>
+  <p data-pid="8d40de">Truss technique: <b>carry a station’s panels, radiators, cables and arm rails on an open truss, stiff for its weight because its corner tubes sit far from its middle line and its diagonals make them act together; turn its outer parts on rotating joints to follow the Sun, and check it for the bow of uneven heating and for an own rate clear of the thrusters.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space3.6.1</span><span class="ph understand">understand</span>Why is a station’s backbone a truss of boxes with diagonals, and why must its outer parts turn?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space37">
+  <h2 class="sthead"><span class="stno">16space37</span>Built in the Right Order</h2>
+  <p data-pid="548e78">The largest station has a mass of about 420 t and was carried up in about forty assembly flights (not yet revisited). No rocket could lift it whole, so each piece was cut to what one flight could carry, by mass and by size, and the number of flights is at least the mass over each flight’s load, rounded up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a made-up station plan">
+\tfrac{420}{16} = 26.25 @@ tonnes over tonnes a flight
+\htmlClass{new}{\text{at least } 27 \text{ flights}} @@ more, since pieces do not pack perfectly
+  </pre>
+  <p data-pid="da952d">The order is then chosen so that each half-built stage can live on its own, 16strc46’s worst case in orbit: it must make power, shed heat, hold its attitude, and stay strong and stable under its thrusters and the docking of the next flight. So an early stage carries a temporary set of solar panels, later moved by the arm to the truss’s end once the full panels arrive; the first modules carry thrusters and computers that later ones take over.</p>
+  <p data-pid="0833d0">Order technique: <b>cut a station into pieces each one flight can carry, by mass and size, and order them so every half-built stage can make power, shed heat, hold its attitude and bear the next arrival; give early stages temporary equipment and move it when the lasting parts come.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space3.7.1</span><span class="ph understand">understand</span>How is the order of building a station chosen, and why might an early stage carry equipment that is later moved?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space38">
+  <h2 class="sthead"><span class="stno">16space38</span>Joining Pieces That Never Met</h2>
+  <p data-pid="6cf2bb">Two modules for one station may be built in different countries years apart, and first touch in orbit. So each port and each cable and pipe joint is built to one shared drawing, and each half is tried on the ground against a precise copy of the other half, a matching template, before it ships. From here on, that trial is a <i>fit check</i>.</p>
+  <p data-pid="1a81bc">In orbit, the arm does the lifting, and crews in spacesuits do what the arm cannot: they plug in the cables and pipes between pieces, take off launch covers and locks, and fit handrails. Everything they touch is designed for a stiff gloved hand that cannot feel: large handles, connectors that latch with one push and a turn, bolts captured so they cannot float away, and the same few tool sizes throughout.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one piece, from launch to work">
+\text{arm lifts it to its place} @@ driven from inside
+\text{bolts drive in: hard joint} @@ as in 16space35
+\text{spacewalk: cables and pipes} @@ gloved-hand fittings
+\htmlClass{new}{\text{tests from inside: on line}} @@ power, cooling, signals
+  </pre>
+  <p data-pid="10da84">Fit technique: <b>build every joint between pieces to one shared drawing and try each half against a copy of its partner before launch; in orbit, let the arm place each piece and crews in suits make the links the arm cannot, through fittings sized for a gloved hand that works by sight alone.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space3.8.1</span><span class="ph understand">understand</span>Why are a station’s pieces tried against templates before launch, and how are fittings shaped for work in a spacesuit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16space39">
+  <h2 class="sthead"><span class="stno">16space39</span>Moves to Watch Out For</h2>
+  <p data-pid="cf85ae">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the wall is sized by the pull round it alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; launch, handling and fittings thicken and rib it; it must also leak before it splits (16space31)
+\text{open the hatch, then let the air even out}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; even out first; even a small difference presses it shut hard (16space32)
+\text{docking ends once the rings touch}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the soft catch soaks up energy, then the ring draws in and hooks make the hard catch (16space34)
+\text{berthing needs no crew, so it is cheaper}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it saves the flown approach but needs the arm and its driver; it gains a wide passage (16space35)
+\text{a solid beam is stiffer than a truss}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; for the same metal, a truss with corner tubes far out is far stiffer (16space36)
+\text{fly the biggest piece first}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; order the pieces so every half-built stage can live on its own (16space37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·space3.9.1</span><span class="ph understand">understand</span>Which move above lets the air even out at the wrong moment, and what would happen at the hatch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·space3.10.1</span><span class="tagq">do</span>For a module of your choosing, find the push on each end, the pull round its side per metre, and the force on a hatch of your choosing at full pressure and at a small difference.</div>
+  <div class="chq"><span class="chid">16·space3.10.2</span><span class="tagq">make</span>Make up a truss of your own, with corner tubes of a size and spacing you choose, and compare its bending sum with a solid bar and a round tube of the same metal.</div>
+  <div class="chq"><span class="chid">16·space3.10.3</span><span class="tagq">converse</span>A port that soaks up more energy allows a faster docking. Decide whether a faster docking always needs a port that soaks up more energy, and say what else changes the energy to be soaked up.</div>
+  <div class="chq"><span class="chid">16·space3.10.4</span><span class="tagq">edge</span>Say what the energy a docking port must soak up becomes as the station grows far heavier than the arriving craft, and as the two become equal.</div>
+  <div class="chq"><span class="chid">16·space3.10.5</span><span class="tagq">open</span>Some designers propose building large stations from pieces made or joined by robots in orbit, with no crew on spacewalks. Say what you would need to know to judge which joints such a station could still not make without a gloved hand.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16marine3.html">← 16·marine3 · how does a hull hold back the deep?</a><a href="r16space4.html">16·space4 · how does a station shield itself from debris? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="e4c48f">A module’s can is its <b>primary structure</b> or <b>pressure shell</b>, its ends <b>end cones</b> or <b>bulkheads</b>, the ribbed skin an <b>isogrid</b> or <b>waffle</b> pattern, and the crack that leaks first the <b>leak-before-break</b> principle. A hatch held shut by the pressure works like a <b>plug door</b>; its valve is a <b>pressure equalization valve</b>, and the station’s largest window is the <b>Cupola</b>. The cloth module is an <b>inflatable space habitat</b>, its strap layer the <b>restraint layer</b>. The soft and hard catch are <b>soft capture</b> and <b>hard capture</b>; matching rings are <b>androgynous</b>, built to the <b>International Docking System Standard</b> or as the older <b>Androgynous Peripheral Attach System</b>, and the probe and cone are the <b>probe-and-drogue</b> system. The berthing port is the <b>Common Berthing Mechanism</b>, its arm <b>Canadarm2</b> of the <b>Mobile Servicing System</b>, and the whole field <b>docking and berthing of spacecraft</b>. The backbone is the <b>Integrated Truss Structure</b>, its large turning joint the <b>solar alpha rotary joint</b>, the smaller ones <b>beta gimbals</b>, and the sliding contacts <b>slip rings</b>. Building in orbit is <b>in-space assembly</b>; the trial against a template is a <b>fit check</b>, and spacesuit work is <b>extravehicular activity</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="89c9a1">The first docking in orbit was made by Neil Armstrong and David Scott in 1966; two uncrewed craft docked automatically in 1967. Vladimir Syromyatnikov led the design of the matching docking rings first flown in 1975. The first station, Salyut 1, flew in 1971; Mir was built from modules joined in orbit from 1986; the first two modules of the International Space Station were joined in 1998, and its truss was completed in 2009. An inflatable module was first fitted to that station in 2016 (not yet revisited).</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

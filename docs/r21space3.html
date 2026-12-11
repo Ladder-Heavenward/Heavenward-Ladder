@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·space3 · How Do Two Spacecraft Meet?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21space2.html">← 21·space2 how does a rocket fly to orbit?</a><a href="r21space4.html">next: 21·space4 how does a spacecraft turn without pushing? →</a></p>
+  <div class="tags"><span class="tag vcls">crewed spacecraft</span><span class="tag space">21·space3 · spacecraft</span></div>
+  <h1>How Do Two Spacecraft Meet?</h1>
+  <p data-pid="9f7023">How do two spacecraft meet? A crew capsule reaches orbit some hundreds of kilometres from a station and perhaps a third of a lap behind it, both moving at nearly 8 km/s, and a few hours later the two must touch at walking pace or less. This page prices a turn of the orbit’s plane by 21h2’s third side, and finds why the turn is made where the craft is slow and joined to a raise. It counts the laps a capsule needs to catch the station from a lower orbit with 21space4’s rule for a lower park, starts the last climb by sight, and finds with 21nav187’s energy rule why a push forward near the station leaves the capsule behind. Then it follows the approach corridors and hold points, the docking rings that catch and then seal, and the arm that catches a craft that cannot dock.</p>
+  <p class="gesture" data-pid="da9137">Every change is a change of velocity, and each costs propellant a capsule carries only a few hundred metres per second of. A turn of the plane is the third side of a narrow triangle, so it is cheapest where the speed is least and when made in the same push as a raise. Catching up is a matter of period: a lower orbit is shorter, so it gains a fixed share of a lap every lap. Near the station, think in periods too: a push that raises the orbit lengthens it, so the capsule drifts back.</p>
+</header>
+
+<section class="class step" data-step="21space31">
+  <h2 class="sthead"><span class="stno">21space31</span>A Turn of the Plane Costs Speed</h2>
+  <p data-pid="a79343">Mike flies a crew capsule that must meet a station in a circular orbit at 7.66 km/s. After the climb his plane is a fraction of a degree off the station’s. To turn a velocity of size v through an angle θ without changing its size, the push needed is the third side of a triangle with two sides v and the angle θ between them (21h2), and 21k2’s half-angle rule makes it neat.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s capsule at 7.66 km/s">
+\Delta v^2 = v^2 + v^2 - 2v^2\cos\theta @@ third side (21h2)
+= 4v^2 \sin^2 \tfrac{\theta}{2} @@ halves (21k2)
+\Delta v = 2v\sin\tfrac{\theta}{2} @@ 
+\theta = 1^\circ:\ 2 \times 7660 \times \sin 0.5^\circ \approx 134 @@ m/s
+\htmlClass{new}{\theta = 10^\circ:\ \approx 1335 \text{ m/s}} @@ more than the whole tank
+  </pre>
+  <p data-pid="b51c06">A capsule carries a few hundred metres per second of change in all, for the whole flight and the return. A turn of one degree would take a large share of it, and ten degrees would take far more than it has. So the plane is matched by the launch, timed to the minute when the site passes through the station’s plane (21space28), and the capsule trims only what is left, tenths of a degree or less.</p>
+  <p data-pid="16d2a1">Where it pushes matters. A sideways push turns the orbit’s plane about the line from the earth’s centre to the capsule, so to change the tilt alone it pushes where its path crosses the station’s plane. From here on, the two <i>crossing points</i> are the points of the orbit where it meets the other plane. Plane technique: <b>turning the plane of an orbit through θ at speed v costs 2v sin(θ/2), close to vθ for a small turn, so a crewed craft matches the plane at launch and trims only small errors, pushing square to its path at a crossing point of the two planes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space3.1.1</span><span class="ph understand">understand</span>Why does turning an orbit’s plane cost so much, and where on its path must a craft push to change only the tilt?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space32">
+  <h2 class="sthead"><span class="stno">21space32</span>Turn Where Slow, and With a Raise</h2>
+  <p data-pid="d018f6">The cost grows with the speed, so a turn of the plane is cheapest where the craft is slowest: at the far end of an ellipse. And when a raise is due at that point anyway, one push can do both. Mike’s capsule reaches the far end of a climbing ellipse at 7.594 km/s and must leave at the station’s 7.657 km/s, with 0.3° of plane still to remove.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s last raise, with 0.3° of plane">
+\Delta v^2 = v_1^2 + v_2^2 - 2v_1 v_2 \cos\theta @@ third side (21h2)
+= (v_2 - v_1)^2 + 2v_1v_2(1 - \cos\theta) @@ regroup
+\approx 63^2 + 2(7594)(7657)(0.0000137) @@ in m/s
+\approx 3969 + 1594 \Rightarrow 75 \text{ m/s} @@ together
+\htmlClass{new}{63 + 40 = 103 \text{ m/s}} @@ done apart
+  </pre>
+  <p data-pid="5c8322">Joined, the two cost about 75 m/s; apart, 103. The third side of a triangle is shorter than the other two added (18b2), and most of the turn rides on the raise. Combine technique: <b>make a turn of the plane in the same push as a change of speed, where the craft is slowest; the push is the third side of the triangle of the old and new velocities, always less than the two pushes made apart.</b></p>
+  <p data-pid="554b07">Mike’s planners also allow for a drift. The earth’s bulge at the equator slowly swings the plane of every orbit round the earth’s axis, faster for lower orbits, so a capsule waiting in a lower orbit drifts away from the station’s plane by some tenths of a degree a day; rung 29 carries the rate. They launch into a plane offset by just the drift that brings the two planes together on the day the capsule arrives.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space3.2.1</span><span class="ph understand">understand</span>Why is a turn of the plane made in the same push as a raise and at the slowest point, and why does a capsule that waits in a lower orbit need its plane set off at launch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space33">
+  <h2 class="sthead"><span class="stno">21space33</span>Laps to Catch Up: The Phasing Orbit</h2>
+  <p data-pid="65137f">Mike’s capsule reaches orbit at 200 km, below a station at 420 km and behind it. A lower orbit is shorter (21nav25), so each lap it gains on the station. 21space4 found the gain per lap for a satellite parked a little low: about one and a half times the drop’s share of the radius, as a share of a turn. Here the drop is not small, so work it from the periods.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 200 km below 420 km, radii 6578 and 6798 km">
+\big(\tfrac{6578}{6798}\big)^{3/2} \approx 0.952 @@ periods go as r to the three halves (21nav24)
+1 - 0.952 = 0.048 \text{ of a lap} @@ gained each capsule lap
+0.048 \times 360^\circ \approx 17^\circ @@ per lap of about 88.5 min
+\text{lead } 60^\circ:\ 60 \div 17 \approx 3.5 \text{ laps} @@ about five hours
+\htmlClass{new}{\text{lead } 300^\circ:\ \approx 17 \text{ laps}} @@ about a day
+  </pre>
+  <p data-pid="f8dfc1">From here on, the <i>lead</i> is the angle round the orbit by which the station is ahead of the capsule, and the <i>phasing orbit</i> is the lower orbit the capsule waits in while it catches up. The plane fixed the launch minute, so the lead on the day is whatever the station’s place gives. The planners choose the phasing orbit’s height, and its number of laps, to suit: lower gains faster but costs more to climb from and suffers more drag; higher waits longer.</p>
+  <p data-pid="473986">At vehicle level the station plays its part too. Weeks before, it makes small raising burns so that on launch day it will stand at the lead that gives a short chase. Some capsules now meet the station in about two to four laps, a few hours after launch; others use a day or two of phasing, with a few height-adjusting burns on the way. Phasing technique: <b>wait in a lower orbit, which gains one less the ratio of the periods of a lap on every lap; divide the lead by that gain for the laps needed, and set the height, and the station’s place on launch day, so the laps fit the plan.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space3.3.1</span><span class="ph understand">understand</span>How does a lower waiting orbit let a capsule catch a station that is far ahead, and what is traded in choosing how low it waits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space34">
+  <h2 class="sthead"><span class="stno">21space34</span>The Last Climb, Begun by Sight</h2>
+  <p data-pid="96e54a">To climb from 200 km to the station’s 420 km, Mike’s capsule can use 21nav22’s ellipse that touches both circles. By 21nav24’s window, it must start when the station leads by half a turn less the angle the station moves during half the ellipse.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the climb from 200 km to 420 km">
+a = \tfrac{6578 + 6798}{2} = 6688 \text{ km} @@ half the long axis
+\tfrac12 \cdot 2\pi\sqrt{a^3/GM} \approx 2722 \text{ s} @@ half a lap of the ellipse
+360^\circ \times \tfrac{2722}{5578} \approx 175.7^\circ @@ the station moves
+180^\circ - 175.7^\circ \approx 4.3^\circ @@ start at this lead
+\htmlClass{new}{64 + 63 \approx 127 \text{ m/s}} @@ the two pushes (21nav23)
+  </pre>
+  <p data-pid="8d7baf">In practice the capsule does not aim at the station itself, and does not start by the clock. It first moves to an orbit a fixed few kilometres below the station’s, a circle that keeps the same gap all the way round, and creeps up from behind. From here on, the <i>sight angle</i> is the angle at which the station is seen above the capsule’s level. When the sight angle reaches a set value, near 27°, the capsule makes the burn that carries it up to the station over about a third of a lap.</p>
+  <p data-pid="313ac9">Starting by sight makes the plan correct itself: if earlier burns left the capsule a little high or low, it simply reaches the set angle a little sooner or later, and the climb that follows is nearly the same every time. The same angle also lets the crew check the burn by sighting the station against the stars. Last-climb technique: <b>for the final climb, first move to an orbit a fixed small height below the station, then start the climb when the station is seen at a set angle above the level, so the geometry of the last transfer is always the same and errors in earlier burns are absorbed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space3.4.1</span><span class="ph understand">understand</span>Why does a capsule start its last climb when the station reaches a set angle above its level, rather than at a time worked out in advance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space35">
+  <h2 class="sthead"><span class="stno">21space35</span>Push Forward, Fall Behind</h2>
+  <p data-pid="a0e859">Within a few kilometres, Mike flies relative to the station, and the orbit makes his pushes behave oddly. 21nav187’s energy rule, 1/a = 2/r − v²/GM, says how a push changes the orbit’s size a, and 21space4 turns a size into a period. Take a small forward push Δv at the station’s orbit, with v² = GM/a.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a forward push of 0.1 m/s">
+\Delta\big(\tfrac1a\big) = -\tfrac{2v\,\Delta v}{GM} \Rightarrow \Delta a \approx \tfrac{2a\,\Delta v}{v} @@ slope of 1/x (13a6)
+\tfrac{\Delta T}{T} \approx \tfrac32 \tfrac{\Delta a}{a} = \tfrac{3\Delta v}{v} @@ periods as a to the three halves
+2\pi a \times \tfrac{3\Delta v}{v} = 3T\,\Delta v @@ behind each lap
+3 \times 5578 \times 0.1 \approx 1670 \text{ m} @@ m, per lap
+\htmlClass{new}{\text{far side: } \tfrac{4a\,\Delta v}{v} \approx 355 \text{ m higher}} @@ 
+  </pre>
+  <p data-pid="1c0a04">Pushing toward the station from behind lifts the capsule into a longer orbit, and it falls behind by three periods times the push every lap. A push backward does the opposite: down and ahead. A push straight up or down hardly changes the speed’s size, so it leaves a and the period alone, and the capsule comes back to its starting place one lap later after a loop round it; the exact shape of the loop is a later rung’s.</p>
+  <p data-pid="0fd637">From here on, the line ahead of and behind the station along its orbit is the <i>along line</i>, and the line through it toward the earth’s centre the <i>down line</i>. Drift technique: <b>near a station, a push along the orbit changes the period by three times the push over the speed, so a forward push makes a craft rise and fall behind by three periods times the push each lap; a push up or down leaves the period alone and brings it back in one lap.</b></p>
+  <p data-pid="3153ff">So the last few hundred metres are not flown as free coasting. The capsule moves straight along the along line or the down line at a few centimetres a second, pulsing small thrusters continually to cancel the curving drift, and its computer, or the crew, adjusts each push from what its laser rangers and cameras read off markers on the station.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space3.5.1</span><span class="ph understand">understand</span>Why does a craft near a station that pushes toward it from behind end up farther behind, and what kind of push leaves its period unchanged?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space36">
+  <h2 class="sthead"><span class="stno">21space36</span>Corridors and Hold Points</h2>
+  <p data-pid="3c8a1a">Mike’s station sets a box round itself. From here on, the <i>approach box</i> is an ellipsoid round the station 4 km long along the orbit and 2 km across and deep, and the <i>keep-out ball</i> is a sphere 200 m in radius. Inside the box the capsule may only move on a plan the station’s control centre has agreed; inside the ball, only along a narrow cone that ends at its docking port.</p>
+  <p data-pid="0235cf">From here on, a <i>hold point</i> is a place on the approach where the capsule stops and waits for a go. A hold on the along line, behind the station, shares its orbit and costs nothing to keep. A hold on the down line does not: a capsule that stays below must keep pushing, or the lower orbit carries it ahead.</p>
+  <pre class="lines" data-k="ember" data-label="this page: holding 200 m below the station">
+3\pi \times \Delta h \text{ gained per lap} @@ 21space4, as a distance
+3\pi \times 200 \approx 1885 \text{ m} @@ each lap, if not held
+\htmlClass{new}{\text{along line: } 0} @@ same orbit, same period
+  </pre>
+  <p data-pid="1dfcd5">The down line has its own merit. A capsule rising from below whose thrusters stop drifts ahead and below on loops that do not meet the station, and its braking pushes point away from the station’s panels. The along line is cheap and gives a long straight view of the port. Each crew craft uses the approach that suits its ports and sensors, holding at fixed points, such as 400 m, 200 m and 20 m, while the teams check its systems before the next go. Corridor technique: <b>approach through a box and a ball that set where the craft may go, along a straight line to the port with holds where it waits for a go; holds on the along line cost nothing, and a final climb along the down line is safer if the thrusters stop.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space3.6.1</span><span class="ph understand">understand</span>Why does a craft holding still behind a station cost nothing, while one holding still below it must keep pushing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space37">
+  <h2 class="sthead"><span class="stno">21space37</span>Docking: Soft Capture, Then Hard</h2>
+  <p data-pid="49c523">Mike’s capsule closes on the port at about 0.1 m/s. Its docking ring meets the station’s and must take up the motion between them. In 14phys21’s frame where the total momentum is zero, both bodies move, and their energy of motion there is all the energy the rings must take, with the craft’s and the station’s masses joined as m₁m₂ over m₁ + m₂.</p>
+  <pre class="lines" data-k="ember" data-label="this page: 12 t capsule, 420 t station">
+\mu = \tfrac{m_1 m_2}{m_1 + m_2} = \tfrac{12 \times 420}{432} \approx 11.7 \text{ t} @@ the joined mass
+\tfrac12 \mu v^2 = \tfrac12 \times 11\,700 \times 0.1^2 \approx 58 \text{ J} @@ energy to take up
+\htmlClass{new}{58 \div 0.1 \approx 580 \text{ N}} @@ mean push over a 0.1 m stroke
+  </pre>
+  <p data-pid="55b7b8">The energy is small, but the rings must take it without bouncing apart, with the two ports off line by up to about 0.1 m and a few degrees. So docking runs in two stages. On the newer standard, the moving side carries a soft-capture ring on six rams, with three guide petals that slide the rings into line. Three latches catch the other ring, the rams soak up the motion like springs with brakes, and then the ring draws in until the two flat faces meet, where a ring of hooks pulls them hard together to squeeze the seals. Only then is the hatch opened.</p>
+  <p data-pid="acc2eb">Older capsules use a probe and cone: a probe on the capsule slides into a cone on the station, a latch at its tip catches, and the probe pulls back to bring the rings together for the hooks. Some pairs use two identical rings, so that either side may be the active one. Docking technique: <b>close at a few centimetres a second; catch first with a soft ring or probe that guides the two into line and takes up the energy of the joined mass, then draw them together and lock with a ring of hooks that seals the joint before the hatch is opened.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space3.7.1</span><span class="ph understand">understand</span>Why does docking catch the two craft softly before locking them, and what mass sets the energy the catching ring must take up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space38">
+  <h2 class="sthead"><span class="stno">21space38</span>Berthing: Caught by the Arm</h2>
+  <p data-pid="2f4184">Some supply craft have no docking ring. Evita controls the station’s robot arm, about 17 m long. The supply craft climbs the down line to a point about 10 m below the station, stops, and switches its thrusters off so it drifts freely. She steers the arm’s end onto a pin fixture on the craft and closes the snare round it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: drifting while the arm reaches">
+0.01 \text{ m/s} \times 60 \text{ s} = 0.6 \text{ m} @@ a small leftover speed
+\text{lower: } 3\pi \times 10 \approx 94 \text{ m a lap} @@ it creeps ahead (21space36)
+\htmlClass{new}{\text{catch within a minute or two}} @@ 
+  </pre>
+  <p data-pid="7f2298">The arm then carries the craft to a berthing port and holds it against a ring with latches and bolts: four latches draw it in, and sixteen powered bolts pull the faces together over the seal. The port’s hatch is square and wide, so large racks of equipment can pass through it, wider than any docking hatch. From here on, <i>berthing</i> is joining a craft to the station by the arm rather than by its own approach.</p>
+  <p data-pid="419dcf">The trade is clear. A berthed craft needs no docking ring and no precise final approach, and the joint takes almost no shock; but it needs the arm, a crew or ground team to fly it, and a station in the right place, and the capture leaves little margin for drift. Berthing technique: <b>bring the craft to a still point a few metres below the station, let it drift with its thrusters off, catch it with the arm within the short time the drift allows, and bolt it to a wide port; the craft is simpler, but the station must supply the arm and the people to fly it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space3.8.1</span><span class="ph understand">understand</span>When is it better to catch a craft with an arm than to let it dock itself, and why must the arm catch it quickly?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21space39">
+  <h2 class="sthead"><span class="stno">21space39</span>Moves to Watch Out For</h2>
+  <p data-pid="8a3584">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{push toward the station to close in}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a forward push raises the orbit and the craft falls behind by three periods times the push each lap (21space35)
+\text{fix the plane by a turn once in orbit}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a turn costs 2v sin(θ/2), a degree uses a large share of the tank; match the plane at launch (21space31)
+\text{turn the plane, then raise, as two pushes}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; one push for both is the third side of the triangle, shorter than the two apart (21space32)
+\text{catch up by waiting in a higher orbit}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a higher orbit is longer; a chaser gains only from below (21space33)
+\text{start the last climb at a time set on the ground}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; start when the station reaches a set sight angle, so earlier errors are absorbed (21space34)
+\text{lock the hooks the moment the rings touch}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; catch softly and take up the energy of the joined mass first, then draw in and lock (21space37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·space3.9.1</span><span class="ph understand">understand</span>Which move above pushes straight toward the station, and why does that move the craft away from it over a lap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·space3.10.1</span><span class="tagq">do</span>Choose a station’s height, a capsule’s lower waiting height and a lead. Find the laps to catch up, the lead at which to start the climb between the circles, and the pushes of that climb.</div>
+  <div class="chq"><span class="chid">21·space3.10.2</span><span class="tagq">make</span>Make a plan for removing a small leftover turn of the plane during the chase, choosing which push to join it to, and compare its cost with a separate turn at a crossing point.</div>
+  <div class="chq"><span class="chid">21·space3.10.3</span><span class="tagq">converse</span>A push up or down leaves the period alone and brings the craft back one lap later. Decide whether every push that brings a craft back to the same place after one lap must be straight up or down, and give a reason.</div>
+  <div class="chq"><span class="chid">21·space3.10.4</span><span class="tagq">edge</span>Let the waiting orbit come closer and closer to the station’s height. Say what happens to the gain per lap, the number of laps, the climb’s pushes and the lead at which the climb starts.</div>
+  <div class="chq"><span class="chid">21·space3.10.5</span><span class="tagq">open</span>A single launch could, in principle, meet a station on its first lap. Say what would have to be measured and controlled, and how tightly, for that to work every time.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21space2.html">← 21·space2 · how does a rocket fly to orbit?</a><a href="r21space4.html">21·space4 · how does a spacecraft turn without pushing? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d19cc3">Meeting in orbit is <b>space rendezvous</b>, and joining is <b>docking</b> or <b>berthing</b>. A turn of the plane is an <b>inclination change</b> or <b>plane change</b>, made at a <b>node</b>, the crossing points, and joined to a raise it is a <b>combined manoeuvre</b>; the drift of planes from the bulge is <b>nodal precession</b>. The lead is the <b>phase angle</b>, the waiting orbit a <b>phasing orbit</b>, and the climb between circles a <b>Hohmann transfer</b>. A constant gap below the station is a <b>coelliptic</b> orbit, and the climb begun by sight is <b>terminal phase initiation</b>. Motion near the station is <b>relative motion</b>, described by the <b>Hill</b> or <b>Clohessy and Wiltshire equations</b>; the along line is the <b>V-bar</b> and the down line the <b>R-bar</b>. The box is the <b>approach ellipsoid</b>, the ball the <b>keep-out sphere</b>, and the joined mass the <b>reduced mass</b>. The rings are the <b>International Docking System Standard</b> with its <b>soft capture</b> and <b>hard capture</b>, the probe and cone the <b>probe and drogue</b> system, and the identical rings the <b>androgynous peripheral attach system</b>. The arm is <b>Canadarm2</b>, the pin fixture a <b>grapple fixture</b>, and the berthing port the <b>Common Berthing Mechanism</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="fc678a">George William Hill wrote the equations of nearby motion for the moon in 1878, and W. H. Clohessy and R. S. Wiltshire set them out for rendezvous in 1960. Buzz Aldrin’s doctoral thesis of 1963 worked out rendezvous by sight. Gemini 6A and Gemini 7 made the first crewed rendezvous in December 1965, and Gemini 8 the first docking, with an uncrewed stage, in March 1966; two uncrewed Soviet craft, Kosmos 186 and 188, made the first automatic docking in October 1967. Apollo and Soyuz joined with identical rings in 1975. A commercial supply craft was first berthed to the station by its arm in 2012, and capsules began meeting the station within hours of launch in the early 2010s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

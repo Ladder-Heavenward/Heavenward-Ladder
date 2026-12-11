@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·aero6 · How Does a Helicopter Hover?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17aero5.html">← 17·aero5 when does an aircraft wear out?</a><a href="r17aero7.html">next: 17·aero7 how does a drone stay level? →</a></p>
+  <div class="tags"><span class="tag vcls">rotary wing</span><span class="tag aero">17·aero6 · aircraft</span></div>
+  <h1>How Does a Helicopter Hover?</h1>
+  <p data-pid="f14a69">How does a helicopter hover? Its rotor holds up the whole weight by driving air down through the disc it sweeps, and 12aero3 found the push and the power of a rotor that throws air. This page turns that into the numbers a helicopter designer and pilot live by: the weight per square metre of disc, which sets how hard the air is driven and how much power the hover takes; the height, found with 17c’s logs, where thinning air asks for more power than the engine has; the cushion the ground gives a rotor close to it; the ring of its own downwash that a rotor can sink into; and how, with the engine stopped, the air rising through the rotor keeps it turning, and the spin stored in the blades pays for a gentle landing.</p>
+  <p class="gesture" data-pid="991598">Divide the weight by the disc’s area; the air goes down at the square root of that over twice the air’s density, and the power is the weight times that speed over the rotor’s hover share. Thin air raises the power as e<sup>h/2H</sup>, so the hover ceiling is 2H times a log. Near the ground the push grows by 1/(1 − (R/4z)²); sinking at about the through-speed the rotor re-breathes its own wake. With the engine out, the falling weight pays the rotor’s power, and the blades store a third of half their mass times the tip speed squared for the landing.</p>
+</header>
+
+<section class="class step" data-step="17aero61">
+  <h2 class="sthead"><span class="stno">17aero61</span>Weight Spread Over the Disc</h2>
+  <p data-pid="6b4e48">Jean flies a light helicopter that weighs 10,000 N loaded. Its main rotor sweeps a disc of about 78 m². To hover, the rotor must push down on the air exactly as hard as the weight. 12aero3 found that a rotor’s push is twice the air’s density times the disc’s area times the square of the speed of the air through the disc.</p>
+  <p data-pid="d983e6">From here on, a rotor’s <i>disc loading</i> is the weight it holds over the area of its disc: the push each square metre of disc must give. And a rotor’s <i>through-speed</i> is the speed of the air down through its disc in a hover. Set the push equal to the weight and divide by the area.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s rotor in a hover">
+T = 2\rho A\,w^2 @@ push of a rotor (12aero3)
+w = \sqrt{\dfrac{T/A}{2\rho}} @@ divide by the area, take the root (12f)
+T/A = 10\,000 \div 78 \approx 128 \text{ N/m}^2 @@ the disc loading
+\htmlClass{new}{w = \sqrt{128 \div 2.4} \approx 7.3 \text{ m/s}} @@ air at 1.2 kg per m³
+  </pre>
+  <p data-pid="ef4432">Disc-loading technique: <b>a hovering rotor drives the air down through its disc at the square root of its disc loading over twice the air’s density, so the weight per square metre of disc, not the weight alone, sets how hard the air is driven.</b> A big rotor on a light machine drives the air gently; a small disc carrying the same weight blasts it.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>rotor</th><th>disc loading, about</th><th>through-speed, about</th></tr>
+    <tr><th>light helicopter</th><td>150 N/m²</td><td>8 m/s</td></tr>
+    <tr><th>heavy-lift helicopter</th><td>500 N/m²</td><td>14 m/s</td></tr>
+    <tr><th>tilting-rotor airliner</th><td>1000 N/m²</td><td>20 m/s</td></tr>
+  </table></div>
+  <p data-pid="074856">This is why helicopters carry such large, slowly turning rotors: a low disc loading makes the hover cheap and the downwash gentle enough to land beside people. A craft whose rotors tilt forward to fly like a plane needs smaller discs that fit as propellers, so it hovers with a fiercer downwash and a bigger engine, and buys back the speed in cruise.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero6.1.1</span><span class="ph understand">understand</span>What sets the speed at which a hovering rotor drives air down through its disc, and why does a rotor of small disc area carrying a large weight drive it hard?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero62">
+  <h2 class="sthead"><span class="stno">17aero62</span>Power to Hover, and How High It Can</h2>
+  <p data-pid="bc749b">Jean’s rotor spends, ideally, its push times its through-speed (12aero3). From here on, a rotor’s <i>hover share</i> is that ideal power over the power it really takes; blade drag and the swirl left in the air keep a good rotor near 0.7.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s hover power">
+P = T w = \dfrac{T^{3/2}}{\sqrt{2\rho A}} @@ put in the through-speed
+10\,000 \times 7.3 = 73\,000 \text{ W} @@ ideal
+\htmlClass{new}{73 \div 0.7 \approx 104 \text{ kW}} @@ with the hover share
+  </pre>
+  <p data-pid="651aca">The weight enters to the power three halves (17g). Load the same helicopter with a tenth more weight and the power grows by 1.1<sup>1.5</sup>, about 1.15: a sixth more power for a tenth more load. The density sits under a root. 17aero1 found that air, at a fixed temperature, thins as e<sup>−h/H</sup> with H about 8400 m, so the power needed grows as e<sup>h/2H</sup>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s hover ceiling, 130 kW to the rotor">
+P_0\,e^{h/2H} = P_{\text{eng}} @@ need meets supply
+h = 2H \ln \dfrac{P_{\text{eng}}}{P_0} @@ take logs (17c)
+= 16\,800 \times \ln(130 \div 104) @@ 
+\htmlClass{new}{\approx 16\,800 \times 0.223 \approx 3750 \text{ m}} @@ 
+  </pre>
+  <p data-pid="74a812">Hover-power technique: <b>a hovering rotor needs its weight times its through-speed over its hover share, which grows as the weight to the power three halves and as one over the square root of the air’s density; with the density falling as e<sup>−h/H</sup>, the power needed grows as e<sup>h/2H</sup>, and the hover ceiling is 2H times the log of the power available over the power needed at the ground.</b> The sum takes the engine’s power as holding steady with height, which a turbine set below its full rating does for a while; above that the engine weakens too and the ceiling comes down. A hot day thins the air at every height, which is why flight manuals print hover ceilings against both height and temperature.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero6.2.1</span><span class="ph understand">understand</span>Why does the power to hover grow faster than the weight, and how does thinning air set a height above which a rotor cannot hover?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero63">
+  <h2 class="sthead"><span class="stno">17aero63</span>The Ground Pushes Back</h2>
+  <p data-pid="e89fff">Claire hovers a few metres above a flat field to load a basket. Her downwash cannot carry on downward: it strikes the ground and spreads out sideways. The air under the disc piles up a little, and the air through the disc slows. The same push now needs less through-speed, so less power. From here on, the <i>ground cushion</i> is that gain.</p>
+  <p data-pid="c8ff10">A rule fitted to measurements on rotors gives the push at the same power, with R the rotor’s radius and z the height of the rotor above the ground: the push away from the ground divided by one less the square of R over four z. Claire’s rotor has R = 5 m.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s ground cushion, R = 5 m">
+\dfrac{T_{\text{near}}}{T_{\text{far}}} = \dfrac{1}{1 - (R/4z)^2} @@ same power
+z = 2.5:\ 1 \div (1 - 0.25) \approx 1.33 @@ half a radius up
+z = 5:\ 1 \div (1 - 0.0625) \approx 1.07 @@ one radius up
+\htmlClass{new}{z = 10:\ 1 \div (1 - 0.016) \approx 1.02} @@ one diameter up
+  </pre>
+  <p data-pid="aa2f6b">Ground-cushion technique: <b>within about one rotor diameter of a flat surface, the ground slows the air through the disc, so the same power holds up more weight, roughly one over one less (R/4z)²; by a diameter up the gain has faded to almost nothing.</b></p>
+  <p data-pid="66a347">Flight manuals print two hover ceilings, one in the cushion and one out of it. A heavily loaded helicopter may hover only in the cushion: the pilot lifts a little, then moves forward low over the ground until the rotor meets fresh air and lifts better, and only then climbs. Long grass, rough water and sloping ground give a weaker cushion, and sliding off the edge of a cliff or a roof loses it all at once.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero6.3.1</span><span class="ph understand">understand</span>Why does a rotor close to the ground hold more weight for the same power, and how quickly does that gain fade with height?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero64">
+  <h2 class="sthead"><span class="stno">17aero64</span>Sinking Into Its Own Downwash</h2>
+  <p data-pid="c27392">Terry lets his helicopter down almost straight into a small clearing, slowly, with very little forward speed. His rotor drives air down at the through-speed. As he sinks, the rotor moves down into that air. When the sinking speed is near the through-speed, the downwash, curling up round the blade tips, is drawn back down through the top of the disc.</p>
+  <p data-pid="9290b9">From here on, <i>ring settling</i> is that state: a ring of air circulating round the tips, down through the disc and up outside it, which the rotor keeps feeding. The lift falls and shakes, the helicopter judders, and the sinking speeds up. Raising the power drives more air round the ring and makes it worse.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s danger band, through-speed 7.3 m/s">
+\tfrac14 \times 7.3 \approx 1.8 \text{ m/s} @@ roughly where it starts
+1 \times 7.3 = 7.3 \text{ m/s} @@ about the worst
+\htmlClass{new}{1.5 \times 7.3 \approx 11 \text{ m/s}} @@ roughly where it ends
+  </pre>
+  <p data-pid="043a34">Ring-settling technique: <b>a rotor sinking nearly straight down at a speed near its own through-speed re-breathes its downwash in a ring round the tips and loses lift in a way that more power makes worse; the way out is to move the disc sideways or forward into clean air, which needs height in hand.</b> Because the through-speed grows with the disc loading, a heavily loaded rotor meets the band at a faster sink. Pilots keep clear by coming down slowly when they are slow, and keeping some forward speed when they come down fast.</p>
+  <p data-pid="1013a0">Sink much faster than the through-speed, more than about twice it, and the air rises cleanly up through the whole disc. That clean upflow, from below, is what keeps a rotor turning with the engine stopped.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero6.4.1</span><span class="ph understand">understand</span>Why does a rotor sinking straight down at about its own through-speed lose lift, and why does adding power fail to cure it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero65">
+  <h2 class="sthead"><span class="stno">17aero65</span>Air Turning the Rotor From Below</h2>
+  <p data-pid="620d8a">Mike is flying Jean’s helicopter when the engine stops. Between the engine and the rotor’s gearbox sits a one-way clutch that lets the rotor run on while the engine stands still. At once Mike lowers the lever that sets the pitch of all the blades together, flattening them, so that the blades keep their speed while the helicopter starts to come down.</p>
+  <p data-pid="66daf7">Now air rises up through the disc. Each part of a blade meets air from ahead and from below. Near the middle of the blade the upflow tilts its lift forward of the shaft, and that part pulls the blade round. Out near the tip the blade moves so fast that its lift tilts back, and that part drags. Near the root the air meets the blade too steeply and it stalls. From here on, a <i>self-turning descent</i> is a descent in which the pulling and the dragging parts balance and the rotor holds its speed with no engine.</p>
+  <p data-pid="25ea33">The falling weight now pays the rotor’s power: a weight W sinking at speed V does W times V of work each second (5mech35). At the forward speed that needs least power, a rotor needs a little more than half its hover power; take 0.6.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s descent">
+W V = P_{\text{need}} @@ the fall pays the rotor
+0.6 \times 104 \approx 62 \text{ kW} @@ least power, at best speed
+\htmlClass{new}{V \approx 62\,000 \div 10\,000 \approx 6.2 \text{ m/s}} @@ at least this
+  </pre>
+  <p data-pid="34ab1e">Self-turning technique: <b>with the engine out, a rotor kept at speed by flat blade pitch is turned by air flowing up through it, its middle pulling and its tips dragging; the falling weight pays the rotor’s power, so the sink speed is at least the power needed for flight at that forward speed over the weight, least near the forward speed that needs least power.</b> Real helicopters come down rather faster than this least figure. With no engine pushing the rotor round, the body needs almost no turning answer (12aero1), and the tail rotor, still geared to the main rotor, keeps the heading.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero6.5.1</span><span class="ph understand">understand</span>How does air rising through a rotor keep it turning with no engine, and what sets the least speed at which the helicopter must sink?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero66">
+  <h2 class="sthead"><span class="stno">17aero66</span>The Spin Stored for the Last Seconds</h2>
+  <p data-pid="28b66e">Sinking at six metres a second or more is far too fast to touch down. Near the ground Mike raises the nose: the forward speed falls, more air is driven up through the disc, the rotor speeds up and the sinking slows. Just above the field he levels and raises the pitch lever, and the blades take a bigger bite, spending the rotor’s spin as lift for a soft landing.</p>
+  <p data-pid="deca86">How much spin is stored? A slice of blade at distance r from the shaft moves at the tip speed times r over R, and each slice carries 14phys4’s ½mv². Take blades of mass m spread evenly out to the tip, and add the slices: the area under a multiple of r² (16f1’s table).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the spin stored in Mike’s blades">
+E = \int_0^R \tfrac12 \tfrac{m}{R} \big(\tfrac{v_t r}{R}\big)^2 dr @@ slices of mass m dr over R
+= \dfrac{m v_t^2}{2R^3} \cdot \dfrac{R^3}{3} = \tfrac13 \cdot \tfrac12 m v_t^2 @@ 
+\tfrac13 \times \tfrac12 \times 60 \times 200^2 = 400\,000 \text{ J} @@ blades 60 kg, tips at 200 m/s
+1 - 0.85^2 \approx 0.28 @@ down to 85% of rotor speed
+\htmlClass{new}{0.28 \times 400 \approx 112 \text{ kJ} \approx 1 \text{ s of hover}} @@ at 104 kW
+  </pre>
+  <p data-pid="84e026">The blades cannot give up all their speed: slowed too far, they stall and the rotor cannot be got back. So the stored share is spent in about a second, and the last pull must be timed. Heavier blades, or weights in the tips, store more and give the pilot more time, at a cost in weight.</p>
+  <p data-pid="b373aa">Stored-spin technique: <b>evenly spread blades of mass m with tip speed v_t store a third of ½mv_t²; the flare spends forward speed and the last pull spends rotor speed, and together they give only seconds of hover power, so a helicopter keeps clear of the heights and speeds from which neither is enough.</b> From here on, the <i>avoid curve</i> is the chart of those heights and speeds: low and slow, with too little height to set up the self-turning descent and gather speed, or very low and fast, with no time to flare.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero6.6.1</span><span class="ph understand">understand</span>How much energy does a turning rotor store, why can only part of it be spent, and what does that mean for the heights and speeds a helicopter should avoid?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero67">
+  <h2 class="sthead"><span class="stno">17aero67</span>Moves to Watch Out For</h2>
+  <p data-pid="53f8b9">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+w = \dfrac{T/A}{2\rho}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the through-speed is the square root of the disc loading over twice the density (17aero61)
+\text{a tenth more weight, a tenth more power}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; hover power grows as the weight to the power three halves (17aero62)
+h = H \ln \dfrac{P_{\text{eng}}}{P_0}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the power grows as e to h over 2H, so the ceiling is 2H times the log (17aero62)
+\text{more power to stop the sinking}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; in ring settling more power feeds the ring; move into clean air instead (17aero64)
+\text{hover heavy, then climb straight up}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the cushion fades by a diameter up; move forward into fresh air before climbing (17aero63)
+E = \tfrac12 m v_t^2\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the inner slices move slower; evenly spread blades store a third of that (17aero66)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero6.7.1</span><span class="ph understand">understand</span>Which move above forgets that the inner parts of a blade move slower than its tip, and what share of the tip figure does an evenly spread blade store?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·aero6.8.1</span><span class="tagq">do</span>Choose a helicopter’s weight, its rotor’s disc area and its hover share, and find its through-speed, its hover power at the ground and its hover ceiling for a chosen engine power.</div>
+  <div class="chq"><span class="chid">17·aero6.8.2</span><span class="tagq">make</span>Choose a rotor size for a machine that must hover with a set weight and a set engine power at a set height, and say what a bigger disc gains and costs.</div>
+  <div class="chq"><span class="chid">17·aero6.8.3</span><span class="tagq">converse</span>A smaller disc carrying the same weight needs more power to hover. Decide whether a rotor of smaller disc can ever need less power for the same weight, and say what would have to change.</div>
+  <div class="chq"><span class="chid">17·aero6.8.4</span><span class="tagq">edge</span>Say what the ground-cushion rule gives as the rotor comes down toward a height of a quarter of its radius, and why a rule fitted to measurements should not be trusted there.</div>
+  <div class="chq"><span class="chid">17·aero6.8.5</span><span class="tagq">open</span>Say what you would measure, in a test with a model rotor, to find where ring settling begins and ends for rotors of different disc loading, and how you would keep the test safe.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17aero5.html">← 17·aero5 · when does an aircraft wear out?</a><a href="r17aero7.html">17·aero7 · how does a drone stay level? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="84c1ec">The weight over the disc is the <b>disc loading</b> (disk loading), and the through-speed is the <b>induced velocity</b>; the ideal hover power is the <b>induced power</b> of <b>momentum theory</b>, and the hover share is the <b>figure of merit</b>. The two ceilings are <b>hover in ground effect</b> (HIGE) and <b>hover out of ground effect</b> (HOGE); the ground cushion is <b>ground effect</b>, and the gain from fresh air when moving forward is <b>translational lift</b>. Ring settling is <b>vortex ring state</b> (also called settling with power), and the clean upflow at fast sink is the <b>windmill brake state</b>; the sideways way out is the <b>Vuichard recovery</b>. The one-way clutch is the <b>freewheeling unit</b> (sprag clutch), the pitch lever the <b>collective</b>; the self-turning descent is <b>autorotation</b>, with its <b>driving region</b>, <b>driven region</b> and <b>stall region</b>; raising the nose is the <b>flare</b>. The spin stored is the rotor’s <b>kinetic energy</b>, a third of half the mass times the tip speed squared being the <b>moment of inertia</b> of a uniform blade, m R²/3, times half the square of the turn rate; and the avoid curve is the <b>height-velocity diagram</b>, called the <b>dead man’s curve</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ec7ceb">William Rankine (1865) and Robert Edmund Froude (1889) set out the momentum theory of a disc that throws a fluid, for ship propellers. Juan de la Cierva flew his autogiro, a rotor turned only by the air, in 1923, and so showed that a free rotor keeps turning in upflow. Igor Sikorsky’s VS-300 of 1939 led to helicopters that could be landed by autorotation. I. C. Cheeseman and W. E. Bennett published the ground-effect rule in 1955. Claude Vuichard, a Swiss accident investigator, described the sideways way out of vortex ring state.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

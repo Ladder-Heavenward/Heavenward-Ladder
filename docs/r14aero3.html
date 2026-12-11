@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·aero3 · How Does a Glider Stay Up?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14aero2.html">← 14·aero2 how does a propeller pull?</a><a href="r14rail2.html">next: 14·rail2 how do electric and diesel-electric locomotives drive? →</a></p>
+  <div class="tags"><span class="tag vcls">glider</span><span class="tag aero">14·aero3 · aircraft</span></div>
+  <h1>How Does a Glider Stay Up?</h1>
+  <p data-pid="95d267">How does a glider stay up? It does not: a glider always sinks through the air around it. It stays up because the air it flies in sometimes rises faster than it sinks, and a pilot who knows how fast the glider sinks at each speed can climb in rising air and cross the sinking air between at the speed that loses least. This page draws a glider’s sink against its speed from flight tests and reads off its slowest sink and its flattest glide, climbs in a rising current with an instrument that does not count the pilot’s own zooms, finds how fast to fly between climbs, loads the wings with water for strong days, and ends with a kite and a parachute: a wing held on a line, and a canopy that only slows a fall.</p>
+  <p class="gesture" data-pid="96f84b">Fit the sink to a curve in the speed. Its lowest point, where its slope is 0, is the speed for circling in rising air; the line from the origin that just touches it gives the flattest glide; the line from a point the expected climb rate above the origin gives the speed that makes the best time between climbs. Water ballast slides every point of the curve out from the origin by the square root of the weight ratio. A kite is a glider whose line holds it in the wind, and a round parachute falls at the speed where its drag equals the weight.</p>
+</header>
+
+<section class="class step" data-step="14aero31">
+  <h2 class="sthead"><span class="stno">14aero31</span>Sink Against Speed</h2>
+  <p data-pid="bb5220">Evita flies a single-seat glider of 15 metres span. In still air, early on a calm morning, she flies it steadily at one speed after another and reads how fast it sinks. In a steady glide the weight’s pull along the slanting path pays for the drag, so the sink over the speed is the drag over the weight: a glider that sinks 1 metre for every 38 it flies has a lift 38 times its drag.</p>
+  <p data-pid="f4e8ae">From here on, a glider’s <i>sink curve</i> is its sink rate against its airspeed. Near its working speeds a curve of the second degree fits the tests well. Evita’s fit, both speeds in metres a second:</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s sink curve and its lowest point">
+w(v) = 0.0025\,v^2 - 0.10\,v + 1.6 @@ fitted to the tests
+w^{\prime}(v) = 0.005\,v - 0.10 = 0 @@ slope 0 at the bottom (14a)
+v = 20 \text{ m/s} @@ 
+\htmlClass{new}{w(20) = 0.6 \text{ m/s}} @@ the slowest sink
+  </pre>
+  <p data-pid="c974ec">The slowest sink keeps her up longest, but it is not the flattest glide. The glide ratio is the speed over the sink, the slope of the line from the origin to a point of the curve turned over. It is best where that line just touches the curve: the tangent line through the origin (13k).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the flattest glide">
+\tfrac{w(v)}{v} = w^{\prime}(v) @@ the line from the origin touches
+0.0025v^2 - 0.10v + 1.6 = 0.005v^2 - 0.10v @@ 
+v^2 = 1.6 / 0.0025 = 640,\ \ v \approx 25.3 \text{ m/s} @@ 
+\htmlClass{new}{25.3 / 0.67 \approx 38} @@ the best glide ratio
+  </pre>
+  <p data-pid="b7be5a">The same shape comes from 14nav34’s drag law: sink is drag times speed over weight, Av³ + B/v over W, whose bottom is at a slower speed than the least drag. Designers raise the best glide with long thin wings, a smooth skin and a slim body; racing gliders reach a glide ratio near 50, and the longest wings near 70.</p>
+  <p data-pid="a8627c">Sink-curve technique: <b>measure the sink at steady speeds in still air and fit a curve in the speed; its lowest point, where the slope is 0, gives the slowest sink, and the tangent line through the origin gives the speed of the flattest glide, where speed over sink is greatest.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·aero3.1.1</span><span class="ph understand">understand</span>How is a glider’s sink curve found, and how do its lowest point and the tangent line through the origin give two different best speeds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14aero32">
+  <h2 class="sthead"><span class="stno">14aero32</span>Climbing in a Rising Current</h2>
+  <p data-pid="8c3a32">Sun on bare ground warms the air above it until a bubble breaks away and rises (9nav63), up to the cloud base 9nav62 finds. From here on, such a rising column is a <i>thermal</i>. One is a few hundred metres across and rises fastest in its middle, so Evita circles to stay in it, flying near her slowest-sink speed. Circling tilts her lift and raises her sink a little; rung 21’s angles say how much.</p>
+<div class="eqline c6" data-tex="\text{climb} = \text{air’s rise} - \text{sink while circling}"></div>
+  <p data-pid="914661">Her climb instrument reads how fast the outside air’s pressure changes, and so how fast she climbs. But if she pulls up from 40 to 25 metres a second, she climbs without any thermal, trading speed for height by 14e3’s v² over 2g, and a plain instrument would show a false climb.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the height a pull-up gives">
+\Delta h = \tfrac{v_1^2 - v_2^2}{2g} @@ energy of motion into height
+= \tfrac{1600 - 625}{19.6} @@ 
+\htmlClass{new}{\approx 50 \text{ m}} @@ not a thermal
+  </pre>
+  <p data-pid="0d03a3">From here on, a glider’s <i>energy height</i> is its height plus its speed squared over 2g. A small probe on the fin feeds the instrument a pressure that falls as the speed rises, just enough that it reads the rate of change of the energy height. A pull-up then shows nothing; only air that truly rises shows a climb.</p>
+  <p data-pid="6907ff">Thermal technique: <b>circle in the rising column near the slowest-sink speed, so the climb is the air’s rise less the sink while circling; read the climb on an instrument that counts the energy height, height plus speed squared over 2g, so the pilot’s own trades of speed for height do not show.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·aero3.2.1</span><span class="ph understand">understand</span>Why does a glider circle near its slowest-sink speed in a thermal, and why must its climb instrument count speed as well as height?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14aero33">
+  <h2 class="sthead"><span class="stno">14aero33</span>How Fast to Fly Between Thermals</h2>
+  <p data-pid="80269b">Evita races round a course. She climbs in a thermal, glides to the next, and climbs again. Fly slowly between and she loses little height but takes long; fly fast and she arrives low and must spend long climbing. Say she expects to climb at m metres a second in the next thermal.</p>
+  <p data-pid="2bcd78">Gliding a distance d at speed v takes d over v and loses the height d times w over v, which takes that height over m to climb back. Her average speed is d over the total time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the speed that makes the best time">
+\bar V = \dfrac{d}{\tfrac{d}{v} + \tfrac{d\,w}{v\,m}} = \dfrac{v\,m}{m + w(v)} @@ average speed
+\text{slope 0:}\ m + w(v) = v\,w^{\prime}(v) @@ quotient technique (13i)
+0.0025v^2 - 0.10v + 1.6 + m = 0.005v^2 - 0.10v @@ 
+\htmlClass{new}{v^2 = (1.6 + m)/0.0025} @@ Evita’s best speed
+  </pre>
+  <p data-pid="96b641">The condition is the tangent line again, now drawn from a point m above the origin. If the air she glides through sinks at s, every point of the curve drops by s, and the s simply joins the m. From here on, the <i>speed to fly</i> is the speed that gives the best time for the climb she expects and the air she is in.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>expected climb</th><th>speed to fly</th><th>sink there</th><th>average speed</th><th>at best glide instead</th></tr>
+    <tr><th>1 m/s</th><td>32 m/s</td><td>0.98 m/s</td><td>16.3 m/s</td><td>15.1 m/s</td></tr>
+    <tr><th>2 m/s</th><td>38 m/s</td><td>1.41 m/s</td><td>22.3 m/s</td><td>18.9 m/s</td></tr>
+    <tr><th>3 m/s</th><td>43 m/s</td><td>1.91 m/s</td><td>26.2 m/s</td><td>20.7 m/s</td></tr>
+  </table></div>
+  <p data-pid="eb6fe5">Her instrument carries a ring she turns to the climb she expects; its pointer then shows the speed to fly for the air she is in, faster in sinking air and slower in rising air. Newer gliders do the sum on a small computer and show the difference as a sound.</p>
+  <p data-pid="1c590e">Speed-to-fly technique: <b>to make the best time between climbs, fly at the speed where the line from a point the expected climb rate plus the air’s sinking above the origin just touches the sink curve; stronger expected climbs and sinking air both call for faster gliding.</b> With no climb expected, and still air, it is the flattest glide.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·aero3.3.1</span><span class="ph understand">understand</span>How does the climb a glider pilot expects in the next thermal set the best speed to glide between thermals, and why does sinking air call for flying faster?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14aero34">
+  <h2 class="sthead"><span class="stno">14aero34</span>Water in the Wings</h2>
+  <p data-pid="d9809b">On a strong day Evita fills tanks in her wings with water, raising her glider from 400 kilograms to 500. At the same bite the wing’s lift figure is the same, and so is its lift over drag; to carry 1.25 times the weight the lift law (14nav31) needs the speed squared 1.25 times larger. So every speed, and every sink, grows by the square root of 1.25.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the curve slides out">
+\sqrt{1.25} \approx 1.118 @@ speed and sink both
+\text{slowest sink: } 20 \to 22.4,\ \ 0.6 \to 0.67 @@ m/s
+\htmlClass{new}{\text{best glide: } 25.3 \to 28.3,\ \text{ratio still } 38} @@ the same glide, faster
+  </pre>
+  <p data-pid="dbdf93">The heavier glider glides as flat but faster, and climbs slower. With a sink while circling of 0.7 metres a second light and 1.118 times that ballasted, here is the same race sum for a weak and a strong day:</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>thermal rises at</th><th>climb, light</th><th>average, light</th><th>climb, ballasted</th><th>average, ballasted</th></tr>
+    <tr><th>1.2 m/s</th><td>0.50 m/s</td><td>11.1 m/s</td><td>0.42 m/s</td><td>10.3 m/s</td></tr>
+    <tr><th>3.7 m/s</th><td>3.00 m/s</td><td>26.2 m/s</td><td>2.92 m/s</td><td>27.7 m/s</td></tr>
+  </table></div>
+  <p data-pid="134421">Ballast technique: <b>adding weight slides every point of the sink curve out from the origin by the square root of the weight ratio, so the glide ratio is kept at a higher speed while the slowest sink worsens; carry water when climbs are strong and the gliding speed matters most, and dump it when climbs are weak.</b> Pilots also dump it before landing, to land slower and spare the wheel, and before it can freeze high up; a small tank in the tail keeps the balance.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·aero3.4.1</span><span class="ph understand">understand</span>Why does water ballast keep a glider’s glide ratio but move it to a higher speed, and when does carrying it pay?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14aero35">
+  <h2 class="sthead"><span class="stno">14aero35</span>A Kite, and a Glider on a Cable</h2>
+  <p data-pid="434169">A glider must sink because its weight’s pull along the path is all that pays for its drag. A kite differs: its line holds it against the drag, and the wind gives it its airspeed, so it stays in one place and need not sink. Jean’s kite has 0.8 square metres of sail, weighs 1.5 N, and has a top lift figure of 1. It flies only when its lift can at least carry its weight.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the least wind for Jean’s kite">
+W = \tfrac12 \rho v^2 S C @@ top lift equals weight (14nav31)
+v = \sqrt{\tfrac{2 \times 1.5}{1.225 \times 0.8 \times 1}} @@ 
+\htmlClass{new}{v \approx 1.75 \text{ m/s}} @@ the lightest wind it flies in
+  </pre>
+  <p data-pid="664957">Like a glider’s slowest speed, the least wind grows as the square root of the weight over the sail area, so light-wind kites are big and light. The line’s pull grows as the wind squared: in 8 metres a second, at a working figure of 0.8, Jean’s kite pulls about 25 N, and in 12 metres a second about 56 N. Flown across the wind, it pulls far harder still (14mech34); where the line points is rung 21’s.</p>
+  <p data-pid="6574d3">Gliding clubs use the same idea to launch. A winch on the ground reels in a long cable hooked under the glider’s nose, and the glider climbs on it like a kite, to a few hundred metres in under a minute. A <i>weak link</i> in the cable, from here on a piece made to break at a set pull matched to the glider’s weight, breaks before the cable can overload the glider, and the hook lets go by itself if the cable pulls from behind.</p>
+  <p data-pid="d7cca5">Kite technique: <b>a kite is a wing whose line, not its weight, holds it against its drag, so the wind is its airspeed and it need not sink; it flies once its top lift can carry its weight, at a wind that grows as the square root of its weight over its sail area, and its pull grows as the wind squared.</b> A glider on a winch cable flies the same way until it lets go.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·aero3.5.1</span><span class="ph understand">understand</span>How does a kite differ from a glider in what holds it against its drag, and what sets the lightest wind in which it can fly?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14aero36">
+  <h2 class="sthead"><span class="stno">14aero36</span>A Parachute: Drag Alone, or a Small Wing</h2>
+  <p data-pid="66e373">Evita wears a parachute whenever she flies. Its round canopy makes no useful lift: it is drag alone. Falling steadily, its drag equals the weight it carries, the same law with a drag figure in place of the lift figure. A round canopy has a drag figure of about 0.8 counted on its cloth spread flat. For Evita and her pack, 100 kilograms, to come down at 6 metres a second:</p>
+  <pre class="lines" data-k="ember" data-label="this page: the canopy for a set descent">
+W = \tfrac12 \rho v^2 S C_d @@ drag equals weight
+S = \tfrac{2 \times 981}{1.225 \times 36 \times 0.8} @@ 
+S \approx 56 \text{ m}^2 @@ about 8.4 m across, spread flat
+\htmlClass{new}{h = \tfrac{6^2}{2 \times 9.8} \approx 1.8 \text{ m}} @@ like jumping off that height (14e3)
+  </pre>
+  <p data-pid="b2e281">A round canopy sheds the air it holds by spilling it out at one edge, then another, and swings. A hole at the top lets a steady stream through and calms the swing. A heavier wearer comes down faster, by the square root of the weight ratio, which is why each canopy has a largest weight.</p>
+  <p data-pid="344b09">A sport canopy is different: two skins of cloth sewn into cells that open at the front, so the air blown in holds it in the shape of a thick wing. It glides at about 3 metres forward for each metre down and is steered by lines that pull down one side of its back edge. Pulling both just before landing turns its speed into lift for a moment, so it touches down gently.</p>
+  <p data-pid="1a2320">Canopy technique: <b>a round canopy falls at the speed where its drag, by the drag law with its figure and flat area, equals the weight, so the area for a chosen descent is twice the weight over the density, that speed squared and the figure; a canopy filled by its own airflow into a wing glides and can trade its speed for lift at the ground.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·aero3.6.1</span><span class="ph understand">understand</span>How is a round canopy sized for a chosen speed of descent, and how does a canopy that fills into a wing land differently?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14aero37">
+  <h2 class="sthead"><span class="stno">14aero37</span>Moves to Watch Out For</h2>
+  <p data-pid="6444cf">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{slowest sink} = \text{flattest glide}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the flattest glide is the tangent through the origin, at a faster speed (14aero31)
+\text{the climb needle shows every rise}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it must count speed too, or a pull-up looks like a thermal (14aero32)
+\text{glide at best glide between thermals}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it saves height but loses time; draw the tangent from the expected climb (14aero33)
+\text{ballast spoils the glide ratio}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the ratio is kept; the whole curve slides out by the root of the weight ratio (14aero34)
+\text{a kite must sink like a glider}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its line, not its weight, holds it against drag (14aero35)
+\text{double the canopy, half the descent}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the descent goes as one over the square root of the area (14aero36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·aero3.7.1</span><span class="ph understand">understand</span>Which move above takes the slowest sink for the flattest glide, and which line on the sink curve gives the flattest glide?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·aero3.8.1</span><span class="tagq">do</span>For a sink curve of your choosing, find the slowest sink, the flattest glide and the speed to fly for three expected climbs, and compare the average speeds with gliding at the flattest glide.</div>
+  <div class="chq"><span class="chid">14·aero3.8.2</span><span class="tagq">make</span>Make up a glider and a day of thermals for which carrying water just breaks even, and say how strong the climbs must be.</div>
+  <div class="chq"><span class="chid">14·aero3.8.3</span><span class="tagq">converse</span>The flattest glide comes where the line from the origin touches the sink curve. Decide whether a glider with the better best glide ratio must also have the lower slowest sink, and give a reason or a made-up pair.</div>
+  <div class="chq"><span class="chid">14·aero3.8.4</span><span class="tagq">edge</span>Say what the speed to fly becomes as the expected climb shrinks toward nothing, and as it grows without end, and what a pilot should do in each case.</div>
+  <div class="chq"><span class="chid">14·aero3.8.5</span><span class="tagq">open</span>Pilots rarely know the next thermal’s strength in advance. Say how you would choose a speed to fly when the expected climb is only a guess with a spread, and what you would want to know about that spread.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14aero2.html">← 14·aero2 · how does a propeller pull?</a><a href="r14rail2.html">14·rail2 · how do electric and diesel-electric locomotives drive? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="f238d9">The sink curve is the glider’s <b>polar curve</b> or <b>speed polar</b>, its lowest point the <b>minimum sink</b>, and the tangent through the origin gives the <b>best glide ratio</b> or <b>best L/D</b>. The weight’s pull paying for drag is a <b>steady glide</b>. A rising column is a <b>thermal</b>, the instrument the <b>variometer</b>, the energy height the <b>total energy</b> height, and the probe on the fin a <b>total energy probe</b> or <b>TE probe</b>; a false climb from a pull-up is a <b>stick thermal</b>. The speed to fly is <b>speed to fly</b>, its theory <b>MacCready theory</b>, the ring the <b>MacCready ring</b> and the expected climb the <b>MacCready setting</b>; the sound is a <b>speed command</b> on a <b>flight computer</b>. The water is <b>water ballast</b> and the small tail tank a <b>tail ballast tank</b>; the higher weight over area is <b>wing loading</b>. The winch launch is a <b>winch launch</b> or ground launch, the weak link a <b>weak link</b>, and the hook that lets go a <b>back-release hook</b>. The round canopy is a <b>round parachute</b>, its hole an <b>apex vent</b>, and the drag figure on the flat area the drag coefficient on <b>nominal area</b>; the winged canopy is a <b>ram-air parachute</b> or <b>parafoil</b>, steered by <b>brake lines</b>, and pulling both is a <b>flare</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="826ac0">Wolfgang Späte used a rule for the speed between thermals in the 1930s, and Paul MacCready published the theory and the ring in 1954, winning the world gliding championship in 1956. Water ballast came into use in racing gliders in the 1960s. Domina Jalbert patented the ram-air parafoil in 1966. The total energy probe was developed by several makers in the 1950s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

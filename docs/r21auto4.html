@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·auto4 · How Does a Tyre Grip While It Slips?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21auto3.html">← 21·auto3 why does an engine shake, and how is it balanced?</a><a href="r21auto5.html">next: 21·auto5 why does a car understeer or oversteer? →</a></p>
+  <div class="tags"><span class="tag vcls">car</span><span class="tag auto">21·auto4 · road vehicles</span></div>
+  <h1>How Does a Tyre Grip While It Slips?</h1>
+  <p data-pid="8af1f4">How does a tyre grip while it slips? 12mech33 called a tyre’s slip the shortfall of its rim’s speed, and 12mech34 said a tyre makes its turning force by slipping a little too, an angle left for rung 21. This page measures both slips the way tyre engineers do: the slip along the road under brakes and drive, and the slip angle in a bend. It finds the slope that tells how much sideways force each small angle buys, shares the grip between braking and turning on the real tyre, and fits the whole curve, rise, peak and fall, with one formula built from a sine and an arctangent.</p>
+  <p class="gesture" data-pid="60e5f7">Compare how fast the tread moves with how fast the road passes under it, along the wheel and across it. Read the small-angle slope of force against slip. Bound the force by an oval of grip. Then bend a straight line into a curve that rises, levels and falls, by feeding it through an arctangent and a sine.</p>
+</header>
+
+<section class="class step" data-step="21auto41">
+  <h2 class="sthead"><span class="stno">21auto41</span>Slip Along the Road</h2>
+  <p data-pid="50dfab">Evita brakes her car hard from 25 m/s. A sensor beside each wheel counts the teeth of a toothed ring as they pass, and the car’s brake computer turns the count into the wheel’s turning rate. Her front wheel rolls with a radius of 0.30 m and is turning at 75 radians a second: its tread is moving at 22.5 m/s against the car’s 25 m/s.</p>
+  <p data-pid="5dade4">Look at the patch where the tyre meets the road. Each block of tread is set down at the front of the patch and holds the road where it lands. Braking, the wheel turns a little slower than rolling would need, so each block is stretched forward as it passes through the patch, and the stretched rubber pulls the car back. The more the shortfall, the more each block is stretched, until the blocks at the back of the patch let go and slide.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s front wheel">
+\Omega R = 75 \times 0.30 = 22.5 \text{ m/s} @@ the tread’s speed
+\kappa = (\Omega R - v) \div v @@ the slip along the road
+\htmlClass{new}{(22.5 - 25) \div 25 = -0.10} @@ braking: the tread is slower
+  </pre>
+  <p data-pid="5de553">Driving, the wheel turns faster than the road passes, the blocks are stretched the other way, and the slip is above nothing. From here on, R is the wheel’s <i>rolling radius</i>: the radius that makes ΩR equal the road speed when the tyre rolls freely. It is a little less than the tyre’s height off the road, because the tread is squashed flat in the patch. A locked wheel has slip −1; a wheel spinning on ice with the car standing still has no road speed to divide by, which is why the brake computer works from the car’s speed as estimated from all four wheels together.</p>
+  <p data-pid="f65233">Slip-ratio technique: <b>a tyre’s slip along the road is its tread speed, turning rate times rolling radius, less the road speed, over the road speed: below nothing under braking, above nothing under drive, −1 locked; its tread blocks are stretched in the patch in proportion, and that stretch is the force along the road.</b> An anti-lock brake reads every wheel’s slip many times a second and eases the pressure on a wheel whose slip runs past the peak of its grip (21auto45).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·auto4.1.1</span><span class="ph understand">understand</span>How is a tyre’s slip along the road worked out from the wheel’s turning rate, and why does braking make it fall below nothing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21auto42">
+  <h2 class="sthead"><span class="stno">21auto42</span>Slip Angle in a Bend</h2>
+  <p data-pid="3a7848">Joy steers her car into a long bend at 20 m/s. Her front wheel points along its heading, but the wheel’s centre is also carried 0.35 m/s sideways across that heading, toward the outside of the bend. Each tread block is set down in line with the heading, and as the patch moves on it is dragged sideways, so the rubber is twisted across the patch and pulls the wheel toward the inside.</p>
+  <p data-pid="f1b4e6">From here on, a wheel’s <i>slip angle</i> is the angle between where the wheel points and where its centre actually travels. Its tangent is the sideways speed over the speed along the heading (21c3), so 21m2’s arctangent gives the angle. On a car the angles are a few degrees at most.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s front wheel">
+\alpha = \arctan(v_y \div v_x) @@ the slip angle
+\arctan(0.35 \div 20) = \arctan 0.0175 @@ 21m2
+\htmlClass{new}{\alpha \approx 0.0175 \text{ rad} \approx 1.0°} @@ 21f2: a small angle is nearly its tangent
+  </pre>
+  <p data-pid="f362ca">The blocks are twisted least at the front of the patch and most toward the back, so the sideways force acts a little behind the patch’s middle. That lever turns the wheel back toward the way it is travelling, and the driver feels it in the steering wheel as a pull to centre. When the back of the patch starts to slide, the force moves forward and the pull fades: the steering goes light just before the tyre lets go.</p>
+  <p data-pid="b7992e">Slip-angle technique: <b>a rolling wheel’s slip angle is the arctangent of its centre’s sideways speed over its speed along its heading; the tread is twisted across the patch in proportion, giving a sideways force toward where the wheel points, acting behind the patch’s middle so that it steers the wheel back toward its path.</b> This is the angle that 12mech34 left for rung 21, and the gap 21mech92’s one-centre wheels take as nothing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·auto4.2.1</span><span class="ph understand">understand</span>What is a tyre’s slip angle, and why does its sideways force act behind the middle of the contact patch?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21auto43">
+  <h2 class="sthead"><span class="stno">21auto43</span>Force for Each Small Angle</h2>
+  <p data-pid="9c1691">Claire’s tyre is tested on a machine that runs it on a moving steel belt, loaded with 4000 N, at slip angles a fraction of a degree apart, and reads the sideways force at each. For small angles the force rises along a straight line through the start.</p>
+  <p data-pid="d53292">From here on, the <i>sideways stiffness</i> of a tyre is the slope of its sideways force against slip angle at the start, the force for each radian of small slip angle. For angles up to about a degree, force is that slope times the angle. The same slope for slip along the road is the tyre’s along stiffness.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s tyre at 4000 N">
+C_\alpha \approx 70\,000 \text{ N per radian} @@ read from the belt machine
+F_y \approx C_\alpha\,\alpha @@ small angles
+70\,000 \times 0.0175 \approx 1\,230 \text{ N} @@ at Joy’s one degree
+\htmlClass{new}{70\,000 \div 4\,000 = 17.5} @@ per radian, for each newton of load
+  </pre>
+  <p data-pid="25d1de">The sideways stiffness rises with load, but less than in proportion. When a bend moves load from the inside tyre of an axle to the outside one (12mech35), the stiffness the outside tyre gains is less than the inside one loses, so the axle as a whole needs a bigger slip angle for the same force. Lower, wider tyres with stiffer sidewalls, and more air pressure up to a point, raise the stiffness.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one axle, two tyres">
+70\,000 + 70\,000 = 140\,000 @@ 4000 N on each
+\htmlClass{new}{40\,000 + 90\,000 = 130\,000} @@ 2000 N inside, 6000 N outside
+  </pre>
+  <p data-pid="d1662a">Sideways-stiffness technique: <b>a tyre’s sideways force for small slip angles is its sideways stiffness times the angle, the stiffness being the slope at the start of the force against the angle; the stiffness rises with load but less than in proportion, so moving load across an axle lowers the axle’s total stiffness.</b> The stiffness also falls as a tyre wears and warms, and it is what a car’s steering feels like at everyday angles, long before grip runs out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·auto4.3.1</span><span class="ph understand">understand</span>What does a tyre’s sideways stiffness measure, and why does moving load from one tyre of an axle to the other lower the axle’s total?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21auto44">
+  <h2 class="sthead"><span class="stno">21auto44</span>One Patch, an Oval of Grip</h2>
+  <p data-pid="f89b6e">Sarah brakes in a bend. Her tyre is now slipping along the road and across it at once, and its patch can only push as hard as the rubber can hold the road. 12mech34 found the rule: braking force squared plus turning force squared at most the grip squared. On the real tyre two things are added.</p>
+  <p data-pid="72424f">First, the force points against the way the patch slides over the road, so the slip along and the slip across share it in the ratio of their slides. Second, most road tyres grip a little harder along the road than across it, so the boundary is an oval, not a circle: each force is scaled by its own greatest value before squaring.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s tyre, 4000 N, along share 1.1, across 1.0">
+\Big(\dfrac{F_x}{4400}\Big)^2 + \Big(\dfrac{F_y}{4000}\Big)^2 \le 1 @@ the oval of grip
+F_x = 3000:\ \ 1 - (3000 \div 4400)^2 \approx 0.535 @@ braking takes this share
+\htmlClass{new}{F_y \le 4000\sqrt{0.535} \approx 2\,930 \text{ N}} @@ left for turning
+  </pre>
+  <p data-pid="d58a31">A car’s test drivers plot every moment’s sideways acceleration against its braking or speeding up, in shares of g. A fast driver’s points crowd round the edge of the oval, braking and turning blended as the car enters a bend; a hesitant driver’s points fill a cross along the two axes. The anti-lock brake keeps slip below the peak so that some of the oval is always left for steering.</p>
+  <p data-pid="346392">Grip-oval technique: <b>a tyre slipping both along and across gives a force that points against its patch’s slide over the road, bounded by an oval: the force along over its greatest value, squared, plus the force across over its greatest value, squared, at most 1; what braking or drive uses, turning cannot.</b> The oval shrinks as the load falls and swells as it rises, so it moves round the car with every shift of load.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·auto4.4.1</span><span class="ph understand">understand</span>Why is a tyre’s combined grip bounded by an oval rather than a circle, and which way does its force point when it slips both along and across?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21auto45">
+  <h2 class="sthead"><span class="stno">21auto45</span>One Formula for the Whole Curve</h2>
+  <p data-pid="57ea53">Mike runs Claire’s tyre on the belt machine to large slip angles. The sideways force rises along its straight start, bends over, reaches a peak, and falls a little as the patch slides more and more. A car’s design is worked on a computer, and the computer needs that curve as a formula it can run at every instant.</p>
+  <p data-pid="395bd0">Feed the angle through an arctangent: it rises with slope 1 at the start and levels toward π/2. Multiply by a shape number C and take the sine: the sine climbs to 1 and then falls back. Scale by the peak force D. From here on, this is the <i>tyre curve</i>, with B setting how fast it climbs.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s tyre, D = 4000 N, C = 1.5">
+F_y = D\sin\big(C\arctan(B\alpha)\big) @@ the tyre curve
+\text{slope at the start} = BCD @@ 21l1, with 21g1 and 21m3
+B = 70\,000 \div (1.5 \times 4000) \approx 11.7 @@ from the stiffness of 21auto43
+C\arctan(B\alpha) = \tfrac{\pi}{2} \Rightarrow \alpha = \tan\tfrac{\pi}{3} \div B @@ the peak
+1.73 \div 11.7 \approx 0.148 \text{ rad} \approx 8.5° @@ where the peak is
+\htmlClass{new}{4000 \sin\tfrac{3\pi}{4} \approx 2\,830 \text{ N}} @@ sliding at large angles
+  </pre>
+  <p data-pid="5641bf">D is the peak; C fixes how far the curve falls once sliding, to D sin(Cπ/2); B then fixes the stiffness at the start. A fourth number E bends the top, sharpening or rounding the peak, and is fitted from the machine’s readings. The same formula, with its own four numbers, fits force along the road against slip, and the peak of that curve is the slip near one tenth that an anti-lock brake aims for.</p>
+  <p data-pid="33fca4">Tyre-curve technique: <b>a tyre’s force against its slip fits D sin(C arctan(Bx − E(Bx − arctan Bx))), where D is the peak force, C sets the sliding force D sin(Cπ/2), BCD is the stiffness at the start, and E shapes the peak; with E at nothing, the peak is at slip tan(π/2C) over B.</b> The numbers change with load, camber and road surface, so a full tyre model carries tables of them, all read from the belt machine.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·auto4.5.1</span><span class="ph understand">understand</span>How do the arctangent and the sine in the tyre curve give it a straight start, a peak and a fall, and what does each of its numbers set?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21auto46">
+  <h2 class="sthead"><span class="stno">21auto46</span>Moves to Watch Out For</h2>
+  <p data-pid="60f9c8">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\kappa = (v - \Omega R) \div \Omega R\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the slip is tread speed less road speed, over the road speed (21auto41)
+\text{slip angle} = v_y \div v\ \text{always}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it is the arctangent, near the ratio only for small angles (21auto42)
+\text{twice the load, twice the stiffness}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; stiffness rises less than in proportion to load (21auto43)
+F_x + F_y \le \mu F_z\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the forces combine as squares, on an oval (21auto44)
+\text{slope at the start} = D\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the slope is B times C times D (21auto45)
+\text{more slip angle, always more force}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; past the peak the force falls (21auto45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·auto4.6.1</span><span class="ph understand">understand</span>Which move above adds the braking and turning forces plainly instead of on an oval, and how much turning force does the oval leave?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·auto4.7.1</span><span class="tagq">do</span>Choose a peak force, a shape number and a sideways stiffness for a tyre. Find its curve’s third number, the slip angle at its peak and its sliding force, and draw the curve.</div>
+  <div class="chq"><span class="chid">21·auto4.7.2</span><span class="tagq">make</span>Make a plan for measuring a tyre’s sideways stiffness on a moving belt: what you would hold steady, what you would vary, how many readings you would take, and how you would read the slope at the start.</div>
+  <div class="chq"><span class="chid">21·auto4.7.3</span><span class="tagq">converse</span>A tyre with a higher sideways stiffness gives more force at small slip angles. Decide whether it must also have a higher peak force, and say what in the tyre curve settles the question.</div>
+  <div class="chq"><span class="chid">21·auto4.7.4</span><span class="tagq">edge</span>Say what happens to the slip along the road as the road speed falls toward nothing with the wheel still turning, and what happens to the tyre curve as its shape number grows.</div>
+  <div class="chq"><span class="chid">21·auto4.7.5</span><span class="tagq">open</span>The tyre curve is fitted, not derived from the rubber and the road. Say what you would need to know about the tread and the patch to predict a tyre’s curve before it is built, and what you would measure to check.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21auto3.html">← 21·auto3 · why does an engine shake, and how is it balanced?</a><a href="r21auto5.html">21·auto5 · why does a car understeer or oversteer? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9e88ac">The slip along the road is the <b>slip ratio</b> or <b>longitudinal slip</b>, written κ; the rolling radius is the <b>effective rolling radius</b>; the toothed ring and sensor are the <b>wheel speed sensor</b> of the <b>anti-lock braking system</b> (ABS). The patch is the <b>contact patch</b>, the blocks stretched in it the <b>brush model</b> of a tyre. The slip angle keeps its name, α; the pull back to centre is the <b>self-aligning torque</b>, and the distance behind the patch’s middle the <b>pneumatic trail</b>. The sideways stiffness is the <b>cornering stiffness</b> C_α, the along stiffness the <b>longitudinal slip stiffness</b>, the stiffness per newton of load the <b>cornering coefficient</b>, its fall with load <b>load sensitivity</b>, and the belt machine a <b>flat-track tyre testing machine</b>. The oval of grip is the <b>friction ellipse</b>, or <b>friction circle</b> when the two greatest values are equal; the plot of the two accelerations is the <b>g-g diagram</b> and the forces together <b>combined slip</b>. The tyre curve is the <b>Magic Formula</b> or <b>Pacejka tyre model</b>, with B the <b>stiffness factor</b>, C the <b>shape factor</b>, D the <b>peak value</b> and E the <b>curvature factor</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e9e9c1">Egbert Bakker, Lars Nyborg and Hans Pacejka published the Magic Formula in 1987, working with Volvo, and Pacejka set it out in full in Tyre and Vehicle Dynamics, 2002. Georges Broulhiet in France described a tyre running at an angle to its heading in the 1920s. Bosch brought electronic anti-lock brakes to series production cars in 1978.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20·aero · How Does an Autopilot Hold a Course?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r20auto.html">← 20·auto how do car computers talk and decide?</a><a href="r20concl.html">next: 20·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">jet aircraft</span><span class="tag aero">20·aero · aircraft</span></div>
+  <h1>How Does an Autopilot Hold a Course?</h1>
+  <p data-pid="9371b4">How does an autopilot hold a course? It never steers the airliner straight at the answer. It runs loops: an inner one that holds the wings at a bank angle, or the nose at a pitch, and outer ones that ask the inner ones for whatever bank or pitch will close the gap to the heading, the track or the height the crew has set. This page builds those loops from 17f’s proportional slope, which makes each gap die away by equal factors, and 17aero7’s memory part, which takes out the steady push of a crosswind. It then turns to the dampers that calm a swept-wing jet’s side-to-side wobble without fighting its turns, and to fly-by-wire, where the pilot’s stick only asks a computer for a motion, the computer keeps the airliner inside its limits, and several computers check each other.</p>
+  <p class="gesture" data-pid="03d577">Ask for a bank, or a climb rate, in proportion to the gap, with a cap; inside the cap the gap shrinks as e<sup>−kt</sup>, and a memory part removes any steady offset. Damp a wobble by moving the rudder against the yaw rate, less a slowly following average, so a steady turn is let alone. In fly-by-wire the stick commands a motion, a clamp keeps the command inside the limits, and three or more computers and sensors vote, so one wrong one is outvoted.</p>
+</header>
+
+<section class="class step" data-step="20aero1">
+  <h2 class="sthead"><span class="stno">20aero1</span>Wings Level, Then the Heading</h2>
+  <p data-pid="a97cd8">Terry flies a twin-jet airliner in cruise. He turns the heading knob from the course he is on to one 90 degrees to the right. The autopilot does not move the ailerons in proportion to the heading gap. Its inner loop holds the wings at whatever bank angle it is given, moving the ailerons until the bank matches. Its outer loop chooses that bank.</p>
+  <p data-pid="8504bb">In a level turn at a steady speed the heading changes at a steady rate, faster the steeper the bank; for small banks the rate is in proportion to the bank (the exact rule waits for rung 21’s tangent). So the outer loop asks for a bank in proportion to the heading gap, and the heading’s rate of change becomes k times the gap. Above some gap the bank is capped, here at 25 degrees, where Terry’s airliner turns at about 2 degrees a second.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s turn, k = 0.1 each second">
+k \times \text{gap} = 2 \text{ at gap} = 20^\circ @@ the cap ends
+(90 - 20) \div 2 = 35 \text{ s} @@ at the cap, a steady rate
+\text{gap} = 20\,e^{-0.1t} @@ 17f3, inside the cap
+\htmlClass{new}{t = \ln 20 \div 0.1 \approx 30 \text{ s to } 1^\circ} @@ halving every 6.9 s (17j2)
+  </pre>
+  <p data-pid="c57b6e">Heading technique: <b>hold the bank with an inner loop, and set the bank with an outer loop in proportion to the heading gap, capped; the airliner turns at a steady rate while the cap holds, then rolls out with the gap dying away as e<sup>−kt</sup>, so it meets the new heading without swinging past it.</b> The cap keeps the passengers comfortable and the wing’s load small, and the inner loop is made several times quicker than the outer, as in 17aero74.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·aero.1.1</span><span class="ph understand">understand</span>Why does an autopilot set a bank angle in proportion to the heading gap instead of moving the ailerons directly, and why does the turn end smoothly instead of swinging past?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20aero2">
+  <h2 class="sthead"><span class="stno">20aero2</span>Holding a Track Against the Wind</h2>
+  <p data-pid="5ab300">Holding a heading is not holding a track. A wind from the left blows Terry’s airliner to the right of the line he means to fly along, however steady the heading. So the route mode adds a loop outside the heading loop. From here on, the <i>side gap</i> is the airliner’s distance from the line, and the <i>cut angle</i> is the angle between its heading and the line.</p>
+  <p data-pid="a97cbc">For small cut angles, the speed of drifting sideways is about one sixtieth of the airspeed for each degree, the pilots’ one-in-sixty rule (the reason waits for rung 21). Terry is coming in to land at 72 m/s, so each degree of cut gives about 1.2 m/s sideways. The loop asks for one degree of cut toward the line for every 50 m of side gap.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s track loop, 10 m/s crosswind">
+\text{gap}\,\prime = -1.2 \times \tfrac{\text{gap}}{50} = -0.024\,\text{gap} @@ no wind: 17f3
+\ln 2 \div 0.024 \approx 29 \text{ s} @@ the gap halves
+1.2 \times \tfrac{\text{gap}}{50} = 10 @@ with wind: still when
+\htmlClass{new}{\text{gap} \approx 417 \text{ m off the line}} @@ the now part alone
+  </pre>
+  <p data-pid="aa42bd">With the now part alone, the airliner settles parallel to the line, 417 m downwind of it, cutting just enough to cancel the drift. So the loop adds 17aero74’s memory part: while any side gap is left, the cut it asks for keeps growing. The airliner ends on the line, its nose turned into the wind by about 8 degrees: the 10 m/s of drift over the 1.2 m/s each degree cancels.</p>
+  <p data-pid="78191d">Track technique: <b>hold a track by asking the heading loop for a cut angle in proportion to the side gap, so the gap dies away as e<sup>−kt</sup>, plus a memory part that grows while any gap is left; in a steady crosswind the memory part ends holding the nose into the wind by just the angle that cancels the drift, with the airliner on the line.</b> The same loop follows a radio beam down to the runway, its gap read from the beam in place of the navigation computer’s line.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·aero.2.1</span><span class="ph understand">understand</span>Why does holding a heading not hold a track in a crosswind, and how does a memory part leave the aircraft on the line with its nose turned into the wind?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20aero3">
+  <h2 class="sthead"><span class="stno">20aero3</span>Holding Height and Speed</h2>
+  <p data-pid="c3291c">For height the autopilot again works through an inner loop: the elevator holds the nose at a pitch angle, and an outer loop chooses it. Terry is climbing at 10 m/s toward a cleared height. The outer loop asks for a climb rate in proportion to the height gap, here 0.1 each second, capped at the climb the engines can give.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry levelling off">
+0.1 \times \text{gap} = 10 \text{ at gap} = 100 \text{ m} @@ the capture starts
+\text{gap} = 100\,e^{-0.1t} @@ 17f3
+\htmlClass{new}{t = \ln 100 \div 0.1 \approx 46 \text{ s to } 1 \text{ m}} @@ 
+  </pre>
+  <p data-pid="cf8167">The engines hold the speed. A second loop, the autothrottle, sets the thrust in proportion to the speed gap, with a memory part. Pitch and thrust are not independent: raising the nose trades speed for height, and more thrust adds to both. So the autopilot pairs them one of two ways.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>mode</th><th>the elevator holds</th><th>the engines hold</th></tr>
+    <tr><th>height hold, set climb rate</th><td>height or climb rate</td><td>speed</td></tr>
+    <tr><th>change of level</th><td>speed</td><td>a fixed thrust: climb power or idle</td></tr>
+  </table></div>
+  <p data-pid="6907b2">Height-and-speed technique: <b>hold height by an outer loop that asks the pitch loop for a climb rate in proportion to the height gap, so the capture ends as e<sup>−kt</sup>, and hold speed with the thrust; or, to change level, hold the speed with the pitch and set the thrust, so the airliner can never be slowed below its safe speed while the engines are at idle or climb power.</b> Panel lights tell the crew which loop holds what, since a crew who believe the engines are holding the speed when they are not can let it fall away.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·aero.3.1</span><span class="ph understand">understand</span>Why does an autopilot hold height with the elevator and speed with the thrust, and when does it swap them round?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20aero4">
+  <h2 class="sthead"><span class="stno">20aero4</span>Damping the Side-to-Side Wobble</h2>
+  <p data-pid="4b324f">Evita flies a jet with swept wings, high and slow. A gust swings its nose to the right. Now the left wing meets the air more squarely than the right, lifts more and rolls the jet right; the fin swings the nose back, too far, and the motion repeats the other way, the tail wagging in a slow figure of eight. From here on, that motion is the jet’s <i>wobble</i>. On swept-wing jets it dies away only slowly, and at height it can hardly die at all. The maths of a motion that swings and shrinks together waits for rung 26.</p>
+  <p data-pid="59978c">A yaw damper adds what the jet lacks. A rate sensor reads how fast the nose is swinging, and a servo moves the rudder against that swing, in proportion to it, like friction on the motion. But in a steady turn the nose swings steadily too, and a plain damper would push the rudder against every turn. So the damper subtracts a slowly following average of the swing rate. From here on, the <i>follower</i> f moves toward the rate r at a speed in proportion to the gap, (r − f) over a time τ.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s yaw damper, τ = 3 s">
+f\,\prime = (r - f) \div \tau @@ the follower
+r - f = (r - f_0)\,e^{-t/\tau} @@ r steady: 17f3 on the gap
+\htmlClass{new}{e^{-3} \approx 0.05 \text{ after } 9 \text{ s}} @@ the turn let alone
+  </pre>
+  <p data-pid="5ebba6">Damper technique: <b>move the rudder against the nose’s swing rate less a slowly following average of it; a quick wobble passes the average by and is damped, while a steady turn is caught up by the average within a few of its follow times and let alone.</b> A damper moves the rudder only a few degrees, so a fault in it can be held with the pedals, and airliners carry two. On some types it must work before the jet may fly at height.</p>
+  <p data-pid="bb1ec7">The same plan steadies the other motions. A pitch damper resists quick nose bobbing, and near the speed of sound a speed trim moves the tailplane to stop the nose from tucking down as the speed rises. Each such device adds steadiness the airframe lacks, with limited authority.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·aero.4.1</span><span class="ph understand">understand</span>Why does a yaw damper subtract a slowly following average of the swing rate, and what would a damper without it do in a steady turn?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20aero5">
+  <h2 class="sthead"><span class="stno">20aero5</span>What the Stick Asks For</h2>
+  <p data-pid="38464e">Claire flies an airliner with fly-by-wire controls. Her side-stick moves no cable and no rod. It is a sensor: its angle goes as a number to the flight control computers, which work out how far to move each control surface and send the order to electric and hydraulic actuators.</p>
+  <p data-pid="2f230b">From here on, a <i>control law</i> is the rule that says what the stick asks for. In Claire’s airliner, holding the stick back asks for a load factor, the lift over the weight, and letting go asks for the flight path to stay as it is; held to one side, it asks for a roll rate, and let go, the bank holds. The loops of the earlier footings make it so, and the computers trim the tailplane for her.</p>
+  <p data-pid="0dc2e0">Around the law sit limits. Whatever she asks, the command is clamped: the load factor between set bounds, the wing’s angle to the air below where it would stall, the bank and the speed within their limits.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a clamped command">
+\text{sent} = \min(\text{asked},\ \text{upper}) @@ 
+\text{sent} = \max(\text{sent},\ \text{lower}) @@ 
+\htmlClass{new}{\text{asked} = 3.0,\ \text{upper} = 2.5:\ \text{sent} = 2.5} @@ load factor
+  </pre>
+  <p data-pid="2ce369">Stick-law technique: <b>in fly-by-wire the stick asks a computer for a motion, such as a load factor or a roll rate; loops make the airliner give it, the command is clamped inside set limits so a full pull cannot overstress or stall the wing, and the computers trim the airframe.</b> One maker makes the limits hard; another lets a pilot push through soft limits with extra force. Because the computers keep it steady, the airframe can be built with its balance point further aft and a smaller tailplane, saving weight and drag. When sensors or computers fail, the law steps down to simpler ones, the last moving each surface in direct proportion to the stick.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·aero.5.1</span><span class="ph understand">understand</span>What does a fly-by-wire stick ask the computers for, and how are the aircraft’s limits kept whatever the pilot asks?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20aero6">
+  <h2 class="sthead"><span class="stno">20aero6</span>Many Computers, One Answer</h2>
+  <p data-pid="bfb636">If Claire’s stick is only a sensor, a single wrong computer or sensor could fly the airliner wrong. So nothing is single. There are three or more air data sensors, several flight computers, three separate hydraulic systems, and more than one electric supply.</p>
+  <p data-pid="e67277">From here on, a <i>middle vote</i> takes three readings of the same thing and uses the middle one. One reading can go wild in either direction and the middle one stays between the two good ones. Each computer also runs in two lanes that must agree, and a computer whose lanes disagree switches itself off.</p>
+  <pre class="lines" data-k="ember" data-label="this page: three computers, each failing with share p in an hour">
+\text{pairs that can fail together: } 3 @@ 
+\approx 3 p^2 @@ two out at once
+\htmlClass{new}{p = 10^{-3}:\ 3 \times 10^{-6}} @@ per hour
+  </pre>
+  <p data-pid="ec56bd">That sum holds only if the failures share no cause. The same software fault in three identical computers fails all three at once. So the computers come in two kinds, with processors of different makes and programs written by separate teams, and a last mechanical or electric backup is kept for a few controls.</p>
+  <p data-pid="93cbf6">Vote technique: <b>use three or more of every sensor, computer and power supply, take the middle reading, let each computer check itself in two lanes, and make the copies unlike each other, so that one wrong part is outvoted and one shared fault cannot take out them all.</b> Rules for airliners ask that a failure that could lose the airliner be shown to be rarer than about one in a thousand million flight hours.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·aero.6.1</span><span class="ph understand">understand</span>Why does a fly-by-wire aircraft vote among several sensors and computers, and why must those copies be made unlike each other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20aero7">
+  <h2 class="sthead"><span class="stno">20aero7</span>Moves to Watch Out For</h2>
+  <p data-pid="7d442b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{move the ailerons with the heading gap}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; an inner loop holds a bank; the outer loop sets the bank from the gap (20aero1)
+\text{hold the heading, hold the track}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a crosswind drifts the aircraft off the line; a track loop sets a cut angle (20aero2)
+\text{the now part alone keeps it on the line}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; in a crosswind it settles off the line; the memory part removes the gap (20aero2)
+\text{damp every swing of the nose}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it would fight every turn; subtract a slowly following average (20aero4)
+\text{one computer, checked carefully}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one wrong part must be outvoted; use three or more, unlike each other (20aero6)
+\text{three of the same make, never all wrong}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a shared fault fails all three at once; make the copies unlike (20aero6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·aero.7.1</span><span class="ph understand">understand</span>Which move above forgets that a steady turn also swings the nose, and how does a yaw damper let the turn alone?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">20·aero.8.1</span><span class="tagq">do</span>Choose a heading change, a bank cap with its turn rate, and an outer-loop gain, and find how long the turn takes and how long the roll-out takes to come within a chosen gap.</div>
+  <div class="chq"><span class="chid">20·aero.8.2</span><span class="tagq">make</span>Plan the loops for an autopilot that must hold a climb rate and then level off at a set height, and say which control holds which quantity in each phase.</div>
+  <div class="chq"><span class="chid">20·aero.8.3</span><span class="tagq">converse</span>A memory part removes a steady gap. Decide whether every loop with a memory part ends with no gap, whatever the steady push, and give a reason or a case where it cannot.</div>
+  <div class="chq"><span class="chid">20·aero.8.4</span><span class="tagq">edge</span>Say what a yaw damper does to a steady turn if its follow time is made very long, and what it does to the wobble if the follow time is made very short.</div>
+  <div class="chq"><span class="chid">20·aero.8.5</span><span class="tagq">open</span>Say how you would show that the computers of a fly-by-wire aircraft fail together rarely enough, when the shared faults cannot be counted by multiplying shares.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r20auto.html">← 20·auto · how do car computers talk and decide?</a><a href="r20concl.html">20·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d0e966">The loops are <b>autopilot modes</b>: the inner ones <b>roll attitude</b> and <b>pitch attitude hold</b>, the heading one <b>heading select</b>, the track one <b>lateral navigation</b> (LNAV) or, on a radio beam, <b>localizer</b> tracking, and following a beam down to a runway an <b>instrument landing system</b> approach. The side gap is the <b>cross-track error</b>, the cut angle the <b>intercept angle</b>, and the nose turned into the wind the <b>wind correction</b> or <b>crab angle</b>. The height loops are <b>altitude hold</b>, <b>vertical speed</b> and <b>altitude capture</b>; the change-of-level mode is <b>flight level change</b> or <b>open climb</b>; the speed loop is the <b>autothrottle</b> or <b>autothrust</b>, and the panel lights the <b>flight mode annunciator</b>. The wobble is <b>Dutch roll</b>, the device the <b>yaw damper</b>, and the follower makes it a <b>washout filter</b>; dampers on every axis are a <b>stability augmentation system</b>, and the speed trim is <b>Mach trim</b>, against <b>Mach tuck</b>. In <b>fly-by-wire</b>, the stick is a <b>side-stick</b>, the limits are <b>flight envelope protection</b>, and the step-down laws are <b>normal</b>, <b>alternate</b> and <b>direct law</b>; a balance point further aft is <b>relaxed stability</b>. The middle vote is <b>mid-value selection</b>, the two lanes <b>command and monitor</b> channels, and unlike copies <b>dissimilar redundancy</b>; the rule is <b>CS 25.1309</b> and <b>FAR 25.1309</b>, with its aim of 10<sup>−9</sup> per flight hour.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e062d2">Lawrence Sperry flew a gyroscopic autopilot in 1914, showing it in Paris with his hands off the controls. Wiley Post used an early Sperry autopilot on his solo flight round the world in 1933. Yaw dampers came into use with the first swept-wing jet airliners in the 1950s. Concorde, first flown in 1969, had analogue electrical signalling of its controls; the Airbus A320, first flown in 1987, was the first airliner with digital fly-by-wire and side-sticks, and the Boeing 777, first flown in 1994, was Boeing’s first.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

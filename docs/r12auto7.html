@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12·auto7 · When Does a Loader Tip Forward?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r12auto6.html">← 12·auto6 how does a long bus fit round a corner?</a><a href="r12auto8.html">next: 12·auto8 how full is the tank, and why does it slosh? →</a></p>
+  <div class="tags"><span class="tag vcls">heavy machinery</span><span class="tag auto">12·auto7 · road vehicles</span></div>
+  <h1>When Does a Loader Tip Forward?</h1>
+  <p data-pid="cf8758">When does a loader tip forward? A wheel loader carries its load out in front, on arms ahead of its front axle, so the load and the machine sit on either side of that axle like the two ends of a lever. Too much in the bucket and the back wheels lift. So makers find the load that just lifts them, hang weight at the very back to raise it, steer the machine by bending its frame in the middle, and rate it at a fraction of the tipping load taken at full turn. This page finds the tipping load by 12phys3’s turning effects about the front axle, sizes a counterweight as 12mech42 sized one for a bridge, follows the two halves of a bending frame round a turn, and sets the rated load and the bucket that suits it.</p>
+  <p class="gesture" data-pid="f7c3d4">Take turning effects about the front axle, the line the machine tips over: the load times its reach ahead of the axle against the machine’s weight times its balance point’s distance behind. When the frame bends, measure again: the back half’s weight comes nearer the axle line, and the tipping load falls. Rate the machine at a fraction of the lowest tipping load.</p>
+</header>
+
+<section class="class step" data-step="12auto71">
+  <h2 class="sthead"><span class="stno">12auto71</span>The Load That Lifts the Back Wheels</h2>
+  <p data-pid="a84369">Mike drives a wheel loader that weighs 120 kN with an empty bucket. Its balance point is 1.45 m behind the front axle. With the arms level, the bucket reaches furthest out: the load’s balance point is then 1.6 m ahead of the front axle. How heavy a load lifts the back wheels?</p>
+  <p data-pid="91776b">As the load grows, the back wheels carry less and less, until they carry nothing and the machine rests on its front tyres alone. From here on, the <i>tipping load</i> is the load in the bucket that just brings the back wheels’ load to nothing. Then the only support is the front axle, so by 12phys3 the turning effects about it balance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s loader, arms level">
+120 \times 1.45 = 174 @@ the machine’s turning effect
+\text{load} \times 1.6 = 174 @@ the load’s, at the tip
+\htmlClass{new}{\text{load} = 174 \div 1.6 \approx 109 \text{ kN}} @@ the tipping load
+  </pre>
+  <p data-pid="08d2cd">Tipping-load technique: <b>a loader tips forward over its front axle when the load times its reach ahead of the axle passes the machine’s weight times its balance point’s distance behind; the tipping load is that turning effect over the reach, and it is least where the reach is greatest.</b> The reach is greatest with the arms near level, not at full height, so makers quote the tipping load there. Longer arms that lift higher reach further ahead and lower the tipping load.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·auto7.1.1</span><span class="ph understand">understand</span>How is a loader’s tipping load found by turning effects about its front axle, and at what position of the arms is it least?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12auto72">
+  <h2 class="sthead"><span class="stno">12auto72</span>Weight Hung at the Very Back</h2>
+  <p data-pid="72b9c4">Mike’s loader has a cast iron block bolted across its tail, behind the radiator, and its engine sits behind the back axle, not between the axles as in a truck. Both are counterweights: they sit as far behind the front axle as the machine allows, so each newton of them adds as much turning effect as it can.</p>
+  <p data-pid="34eb4f">By 12mech42 a counterweight is sized by its turning effect about the pivot. Mike’s dealer offers an extra block of 10 kN, bolted 3.0 m behind the front axle. Its turning effect adds to the machine’s, so the tipping load grows by the block’s turning effect over the reach.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s loader with the extra block">
+10 \times 3.0 = 30 @@ the block’s turning effect
+30 \div 1.6 \approx 19 \text{ kN} @@ added to the tipping load
+\htmlClass{new}{(174 + 30) \div 1.6 \approx 128 \text{ kN}} @@ the new tipping load
+  </pre>
+  <p data-pid="a1f934">Counterweight technique: <b>a counterweight raises the tipping load by its weight times its distance behind the front axle, over the load’s reach; set far back it can raise the tipping load by more than its own weight.</b> Another way to add weight low and far back is liquid in the back tyres: water with a salt dissolved in it so it does not freeze.</p>
+  <p data-pid="95e564">Weight costs. Every newton of counterweight must be carried and pushed about, so it spends fuel and wears tyres; with the bucket empty it all sits on the back axle, which must be built for it, and on a steep slope facing uphill the empty machine can tip backward. So makers fit the counterweight the work needs, a lighter one for soft or light material and a heavier one for forks or rock.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·auto7.2.1</span><span class="ph understand">understand</span>How much does a counterweight raise a loader’s tipping load, and what does the extra weight cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12auto73">
+  <h2 class="sthead"><span class="stno">12auto73</span>A Frame That Bends in the Middle</h2>
+  <p data-pid="7f428e">Mike’s loader has no steering at its wheels. Its frame is in two halves, front and back, joined by a pair of pins one above the other in the middle. Two cylinders, one each side of the joint, push and pull across it, as 8auto21’s cylinders push and pull a bucket: one extends while the other shortens, and the front half swings on the pins. From here on, a frame steered this way is a <i>bending frame</i>.</p>
+  <p data-pid="84223c">Each half’s axle lies square to its own half, so the turning point is where the two axle lines meet. When the pins sit midway between the axles, the picture is a mirror image about the line from the turning point to the pins, so both axles run on the same circle and the back wheels follow in the front wheels’ ruts.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the back axle runs">
+\text{pins midway} @@ back in the front’s ruts
+\text{pins nearer the front axle} @@ back runs inside
+\htmlClass{new}{\text{pins nearer the back axle}} @@ back runs outside
+  </pre>
+  <p data-pid="3a160c">Bending-frame technique: <b>a machine steered by bending its frame on central pins turns about the point where its two axle lines meet; with the pins midway between the axles both axles run on one circle, so the back wheels track the front ones and the two axles roll the same distance.</b> That last fact matters for a machine driven at all four wheels: by 7auto5 front and back axles of a car roll different distances in a bend, but here they roll the same, so no differential is needed between them. The bucket stays square to the front half and points where the machine goes, and the wheels can be large and stiff because none of them has to turn on its own.</p>
+  <p data-pid="e2e2fc">For rough ground the back axle rocks on a pin along the machine’s length, so all four wheels keep their grip, and the frame holds the front axle firm for the bucket’s sake.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·auto7.3.1</span><span class="ph understand">understand</span>Where does a machine steered by bending its frame turn about, and why do its front and back wheels run in the same ruts when the pins sit midway?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12auto74">
+  <h2 class="sthead"><span class="stno">12auto74</span>Less Margin at Full Turn</h2>
+  <p data-pid="c62df7">The bucket, arms and front axle are all on the front half, so the line the machine tips over stays put when the frame bends. But the back half, with the engine and the counterweight, swings round the pins. Split Mike’s loader into halves: the front half weighs 50 kN with its balance point 0.16 m ahead of the front axle; the back half 70 kN, 2.6 m behind it. The pins are 1.6 m behind the front axle, so the back half’s balance point is 1.0 m behind the pins.</p>
+  <p data-pid="6c96aa">At full turn a scale drawing puts the back half’s balance point 0.77 m behind the pins, measured along the front half, instead of 1.0 m. The back half’s turning effect about the front axle falls, and with it the tipping load.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s loader, straight and at full turn">
+70 \times 2.6 - 50 \times 0.16 = 174 @@ straight, as before
+70 \times 2.37 - 50 \times 0.16 \approx 158 @@ full turn
+\htmlClass{new}{158 \div 1.6 \approx 99 \text{ kN}} @@ tipping load at full turn
+  </pre>
+  <p data-pid="7d7fd8">Full-turn technique: <b>bending the frame swings the back half’s weight nearer the front axle line, so a machine steered this way has a smaller tipping load at full turn than straight; the full-turn figure is the one that counts, because the machine turns while it carries.</b> The same swing moves the back half’s weight toward one side, so a full bucket raised high on a sharp turn on a side slope is where these machines are most easily rolled.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·auto7.4.1</span><span class="ph understand">understand</span>Why does a loader steered by bending its frame tip under a smaller load at full turn than when straight?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12auto75">
+  <h2 class="sthead"><span class="stno">12auto75</span>Rated at Half, and the Bucket to Match</h2>
+  <p data-pid="2d3511">A loader carries its load moving: it brakes, which by 12mech31 moves load forward; it drops a wheel into a rut; it climbs onto a pile. Each of these can lift the back wheels under a load well short of the tipping load. So a wheel loader’s maker rates it at half its tipping load at full turn. From here on, that is its <i>rated load</i>.</p>
+  <p data-pid="ef3e60">The rated load sets the bucket. Mike will load loose earth, about 16 kN for each cubic metre, and later coal, about 8 kN for each cubic metre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s loader, rated and bucketed">
+0.5 \times 99 \approx 49 \text{ kN} @@ rated load
+49 \div 16 \approx 3.1 \text{ m}^3 @@ bucket for earth
+\htmlClass{new}{49 \div 8 \approx 6.1 \text{ m}^3} @@ bucket for coal
+  </pre>
+  <p data-pid="afc7f4">Rated-load technique: <b>a loader’s rated load is a set fraction of its tipping load taken at full turn, a half for a wheel loader; the bucket is chosen so that a full bucket of the material weighs no more than the rated load, so a light material takes a bigger bucket.</b> Machines that jolt more are rated lower: a loader on tracks at about a third of its tipping load. Many loaders weigh the bucket as they lift, from the pressure in the lift cylinders, and warn the driver near the limit.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·auto7.5.1</span><span class="ph understand">understand</span>How is a loader’s rated load set from its tipping load, and how does the rated load choose the bucket for each material?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12auto76">
+  <h2 class="sthead"><span class="stno">12auto76</span>Moves to Watch Out For</h2>
+  <p data-pid="877016">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{quote the tipping load at full height}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the reach, and so the danger, is greatest with the arms near level (12auto71)
+\text{a counterweight adds only its own weight}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it adds its turning effect over the reach, often more than its weight (12auto72)
+\text{the heaviest counterweight for every job} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it raises the tipping load but spends fuel, loads the back axle and can tip an empty machine backward (12auto72)
+\text{a bending frame needs a differential between axles}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with pins midway both axles roll the same distance (12auto73)
+\text{rate the loader from the straight test} @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the tipping load is smaller at full turn; take that one (12auto74)
+\text{fill the earth bucket with coal, or the reverse} @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the bucket is sized to the material’s weight per cubic metre (12auto75)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·auto7.6.1</span><span class="ph understand">understand</span>Which move above rates a loader from its tipping load taken straight, and why is the figure at full turn the one that counts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">12·auto7.7.1</span><span class="tagq">do</span>Choose a loader’s weight and balance point, the reach of its bucket and the place of its pins, and find its tipping load straight and at full turn by turning effects and a scale drawing.</div>
+  <div class="chq"><span class="chid">12·auto7.7.2</span><span class="tagq">make</span>Make a plan for where to hang a counterweight on a loader that must lift a set load without growing longer, and say what limits each place you try.</div>
+  <div class="chq"><span class="chid">12·auto7.7.3</span><span class="tagq">converse</span>A larger counterweight raises the tipping load. Decide whether a larger tipping load always means a machine that is safer to drive, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">12·auto7.7.4</span><span class="tagq">edge</span>Say what happens to the back wheels’ path and to the axles’ rolling distances as the pins of a bending frame move from midway toward the front axle.</div>
+  <div class="chq"><span class="chid">12·auto7.7.5</span><span class="tagq">open</span>Loaders are rated by a fixed fraction of a tipping load found standing still. Say how you would measure how much of the tipping load a loader really uses when it brakes, bumps and turns at work, and what you expect it to depend on.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r12auto6.html">← 12·auto6 · how does a long bus fit round a corner?</a><a href="r12auto8.html">12·auto8 · how full is the tank, and why does it slosh? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a3e12e">The machine is a <b>wheel loader</b> (front-end loader), its arms the <b>lift arms</b> or <b>boom</b>. The tipping load is the <b>static tipping load</b>, quoted <b>straight</b> and at <b>full turn</b>, and the rated load the <b>rated operating capacity</b>. The block at the tail is the <b>counterweight</b>, and liquid in the tyres is <b>tyre ballast</b>, often with <b>calcium chloride</b> in the water. The bending frame is <b>articulated steering</b> (frame steering) on an <b>articulated frame</b>, its pins the <b>articulation joint</b> or <b>centre pivot</b>, and the rocking back axle an <b>oscillating axle</b>. The scale that weighs the bucket is an <b>onboard payload weighing</b> system; the cab’s frame that guards the driver if the machine rolls is a <b>roll-over protective structure</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f18cc4">Frank G. Hough built tractor-mounted loaders in the United States from the 1920s, and his company brought out four-wheel-drive wheel loaders in the late 1940s. Bending frames spread to wheel loaders in the 1950s and 1960s, replacing steering at the back wheels. The rating at half of the full-turn tipping load for wheel loaders, and lower fractions for tracked loaders, is set by standards for earth-moving machinery.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

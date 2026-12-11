@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·rail2 · How Does a Rail Carry a Wheel?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16space4.html">← 16·space4 how does a station shield itself from debris?</a><a href="r16concl.html">next: 16·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">railway track</span><span class="tag rail">16·rail2 · trains</span></div>
+  <h1>How Does a Rail Carry a Wheel?</h1>
+  <p data-pid="648e3b">How does a rail carry a wheel? A steel wheel presses 100 kN onto a rail through a patch of contact smaller than a fingernail, and the rail must hand that load down to sleepers 600 mm apart, bending as it goes. This page reads the rail’s shape as a beam’s, sets it on a springy bed and finds how far it sinks and how much each sleeper takes, sizes the patch where wheel meets rail and the pressure in it, weighs joints bolted every twenty metres against rail welded into one length, and keeps the head in shape by grinding.</p>
+  <p class="gesture" data-pid="8e798e">The rail is a beam, so its bending sum, 16strc22’s I, sets how it bends; on a bed that pushes back in proportion to the sag, the stiffness of rail and bed together make one length, and that length sets the sag, the bending and the share each sleeper takes. At the top, the wheel’s load over the patch’s area is the pressure, and the patch grows more slowly than the load. A joint is a beam with a free end; a weld removes the end.</p>
+</header>
+
+<section class="class step" data-step="16rail21">
+  <h2 class="sthead"><span class="stno">16rail21</span>The Rail’s Shape Is a Beam’s Shape</h2>
+  <p data-pid="561787">Terry’s line is laid with flat-bottom rail of 60 kg a metre. From here on, its <i>head</i> is the thick top the wheels run on, its <i>web</i> the thin upright middle, and its <i>foot</i> the wide flat bottom clipped to the sleepers. It stands 172 mm tall, with an area of 7700 mm² and a bending sum, 16strc22’s I, of about 30 million mm⁴. Its balance line is 81 mm above the foot.</p>
+  <p data-pid="7e7656">A wheel of 100 kN stands midway between two sleepers 600 mm apart. Treat the rail for a moment as a beam resting on just those two, as 16strc24 did a joist. The bending at the wheel is a quarter of the load times the span, and the foot, farthest below the balance line, is stretched hardest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rail as a beam on two sleepers">
+M = \tfrac14 P L = \tfrac14 \times 100\,000 \times 600 @@ N mm
+= 1.5 \times 10^{7} \text{ N mm} @@ 
+\sigma = \tfrac{M y}{I} = \tfrac{1.5 \times 10^7 \times 81}{3.0 \times 10^7} @@ 16strc22
+\htmlClass{new}{\sigma \approx 40 \text{ MPa at the foot}} @@ 
+\text{one sleeper hanging: } L = 1200,\ \sigma \approx 80 @@ twice the span, twice the stress
+  </pre>
+  <p data-pid="ce73c3">Each part has its job. The head is thick and heavy so it can wear for years and still carry the wheel; the web is deep, to put metal far from the balance line, where 16strc22 counts it by the square of its distance; the foot is wide so the rail stands upright on its own and spreads its push over the sleeper’s pad.</p>
+  <p data-pid="062d3a">Rail-section technique: <b>a rail is a beam whose head is sized for wear and contact, whose web holds the head far from the foot to raise its bending sum, and whose foot is wide enough to stand and spread the load; its bending stress is the moment times the distance from the balance line over the bending sum, greatest at the foot.</b> A sleeper with stone washed from under it doubles the span and the stress, which is why 15rail24’s tamping matters to the rail too.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·rail2.1.1</span><span class="ph understand">understand</span>What does each part of a flat-bottom rail’s section do, and why does a sleeper left hanging raise the stress in the rail?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16rail22">
+  <h2 class="sthead"><span class="stno">16rail22</span>A Beam on a Springy Bed</h2>
+  <p data-pid="d43946">The rail does not rest on two sleepers only: it rests on many, each sitting on stone that gives a little. From here on, the <i>bed stiffness</i> k is the push the sleepers and stone give back per metre of rail for each metre the rail sinks. On Terry’s line it is 30 N per mm of length for each mm of sag.</p>
+  <p data-pid="e28f87">From 16strc24, EI s″ = −M; running the bending back twice more brings in the load along the beam, and where the wheel is not, the only load is the bed pushing up by k s. The beam’s E I is in N mm² and k in N per mm², so their ratio is a length to the fourth power, and one length belongs to rail and bed together.</p>
+  <pre class="lines" data-k="ember" data-label="this page: rail on a bed, away from the wheel">
+E I\, s^{\prime\prime\prime\prime} = -k\, s @@ the bed is the only load
+\htmlClass{new}{L = \sqrt[4]{4EI / k}} @@ the length of rail and bed
+4 \times 210\,000 \times 3.0 \times 10^{7} \div 30 @@ 
+\approx 8.4 \times 10^{11} \text{ mm}^4,\ \ L \approx 960 \text{ mm} @@ 
+  </pre>
+  <p data-pid="c34b26">Solving the equation needs rung 17’s growth number and rung 21’s waves; here three of its results are taken as given. The deepest sag is P over 2kL, the greatest bending is a quarter of P times L, as if the rail were a beam of span L on two supports, and the bed’s push, summed along the rail, adds back to P, as it must.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s 100 kN wheel">
+s = \tfrac{P}{2kL} = \tfrac{100\,000}{2 \times 30 \times 960} \approx 1.7 @@ mm
+M = \tfrac14 P L = 2.4 \times 10^7,\ \ \sigma \approx 65 @@ MPa at the foot
+k\,s \times 600 \approx 31 \text{ kN} @@ on the sleeper under the wheel
+\htmlClass{new}{\text{about a third of the wheel}} @@ 
+  </pre>
+  <p data-pid="f2d961">Bed technique: <b>a rail on a springy bed spreads a wheel over a length set by the fourth root of four times its bending stiffness over the bed stiffness; the sag is the load over twice the bed stiffness times that length, the bending a quarter of the load times that length, and the sleeper under the wheel takes the bed’s push over one spacing.</b> A stiffer bed shortens the length, so the rail sags and bends less but the nearest sleeper takes more; 15rail24 took half, to cover this and the extra push of a moving wheel.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·rail2.2.1</span><span class="ph understand">understand</span>How do the rail’s bending stiffness and the bed’s stiffness together set how far a wheel is spread along the track?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16rail23">
+  <h2 class="sthead"><span class="stno">16rail23</span>The Patch Where Wheel Meets Rail</h2>
+  <p data-pid="94c2fd">The wheel’s tread is curved round the axle, about 460 mm in radius, and the rail head is crowned across, about 300 mm in radius. Pressed together, steel gives a little and they touch over a small oval. From here on, that oval is the <i>contact patch</i>. Under Terry’s 100 kN wheel it is about 14 mm long and 10 mm across.</p>
+  <pre class="lines" data-k="ember" data-label="this page: pressure in the patch">
+\text{area} = \pi \times 7 \times 5 \approx 110 \text{ mm}^2 @@ an oval, half-widths 7 and 5
+100\,000 \div 110 \approx 910 \text{ MPa} @@ the average
+\htmlClass{new}{\text{peak} = \tfrac32 \times 910 \approx 1360} @@ MPa at the middle
+  </pre>
+  <p data-pid="8780f6">Both bodies squash, so a heavier load makes a bigger patch: the patch’s length and width each grow as the cube root of the load, a rule taken here as measured, since its working needs elastic solids in three directions, beyond this rung. So the area grows as the load to the power two thirds, and the pressure only as the cube root.</p>
+  <pre class="lines" data-k="ember" data-label="this page: twice the load">
+\text{area} \times 2^{2/3} \approx 1.59 @@ 
+\htmlClass{new}{\text{pressure} \times 2^{1/3} \approx 1.26} @@ a quarter more, not double
+  </pre>
+  <p data-pid="5f4892">Contact technique: <b>the wheel’s load spreads over a small oval whose size is set by the load and the curves of tread and head; its average pressure is the load over the oval’s area, its peak half as much again, and the pressure grows only as the cube root of the load.</b> Steel squeezed from all sides bears far more than it could in a plain pull, but the top layer still flows a little at each pass; the drive and braking pass through the same patch, partly gripping and partly slipping, up to the grip share of 13mech42.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·rail2.3.1</span><span class="ph understand">understand</span>Why does doubling the load on a wheel raise the pressure in its contact patch by much less than double?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16rail24">
+  <h2 class="sthead"><span class="stno">16rail24</span>Joints Against Welded Rail</h2>
+  <p data-pid="1dd3d4">Terry’s branch line is still laid in rails 20 m long. From here on, a <i>rail joint</i> is two rail ends held by a pair of steel bars, the fishplates, bolted through both webs, with a gap left so the rails can grow in summer by 12strc12’s share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the gap and the joint">
+12 \times 10^{-6} \times 20\,000 \times 40 @@ grow over a 40 degree rise
+\approx 9.6 \text{ mm} @@ the gap laid on a cold day
+\text{free end: sag} = 4 \times \tfrac{P}{2kL} @@ from footing 2’s solution, given
+\htmlClass{new}{\approx 7 \text{ mm in place of } 1.7} @@ without the fishplates
+  </pre>
+  <p data-pid="6e72a4">A rail end is a beam with a free end, and footing 2’s solution gives a load at a free end four times the sag. The fishplates give back much but not all of the rail’s bending sum, and their bolts loosen. So every joint is a small dip that each wheel drops into and hits: the beat a train makes, battered rail ends, and stone pumped out from under the joint sleepers.</p>
+  <p data-pid="f505e4">Terry’s main line is welded into strings hundreds of metres long in a depot by pressing the ends together under a heavy current until they fuse, and the strings are joined on site by pouring molten steel, made from a powder, into a mould round the gap. 12rail1 to 12rail3 hold the welded rail at its length and fix where its ends move. Joints remain only where the signals need the rails cut into sections (7rail1): there the cut is glued and its fishplates insulated.</p>
+  <p data-pid="d9de4b">Joint technique: <b>a bolted joint must leave a gap for the rail’s growth and leaves a free end where the rail sinks several times as far, so each wheel hits it; welded rail removes the ends, and with them the blows, at the price of holding the rail’s force from heat, which needs firm ballast and a chosen free temperature.</b> Welded track rides more smoothly and needs less work, so nearly every main line now uses it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·rail2.4.1</span><span class="ph understand">understand</span>Why does a bolted rail joint take a blow from every wheel, and what does welding the rail trade for removing it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16rail25">
+  <h2 class="sthead"><span class="stno">16rail25</span>Grinding the Head Back Into Shape</h2>
+  <p data-pid="d0facc">15rail25 read the steel a rail has lost. Two other faults grow in the head. The flowing top layer of footing 3 cracks in fine, slanting lines near the gauge corner, and the head can wear into short regular ripples. From here on, <i>head cracks</i> are those fine cracks, and <i>corrugation</i> is the rippling.</p>
+  <p data-pid="b1dd11">A grinding train runs over the line with dozens of spinning stones, each tilted to its own place across the head, each cutting a narrow flat. Together the flats approach the designed curve of the head, as 15a’s boxes approach a curve, and the more stones, the closer. Each pass takes off a few tenths of a millimetre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: grinding against crack growth">
+\text{cracks: } 0.2 \text{ mm per } 20 \text{ Mt} @@ model growth
+\text{grind } 0.3 \text{ mm every } 20 \text{ Mt} @@ stays ahead of them
+\text{corrugation } 50 \text{ mm at } 25 \text{ m/s} @@ 
+\htmlClass{new}{25 \div 0.05 = 500 \text{ a second}} @@ a roar the riders hear
+  </pre>
+  <p data-pid="d746fd">Grinding a little, often, takes off each crack before it can turn down into the rail, and removes the ripples while they are shallow. It also spends head metal that 15rail25’s limit counts: with 1 mm of wear and 0.375 mm of grinding per 25 million tonnes, a 12 mm allowance lasts about 218 million tonnes in place of 300. The rail is shaped too, so the patch of footing 3 sits near the crown on straights and nearer the gauge corner on curves.</p>
+  <p data-pid="a5ac7f">Grinding technique: <b>remove a thin layer of the head often enough to stay just ahead of crack growth and to keep ripples shallow, shaping it with many narrow flats toward the profile that puts the contact patch where it is wanted; count the metal ground off with the wear against the rail’s allowance.</b> Ground too little, cracks grow inward and the rail must be replaced early; ground too much, the head is spent on grinding.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·rail2.5.1</span><span class="ph understand">understand</span>Why should a rail be ground a little and often rather than much and seldom, and what does grinding cost the rail?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16rail26">
+  <h2 class="sthead"><span class="stno">16rail26</span>Moves to Watch Out For</h2>
+  <p data-pid="76752c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{rail on two sleepers only}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the rail rests on a springy bed of many sleepers, which spreads the wheel (16rail22)
+\text{stiffer bed, less load on each sleeper}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a stiffer bed shortens the spreading length, so the nearest sleeper takes more (16rail22)
+\text{double the load, double the pressure}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the patch grows too, so the pressure rises only as the cube root (16rail23)
+\text{fishplates make a joint as stiff as rail}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; they restore only part of the bending sum, and their bolts loosen (16rail24)
+\text{grind only once the rail is cracked}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; cracks taken off small and often never turn down into the rail (16rail25)
+\text{grinding costs the rail nothing}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the metal ground off counts against the same allowance as the wear (16rail25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·rail2.6.1</span><span class="ph understand">understand</span>Which move above expects a stiffer bed to spare the sleepers, and why does it do the opposite?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·rail2.7.1</span><span class="tagq">do</span>For a rail of known bending sum on a bed of known stiffness, find the spreading length, the deepest sag, the greatest bending stress at the foot and the share of the wheel on the nearest sleeper.</div>
+  <div class="chq"><span class="chid">16·rail2.7.2</span><span class="tagq">make</span>Make up a heavier rail and a softer bed that give the same spreading length as a lighter rail on a stiffer bed, and compare the sag and the sleeper’s share in the two.</div>
+  <div class="chq"><span class="chid">16·rail2.7.3</span><span class="tagq">converse</span>A larger contact patch lowers the pressure for the same load. Decide whether a wheel worn to fit the rail closely, with a larger patch, must always be kinder to the rail, and give a reason.</div>
+  <div class="chq"><span class="chid">16·rail2.7.4</span><span class="tagq">edge</span>Say what the spreading length, the sag and the sleeper’s share become as the bed stiffness grows without limit, and what a very hard bed would do to the sleepers and stone.</div>
+  <div class="chq"><span class="chid">16·rail2.7.5</span><span class="tagq">open</span>Railways set how often to grind from the traffic carried and from what they see. Say what you would measure along a line to choose the grinding interval for each curve, and how you would test whether the choice was right.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16space4.html">← 16·space4 · how does a station shield itself from debris?</a><a href="r16concl.html">16·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6c8dae">The rail is <b>flat-bottom rail</b> or <b>Vignoles rail</b>, against the older <b>bullhead rail</b> held in chairs; a 60 kg rail is the <b>60E1</b> or <b>UIC 60</b> profile, with <b>head</b>, <b>web</b> and <b>foot</b> (base). The bed is a <b>Winkler foundation</b>, its stiffness the <b>track modulus</b>, and the rail on it a <b>beam on elastic foundation</b>; the sleeper’s share is the <b>rail seat load</b>. The oval is the <b>contact patch</b> of <b>Hertzian contact</b>; the part gripping and part slipping is <b>creep</b>. The head cracks are <b>head checks</b> or <b>gauge corner cracking</b>, a form of <b>rolling contact fatigue</b>, and the ripples <b>rail corrugation</b>. Fishplates are <b>joint bars</b> in North America, a bolted line is <b>jointed track</b>, and welded rail is <b>continuous welded rail</b> (CWR), welded by <b>flash butt welding</b> in the depot and <b>thermite welding</b> (aluminothermic welding) on site; the glued joint is an <b>insulated rail joint</b>. Grinding is <b>rail grinding</b>, done by a <b>rail grinder</b>; grinding to stay just ahead of cracks is <b>preventive grinding</b>, its rate sometimes called the <b>magic wear rate</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="930872">Robert Stevens designed a flat-bottom rail in the United States in 1830, and Charles Vignoles brought it to Britain in 1836. Emil Winkler set out the beam on a springy bed in 1867. Heinrich Hertz worked out the contact of two curved elastic bodies in 1882. Hans Goldschmidt found the powder reaction used for thermite welding in 1893 to 1895, and it was first used to join tram rails at Essen in 1899. Joost Kalker built the theory of creep in the patch from the 1960s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

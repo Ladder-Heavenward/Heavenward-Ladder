@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18·marine · How Does a Rudder Turn a Ship?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r18auto.html">← 18·auto how do suspension links move a wheel?</a><a href="r18concl.html">next: 18·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">large watercraft</span><span class="tag marine">18·marine · boats and ships</span></div>
+  <h1>How Does a Rudder Turn a Ship?</h1>
+  <p data-pid="b48efa">How does a rudder turn a ship? A cargo ship two hundred metres long is steered by one blade at its stern, a little taller than a house. The blade works as a wing in the water, by 14nav3’s lift law, and it stalls as a wing does, which is why the wheel stops where it does. Its push swings the stern out, and the whole hull then slides sideways through the water and turns. This page finds the rudder’s push and the work its steering gear must do, reads a ship’s turning trial in rung 18’s coordinates, and then moves the ship where a rudder cannot: sideways at a quay with thrusters, and held still on the open sea by a computer.</p>
+  <p class="gesture" data-pid="9cca96">Treat the rudder as a short wing in the propeller’s stream, and its push as a turning effect about the ship. Put the trial’s track on a grid: read the advance and the transfer straight off it, and find the steady circle’s centre as the point equally far from three of its points. For thrusters and dynamic positioning, add the sideways pushes and their turning effects, and push back against the offset from the wanted spot.</p>
+</header>
+
+<section class="class step" data-step="18marine1">
+  <h2 class="sthead"><span class="stno">18marine1</span>The Rudder Is a Wing in the Propeller’s Stream</h2>
+  <p data-pid="d0d997">Jean is mate on a cargo ship 200 m long. Its rudder is a single blade 40 m² in area, set right behind the propeller, and shaped in section like a thick, even wing. When it is turned, water flowing past it pushes it sideways, as air pushes a wing up. By 14nav3 that push is half the water’s density times its speed squared, times the area, times a lift figure that grows with the angle the blade meets the flow. For a rudder of this shape the figure grows by about 0.04 for each degree.</p>
+  <p data-pid="e3b96b">The propeller speeds up the water it throws back, so the flow over the rudder is faster than the ship: at Jean’s cruising speed, about 9 m/s at the rudder. With the rudder at 20°:</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s rudder at 20°">
+\tfrac12 \times 1025 \times 9^2 \approx 41\,500 \text{ Pa} @@ the water’s speed push
+0.04 \times 20 = 0.8 @@ the lift figure
+41\,500 \times 40 \times 0.8 \approx 1.33 \text{ MN} @@ the push on the blade
+\htmlClass{new}{1.33 \times 95 \approx 126 \text{ MN m}} @@ its turning effect, 95 m behind the middle
+  </pre>
+  <p data-pid="302e95">The push goes as the square of the flow’s speed. Slowing to come alongside with the engine stopped, the water passes the rudder at only 2 m/s, and the push falls to a twentieth of what it was, too little to steer by. So a ship’s officer gives a short burst ahead on the engine with the rudder hard over: the propeller’s stream over the rudder jumps, while the ship itself has no time to gather much speed.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>flow over the rudder</th><th>speed push</th><th>push at 20°</th></tr>
+    <tr><th>2 m/s, engine stopped</th><td>2050 Pa</td><td>about 66 kN</td></tr>
+    <tr><th>6 m/s, a burst ahead</th><td>18 450 Pa</td><td>about 590 kN</td></tr>
+    <tr><th>9 m/s, cruising</th><td>41 500 Pa</td><td>about 1330 kN</td></tr>
+  </table></div>
+  <p data-pid="d3a21d">Rudder-push technique: <b>a rudder’s push is half the water’s density times the square of the flow’s speed over it, times its area, times a lift figure that grows with its angle; the flow is the propeller’s stream, faster than the ship, which is why rudders sit directly behind propellers, and why a burst on the engine steers a slow ship.</b> A ship with two propellers and one rudder on its centreline steers badly at low speed, because no stream passes over the rudder; most twin-screw ships carry a rudder behind each propeller.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·marine.1.1</span><span class="ph understand">understand</span>Why does a rudder’s push depend so strongly on the flow over it, and why are rudders placed behind propellers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18marine2">
+  <h2 class="sthead"><span class="stno">18marine2</span>Stall, the Hard-Over Stop, and the Balanced Blade</h2>
+  <p data-pid="c750b6">As 14nav3 found for a wing, the lift figure does not grow for ever. Past some angle the water cannot follow the back of the blade, breaks away, and the push falls. A rudder is short and stubby for a wing, and it works in the swirling stream of the propeller, so it stalls late, often near 35° to 40°. Tank tests of Jean’s rudder give:</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>rudder angle</th><th>lift figure</th><th>push at 9 m/s</th></tr>
+    <tr><th>10°</th><td>0.40</td><td>about 0.66 MN</td></tr>
+    <tr><th>20°</th><td>0.80</td><td>about 1.33 MN</td></tr>
+    <tr><th>35°</th><td>1.25</td><td>about 2.08 MN</td></tr>
+    <tr><th>40°</th><td>about 0.8, stalled</td><td>about 1.3 MN</td></tr>
+  </table></div>
+  <p data-pid="4ba206">So the steering gear stops the rudder at 35° each way: more would give less push and more drag. The rules for ships ask that the gear swing the rudder from 35° on one side to 30° on the other within 28 s, at full speed ahead. Where a ship must turn harder, the designer fits a rudder with a hinged flap on its back edge, which bends the blade into a deeper curve, or a blade with a fishtail back and end plates; such rudders hold their flow to 45° and beyond.</p>
+  <p data-pid="ccf926">The push on the blade acts about a quarter to a third of the way back from its front edge, and moves back as the angle grows. If the blade hung from a shaft at its front edge, the steering gear would have to hold the whole push at that lever. From here on, a <i>balanced rudder</i> is one whose shaft runs down part of the way back along the blade, so the push acts close to the shaft. Jean’s blade is 5 m from front to back edge, and its shaft is 1.5 m back.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the steering gear must hold at 35°">
+\text{push acts } 1.7 \text{ m back} @@ from the tank tests
+2.08 \times 1.7 \approx 3.5 \text{ MN m} @@ shaft at the front edge
+2.08 \times (1.7 - 1.5) \approx 0.42 \text{ MN m} @@ shaft 1.5 m back
+\htmlClass{new}{3.5 \div 0.42 \approx 8} @@ an eighth of the work for the gear
+  </pre>
+  <p data-pid="9860a7">Stall technique: <b>a rudder’s push grows with its angle until the flow breaks away from the back of the blade, near 35° to 40° for a usual rudder, so its travel is stopped at 35° each way, and a flap or a fishtail section is fitted where more is needed; the shaft is set part of the way back along the blade, near where the push acts, so the steering gear holds only a small turning effect.</b> Designers set the shaft a little ahead of where the push acts over most of the travel, so the push tends to bring the blade back toward the middle; with the shaft behind the push, the blade would try to swing further over.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·marine.2.1</span><span class="ph understand">understand</span>Why does a rudder’s push fall past a certain angle, what does that mean for its hard-over stop, and why is its shaft set part of the way back along the blade?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18marine3">
+  <h2 class="sthead"><span class="stno">18marine3</span>Advance and Transfer From a Trial Track</h2>
+  <p data-pid="23b5b2">When Jean’s ship was new, it ran a turning trial on a calm sea: full speed on a straight heading, then the rudder put hard over to starboard and held, while satellite fixes recorded the ship’s middle every few seconds. Put the record on a grid in metres, with the ship’s middle at the origin when the rudder went over and the ship heading along the y axis. The ship first slid a little to port, away from the turn, as the rudder’s push swung the stern out, then curved round to starboard.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>heading changed by</th><th>x, across</th><th>y, ahead</th></tr>
+    <tr><th>0°</th><td>0</td><td>0</td></tr>
+    <tr><th>90°</th><td>300</td><td>700</td></tr>
+    <tr><th>180°</th><td>660</td><td>340</td></tr>
+    <tr><th>270°</th><td>360</td><td>40</td></tr>
+    <tr><th>360°</th><td>60</td><td>340</td></tr>
+  </table></div>
+  <p data-pid="daa528">From here on, the <i>advance</i> is how far ahead the ship has gone, from where the rudder went over, when its heading has changed by 90°; the <i>transfer</i> is how far across it has gone at that moment; and the <i>turning width</i> is how far across it has gone when its heading has changed by 180°. Each is read straight off the grid.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s trial, ship 200 m long">
+\text{advance} = 700 \text{ m} = 3.5 \text{ lengths} @@ the y at 90°
+\text{transfer} = 300 \text{ m} @@ the x at 90°
+\text{turning width} = 660 \text{ m} = 3.3 \text{ lengths} @@ the x at 180°
+\htmlClass{new}{3.5 \le 4.5,\ \ 3.3 \le 5} @@ inside the rules’ limits
+  </pre>
+  <p data-pid="7a45bf">The rules for ships limit the advance to 4.5 ship lengths and the turning width to 5. The advance is what a navigator needs most: in narrow water the rudder must go over well before the point where the new course begins, by about the advance, or the ship sweeps wide of its new line.</p>
+  <p data-pid="fd41f0">Advance technique: <b>in a turning trial, with the rudder put over at the origin and the first heading along an axis, the advance is the distance gone ahead when the heading has changed by a quarter turn, the transfer the distance across at that moment, and the turning width the distance across after a half turn; they show how far a ship carries on before a turn takes hold, and are limited in ship lengths by the rules.</b> A loaded ship and a light one, a deep sea and a shallow one, give different figures, so a ship’s book lists several.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·marine.3.1</span><span class="ph understand">understand</span>What do the advance, the transfer and the turning width of a turning trial measure, and why does a navigator need the advance?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18marine4">
+  <h2 class="sthead"><span class="stno">18marine4</span>The Steady Circle, and the Ship Sliding Through It</h2>
+  <p data-pid="c1fe96">After about half a turn, Jean’s ship settles onto a steady circle at a lower speed. Its points at 180°, 270° and 360° from the trial lie on that circle, so its centre is the point equally far from all three, found as in 18d2 from the lines of points equally far from each pair.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the steady circle through Jean’s three points">
+A(660, 340),\ B(360, 40),\ C(60, 340) @@ at 180°, 270°, 360°
+\text{equally far from } A, C:\ x = 360 @@ the line across the middle of AC
+\text{from } A, B:\ x + y = 700 @@ through (510, 190), square to AB
+\text{centre } (360, 340) @@ where they meet (18c3)
+\htmlClass{new}{\sqrt{300^2 + 0^2} = 300 \text{ m}} @@ its radius: a steady width of 600 m
+  </pre>
+  <p data-pid="5ffd5a">The steady width, 600 m, is less than the turning width, 660 m, because the ship took time to swing into the turn. And the ship does not point along its circle. It slides crabwise, its bow turned in toward the centre and its stern swinging out, as a car’s back end does in a skid. From here on, the <i>slip angle</i> is the angle between where the ship points and where its middle is going; in a hard turn it is often 10° to 20°.</p>
+  <p data-pid="710af8">At one point along the hull the sideways slide cancels the turning and the water flows straight past. From here on, that is the <i>still point</i>. Going ahead in a turn, it lies about a third of the length back from the bow: a mate on the bridge sees the bow sweep in and the stern sweep out wide about it. The slide also drags the hull sideways through the water, so a ship loses a third or more of its speed in a hard turn.</p>
+  <p data-pid="d9d937">Steady-circle technique: <b>three points of a ship’s steady turn lie on one circle, whose centre is the point equally far from all three and whose radius is its distance to any of them; the ship slides round that circle at a slip angle, bow in and stern out, turning about a still point about a third of its length from the bow, and loses speed from the sideways drag.</b> The stern’s wide sweep is what strikes a quay or a buoy when a ship turns close to it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·marine.4.1</span><span class="ph understand">understand</span>How is the centre of a ship’s steady turning circle found from three points of its track, and why does a turning ship point inside its circle?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18marine5">
+  <h2 class="sthead"><span class="stno">18marine5</span>Thrusters at the Bow and Stern</h2>
+  <p data-pid="ea3e8c">Jean’s ship must berth at a quay with no tug. A rudder needs speed through the water, and here she has almost none. Through her bow, below the waterline, runs a tube from side to side with a propeller inside it, and a second such tube runs through the stern. From here on, a <i>side thruster</i> is such a tube and propeller: it throws water out one side and pushes the hull the other way. Makers’ sheets give about 0.13 kN of push for each kW. The bow thruster has 1000 kW and sits 85 m ahead of the middle; the stern thruster has 600 kW and sits 80 m behind it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s thrusters, pushes to starboard counted plus">
+0.13 \times 1000 = 130 \text{ kN at } +85 \text{ m} @@ bow
+0.13 \times 600 = 78 \text{ kN at } -80 \text{ m} @@ stern
+\text{both to starboard: } 130 + 78 = 208 \text{ kN} @@ sideways push
+130 \times 85 - 78 \times 80 = 4810 \text{ kN m} @@ still swings the bow to starboard
+\htmlClass{new}{T \times 85 = 78 \times 80:\ T \approx 73 \text{ kN}} @@ bow eased back: a pure sideways move
+  </pre>
+  <p data-pid="53b547">By 12phys3 the pushes add, and so do their turning effects about the middle. Pushing both ends the same way moves the ship sideways, but only if the turning effects cancel, so the stronger thruster is eased back. Pushing the ends opposite ways turns the ship on the spot, by 130 × 85 + 78 × 80, about 17 300 kN m, with little sideways push. Against a beam wind, the sideways push must beat the wind’s push on the whole side of the ship, which is why ships with tall sides, like ferries and car carriers, carry the largest thrusters for their size.</p>
+  <p data-pid="ad9495">Side-thruster technique: <b>a side thruster pushes the hull sideways at its own place along the hull, so its push and its turning effect about the middle both add to the other thruster’s; to move sideways, push both ends the same way with turning effects that cancel; to turn on the spot, push them opposite ways.</b> A tunnel thruster is strong only at low speed: once the ship moves ahead at more than a few knots, the passing water bends its jet back along the hull and its push falls away, so it is a tool for berthing, not for steering at sea.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·marine.5.1</span><span class="ph understand">understand</span>How do two side thrusters, one at each end, move a ship straight sideways or turn it on the spot, and why are they no use at speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18marine6">
+  <h2 class="sthead"><span class="stno">18marine6</span>Holding Still on the Open Sea</h2>
+  <p data-pid="cf42dc">Claire’s ship lays cable and supports divers and robots on the seabed, where anchors cannot be used, so for hours at a time it must hold one spot and one heading on the open sea, against wind, waves and current. It carries thrusters at both ends and turning propellers under the stern that can push in any direction. From here on, <i>station keeping</i> is the job of a computer that reads where the ship is, compares it with the wanted spot, and orders the thrusters to push it back.</p>
+  <p data-pid="f28078">The computer reads its place from at least two separate references: satellite fixes corrected by a station ashore, a sound link to beacons on the seabed as in 17marine3, or a taut wire to a weight on the seabed whose lean shows the drift. It reads the heading from a gyro compass and the wind from sensors at the masthead. Put the wanted spot at the origin, x east and y north, in metres. A fix puts Claire’s ship at (3, −4), drifting east at 0.1 m/s, while the wind sensors read a push of 50 kN to the east.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s ship, pushes in kN">
+\sqrt{3^2 + (-4)^2} = 5 \text{ m} @@ off the spot (18a2)
+-20 \times (3, -4) = (-60, 80) @@ push back, 20 kN per metre
+-400 \times (0.1, 0) = (-40, 0) @@ against the drift, 400 kN per m/s
+(-50, 0) @@ against the measured wind
+\htmlClass{new}{(-150, 80)} @@ the push the thrusters must make
+  </pre>
+  <p data-pid="95b6e1">The computer then shares that push, and the turning effect needed to hold the heading, among the thrusters. The wind is met as soon as the sensors read it, before the ship has drifted at all. Rings drawn round the wanted spot mark when to warn the crew and when to stop the work.</p>
+  <p data-pid="b0d8db">A thruster or a generator can fail, so ships are classed by what they can lose. In the lowest class, one failure may lose the spot. In the next, no single failure of a working part may, so thrusters, generators and computers come in pairs or more. In the highest, the ship must also hold position after fire or flooding in any one compartment, so the doubled parts sit behind separate walls.</p>
+  <p data-pid="5bda3d">Station-keeping technique: <b>a computer reads the ship’s place from two or more separate references and its heading from a gyro, finds its offset from the wanted spot, and orders a push back in proportion to the offset and to the drift, plus a push against the measured wind, shared among the thrusters; and the ship is classed by whether one failure, or one fire or flooding, may lose the spot.</b> How far a push in proportion to the offset can be trusted to settle, without the ship swinging past the spot again and again, is a question about rates of change that later rungs take up.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·marine.6.1</span><span class="ph understand">understand</span>How does a station-keeping computer turn the ship’s offset, its drift and the wind into a push back, and why are such ships classed by what they can lose?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="18marine7">
+  <h2 class="sthead"><span class="stno">18marine7</span>Moves to Watch Out For</h2>
+  <p data-pid="0c9f24">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the rudder’s push goes as the ship’s speed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it goes as the square of the flow over it, the propeller’s stream (18marine1)
+\text{more rudder angle, always more push}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; past near 35° the blade stalls and the push falls (18marine2)
+\text{start the turn at the new course line} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it turns, but sweeps wide: put the rudder over about the advance before (18marine3)
+\text{the bow points along the turning circle}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the ship slides round bow in, stern out, at a slip angle (18marine4)
+\text{both thrusters full one way: straight sideways}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; their turning effects must cancel too; ease the stronger one (18marine5)
+\text{push back only once the ship has drifted} @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; meet the measured wind first, and push against the drift as well as the offset (18marine6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">18·marine.7.1</span><span class="ph understand">understand</span>Which move above forgets that a rudder stops pushing harder past a certain angle, and what is done where a ship needs more turning?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">18·marine.8.1</span><span class="tagq">do</span>Choose a rudder’s area, a flow speed and an angle below its stall. Find its push and its turning effect about the middle of the ship, and how both change when the flow speed is halved.</div>
+  <div class="chq"><span class="chid">18·marine.8.2</span><span class="tagq">make</span>Make up a turning trial’s track on a grid, read its advance, transfer and turning width, and find its steady circle from three points on it.</div>
+  <div class="chq"><span class="chid">18·marine.8.3</span><span class="tagq">converse</span>A ship whose bow and stern thrusters push the same way with equal turning effects moves straight sideways. Decide whether every pair of pushes that moves a ship straight sideways must have equal turning effects about its middle, and say why.</div>
+  <div class="chq"><span class="chid">18·marine.8.4</span><span class="tagq">edge</span>Say what happens to a rudder’s push and to a side thruster’s push as the ship’s speed through the water falls toward nothing, and what a ship’s officer can still do.</div>
+  <div class="chq"><span class="chid">18·marine.8.5</span><span class="tagq">open</span>Station-keeping ships hold position better each decade, yet still drift off in sudden squalls. Say what you would measure on such a ship to find which part of its system limits it most, and why the answer might change with the weather.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r18auto.html">← 18·auto · how do suspension links move a wheel?</a><a href="r18concl.html">18·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1ab80a">The rudder’s push is <b>rudder lift</b> or <b>rudder force</b>, the lift figure the <b>lift coefficient</b>, and the propeller’s stream the <b>propeller slipstream</b> or <b>propeller race</b>; a burst ahead with the rudder over is a <b>kick ahead</b>. The breaking away of the flow is <b>stall</b>; the 35° stop is <b>hard over</b>; the flap rudder is a <b>flap rudder</b> or <b>Becker rudder</b>, and the fishtail one a <b>Schilling rudder</b>. The shaft is the <b>rudder stock</b>, the turning effect it carries the <b>rudder torque</b>, the point where the push acts the <b>centre of pressure</b>, and a blade with its stock part way back a <b>balanced</b> or <b>semi-balanced rudder</b>. The trial is a <b>turning circle test</b>; the advance and transfer keep their names <b>advance</b> and <b>transfer</b>, the turning width is the <b>tactical diameter</b>, the steady width the <b>steady turning diameter</b>, the slip angle the <b>drift angle</b>, and the still point the <b>pivot point</b>; the first slide away from the turn is the <b>kick</b>, and turning the wheel before the new course the <b>wheel-over point</b>. A side thruster is a <b>tunnel thruster</b>, called a <b>bow thruster</b> or <b>stern thruster</b> by its place; turning propellers under the hull are <b>azimuth thrusters</b>. Station keeping is <b>dynamic positioning</b> (<b>DP</b>); the references are <b>DGNSS</b>, <b>hydroacoustic position reference</b> and the <b>taut wire</b>; meeting the wind before drifting is <b>wind feed-forward</b>, sharing the push <b>thrust allocation</b>, the rings the <b>watch circles</b>, and the classes <b>DP class 1</b>, <b>2</b> and <b>3</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f0e5f0">The stern-hung rudder on a hinge appears in Chinese ship models of the first century, and in northern Europe by the late twelfth century; balanced rudders came in with screw-propelled iron ships in the nineteenth century. Ernst Becker’s flap rudder and Schilling’s fishtail rudder were developed in Germany in the second half of the twentieth century. Standard turning trials and the limits of 4.5 lengths of advance and 5 lengths of tactical diameter were set by the International Maritime Organization’s manoeuvring standards of 2002. The drillship Eureka held position by automatic control of thrusters in 1961, and the three equipment classes of dynamic positioning were set out by the same organization in 1994.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

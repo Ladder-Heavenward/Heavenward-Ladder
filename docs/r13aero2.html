@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13·aero2 · What Systems Keep an Airliner Running?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r13aero.html">← 13·aero where must the weight sit for a plane to fly straight?</a><a href="r13rail.html">next: 13·rail how do train brakes reach every car? →</a></p>
+  <div class="tags"><span class="tag vcls">jet aircraft</span><span class="tag aero">13·aero2 · aircraft</span></div>
+  <h1>What Systems Keep an Airliner Running?</h1>
+  <p data-pid="6776b8">What systems keep an airliner running? Its engines push it along, but a dozen other systems keep it working: legs that take the touchdown, tanks and pumps that feed the engines, liquid under pressure that moves the controls, a supply of electricity, and heat that keeps ice off its edges. Each one is sized by a rate or an energy the earlier rungs already count. This page sizes a landing strut from the energy of the touchdown (13mech43), orders the tanks and reads fuel flow as a slope (13a), sizes the controls’ pistons by 9mech1’s shared pressure, holds a generator at one frequency while the engine’s speed changes, and counts the heat an edge needs in icing cloud.</p>
+  <p class="gesture" data-pid="2e7e68">For each system, find the one quantity it must deliver, an energy, a flow, a force or a heat each second, and divide by what the part can give per unit of size: a push, a pressure, a voltage, a heat per kilogram. Then feed every vital load from more than one source, so that losing one leaves the aircraft working.</p>
+</header>
+
+<section class="class step" data-step="13aero21">
+  <h2 class="sthead"><span class="stno">13aero21</span>The Strut That Takes the Touchdown</h2>
+  <p data-pid="9eb83a">Evita’s twin-jet airliner lands at 64,000 kg. The rules ask its legs to take a touchdown sinking at 3 m/s at that mass. At touchdown the wing still carries the weight, so the main legs need only take away the energy of the sinking speed, 13mech43’s half the mass times the speed squared.</p>
+  <p data-pid="80c891">Each main leg is a long cylinder holding oil below and nitrogen above, with a tube that slides up into it. From here on, the leg’s <i>stroke</i> is how far the tube can slide in, and its <i>fill share</i> is the energy it takes over its peak push times its stroke: 1 for a push that stays flat the whole way, less for one that peaks.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s landing, two main legs, peak push 900 kN in all">
+\tfrac12 \times 64\,000 \times 3^2 = 288\,000 \text{ J} @@ the energy of the sinking speed
+\text{stroke} = 288\,000 \div (0.8 \times 900\,000) @@ energy over share times peak
+\htmlClass{new}{\text{stroke} = 0.40 \text{ m}} @@ the least stroke
+  </pre>
+  <p data-pid="794723">As the tube slides in, oil is forced through a small hole. Its push grows with the square of the closing speed, like 13mech4’s air law, and a tapered pin in the hole narrows it as the leg closes, so the push stays nearly flat and the fill share near 0.8 or more. The oil turns the energy into heat. The nitrogen does the other job: it holds the parked aircraft up, and stiffens as it is squeezed, by 9chem’s gas law, half the volume giving twice the pressure.</p>
+  <p data-pid="bc6614">Strut technique: <b>a landing leg must take the energy of the sinking speed, so its stroke is that energy over its fill share times the peak push allowed; the gas above holds the weight and springs, and the oil pushed through a shaped hole keeps the push flat and turns the energy to heat.</b> The main legs stand just behind the balance point (13aero1), so the aircraft sits on them and its nose wheel steers. Heavy airliners carry four or six wheels on each main leg, to spread the load over the runway, and the legs fold into the body with hydraulic power; if that fails, they unlock and fall down by their own weight.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·aero2.1.1</span><span class="ph understand">understand</span>What sets how long a landing leg’s stroke must be, and what jobs do the gas and the oil inside it each do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13aero22">
+  <h2 class="sthead"><span class="stno">13aero22</span>Tanks, Pumps and the Order of Burning</h2>
+  <p data-pid="a6f7ba">Terry’s airliner carries 6,000 kg of fuel in a tank under the cabin floor and 6,000 kg in each wing. Every tank has two electric pumps at its lowest point that push fuel to the engines, and each engine has its own pump that can draw fuel by suction if those pumps stop.</p>
+  <p data-pid="84fecf">The centre tank is burned first: its pumps push harder than the wings’, so they win while it holds fuel. The reason is the wing. Lift pushes it up along its span, and fuel in it pulls down at the same places, so 12phys3’s turning effect at the wing’s root is less while the wing tanks are full. Keeping them full longest lets the root be built lighter.</p>
+  <p data-pid="83052d">The fuel gauges are read every half hour. Fuel on board is a function of time, and each chord slope between readings, 13a’s ratio, is minus the flow. Two engines each burning 1,200 kg an hour empty the centre tank in 6,000 over 2,400 hours.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s flight">
+(12\,000 - 10\,800) \div 0.5 = 2400 \text{ kg/h} @@ chord slope of two readings, sign turned
+6000 \div 2400 = 2.5 \text{ h} @@ the centre tank’s time
+\text{left} - \text{right} = 600 \text{ kg} @@ an imbalance found later
+\htmlClass{new}{600 \div 2400 = 0.25 \text{ h}} @@ left tank feeding both engines
+  </pre>
+  <p data-pid="8f8515">An imbalance changes at the difference of the flows each wing feeds. With a crossfeed valve open and only the left tank’s pumps on, the left feeds both engines and the right feeds none, so the difference falls at the whole 2,400 kg an hour. The fuel is also watched for cold: hours at height chill it, and the usual airliner fuel turns waxy below about minus 47 °C.</p>
+  <p data-pid="4d799f">Fuel-order technique: <b>burn the centre tank first and keep the wing tanks full longest, so the fuel’s weight stands against the wing’s lift; a tank’s time left is its fuel over the flow it feeds, read from the slope of the gauges, and an imbalance between the wings changes at the difference of the flows they feed, which a crossfeed sets to cancel it.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·aero2.2.1</span><span class="ph understand">understand</span>Why is fuel burned from the centre before the wings, and how does opening a crossfeed correct a difference between the wings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13aero23">
+  <h2 class="sthead"><span class="stno">13aero23</span>Three Hydraulic Systems</h2>
+  <p data-pid="f616a6">Sarah’s airliner moves its control surfaces, flaps and landing legs with oil held at 21 MPa. Each elevator is moved by a piston of 40 cm² in a cylinder, and must be able to travel 0.10 m in one second against the air’s push.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one elevator’s piston">
+21 \times 10^6 \times 0.004 = 84\,000 \text{ N} @@ pressure times area (9mech1)
+0.004 \times 0.10 = 0.0004 \text{ m}^3/\text{s} @@ area times speed
+0.0004 \times 1000 \times 60 = 24 \text{ L/min} @@ 13n’s change of units
+\htmlClass{new}{21 \times 10^6 \times 0.0004 = 8400 \text{ W}} @@ pressure times flow (9mech5)
+  </pre>
+  <p data-pid="3c4eb8">The pumps on the engines are not 9mech4’s fixed-volume pumps. Their pistons’ stroke shortens as the pressure nears its set value, so they hold the pressure and give whatever flow is drawn. A sudden demand is met first by gas-cushioned tanks, 9mech6’s air that stores water.</p>
+  <p data-pid="7287cd">There are three systems that share no oil. Each has engine pumps and electric pumps, and every vital surface has two or three pistons fed from different systems. A unit of a motor on one system driving a pump on another lends power without mixing oil, and if every engine stops, a small propeller drops into the airstream and drives a pump.</p>
+  <p data-pid="9233f6">Hydraulic technique: <b>size each piston as the force needed over the system’s pressure and its flow as the piston’s area times the fastest speed the surface needs, and count its power as pressure times flow; feed every vital surface from two or more systems that share no oil, so no single loss leaves it without power.</b> The largest airliners raised the pressure to 34.5 MPa: the same forces then come from pistons and pipes of about 0.6 of the area, which saves mass.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·aero2.3.1</span><span class="ph understand">understand</span>How are a control surface’s piston size and flow found, and why does an airliner carry several hydraulic systems that share no oil?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13aero24">
+  <h2 class="sthead"><span class="stno">13aero24</span>The Small Engine in the Tail, and a Steady Frequency</h2>
+  <p data-pid="0dbdb1">At the gate, before its main engines run, Joy’s airliner starts a small gas turbine in its tail cone. It turns at one steady speed, drives a generator for the cabin and the instruments, and blows compressed air that cools the cabin and spins the main engines up to start. In flight it is kept as a spare supply.</p>
+  <p data-pid="dc6a75">Once the main engines run, each drives a generator of 90 kVA, three-phase, at 115 V a phase and 400 Hz. A generator’s frequency is its pairs of poles times its turns each second, so one with two pairs must turn 200 times a second, 12,000 a minute. The engine’s gearbox turns from about 4,500 a minute at idle to 9,000 at full power.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one engine’s generator">
+12\,000 \div 4500 \approx 2.67 @@ drive ratio at idle
+12\,000 \div 9000 \approx 1.33 @@ drive ratio at full power
+\htmlClass{new}{90\,000 \div (3 \times 115) \approx 261 \text{ A}} @@ current in each phase (7phys6)
+  </pre>
+  <p data-pid="4df207">So a drive whose ratio changes with the engine’s speed sits between gearbox and generator, the fixed turns over the engine’s turns. 400 Hz was chosen because transformers and motors working at a higher frequency need less iron for the same power, and mass costs fuel on every flight. Instruments and batteries take 28 V of direct current through units that change the supply down and straighten it.</p>
+  <p data-pid="68033a">Steady-frequency technique: <b>a generator’s frequency is its pairs of poles times its turns each second, so to hold 400 Hz from an engine whose speed changes, a drive whose ratio is the fixed turns over the engine’s turns sits between them; the current each phase carries is the power over three times the phase voltage, and a small turbine in the tail gives power and starting air when the engines are stopped.</b> Some newer airliners leave the drive out: their generators’ frequency rises and falls with the engine, and the few loads that need a steady frequency get their own converters.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·aero2.4.1</span><span class="ph understand">understand</span>Why must a drive of changing ratio sit between an engine and its generator, and what does the small turbine in the tail supply?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13aero25">
+  <h2 class="sthead"><span class="stno">13aero25</span>Keeping Ice off in Flight</h2>
+  <p data-pid="1e4841">Evita’s airliner climbs at 130 m/s through cloud at minus 10 °C holding 0.5 g of chilled liquid water in each cubic metre; the edges of its wings catch 6 drops in 10. By 9aero7’s ice-rate technique each square metre of edge catches 0.5 times 130 times 0.6 grams of water each second.</p>
+  <p data-pid="e52a6a">Hot air drawn from the engines runs through a tube with holes along the inside of each wing’s leading edge. It can work in two ways. It can warm the edge enough that the water stays liquid and runs back, which takes the heat to warm the water (11chem3) plus what the warm skin loses to the cold air, here taken as 0.4 kW per m² per degree. Or it can boil the water off, which takes 11chem4’s boiling heat as well.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one square metre of edge, warmed to plus 5 °C">
+0.5 \times 130 \times 0.6 = 39 \text{ g/s} @@ water caught
+0.039 \times 4.18 \times 15 \approx 2.4 \text{ kW} @@ warming it by 15 degrees
+0.4 \times 15 = 6 \text{ kW} @@ lost from the warm skin
+\htmlClass{new}{0.039 \times 2260 \approx 88 \text{ kW}} @@ boiling it off instead
+  </pre>
+  <p data-pid="f3bc50">Water that runs back off a heated edge can freeze behind it, as a ridge where no heat reaches, so many airliners heat enough to boil much of it off, or heat further back. Engine intake lips are always heated with hot air, and probes and windscreens with electric heaters. A probe that shakes at a set rate senses ice: ice adds mass and slows its shaking, as 12phys27’s shaking pan does.</p>
+  <p data-pid="6435bb">Ice-heat technique: <b>to keep an edge free, supply the heat to warm the water it catches above freezing plus the heat the warm skin loses to the air; to leave no water to run back, add the heat to boil the catch away, many times more, which is why jets use hot air from the engines.</b> Propeller aircraft have little hot air to spare, so they let a thin layer form and crack it off with rubber covers blown up by air, which removes ice rather than preventing it; one newer airliner heats its edges with electric mats instead of engine air.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·aero2.5.1</span><span class="ph understand">understand</span>What heat must an edge be given to stay free of ice in cloud, and why do jets and propeller aircraft answer that differently?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="13aero26">
+  <h2 class="sthead"><span class="stno">13aero26</span>Moves to Watch Out For</h2>
+  <p data-pid="f2a233">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{stroke} = \text{energy} \div \text{peak push}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; divide by the fill share times the peak; a peaky push needs more stroke (13aero21)
+\text{gas alone takes the touchdown}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; gas springs the energy back; the oil turns it to heat (13aero21)
+\text{burn the wing tanks first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the centre goes first, so the wings’ fuel eases the root (13aero22)
+\text{crossfeed: gap falls at one engine’s flow}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; one tank feeding both: the gap falls at both engines’ flow (13aero22)
+\text{one big hydraulic system is enough}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; one loss would leave the controls without power (13aero23)
+\text{generator geared straight to the engine} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; allowed, but its frequency swings and needs converters (13aero24)
+\text{boiling the catch: a little more heat}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the boiling heat is many times the warming heat (13aero25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">13·aero2.6.1</span><span class="ph understand">understand</span>Which move above leaves a vital control without power after a single fault, and what layout prevents that?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">13·aero2.7.1</span><span class="tagq">do</span>Choose an airliner’s landing mass, a sinking speed and a peak push, and find the stroke its main legs need; then choose tank sizes and flows and find when each tank runs dry.</div>
+  <div class="chq"><span class="chid">13·aero2.7.2</span><span class="tagq">make</span>Make a layout of hydraulic systems, pumps and pistons for the controls of a small airliner so that losing any one pump, any one engine or any one system leaves every control working, and say what it weighs against a single system.</div>
+  <div class="chq"><span class="chid">13·aero2.7.3</span><span class="tagq">converse</span>A generator turning at a fixed rate gives a fixed frequency. Decide whether a fixed frequency needs a fixed turning rate, and name another way to get one.</div>
+  <div class="chq"><span class="chid">13·aero2.7.4</span><span class="tagq">edge</span>Say what happens to the heat an edge needs, and to the way ice forms on it, as the cloud’s temperature falls from just below freezing to far below.</div>
+  <div class="chq"><span class="chid">13·aero2.7.5</span><span class="tagq">open</span>Airliners are moving loads once worked by engine air and oil over to electric motors. Say what such a change gains and loses, and what you would measure on a real airliner to decide whether it pays.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r13aero.html">← 13·aero · where must the weight sit for a plane to fly straight?</a><a href="r13rail.html">13·rail · how do train brakes reach every car? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="60af73">The legs are the <b>landing gear</b> or <b>undercarriage</b>, the oil-and-gas leg an <b>oleo-pneumatic shock absorber</b> or <b>oleo strut</b>, its tapered pin a <b>metering pin</b>, and the fill share its <b>shock absorber efficiency</b>; 3 m/s is the <b>limit descent velocity</b> of 10 ft/s. Gear with a nose wheel is <b>tricycle gear</b>, a set of wheels on one leg a <b>bogie</b>, and dropping it by its weight a <b>free-fall</b> or <b>gravity extension</b>. The tanks are the <b>centre tank</b> and <b>wing tanks</b>, the electric pumps <b>boost pumps</b>, and fuel kept in the wing for its relief at the root gives <b>wing bending relief</b>; the valve is the <b>crossfeed valve</b>, the difference a <b>fuel imbalance</b>, and the fuel <b>Jet A-1</b>. The pumps are <b>engine-driven pumps</b> of the <b>pressure-compensated variable-displacement</b> kind, the gas-cushioned tanks <b>accumulators</b>, the lending unit a <b>power transfer unit</b> (PTU), the small propeller a <b>ram air turbine</b> (RAT), and the pistons <b>actuators</b>; the systems are often called <b>green, blue and yellow</b> or <b>A, B and standby</b>. The small turbine is the <b>auxiliary power unit</b> (APU), and its air is <b>bleed air</b>; the drive is a <b>constant speed drive</b>, built with the generator into an <b>integrated drive generator</b> (IDG); the down-changing units are <b>transformer rectifier units</b>, and the newer layout is <b>variable frequency</b> power. Keeping ice from forming is <b>anti-icing</b>, removing it <b>de-icing</b>; the holed tube is a <b>piccolo tube</b>, water left liquid is a <b>running-wet</b> system and water boiled off an <b>evaporative</b> one, the ridge behind is <b>runback ice</b>, the rubber covers <b>pneumatic de-icing boots</b>, and the shaking probe a <b>vibrating-probe ice detector</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="eda134">William Geer’s rubber de-icing boot was developed at B. F. Goodrich around 1930. George Dowty began building landing gear parts in England in 1931. The Boeing 727, first flown in 1963, was the first jet airliner with a gas turbine APU. The Airbus A380, first flown in 2005, used a hydraulic pressure of 34.5 MPa, and the Boeing 787, first flown in 2009, dropped engine air for electric heating and variable frequency generators.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·aero7 · How Does a Drone Stay Level?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17aero6.html">← 17·aero6 how does a helicopter hover?</a><a href="r17rail.html">next: 17·rail how do computers keep trains apart? →</a></p>
+  <div class="tags"><span class="tag vcls">rotary wing</span><span class="tag aero">17·aero7 · aircraft</span></div>
+  <h1>How Does a Drone Stay Level?</h1>
+  <p data-pid="c8952a">How does a drone stay level? A small drone with four rotors has no hinged blades and no linkages to tilt them: each propeller is fixed to its motor, and the only thing that can change is how fast each motor turns. It cannot hold itself level for even a second without a computer changing those speeds hundreds of times a second. This page shows how four motor speeds give lift, roll, pitch and turning, how a table of plus and minus signs mixes the pilot’s four commands into four motor speeds, how the flight controller knows which way is level from sensors that each lie in their own way, how a loop inside a loop shrinks a tilt by 17f’s proportional slope, and how long, and with how big a battery, the drone can stay up.</p>
+  <p class="gesture" data-pid="20edd7">Turn pairs of motors up and down to roll, pitch and turn; write each motor’s speed as the sum of the four commands with signs, so each command leaves the others alone. Trust the spinning-rate sensor for the quick changes and let the gravity sensor pull the estimate back slowly. Ask for a turn rate in proportion to the tilt, and the tilt dies away as e<sup>−kt</sup>. Fly time is usable energy over hover power, and hover power grows as the weight to the three halves, so the best pack weighs about twice the rest.</p>
+</header>
+
+<section class="class step" data-step="17aero71">
+  <h2 class="sthead"><span class="stno">17aero71</span>Steering by Motor Speed Alone</h2>
+  <p data-pid="770fdc">Sarah’s camera drone has four rotors at the corners of a square, in an X seen from above. The front-left and rear-right propellers turn one way; the front-right and rear-left turn the other, so that, as 12aero4 found, their turning effects on the body cancel when all four run alike.</p>
+  <p data-pid="2e3ec7">A fixed propeller’s push grows as the square of its speed. By the nearby line (13k4), a small share s more speed gives about twice that share more push: five percent more speed, about ten percent more push.</p>
+  <pre class="lines" data-k="ember" data-label="this page: push against motor speed">
+T = c\,n^2 @@ fixed blades
+(1 + s)^2 \approx 1 + 2s @@ small s (13k4)
+\htmlClass{new}{s = 0.05:\ \text{about } 10\% \text{ more push}} @@ 
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>to make the drone</th><th>speed up</th><th>slow down</th></tr>
+    <tr><th>climb</th><td>all four</td><td>none</td></tr>
+    <tr><th>roll right</th><td>the two on the left</td><td>the two on the right</td></tr>
+    <tr><th>raise the nose</th><td>the two in front</td><td>the two behind</td></tr>
+    <tr><th>swing the nose round</th><td>the pair that turns the other way</td><td>the pair that turns the same way</td></tr>
+  </table></div>
+  <p data-pid="c27682">Speed-steering technique: <b>a rotor craft with fixed propellers lifts by changing all its motor speeds together, tilts by pushing harder on one side than the other, and swings its nose by speeding up one turning pair and slowing the other, so that the body turns with the difference in their turning effects.</b> Tilting works through the push times the arm to the centre and is strong; swinging the nose works only through the propellers’ drag and is weak, so a four-rotor drone turns its nose slowly. A propeller with heavy blades also changes speed slowly, which is why drones that must react fast use light propellers.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero7.1.1</span><span class="ph understand">understand</span>How can a craft whose propellers have fixed blades climb, tilt and swing its nose using motor speeds alone, and why is swinging the nose the weakest of these?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero72">
+  <h2 class="sthead"><span class="stno">17aero72</span>The Mixing Table</h2>
+  <p data-pid="5d0b34">Sarah’s controller holds four commands: lift t, roll r, pitch p and nose-swing y. From here on, the <i>mixer</i> is the table that turns them into four motor commands, one row for each motor and one column for each command, each entry a plus or a minus.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s mixer, X layout">
+\text{front left} = t + r + p - y @@ 
+\text{front right} = t - r + p + y @@ 
+\text{rear left} = t + r - p + y @@ 
+\htmlClass{new}{\text{rear right} = t - r - p - y} @@ 
+  </pre>
+  <p data-pid="3d2057">Read down any column but the first and the signs add to nothing: two pluses and two minuses. So a roll command speeds two motors and slows two by the same amount, and the total push does not change. Multiply two such columns entry by entry and add, and that is nothing too: a roll command adds no pitch and no swing. Each command moves the drone on its own axis only.</p>
+  <p data-pid="61fb76">Mixing technique: <b>write each motor’s command as the lift command plus or minus each steering command, with signs chosen so that every steering column adds to nothing and every two columns, multiplied entry by entry, add to nothing; then each command moves one axis and leaves the others alone.</b> A drone with six or eight motors has six or eight rows and the same four columns. The extra rows share the load, and some layouts can be mixed to keep flying when one motor stops.</p>
+  <p data-pid="0c646a">A motor cannot run faster than full or slower than stopped. When a row asks for more than full, the controller lowers every motor alike, giving up some lift to keep the differences that hold the drone level, and it cuts the nose-swing first, since a level drone matters more than its heading.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero7.2.1</span><span class="ph understand">understand</span>Why does a mixer choose its signs so that each steering column adds to nothing, and what does the controller give up first when a motor is asked for more than it can give?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero73">
+  <h2 class="sthead"><span class="stno">17aero73</span>Knowing Which Way Is Level</h2>
+  <p data-pid="bc1a10">Under the drone’s cover is its flight controller: a small board with a processor and a chip of motion sensors. One part reads the turn rate about each of three axes; adding up those rates over time (15phys3’s running total) gives the angle turned. But each reading is off by a small fixed amount, and the error adds up without end.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a rate sensor off by 0.05 degrees a second">
+0.05 \times 60 = 3^\circ @@ after a minute
+\htmlClass{new}{0.05 \times 600 = 30^\circ} @@ after ten minutes
+  </pre>
+  <p data-pid="e9b63b">The other part feels gravity, and so knows which way is down, but it also feels every shake of the motors and every push of a turn. From here on, the <i>blend</i> is the estimate the controller keeps: each step, it moves the estimate by the rate sensor’s reading, then pulls it a small share a toward the angle the gravity sensor gives.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the blend, 1000 steps a second, a = 0.002">
+\text{error} \to (1 - a) \times \text{error} @@ each step (17j1)
+\ln(0.998) \approx -0.002 @@ log bounds (17a3)
+0.998^{1000} \approx e^{-2} \approx 0.14 @@ each second
+\htmlClass{new}{\text{left over} = 0.05 \times 0.5 = 0.025^\circ} @@ offset times the half second
+  </pre>
+  <p data-pid="f3cc24">Blend technique: <b>trust the rate sensor for quick changes and pull the estimate toward the gravity sensor by a small share each step; an old error then dies away by a fixed factor every equal stretch of time, shakes much quicker than that stretch are mostly ignored, and a steady offset in the rate sensor leaves only the offset times the stretch.</b> A compass chip holds the heading the same way, a pressure sensor the height, and a satellite receiver the place.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero7.3.1</span><span class="ph understand">understand</span>Why can a drone not hold its angle with a turn-rate sensor alone, and how does blending in a gravity sensor keep the error small?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero74">
+  <h2 class="sthead"><span class="stno">17aero74</span>A Loop Inside a Loop</h2>
+  <p data-pid="aae5e1">Sarah lets go of the sticks and wants the drone level. The controller runs two loops. The outer loop compares the tilt with level and asks for a turn rate back toward level, in proportion to the tilt. The inner loop makes the drone turn at the rate asked for, by setting the roll and pitch commands of the mixer.</p>
+  <p data-pid="35a64b">If the inner loop is quick, the tilt’s slope is the rate asked for. That is 17f3’s proportional slope, and the tilt dies away as e<sup>−kt</sup>, halving every ln 2 over k (17j2).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the outer loop, k = 6 each second">
+\theta\,\prime = -k\,\theta @@ rate asked for, back toward level
+\theta = \theta_0\,e^{-kt} @@ 17f3
+\htmlClass{new}{t_{1/2} = \ln 2 \div 6 \approx 0.12 \text{ s}} @@ 17j2
+  </pre>
+  <p data-pid="6dfbbe">The inner loop sets the motor differences from the rate error in three parts. From here on, its <i>now part</i> is in proportion to the error; its <i>memory part</i> is in proportion to the error added up over time; and its <i>damping part</i> is in proportion to the slope of the turn rate. With the now part alone, a steady push, from wind or a camera hung off centre, is held only by a steady error, the push over the gain. The memory part keeps growing while any error is left, so it ends up holding the steady push itself, and the error goes to nothing.</p>
+  <p data-pid="22540b">Loop-in-loop technique: <b>hold the angle with an outer loop that asks for a turn rate in proportion to the angle’s error, so the error dies as e<sup>−kt</sup>; hold that rate with an inner loop several times quicker, built from a now part, a memory part that removes steady errors, and a damping part that stops overshoot.</b> The inner loop reads its rate sensor thousands of times a second. In the mode racers fly, the sticks command the rate and the outer loop is switched off; in the self-levelling mode the sticks command the angle; in position hold a third loop, outside both, asks for an angle from the place error.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero7.4.1</span><span class="ph understand">understand</span>Why does a flight controller hold an angle with one loop inside another, and what does each part of the inner loop add?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero75">
+  <h2 class="sthead"><span class="stno">17aero75</span>Minutes on a Pack</h2>
+  <p data-pid="862296">Sarah’s drone weighs 1.5 kg with its pack, a weight of about 14.7 N. Its four propellers, 25 cm across, sweep about 0.2 m² between them. 17aero6’s through-speed and hover power apply to the drone as to a helicopter; small propellers have a low hover share, about 0.5, and the motors and their speed controllers pass on about three quarters of what the pack gives.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s hover power">
+w = \sqrt{14.7 \div 0.2 \div 2.4} \approx 5.5 \text{ m/s} @@ 17aero61
+14.7 \times 5.5 \approx 81 \text{ W} @@ ideal
+\htmlClass{new}{81 \div (0.5 \times 0.75) \approx 216 \text{ W}} @@ from the pack
+  </pre>
+  <p data-pid="051105">Her pack has four lithium cells in a row, 14.8 V when half full, and holds 5 amp hours: 74 watt hours. A cell is full at 4.2 V and should not be drawn much below 3.5 V under load, so about four fifths of it is usable. 17elec34’s run-time technique gives the rest.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s time in the air">
+0.8 \times 74 \approx 59 \text{ Wh} @@ usable
+59 \div 216 \approx 0.27 \text{ h} @@ 
+\htmlClass{new}{\approx 16 \text{ minutes}} @@ in a still hover
+  </pre>
+  <p data-pid="827b87">Hover-time technique: <b>a battery drone’s time in the air is the usable energy of its pack over the power it draws, which is the hover power of its rotors divided by their hover share and by the share its motors and speed controllers pass on.</b> Flying fast, climbing, wind and cold all cut the time: a cold pack gives less, and a pack pulled hard sags in voltage, so the controller warns, and lands, by the voltage under load.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero7.5.1</span><span class="ph understand">understand</span>What sets how long a battery drone can hover, and why does the pack’s voltage under load decide when it must land?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero76">
+  <h2 class="sthead"><span class="stno">17aero76</span>How Big a Pack</h2>
+  <p data-pid="cacff8">Sarah wonders whether a bigger pack would keep the drone up longer. A pack’s energy grows with its mass, but so does the weight it must lift, and the hover power grows as the weight to the power three halves (17aero62). Call the pack’s mass m and the rest of the drone’s mass m₀; keep the same propellers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: time in the air against pack mass">
+\text{time} \propto \dfrac{m}{(m_0 + m)^{3/2}} @@ energy over power
+\text{slope} = 0:\ (m_0 + m) = \tfrac32 m @@ 14a, 13i3’s quotient
+\htmlClass{new}{m = 2\,m_0} @@ the longest time
+  </pre>
+  <p data-pid="0d2fd7">Sarah’s m₀ is 1.0 kg and her pack 0.5 kg. Each bigger pack gives less extra time than the last.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>pack</th><th>time against the 0.5 kg pack</th><th>minutes, about</th></tr>
+    <tr><th>0.5 kg</th><td>1.00</td><td>16</td></tr>
+    <tr><th>1.0 kg</th><td>1.30</td><td>21</td></tr>
+    <tr><th>2.0 kg</th><td>1.41</td><td>23</td></tr>
+  </table></div>
+  <p data-pid="eb31f5">Pack-size technique: <b>with the propellers and the rest of the drone fixed, time in the air goes as the pack’s mass over the total mass to the three halves, which is greatest when the pack weighs twice the rest; well before that, each added kilogram buys less time.</b> A real heavier drone also needs stronger arms, bigger motors and bigger propellers, which add to m₀, so builders stop far short of the best: a pack of about a third to a half of the take-off mass is usual.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero7.6.1</span><span class="ph understand">understand</span>Why does a bigger battery buy less and less extra time in the air, and at what share of the drone’s mass does the simple model put the best pack?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17aero77">
+  <h2 class="sthead"><span class="stno">17aero77</span>Moves to Watch Out For</h2>
+  <p data-pid="5e34e4">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{swing the nose by tilting a motor pair}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the nose swings from the difference between the two turning pairs (17aero71)
+\text{roll by speeding up one motor only}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; one motor alone changes lift, roll, pitch and swing together; the mixer moves two up and two down (17aero72)
+\text{add up the rate sensor alone}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its small fixed error grows without end; blend in the gravity sensor (17aero73)
+\text{the now part alone holds a steady push}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it leaves a steady error, the push over the gain; the memory part removes it (17aero74)
+\text{outer loop quicker than the inner}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the inner rate loop must settle several times quicker than the angle loop (17aero74)
+\text{twice the pack, twice the time}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; the extra weight raises the hover power as the three halves power (17aero76)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·aero7.7.1</span><span class="ph understand">understand</span>Which move above treats a heavier pack as free, and how does the hover power grow with the weight it lifts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·aero7.8.1</span><span class="tagq">do</span>Choose a drone’s mass, the size of its propellers, its hover share and the energy of its pack, and find its hover power and its time in a still hover.</div>
+  <div class="chq"><span class="chid">17·aero7.8.2</span><span class="tagq">make</span>Write a mixer for a drone with six rotors set evenly round a circle, with plus or minus signs or shares, so that each command moves one axis and leaves the others alone.</div>
+  <div class="chq"><span class="chid">17·aero7.8.3</span><span class="tagq">converse</span>Every steering column of a good mixer adds to nothing. Decide whether a mixer whose steering columns add to nothing must also keep each command off the other axes, and give a reason or a counterexample.</div>
+  <div class="chq"><span class="chid">17·aero7.8.4</span><span class="tagq">edge</span>Say what happens to the blend if the share pulled toward the gravity sensor each step is made very large, and what happens if it is made very small.</div>
+  <div class="chq"><span class="chid">17·aero7.8.5</span><span class="tagq">open</span>Say what you would measure on a real drone to decide how big a pack is worth carrying, once the heavier arms, motors and propellers are counted, and how you would keep the tests fair.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17aero6.html">← 17·aero6 · how does a helicopter hover?</a><a href="r17rail.html">17·rail · how do computers keep trains apart? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9d4bea">A four-rotor drone is a <b>quadcopter</b>, with six rotors a <b>hexacopter</b>, with eight an <b>octocopter</b>, all <b>multicopters</b> or <b>multirotors</b>; the X and plus shapes are <b>X</b> and <b>+ configurations</b>. Swinging the nose is <b>yaw</b>, and the mixer is the <b>motor mixer</b> or <b>mixing matrix</b>; giving up lift to keep the differences is <b>desaturation</b>, and in racing firmware <b>air mode</b>. The board is the <b>flight controller</b>, the motor drivers are <b>electronic speed controllers</b> (ESCs), and the sensor chip is a <b>MEMS</b> <b>inertial measurement unit</b> (IMU) with a <b>gyroscope</b> and an <b>accelerometer</b>; the small fixed error is <b>gyro bias</b> and its growth <b>drift</b>. The blend is a <b>complementary filter</b>; larger controllers use an <b>extended Kalman filter</b>, and the whole is an <b>attitude and heading reference system</b>. The two loops are <b>cascaded control</b>, the inner one the <b>rate loop</b> and the outer the <b>angle loop</b>; the now, memory and damping parts are the <b>proportional</b>, <b>integral</b> and <b>derivative</b> terms of a <b>PID controller</b>. The racing mode is <b>rate</b> or <b>acro mode</b>, the self-levelling one <b>angle</b> or <b>stabilize mode</b>. The pack is a <b>lithium polymer battery</b> (LiPo), and the drop in voltage under load is <b>voltage sag</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="de31ef">Louis and Jacques Breguet, with Charles Richet, lifted a four-rotor machine a little way in 1907, held steady by men on the ground. Étienne Oehmichen flew a four-rotor helicopter in the early 1920s. Nicolas Minorsky set out the three-term controller in 1922, studying how ships are steered. Cheap MEMS sensors from phones made small self-levelling multicopters common after about 2005, and open flight-controller projects such as ArduPilot and PX4 grew up around them.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

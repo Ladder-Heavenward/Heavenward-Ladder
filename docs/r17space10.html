@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·space10 · How Is a Rocket Made Ready to Fly Again?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17space9.html">← 17·space9 how does a booster land itself?</a><a href="r17concl.html">next: 17·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">launch vehicle</span><span class="tag space">17·space10 · spacecraft</span></div>
+  <h1>How Is a Rocket Made Ready to Fly Again?</h1>
+  <p data-pid="6b0228">How is a rocket made ready to fly again? 9space2 found when reuse pays: when the saving on each flight, over enough flights, beats the cost of building for reuse. This page is about the vehicle itself. It finds, with 17b’s slope of the log, why the booster comes back and the upper stage is thrown away; how the fairing halves are brought down from the edge of space and fished from the sea; what is inspected and renewed on an engine between flights; what kerosene leaves behind inside an engine that fires again and again; and how the work between landing and the next liftoff is laid out, and how many boosters it takes to keep a steady rate of launches.</p>
+  <p class="gesture" data-pid="a587b3">A kilogram on the upper stage costs a kilogram of payload; a kilogram on the booster costs only a share of one, so the booster carries the gear to come home. A part that comes back fit with chance q serves 1/(1 − q) flights on average. Chances multiply across a stage’s engines, coke is a layer in the row of heat, and the longest chain of tasks sets the time between flights.</p>
+</header>
+
+<section class="class step" data-step="17space101">
+  <h2 class="sthead"><span class="stno">17space101</span>Which Parts Come Back, and Which Are Thrown Away</h2>
+  <p data-pid="ba82d4">Terry’s two-stage launcher, sized in 17space24, has a booster of 250 t loaded and 15 t dry, and an upper stage of 59 t loaded and 4.2 t dry, carrying 10 t. On a reusable launcher of this kind only the booster comes home. After separation it turns, fires its engines to slow and steer, unfolds lattice fins near the top of its body to guide it through the air, and lands upright on four legs, on a ship at sea or near the pad. The upper stage reaches orbital speed, releases its payload, and is fired down to burn up over the ocean.</p>
+  <p data-pid="732bbd">Why that way round? Compare what a kilogram of landing gear costs in payload on each stage. On the upper stage, a kilogram of gear rides exactly where the payload rides, so it costs one kilogram of payload. On the booster, hold the total speed fixed and use the slope of the log (17b1). From here on, the <i>trade factor</i> of a stage is the payload lost for each kilogram added to its dry mass.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the slopes, per tonne">
+\tfrac{d}{dm}\,u \ln \tfrac{m}{m - B} = -\tfrac{u B}{m(m - B)} @@ B burned, 17b1
+k_1 = \tfrac{3.0 \times 235.7}{320 \times 84.3} \approx 0.026 @@ booster
+k_2 = \tfrac{3.4 \times 55.2}{69.3 \times 14.2} \approx 0.191 @@ upper stage
+\text{payload: } -(k_1 + k_2),\ \ \text{booster dry: } -k_1 @@ speed lost per tonne
+\htmlClass{new}{\tfrac{k_1}{k_1 + k_2} \approx 0.12} @@ the booster’s trade factor
+  </pre>
+  <p data-pid="9f3c49">So the legs, fins, extra plumbing and the propellant kept back for the trip home cost about an eighth of their mass in payload on the booster. On the upper stage the same gear costs its full mass, and coming home from orbital speed also needs a heat shield (17mech49). The booster, with most of the engines, is also the dearer part to throw away. The stage between them, the interstage, stays on the booster and comes home with it.</p>
+  <p data-pid="3772a9">The Space Shuttle chose differently: its winged orbiter, with the main engines, came home, its two solid boosters came down by parachute into the sea and were towed back, and its large outside tank was thrown away each flight. Fully reusable upper stages are being built and flown in tests. Trade-factor technique: <b>a kilogram added to the upper stage costs a kilogram of payload, while a kilogram added to a lower stage costs only that stage’s speed slope over the sum of the slopes of every stage it carries, found by holding the total speed fixed; so recovery gear goes where the trade factor is small, and the upper stage, where it is one, is the part most often thrown away.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space10.1.1</span><span class="ph understand">understand</span>Why does a kilogram of recovery gear cost much less payload on a booster than on an upper stage, and how does that decide which parts are thrown away?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space102">
+  <h2 class="sthead"><span class="stno">17space102</span>Fairing Halves Brought Down Gently</h2>
+  <p data-pid="5dd79f">Around the payload, through the thick air, rides the fairing: a shell of carbon fibre over a light core, split along its length into two halves. A few minutes after liftoff, once the air is thin enough that the payload will not overheat, gas-driven rams push the halves apart and they fall away. Each half is large and costly, so they are brought back too.</p>
+  <p data-pid="1952f9">Each half carries small gas thrusters that hold it steady and pointed while it falls through the thin air, a small drag chute, and then a steerable parachute wing that glides it to a slow landing on the sea, where a ship lifts it out. Catching the halves in a net strung above a fast ship was tried and given up for the simpler pickup from the water. Back in port each half is rinsed of salt, dried, inspected for water in its core and damage to its skin, and its inside is cleaned to the standard the payload needs.</p>
+  <p data-pid="a2e8be">From here on, the <i>return chance</i> q of a part is its chance of coming back fit to fly again after each flight. Randy plans with round figures: a new pair of halves costs 6 units, recovery and cleaning cost 0.5 units a flight, and q is 0.8. A pair flies once, then again with chance q, then again with chance q<sup>2</sup>, and so on; the expected flights are an endless geometric sum (15i3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s fairing pair">
+1 + q + q^2 + \dots = \tfrac{1}{1 - q} @@ endless-ratio-sum (15i3)
+q = 0.8:\ \ \tfrac{1}{0.2} = 5 \text{ flights} @@ on average
+\text{per flight: } 6 \times 0.2 + 0.5 @@ build spread, plus recovery
+\htmlClass{new}{= 1.7 \text{ units, against } 6} @@ a new pair each time
+  </pre>
+  <p data-pid="10608b">Fairing-recovery technique: <b>bring fairing halves down slowly, held steady by small thrusters while the air is thin and glided to the sea under steerable parachute wings, then lift them out and clean them; a part that comes back fit with chance q serves 1/(1 − q) flights on average, so its cost per flight is its build cost times (1 − q) plus what each recovery costs.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space10.2.1</span><span class="ph understand">understand</span>How are fairing halves brought back for reuse, and how does the chance that each comes back fit set the cost per flight?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space103">
+  <h2 class="sthead"><span class="stno">17space103</span>Inspecting and Renewing an Engine</h2>
+  <p data-pid="a6d01d">Jean’s crew readies a returned booster’s nine engines. First they read the flight’s records for each engine: chamber pressure, pump speed, temperatures, compared with that engine’s earlier flights. A drift outside its usual band calls for a closer look. Then they look inside with a borescope, a thin camera on a flexible tube, at the turbine blades, the injector face and the walls of the chamber and nozzle; fill the engine’s passages with helium and measure what leaks out; renew soft seals; and swap any part that has reached its limit. Often the stage then fires its engines briefly on the pad before it flies.</p>
+  <p data-pid="ff8cf9">From here on, a <i>life-limited part</i> is one replaced after a set number of starts or seconds of firing, however good it looks. The Space Shuttle’s main engines were taken out of the orbiter after each flight and their turbopumps were often taken apart and rebuilt; later pumps were redesigned to fly many times between overhauls. A booster with nine engines faces another fact: a finding on any one engine holds the whole stage until it is fixed or swapped.</p>
+  <pre class="lines" data-k="ember" data-label="this page: nine engines, each with chance q of a swap">
+(1 - q)^9 \approx e^{-9q} @@ just below, log bounds (17a3)
+q = 0.02:\ \ 0.98^9 \approx 0.834 @@ no swap this flight
+\text{expected swaps } 9q = 0.18 @@ expected values add (5stat3)
+\htmlClass{new}{\tfrac{\ln 2}{-\ln 0.98} \approx 34 \text{ flights}} @@ one engine’s clean run halves
+  </pre>
+  <p data-pid="69062f">So a busy fleet keeps tested spare engines on the shelf: swapping one takes a day, while waiting on a repair holds the stage. Engine-check technique: <b>before an engine flies again, compare its flight records with its earlier flights, look inside with a borescope, test its passages for leaks, renew its seals and life-limited parts, and fire it; with n engines each needing a swap with small chance q, the stage flies with no swap with chance (1 − q)<sup>n</sup>, just below e<sup>−nq</sup>, and needs nq swaps on average.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space10.3.1</span><span class="ph understand">understand</span>What is checked on a rocket engine before it flies again, and how does the number of engines on a stage change the chance that it needs no engine swap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space104">
+  <h2 class="sthead"><span class="stno">17space104</span>What Kerosene Leaves Behind</h2>
+  <p data-pid="3dd1a9">Evita looks at a kerosene engine after many flights. Its chamber is cooled by its own fuel, which runs through narrow channels in the copper alloy wall on its way to the injector. Where the channel walls run hottest, a little of the kerosene breaks down and lays a hard film of carbon on them. From here on, that film is <i>coke</i>. Elsewhere, the turbine that drives the pumps is run on a fuel-rich burn, and soot from it coats its blades and exhaust duct; boosters that come home through their own engine plumes return blackened outside.</p>
+  <p data-pid="3f7b1b">Coke conducts heat poorly. The heat leaving the flame passes through the copper wall and then the coke film into the fuel, the same heat through each, so 13mech22’s layer technique applies: each layer adds its own rise in temperature, the heat flow per square metre times its thickness over its conductivity.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s wall near the throat">
+\Delta T = q\,t / k @@ one layer (13mech22)
+\text{copper: } \tfrac{50 \times 10^6 \times 0.001}{350} \approx 143 \text{ K} @@ 1 mm, k = 350
+\text{coke: } \tfrac{50 \times 10^6 \times 5 \times 10^{-6}}{2} = 125 \text{ K} @@ 5 microns, k = 2
+\htmlClass{new}{0.2 \text{ microns a flight: } 5 \text{ K a flight}} @@ 100 K allowed: 20 flights
+  </pre>
+  <p data-pid="482c15">A film a twentieth of a hair’s width adds almost as much as the whole copper wall, so the flame side of the wall runs that much hotter, nearer to where copper softens, and the film also narrows the channels. Rocket kerosene is refined to take out the sulphur and the compounds that coke most readily; designers keep the coolant side of the wall below the temperature where coke forms quickly; and engines are flushed and cleaned between flights. Or the fuel is changed: methane cokes far less and hydrogen not at all, one reason many engines built for reuse burn methane (17nav2).</p>
+  <p data-pid="f6f53c">Coking technique: <b>fuel used to cool a wall can break down on the hot channel walls and lay a film of coke, a layer in the row: it raises the wall’s temperature by the heat flow times its thickness over its conductivity, so a film of a few microns matters; it grows flight by flight, and an engine built for reuse keeps its coolant walls cool, burns a refined or a clean-burning fuel, and is cleaned on a schedule.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space10.4.1</span><span class="ph understand">understand</span>Why can a thin film of coke inside the cooling channels of a reused engine raise the wall’s temperature so much, and what do designers do about it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space105">
+  <h2 class="sthead"><span class="stno">17space105</span>Laying Out the Work Between Flights</h2>
+  <p data-pid="b96819">From here on, a stage’s <i>turnaround</i> is the time from its landing to its next liftoff. Claire lists the work on a booster that lands on a ship at sea, with what each task waits for, and lays it out with 8logi21’s bars.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>task</th><th>days</th><th>waits for</th></tr>
+    <tr><th>ship sails back to port</th><td>3</td><td>landing</td></tr>
+    <tr><th>vent leftover propellant and gas, lift ashore</th><td>1</td><td>port</td></tr>
+    <tr><th>into the hangar, legs folded</th><td>1</td><td>ashore</td></tr>
+    <tr><th>engine checks (footing 3)</th><td>4</td><td>hangar</td></tr>
+    <tr><th>fins, legs, skin, soot cleaned</th><td>3</td><td>hangar</td></tr>
+    <tr><th>refit and system checks</th><td>2</td><td>engines, fins</td></tr>
+    <tr><th>join the upper stage, roll out</th><td>2</td><td>refit</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s longest chain">
+3 + 1 + 1 + 4 + 2 + 2 = 13 \text{ days} @@ through the engines
+\text{fins and skin: slack } 4 - 3 = 1 \text{ day} @@ beside the engines
+\text{a launch every } 4 \text{ days} @@ 
+\htmlClass{new}{N \ge 13 / 4 = 3.25:\ \ 4 \text{ boosters}} @@ in rotation
+  </pre>
+  <p data-pid="775f41">Shortening the fins’ task gains nothing; only the chain through the engines counts. So a booster that keeps enough propellant to fly back to land near its pad skips the three days at sea, a fleet that keeps spare engines swaps instead of waiting, and checks guided by the flight records skip work the data clears. With turnaround T and a launch every d days, each booster flies once every T days, so at least T/d boosters must be in rotation, more to cover long overhauls.</p>
+  <p data-pid="135233">Turnaround technique: <b>list the work from landing to the next liftoff with what each task waits for; the longest chain of waits sets the turnaround (8logi21), so shorten that chain, not the tasks beside it; a launch every d days with a turnaround of T needs at least T/d stages in rotation, rounded up.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space10.5.1</span><span class="ph understand">understand</span>What sets the time a booster needs between flights, and how does that time decide how many boosters must be kept in rotation?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space106">
+  <h2 class="sthead"><span class="stno">17space106</span>Moves to Watch Out For</h2>
+  <p data-pid="f873c1">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a kilogram of legs costs a kilogram of payload}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only on the upper stage; on the booster it costs about an eighth (17space101)
+\text{back fit half the time: no saving}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a pair then serves two flights on average, halving its build cost per flight (17space102)
+\text{nine engines at } 0.98 \text{ each: stage } 0.98\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the chances multiply: about 0.83, just below e to the minus nine times the chance of a swap (17space103)
+\text{a few microns of coke cannot matter}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; in a row of layers the poor conductor weighs most: the film adds nearly as much as the copper wall (17space104)
+\text{shorten every task to cut the turnaround}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; only the longest chain of waits sets the turnaround (17space105)
+\text{boosters needed} = d / T\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; each booster flies once every T days, so the count is T over d, rounded up (17space105)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space10.6.1</span><span class="ph understand">understand</span>Which move above treats the chances of several engines as if they did not multiply, and what is the chance for the stage instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·space10.7.1</span><span class="tagq">do</span>Pick dry masses, burned masses and working speeds for a two-stage launcher of your own, and find each stage’s trade factor.</div>
+  <div class="chq"><span class="chid">17·space10.7.2</span><span class="tagq">make</span>Make a list of tasks for turning round a booster that lands back near its pad, with what each waits for, and find its longest chain and the boosters needed for a launch rate of your choosing.</div>
+  <div class="chq"><span class="chid">17·space10.7.3</span><span class="tagq">converse</span>A higher return chance always lowers a part’s cost per flight. Decide whether a higher return chance bought with heavier recovery gear must also lower the cost per kilogram carried, and give a reason.</div>
+  <div class="chq"><span class="chid">17·space10.7.4</span><span class="tagq">edge</span>Say what the cost-per-flight rule gives when every part comes back fit, and why no real part flies forever.</div>
+  <div class="chq"><span class="chid">17·space10.7.5</span><span class="tagq">open</span>Say what you would record on engines flown many times to tell whether their chance of needing a swap stays the same each flight or grows with age.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17space9.html">← 17·space9 · how does a booster land itself?</a><a href="r17concl.html">17·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a348d9">Landing a booster on its engines is <b>propulsive landing</b> or <b>vertical landing</b>, with <b>landing legs</b> and <b>grid fins</b>, on an <b>autonomous spaceport drone ship</b> or a <b>landing zone</b>; the flight back toward the pad starts with a <b>boostback burn</b>. Firing the upper stage down is a <b>deorbit burn</b>, and a stage that is thrown away is <b>expendable</b>. The trade factor is the <b>trade-off ratio</b> or <b>payload exchange ratio</b>; the stage between the stages is the <b>interstage</b>. The fairing is the <b>payload fairing</b>, brought back by <b>fairing recovery</b> under a <b>parafoil</b>. The look inside is a <b>borescope inspection</b>, the helium test a <b>leak check</b>, the short firing on the pad a <b>static fire</b>, and parts swapped on a count are <b>life-limited parts</b>; reading the flight records is <b>engine health monitoring</b>. Cooling a chamber with its own fuel is <b>regenerative cooling</b>, the film <b>coking</b>, and rocket kerosene <b>RP-1</b>. The time between flights is <b>turnaround time</b>, and its longest chain the <b>critical path</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4356a9">The Space Shuttle flew from 1981 to 2011 with a reusable orbiter and main engines, solid boosters recovered from the sea, and an external tank thrown away each flight. A Falcon 9 booster first landed upright after an orbital launch in December 2015 and first flew again in 2017; fairing halves were first reflown in 2019, and single boosters have since flown more than twenty times. RP-1 was specified in the 1950s to cut the coking of earlier kerosene. Methane engines built for reuse include Raptor and BE-4.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12·rail2 · How Does a Steam Locomotive Push?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r12aero5.html">← 12·aero5 how does a piston aero engine cope with height?</a><a href="r12rail3.html">next: 12·rail3 how do trains climb mountains? →</a></p>
+  <div class="tags"><span class="tag vcls">locomotive</span><span class="tag rail">12·rail2 · trains</span></div>
+  <h1>How Does a Steam Locomotive Push?</h1>
+  <p data-pid="c2e8e0">How does a steam locomotive push? A fire boils water in a long barrel, the steam presses pistons back and forth in two cylinders, and rods turn that to and fro into the turning of the driving wheels. A sliding valve lets steam in and out of each cylinder at the right moments, and one lever in the cab chooses forward or back and how much steam each stroke takes. This page follows the heat through the boiler, finds a piston’s push as pressure times area (9mech1), sets two cranks a quarter turn apart so the engine can always start, times the valve’s four events, shows with 9chem5’s gas law why cutting the steam off early does more work for each kilogram of steam, and finds the engine’s pull from the work done in one turn of the wheel (12phys8).</p>
+  <p class="gesture" data-pid="41d782">Pressure times piston area is the push; push times stroke is the work of one stroke; four strokes make one turn of the wheel, and one turn of the wheel moves the train its rim’s length. Set the work of the strokes equal to the pull times the rim’s length, and the pull follows, then check it against the weight on the driving wheels times the grip share (9rail4).</p>
+</header>
+
+<section class="class step" data-step="12rail21">
+  <h2 class="sthead"><span class="stno">12rail21</span>Fire, Water and Steam: The Boiler</h2>
+  <p data-pid="2c3187">Jean fires a tank engine. Her coal burns in the firebox, a box of copper or steel with water on every side but the grate. The hot gases then run forward through about a hundred and fifty tubes laid through a long barrel of water, into the smokebox at the front, and up the chimney. Steam gathers in the space above the water, and a valve the driver opens, the regulator, lets it go to the cylinders.</p>
+  <p data-pid="4144a2">The fire alone would draw too weakly. So the steam that has done its work in the cylinders is blown up the chimney through a nozzle, and each blast pulls air in through the grate behind it. From here on, that nozzle is the <i>blast pipe</i>. The harder the engine works, the more steam it blows out and the fiercer the fire, so the boiler makes steam faster just when more is wanted.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s engine, about 7 kg of water boiled per kg of coal">
+1.5 \text{ t of coal an hour} \times 7 = 10.5 \text{ t} @@ water boiled each hour
+\tfrac{25 \text{ t in the tender}}{10.5 \text{ t an hour}} \approx 2.4 \text{ h} @@ between water stops
+\htmlClass{new}{\text{each kg of steam took its latent heat}} @@ as 11chem41 counted
+  </pre>
+  <p data-pid="f162a6">Water is fed in against the boiler’s own pressure by a jet of steam that drives it through a cone into the boiler, a pump with no moving parts. Safety valves on top lift at the working pressure and let steam out. If the water ever fell below the firebox top, a plug of soft metal there would melt and blow steam onto the fire. In bigger engines the steam is led back through pipes inside some of the tubes and heated well above boiling, so less of it turns back to water in the cool cylinders.</p>
+  <p data-pid="96b749">Boiler technique: <b>a locomotive boiler surrounds the fire with water and runs the hot gases through many tubes laid in water, so a small barrel has a large heated surface; the spent steam blown up the chimney draws the fire, so steaming follows the work asked of the engine; water is fed in by a steam jet, and safety valves hold the pressure.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·rail2.1.1</span><span class="ph understand">understand</span>Why does a locomotive boiler make steam faster when the engine works harder, and what jobs do the tubes and the safety valves do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12rail22">
+  <h2 class="sthead"><span class="stno">12rail22</span>Pressure Times Piston Area</h2>
+  <p data-pid="4584ae">On each side of Jean’s engine is a cylinder 0.5 m across, and its piston travels 0.7 m. Steam at the boiler’s working pressure, 1.5 million newtons on each square metre, presses on the piston. The push is pressure times area, 9mech1’s shared pressure, as a brake piston’s push was. A disc’s area is a quarter of π times its width squared, taken here as measured; rung 21 proves it (21n3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one piston at full pressure">
+A = \tfrac{\pi}{4} \times 0.5^2 \approx 0.196 \text{ m}^2 @@ the piston’s area
+1.5 \times 10^6 \times 0.196 \approx 294\,000 \text{ N} @@ the push
+\htmlClass{new}{\approx \text{ the weight of } 30 \text{ t}} @@ on one piston
+  </pre>
+  <p data-pid="1ecc23">The piston rod runs out through a packed gland to a <i>crosshead</i>, from here on a block that slides in straight guides so the rod is never bent. From the crosshead a connecting rod runs to a crank pin set in the driving wheel, off its centre. Steam is let into each end of the cylinder in turn, so the piston pushes on both strokes: two pushes for each turn of the wheel from each cylinder. Coupling rods join the crank pins of all the driving wheels, so they turn together and all their weight helps the grip.</p>
+  <p data-pid="9c1d76">Steam-cylinder technique: <b>a steam cylinder pushes with the steam’s pressure times the piston’s area, on both strokes, through a crosshead held in guides and a connecting rod to a crank pin in the driving wheel; coupling rods share the turning among all the driving wheels, so the weight on every one of them counts for grip.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·rail2.2.1</span><span class="ph understand">understand</span>How is the push of a steam piston found, and how is it carried to every driving wheel?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12rail23">
+  <h2 class="sthead"><span class="stno">12rail23</span>Two Cranks a Quarter Turn Apart</h2>
+  <p data-pid="c4769a">Mike’s engine has stopped with its right piston at the very end of its stroke: the connecting rod lies in line with the crank, and however hard the steam pushes, the push goes straight through the axle and turns nothing. From here on, that position is a <i>dead point</i>. An engine with one cylinder could stop there and never start.</p>
+  <p data-pid="cb2f7f">So the crank pins on the two sides are set a quarter turn apart. Whenever one side is at a dead point, the other is halfway along its stroke, where its crank stands square to the rod and turns the wheel hardest. As 5auto2 found for a car engine, the crank fixes which piston can do what at each part of the turn.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>wheel’s place in its turn</th><th>left side</th><th>right side</th></tr>
+    <tr><th>start</th><td>dead point</td><td>mid stroke, turning hardest</td></tr>
+    <tr><th>a quarter turn on</th><td>mid stroke, turning hardest</td><td>dead point</td></tr>
+    <tr><th>half a turn on</th><td>dead point</td><td>mid stroke, turning hardest</td></tr>
+    <tr><th>three quarters on</th><td>mid stroke, turning hardest</td><td>dead point</td></tr>
+  </table></div>
+  <p data-pid="a73262">Quartering technique: <b>set the cranks of two cylinders a quarter turn apart, so one is always clear of its dead point and the engine can start from any position; the two sides together give four pushes in each turn, more even than two.</b> An engine with three cylinders sets its cranks a third of a turn apart, the even gaps of 5auto1, and pulls more evenly still. How the turning effect rises and falls round the turn needs rung 21’s sine.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·rail2.3.1</span><span class="ph understand">understand</span>Why are the two cranks of a steam engine set a quarter turn apart, and what does that do for starting and for the evenness of the push?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12rail24">
+  <h2 class="sthead"><span class="stno">12rail24</span>A Valve That Times the Steam</h2>
+  <p data-pid="4e2471">Above Claire’s cylinder is a steam chest full of steam from the boiler. In its floor are three ports: one to each end of the cylinder and, between them, the exhaust to the blast pipe. A valve shaped like an upturned dish slides over them. Moved one way, it uncovers the front port to steam and joins the back port to the exhaust; moved the other way, the reverse.</p>
+  <p data-pid="fb4e86">The valve is driven from the turning axle, so it moves to and fro once each turn. If its edges were exactly as wide as the ports, steam would flow for the whole stroke. Instead, from here on, its <i>overlap</i> is how far each steam edge reaches past its port when the valve sits in the middle, so it shuts the steam off before the stroke ends; and its <i>lead</i> is how far the port is already open when the piston is at its dead point, so the steam is waiting to push.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>event</th><th>what the valve does</th><th>why</th></tr>
+    <tr><th>admission</th><td>opens the port to steam, just before the stroke begins</td><td>lead: full pressure from the start</td></tr>
+    <tr><th>cut off</th><td>shuts the steam port partway along</td><td>overlap: the steam inside expands</td></tr>
+    <tr><th>release</th><td>opens the port to exhaust near the end</td><td>the spent steam goes up the chimney</td></tr>
+    <tr><th>cushion</th><td>shuts the exhaust before the end</td><td>steam trapped ahead slows the piston</td></tr>
+  </table></div>
+  <p data-pid="f0e616">Because of the overlap and the lead, the valve must run ahead of the piston by more than a quarter turn. Slide-valve technique: <b>a slide valve over two steam ports and an exhaust port makes four events in every stroke, admission, cut off, release and cushion; its overlap closes the steam early so the steam can expand, its lead opens the port just before the stroke begins, and so it is driven ahead of its crank by a quarter turn and a little more.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·rail2.4.1</span><span class="ph understand">understand</span>What are the four events a slide valve makes in each stroke, and what do its overlap and its lead each do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12rail25">
+  <h2 class="sthead"><span class="stno">12rail25</span>Cutting Off Early: Letting the Steam Expand</h2>
+  <p data-pid="8ffec6">Claire’s engine is running fast on a level line and needs only a part of its pull. She could keep steam on for the whole stroke at a lower pressure. Or she could let full steam in for a quarter of the stroke, shut it off, and let the steam already inside go on pushing as it expands. From here on, the <i>cut off</i> is the share of the stroke during which steam is let in.</p>
+  <p data-pid="ad04ac">Expanding steam roughly follows 9chem5’s law: when its volume doubles, its pressure halves. Measure the volume in quarters of the stroke. As the pressure falls, the push across each quarter lies between its pressures at the two ends of that quarter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: cut off at one quarter, work as a share of p A s">
+\tfrac14 \cdot p @@ first quarter, full steam
+p, \tfrac{p}{2}, \tfrac{p}{3}, \tfrac{p}{4} @@ pressures at each quarter’s end
+\tfrac14\left(\tfrac12 + \tfrac13 + \tfrac14\right)p \approx 0.27p @@ at least, expanding
+\tfrac14\left(1 + \tfrac12 + \tfrac13\right)p \approx 0.46p @@ at most, expanding
+\htmlClass{new}{0.52 \text{ to } 0.71 \text{ for } \tfrac14 \text{ the steam}} @@ full stroke: 1 for all of it
+  </pre>
+  <p data-pid="3b4807">Each stroke now uses a quarter of the steam a full stroke would, and does more than half the work. So each kilogram of steam does more than twice the work. The exact share, about 0.6, needs rung 17’s logarithm. The cost is a weaker push at the end of each stroke, which is why early cut off suits speed and not starting.</p>
+  <p data-pid="991fce">Expansion technique: <b>shut the steam off partway along the stroke and let it expand, its pressure falling as its volume grows; the work for each kilogram of steam rises as the cut off is shortened, at the cost of a smaller pull in each stroke.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·rail2.5.1</span><span class="ph understand">understand</span>Why does cutting the steam off early in the stroke get more work from each kilogram of steam, and what does it cost?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12rail26">
+  <h2 class="sthead"><span class="stno">12rail26</span>One Lever for Direction and Cut Off</h2>
+  <p data-pid="d3695c">Terry drives an engine whose valves are moved by rods outside the wheels. A small crank on the main crank pin rocks a curved slotted link to and fro. A block slides in the slot, and a rod from the block drives the valve. A screw in the cab, the reverser, raises or lowers the block in the link. A second lever takes a little motion from the crosshead and adds it, which gives the overlap and the lead.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>block in the link</th><th>valve travel</th><th>cut off</th><th>used for</th></tr>
+    <tr><th>far end, one way</th><td>longest</td><td>about three quarters</td><td>starting forward</td></tr>
+    <tr><th>nearer the middle</th><td>shorter</td><td>about a sixth to a quarter</td><td>running fast forward</td></tr>
+    <tr><th>middle</th><td>only the crosshead’s part</td><td>no steam to speak of</td><td>coasting</td></tr>
+    <tr><th>other end</th><td>longest, reversed</td><td>about three quarters</td><td>starting backward</td></tr>
+  </table></div>
+  <p data-pid="8a1e9e">At speed the wheels turn many times a second, and each turn wants four fillings of a cylinder with steam, up to the cut off. A long cut off at speed would empty the boiler faster than any fire could fill it. So Terry starts in full gear and winds the block toward the middle as the train gathers speed, and the boiler keeps up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: wheels 1.8 m across at 25 m a second">
+\tfrac{25}{\pi \times 1.8} \approx 4.4 @@ turns a second
+4 \times 4.4 \times 0.137 \approx 2.4 \text{ m}^3 @@ each filling 0.196 × 0.7 m³, full stroke
+\htmlClass{new}{0.15 \times 2.4 \approx 0.36 \text{ m}^3} @@ at a cut off of 0.15
+  </pre>
+  <p data-pid="d717b9">Valve-gear technique: <b>drive each valve from the turning axle through a slotted link whose block the driver moves; the block’s place in the link sets both the direction and the cut off, from long in full gear for starting, through short cut off for speed, to the middle where almost no steam is let in; a second motion from the crosshead gives the overlap and the lead.</b> An older pattern uses two eccentrics on the axle for each valve, one set for forward and one for back, joined by a link that is lifted to choose between them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·rail2.6.1</span><span class="ph understand">understand</span>How does one lever in the cab set both the direction and the cut off, and why is the cut off shortened as the train gathers speed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12rail27">
+  <h2 class="sthead"><span class="stno">12rail27</span>The Pull From One Turn of the Wheel</h2>
+  <p data-pid="c8f2bb">How hard can Jean’s engine pull at the coupling when it starts? Follow one turn of the driving wheels. Each of the two cylinders makes two strokes, and each stroke does work equal to the push times the stroke (12phys8). In that turn the train moves the length of the wheel’s rim, π times its width D. The work done by the steam equals the pull times that distance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pull from the work of one turn">
+2 \times 2 \times p\, \tfrac{\pi}{4} d^2 s @@ two cylinders, both strokes
+F \times \pi D @@ pull times rim length
+F = \tfrac{p\, d^2 s}{D} @@ set equal; π cancels
+\htmlClass{new}{F = 0.85\, \tfrac{p\, d^2 s}{D}} @@ the usual rating
+  </pre>
+  <p data-pid="48ef76">The steam reaching the piston is never quite at boiler pressure, after its passage through the regulator, pipes and ports, so the usual rating takes 0.85 of it. From here on, that pull is the engine’s <i>rated pull</i>. It is a pull at the start, in full gear; at speed the boiler cannot feed full strokes, and the pull falls.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s engine, 60 t on its driving wheels">
+0.85 \times \tfrac{1.5 \times 10^6 \times 0.25 \times 0.7}{1.8} \approx 124\,000 \text{ N} @@ rated pull
+60\,000 \times 9.8 \times 0.25 \approx 147\,000 \text{ N} @@ grip on dry rail (9rail4)
+\htmlClass{new}{\tfrac{588\,000}{124\,000} \approx 4.7} @@ weight on drivers over pull
+  </pre>
+  <p data-pid="0332ed">Rated-pull technique: <b>the pull of a two-cylinder engine is about 0.85 times the boiler pressure times the cylinder’s width squared times the stroke, over the driving wheel’s width, from setting the work of one turn equal to the pull times the rim’s length; it must stay below the weight on the driving wheels times the grip share, and designers keep that weight about four times the pull or more, so the wheels do not spin.</b> Small wheels give a big pull and a low speed, big wheels the reverse, as a gear ratio does (12phys9).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·rail2.7.1</span><span class="ph understand">understand</span>How does setting the work of one turn of the wheels equal to the pull times the rim’s length give an engine’s pull, and what limits that pull from outside the engine?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12rail28">
+  <h2 class="sthead"><span class="stno">12rail28</span>Moves to Watch Out For</h2>
+  <p data-pid="80e124">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{pull} = p \times \text{piston area}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that is one piston’s push; the pull counts every stroke against the rim’s length (12rail27)
+F = \tfrac{p\, d^2 D}{s}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the stroke is on top and the wheel’s width below (12rail27)
+\text{two cranks set side by side}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; both could stop at a dead point together; set them a quarter turn apart (12rail23)
+\text{full gear at full speed}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it pulls, but empties the boiler faster than the fire can fill it (12rail26)
+\text{bigger cylinders, more pull, always}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; past the weight on the drivers times the grip share, the wheels spin (12rail27)
+\text{shut the steam at the stroke’s end}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the valve cuts off partway along so the steam can expand (12rail25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·rail2.8.1</span><span class="ph understand">understand</span>Which move above swaps the stroke and the wheel’s width, and how does counting the work of one turn put them right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">12·rail2.9.1</span><span class="tagq">do</span>For an engine whose boiler pressure, cylinder width, stroke, wheel width and weight on the driving wheels you choose, find its rated pull and the ratio of that weight to the pull.</div>
+  <div class="chq"><span class="chid">12·rail2.9.2</span><span class="tagq">make</span>Make a table of valve events for a valve with no overlap and one with a large overlap, and say how each changes the cut off and the steam each stroke takes.</div>
+  <div class="chq"><span class="chid">12·rail2.9.3</span><span class="tagq">converse</span>Expanding steam does more work for each kilogram. Decide whether the shortest possible cut off is therefore always best, and say what limits it.</div>
+  <div class="chq"><span class="chid">12·rail2.9.4</span><span class="tagq">edge</span>Say what the pull rule gives when the wheels are made very small and when they are made very large, and what in the engine or the track stops each extreme.</div>
+  <div class="chq"><span class="chid">12·rail2.9.5</span><span class="tagq">open</span>Steam engines turned only a small share of their coal’s heat into pull. Say what you would measure on a running engine to find where the rest went, and which loss you would try to cut first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r12aero5.html">← 12·aero5 · how does a piston aero engine cope with height?</a><a href="r12rail3.html">12·rail3 · how do trains climb mountains? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="b92da0">The engine is a <b>steam locomotive</b>; its boiler is a <b>fire-tube boiler</b> of the <b>locomotive</b> type, with a <b>firebox</b>, <b>boiler tubes</b> or <b>fire tubes</b>, a <b>smokebox</b> and a <b>steam dome</b>; the driver’s valve is the <b>regulator</b> or <b>throttle</b>. The nozzle is the <b>blastpipe</b>, the steam-jet pump the <b>injector</b>, the soft plug the <b>fusible plug</b>, and steam heated above boiling is <b>superheated</b> in a <b>superheater</b>. The crosshead, <b>connecting rod</b>, <b>crank pin</b> and <b>coupling rods</b> make up the <b>running gear</b>; the cylinders are <b>double-acting</b>, a dead point is a <b>dead centre</b>, and cranks a quarter turn apart are <b>quartered</b>. The valve is a <b>slide valve</b> or, as a pair of pistons on one rod, a <b>piston valve</b>, in a <b>steam chest</b>; overlap is <b>steam lap</b>, and the events are <b>admission</b>, <b>cutoff</b>, <b>release</b> and <b>compression</b>. Letting the steam expand is <b>expansive working</b>, and winding toward the middle is <b>notching up</b>; the middle is <b>mid gear</b>. The slotted link is the <b>expansion link</b>, its block the <b>die block</b>, the rod the <b>radius rod</b>, and the second lever the <b>combination lever</b>, together <b>Walschaerts valve gear</b>; the older pattern with two eccentrics is <b>Stephenson valve gear</b>. The rated pull is the <b>nominal tractive effort</b>, its rule the <b>tractive effort formula</b>, and the weight on the driving wheels over it the <b>factor of adhesion</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="3a3041">Richard Trevithick ran a steam engine on rails at Penydarren in 1804, and George and Robert Stephenson’s Rocket of 1829 brought together many fire tubes and a blast up the chimney. Marc Seguin built a boiler with many tubes in France at about the same time. The link motion named for Stephenson was worked out at his firm’s works in 1842, by William Williams and William Howe. Egide Walschaerts of Belgium devised his valve gear in 1844, and Edmund Heusinger von Waldegg reached the same design in Germany a few years later. Henri Giffard patented the injector in 1858, and Wilhelm Schmidt made the superheater practical in the 1890s. The tractive effort rule with its factor of 0.85 became the usual rating in American practice.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

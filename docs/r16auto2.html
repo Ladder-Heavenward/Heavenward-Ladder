@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·auto2 · How Do Cams Open the Valves?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16auto.html">← 16·auto how does an engine breathe?</a><a href="r16auto3.html">next: 16·auto3 how do wings and diffusers push a car down? →</a></p>
+  <div class="tags"><span class="tag vcls">car</span><span class="tag auto">16·auto2 · road vehicles</span></div>
+  <h1>How Do Cams Open the Valves?</h1>
+  <p data-pid="a92441">How do cams open the valves? In a car engine turning 6000 times a minute, each valve is pushed open and let shut 50 times a second, and it must open and close at the right crank angle, lift far enough to let the air through, and never lose touch with the cam that drives it. 15mech built a smooth lift from a chosen acceleration. This page puts that lift on a real camshaft: it turns the cam at half the crank’s speed, takes up the valve’s gap with a gentle ramp, finds the engine speed where the spring can no longer hold the valve to the cam, measures how much the valve breathes by the area under its lift with 16’s antiderivatives, sets the four opening and closing angles and their overlap, and then turns and switches the cams while the engine runs.</p>
+  <p class="gesture" data-pid="da14d2">Count every valve event in crank degrees, twice the cam’s. Meet the valve gently on a ramp, push hard on the flank where the cam drives, and slow gently over the nose where only the spring holds, since the force it needs grows as the square of the speed. The air let through goes with the area under the lift; the timing sets when, and the overlap is the angles where both valves are open. Turning a cam against its sprocket slides all its events together; switching or shrinking its lift changes how much.</p>
+</header>
+
+<section class="class step" data-step="16auto21">
+  <h2 class="sthead"><span class="stno">16auto21</span>A Shaft That Turns at Half the Crank’s Speed</h2>
+  <p data-pid="60d647">Evita’s car has a four-stroke engine with two camshafts on top of the cylinder head, one for the intake valves and one for the exhaust. A toothed belt runs from a sprocket of 21 teeth on the crank to a sprocket of 42 teeth on each camshaft. Each cylinder takes in air once in two turns of the crank (5auto1), so each valve must open once in two turns.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s cam drive">
+42 \div 21 = 2 @@ crank turns for one cam turn (12phys9)
+\text{intake lobe open over } 115^\circ \text{ of cam} @@ 
+\htmlClass{new}{115 \times 2 = 230^\circ \text{ of crank}} @@ how makers quote it
+  </pre>
+  <p data-pid="f2d67a">Each cam is an egg-shaped lobe on its shaft: a round part, where the valve rests shut, and a raised part with two sloping flanks and a nose. On Evita’s engine the cam presses straight down on a cup, the bucket, that sits over the end of the valve’s stem. Older engines keep one camshaft low in the block, beside the crank, and pass its lift up long pushrods to rocker arms that press the valves; others put a rocking finger between the cam and the valve.</p>
+  <p data-pid="7dfd9c">From here on, the <i>duration</i> of a valve is the crank angle over which it is open. The fewer and lighter the parts between cam and valve, the less mass the spring must hold back, and footing 3 shows why that lets the engine turn faster. Cam technique: <b>a four-stroke engine drives its camshafts at half the crank’s speed, by a belt, chain or gears with twice the teeth on the cam, so every valve event is counted in crank degrees, twice the cam’s; the cam acts on the valve directly through a bucket, or through a finger, a rocker or a pushrod, each adding mass.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·auto2.1.1</span><span class="ph understand">understand</span>Why does a four-stroke engine turn its camshaft at half the crank’s speed, and how are a valve’s angles counted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16auto22">
+  <h2 class="sthead"><span class="stno">16auto22</span>A Gap, and a Ramp to Close It Gently</h2>
+  <p data-pid="f7288e">When the valve is shut, Evita’s engine leaves a small gap, 0.2 millimetres, between the cam’s round part and the bucket. The valve and its stem grow longer as they heat up; without a gap, a hot valve would be held a little open and would never sit firm on its seat, which is where it sheds its heat into the head.</p>
+  <p data-pid="650829">So the cam does not begin its lift on the flank. It begins with a gentle ramp, rising at a small steady slope, that takes up the gap at a low speed; only then does the steep flank begin. The same ramp lets the valve down softly onto its seat at the end. With the cam turning steadily, the valve’s speed in time is its lift’s slope against cam angle times the degrees turned each second (13j).</p>
+  <pre class="lines" data-k="ember" data-label="this page: meeting the bucket at 6000 turns a minute">
+3000 \text{ cam turns a minute} = 18\,000^\circ/\text{s} @@ half the crank
+\text{ramp: } 0.3 \text{ mm over } 30^\circ = 0.01 \text{ mm}/^\circ @@ 
+\htmlClass{new}{0.01 \times 18\,000 = 180 \text{ mm/s}} @@ the meeting speed
+\text{no ramp, mid-flank: } 0.15 \times 18\,000 = 2.7 \text{ m/s} @@ a hammer blow (15mech2)
+  </pre>
+  <p data-pid="c0cab4">From here on, a <i>meeting ramp</i> is that gentle rise at the start and end of a lobe. Many engines take up the gap instead with a bucket or lifter holding a small plunger in oil from the engine’s oil supply: the plunger grows until the gap is gone, and leaks back just enough to let the valve shut as parts grow. Ramp technique: <b>leave a gap when the valve is shut so it always seats as parts grow with heat, and start and end each lobe with a ramp of small steady slope that takes up the gap at a low meeting speed, the ramp’s slope times the cam’s turning rate; or close the gap with an oil-filled plunger that adjusts itself.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·auto2.2.1</span><span class="ph understand">understand</span>Why does a valve train need a gap when the valve is shut, and how does a ramp on the cam keep the gap from hammering the valve?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16auto23">
+  <h2 class="sthead"><span class="stno">16auto23</span>A Spring That Must Hold Over the Nose</h2>
+  <p data-pid="5a6186">On the flank, the cam pushes the bucket up and speeds the valve. Past the middle of the rise the valve must slow, and over the nose the cam’s surface falls away faster than the valve would fall on its own. Nothing but the valve spring pulls the valve back after it. If the spring is too weak, the bucket leaves the cam, the valve flies on, and then it lands late with a blow.</p>
+  <p data-pid="c54bf1">From here on, <i>float</i> is the valve losing touch with its cam. The moving mass is the valve, the bucket, the cap that holds the spring and about a third of the spring itself; on Evita’s engine 0.1 kilograms. Over the nose the lift’s second slope against cam angle is minus 0.004 millimetres per degree squared, and by 13j twice over, the acceleration in time is that times the turning rate squared.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the pull the spring must give over the nose">
+a = 0.004 \times 10^{-3} \times 18\,000^2 @@ m/s², at 6000 turns a minute
+a \approx 1300 \text{ m/s}^2 @@ 
+F = 0.1 \times 1300 = 130 \text{ N} @@ needed from the spring
+\text{spring there: } 260 \text{ N} = 2 \times 130 @@ 
+\htmlClass{new}{\text{float at } 6000\sqrt{2} \approx 8500} @@ turns a minute
+  </pre>
+  <p data-pid="c583cc">Float technique: <b>over the nose only the spring keeps the follower on the cam, so the spring’s force there must be at least the moving mass times the deceleration, which is the lift’s second slope against angle times the turning rate squared; the needed force grows as the square of the engine speed, so float comes at the present speed times the square root of the spring’s force over the force needed now.</b> A stiffer spring raises the limit but loads the cam and wastes power in rubbing, so makers lighten the parts first: a bucket on the valve rather than a pushrod and rocker. A few racing engines close the valve with a second cam instead of a spring.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·auto2.3.1</span><span class="ph understand">understand</span>What keeps a valve on its cam over the nose, and why does the engine speed at which it floats grow only as the square root of the spring’s force?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16auto24">
+  <h2 class="sthead"><span class="stno">16auto24</span>How Much the Valve Breathes: the Area Under the Lift</h2>
+  <p data-pid="5c765d">Air passes the valve through the ring-shaped gap between the valve’s edge and its seat. That gap’s area is the way round the valve’s edge times the lift, so the air a valve can let through over one opening goes with the area under its lift against angle. Two of Evita’s design choices for one rise, each of lift h over a fraction u of the rise running from 0 to 1, are both made of straight pieces of acceleration as in 15mech4.</p>
+  <p data-pid="75981c">From here on, the <i>lift area</i> is the area under the lift against angle over an opening. The first choice is 15mech3’s: steady acceleration 4h for the first half, steady slowing 4h for the second; its lift area over the rise is h/2. The second pushes harder for the first third, where the cam drives, and slows more gently for the other two thirds, where the spring must hold.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the second rise, by antiderivatives (16c)">
+u \le \tfrac13:\ s = 3h\,u^2 @@ acceleration 6h
+u \ge \tfrac13:\ s = h - \tfrac{3h}{2}(1-u)^2 @@ slowing 3h
+\int_0^{1/3} 3h\,u^2\,du = \big[h u^3\big]_0^{1/3} = \tfrac{h}{27} @@ 
+\int_{1/3}^1 s\,du = \big[h u + \tfrac{h}{2}(1-u)^3\big]_{1/3}^{1} @@ straight inside (16d)
+= h - \tfrac{h}{3} - \tfrac{4h}{27} = \tfrac{14h}{27} @@ 
+\htmlClass{new}{\text{lift area} = \tfrac{15h}{27} = \tfrac{5h}{9} > \tfrac{h}{2}} @@ and a gentler nose
+  </pre>
+  <p data-pid="fd52ca">The second rise opens the valve wider sooner, so it breathes more in the same angle, and it asks the spring for three quarters of the first rise’s slowing, so it floats later. It pays on the flank, where the cam presses hard on the bucket and wears its face. Real cams round off every corner of the acceleration (15mech5), but keep this lopsided shape.</p>
+  <p data-pid="abf6d9">Lift-area technique: <b>the air a valve passes over an opening goes with the area under its lift against angle, found by antiderivatives; for a set lift and duration, accelerate hard and briefly on the opening flank, where the cam drives, and slow gently for longer over the nose, where the spring must hold, which gains lift area and eases the spring at the cost of a harder push on the flank.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·auto2.4.1</span><span class="ph understand">understand</span>Why does the area under a valve’s lift measure how much it breathes, and why are real cam rises lopsided, with a short hard push and a long gentle slowing?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16auto25">
+  <h2 class="sthead"><span class="stno">16auto25</span>Four Angles and the Overlap</h2>
+  <p data-pid="73e788">Evita’s maker states four angles for each cylinder, counted on the crank from the top of the stroke where the piston changes from pushing out exhaust to drawing in air: the intake opens 10 degrees before that top and closes 40 degrees after the bottom; the exhaust opens 50 degrees before the bottom of the firing stroke and closes 10 degrees after the top.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s valve timing">
+\text{intake: } 10 + 180 + 40 = 230^\circ @@ its duration
+\text{exhaust: } 50 + 180 + 10 = 240^\circ @@ 
+\text{overlap: } 10 + 10 = 20^\circ @@ both open around the top
+\text{intake centre: } \tfrac{-10 + 220}{2} = 105^\circ \text{ after top} @@ 
+\text{exhaust centre: } \tfrac{-230 + 10}{2} = -110^\circ @@ 110 before top
+\htmlClass{new}{\text{centres apart: } \tfrac{105 + 110}{2} = 107.5^\circ \text{ of cam}} @@ 
+  </pre>
+  <p data-pid="4b2e6d">Each angle is chosen. The intake shuts well after the bottom because the air in the intake pipe is still moving in and keeps packing the cylinder as the piston starts up (16auto6). The exhaust opens before the bottom, giving up a little push, so the burnt gas rushes out under its own pressure, as the higher port did in 16auto1. Around the top, the gas rushing out of the exhaust draws fresh air in behind it while both valves are open.</p>
+  <p data-pid="6e2df2">From here on, the <i>overlap</i> is the crank angle where both valves are open, the intake’s opening before the top plus the exhaust’s closing after it. Timing technique: <b>a valve’s timing is four crank angles, intake open and close, exhaust open and close, counted from the tops and bottoms of the stroke; the durations, the overlap and the angle between the two lobes’ centres follow from them, and each angle trades a gain at high engine speed, where moving gas fills and empties the cylinder, against a loss at low speed.</b> At idle the intake pipe is far below the outside pressure, so in a large overlap burnt gas runs back into it and the engine runs rough.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·auto2.5.1</span><span class="ph understand">understand</span>How are a valve’s four timing angles set against the tops and bottoms of the stroke, and what does the overlap gain at high engine speeds and cost at low ones?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16auto26">
+  <h2 class="sthead"><span class="stno">16auto26</span>Turning a Cam Against Its Sprocket</h2>
+  <p data-pid="980620">No one set of angles suits every engine speed. So Evita’s intake cam is not fixed to its sprocket. The sprocket carries a housing, and the camshaft carries a hub with vanes that sit in chambers inside it. The engine’s computer works a small valve that sends engine oil to one side of the vanes or the other, and the hub turns the cam up to 25 degrees of cam ahead of the sprocket or back, and holds it there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the intake cam turned 10 cam degrees ahead">
+10^\circ \text{ of cam} = 20^\circ \text{ of crank} @@ 
+\text{opens } 30^\circ \text{ before top},\ \text{closes } 20^\circ \text{ after bottom} @@ 
+\text{duration: } 30 + 180 + 20 = 230^\circ @@ unchanged
+\htmlClass{new}{\text{overlap: } 30 + 10 = 40^\circ} @@ up by the shift
+  </pre>
+  <p data-pid="444d09">From here on, a <i>cam turner</i> is that hub and housing. The computer reads engine speed and load and sets the turn from a map. At idle it keeps the overlap small. At middle speeds with the throttle wide it brings the intake earlier, so it shuts before the rising piston pushes air back out. At high speeds it lets the intake shut late, to use the moving air. At light load it may shut the intake very late, pushing some air back so the throttle opens wider and the engine spends less work drawing air through it, or widen the overlap to keep some burnt gas in, which cools the burning and cuts the oxides of nitrogen (15auto26).</p>
+  <p data-pid="314b31">Cam-turning technique: <b>turning a camshaft against its sprocket slides all of its events by the same crank angle, twice the cam’s, and leaves each duration unchanged; turning the intake earlier or the exhaust later each widens the overlap by the shift, so the computer sets each cam’s turn for the speed and load.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·auto2.6.1</span><span class="ph understand">understand</span>What does turning a camshaft against its sprocket change about a valve’s timing and what does it leave alone, and how does it change the overlap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16auto27">
+  <h2 class="sthead"><span class="stno">16auto27</span>Changing the Lift Itself</h2>
+  <p data-pid="cca846">Turning a cam slides its events but cannot make it open wider or longer. Some engines switch lobes. On Randy’s car, each pair of intake valves has two rocker arms on mild lobes and a third arm between them on a tall lobe that at low speed swings free. Above a set speed, oil pressure pushes a pin through all three arms and locks them, so both valves follow the tall lobe.</p>
+  <p data-pid="2dcc63">The lift area grows as lift times duration for the same shape of lobe: stretching the angle stretches the area by the same factor by the straight-inside technique (16d), and scaling the lift scales it too (16f).</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s two lobes">
+\text{mild: } 6 \text{ mm over } 200^\circ @@ 
+\text{tall: } 10 \text{ mm over } 260^\circ @@ 
+\dfrac{10 \times 260}{6 \times 200} = \dfrac{2600}{1200} @@ 
+\htmlClass{new}{\approx 2.2 \text{ times the lift area}} @@ for each opening
+  </pre>
+  <p data-pid="63b47e">Other engines change the lift by any amount. In one kind, an extra lever between cam and valve rocks about a point that a small motor moves, so the lift runs from a fraction of a millimetre to full; the valve itself then sets how much air goes in, and the throttle plate can stay wide open. In another, the cam pushes on a column of oil that pushes the valve, and a fast valve controlled by the computer lets oil out to close the valve early.</p>
+  <p data-pid="d5c1c3">Lift-change technique: <b>where turning a cam cannot give enough, change the lift and duration themselves, by switching between a mild lobe and a tall one with a locking pin, or by a lever or an oil column that shrinks the lift continuously; the lift area goes as lift times duration, and an engine whose valves set the air it takes in needs little throttling.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·auto2.7.1</span><span class="ph understand">understand</span>How do switched lobes and continuously varied lift change what a valve does beyond what turning the cam can, and how does the lift area scale with lift and duration?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16auto28">
+  <h2 class="sthead"><span class="stno">16auto28</span>Moves to Watch Out For</h2>
+  <p data-pid="819693">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{duration in cam degrees}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; makers count crank degrees, twice the cam’s (16auto21)
+\text{shut valve, no gap}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; parts grow with heat and would hold the valve off its seat (16auto22)
+\text{twice the spring, twice the speed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the needed force goes as the speed squared, so float comes at √2 times (16auto23)
+\text{stiffer spring, every time}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it loads the cam and wastes power in rubbing; lighten the parts first (16auto23)
+\text{lift area} = \text{lift} \times \text{duration}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only a share of it, set by the lobe’s shape, found by antiderivatives (16auto24)
+\text{turning the cam stretches the duration}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it slides every event by the same angle; the duration is unchanged (16auto26)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·auto2.8.1</span><span class="ph understand">understand</span>Which move above takes turning a camshaft against its sprocket for a change of duration, and what does turning actually change?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·auto2.9.1</span><span class="tagq">do</span>Given the four timing angles of a valve set, find each duration, the overlap, the centre of each lobe and the angle between the centres, then find all of them again after the intake cam is turned a chosen amount.</div>
+  <div class="chq"><span class="chid">16·auto2.9.2</span><span class="tagq">make</span>Build a cam rise of straight pieces of acceleration that has more lift area than the even rise but no harder slowing over the nose, and find its lift area by antiderivatives.</div>
+  <div class="chq"><span class="chid">16·auto2.9.3</span><span class="tagq">converse</span>Float comes later when the spring’s force over the nose is larger. Decide whether a cam whose rise has larger lift area must float sooner, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">16·auto2.9.4</span><span class="tagq">edge</span>Say what happens to the overlap, and to how an engine idles, as the intake is turned ever earlier; and what the lift area becomes as a switched lobe’s lift shrinks toward nothing.</div>
+  <div class="chq"><span class="chid">16·auto2.9.5</span><span class="tagq">open</span>An engine with fully free valves, each opened and closed at any moment by its own driver, would need no camshaft. Say what such a valve must do at high engine speed that a cam does for free, and what makes it hard.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16auto.html">← 16·auto · how does an engine breathe?</a><a href="r16auto3.html">16·auto3 · how do wings and diffusers push a car down? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="cc1f9e">The cam’s round part is its <b>base circle</b>, then the <b>flanks</b> and the <b>nose</b> of the <b>lobe</b>; the follower is a <b>bucket tappet</b>, a <b>finger follower</b> or <b>rocker arm</b>, and the layouts are <b>overhead valve</b> (OHV, with <b>pushrods</b>), <b>single overhead cam</b> (SOHC) and <b>double overhead cam</b> (DOHC), driven by a <b>timing belt</b>, <b>timing chain</b> or gears. The gap is <b>valve clearance</b> or <b>valve lash</b>, the meeting ramp a <b>clearance ramp</b>, and the oil plunger a <b>hydraulic tappet</b> or <b>hydraulic lifter</b>. Float is <b>valve float</b>, the cap the <b>spring retainer</b>, and a second cam that closes the valve a <b>desmodromic valve</b>. The lift area is the <b>lift area</b> or <b>time-area</b>, and the gap round the valve the <b>curtain area</b>. The four angles are <b>intake valve opening</b> and <b>closing</b> and <b>exhaust valve opening</b> and <b>closing</b> (IVO, IVC, EVO, EVC) against <b>top dead centre</b> and <b>bottom dead centre</b>; the overlap is <b>valve overlap</b>, and the angle between the centres the <b>lobe separation angle</b>. Turning a cam is <b>variable valve timing</b> by a <b>cam phaser</b> of the <b>vane type</b>, worked by an <b>oil control valve</b>; very late intake closing runs a <b>Miller</b> or <b>Atkinson cycle</b>, and burnt gas kept in is <b>internal exhaust gas recirculation</b>. Switched lobes are <b>cam profile switching</b>, as in Honda’s <b>VTEC</b>; the motor-moved lever is <b>continuously variable valve lift</b>, as in BMW’s <b>Valvetronic</b>, and the oil column an <b>electro-hydraulic</b> valve drive, as in <b>MultiAir</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="7ffbe8">Overhead camshafts appeared in the first years of the twentieth century, and Ernest Henry’s twin-cam Peugeot racing engine of 1912 set the pattern for fast engines. Mercedes-Benz raced desmodromic valves in 1954, and Fabio Taglioni brought them to Ducati motorcycles from 1956. James Atkinson patented his late-closing cycle in 1882 and Ralph Miller his in the 1940s. Alfa Romeo sold the first car with a cam phaser in 1980. Honda brought lobe switching to its cars in 1989, BMW continuously varied lift in 2001, and Fiat the oil-column drive in 2009.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

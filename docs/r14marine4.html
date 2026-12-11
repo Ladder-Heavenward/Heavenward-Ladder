@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·marine4 · How Is a Craft Powered Under Water?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14space2.html">← 14·space2 how does a rover cross rough ground?</a><a href="r14concl.html">next: 14·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag vcls">submersible</span><span class="tag marine">14·marine4 · boats and ships</span></div>
+  <h1>How Is a Craft Powered Under Water?</h1>
+  <p data-pid="b696ee">How is a craft powered under water? Down in the deep sea every part is squeezed by hundreds of bar, there is no air for an engine, and no one is aboard to fix a fault. A craft can carry its energy in a battery, or be fed from a ship down a cable; either way it is driven by electric motors turning propellers. This page weighs a battery in a strong dry housing against one that lets the sea’s push in, follows the electric thruster from the motor to its duct, sends power down several kilometres of cable and finds the most it can carry, and then follows the cable’s own weight and drag to the cage that hangs on its end.</p>
+  <p class="gesture" data-pid="10b1ae">A housing that keeps the sea out must have walls in proportion to the depth (9nav58); a battery that lets the push in through oil needs no thick walls, only a way to take up the oil’s shrinking. Down a cable of resistance R from a push V, the power delivered is VI less I²R, greatest at I = V/(2R): so the push is raised until the current, the drop and the loss are small. The cable’s weight hangs from the ship; its drag in a current, half the density times the speed squared times its width, is why the vehicle flies on a short light tether from a heavy cage.</p>
+</header>
+
+<section class="class step" data-step="14marine41">
+  <h2 class="sthead"><span class="stno">14marine41</span>A Dry Box Against the Deep</h2>
+  <p data-pid="e83b70">Evita’s team runs a survey craft that swims a planned route with no cable, rated to 6,000 m. It carries about 20 kWh of lithium-ion cells. The obvious way to keep them dry is a strong tube with the cells inside at the push of air, as a submarine keeps its crew. By 9nav58, the push at 6,000 m is about 601 bar, 60 MPa, and a round wall needs a thickness of the push times the radius over the strength, times the safety factor.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a titanium tube 0.4 m across, 1 m long">
+t = \tfrac{60 \times 0.2}{830} \times 1.5 \approx 0.022 \text{ m} @@ wall thickness
+2\pi \times 0.2 \times 1 \times 0.022 \approx 0.027 \text{ m}^3 @@ volume of wall
+\htmlClass{new}{0.027 \times 4430 \approx 120 \text{ kg}} @@ before the end caps
+  </pre>
+  <p data-pid="606d81">The cells themselves weigh about 100 kg. So the dry tube, with its end caps and the seals and plugs where every wire must pass through, weighs more than what it protects, and every kilogram must be floated back up by foam that adds size and drag. Each opening is a place to leak, and a tube that floods at depth takes the whole battery with it. Real tubes also fail by buckling before the metal yields, so they are tested to depth.</p>
+  <p data-pid="9ab46e">One-atmosphere technique: <b>a battery kept dry at the push of air needs a housing whose wall grows with the depth push times its radius over the metal’s strength, times a safety factor; in the deep sea that housing, its end caps and its sealed openings weigh as much as the cells or more, and all of it must be floated with foam.</b> Crewed submersibles that need a dry sphere for people often keep the battery outside it for this reason.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·marine4.1.1</span><span class="ph understand">understand</span>Why does a battery kept dry at the push of air become so heavy on a craft built for great depth?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14marine42">
+  <h2 class="sthead"><span class="stno">14marine42</span>A Battery That Lets the Sea Push In</h2>
+  <p data-pid="699d43">The other way is to let the push in. Evita’s cells sit in a thin box filled to the last corner with an oil that does not carry current. A flexible bag or a sprung piston, open to the sea on one side and to the oil on the other, passes the sea’s push to the oil. From here on, that part is the <i>compensator</i>. Inside and outside are then at the same push, and a box of thin plastic or aluminium is enough, since nothing squeezes it from one side only.</p>
+  <p data-pid="94a464">Only parts with no hidden gas survive this. Flat pouch cells, whose layers are stacked solid in a soft foil, take 600 bar with little change; cells in rigid cans with a pocket of gas inside may crush or vent and must be proved by test. The electronics that watch each cell’s voltage and temperature are chosen and tested the same way, or potted solid, and every space is filled with oil, since air at depth is squeezed to almost nothing.</p>
+  <p data-pid="49ffda">Oil shrinks under push and in the cold, so the compensator must have room to take it up. For mineral oils the squeeze is roughly 4 percent at 600 bar, and cooling from the 20 °C of the deck to the 2 °C of the deep shrinks it about 1.3 percent more.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s box, 30 litres of oil">
+30 \times 0.04 = 1.2 \text{ L} @@ squeezed by the push
+30 \times 0.013 \approx 0.4 \text{ L} @@ shrunk by the cold
+\htmlClass{new}{\text{compensator stroke} \ge 1.6 \text{ L}} @@ plus a margin
+  </pre>
+  <p data-pid="b9cf52">The compensator is set to hold the oil a little above the sea’s push, so that any leak lets oil out rather than water in. In cold water the cells’ hidden resistance rises (7phys42) and they give less of their energy, so 9nav510’s endurance sum is done with the cold figures.</p>
+  <p data-pid="72eb47">Compensated technique: <b>a battery whose cells sit in a thin box filled with oil, held at the sea’s push by a compensator, needs no thick walls, provided every part inside has no gas space; the compensator must take up the oil’s shrinking under push and cold, and is set a little above the sea’s push so leaks run outward.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·marine4.2.1</span><span class="ph understand">understand</span>How does filling a battery box with oil and a compensator let it work at great depth without thick walls, and what must be true of everything inside it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14marine43">
+  <h2 class="sthead"><span class="stno">14marine43</span>The Electric Thruster</h2>
+  <p data-pid="7dcaf3">Evita’s craft and every working vehicle at depth are driven by electric thrusters: a motor turning a propeller, usually inside a short duct. The motor has no brushes. Its turning part carries magnets, its fixed part carries the coils, and a controller switches current from coil to coil as a sensor reports where the magnets are. By 14elec1 the motor’s push-back grows with its speed, so the controller’s average push sets the speed.</p>
+  <p data-pid="d35dea">Two ways keep the sea out of the motor. One fills the motor with oil held at the sea’s push by a small compensator, so the seal round the shaft only keeps out a little water against a small difference. The other leaves the motor dry in a sealed can and turns the propeller through a thin wall by magnets on both sides, so no shaft passes through at all; it can slip if the propeller jams.</p>
+  <p data-pid="d734dd">A vehicle that must push hard at low speed, holding still against a current, wants 14mech33’s duct. For a duct 0.25 m across, 0.049 m² of disc, giving 400 N of thrust:</p>
+  <pre class="lines" data-k="ember" data-label="this page: one ducted thruster, held still">
+w = \sqrt{400 \div (1025 \times 0.049)} \approx 2.8 \text{ m/s} @@ speed through the duct
+P = \tfrac12 \times 400 \times 2.8 \approx 560 \text{ W} @@ the least, by 14mech33
+\htmlClass{new}{\approx 1.1 \text{ kW drawn}} @@ propeller and motor about half
+  </pre>
+  <p data-pid="9f9d52">Thrust grows as the turns squared (14mech32), so the control computer turns a thrust request into a speed by a square root. Most thrusters push less backward than forward, since the blades and the duct are shaped for one way. A vehicle carries several, some set at an angle across the hull so that together they push it forward, sideways or round on the spot, and others standing upright to raise and lower it.</p>
+  <p data-pid="645ce4">Thruster technique: <b>an underwater thruster is a brushless electric motor, kept from the sea by oil at the sea’s push or by a sealed can and a magnetic coupling, turning a propeller in a duct; the duct gives more thrust for the power when the vehicle is nearly still, thrust is set through the speed as its square, and several thrusters at angles move the vehicle in every direction.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·marine4.3.1</span><span class="ph understand">understand</span>How is an electric thruster kept working at great depth, and why do working vehicles use ducted propellers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14marine44">
+  <h2 class="sthead"><span class="stno">14marine44</span>Power Down a Long Cable</h2>
+  <p data-pid="7c5013">Mike pilots a heavy working vehicle from a ship. It needs about 100 kW, mostly for an electric motor that drives a hydraulic pump for its arms and tools, and it hangs at the end of 3,000 m of cable. From here on, that armoured cable from the ship is the <i>umbilical</i>. Its copper there and back is 6,000 m; with 16 mm² conductors and 9elec1’s 0.017 for copper:</p>
+  <pre class="lines" data-k="ember" data-label="this page: the umbilical’s copper">
+R = 0.017 \times 6000 \div 16 \approx 6.4\ \Omega @@ there and back
+P(I) = VI - I^2 R @@ sent, less heat in the cable (9elec2)
+P'(I) = V - 2IR = 0 \Rightarrow I = \tfrac{V}{2R} @@ the top (14a)
+\htmlClass{new}{P_{\max} = \dfrac{V^2}{4R}} @@ half the sent power arrives
+  </pre>
+  <p data-pid="6fd399">So the push sets a ceiling. At 600 V the most this cable can ever deliver is 600 squared over 25.6, about 14 kW, far short of 100 kW, however thick the fuse. At 3,000 V the ceiling is about 350 kW, and 100 kW needs a current found by 8i’s quadratic formula:</p>
+  <pre class="lines" data-k="ember" data-label="this page: 100 kW at 3,000 V">
+6.4\, I^2 - 3000\, I + 100\,000 = 0 @@ 
+I = \tfrac{3000 - \sqrt{3000^2 - 2\,560\,000}}{12.8} \approx 36 \text{ A} @@ the smaller root
+36^2 \times 6.4 \approx 8.3 \text{ kW} @@ heat in the cable
+\htmlClass{new}{3000 - 36 \times 6.4 \approx 2770 \text{ V}} @@ push at the vehicle
+  </pre>
+  <p data-pid="99a6e0">So umbilicals carry power at several thousand volts, and a transformer in an oil-filled housing on the vehicle or its cage steps it down. The same cable carries glass fibres for the video and the commands, which take no power and catch no electrical noise, so the pilot sees and steers in real time from the ship. Small inspection vehicles near the surface manage on a few hundred volts down a short light tether.</p>
+  <p data-pid="ff607b">Umbilical-power technique: <b>power sent down a cable of resistance R from a push V arrives as VI less I²R, which is greatest, V²/4R, when half of it heats the cable; so a deep vehicle is fed at thousands of volts, keeping the current, the drop and the heat small, and stepped down by a transformer at the far end.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·marine4.4.1</span><span class="ph understand">understand</span>Why must power for a deep working vehicle be sent down its cable at a high push, and what sets the most a cable can deliver?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14marine45">
+  <h2 class="sthead"><span class="stno">14marine45</span>The Cable’s Weight, the Current’s Pull, and the Cage</h2>
+  <p data-pid="db57e5">Mike’s umbilical is wound round with two layers of steel wires, laid in opposite directions so it does not twist under load, and it carries the vehicle’s weight as well as its own. By 12cvl10, the top holds the weight in water of all that hangs. In water it weighs about 20 N a metre; the vehicle and its cage weigh about 40,000 N in water.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the umbilical at 3,000 m">
+20 \times 3000 = 60\,000 \text{ N} @@ the cable itself
+\htmlClass{new}{60\,000 + 40\,000 = 100\,000 \text{ N}} @@ at the ship’s sheave
+  </pre>
+  <p data-pid="457cb3">A crane that cancels the ship’s heave, 12cvl10’s cushion again, keeps that load steady. The current is the other pull. Water flowing past a cable pushes on it with half the density times the speed squared times its width, times a figure near 1.2. In a current of 0.5 m/s:</p>
+  <pre class="lines" data-k="ember" data-label="this page: drag in a current of 0.5 m/s">
+\tfrac12 \times 1025 \times 0.25 \times 0.035 \times 1.2 \approx 5.4 @@ N a metre, umbilical
+5.4 \times 3000 \approx 16\,000 \text{ N} @@ on the whole umbilical
+\tfrac12 \times 1025 \times 0.25 \times 0.025 \times 1.2 \approx 3.8 @@ N a metre, light tether
+\htmlClass{new}{3.8 \times 200 \approx 770 \text{ N}} @@ on 200 m of it
+  </pre>
+  <p data-pid="bb2170">The vehicle’s thrusters give perhaps 2,000 N in all, so it could never drag the umbilical about. So the umbilical ends in a heavy steel cage or a cap that hangs straight down near the work, its weight holding it there. From here on, that is the <i>tether manager</i>. The vehicle swims out from it on a light tether, a few hundred metres long, wrapped in foam so it nearly floats, which a winch in the tether manager pays out and takes in. The vehicle pulls only the tether, and the ship’s heave stops at the cage.</p>
+  <p data-pid="c1c946">Tether-manager technique: <b>the armoured umbilical holds the weight in water of itself and all below it, and its drag in a current, half the density times the speed squared times its width times a figure, summed over kilometres, is far beyond any vehicle’s thrust; so it ends in a heavy cage or cap near the work, from which the vehicle flies on a short, slim, nearly floating tether whose drag its thrusters can beat.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·marine4.5.1</span><span class="ph understand">understand</span>Why does a deep working vehicle fly from a cage at the end of its umbilical instead of pulling the umbilical itself?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14marine46">
+  <h2 class="sthead"><span class="stno">14marine46</span>Moves to Watch Out For</h2>
+  <p data-pid="7df1da">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{thicker walls for every deep battery}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; let the push in through oil, and thin walls do (14marine42)
+\text{any cell will take the push in oil}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only cells with no hidden gas; rigid cans must be proved (14marine42)
+\text{fill the compensator full on deck}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; it must have room for the oil to shrink under push and cold (14marine42)
+\text{a shaft seal against the full sea push} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; possible, but oil at the sea’s push or a magnetic coupling spares it (14marine43)
+\text{more current for more power down the cable}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; past V over 2R the power arriving falls; raise the push (14marine44)
+\text{let the vehicle tow its umbilical}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the current’s drag on kilometres of cable beats its thrust; use a cage (14marine45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·marine4.6.1</span><span class="ph understand">understand</span>Which move above tries to send more power down a long cable by drawing more current, and what limits the power that can arrive?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·marine4.7.1</span><span class="tagq">do</span>Choose a cable’s length, conductor size and push, and find the most power it can deliver and the current, heat and push at the far end for a load of your choosing.</div>
+  <div class="chq"><span class="chid">14·marine4.7.2</span><span class="tagq">make</span>Make a plan for the battery of a small survey craft for a depth of your choosing: the cells, the oil, the compensator’s stroke and how you would test it.</div>
+  <div class="chq"><span class="chid">14·marine4.7.3</span><span class="tagq">converse</span>A cable delivers most power when half the power sent heats it. Decide whether a vehicle’s cable should therefore be run at that point, and say what else matters.</div>
+  <div class="chq"><span class="chid">14·marine4.7.4</span><span class="tagq">edge</span>Say what happens to the drag on a vehicle’s tether as the current falls toward nothing, and whether a cage is then still worth its weight.</div>
+  <div class="chq"><span class="chid">14·marine4.7.5</span><span class="tagq">open</span>Batteries that let the sea’s push in are limited by which cells survive it. Say how you would test a new kind of cell for years of dives, and what you would watch for.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14space2.html">← 14·space2 · how does a rover cross rough ground?</a><a href="r14concl.html">14·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6c992a">A housing kept at the push of air is a <b>one-atmosphere housing</b> or <b>pressure vessel</b>; a battery that lets the sea’s push in is a <b>pressure-tolerant</b> or <b>pressure-compensated battery</b>, the oil a <b>dielectric fluid</b>, and the bag or sprung piston a <b>pressure compensator</b>. The flat cells are <b>lithium-ion pouch cells</b> (or <b>lithium polymer</b>), and the electronics that watch them a <b>battery management system</b>. The survey craft is an <b>autonomous underwater vehicle</b> (AUV). The motor is a <b>brushless DC motor</b> with <b>electronic commutation</b>, the dry-can drive a <b>magnetic coupling</b>, and the ducted propeller a <b>Kort nozzle</b>; thrusters set at angles are a <b>vectored thruster</b> layout. The working vehicle is a <b>remotely operated underwater vehicle</b> (ROV), a large one a <b>work-class ROV</b> driven by a <b>hydraulic power unit</b>. The armoured cable is the <b>umbilical</b>, its wire layers <b>contrahelical armour</b> making it <b>torque-balanced</b>, its glass lines <b>optical fibres</b>, and the most-power rule the <b>maximum power transfer</b> rule. The cage or cap is the <b>tether management system</b> (TMS), a <b>cage</b> or <b>top-hat</b> type, the light line the <b>tether</b> or <b>excursion tether</b>, its foam making it <b>neutrally buoyant</b>, and the crane’s heave cancelling <b>heave compensation</b> in a <b>launch and recovery system</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="f8c1dd">Moritz von Jacobi showed the rotating electric motor in 1834, and brushless motors with electronic switching spread from the 1960s. The most-power rule is credited to him too, and is sometimes called Jacobi’s law. Early remotely operated vehicles were built in the 1950s and 1960s, and work-class ROVs with tether management systems grew with offshore oil and gas from the 1970s. Pressure-compensated batteries were developed for deep vehicles from the 1960s and 1970s, and lithium-ion pouch packs for them from the 2000s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

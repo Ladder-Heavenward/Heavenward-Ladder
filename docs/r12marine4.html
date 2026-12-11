@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12·marine4 · Why Does a Ship Sink Lower in Shallow Water?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r12marine3.html">← 12·marine3 how many compartments can flood?</a><a href="r12marine5.html">next: 12·marine5 how does a hovercraft float on air? →</a></p>
+  <div class="tags"><span class="tag vcls">large watercraft</span><span class="tag marine">12·marine4 · boats and ships</span></div>
+  <h1>Why Does a Ship Sink Lower in Shallow Water?</h1>
+  <p data-pid="8753d7">Why does a ship sink lower in shallow water? A loaded ship steaming up a dredged channel sits lower in the water than the same ship lying still, and the faster it goes, the lower it sits. Near a bank it is also pulled sideways and swung off course. Both come from the water squeezed past the hull, which speeds up and loses pressure, as 12aero41’s ram tube read it. This page finds why the surface drops round a moving hull, sizes that sinking with the rule pilots use, follows the pull of a near bank, adds up the water a ship needs under its keel, and runs the rule backwards to find the fastest safe speed for the tide.</p>
+  <p class="gesture" data-pid="ffae83">Ask how much room the water has to get past the hull. Less room means faster water, faster water means lower pressure, and lower pressure lets the hull sink or pulls it sideways; each grows as the speed squared. Then keep a budget: water available, less the still draught, less the sinking at speed, less the allowances, must leave the port’s least clearance.</p>
+</header>
+
+<section class="class step" data-step="12marine41">
+  <h2 class="sthead"><span class="stno">12marine41</span>Why the Water Drops Round a Moving Hull</h2>
+  <p data-pid="72fa39">Jean’s bulk carrier is 45 m across and draws 14 m. She steams up a dredged channel 300 m wide and 16 m deep at 5 m/s, about 10 knots; a knot is one nautical mile an hour, about half a metre each second. Seen from the ship, the channel’s water comes at her at 5 m/s and must get past through the room her hull leaves.</p>
+  <p data-pid="03d8e3">From here on, the <i>blockage share</i> is the area of the hull’s section under water over the area of the channel’s section. The same volume of water passes each section every second, and a flow is an area times a speed, so where the room is smaller the water runs faster.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s ship in the channel">
+45 \times 14 = 630 \text{ m}^2 @@ the hull’s section under water
+300 \times 16 = 4800 \text{ m}^2 @@ the channel’s section
+630 \div 4800 \approx 0.13 @@ the blockage share
+\htmlClass{new}{5 \times 4800 \div 4170 \approx 5.76 \text{ m/s}} @@ the water past the hull
+  </pre>
+  <p data-pid="14ac6e">Along the flow the still pressure plus half the density times the speed squared stays the same, which is what 12aero41’s ram tube reads. So the faster water beside and under the hull has a lower pressure, and the free surface round the hull drops until its depth matches, 8cvl2’s pressure read as a height. The ship floats in that surface, so she sinks bodily with it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the drop, sea water 1025 kg a cubic metre">
+\tfrac12 \times 1025 \times (5.76^2 - 5^2) @@ pressure lost past the hull
+\approx 4200 \text{ N/m}^2 @@ 
+\htmlClass{new}{4200 \div (1025 \times 9.8) \approx 0.42 \text{ m}} @@ the surface drops (8cvl2)
+  </pre>
+  <p data-pid="bf0813">Squat technique: <b>water passing a moving hull in shallow or narrow water must get through the room the hull leaves, so it speeds up by the channel’s section over that room; its pressure falls by half the density times the rise in its speed squared, the surface round the hull drops by that pressure read as a height, and the hull sinks with it, more for a larger blockage share and as the square of the speed.</b> The lowered surface narrows the room still further, which raises the drop to about 0.55 m here, and the bow and stern drop by different amounts. Measured sinking at the bow runs higher again, so pilots use a rule fitted to trials, the next footing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·marine4.1.1</span><span class="ph understand">understand</span>Why does a hull moving through shallow or narrow water sink lower than when it lies still, and what two things make the sinking larger?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12marine42">
+  <h2 class="sthead"><span class="stno">12marine42</span>How Much a Ship Squats, and at Which End</h2>
+  <p data-pid="be08ae">Jean’s pilot does not work out the flow. He uses a rule fitted to trials with real ships, which needs the speed in knots and how full the hull’s shape is. From here on, a hull’s <i>fullness</i> is the volume of water it pushes aside over the box of its length, beam and draught. Jean’s ship is 250 m long and pushes aside about 134,000 m³.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s ship, 250 m by 45 m by 14 m">
+250 \times 45 \times 14 = 157\,500 \text{ m}^3 @@ the box
+\htmlClass{new}{134\,000 \div 157\,500 \approx 0.85} @@ her fullness
+  </pre>
+  <p data-pid="8f6687">The rule gives the greatest squat, at whichever end sinks more, in metres: the fullness times the speed in knots squared, over 100 in open shallow water, where the hull’s section is under about a tenth of the water’s, and over 50 in a narrow channel, where it is about a quarter. It is fitted for water not much deeper than the draught.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s ship at 10 knots, then 5">
+0.85 \times 10^2 \div 100 = 0.85 \text{ m} @@ open shallow water
+0.85 \times 10^2 \div 50 = 1.7 \text{ m} @@ a narrow channel
+\htmlClass{new}{0.85 \times 5^2 \div 50 \approx 0.43 \text{ m}} @@ half the speed, a quarter the squat
+  </pre>
+  <p data-pid="ccbffc">Squat-rule technique: <b>a ship’s greatest squat in metres is about its fullness times its speed in knots squared, over 100 in open shallow water and over 50 in a narrow channel; halving the speed cuts it to a quarter, and slowing down is the one cure the ship carries with her.</b> Which end sinks more depends on the shape. A full hull, fullness above about 0.7, such as a bulk carrier or tanker, squats most at the bow; a fine hull, such as a container ship, squats most at the stern. So a full ship’s pilot watches the water under the bow, and a fine ship’s under the stern and propeller.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·marine4.2.1</span><span class="ph understand">understand</span>How is a ship’s greatest squat estimated from its shape, its speed and the water it is in, and which end of the ship sinks more?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12marine43">
+  <h2 class="sthead"><span class="stno">12marine43</span>The Pull of a Near Bank</h2>
+  <p data-pid="5bbafa">Terry’s tanker runs up a canal keeping close to its right bank to leave room for oncoming ships. Between her hull and the near bank the water has little room, so it runs faster than on her open side: 6 m/s beside her after body on the bank side, against 5.5 m/s on the open side.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s tanker, after body 50 m by 12 m">
+\tfrac12 \times 1025 \times (6^2 - 5.5^2) @@ the pressure difference
+\approx 2950 \text{ N/m}^2 @@ 
+50 \times 12 = 600 \text{ m}^2 @@ the side it acts on
+\htmlClass{new}{2950 \times 600 \approx 1.8 \text{ MN}} @@ stern pulled toward the bank
+  </pre>
+  <p data-pid="c86bd5">At the bow it is the other way: the bow shoves water ahead of it into the narrow gap, and the piled water pushes the bow away from the bank. Stern pulled in, bow pushed out: the ship swings her head toward the middle of the canal and can run across it. The helmsman holds her straight by keeping some rudder toward the near bank, so that the rudder pushes the stern back out, a turning effect matched about the balance point as in 12phys3.</p>
+  <p data-pid="ca261d">Bank technique: <b>water squeezed between a hull and a near bank runs faster and its pressure falls, so the stern is pulled toward the bank, while water piled ahead of the bow pushes it away; the ship sheers toward open water unless held by rudder toward the bank, and the effect grows as the speed squared, as the gap narrows and as the water shallows.</b> Two ships passing close in a channel act on each other the same way: each feels the other as a moving bank, first pushed apart at the bows, then pulled together, so pilots pass at low speed and as far apart as the channel allows.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·marine4.3.1</span><span class="ph understand">understand</span>Why does a near bank pull a ship’s stern in and push its bow out, and how is the ship held on course?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12marine44">
+  <h2 class="sthead"><span class="stno">12marine44</span>Water Enough Under the Keel</h2>
+  <p data-pid="759317">Mike’s container ship is to enter a river port. The chart gives a depth of 14.0 m on the approach, counted from a low tide level the chart sets, and the tide table gives 1.5 m of tide above it on arrival. Her draught is 13.2 m in sea water.</p>
+  <p data-pid="549a51">From here on, the <i>water under the keel</i> is the depth available less everything that takes the ship’s keel down. The river water in the port is lighter, 1010 kg a cubic metre, so she sinks deeper in it, by 9nav51’s rule. Her load line book gives 280 mm for the full change from sea water, 1025, to fresh, 1000, and the dock water takes its share of that. At 8 knots in open shallow water, fullness 0.65, she squats too.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s ship arriving">
+14.0 + 1.5 = 15.5 \text{ m} @@ depth available
+(1025 - 1010) \div 25 \times 0.28 \approx 0.17 \text{ m} @@ deeper in lighter water
+0.65 \times 8^2 \div 100 \approx 0.42 \text{ m} @@ squat (12marine42)
+\htmlClass{new}{15.5 - 13.2 - 0.17 - 0.42 \approx 1.71 \text{ m}} @@ water under the keel
+  </pre>
+  <p data-pid="b9fb6d">The port sets its own least water under the keel, here a tenth of the draught in the dock’s water, about 1.34 m, to cover errors in the chart and the tide, the ship rising and falling in a swell, and the deeper draught at the edge of the hull when she leans in a turn. Mike has 1.71 m, so she may enter at 8 knots with about 0.37 m to spare.</p>
+  <p data-pid="5ae1f1">Keel-water technique: <b>the water under the keel is the charted depth plus the tide, less the still draught corrected to the water’s density, less the squat at the planned speed; it must not fall below the least the port sets, which covers swell, lean and errors in the survey.</b> How much a lean adds at the edge of the hull needs rung 21’s angles; here the port’s share covers it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·marine4.4.1</span><span class="ph understand">understand</span>What is added to and taken from the charted depth to find the water under a moving ship’s keel, and what does the port’s least clearance cover?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12marine45">
+  <h2 class="sthead"><span class="stno">12marine45</span>The Fastest Safe Speed for the Tide</h2>
+  <p data-pid="9e23ee">Next day Mike’s ship sails on a lower tide, 1.0 m. The draught and the port’s least clearance are the same, so all that is left for squat is fixed. The squat rule run backwards gives the fastest speed that keeps within it: the speed squared is 100 times the squat allowed over the fullness, and the speed is its root, by 12f.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s ship on a 1.0 m tide">
+15.0 - 13.37 - 1.34 = 0.29 \text{ m} @@ left for squat
+100 \times 0.29 \div 0.65 \approx 44.6 @@ the speed squared
+\htmlClass{new}{\sqrt{44.6} \approx 6.7 \text{ knots}} @@ the fastest safe speed (12f)
+  </pre>
+  <p data-pid="3db2e7">On a tide of 0.5 m nothing is left for squat at all, since 14.5 less 13.37 less 1.34 is below zero, and the ship cannot go at any speed. Going very slowly is not an answer either: below a few knots the rudder has too little water over it to steer against wind, current and banks. So the ship sails inside a stretch of time either side of high water when the speed she needs to steer squats within the budget.</p>
+  <p data-pid="14b2fc">Safe-speed technique: <b>the squat allowed is the depth available less the still draught less the port’s least clearance; the fastest safe speed is the root of the squat allowed times the rule’s divisor over the fullness, and when that is below the speed needed to steer, the ship waits for a higher tide.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·marine4.5.1</span><span class="ph understand">understand</span>How is the squat rule run backwards to find the fastest safe speed through shallow water, and when must a ship wait for the tide instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12marine46">
+  <h2 class="sthead"><span class="stno">12marine46</span>Moves to Watch Out For</h2>
+  <p data-pid="5d564c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{half the speed, half the squat}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; squat goes as the speed squared, so half the speed gives a quarter (12marine42)
+\text{a tanker squats most at the stern}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a full hull squats most at the bow; a fine one at the stern (12marine42)
+\text{steer away from the near bank}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the bow is already pushed away; hold rudder toward the bank to push the stern out (12marine43)
+\text{keel water} = \text{depth} - \text{draught}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; add the tide, correct the draught for the water, take off the squat, then compare with the port’s least (12marine44)
+\text{use the sea-water draught in a river dock} @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; lighter water sinks the ship deeper by its share of the load line book’s allowance (12marine44)
+\text{go dead slow to cut squat on a low tide} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; below a few knots the rudder cannot steer; wait for the tide instead (12marine45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·marine4.6.1</span><span class="ph understand">understand</span>Which move above holds the helm the wrong way near a bank, and what do the pressures at the bow and the stern each do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">12·marine4.7.1</span><span class="tagq">do</span>Choose a ship’s fullness, draught and speed, a charted depth, a tide and a port’s least clearance, and say whether the ship may enter and at what fastest speed.</div>
+  <div class="chq"><span class="chid">12·marine4.7.2</span><span class="tagq">make</span>Make a table for a pilot that gives, for each height of tide, the fastest safe speed for one ship through one channel, and say what would make the table wrong on the day.</div>
+  <div class="chq"><span class="chid">12·marine4.7.3</span><span class="tagq">converse</span>Faster water past a hull means a lower surface round it. Decide whether a lower surface round a hull always means faster water past it, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">12·marine4.7.4</span><span class="tagq">edge</span>Say what the squat rule and the flow count each predict as a channel grows wide and deep compared with the ship, and why the rule is not used there.</div>
+  <div class="chq"><span class="chid">12·marine4.7.5</span><span class="tagq">open</span>The squat rule was fitted to trials with ships of the shapes of its day. Say what you would measure to decide whether it still holds for much larger and wider ships, and what you could not settle without trials at full size.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r12marine3.html">← 12·marine3 · how many compartments can flood?</a><a href="r12marine5.html">12·marine5 · how does a hovercraft float on air? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2366f1">The sinking of a moving hull in shallow water is <b>squat</b>, and the blockage share is the <b>blockage factor</b>. The rule that pressure falls as speed rises along a flow is <b>Bernoulli’s principle</b>, and a flow as area times speed the <b>continuity equation</b>. Fullness is the <b>block coefficient</b>, C<sub>B</sub>, and the squat rule is <b>Barrass’s formula</b>; squatting at the bow is <b>trim by the head</b>, at the stern <b>trim by the stern</b>. The pull of a near bank is the <b>bank effect</b>: <b>bank suction</b> at the stern, the <b>bank cushion</b> at the bow, and the swing a <b>sheer</b>. Ships acting on each other are <b>ship to ship interaction</b>. The water under the keel is the <b>under keel clearance</b> (UKC); the chart’s low tide level is <b>chart datum</b>, and the tide above it the <b>height of tide</b>. The sinking in lighter water is the <b>fresh water allowance</b>, and its share for a dock the <b>dock water allowance</b>; the ship rising and falling is <b>heave</b>, and leaning is <b>heel</b>. The stretch of time a ship may sail in is its <b>tidal window</b>, and the least speed to steer is <b>steerage way</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4e88d5">Daniel Bernoulli set out how pressure falls where a flow speeds up in his book on flowing liquids of 1738. Squat was studied with ship models in shallow tanks through the 1900s, and C. B. Barrass published his rule, fitted to trials with real ships, from 1979 onward. The bank effect has been known to pilots of canals since ships first used them in numbers, and was measured in model tanks from the middle of the 1900s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

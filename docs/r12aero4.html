@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12·aero4 · How Does a Plane Know Its Speed and Height?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r12aero3.html">← 12·aero3 how long a runway, and how fast a climb?</a><a href="r12aero5.html">next: 12·aero5 how does a piston aero engine cope with height? →</a></p>
+  <div class="tags"><span class="tag vcls">prop aircraft</span><span class="tag aero">12·aero4 · aircraft</span></div>
+  <h1>How Does a Plane Know Its Speed and Height?</h1>
+  <p data-pid="515578">How does a plane know its speed and height? A light propeller plane carries no radar and needs no power for either answer. A small tube under one wing faces the oncoming air, two small holes in the sides of the body feel the air’s still pressure, and three dials in the panel read nothing but those pressures. This page builds the airspeed dial from 12mech2’s energy of motion per cubic metre, reads what each dial shows when a tube is blocked, corrects the dial for where the holes sit, turns the corrected speed into the true speed through thin air, and sets the altimeter for the three jobs it is asked to do.</p>
+  <p class="gesture" data-pid="ba414c">Air brought to rest in a tube facing it presses harder than still air by half its density times its speed squared, so the speed is the square root of twice the difference over the density. The dials assume the standard air at the sea; where the air is thinner or colder, correct by its density (12aero35) and by 9nav46’s feet for each unit of pressure.</p>
+</header>
+
+<section class="class step" data-step="12aero41">
+  <h2 class="sthead"><span class="stno">12aero41</span>Two Holes, Two Pressures</h2>
+  <p data-pid="9f933b">Evita’s plane has a thin tube under its left wing, pointing forward, open at its tip, and two small holes flush with the body on each side behind the cabin. Pipes run from both to the panel. In level flight near the sea, the pressure in the tube is 980 Pa more than the pressure at the holes.</p>
+  <p data-pid="a57a72">Air running into the open tip is brought to rest, and its energy of motion per cubic metre, half its density times its speed squared (12mech2), becomes extra pressure. The holes face no air, so they feel only the still air’s pressure. From here on, the <i>ram tube</i> is the tube that faces the air and the <i>still holes</i> are the flush holes. The airspeed dial is a thin metal capsule fed from the ram tube, inside a sealed case fed from the still holes: the capsule swells with the difference, and gears turn the needle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s dial, sea-level air">
+\tfrac12 \times 1.225 \times v^2 = 980 @@ the difference the capsule feels
+v^2 = 980 \times 2 \div 1.225 = 1600 @@ 
+\htmlClass{new}{v = \sqrt{1600} = 40 \text{ m/s}} @@ about 78 knots (12f’s root)
+  </pre>
+  <p data-pid="ec24f4">Two-pressures technique: <b>a tube facing the air holds the still pressure plus half the density times the speed squared, a hole flush with the side holds the still pressure alone, and a capsule between them feels the difference; the dial is marked with the speed that difference gives in sea-level standard air.</b></p>
+  <p data-pid="3c8fa2">The still holes are paired, one on each side and joined in one pipe, because in a sideways slip one side reads high and the other low, and together they average out. The same pipe feeds the altimeter, a sealed capsule that swells as the still pressure falls, and the climb dial, whose case is fed through a fine leak so that its pressure lags while the plane climbs or sinks: the lag reads as a climb rate.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·aero4.1.1</span><span class="ph understand">understand</span>How do a forward-facing tube and a flush hole together give a plane’s speed through the air, and what does each one feel?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12aero42">
+  <h2 class="sthead"><span class="stno">12aero42</span>When a Tube Is Blocked</h2>
+  <p data-pid="c4552c">An insect builds in the tip of Evita’s ram tube while the plane is parked; on another day, ice closes her still holes in cloud. Each blocked pipe keeps whatever pressure it held when it closed. The ram tube has a small drain hole near its tip to let rain out, and an electric heater against ice.</p>
+  <p data-pid="fd36ed">Read each dial as the pressure or the difference it is built to feel, with the blocked pipe held fixed. With only the tip blocked, the ram pipe leaks out through the drain to the still air’s pressure, so the difference falls to nothing. With the tip and the drain both blocked, the trapped pressure stays while the still pressure falls in a climb, so the difference grows.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>blocked</th><th>airspeed dial</th><th>altimeter</th><th>climb dial</th></tr>
+    <tr><th>ram tip, drain open</th><td>falls to nothing</td><td>right</td><td>right</td></tr>
+    <tr><th>ram tip and drain</th><td>reads faster in a climb, slower in a descent</td><td>right</td><td>right</td></tr>
+    <tr><th>still holes</th><td>reads slower in a climb, faster in a descent</td><td>stuck</td><td>stuck at nothing</td></tr>
+  </table></div>
+  <p data-pid="86f5c7">Blocked-pipe technique: <b>a blocked pipe holds the pressure it had when it closed, so each dial fed from it reads as if that pressure had never changed; work out each dial’s error from what it is built to feel, and the pattern of errors names the pipe.</b> A stuck altimeter with a stuck climb dial points to the still holes, and an airspeed dial that climbs like an altimeter points to the ram tube.</p>
+  <p data-pid="779e6b">For a blocked still pipe, the pilot opens a small valve that takes the still pressure from inside the cabin. Air rushing past the cabin draws its pressure a little below the outside’s, so on that source the altimeter and airspeed dial both read a little high. Pilots remove the cover from the ram tube before flight and switch its heater on in cloud.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·aero4.2.1</span><span class="ph understand">understand</span>When a pipe feeding the flight dials is blocked, how does the pattern of wrong readings tell which pipe it is?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12aero43">
+  <h2 class="sthead"><span class="stno">12aero43</span>From the Dial to a Corrected Speed</h2>
+  <p data-pid="4d5954">Evita’s book prints a table for her plane with the flaps up, the dial’s reading beside the speed it stands for. The maker found it by flying beside a trusted measurement. The rows below are made up for the page, in the shape of a real book’s.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>dial, knots</th><th>corrected, knots</th></tr>
+    <tr><th>50</th><td>56</td></tr>
+    <tr><th>60</th><td>62</td></tr>
+    <tr><th>70</th><td>71</td></tr>
+    <tr><th>80</th><td>80</td></tr>
+    <tr><th>90</th><td>89</td></tr>
+    <tr><th>100</th><td>99</td></tr>
+  </table></div>
+  <p data-pid="333b11">No place on a body feels exactly the still air’s pressure, and the place the holes feel shifts with speed, with flap and with how far the nose is raised. From here on, the <i>dial speed</i> is what the needle shows, and the <i>corrected speed</i> is the dial speed set right for where the still holes sit, by the maker’s table. A reading between two rows is read on the straight line between them, as 9nav34 read its table.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita reads 55 knots">
+\tfrac{55 - 50}{60 - 50} = \tfrac12 @@ halfway between the rows
+\htmlClass{new}{56 + \tfrac12 \times (62 - 56) = 59 \text{ knots}} @@ the corrected speed
+  </pre>
+  <p data-pid="3e4c85">Correction technique: <b>set the dial speed right by the maker’s table for the flap setting in use, reading between rows on the straight line; the error is largest at low speed with the nose high, and small in cruise.</b> Fast jets add a further correction for air squeezed ahead of the tube; at a light plane’s speeds it changes the answer by less than one part in a hundred and is left out.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·aero4.3.1</span><span class="ph understand">understand</span>Why must a plane’s dial speed be corrected before it is used, and how is the maker’s table read between its rows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12aero44">
+  <h2 class="sthead"><span class="stno">12aero44</span>True Speed Through Thin Air</h2>
+  <p data-pid="e0f207">Evita cruises with a corrected speed of 100 knots where the density height is 8000 ft (12aero35), so the air’s density is 0.963 kg/m³ where the dial was marked for 1.225. The capsule feels half the density times the speed squared; with less density, the same feeling takes more speed.</p>
+  <p data-pid="607f22">From here on, the <i>true speed</i> is the plane’s speed through the air around it. Set half of 1.225 times the corrected speed squared equal to half of 0.963 times the true speed squared: the true speed squared is the corrected speed squared times 1.225 over 0.963.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita at a density height of 8000 ft">
+1.225 \div 0.963 \approx 1.272 @@ the density ratio
+\sqrt{1.272} \approx 1.128 @@ 12f’s root
+\htmlClass{new}{100 \times 1.128 \approx 113 \text{ knots}} @@ the true speed
+  </pre>
+  <p data-pid="16b1a2">True-speed technique: <b>the true speed is the corrected speed times the square root of the sea-level standard density over the density where the plane flies; the time and fuel for a route are worked from the true speed, never from the dial.</b> Pilots carry a rough rule of 2 percent more for each 1000 ft, which here gives 116 knots and runs a little high as the height grows.</p>
+  <p data-pid="12f377">The designers kept the dial marked for sea-level air on purpose. The wing’s lift and the air’s drag both go with half the density times the speed squared, the very thing the capsule feels. So the plane stalls at the same dial speed at every height, and the coloured bands on the dial, for flaps, for cruise and for the speed never to pass, stay right however thin the air.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·aero4.4.1</span><span class="ph understand">understand</span>How is a plane’s true speed found from its corrected speed and the air’s density, and why is the dial left marked for sea-level air?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12aero45">
+  <h2 class="sthead"><span class="stno">12aero45</span>Setting the Altimeter</h2>
+  <p data-pid="b80694">Mike sets his altimeter before leaving a field where the day’s sea pressure is 1020 hPa, and flies at a steady 3000 ft on the dial into a region where the sea pressure is 1005 hPa, without resetting. The altimeter is a stack of sealed capsules with almost no air inside, which swell as the still pressure falls; a knob turns a small scale in a window, and the number there is the pressure the dial treats as zero height.</p>
+  <p data-pid="91f993">From here on, the <i>sea setting</i> is the day’s sea pressure, which makes the dial read height above the sea, and the <i>field setting</i> is the pressure at the field, which makes it read nothing on the ground and height above the field after. 9nav46 gave the third, the <i>standard setting</i>, for flying above the change-over height, and the rule of about 30 ft for each unit of pressure.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike, set for 1020 hPa">
+1020 - 1005 = 15 \text{ hPa} @@ the fall along the route
+15 \times 30 = 450 \text{ ft} @@ the dial reads this high (9nav46)
+\htmlClass{new}{3000 - 450 = 2550 \text{ ft}} @@ true height above the sea
+  </pre>
+  <p data-pid="c017a1">The dial also assumes the standard air’s temperatures. In colder air the pressure falls faster with height, so a given fall of pressure is a shorter climb. Pilots take off about 4 parts in a hundred of the height above the field for each 10 °C colder than standard. Mike, 2000 ft above a field on a day 20 °C colder, is about 160 ft lower than the dial says.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike on a cold day">
+2 \times 4\% = 8\% @@ twenty degrees colder
+\htmlClass{new}{2000 \times 0.08 = 160 \text{ ft}} @@ the plane is this much lower
+  </pre>
+  <p data-pid="dfea7e">Altimeter-setting technique: <b>the window’s number is the pressure the dial treats as zero; set the sea pressure to read height above the sea, the field’s pressure to read height above it, or the standard to fly levels; flying toward lower sea pressure without resetting, or in air colder than standard, leaves the plane lower than the dial says.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·aero4.5.1</span><span class="ph understand">understand</span>What does the number set in an altimeter’s window decide, and why do falling sea pressure and cold air both leave a plane lower than its altimeter reads?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12aero46">
+  <h2 class="sthead"><span class="stno">12aero46</span>Moves to Watch Out For</h2>
+  <p data-pid="b126ee">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+v = \sqrt{980 \div 1.225}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the speed is the root of twice the difference over the density (12aero41)
+\text{still holes blocked: airspeed still right}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the airspeed dial uses the still pressure too and reads slow in a climb (12aero42)
+\text{dial speed} = \text{corrected speed}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; set it right by the maker’s table first (12aero43)
+\text{true} = 100 \times 1.272\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; take the square root of the density ratio (12aero44)
+\text{stall speed on the dial rises with height}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the wing feels what the capsule feels, so it stalls at the same dial speed (12aero44)
+\text{toward low pressure, the dial reads low}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it reads high; the plane is lower than shown (12aero45)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·aero4.6.1</span><span class="ph understand">understand</span>Which move above forgets a square root when turning a corrected speed into a true speed, and why is the root needed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">12·aero4.7.1</span><span class="tagq">do</span>Choose a pressure difference between the ram tube and the still holes and a density height, and find the dial speed and the true speed.</div>
+  <div class="chq"><span class="chid">12·aero4.7.2</span><span class="tagq">make</span>Make a card a pilot could keep in the panel that names the blocked pipe from the pattern of the three dials’ errors, in a climb and in a descent.</div>
+  <div class="chq"><span class="chid">12·aero4.7.3</span><span class="tagq">converse</span>The plane stalls at the same dial speed at every height. Decide whether it also stalls at the same true speed, and say which way the true stall speed moves as the plane climbs.</div>
+  <div class="chq"><span class="chid">12·aero4.7.4</span><span class="tagq">edge</span>Say what the altimeter reads, set to the field’s pressure, as the plane sits on the field while the weather’s pressure falls through a day, and what a pilot coming back to land would have to do.</div>
+  <div class="chq"><span class="chid">12·aero4.7.5</span><span class="tagq">open</span>The cold-air rule is a short form of a sum over the whole column of air under the plane. Say what you would need to know about that column to do better than the rule, and how you might measure it from the plane.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r12aero3.html">← 12·aero3 · how long a runway, and how fast a climb?</a><a href="r12aero5.html">12·aero5 · how does a piston aero engine cope with height? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="403f86">The ram tube is the <b>pitot tube</b>, the still holes are the <b>static ports</b>, and the pipes together are the <b>pitot-static system</b>. The pressure in the tube is the <b>total</b> or <b>stagnation pressure</b>, the still pressure the <b>static pressure</b>, and their difference the <b>dynamic pressure</b>. The dials are the <b>airspeed indicator</b>, the <b>altimeter</b> and the <b>vertical speed indicator</b>; the cabin source is the <b>alternate static source</b>, and the heater is <b>pitot heat</b>. The dial speed is <b>indicated airspeed</b> (IAS), the corrected speed <b>calibrated airspeed</b> (CAS), the error from where the holes sit <b>position error</b>, the jets’ further correction gives <b>equivalent airspeed</b> (EAS), and the true speed is <b>true airspeed</b> (TAS); the dial’s bands are its <b>airspeed indicator markings</b>, with V<sub>NE</sub> the speed never to pass. The capsules are <b>aneroid</b> capsules, the window is the <b>Kollsman window</b>, and the settings are <b>QNH</b>, <b>QFE</b> and the standard <b>1013.25 hPa</b> (QNE); the cold-air error is the <b>altimeter temperature error</b>, and pilots remember the pressure error as “high to low, look out below”.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="673746">Henri Pitot measured the speed of the Seine with a bent glass tube facing the stream in 1732, and Henry Darcy improved the tube in 1858. Ludwig Prandtl’s tube, with its still holes round the side of the same tube, followed early in the twentieth century. Lucien Vidi made the aneroid barometer in 1844. Paul Kollsman built an altimeter accurate enough to land by, with the setting window, in 1928, and it served on the first flight made wholly on instruments, in 1929.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

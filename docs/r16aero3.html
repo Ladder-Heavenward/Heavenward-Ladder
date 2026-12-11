@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·aero3 · What Holds a Wing On?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16aero2.html">← 16·aero2 how hard can a plane be pulled?</a><a href="r16rail.html">next: 16·rail how does a rail car ride? →</a></p>
+  <div class="tags"><span class="tag vcls">jet aircraft</span><span class="tag aero">16·aero3 · aircraft</span></div>
+  <h1>What Holds a Wing On?</h1>
+  <p data-pid="bd592b">What holds a wing on? An airliner’s wing lifts the whole aircraft from two slender arms, and the bending at their roots is enormous. This page finds that bending with 16strc’s areas under the shear, shows how the spars, the skins and the stringers share it and why the wing is never bolted on at the root at all, what the ribs do, and how a closed box of skin and spars stops the wing twisting by 16mech36’s wall flow. It then builds the body from thin skin, stringers and frames, and holds the cabin’s air in it by 16mech2’s thin-wall rule, with the doors, domes and straps that make that safe flight after flight.</p>
+  <p class="gesture" data-pid="758b1d">Load the wing like a beam fixed at its root: the shear is the area under the lift from the tip in, and the bending is the area under the shear. Carry the bending in metal far from the middle of the box, carry the twist round the closed box, and let the box run through the body so that one wing’s bending meets the other’s. Hold the cabin air with skin pulled round, pr/t, and keep that pull low enough to last a lifetime of flights.</p>
+</header>
+
+<section class="class step" data-step="16aero31">
+  <h2 class="sthead"><span class="stno">16aero31</span>The Wing Is a Beam Held at Its Root</h2>
+  <p data-pid="643951">Mike works on the wings of a narrow-body jet airliner of 70,000 kg. Each wing reaches 15 m out from the side of the body. In level flight each carries half the weight in lift. For a first sum, take the lift per metre as falling in a straight line from the root to nothing at the tip.</p>
+  <p data-pid="38a126">The wing is a beam fixed at one end and free at the other. Cut it in thought at a distance y from the root: the shear there is the lift outboard of the cut, an area, and by 16strc the bending there is the area under the shear from the cut to the tip. The straight-inside rule (16d1) does both areas.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s wing, b = 15 m, at 1 g">
+w(y) = w_0\,(1 - y/b) @@ lift per metre
+S(y) = \textstyle\int_y^b w = \dfrac{w_0\,(b - y)^2}{2b} @@ the shear
+M(y) = \textstyle\int_y^b S = \dfrac{w_0\,(b - y)^3}{6b} @@ the bending
+S(0) = \tfrac12 w_0 b = 343 \text{ kN} @@ half of 70,000 × 9.81 N
+\htmlClass{new}{M(0) = 343 \times \tfrac{15}{3} \approx 1.72 \text{ MN m}} @@ lift acting a third of the way out
+  </pre>
+  <p data-pid="57a5ac">At its limit load factor of 2.5 (16aero22) the root bending is 4.3 MN m, and the wing must not break below 1.5 times that, 6.4 MN m. Fuel helps. About 9 t of fuel in each wing, spread roughly like the lift, presses down where the lift presses up, and takes about 0.44 MN m off the root bending at 1 g.</p>
+  <p data-pid="ed0609">Root-bending technique: <b>treat the wing as a beam fixed at its root; the shear at a cut is the lift outboard of it less the weight there, the bending is the area under the shear from the cut to the tip, and both are largest at the root; for lift falling straight to the tip the root bending is the half-wing’s lift times a third of the span.</b> Weight in the wing relieves the root and weight in the body does not, so the wing tanks are emptied last, and there is a cap on the weight with no fuel aboard: 9aero1’s no-fuel cap.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·aero3.1.1</span><span class="ph understand">understand</span>How are the shear and the bending at the root of a wing found from the lift along it, and why does fuel carried in the wing help?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16aero32">
+  <h2 class="sthead"><span class="stno">16aero32</span>Skins, Stringers and Spar Caps Share the Bending</h2>
+  <p data-pid="c90b36">Bent upward, the top of Mike’s wing is squeezed and the bottom stretched, the more the farther from the middle (16·strc2’s bend, 16strc21). Between a front spar and a rear spar the wing makes a box, at the root about 3 m wide and 0.6 m deep. Its top and bottom faces are the flanges of 16strc26’s built-up beam.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s root, at the breaking load">
+F = M / h = 6.44 \text{ MN m} \div 0.6 \text{ m} @@ squeeze in the top, stretch in the bottom
+F \approx 10.7 \text{ MN} @@ 
+A = F / \sigma = 10.7 \times 10^6 \div 450 \times 10^6 @@ a strong aluminium alloy
+A \approx 0.024 \text{ m}^2 @@ on each face
+\htmlClass{new}{0.024 \div 3 \approx 8 \text{ mm}} @@ spread over the width
+  </pre>
+  <p data-pid="bae564">That much metal cannot sit in two narrow spar caps, so the skin itself is the flange, with strips called stringers running along it to share the load and to keep it from wrinkling. From here on, the <i>wing box</i> is the closed box of the front spar, the rear spar and the two skins between them. The skins are thick at the root and thin toward the tip, machined from solid plate. The top skin is squeezed, and is made of an alloy strong in squeeze; the bottom skin is stretched once every flight, and is made of an alloy that slows a crack.</p>
+  <p data-pid="52f852">The spars’ webs carry the shear. At the breaking load the root shear is 343 × 2.5 × 1.5, about 1,290 kN, and two webs 0.6 m deep at an allowed shear of 250 MPa need about 4.3 mm each, by 16strc26’s web rule.</p>
+  <p data-pid="d520a8">Bending-flange technique: <b>the wing box’s skins, stringers and spar caps carry the bending as squeeze on top and stretch below, with metal of area M over h times the allowed stress on each face, and the spar webs carry the shear; the box runs on through the body, so the squeeze of one wing’s top skin meets the squeeze of the other’s.</b> That is what holds a wing on. The two wings are one beam, joined in the centre box under the cabin floor; the body sits on that box and is fixed to it by heavy frames, and carries only its own weight into it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·aero3.2.1</span><span class="ph understand">understand</span>Why does the skin of a wing box, and not two spar caps, carry most of the bending, and why does the box run on through the body?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16aero33">
+  <h2 class="sthead"><span class="stno">16aero33</span>Ribs Hold the Shape and Shorten the Panels</h2>
+  <p data-pid="636dda">Evita inspects Mike’s wing from inside, crawling through oval holes in the bottom skin into the fuel tanks. Every 60 cm or so she passes a rib: a plate across the box from the front spar to the rear spar, shaped to the wing’s section and cut with holes for the fuel and for her.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>job of a rib</th><th>how</th></tr>
+    <tr><th>keep the shape</th><td>holds skins and spars to the section the air needs</td></tr>
+    <tr><th>stop wrinkling</th><td>cuts the squeezed skin and stringers into short panels</td></tr>
+    <tr><th>bring loads in</th><td>heavy ribs where the engine, the landing gear and the flap rails attach</td></tr>
+    <tr><th>pass the air’s push</th><td>takes the lift from the skin to the spars</td></tr>
+    <tr><th>walls for fuel</th><td>closed ribs end tanks; ribs with flaps stop fuel surging</td></tr>
+  </table></div>
+  <p data-pid="88c0bf">A squeezed panel held at its ends wrinkles at a load that grows as one over its length squared: halve the length and it carries about four times the squeeze before wrinkling. The rule comes from rung 21’s sin and cos. So the rib spacing is chosen with the stringers’ size: closer ribs, lighter stringers. From here on, a <i>panel</i> is the skin and stringers between two ribs.</p>
+  <p data-pid="1d3c84">Rib technique: <b>space the ribs so that each squeezed panel of skin and stringers carries its share of the bending before it wrinkles, make every rib hold the section and pass the air’s push to the spars, and make the ribs heavy wherever an engine, a leg or a flap is attached.</b> The stretched bottom skin does not wrinkle, but its holes for access are ringed with thick edges, because a crack starts most easily at a hole.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·aero3.3.1</span><span class="ph understand">understand</span>What jobs do the ribs of a wing do, and why does their spacing depend on the stringers?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16aero34">
+  <h2 class="sthead"><span class="stno">16aero34</span>The Wing Box Takes the Twist</h2>
+  <p data-pid="e45e90">The lift on each slice of Mike’s wing acts about a quarter of the way back from the nose, ahead of the middle of the box. So the lift twists the wing nose-up as well as bending it, and a lowered aileron at the back twists it nose-down. The wing box carries that twist as 16mech36’s closed tube does: as a flow round its wall.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s root, at the breaking load">
+T \approx 1290 \text{ kN} \times 0.6 \text{ m} \approx 770 \text{ kN m} @@ lift about 0.6 m ahead
+A = 3 \times 0.6 = 1.8 \text{ m}^2 @@ inside the box
+q = T / 2A \approx 214 \text{ kN/m} @@ wall flow (16mech36)
+\htmlClass{new}{8 \text{ mm skin: } 214 \div 8 \approx 27 \text{ MPa}} @@ shear in the skin
+  </pre>
+  <p data-pid="815a09">Strength is not the hard part; stiffness is. A wing that twists easily undoes its own aileron: the aileron pushes the back of the wing down, the wing twists nose-down, and above some speed the roll goes the wrong way. A soft wing can also start to shake in a growing twist-and-bend at speed. By 16mech37 a slit box would be hundreds of times softer, so the box is kept closed: its access holes carry stiff edges or covers that bolt in and carry load.</p>
+  <p data-pid="bab564">Twist-box technique: <b>the wing box carries twist as a flow T/(2A) round its closed wall of skins and spar webs, which adds to the shear in one web and takes from it in the other; it must be closed and stiff enough that the ailerons still roll the aircraft at its fastest.</b> Many airliners roll with spoilers on the top skin, or with an aileron near the root, at high speed, where a twist of the outer wing would spoil an outer aileron.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·aero3.4.1</span><span class="ph understand">understand</span>Why does a wing twist as well as bend, and why must its box be closed and stiff, not only strong?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16aero35">
+  <h2 class="sthead"><span class="stno">16aero35</span>The Body: Thin Skin, Stringers and Frames</h2>
+  <p data-pid="8c81b4">Jean builds the body of the same airliner: a tube of radius 1.95 m. A light plane of old had a frame of welded steel tubes, with cloth over it that carried nothing. A shell with no frame at all must be thick, or it wrinkles. The airliner’s body is a skin about 1.6 mm thick, with stringers along it every 20 cm or so and hoop-shaped frames round it every half metre.</p>
+  <p data-pid="3695e7">The body is a beam too: the tail pushes and the weights of the cabin and the cargo hang on it, all carried to the wing box. By 16strc21 a fibre at distance y from the middle line is stretched y/R, and by 16strc22 M = EI/R, so the stress is My/I. Spread the stringers into the skin as a thin ring 3 mm thick; its bending sum is about π r³ t, a sum round the ring that rung 21 carries.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s body near the wing, at the limit">
+I \approx \pi r^3 t = \pi \times 1.95^3 \times 0.003 @@ 
+I \approx 0.070 \text{ m}^4 @@ 
+\sigma = M y / I = 3 \times 10^6 \times 1.95 \div 0.070 @@ M = 3 MN m
+\htmlClass{new}{\sigma \approx 84 \text{ MPa}} @@ at the top and bottom
+  </pre>
+  <p data-pid="039767">Shell technique: <b>in a thin-skinned body the skin carries the shear, the twist and the cabin pressure, the stringers with the skin carry the bending as My/I, and the frames hold the round shape, cut the stringers into short lengths that do not wrinkle, and bring the heavy loads in; doors and windows are framed by thicker metal that carries round them what the cut-out skin would have carried.</b> The middle course, a shell with stiffeners, gives the most strength and stiffness for the weight, and the inside is left free for the cabin.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·aero3.5.1</span><span class="ph understand">understand</span>What does each of the skin, the stringers and the frames do in a thin-skinned body, and why is that better than a frame with a cloth cover or a bare shell?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16aero36">
+  <h2 class="sthead"><span class="stno">16aero36</span>Holding the Cabin’s Air</h2>
+  <p data-pid="eecc26">At 11,000 m the air outside is at about 22.6 kPa. Jean’s airliner holds its cabin at the pressure of about 2,400 m, near 75 kPa, the highest cabin the rules allow. So the skin holds back about 55 kPa. By 16mech2 the skin is pulled pr/t round the body and half that along it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s body, r = 1.95 m, t = 1.6 mm">
+\sigma_{\text{round}} = \dfrac{55\,000 \times 1.95}{0.0016} @@ 
+\sigma_{\text{round}} \approx 67 \text{ MPa} @@ 
+\sigma_{\text{along}} \approx 34 \text{ MPa} @@ plus the bending of 16aero35
+\htmlClass{new}{\text{sea-level cabin: } 79 \text{ kPa, about } 96 \text{ MPa}} @@ 
+  </pre>
+  <p data-pid="8cfae3">The skin could take far more once. But every flight fills and empties the hull once, and a pull repeated tens of thousands of times grows cracks from every rivet hole; 17strc counts how many such cycles metal can take. So the pressure difference, and the hoop stress, are held as low as the cabin allows, and a cabin at sea level would cost thicker skin or a shorter life.</p>
+  <p data-pid="952eb1">The air comes from the engines’ compressors, or on some newer jets from electric compressors, and leaves by an outflow valve near the tail. A controller opens and closes that valve to let the cabin climb and descend gently. Safety valves open if the difference passes its top, and another lets air in if the outside is ever the higher.</p>
+  <p data-pid="7b6df7">Pressure-hull technique: <b>a pressurised body is a thin pipe holding the difference between cabin and outside, pulled pr/t round and pr/2t along; the top difference is set by the highest cabin allowed at the highest cruise, and is kept low because each flight is one full cycle of that pull.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·aero3.6.1</span><span class="ph understand">understand</span>How is the pull in the skin of a pressurised body found, and why is the cabin not held at sea-level pressure?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16aero37">
+  <h2 class="sthead"><span class="stno">16aero37</span>Doors, Domes and Tear Straps</h2>
+  <p data-pid="e6c8ba">Jean’s cabin door is about 1.9 m by 0.8 m. At 55 kPa the air presses it outward with 55,000 × 1.52, about 84 kN, the weight of eight tonnes. So the door is a plug: larger than its opening, it closes from inside onto stops round the frame, and the pressure only presses it tighter. To open it, it is first lifted or turned inward, which no hand can do against that push.</p>
+  <p data-pid="b1b857">The back of the cabin is closed by a bulkhead. A flat wall would have to carry the push by bending, like a floor, with heavy beams. A dome carries it by stretch in its skin, as 16mech3’s ball does, at pr/2t, so the rear bulkhead of most airliners is a shallow dome of thin sheet and radial stiffeners.</p>
+  <p data-pid="52d184">The hoop pull is the larger, so a crack in the skin runs along the body (16mech2). Under the skin at every frame a strap runs round the body. A crack that grows to a strap is turned along it, a flap of skin opens between two straps, and the air leaks out gently instead of the crack running on. Windows sit between frames, small, with rounded corners and a thick ring round each, because stress gathers at a sharp corner of a hole many times over.</p>
+  <p data-pid="6bb389">Strap-and-dome technique: <b>make doors plugs that the pressure seats, close the ends with domes that carry the push by stretch, set straps round the body to stop and turn the lengthwise cracks the hoop pull opens, and give every cut-out rounded corners and a thick edge.</b> Together they let a cracked hull hold until the next inspection finds the crack.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·aero3.7.1</span><span class="ph understand">understand</span>Why is an airliner’s cabin door a plug, its rear bulkhead a dome, and its skin crossed by straps round the body?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16aero38">
+  <h2 class="sthead"><span class="stno">16aero38</span>Moves to Watch Out For</h2>
+  <p data-pid="b6e9c2">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{bolt each wing to the body at its root}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the box runs through the body, so one wing’s bending meets the other’s (16aero32)
+\text{the spar caps carry the bending}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; most of it is carried by the skins and stringers of the box (16aero32)
+\text{burn the wing fuel first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; wing fuel relieves the root bending, so the wing tanks are emptied last (16aero31)
+\text{cut access holes freely in the box}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; an open box loses its stiffness against twist; holes need stiff edges or load-carrying covers (16aero34)
+\text{hold the cabin at sea-level pressure}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it can be done, but the hoop pull rises by nearly half and every flight is one cycle of it (16aero36)
+\text{run the tear straps along the body}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the hoop pull opens cracks along the body, so the straps run round it (16aero37)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·aero3.8.1</span><span class="ph understand">understand</span>Which move above lays the straps that stop cracks in a pressurised body the wrong way, and which way do the cracks run?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·aero3.9.1</span><span class="tagq">do</span>Choose a wing’s span, weight and box size, and find the skin thickness that carries the root bending and the web thickness that carries the root shear at the breaking load.</div>
+  <div class="chq"><span class="chid">16·aero3.9.2</span><span class="tagq">make</span>Plan the rib spacing for a wing box: say what you would trade between fewer, heavier stringers and more ribs, and what you would test to choose.</div>
+  <div class="chq"><span class="chid">16·aero3.9.3</span><span class="tagq">converse</span>Weight carried in the wing relieves the root bending. Decide whether putting all the payload in the wings would always make the wing lighter, and give a reason from the loads a wing meets on the ground.</div>
+  <div class="chq"><span class="chid">16·aero3.9.4</span><span class="tagq">edge</span>Say how the pressure-hull sums change for a body whose section is not a circle, as on some wide bodies and many business jets, and why designers avoid flat sides.</div>
+  <div class="chq"><span class="chid">16·aero3.9.5</span><span class="tagq">open</span>Say what limits how long a pressurised hull can stay in service, and what you would measure on an old airframe to decide whether it may fly on.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16aero2.html">← 16·aero2 · how hard can a plane be pulled?</a><a href="r16rail.html">16·rail · how does a rail car ride? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2d473a">The wing as a beam fixed at one end is a <b>cantilever</b> wing. The front and rear <b>spars</b> have <b>spar caps</b> and <b>webs</b>; the strips along the skin are <b>stringers</b>; the closed box is the <b>wing box</b> or <b>torsion box</b>; the box through the body is the <b>centre wing box</b> or <b>wing carry-through</b>. The cap on weight with no fuel is the <b>maximum zero-fuel weight</b>, and fuel’s help is <b>wing bending relief</b>. The plates across are <b>ribs</b>, the fuel-surge flaps <b>baffle check valves</b>, the panel’s wrinkling <b>buckling</b>, and the access holes <b>manholes</b> with <b>access panels</b>. The line about which the box twists is the <b>flexural axis</b> through the <b>shear centre</b>, and the lift acts near the <b>aerodynamic centre</b>, at the quarter chord. The roll going the wrong way is <b>aileron reversal</b>, the growing shake is <b>flutter</b>, and both belong to <b>aeroelasticity</b>. A body of welded tubes is a <b>truss</b> fuselage; a bare shell is a <b>monocoque</b>; skin, stringers and frames (or <b>formers</b>) make a <b>semi-monocoque</b>, with <b>stressed skin</b>. The cabin height is the <b>cabin altitude</b>, the difference the <b>pressure differential</b>, the air from the engines <b>bleed air</b>, and the valves the <b>outflow valve</b> and the <b>positive</b> and <b>negative pressure relief valves</b>. The door is a <b>plug door</b>, the dome the <b>rear pressure bulkhead</b>, the straps <b>tear straps</b> or <b>crack stoppers</b>, the design that holds when cracked <b>fail-safe</b> or <b>damage tolerant</b>, the gathering of stress a <b>stress concentration</b>, and the pull round a pipe the <b>hoop stress</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="741687">Hugo Junkers flew an all-metal cantilever wing on his J 1 in 1915. Louis Béchereau’s Deperdussin racer of 1912 had a monocoque body of moulded wood. Adolf Rohrbach and Herbert Wagner worked out thin metal skins that carry load after wrinkling in the 1920s, and stressed-skin airliners such as the Boeing 247 and Douglas DC-2 flew in 1933 and 1934. The Lockheed XC-35 flew with a pressurised cabin in 1937, and the Boeing 307 Stratoliner was the first pressurised airliner in service, in 1940. The investigation of the de Havilland Comet’s hull in 1954, tested to failure in a water tank, made rounded window corners, crack stoppers and fail-safe hulls the rule.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

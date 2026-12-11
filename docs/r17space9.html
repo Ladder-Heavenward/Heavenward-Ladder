@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17·space9 · How Does a Booster Land Itself?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r17space8.html">← 17·space8 how did the shuttle take the heat?</a><a href="r17space10.html">next: 17·space10 how is a rocket made ready to fly again? →</a></p>
+  <div class="tags"><span class="tag vcls">launch vehicle</span><span class="tag space">17·space9 · spacecraft</span></div>
+  <h1>How Does a Booster Land Itself?</h1>
+  <p data-pid="e0d0d1">How does a booster land itself? A reusable first stage, its upper stage sent on, is left high and fast and heading away from home. It flips, fires some of its engines to turn back, fires them again to slow before the thick air, steers down with lattice fins, lights one engine at the last moment to stop exactly at the ground, and stands on four legs, on a pad near the coast or on a ship far out at sea. This page builds on 17phys2’s rocket rule and 17nav7’s backward reckoning, 17mech4’s heat of a fast nose, 14nav2’s latest braking height and 16mech4’s landing leg, and goes to the real burns and parts.</p>
+  <p class="gesture" data-pid="07acc9">Every burn on the way home is paid for in propellant that the stage carried up and did not spend on the climb, by the rocket rule run backwards. Turning back costs most, so landing at sea under the stage’s path saves the most. And because one engine at its least push still lifts more than the nearly empty stage weighs, the stage cannot hover: it lights late and reaches zero speed at zero height.</p>
+</header>
+
+<section class="class step" data-step="17space91">
+  <h2 class="sthead"><span class="stno">17space91</span>Turning Back: the Boostback Burn</h2>
+  <p data-pid="d78748">Randy watches a launch from the coast. About two and a half minutes after lift-off, some 70 km up, the first stage shuts its nine engines down and lets the upper stage go. It is moving at about 1.7 km/s, mostly sideways, away from the coast. Small jets of nitrogen gas at its top swing it round to point its engines the way it is going.</p>
+  <p data-pid="92a021">From here on, the <i>boostback burn</i> is the burn that cancels the stage’s speed away from home and gives it a little speed back toward it. Three of the nine engines light for about a minute. The stage keeps rising to its highest point, well above where it separated, and falls back on an arc that ends near the launch site.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the cost of turning back">
+\Delta v \approx 2.0 \text{ km/s} @@ cancel the outward speed, add some back
+\tfrac{m_{\text{before}}}{m_{\text{after}}} = e^{\Delta v / v_e} = e^{2.0/3.0} @@ rocket rule (17phys22)
+\htmlClass{new}{\approx 1.95} @@ almost double the mass going into the burn
+  </pre>
+  <p data-pid="94b7fb">Every engine start uses a dose of a starting fluid that catches fire on its own when it meets the liquid oxygen, and the stage carries only a few doses: enough for the burns home and a spare. Boostback technique: <b>after separation, flip the stage with gas jets and burn some of its engines against its outward motion until its arc falls back near home; the burn costs a speed of about the outward speed and more, and by the rocket rule nearly doubles the mass the stage must carry into it, so it is the costliest part of coming home.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space9.1.1</span><span class="ph understand">understand</span>What does a boostback burn cancel, and why is it the costliest of the burns on the way home?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space92">
+  <h2 class="sthead"><span class="stno">17space92</span>Slowing Before the Thick Air: the Entry Burn</h2>
+  <p data-pid="3caf91">Falling back from its highest point, Randy’s stage reaches about 2 km/s as it nears the top of the thick air. At that speed the air piled up against its base would heat and load it far more than it is built for. So at about 70 km up, three engines light again, for some twenty seconds, and slow it by several hundred metres per second.</p>
+  <p data-pid="1b46c9">From here on, the <i>entry burn</i> is that burn. By 17mech4’s footing 9 the heat flowing into a body’s front grows as its speed cubed, and by 17mech1 the push of the air grows as the speed squared, so a modest cut in speed gives a large cut in both. The fire of the engines also pushes the oncoming air aside, so the hottest gas meets the plume and not the engines themselves.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what slowing from 2.0 to 1.4 km/s buys">
+\big(\tfrac{1.4}{2.0}\big)^3 \approx 0.34 @@ heat flow, as speed cubed (17mech4)
+\big(\tfrac{1.4}{2.0}\big)^2 = 0.49 @@ air’s push, as speed squared (17mech1)
+\htmlClass{new}{v_{\text{fall}} = \sqrt{\tfrac{2mg}{C\rho A}} \approx 210 \text{ m/s}} @@ falling speed near the ground (17mech, footing 7)
+  </pre>
+  <p data-pid="191bb3">After the burn the air does the rest: drag slows the stage until it falls near its steady falling speed, some 200 m/s low down for a nearly empty stage of about 28 t across a 3.7 m base. Entry-burn technique: <b>relight some engines before the thick air to cut the stage’s speed, because heat flow grows as the speed cubed and the air’s push as its square; the plume shields the base, and below the burn drag carries the stage down toward its steady falling speed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space9.2.1</span><span class="ph understand">understand</span>Why does a returning stage spend propellant to slow down before the thick air, when the air would slow it anyway?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space93">
+  <h2 class="sthead"><span class="stno">17space93</span>Steering With Grid Fins and Gas Jets</h2>
+  <p data-pid="c0843f">Sarah studies the top of a returned stage. Folded flat against it are four fins, each not a solid blade but a lattice of thin walls like a waffle, about the size of a door. After separation they swing out. Because the stage falls engines first, the fins sit at its back end, like the feathers of a dart, while the heavy engines lead.</p>
+  <p data-pid="fafcdd">From here on, a <i>grid fin</i> is such a lattice fin. Each one turns on its root. Tilting one makes the air push it sideways, by a push that grows as the air’s density times the speed squared (17mech1); tilting the four together, or in opposite senses, turns the stage about any axis. The lattice packs a large working area into a short depth, so the twist on its hinge is small and a small motor holds it, and it keeps working at speeds well above sound and with the air coming from behind it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: why the fins at the back steady the fall">
+\text{balance point: low, near the engines} @@ 15phys6
+\text{fins: high, at the trailing end} @@ 
+\htmlClass{new}{\text{push behind balance point} \to \text{steady}} @@ like a dart’s feathers
+  </pre>
+  <p data-pid="d5d2a3">High up the air is too thin for fins to bite, so the nitrogen jets at the top turn the stage there, as they did for the flip. The first fins were aluminium and came back charred; later ones were cast and cut from single pieces of titanium, which fly again without repair. Grid-fin technique: <b>steer a falling stage with lattice fins at its trailing end, which steady it like a dart’s feathers and turn it when tilted, with a push that grows as density times speed squared; their short depth keeps the hinge twist small, and gas jets take over where the air is too thin.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space9.3.1</span><span class="ph understand">understand</span>Why does a falling stage steer with lattice fins at its top, and what turns it where the air is too thin for them?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space94">
+  <h2 class="sthead"><span class="stno">17space94</span>The Landing Burn, Lit at the Last Moment</h2>
+  <p data-pid="a2070d">Jean follows the last half minute. The stage is falling at about 250 m/s and is nearly empty, about 30 t. One engine at full push gives about 845 kN; it can be turned down, but no further than about 40 percent, because below that its flame and pumps cannot run steadily.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the least push against the weight">
+0.40 \times 845 \approx 338 \text{ kN} @@ one engine at its least
+30\,000 \times 9.81 \approx 294 \text{ kN} @@ the weight
+\htmlClass{new}{338 > 294:\ \text{it cannot hover}} @@ even the least push brakes
+  </pre>
+  <p data-pid="509fa0">A craft that could push exactly its weight could stop above the pad and sink down slowly. This one cannot: once lit, it brakes, and if it stops too high it starts climbing again with no way to come down but to shut off and fall. So it must reach zero speed exactly at zero height. By 14nav2’s latest-burn height, v² over twice the net braking, every throttle setting fixes its own start height.</p>
+  <pre class="lines" data-k="ember" data-label="this page: start heights from 250 m/s">
+\text{least: } \tfrac{338\,000}{30\,000} - 9.81 \approx 1.5 \text{ m/s}^2 @@ 20 km
+\text{most: } \tfrac{845\,000}{30\,000} - 9.81 \approx 18.4 @@ 1.7 km
+\htmlClass{new}{\text{plan at } 600 \text{ kN}: \ \tfrac{250^2}{2 \times 10.2} \approx 3.1 \text{ km}} @@ room to throttle both ways (14nav2)
+  </pre>
+  <p data-pid="ce394e">From here on, the <i>landing burn</i> is this single-engine burn. It is lit as late as the plan allows, so as little propellant as possible is spent holding the stage up against gravity, and it is planned at a middle setting so the computer can turn the engine up if the stage is falling faster than planned or down if slower; it also swivels the engine to steer onto the target. As propellant burns the stage gets lighter and brakes harder, and the throttle comes down to match. Landing-burn technique: <b>when an engine’s least push still exceeds the nearly empty stage’s weight, the stage cannot hover, so it lights at the height v² over twice the net braking and must reach zero speed at zero height; plan the burn at a middle setting so the throttle can correct either way, and light it as late as that plan allows to save propellant.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space9.4.1</span><span class="ph understand">understand</span>Why can a nearly empty stage not hover on its engine, and how is the height to light the landing burn chosen?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space95">
+  <h2 class="sthead"><span class="stno">17space95</span>Four Legs That Fold Out and Crush</h2>
+  <p data-pid="fec260">Terry looks at the base of a landed stage. Four legs of carbon fibre, folded flat along its sides for the climb, now stand out like a tripod with one leg more, spanning some 18 metres. In the last seconds of the landing burn, pistons driven by helium push them out and down, and they lock.</p>
+  <p data-pid="24f810">From here on, a <i>crush core</i> is a block of aluminium honeycomb inside each leg’s strut that squashes at a nearly steady push when the stage touches down, taking up the last of its speed. A nearly steady push is the full push curve that 16mech4’s footing 5 asks for, so the stroke is short.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stroke a leg needs">
+\text{stroke} = \tfrac{v^2}{2 g \eta N} @@ 16mech4, footing 5
+v = 3 \text{ m/s},\ \eta = 0.8,\ N = 3 @@ sinking speed, fullness, pushes in weights
+\htmlClass{new}{\text{stroke} \approx \tfrac{9}{47} \approx 0.19 \text{ m}} @@ a short crush
+  </pre>
+  <p data-pid="ed3a3c">The wide span matters as much as the crush. A stage is tall and narrow; with its tanks nearly empty its balance point is low, near the heavy engines, but still many metres up. By 15phys6 it stands while the vertical line through its balance point falls inside its legs, so a wide stance lets it land on ground that is not level or a deck that is not still. A crushed core is replaced before the next flight. Leg technique: <b>fold light legs along the stage for the climb, swing them out with gas pistons just before touchdown, take up the last of the sinking speed by crushing a honeycomb core at a nearly steady push, and spread them wide enough that the balance point stays inside the stance on a sloping or moving surface.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space9.5.1</span><span class="ph understand">understand</span>What do a landing leg’s crush core and its span each protect against?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space96">
+  <h2 class="sthead"><span class="stno">17space96</span>Landing on a Ship at Sea</h2>
+  <p data-pid="52423b">Claire’s mission sends a heavy load to a high orbit. The upper stage needs so much speed that the first stage cannot keep enough propellant to turn back. So a ship waits some 600 km out to sea, under the falling stage’s path: a flat barge with a deck nearly the size of a football pitch, with no crew aboard during the landing, held on its spot by four engine-driven propellers steered by satellite position.</p>
+  <p data-pid="a8751f">From here on, the <i>landing ship</i> is that barge. Landing on it skips the boostback burn. 17nav7’s backward reckoning prices the difference: start from the landed stage and run the burns backwards, multiplying by the rocket rule’s factor for each.</p>
+  <pre class="lines" data-k="ember" data-label="this page: propellant kept for the way home, 25 t landed">
+25 \times e^{0.4/3.0} \times e^{0.6/3.0} \approx 34.9 \text{ t} @@ landing and entry burns
+\text{ship: } 34.9 - 25 \approx 9.9 \text{ t} @@ 
+34.9 \times e^{2.0/3.0} \approx 68.0 \text{ t} @@ add the boostback (17nav7)
+\htmlClass{new}{\text{home pad: } 68.0 - 25 \approx 43 \text{ t}} @@ over four times the ship’s
+  </pre>
+  <p data-pid="1940fb">The deck pitches and rolls with the swell, so the stage aims for the middle and lands with its wide stance. Afterwards a low tracked robot drives under it and clamps it to the deck, and a tug tows the barge back to port. Ship-landing technique: <b>for missions that leave too little propellant to turn back, land the stage on an uncrewed barge held in place by satellite-steered propellers under its falling path; skipping the boostback burn removes its rocket-rule factor from the propellant kept, so far more is left for the load, and the stage is clamped down after landing for the trip to port.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space9.6.1</span><span class="ph understand">understand</span>When is a stage landed on a ship rather than flown home, and why does landing at sea save so much propellant?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="17space97">
+  <h2 class="sthead"><span class="stno">17space97</span>Moves to Watch Out For</h2>
+  <p data-pid="00d2f6">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{boostback costs about as much as landing}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it cancels the whole outward speed and more, and its rocket-rule factor is the largest (17space91)
+\text{skip the entry burn, the air will slow it}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; heat flow grows as the speed cubed; the stage would meet the thick air too fast (17space92)
+\text{put the fins near the engines}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; falling engines first, fins at the trailing top steady it like a dart’s feathers (17space93)
+\text{light the landing burn early and hover down}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the least push exceeds the weight, so it cannot hover; it must reach zero speed at zero height (17space94)
+\text{plan the burn at full throttle}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it would leave no room to throttle up; a middle setting can correct either way (17space94)
+\text{the ship saves only the trip home}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; run backwards, skipping the boostback removes its whole factor from the propellant kept (17space96)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">17·space9.7.1</span><span class="ph understand">understand</span>Which move above assumes the engine can hold the stage still, and what must the stage do instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">17·space9.8.1</span><span class="tagq">do</span>Pick a landed mass, an exhaust speed and speed costs for each burn, and find the propellant a stage must keep for landing on a ship and for flying home.</div>
+  <div class="chq"><span class="chid">17·space9.8.2</span><span class="tagq">make</span>Make a sequence of the events from separation to touchdown, naming for each what turns the stage, what slows it, and what it is spending.</div>
+  <div class="chq"><span class="chid">17·space9.8.3</span><span class="tagq">converse</span>A stage whose engine could throttle down below its weight could hover. Say what it would gain in safety and what it would lose in propellant by hovering before touchdown.</div>
+  <div class="chq"><span class="chid">17·space9.8.4</span><span class="tagq">edge</span>Say what limits the landing burn when the stage is falling much faster than planned, and at what point no throttle setting can stop it in time.</div>
+  <div class="chq"><span class="chid">17·space9.8.5</span><span class="tagq">open</span>A stage could instead be caught in the air by arms on its launch tower, with no legs at all. Say what such a catch would save and what new risks it would bring, and what you would test first.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r17space8.html">← 17·space8 · how did the shuttle take the heat?</a><a href="r17space10.html">17·space10 · how is a rocket made ready to fly again? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="10cfa5">The stage is the first stage of the <b>Falcon 9</b>, and the recovered stage a <b>Falcon 9 booster</b>; its engines are <b>Merlin 1D</b> engines, nine in the <b>Octaweb</b> layout. The gas jets are <b>cold gas thrusters</b> of nitrogen, and the starting fluid is <b>TEA-TEB</b>, a mixture of triethylaluminium and triethylborane. The boostback burn and entry burn keep those names; slowing on engine thrust in fast air is <b>supersonic retropropulsion</b>. The lattice fins are <b>grid fins</b>, also <b>lattice fins</b>. The late single-engine landing burn is a <b>hoverslam</b>, and the start height is the stopping distance of a <b>constant deceleration</b>. The legs are <b>landing legs</b> with <b>crushable honeycomb</b> cores. Landing at the home pad is <b>return to launch site</b> (RTLS); the landing ship is an <b>autonomous spaceport drone ship</b>, held by <b>azimuth thrusters</b> under <b>dynamic positioning</b>, and the clamping robot is the <b>Octagrabber</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="938126">Grid fins were developed in the Soviet Union in the 1950s, linked to Sergey Belotserkovsky, and flew on the escape towers of crewed capsules. The DC-X test craft of the 1990s showed a rocket landing upright on its engine. SpaceX first landed a Falcon 9 first stage on a pad near Cape Canaveral on 21 December 2015, and first on a drone ship on 8 April 2016; it first flew a landed stage again in March 2017, and fitted titanium grid fins from 2017. Blue Origin’s New Shepard had landed a smaller stage after a flight to space in November 2015.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

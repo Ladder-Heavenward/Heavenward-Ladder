@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15·auto · How Does an Engine Computer Decide How Much Fuel?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r15rail.html">← 15·rail how should a train spend its energy?</a><a href="r15auto2.html">next: 15·auto2 how do you measure an engine’s power? →</a></p>
+  <div class="tags"><span class="tag vcls">car</span><span class="tag auto">15·auto · road vehicles</span></div>
+  <h1>How Does an Engine Computer Decide How Much Fuel?</h1>
+  <p data-pid="2c69c5">How does an engine computer decide how much fuel? 9phys38 gave its first sum: the air in each cylinder from the feed pipe’s pressure and temperature by the gas law, fuel in a fixed ratio to it, and a toothed wheel on the crank to place both on the turn. A real car does much more. This page reads the computer’s stored tables, the fuel map and the spark map, by straight lines between their cells; times the spark from the crank’s teeth; closes the loop with the oxygen sensor in the exhaust, whose wobble is set by a delay; lets the computer learn a lasting correction as a running total; and goes through the sensors it trusts, how each turns a quantity into a voltage, and what it does when one fails.</p>
+  <p class="gesture" data-pid="c69d9d">Read the cell the engine is in, by speed and by load, with a straight line each way. Turn the result into an injector time and a spark angle, and the angle into teeth and a wait. Then let the exhaust’s oxygen sensor say rich or lean, ramp the fuel against it, and fold the average of that correction slowly into a learned trim. Trust no sensor whose reading falls outside the band it can truly give.</p>
+</header>
+
+<section class="class step" data-step="15auto1">
+  <h2 class="sthead"><span class="stno">15auto1</span>Reading the Fuel Map</h2>
+  <p data-pid="f1ec8d">Evita’s car has a four-cylinder engine of 2 litres, half a litre a cylinder. Its computer stores how fully each cylinder fills, as a share of its own volume at the feed pipe’s pressure, in a table: one row for each pipe pressure, one column for each engine speed. The engine is turning 2,400 times a minute with 70 kPa in the feed pipe, between the stored cells.</p>
+  <p data-pid="31072a">From here on, the <i>fuel map</i> is that table of filling shares over speed and pipe pressure. The computer reads between its cells as 9e reads a straight line: first along the speed at each of the two nearest pressures, then along the pressure between those two answers.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>filling share</th><th>2,000 a minute</th><th>3,000 a minute</th></tr>
+    <tr><th>60 kPa</th><td>0.78</td><td>0.82</td></tr>
+    <tr><th>80 kPa</th><td>0.84</td><td>0.88</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s engine at 2,400 a minute, 70 kPa">
+0.78 + 0.4 \times 0.04 = 0.796 @@ along speed, at 60 kPa
+0.84 + 0.4 \times 0.04 = 0.856 @@ along speed, at 80 kPa
+(0.796 + 0.856) \div 2 = 0.826 @@ halfway along pressure
+0.407 \times 0.826 \approx 0.336 \text{ g} @@ full cylinder by 9phys38, times share
+0.336 \div 14.7 \approx 22.9 \text{ mg} @@ fuel
+\htmlClass{new}{22.9 \div 4 + 0.9 \approx 6.6 \text{ ms}} @@ injector time, plus its opening delay
+  </pre>
+  <p data-pid="b634ce">An injector is a valve worked by a coil, and it takes a moment to open before fuel flows; the computer adds that opening delay, which it keeps in another small table by the battery’s voltage, since a weaker push opens it slower. The ratio need not be 14.7 either: a second table asks for a richer mix at full load, which keeps the valves and the converter in the exhaust cool. Fuel-map technique: <b>read the filling share from the fuel map by straight lines between the four cells round the engine’s speed and pipe pressure, multiply the full cylinder’s air by it, divide by the wanted ratio for the fuel, and turn the fuel into an injector time plus the injector’s opening delay.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·auto.1.1</span><span class="ph understand">understand</span>How does an engine computer read a filling share between the cells of its fuel map, and how does that become the time an injector stays open?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15auto2">
+  <h2 class="sthead"><span class="stno">15auto2</span>Reading the Spark Map</h2>
+  <p data-pid="8a9ac6">The spark must come before the piston reaches the top, so the burning mix pushes hardest just after it. Evita’s engine was run on a test bed at 3,000 a minute and half load, firing earlier and earlier while the push on the crank was measured.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>spark before the top</th><th>20°</th><th>24°</th><th>28°</th><th>32°</th><th>36°</th></tr>
+    <tr><th>push, share of best</th><td>0.92</td><td>0.965</td><td>0.99</td><td>1.00</td><td>0.99</td></tr>
+  </table></div>
+  <p data-pid="2ca20e">The push has a flat top near 32 degrees, as 14a2 promises of any smooth top: a degree or two either side costs almost nothing, while far off it costs much. From here on, the <i>spark map</i> is a second table over speed and load holding the spark angle to use, read between its cells in the same way as the fuel map. At high load the best angle is often not allowed: the last of the mix burns all at once on its own before the flame reaches it, with a sharp knock that can break a piston, so the map holds the spark a few degrees later than best there.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s spark at 3,000 a minute, 28° early">
+60 \div 3000 = 0.02 \text{ s} @@ one turn: 20 ms
+20 \div 60 \approx 0.333 \text{ ms} @@ one tooth of the 60-place wheel, 6°
+28 \div 6 = 4 \tfrac{2}{3} \text{ teeth} @@ count 4 teeth
+\htmlClass{new}{\tfrac{2}{3} \times 0.333 \approx 0.22 \text{ ms}} @@ then wait this long and fire
+  </pre>
+  <p data-pid="8eebc1">Before the spark the computer has already sent current through the coil for a few milliseconds to store its energy, started that many teeth earlier. A sensor on the block listens for knock in a short window after each spark; when it hears it, the computer fires that cylinder a few degrees later, then creeps back toward the map a little at a time. Spark-map technique: <b>read the spark angle from the spark map by speed and load, held later than best where knock is near; turn it into whole teeth counted from the wheel’s gap plus a wait of the remaining share of a tooth’s time, and pull it later when knock is heard.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·auto.2.1</span><span class="ph understand">understand</span>Why does an engine’s push have a flat top as the spark is moved earlier, and how does the computer turn a spark angle into a moment to fire?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15auto3">
+  <h2 class="sthead"><span class="stno">15auto3</span>Closing the Loop With the Oxygen Sensor</h2>
+  <p data-pid="201c36">The map’s fuel is a guess: injectors wear, fuel differs, the air may be thin. So Evita’s car has an oxygen sensor in the exhaust, just before the converter. Its tip gives about 0.8 V when the mix was richer than 14.7 and about 0.1 V when leaner, flipping sharply between them. It says which side the mix is on, not how far.</p>
+  <p data-pid="b45001">From here on, the <i>short trim</i> is the computer’s correction to the map’s fuel, as a percentage. While the sensor reads lean, it raises the short trim at a steady rate; when it reads rich, it lowers it. The sensor answers late, though: the burnt gas takes time to reach it. Here the delay is 0.25 s and the ramp 8 percent a second, and the engine truly needs 4 percent more than the map.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s loop, ramp 8 percent a second, delay 0.25 s">
+8 \times 0.25 = 2 \text{ percent} @@ it overshoots by ramp times delay
+4 + 2 = 6, \quad 4 - 2 = 2 @@ the short trim swings between
+2 + 2 = 4 \text{ percent} @@ swing, top to bottom
+\htmlClass{new}{4 \times 0.25 = 1 \text{ s per wobble}} @@ four delays a round
+  </pre>
+  <p data-pid="a87b7d">The mix never stays exact; it wobbles round 14.7, a little rich then a little lean. That suits the converter: it stores oxygen while the mix is lean and gives it back while rich, so it can clean all three of the main unwanted gases only in a narrow window round the exact mix. Computers add a sudden step at each flip so the wobble turns back sooner, and a slower ramp after it. Oxygen-loop technique: <b>with a sensor that tells only rich or lean, ramp the fuel against what it says; the mix then wobbles round the exact ratio, overshooting each way by the ramp rate times the sensor’s delay, with a full wobble every four delays.</b></p>
+  <p data-pid="83e5ed">The loop is opened at times: with the engine cold, before the sensor is hot enough to work; at full load, where the richer mix is wanted on purpose; and when the driver lifts off and the computer cuts the fuel altogether. Newer cars add a second kind of sensor that reads how far the mix is from exact, so the computer can steer straight to it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·auto.3.1</span><span class="ph understand">understand</span>Why does a fuel loop run on a rich or lean sensor make the mix wobble round the exact ratio, and what sets the size and pace of the wobble?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15auto4">
+  <h2 class="sthead"><span class="stno">15auto4</span>Learning a Lasting Correction</h2>
+  <p data-pid="27df9c">The short trim in Evita’s car wobbles round 4 percent: every time the engine runs in that cell of the map, it must climb back there from nothing. So the computer keeps a <i>long trim</i>, from here on a learned correction for each region of the map, stored when the engine is off. Once a second it moves the long trim by a tenth of the short trim’s average, and takes the same off the short trim.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s long trim, starting from nothing">
+4 \times 0.1 = 0.4 @@ first second: learned
+3.6 \times 0.1 = 0.36 @@ second second: a tenth of what is left
+0.4 \times (1 + 0.9 + \dots + 0.9^{9}) @@ ten seconds, a geometric sum (15i)
+\htmlClass{new}{4 \times (1 - 0.9^{10}) \approx 2.6 \text{ percent}} @@ learned so far
+  </pre>
+  <p data-pid="107bac">The long trim is a running total of the short trim’s average, so it remembers what the short trim keeps finding, as 15phys3’s totals remember. After half a minute it holds nearly the whole 4 percent, and the short trim wobbles round nothing. Next morning the engine starts already corrected. Learning technique: <b>move a stored long trim by a share of the short trim’s average at each step and take the same from the short trim; what is left of the error shrinks by that share each step, and the learned trim grows as a geometric sum toward the whole correction.</b></p>
+  <p data-pid="df5e6b">The long trim is also a warning. A leak of air past the meter, a weak fuel pump or a clogged injector makes the engine run lean in every cell, so the long trim climbs; once it passes a set limit, often near a quarter, the computer lights the warning lamp and stores a code saying the mix is too lean or too rich, which a workshop reads through the car’s diagnostic socket.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·auto.4.1</span><span class="ph understand">understand</span>How does an engine computer turn a correction it keeps finding into a lasting one, and why does that learned correction shrink the error a share at a time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15auto5">
+  <h2 class="sthead"><span class="stno">15auto5</span>Engine Sensors and When to Distrust Them</h2>
+  <p data-pid="ad16d0">Joy’s car measures the air in a different way from Evita’s. A thin wire in the intake is heated and held at a fixed temperature above the air; air rushing past carries heat away, so the more air passes each second, the more current the wire needs. This is 9phys37’s heated bead turned to air flow: it reads the mass of air directly, and the gas law is not needed. A table from the maker turns the voltage into grams a second.</p>
+  <p data-pid="9951a7">The coolant and intake temperatures are read by small resistors whose resistance falls as they warm. The computer feeds 5 V through a fixed 2,490 Ω resistor and the sensor in turn; the same current flows through both, so by 9elec1 each takes a share of the 5 V in proportion to its resistance, and the computer reads the sensor’s share.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s coolant sensor, fixed resistor 2,490 Ω">
+5 \times 3500 \div (3500 + 2490) \approx 2.9 \text{ V} @@ cold, 20 °C: 3,500 Ω
+5 \times 240 \div (240 + 2490) \approx 0.44 \text{ V} @@ warm, 90 °C: 240 Ω
+\text{wire broken: } 5 \text{ V} @@ outside the band
+\htmlClass{new}{\text{wire shorted: } 0 \text{ V}} @@ outside the band
+  </pre>
+  <p data-pid="b4187a">A cold engine gets extra fuel, since fuel settles as a film on cold walls. Throttle position comes from a sliding resistor, read twice on two tracks that must agree. The crank wheel of 9phys38 gives speed and place; but a four-stroke cylinder fires once in two turns (5auto1), so the crank alone cannot tell the firing top from the other one, and a sensor on the camshaft, which turns once in two turns, settles it. Each sensor is wired so that its true readings fill a band inside 0 to 5 V, never the ends: a broken or shorted wire lands outside the band.</p>
+  <p data-pid="cbe118">Sensor-check technique: <b>turn each quantity into a voltage that lies inside a known band; read it through the maker’s table; and treat a reading outside the band, or two readings that should agree and do not, as a fault, using a stored safe value in its place, storing a code and lighting the lamp.</b> With a failed coolant sensor the computer assumes a warm engine and runs the fan; with a failed air meter it falls back on a table by throttle and speed, so the car still drives home, gently.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·auto.5.1</span><span class="ph understand">understand</span>How do engine sensors turn temperatures and air flow into voltages, and how does the computer tell a failed sensor from a true reading?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15auto6">
+  <h2 class="sthead"><span class="stno">15auto6</span>Moves to Watch Out For</h2>
+  <p data-pid="3344aa">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{use the nearest cell of the map}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; between cells, read by straight lines each way, or the fuel steps as the engine moves (15auto1)
+\text{fire as early as gives the most push} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; best push, but at high load the mix knocks; hold the spark later (15auto2)
+\text{the sensor reads how rich the mix is}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it tells only rich or lean, so the loop ramps and wobbles (15auto3)
+\text{a faster ramp settles the mix better}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the overshoot is the ramp times the delay: a faster ramp wobbles wider (15auto3)
+\text{move the long trim by the whole error at once}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it learns faster, but every wobble and odd moment is learned too; take a share (15auto4)
+\text{trust any voltage from 0 to 5}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; readings outside the band mean a broken or shorted wire (15auto5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·auto.6.1</span><span class="ph understand">understand</span>Which move above expects an oxygen sensor that switches between two voltages to say how rich the mix is, and how does the computer work with what it really says?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">15·auto.7.1</span><span class="tagq">do</span>Choose a small fuel map and an engine’s speed and pipe pressure between its cells, and find the filling share, the fuel and the injector time.</div>
+  <div class="chq"><span class="chid">15·auto.7.2</span><span class="tagq">make</span>Make a rule for the short trim’s ramp and step that keeps the wobble within a chosen size for a chosen sensor delay, and say how long a full wobble takes.</div>
+  <div class="chq"><span class="chid">15·auto.7.3</span><span class="tagq">converse</span>An open wire makes a sensor read outside its band. Decide whether a reading inside the band proves the sensor is working, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">15·auto.7.4</span><span class="tagq">edge</span>Say what happens to the long trim’s learning as its share per step approaches the whole error, and as it approaches nothing.</div>
+  <div class="chq"><span class="chid">15·auto.7.5</span><span class="tagq">open</span>Engine computers learn corrections region by region of the map. Say how you would decide how many regions to learn, and what you would measure to tell whether more regions help.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r15rail.html">← 15·rail · how should a train spend its energy?</a><a href="r15auto2.html">15·auto2 · how do you measure an engine’s power? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="82e7ae">The computer is the <b>engine control unit</b> (ECU) or <b>powertrain control module</b>. The fuel map is the <b>volumetric efficiency table</b>, the full-load table an <b>air-fuel ratio target</b> table or <b>power enrichment</b>, and reading between cells is <b>bilinear interpolation</b> in a <b>lookup table</b>; the injector’s opening delay is its <b>dead time</b> or offset. The spark angle is the <b>ignition timing</b> or <b>spark advance</b> before <b>top dead centre</b>, the flat top <b>minimum advance for best torque</b> (MBT), the self-burning end gas <b>engine knocking</b>, the listener a <b>knock sensor</b>, and the coil’s charging time its <b>dwell</b>. The rich or lean sensor is a <b>narrowband oxygen sensor</b> or <b>lambda sensor</b>, the one that reads how far a <b>wideband</b> sensor; the exact mix is the <b>stoichiometric</b> ratio, λ = 1, and the converter a <b>three-way catalytic converter</b>. The wobble is a <b>limit cycle</b>; short and long trims are <b>short-term</b> and <b>long-term fuel trim</b>, and running without the sensor is <b>open loop</b>. The hot wire is a <b>mass airflow sensor</b> (MAF), the pipe pressure sensor a <b>MAP sensor</b>; the temperature resistors are <b>thermistors</b> read in a <b>voltage divider</b>, the sliding resistor a <b>throttle position sensor</b>, the camshaft sensor a <b>camshaft position sensor</b>, the safe values <b>limp mode</b>, and the codes and socket <b>on-board diagnostics</b> (OBD-II).</p>
+  <h3>Who said it first</h3>
+  <p data-pid="8df23f">Bosch made the oxygen sensor for cars, and Volvo sold cars with it and a three-way converter in 1976. Bosch’s Motronic of 1979 was among the first to work both fuel and spark from one digital computer with stored maps. Hot-wire air meters came into series cars in the early 1980s. In the United States every new car has carried the standard diagnostic socket and codes since 1996.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·auto7 · Why Does a Bicycle Stay Upright?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21auto6.html">← 21·auto6 how far must a motorcycle lean in a turn?</a><a href="r21marine2.html">next: 21·marine2 how far can a ship heel before it capsizes? →</a></p>
+  <div class="tags"><span class="tag vcls">bicycle</span><span class="tag auto">21·auto7 · road vehicles</span></div>
+  <h1>Why Does a Bicycle Stay Upright?</h1>
+  <p data-pid="f0ad74">Why does a bicycle stay upright? Standing still it falls over at once, yet pushed along with no rider it can roll a long way and stand itself up when nudged. The answer is in the front end: the steering line leans back, the fork bends forward, and the tyre’s patch trails behind the point where the steering line meets the road. This page measures that trail, shows how it steers the wheel into a fall, follows a turn from its first opposite steer, and meets the two ways a bicycle’s steering can swing: the slow sway at low speed and the fast shake at high speed.</p>
+  <p class="gesture" data-pid="ba121d">Find where the steering line meets the road and how far behind it the patch sits: that is the trail. Lean the bicycle and the road’s push, acting at the trailing patch, turns the wheel toward the low side, which runs the wheels back under the rider. Then ask at what speeds that catch is too slow, just right, or too lively.</p>
+</header>
+
+<section class="class step" data-step="21auto71">
+  <h2 class="sthead"><span class="stno">21auto71</span>Rake and Trail</h2>
+  <p data-pid="bc7e87">Joy’s road bicycle has its steering tube leaning back so that the steering line stands at α = 73° from level. Her wheel’s radius, tyre included, is 0.34 m. The fork blades bend forward near their ends, so the axle sits ahead of the steering line by d = 45 mm, measured square to that line. From here on, d is the <i>fork offset</i>.</p>
+  <p data-pid="d3bf88">21mech93 found a car wheel’s trail, the distance its patch sits behind the foot of its steering line, as the radius times the tangent of the swivel lean. On a bicycle the lean from upright is 90° − α, so with no offset the trail is r cot α. The offset slides the steering line forward, parallel to itself, by d; a line at α to the road then meets the road d over sin α further forward, nearer the patch, so the offset takes that much off.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s front end, α = 73°, r = 0.34 m, d = 45 mm">
+\text{trail} = \tfrac{r\cos\alpha - d}{\sin\alpha} @@ both at once
+r\cot\alpha = 340 \times 0.306 \approx 104 \text{ mm} @@ with no offset (21mech93)
+d \div \sin\alpha = 45 \div 0.956 \approx 47 \text{ mm} @@ the offset, laid on the road
+\htmlClass{new}{\text{trail} \approx 104 - 47 = 57 \text{ mm}} @@ 
+  </pre>
+  <p data-pid="95168d">Trail technique: <b>a bicycle’s trail is the wheel radius times the cosine of the steering line’s angle from level, less the fork offset, all over the sine of that angle; a steeper steering line or a larger offset gives less trail.</b></p>
+  <p data-pid="ad5430">Builders choose the pair together. Road bicycles mostly sit near 55 to 60 mm of trail. A bicycle built to carry a load on the front wheel often has much less, so the load does not drag the steering round, and a mountain bicycle’s slacker steering line gives it more, for calm steering downhill at speed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·auto7.1.1</span><span class="ph understand">understand</span>How do the angle of the steering line and the fork offset together set a bicycle’s trail, and which way does each one move it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21auto72">
+  <h2 class="sthead"><span class="stno">21auto72</span>Steering Into the Fall</h2>
+  <p data-pid="1b49e3">Joy’s front wheel carries 300 N. Let the bicycle lean 5° to the left. The road still pushes straight up at the patch, but the frame is tilted, so part of that push, the push times sin 5°, now acts square to the frame, toward its high side. That part acts at the patch, which sits behind the steering line by the trail times sin α, measured square to the line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s front wheel, leaned 5°">
+\text{trail} \times \sin\alpha = 57 \times 0.956 \approx 54 \text{ mm} @@ the patch’s reach from the line
+300 \times \sin 5° \approx 26 \text{ N} @@ the push square to the frame
+\htmlClass{new}{26 \times 0.054 \approx 1.4 \text{ N m}} @@ its turning effect (12phys3)
+  </pre>
+  <p data-pid="635bf7">A push toward the high side, behind the steering line, swings the back of the wheel that way and so points the front of the wheel to the low side. The bicycle steers itself into its lean. Steering into the lean curves its path toward the low side, and that carries the wheels back under the mass centre: the fall is caught.</p>
+  <p data-pid="124edf">Fall-catching technique: <b>a moving bicycle with trail, when it leans, is steered by the road’s push at its trailing patch toward the low side, and the turn this makes carries the wheels back under the mass centre; the front’s own mass, sitting ahead of the steering line, adds to that steer.</b> The spinning front wheel adds a third part, a steer that follows any lean; its size needs the turning pushes of 27phys4. None of the three is the whole story: a bicycle has been built with its patch a little ahead of the steering line’s foot, and with extra wheels spinning backward to cancel the spin, and it still stood itself up, from where its masses sat alone.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·auto7.2.1</span><span class="ph understand">understand</span>How does the trailing patch steer a leaning bicycle toward its low side, and why does that steer catch the fall?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21auto73">
+  <h2 class="sthead"><span class="stno">21auto73</span>Countersteering a Bicycle</h2>
+  <p data-pid="f073ac">Turning a motorcycle at speed begins with a brief steer away from the turn (21auto64). A bicycle does the same, and two things are new. First, at walking pace a rider balances almost wholly by steering, and must steer far: the patch moves sideways at the speed times the sine of the steer, and at low speed that is slow.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry catching a fall, patch moving sideways at 0.1 m/s">
+\sin\delta = 0.1 \div 2 = 0.05 @@ at 2 m/s
+\delta \approx 2.9° @@ by arcsin (21m2)
+\htmlClass{new}{\sin\delta = 0.1 \div 8,\ \ \delta \approx 0.7°} @@ at 8 m/s
+  </pre>
+  <p data-pid="04b4a2">That is why a slow rider’s bars wander visibly and a fast rider’s seem still. Second, a rider with no hands on the bars can still turn. To go right, Terry moves his hips to the right. Pushing his body right pushes the frame left, so the frame leans left for a moment. By footing 2 the front wheel then steers left by itself: a countersteer made by the bicycle. The patches run left, the whole falls right, and footing 2 brings the steering round into the turn.</p>
+  <p data-pid="4cf21b">Bicycle countersteer technique: <b>every turn of a moving bicycle begins with the patches run out from under the mass centre by a brief steer away from the turn, made by the rider’s hands or, with no hands, by the frame’s own steer into a lean the rider’s body pushed it into; at low speed the steer must be larger for the same sideways rate.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·auto7.3.1</span><span class="ph understand">understand</span>Why does a slow rider need larger steers than a fast one to keep balance, and how does a rider with no hands on the bars still start a turn the other way?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21auto74">
+  <h2 class="sthead"><span class="stno">21auto74</span>Weave: The Slow Sway</h2>
+  <p data-pid="ab4bc8">Evita pushes a bicycle along a level path with no rider and lets it go. At a slow walk it sways: it leans one way, the front steers into the lean, too late and too far, and it leans the other way, each swing larger, until it falls. From here on, this growing sway of lean and steer together is the <i>weave</i>.</p>
+  <p data-pid="8a791a">Pushed faster, the steer into each lean comes soon enough and the sway dies away; the bicycle runs straight. Faster still, a different thing happens: a lean creeps in so slowly that the steer barely answers, and over a few seconds it topples. From here on, the <i>weave speed</i> is the speed above which the sway dies, and the <i>topple speed</i> the speed above which the slow lean grows. Between the two, the riderless bicycle stands itself up.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a standard model bicycle studied by engineers">
+4.3 \times 3.6 \approx 15 \text{ km/h} @@ the weave speed, 4.3 m/s
+6.0 \times 3.6 \approx 22 \text{ km/h} @@ the topple speed, 6.0 m/s
+\htmlClass{new}{15 \text{ to } 22 \text{ km/h}} @@ stands itself up
+  </pre>
+  <p data-pid="551aa0">Weave technique: <b>a moving bicycle sways in lean and steer at low speed, the sway growing below a weave speed and dying above it; above a higher topple speed a slow lean grows instead, so slowly that a rider corrects it without noticing; the window between is set by the trail, the masses and where they sit, and the wheels’ spin.</b> With a rider the window matters less, since the rider steers; but a bicycle whose window sits where it is usually ridden feels steady and needs little work.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·auto7.4.1</span><span class="ph understand">understand</span>What is a bicycle’s weave, and how do the weave speed and the topple speed bound the speeds at which it stands itself up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21auto75">
+  <h2 class="sthead"><span class="stno">21auto75</span>Wobble: The Fast Shake</h2>
+  <p data-pid="d881f5">Randy coasts down a long hill with a heavy bag on his rear rack. At high speed the front wheel begins to shake from side to side, about six times a second, and the frame twists with it. From here on, this fast shake of the steering is the <i>wobble</i>. Unlike the weave, it is too quick to be ridden through by steering.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s wobble, six shakes a second at 15 m/s">
+T = 1 \div 6 \approx 0.17 \text{ s} @@ one shake
+\htmlClass{new}{15 \div 6 = 2.5 \text{ m}} @@ road covered in one shake
+  </pre>
+  <p data-pid="7c3acd">The weave can be found from a frame that does not bend. The wobble cannot: it feeds on the frame twisting, the tyre’s patch flexing sideways, and any play in the steering bearings. A heavy load high and far back, a loose steering bearing or a flexible frame makes it start at a lower speed. A firm grip on the bars can feed it, since a stiff arm springs back; a light hold, easing off the speed gently, and pressing a knee against the frame’s top tube take energy out of the shake.</p>
+  <p data-pid="e2076c">Wobble technique: <b>a bicycle’s wobble is a fast shake of the steering, several times a second, fed by flexing in the frame, the tyre and the bearings, and it sets in at high speed; it is prevented by a stiff frame, tight bearings and loads carried low and forward, and damped by a light hold, a knee on the frame and a gentle loss of speed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·auto7.5.1</span><span class="ph understand">understand</span>How does a wobble differ from a weave, and what in a bicycle’s build and in a rider’s hold makes a wobble more or less likely?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21auto76">
+  <h2 class="sthead"><span class="stno">21auto76</span>Moves to Watch Out For</h2>
+  <p data-pid="c38d8c">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{trail} = \tfrac{r\cos\alpha + d}{\sin\alpha}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the fork offset moves the steering line’s foot toward the patch, so it is taken away (21auto71)
+\text{more offset, more trail}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a larger offset gives less trail (21auto71)
+\text{only the wheels’ spin holds it up}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the trail and the front’s mass steer it into a lean too, and a bicycle with its spin cancelled has stood itself up (21auto72)
+\text{hips right, frame leans right}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; pushing the body one way pushes the frame the other, and that starts the countersteer (21auto73)
+\text{faster is always steadier}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; above the topple speed a slow lean grows, and at high speed a wobble can start (21auto74)
+\text{grip hard to stop a wobble}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; a stiff hold can feed the shake; a light hold and a knee on the frame damp it (21auto75)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·auto7.6.1</span><span class="ph understand">understand</span>Which move above adds the fork offset when finding the trail, and why must the offset be taken away instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·auto7.7.1</span><span class="tagq">do</span>Choose an angle for the steering line, a wheel radius and a fork offset. Find the trail, then find the offset that would halve it.</div>
+  <div class="chq"><span class="chid">21·auto7.7.2</span><span class="tagq">make</span>Make a plan to find, with a riderless bicycle pushed along a level path at several speeds, the speed above which its sway dies away and the speed above which it slowly topples.</div>
+  <div class="chq"><span class="chid">21·auto7.7.3</span><span class="tagq">converse</span>A bicycle with trail steers itself toward its lean. Decide whether a bicycle that steers itself toward its lean must have trail, and say what other parts of it could do the same work.</div>
+  <div class="chq"><span class="chid">21·auto7.7.4</span><span class="tagq">edge</span>Say what happens to the trail as the steering line stands up toward upright, and as the fork offset grows toward the wheel radius times the cosine of the steering line’s angle.</div>
+  <div class="chq"><span class="chid">21·auto7.7.5</span><span class="tagq">open</span>No one rule yet tells a builder, from a drawing alone, whether a bicycle will feel steady to its rider. Say what you would measure on riders and machines to look for such a rule.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21auto6.html">← 21·auto6 · how far must a motorcycle lean in a turn?</a><a href="r21marine2.html">21·marine2 · how far can a ship heel before it capsizes? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a9f2e3">The steering line is the <b>steering axis</b>, carried in the <b>head tube</b>; its angle from level is the <b>head angle</b> or <b>head tube angle</b>, and its lean from upright the <b>rake</b> or <b>caster angle</b> to motorcyclists. The fork offset is also called <b>fork rake</b> by bicycle builders, so the word rake means two things. The trail is <b>trail</b> or <b>mechanical trail</b>, and the trail times the sine of the head angle, measured square to the axis, the <b>normal trail</b>; the way the front drops as the bars turn is <b>wheel flop</b>. A bicycle built to carry loads in front with little trail is a <b>low-trail</b> design. The steer into a lean is <b>self-steering</b>, and a riderless bicycle that stands itself up is <b>self-stable</b>; the sway is the <b>weave mode</b>, the slow lean the <b>capsize mode</b>, and the two speeds the <b>weave speed</b> and <b>capsize speed</b>. The fast shake is the <b>wobble mode</b>, <b>speed wobble</b> or <b>shimmy</b>. The opposite steer is <b>countersteering</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="6554b7">William Rankine wrote on the balance of the velocipede in 1869, and Francis Whipple set out the equations of a bicycle’s lean and steer in 1899. David Jones built bicycles with front wheels spun backward and with odd trail, and reported in Physics Today in 1970 that trail mattered more than spin. Jaap Meijaard, Jim Papadopoulos, Andy Ruina and Arend Schwab checked Whipple’s equations and published a benchmark bicycle in 2007, with its weave and capsize speeds; in 2011 Jodi Kooijman and others showed in Science a bicycle with a little negative trail and no net spin that still stood itself up.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21·marine3 · Why Does a Ship Roll, Pitch and Heave?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r21marine2.html">← 21·marine2 how far can a ship heel before it capsizes?</a><a href="r21aero2.html">next: 21·aero2 how does a helicopter steer its rotor? →</a></p>
+  <div class="tags"><span class="tag vcls">large watercraft</span><span class="tag marine">21·marine3 · boats and ships</span></div>
+  <h1>Why Does a Ship Roll, Pitch and Heave?</h1>
+  <p data-pid="e0eb53">Why does a ship roll, pitch and heave? A ship afloat is held upright by its righting effect, the turn back that 21mech2 found from GM, and like a weight on a spring it swings about its rest with a beat of its own. Waves push on it with a beat of theirs, and when the two agree the rolling grows. This page finds the rolling period from the energy kept, with 21g4’s swing technique, reads GM back from a timed roll, finds the period at which the ship meets the waves, damps the roll with bilge keels, with tanks of water that slosh a quarter beat behind, and with fins that lift against it, and sets heave and pitch beside roll in the study of how a ship behaves at sea.</p>
+  <p class="gesture" data-pid="4924ab">Write the energy of the swing as spin energy plus the store in the righting effect, and keep it fixed: its slope gives the swing, and the swing gives the period, 2π times the spin reach over the root of g times GM. Then compare that period with the period at which the ship meets the waves; to stop a roll from growing, take energy out of every roll, by drag, by water that lags, or by lift.</p>
+</header>
+
+<section class="class step" data-step="21marine31">
+  <h2 class="sthead"><span class="stno">21marine31</span>The Rolling Period</h2>
+  <p data-pid="0797f3">Joy is mate of a container ship 32 m wide. Heeled by a wave and let go, the ship swings back past upright, over to the other side, and back again, each full swing taking about 21 seconds. From here on, to <i>roll</i> is to swing from side to side about a line along the ship, and the <i>rolling period</i> is the time of one full swing, over and back.</p>
+  <p data-pid="4eb060">Heeled by a small angle θ in radians, the ship is turned back by its weight W times GM times θ, since GZ is GM sin θ (21mech27) and sin θ is very nearly θ (21f). Turned through a small angle, a turning effect does work equal to itself times the angle, as a force at an arm r moves rθ (21j3); so, as for 16phys4’s spring, the work stored at heel θ is ½ W GM θ². The spinning hull carries spin energy ½ I times its turn rate squared, I being its spin sum (17phys141), which the spin reach k writes as m k² (21meas36).</p>
+  <pre class="lines" data-k="ember" data-label="this page: energy kept, then its slope">
+\tfrac12 m k^2 \theta'^2 + \tfrac12 m g\,GM\,\theta^2 = E @@ spin plus stored, kept
+m k^2 \theta' \theta'' + m g\,GM\,\theta\,\theta' = 0 @@ slope of each side (13e)
+\theta'' = -\tfrac{g\,GM}{k^2}\,\theta @@ divide by the turn rate
+\htmlClass{new}{T = \dfrac{2\pi k}{\sqrt{g\,GM}}} @@ swing (21g4), period (21i2)
+  </pre>
+  <p data-pid="45b9bf">Stretch the clock by the root of g GM over k², and the heel obeys 21g4’s f″ = −f, so it is a sine wave in time, and it repeats when the stretched time has gone round 2π. The spin reach must count the water the hull drags round with it as well as its steel and cargo; measured on real ships, it comes out near 0.4 of the width B.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s ship, GM = 1.5 m">
+k \approx 0.4 \times 32 = 12.8 \text{ m} @@ spin reach, water included
+T \approx \tfrac{2\pi \times 12.8}{\sqrt{9.81 \times 1.5}} \approx 21 \text{ s} @@ the rolling period
+\htmlClass{new}{T \approx \dfrac{0.8\,B}{\sqrt{GM}}} @@ since 2π × 0.4 over √g ≈ 0.8
+  </pre>
+  <p data-pid="a9b578">Rolling-period technique: <b>a ship’s small rolls are a sine wave whose period is 2π times its spin reach about the rolling line over the square root of g times GM; a ship with a large GM rolls quickly and a ship with a small GM slowly, and with the spin reach near 0.4 of the width, the period is about 0.8 times the width over the root of GM, in metres and seconds.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·marine3.1.1</span><span class="ph understand">understand</span>How does keeping the energy of a roll fixed give the rolling period, and why does a larger GM make the roll quicker?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21marine32">
+  <h2 class="sthead"><span class="stno">21marine32</span>Reading GM From a Timed Roll</h2>
+  <p data-pid="1d64e8">Evita is master of a ship like Joy’s, loaded with a new mix of cargo, and wants to check its GM at sea. She cannot shift weights across the deck as an inclining test does (21mech27). She times five full rolls in a fairly calm sea and gets 105 seconds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s ship, width 32 m">
+T = \tfrac{105}{5} = 21 \text{ s} @@ one full roll
+GM \approx \left(\tfrac{0.8 \times 32}{21}\right)^2 \approx 1.5 \text{ m} @@ the rule run backwards
+T = 23 \text{ s}:\ GM \approx 1.2 \text{ m} @@ a tenth longer
+\htmlClass{new}{\text{a tenth in } T \text{ is about a fifth in } GM} @@ GM goes as one over T²
+  </pre>
+  <p data-pid="8ebe76">The factor 0.8 is not fixed: the spin reach changes with where the cargo lies and how much water the hull carries round, so the factor runs from about 0.7 to 0.9, a little higher for an empty ship. A master keeps a table of factors for her own ship, checked against the inclining test, and times many rolls, not one, since a single roll is pushed about by the waves.</p>
+  <p data-pid="a9d8e1">Sailors read the period as 21mech24 read GM. A short, snappy roll warns of a ship too stiff, that throws its cargo lashings and its crew about; a long, lazy roll of one too tender, that a gust or a sharp turn could lay far over. Many ships aim for a period somewhere between about 15 and 25 seconds.</p>
+  <p data-pid="b697b1">Roll-timing technique: <b>time several full rolls, take the mean period, and read GM as the square of the ship’s factor times its width over the period; because GM goes as one over the period squared, an error in the timing doubles as a share in GM, so many rolls are timed and the factor is checked against an inclining test.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·marine3.2.1</span><span class="ph understand">understand</span>How is GM read from a timed roll, and why must the timing be careful and the factor checked?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21marine33">
+  <h2 class="sthead"><span class="stno">21marine33</span>Meeting the Waves at the Ship’s Own Beat</h2>
+  <p data-pid="44766f">Joy’s ship runs at 8 m a second with a swell coming from astern. The swell’s crests pass a fixed buoy every 10 seconds. Waves on deep water run at a speed that grows with their period, about 1.56 m a second for each second of period, taken here as measured, so these crests are 156 m apart and run at 15.6 m a second.</p>
+  <p data-pid="27523e">From here on, the <i>meeting period</i> is the time between the ship meeting one crest and the next. It is the gap between crests over the speed at which crests and ship close.</p>
+  <pre class="lines" data-k="ember" data-label="this page: waves of period 10 s, ship at 8 m/s">
+\tfrac{156}{15.6 + 8} \approx 6.6 \text{ s} @@ heading into them
+\tfrac{156}{15.6} = 10 \text{ s} @@ across them
+\htmlClass{new}{\tfrac{156}{15.6 - 8} \approx 20.5 \text{ s}} @@ running with them: the ship’s roll
+  </pre>
+  <p data-pid="20f751">Running with the swell, the ship meets a wave every 20.5 seconds, almost exactly its rolling period. Each wave tips it the same way at the same point of its roll, like a swing pushed in time, so each roll gains energy. A bare hull loses only a little energy in each roll, so the rolls grow large before the loss catches up with the gain. A second danger comes when the meeting period is half the rolling period: the ship’s waterline, and with it GM, grows and shrinks twice in each roll and pumps the roll up, most of all in ships with flared bows and fine sterns.</p>
+  <p data-pid="e20a91">Meeting technique: <b>the period at which a ship meets waves is the gap between crests over the speed at which crests and ship close, shortened by heading into the waves and stretched by running with them; when it matches the rolling period, or half of it, each wave adds to the roll, which grows until the energy taken out in each roll equals the energy put in.</b> So a roll is tamed by changing speed or heading, or by taking out more energy every roll, the work of the next three footings.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·marine3.3.1</span><span class="ph understand">understand</span>How do a ship’s speed and heading change the period at which it meets waves, and why does a roll grow when that period matches the rolling period?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21marine34">
+  <h2 class="sthead"><span class="stno">21marine34</span>Bilge Keels: Drag on Every Roll</h2>
+  <p data-pid="26d4d5">Along each side of Joy’s ship, where the flat bottom turns up into the side, runs a long steel strip standing out about 0.4 m from the hull, over a third or so of the ship’s length. From here on, it is a <i>bilge keel</i>. As the ship rolls it sweeps sideways through the water, sheds swirls off its edge, and is dragged back.</p>
+  <p data-pid="d7ef14">The strip sits about 16 m from the rolling line, so it moves at 16 times the turn rate (21j3). A roll of amplitude A and period T has a top turn rate of A times 2π over T, the slope of the sine (21l1). Drag grows as the square of speed (17mech).</p>
+  <pre class="lines" data-k="ember" data-label="this page: a roll of 0.35 rad, about 20°, period 21 s">
+0.35 \times \tfrac{2\pi}{21} \approx 0.105 \text{ rad/s} @@ top turn rate
+16 \times 0.105 \approx 1.7 \text{ m/s} @@ the keel’s speed
+\htmlClass{new}{\text{half the roll: a quarter of the drag}} @@ drag goes as speed squared
+  </pre>
+  <p data-pid="c42ad0">So bilge keels take the most from the biggest rolls, just where they are wanted, and work whether the ship is moving or not. They must not stand out beyond the hull’s width or below its bottom, where a quay or the ground would hit them; and they are lined up with the flow along the hull, found from model tests, so that they add little drag to the ship going ahead.</p>
+  <p data-pid="45cf72">Bilge-keel technique: <b>fix long strips along the turn of the bilge, inside the hull’s width and above its bottom, so the roll drags them sideways through the water; their drag grows as the square of the roll’s speed, so they take the most energy from the largest rolls, at any ship speed, for a small drag ahead.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·marine3.4.1</span><span class="ph understand">understand</span>How do bilge keels take energy from a roll, and why do they act most on the largest rolls?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21marine35">
+  <h2 class="sthead"><span class="stno">21marine35</span>Water That Sloshes a Quarter Beat Behind</h2>
+  <p data-pid="accf55">Sarah’s ferry carries a tank across the ship: a tank in each side, high up, joined by a wide duct low across the hull, with a pipe joining the air above each side. Water runs from side to side through the duct with a period of its own, set by the duct’s size and a valve in the air pipe. From here on, it is a <i>sloshing tank</i>, and it is tuned to slosh with the ship’s rolling period.</p>
+  <p data-pid="e83a96">Pushed in time at its own period, the water swings a quarter of a period behind the roll. So it stands on the high side as the ship swings down toward it, and its weight turns the ship against its turn, at every moment.</p>
+  <pre class="lines" data-k="ember" data-label="this page: roll and water, a quarter beat apart">
+\theta = A \sin \tfrac{2\pi t}{T} @@ the roll
+\theta' = A\tfrac{2\pi}{T} \cos \tfrac{2\pi t}{T} @@ its turn rate (21l1)
+x = -X \cos \tfrac{2\pi t}{T} @@ the water: slid a quarter (21i3)
+\htmlClass{new}{x\,\theta' \propto -\cos^2 \le 0} @@ its turn always works against
+  </pre>
+  <p data-pid="885267">The tank pays for this in two ways. Its free surface raises the ship’s G as loose water does (21mech25), so GM falls, and its water is weight carried for no cargo. Far from its tuning, the water no longer lags by a quarter beat and can even add to the roll, so the duct or the air valve is adjusted as the loading changes the rolling period. A simpler form is a single wide tank part filled, with baffles to slow the water to the right beat.</p>
+  <p data-pid="2066e8">Sloshing-tank technique: <b>tune a tank of water across the ship to the rolling period, so that at resonance the water lags the roll by a quarter beat and its weight always turns the ship against its turn, taking energy out at any speed; it costs GM through its free surface, and it must be retuned when the rolling period changes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·marine3.5.1</span><span class="ph understand">understand</span>Why must the water in an anti-roll tank lag the roll by a quarter of a period, and what does the tank cost the ship?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21marine36">
+  <h2 class="sthead"><span class="stno">21marine36</span>Fins That Lift Against the Roll</h2>
+  <p data-pid="6a49bf">Mike’s cruise ship has a pair of short wings, one on each side below the waterline near the middle of the ship. From here on, they are <i>roll fins</i>. Rams turn them about their own spans, one leading edge up and the other down, so the water lifts one side and presses the other down, a turning effect equal to the lift times twice its arm from the rolling line. In port they fold back into boxes in the hull.</p>
+  <p data-pid="68d522">A sensor measures the heel and the turn rate many times a second, and a controller sets the fins’ angle to push against the turn rate, as the sloshing tank’s water does, with a little against the heel. A fin’s lift grows as the square of the water’s speed past it, as drag does (17mech).</p>
+  <pre class="lines" data-k="ember" data-label="this page: lift and the ship’s speed">
+\text{lift} \propto v^2 @@ as drag (17mech)
+v \to \tfrac{v}{2}:\ \text{lift} \to \tfrac{\text{lift}}{4} @@ half speed
+\text{turning effect} = 2 \times \text{lift} \times \text{arm} @@ one up, one down
+\htmlClass{new}{v = 0:\ \text{no lift at all}} @@ useless at anchor
+  </pre>
+  <p data-pid="1a7907">So fins are strongest at sea speed, where they can cut most of the roll, and weak at low speed. Ships that must stay still, at anchor or working over one spot, use tanks, fins that flap back and forth to make their own flow, or a heavy spinning wheel in a frame whose tilting resists the roll.</p>
+  <p data-pid="82fb5b">Roll-fin technique: <b>turn a pair of fins, one up and one down, so their lift makes a turning effect against the roll’s turn rate, set many times a second from a sensor; their lift grows as the square of the ship’s speed, so they are strong at sea speed and useless when the ship is still.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·marine3.6.1</span><span class="ph understand">understand</span>How do roll fins make a turning effect against the roll, and why do they lose their power as the ship slows?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21marine37">
+  <h2 class="sthead"><span class="stno">21marine37</span>Seakeeping: Heave and Pitch Beside Roll</h2>
+  <p data-pid="e25a85">From here on, to <i>heave</i> is to rise and fall as a whole, and to <i>pitch</i> is to tip bow up and stern down and back. With roll these are the three swings with a spring behind them: sink the ship and the water lifts it back, by the water’s density ρ times g times its waterline’s area A for each metre sunk. The same energy method as for roll gives the heave period.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s ship, heave period">
+T_h = 2\pi\sqrt{\tfrac{m}{\rho g A}} @@ lift per metre ρgA
+m = \rho V \Rightarrow T_h = 2\pi\sqrt{\tfrac{V}{gA}} @@ it floats (21mech21)
+\tfrac{V}{A} \approx 10 \text{ m},\ \text{times } 1.5 @@ with water carried along
+\htmlClass{new}{T_h \approx 2\pi\sqrt{\tfrac{15}{9.81}} \approx 7.8 \text{ s}} @@ near common waves
+  </pre>
+  <p data-pid="546c76">Heave and pitch have periods close to those of common waves, but a hull that heaves or pitches makes big waves of its own and loses much energy each swing, so they never build up as roll does. They are worst when the waves are about as long as the ship: then the bow lifts clear and slams down, green water sweeps over the foredeck, and the propeller comes out of the water and races. The other three motions, surging fore and aft, swaying sideways and turning off course, have no spring behind them.</p>
+  <p data-pid="8196b7">From here on, <i>seakeeping</i> is how well a ship keeps to its work in waves. Designers test models in wave tanks and compute each motion for each wave period, speed and heading; owners set limits on roll, on the up and down acceleration at the bridge, on slamming and on water over the deck. At sea the master uses the meeting period of 21marine33 to choose a speed and heading that keep every motion inside those limits.</p>
+  <p data-pid="de6de8">Seakeeping technique: <b>treat heave, pitch and roll each as a swing with its own period, set by the water’s lift and the ship’s mass or spin reach; heave and pitch are heavily damped and worst when the waves are about the ship’s length, roll is lightly damped and worst when the meeting period matches its own; judge a design against limits on each motion, and keep within them at sea by speed and heading.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·marine3.7.1</span><span class="ph understand">understand</span>Why do heave and pitch not build up as roll does, and how does a master use speed and heading to keep a ship’s motions within limits?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="21marine38">
+  <h2 class="sthead"><span class="stno">21marine38</span>Moves to Watch Out For</h2>
+  <p data-pid="5c1f8d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{more } GM,\ \text{a slower roll}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the period goes as one over the root of GM, so more GM rolls quicker (21marine31)
+GM \approx \tfrac{0.8\,B}{T}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; that ratio must be squared (21marine32)
+\text{waves shorter than the roll are harmless}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; running with them stretches the meeting period up to the roll’s (21marine33)
+\text{deeper bilge keels, at no cost}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; they work, but add drag and must stay inside the hull’s width and bottom (21marine34)
+\text{a sloshing tank helps at any period}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; away from its tuning the water no longer lags a quarter beat, and can add roll (21marine35)
+\text{fins hold the ship at anchor}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; their lift goes as speed squared: still water, no lift (21marine36)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">21·marine3.8.1</span><span class="ph understand">understand</span>Which move above forgets that GM must be found from the square of a ratio, and what does a small error in the timed period do to it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">21·marine3.9.1</span><span class="tagq">do</span>For a ship whose width and GM you choose, find its rolling period by the rule, then find the speed at which a following swell of your choosing would be met at that period.</div>
+  <div class="chq"><span class="chid">21·marine3.9.2</span><span class="tagq">make</span>Make a plan to fit a ship with both a sloshing tank and roll fins, and say which should act at low speed, which at sea speed, and how the controller should share the work between them.</div>
+  <div class="chq"><span class="chid">21·marine3.9.3</span><span class="tagq">converse</span>A larger GM gives a quicker roll. Decide whether a ship with a quicker roll must have a larger GM, and say what else in the rolling period could change.</div>
+  <div class="chq"><span class="chid">21·marine3.9.4</span><span class="tagq">edge</span>Say what the rolling period rule gives as GM shrinks toward nothing, and what that means for a ship loaded so that it is barely stable.</div>
+  <div class="chq"><span class="chid">21·marine3.9.5</span><span class="tagq">open</span>In a real sea the waves come in many periods at once, not one. Say how you would decide whether a ship is safe from big rolls in such a sea, and what you would need to measure.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r21marine2.html">← 21·marine2 · how far can a ship heel before it capsizes?</a><a href="r21aero2.html">21·aero2 · how does a helicopter steer its rotor? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="61a57b">The six motions are <b>surge</b>, <b>sway</b>, <b>heave</b>, <b>roll</b>, <b>pitch</b> and <b>yaw</b>, together the <b>ship motions</b>; the time of one full roll is the <b>natural roll period</b> or <b>rolling period</b>, and the spin reach the <b>radius of gyration</b>, the water dragged with the hull being <b>added mass</b>. Timing rolls to find GM is the <b>rolling period test</b>, its factor the <b>rolling coefficient</b>; a ship too stiff is <b>stiff</b> and one too slow <b>tender</b>. The meeting period is the <b>period of encounter</b> and its inverse the <b>encounter frequency</b>; growth when it matches is <b>resonance</b> or <b>synchronous rolling</b>, and the pumping at half the roll period <b>parametric rolling</b>. A bilge keel is a <b>bilge keel</b>; the energy each roll loses is <b>roll damping</b>. The sloshing tank is an <b>anti-roll tank</b>, as a <b>U-tube tank</b> when its sides are joined by a duct, or a <b>free-surface</b> or <b>flume tank</b> when it is one wide tank; with pumps it is <b>active</b>, without <b>passive</b>. Roll fins are <b>fin stabilisers</b>, folding ones <b>retractable fins</b>, and those that flap at rest <b>zero-speed stabilisers</b>; the spinning wheel is a <b>gyroscopic stabiliser</b>. How a ship behaves in waves is its <b>seakeeping</b>; the bow coming down hard is <b>slamming</b>, water over the bow <b>green water</b> or <b>deck wetness</b>, and the propeller coming out <b>propeller racing</b>; the computed motion for each wave period is a <b>response amplitude operator</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="05c939">William Froude studied the rolling of ships in waves in a paper of 1861, and his later tests showed what bilge keels could do, after which they were fitted widely. Hermann Frahm patented the joined anti-roll tank about 1910. Ernst Otto Schlick fitted a spinning-wheel stabiliser to a ship in the early 1900s, and Elmer Sperry built a controlled version soon after. Shintaro Motora in Japan patented fin stabilisers in the 1920s, and the Denny-Brown fins went to sea on a British cross-channel steamer in the 1930s. Manley St Denis and Willard Pierson applied the many-period picture of a real sea to ship motions in 1953, which made seakeeping a design study. Parametric rolling of large container ships drew wide notice at the end of the 1990s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·aero · Why Do Long Wings Glide Better?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14marine3.html">← 14·marine3 how does a speedboat climb onto the plane?</a><a href="r14aero2.html">next: 14·aero2 how does a propeller pull? →</a></p>
+  <div class="tags"><span class="tag vcls">prop aircraft</span><span class="tag aero">14·aero · aircraft</span></div>
+  <h1>Why Do Long Wings Glide Better?</h1>
+  <p data-pid="b7ad32">Why do long wings glide better? 14nav3 wrote a plane’s drag as two parts: one that grows with the speed squared, and one, the drag of making lift, that grows as the plane slows. That page took the second part as measured. This one says where it comes from: a wing holds a plane up by throwing air down, and the air it can reach is a stream about as wide as its span. A longer span throws more air more gently, and wastes less. The page finds that drag from 14mech31’s thrown air, follows it into the spinning tubes behind the wingtips, packs a plane’s whole drag into one curve, and finds the speed that glides farthest and the speed that stays up longest, as 14h finds a least value.</p>
+  <p class="gesture" data-pid="415591">Treat the wing as a disc as wide as its span, throwing air down: the drag of making lift is the power spent throwing it, over the speed. Write the drag figure as a fixed part plus the lift figure squared over π times the span share times the aspect ratio. Then lift over drag is greatest where the two parts are equal, and the sink is least where the lift-making part is three times the other.</p>
+</header>
+
+<section class="class step" data-step="14aero1">
+  <h2 class="sthead"><span class="stno">14aero1</span>Lift Is Air Thrown Down</h2>
+  <p data-pid="b29caa">Jean flies a four-seat propeller plane weighing 10,000 N, with a wing 10 m from tip to tip and 12.5 m² in area, at 40 m/s in air of 1.2 kg per m³. Her wing pushes air down, and the air pushes the wing up: the lift is the downward push the wing gives the air each second.</p>
+  <p data-pid="ea0d01">Measured behind wings, the air set moving down is about a stream as wide as the span. So treat the wing as 14mech31’s disc, a circle with the span as its width, tipped to throw air down instead of back. The air through it each second is the density times the circle’s area times the speed, and, as for any disc, the air far behind moves down twice as fast as it does at the disc.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s wing at 40 m/s">
+1.2 \times (\pi \times 5^2) \times 40 \approx 3770 \text{ kg/s} @@ air through the circle
+w = 10\,000 \div (2 \times 3770) \approx 1.33 \text{ m/s} @@ downward speed at the wing
+10\,000 \times 1.33 \approx 13\,300 \text{ W} @@ power: lift times that speed
+\htmlClass{new}{13\,300 \div 40 \approx 332 \text{ N}} @@ drag: power over speed (13mech2)
+  </pre>
+  <p data-pid="4c156d">Put the same steps into letters, with W the weight, b the span, v the speed and ρ the density, and the drag of making lift comes out in one line. It is 14nav34’s second part, B over v squared, with B found at last from the plane’s weight and span.</p>
+<div class="eqline c6" data-tex="D_{\text{lift}} = \dfrac{2W^2}{\rho\, v^2\, \pi\, b^2}"></div>
+  <p data-pid="4071e5">Thrown-air technique: <b>a wing holds a plane up by throwing down the air in a stream about as wide as its span, and the least drag of doing so is twice the weight squared over the density times the speed squared times π times the span squared; it falls as the square of the span and of the speed, and the wing’s area does not enter.</b> Twice the span reaches four times the air, which need be thrown only a quarter as fast, so a quarter of the power is spent. That is 14mech31’s more air, more slowly, turned on its side.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·aero.1.1</span><span class="ph understand">understand</span>Where does the drag of making lift come from, and why does it depend on a wing’s span but not on its area?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14aero2">
+  <h2 class="sthead"><span class="stno">14aero2</span>Long, Narrow Wings</h2>
+  <p data-pid="3f78a9">Jean’s club compares her plane with a longer-winged version of the same area: 12.5 m from tip to tip, so its wing is narrower from front to back. From here on, a wing’s <i>aspect ratio</i> is its span squared over its area, which for a plain rectangle is the span over the chord. Hers is 100 over 12.5, which is 8; the long wing’s is 12.5.</p>
+  <p data-pid="ee0edb">A real wing falls short of 14aero1’s ideal: its lift is not spread along the span in the best way, and the body interrupts it. From here on, its <i>span share</i> is the ideal drag of making lift over the real one, about 0.8 on a plane like Jean’s. Divide the drag by half the density times the speed squared times the area, as 14nav31 turned lift into a lift figure, and the drag of making lift becomes a figure that needs only the lift figure.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two wings, same area, span share 0.8">
+C_{D,\text{lift}} = \dfrac{C_L^2}{\pi\, e\, A} @@ e the span share, A the aspect ratio
+\pi \times 0.8 \times 8 \approx 20.1 @@ Jean’s wing
+\pi \times 0.8 \times 12.5 \approx 31.4 @@ the long wing
+\htmlClass{new}{20.1 \div 31.4 \approx 0.64} @@ the long wing’s share of that drag
+  </pre>
+  <p data-pid="c1e4ff">The long wing pays for it. Each half carries half the weight at a point further out, so 12phys3’s turning effect at the root grows in proportion to the span, here by 1.25; and its narrower chord leaves less depth for the spar that must hold that turning effect, so the spar is heavier again. It also rolls more slowly and needs a wider hangar. Light planes settle near an aspect ratio of 7 to 8, airliners near 9 to 10, and gliders, which live on the drag of making lift, 20 or more.</p>
+  <p data-pid="1b6075">Aspect-ratio technique: <b>a wing’s drag figure for making lift is the lift figure squared over π times the span share times the aspect ratio, the span squared over the area; at a fixed area a longer span cuts that drag as the square of the span, paid for in a heavier wing that bends more at its root.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·aero.2.1</span><span class="ph understand">understand</span>What is a wing’s aspect ratio, how does it set the drag of making lift, and what does a designer pay for a large one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14aero3">
+  <h2 class="sthead"><span class="stno">14aero3</span>The Vortices at the Wingtips</h2>
+  <p data-pid="402fd1">The air below Jean’s wing is at a higher pressure than the air above it; that difference is the lift. At each tip nothing separates them, so air spills round the tip from below to above. Behind the plane the sheet of thrown-down air rolls up into two spinning tubes, one from each tip, turning inward over the top: down between them, up outside them.</p>
+  <p data-pid="06b280">From here on, these are the <i>tip vortices</i>. They carry away the energy of the thrown-down air, and the plane must put it there. Drag times distance is work, so the drag of making lift is the energy the vortices are left with for each metre flown: 332 J a metre for Jean at 40 m/s. An upturned tip, or a small fin standing at the tip, lets the wing reach air a little further out, like a little more span, at the price of more turning effect at the root.</p>
+  <p data-pid="99c162">Their spin goes as the downward speed times the span, and by 14aero1 that is the weight over the density times the speed times the span. Jean lands behind an airliner of 2,000,000 N, span 60 m, at 70 m/s; she flies at 30 m/s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the airliner’s wake against Jean’s own">
+\tfrac{2\,000\,000}{10\,000} = 200 @@ weight ratio
+200 \times \tfrac{30}{70} \times \tfrac{10}{60} \approx 14 @@ times speed and span ratios
+\htmlClass{new}{\text{about 14 times her own spin}} @@ enough to roll her plane
+  </pre>
+  <p data-pid="65ddf8">The vortices sink behind the airliner and drift with the wind, so Jean waits the interval the rules set for her plane behind that airliner, stays above its path, and lands beyond the place it touched down. Near the ground they spread sideways, and the ground itself stops the air being thrown down: within about a span of it, the drag of making lift falls, and a landing plane floats.</p>
+  <p data-pid="4a1259">Tip-vortex technique: <b>the air thrown down rolls up behind the tips into two spinning tubes whose energy, left behind for each metre flown, is the drag of making lift; their spin grows with the weight and falls with the density, the speed and the span, so heavy, slow aircraft leave the strongest wakes.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·aero.3.1</span><span class="ph understand">understand</span>What are the spinning tubes behind a wing’s tips, how are they tied to the drag of making lift, and which aircraft leave the strongest ones?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14aero4">
+  <h2 class="sthead"><span class="stno">14aero4</span>The Drag Polar</h2>
+  <p data-pid="231f19">Jean’s club measures her plane gliding with the engine idling, at many speeds. Each speed gives a lift figure by 14nav31’s lift law, and the measured sink gives a drag figure. The pairs lie on one curve, whatever the weight or height. From here on, that curve is the plane’s <i>drag polar</i>: its drag figure as a function of its lift figure.</p>
+  <p data-pid="7d5538">By 14aero2 the curve is a fixed part, the drag figure with no lift, plus the lift-making part. For Jean’s plane the fixed part is 0.04 with the propeller turning in the wind, and π times the span share times the aspect ratio is 20.1.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>lift figure</th><th>drag figure</th><th>lift over drag</th></tr>
+    <tr><th>0.3</th><td>0.0445</td><td>6.7</td></tr>
+    <tr><th>0.6</th><td>0.0579</td><td>10.4</td></tr>
+    <tr><th>0.9</th><td>0.0803</td><td>11.2</td></tr>
+    <tr><th>1.2</th><td>0.1116</td><td>10.8</td></tr>
+    <tr><th>1.5</th><td>0.1519</td><td>9.9</td></tr>
+  </table></div>
+  <p data-pid="68f3b6">Lift over drag is greatest where the drag figure over the lift figure is least. That is the fixed part over the lift figure plus the lift figure over 20.1: 14h’s equal-parts shape, least where the two parts are equal. A line from the corner of the polar’s chart touches the curve, as 13k’s tangent line touches, at the same place.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s polar, fixed part 0.04">
+\tfrac{C_D}{C_L} = \tfrac{0.04}{C_L} + \tfrac{C_L}{20.1} @@ two parts that pull apart
+C_L = \sqrt{0.04 \times 20.1} \approx 0.90 @@ equal parts (14h)
+C_D = 0.04 + 0.04 = 0.08 @@ the two parts equal
+\htmlClass{new}{0.90 \div 0.08 \approx 11.2} @@ greatest lift over drag
+  </pre>
+  <p data-pid="f7e9a4">Polar technique: <b>a plane’s drag figure is its drag figure with no lift plus the lift figure squared over π times the span share times the aspect ratio; lift over drag is greatest where the two parts are equal, and its greatest value is half the square root of π times the span share times the aspect ratio over the fixed part.</b> So the best ratio grows as the square root of the aspect ratio and falls as the square root of the fixed part: long wings and a clean body together make a glider.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·aero.4.1</span><span class="ph understand">understand</span>What does a drag polar record, and where on it is lift over drag greatest?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14aero5">
+  <h2 class="sthead"><span class="stno">14aero5</span>The Best Glide</h2>
+  <p data-pid="f2de85">Jean’s engine stops 1,500 m above flat ground. In a steady glide three forces balance: the weight straight down, the lift square to her path, and the drag along it. The triangle of the three has the same shape as the triangle of her path, the distance forward and the height lost, so the distance forward over the height lost is the lift over the drag.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s glide, still air">
+1500 \times 11.2 \approx 16\,800 \text{ m} @@ farthest distance forward
+v = \sqrt{\tfrac{2 \times 10\,000}{1.2 \times 12.5 \times 0.90}} @@ 14nav31’s lift law at that lift figure
+\htmlClass{new}{v \approx 38.5 \text{ m/s}} @@ the best-glide speed
+  </pre>
+  <p data-pid="8ca5f9">Faster or slower than that speed, the lift figure moves off the best point of the polar and the glide is shorter. A lighter plane has the same best ratio, at a lift figure of 0.90 still, so at a speed lower by the square root of the weight ratio: at 8,000 N, about 34.4 m/s. A headwind takes distance over the ground, and pilots fly a little faster into one. A propeller that has stopped turning drags less than one turned by the wind, which lowers the fixed part and stretches the glide.</p>
+  <p data-pid="1f522a">Best-glide technique: <b>a steady glide goes forward lift over drag times the height it loses, so the farthest glide is flown at the lift figure of greatest lift over drag; the weight does not change that ratio, only the speed it is flown at, which goes as the square root of the weight.</b> That speed is 14nav34’s speed of least drag, since in a glide the lift equals the weight nearly enough; each plane’s book gives it as its glide speed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·aero.5.1</span><span class="ph understand">understand</span>Why is the distance a plane glides set by its lift over drag, and how does its weight change the best way to fly the glide?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14aero6">
+  <h2 class="sthead"><span class="stno">14aero6</span>The Slowest Sink</h2>
+  <p data-pid="29a21e">Sometimes Jean wants to stay up longest, not to go farthest: to wait in rising air, or to buy time to restart. The weight falling pays for the drag, by 13mech3’s climbing power run backwards: the weight times the sinking speed is the drag times the speed along the path.</p>
+  <p data-pid="b57a0f">Write the drag as 14nav34’s Av² plus B over v². For Jean’s plane A is half the density times the area times 0.04, and B comes from 14aero1 with the span share. The sinking speed is then a function of v, and its slope is found by 13f’s negative powers.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s plane, A = 0.3, B ≈ 663 000">
+s(v) = \tfrac{A v^3 + B v^{-1}}{W} @@ drag times speed over weight
+s'(v) = \tfrac{3A v^2 - B v^{-2}}{W} = 0 @@ flat at the bottom (14a)
+B v^{-2} = 3 A v^2 @@ lift-making part three times the other
+v^4 = 663\,000 \div 0.9,\ \ v \approx 29.3 \text{ m/s} @@ the slowest-sink speed
+\htmlClass{new}{s \approx 3.0 \text{ m/s, against } 3.4} @@ at best glide
+  </pre>
+  <p data-pid="3f50b9">The slope of s′ is positive there, so by 14f’s second test it is a bottom. The speed is the best-glide speed times one over the fourth root of 3, about 0.76 of it, and the sink is about 0.88 of the sink at best glide. On Jean’s plane the lift figure there is about 1.55, close to the top her clean wing can give, so the slowest sink sits near the stall, and her book gives only the best-glide speed.</p>
+  <p data-pid="74e0ab">Least-sink technique: <b>the sinking speed is the drag times the speed over the weight; its slope is zero where the drag of making lift is three times the other drag, at about 0.76 of the best-glide speed, with a sink about 0.88 of the sink at best glide.</b> Gliders, which climb by circling in rising air, fly near it; powered planes that have lost their engine fly the best glide, to reach a field.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·aero.6.1</span><span class="ph understand">understand</span>Why is the speed that keeps a plane up longest slower than the speed that takes it farthest, and how do the two parts of the drag compare there?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14aero7">
+  <h2 class="sthead"><span class="stno">14aero7</span>Moves to Watch Out For</h2>
+  <p data-pid="8cf27a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{more wing area, less lift-making drag}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the span sets it; the area does not enter (14aero1)
+\text{twice the span, half that drag}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it falls as the square of the span, to a quarter (14aero1)
+\text{the longest span possible} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; allowed, but the root bends more and the spar grows heavier (14aero2)
+\text{behind a heavy jet: it is gone at once}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; its vortices sink and drift slowly; wait and stay above its path (14aero3)
+\text{glide farthest: fly as slowly as possible}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; fly the lift figure of greatest lift over drag (14aero5)
+\text{heavier plane glides less far}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the best ratio is the same; only the speed rises (14aero5)
+\text{slowest sink at the best-glide speed}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it is slower, where the lift-making part is three times the other (14aero6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·aero.7.1</span><span class="ph understand">understand</span>Which move above confuses the speed that stays up longest with the speed that goes farthest, and how do the two speeds compare?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·aero.8.1</span><span class="tagq">do</span>Choose a plane’s weight, span, area, span share and drag figure with no lift, and find its best lift over drag, its best-glide speed and how far it glides from a height of your choosing.</div>
+  <div class="chq"><span class="chid">14·aero.8.2</span><span class="tagq">make</span>Make a wing for a small propeller plane that must fit a hangar of fixed width, and say how you would trade span, area and spar mass to glide as far as you can.</div>
+  <div class="chq"><span class="chid">14·aero.8.3</span><span class="tagq">converse</span>A longer span cuts the drag of making lift. Decide whether a plane with the longer span always glides farther, and give a case where it does not.</div>
+  <div class="chq"><span class="chid">14·aero.8.4</span><span class="tagq">edge</span>Say what happens to the best-glide speed, the best lift over drag and the slowest-sink speed as the drag figure with no lift shrinks toward nothing.</div>
+  <div class="chq"><span class="chid">14·aero.8.5</span><span class="tagq">open</span>The simple drag polar treats the span share as fixed. Say how you would measure, from gliding flights, whether a real plane’s polar follows the simple shape, and where you would expect it to leave it.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14marine3.html">← 14·marine3 · how does a speedboat climb onto the plane?</a><a href="r14aero2.html">14·aero2 · how does a propeller pull? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="de4e75">The drag of making lift is <b>lift-induced drag</b>, or <b>induced drag</b>, and the air thrown down is <b>downwash</b>; the disc treatment is <b>momentum theory</b> or <b>actuator disc</b> theory, and the best spread of lift along the span is the <b>elliptical lift distribution</b>. Span squared over area is the <b>aspect ratio</b>; the span share is the <b>span efficiency factor</b>, or, counting the body and the rest, the <b>Oswald efficiency number</b> e. The turning effect at the root is the <b>wing root bending moment</b>. The spinning tubes are <b>wingtip vortices</b> or <b>trailing vortices</b>, their strength their <b>circulation</b>, and the upturned tip a <b>winglet</b> or other <b>wingtip device</b>; the wake behind aircraft is <b>wake turbulence</b>, sorted by <b>wake turbulence category</b>, and the float near the ground is <b>ground effect</b>. The curve is the <b>drag polar</b>, its fixed part the <b>zero-lift drag coefficient</b> C<sub>D0</sub> (from <b>parasitic drag</b>), and the ratio the <b>lift-to-drag ratio</b> or <b>glide ratio</b>; the speeds are the <b>best glide speed</b> and the <b>minimum sink speed</b>, and flying faster into a headwind is part of <b>speed to fly</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="527073">Otto Lilienthal drew lift against drag for his wings in a polar diagram in his book on bird flight in 1889. Frederick Lanchester described the vortices from a wing’s tips in his Aerodynamics of 1907. Ludwig Prandtl gave the lifting-line account of induced drag at Göttingen around 1918, and Max Munk showed that the elliptical spread of lift gives the least. W. Bailey Oswald set out the efficiency number in a report for the American aeronautics committee in 1932. Richard Whitcomb tested winglets at NASA in the 1970s, and Paul MacCready worked out speeds to fly between rising air in the 1950s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

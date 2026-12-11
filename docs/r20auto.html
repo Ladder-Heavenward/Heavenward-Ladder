@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20·auto · How Do Car Computers Talk and Decide?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r20phys2.html">← 20·phys2 how many mirrors turn an image the right way round?</a><a href="r20aero.html">next: 20·aero how does an autopilot hold a course? →</a></p>
+  <div class="tags"><span class="tag vcls">car</span><span class="tag auto">20·auto · road vehicles</span></div>
+  <h1>How Do Car Computers Talk and Decide?</h1>
+  <p data-pid="d70145">How do car computers talk and decide? A modern car carries dozens of small computers: one runs the engine, one the brakes, one the steering, one the dashboard. They share a single pair of wires, and over it a car can now follow the car ahead at a steady gap, brake by itself before it hits something, and nudge its steering to stay in its lane. This page builds the messages those computers send and the bit-by-bit contest that decides which goes first, using 1c1’s and; then sets a following gap in seconds with 14rail4’s stopping distances, finds when braking and when steering is the last escape, and reads the car’s place in its lane from a camera with 20j’s turns as pairs.</p>
+  <p class="gesture" data-pid="e5ec32">Name each message by what it carries, not by who should read it, and let every computer hear everything. When two start together, the wire is the and of their bits, so the lowest name survives untouched. Keep a gap that grows with speed, a time times the speed; brake by itself when the time to contact falls below what the brakes need; and read the car’s heading against its lane as a turn, whose second number times the speed is the drift toward the line.</p>
+</header>
+
+<section class="class step" data-step="20auto1">
+  <h2 class="sthead"><span class="stno">20auto1</span>Messages Named by What They Carry</h2>
+  <p data-pid="d3c4b5">In Evita’s car the brake computer reads the four wheel speeds and sends them out every hundredth of a second. The engine computer, the gearbox computer and the dashboard all need them. They do not each get a wire: every computer in that part of the car hangs on one twisted pair of wires, the bus, and sends its bits as a voltage between the two.</p>
+  <p data-pid="5671b8">From here on, a <i>message</i> is one burst on the bus. It carries no address. It begins with a <i>name</i> of 11 bits that says what it holds, here “wheel speeds”, and every computer hears every message and keeps those whose names it needs. After the name come a few control bits, a count of data bytes, up to eight bytes of data, a 15-bit check worked out from all the rest, stronger than 9comp42’s even counts, and an answer slot that every computer which received the message whole fills in. A computer that finds a fault breaks in with six bits alike, everyone throws the message away, and the sender tries again.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a full message, bit by bit">
+1 + 11 + 3 + 4 = 19 @@ start, name, control, length
+8 \times 8 = 64 @@ eight bytes of data
+15 + 1 + 2 + 7 = 25 @@ check, gap, answer slot, end
+\htmlClass{new}{19 + 64 + 25 = 108} @@ bits in a full message
+  </pre>
+  <p data-pid="e12703">There is no clock wire. Each listener keeps time by the changes from 0 to 1 and back, so after five bits alike the sender slips in one opposite bit, and every listener drops it again. From here on, that is a <i>spacer bit</i>. A full message can carry up to 24 of them, and three quiet bits follow every message.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s bus at 500 000 bits a second">
+1 \div 500\,000 = 2\ \mu\text{s} @@ each bit
+(108 + 3) \times 2 = 222\ \mu\text{s} @@ one full message
+(111 + 24) \times 2 = 270\ \mu\text{s} @@ with the most spacer bits
+\htmlClass{new}{2000 \times 222\ \mu\text{s} \approx 0.44 \text{ s}} @@ 20 messages each 10 ms: busy 44%
+  </pre>
+  <p data-pid="6d2a53">Message technique: <b>a car’s computers share one pair of wires; each message carries a name for its contents instead of an address, up to eight bytes of data and a check, and every computer hears all of them and keeps what it needs; the time a message holds the wire is its whole length, with its quiet bits and spacer bits, over the bit rate, and the share of time the wire is busy is the sum of those times over each message’s repeat time.</b> Designers keep that share well under the whole, so that late messages and repeats after a fault still fit.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·auto.1.1</span><span class="ph understand">understand</span>Why does a message on a car’s shared wires carry a name for its contents and not an address, and how is the time it holds the wire counted?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20auto2">
+  <h2 class="sthead"><span class="stno">20auto2</span>The Lowest Name Wins the Wire</h2>
+  <p data-pid="b4ba42">Three of Evita’s computers start a message on the same bit: the brake computer with the name 000 1001 0000, the steering computer with 000 1010 0000, and the dashboard with 001 1000 0000.</p>
+  <p data-pid="45aaad">From here on, a <i>strong bit</i> is a 0, sent by driving the two wires apart, and a <i>weak bit</i> is a 1, sent by letting them rest together. If any sender drives them apart, they are apart: the wire reads 1 only when every sender sends 1, the and of 1c1. Each sender listens to every bit of its name as it sends it. A sender that sends a weak bit and hears a strong one knows a lower name is on the wire. It stops at once, listens, and tries again when the wire is free.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the three names, bit by bit">
+\text{brake: } 000\ 1001\ 0000 @@ never hears a surprise
+\text{steering: } 000\ 1010\ 0000 @@ stops at the sixth bit
+\text{dashboard: } 001\ 1000\ 0000 @@ stops at the third bit
+\htmlClass{new}{\text{wire: } 000\ 1001\ 0000} @@ the brake message, unharmed
+  </pre>
+  <p data-pid="ac522f">Read as a number in twos, the lowest name always wins, and it loses no time: the winning message runs on as if it were alone. So the designers give the lowest names to what cannot wait, braking and steering, and the highest to what can, the dashboard’s clock. No two computers may ever send the same name, or two messages would clash in their data. A message already on the wire cannot be stopped, so even the lowest name may wait for the one message in progress, up to 270 μs on Evita’s bus.</p>
+  <p data-pid="bbca88">Lowest-name technique: <b>the wire reads strong if any sender sends strong, so when senders send their names bit by bit and each stops on hearing strong after sending weak, exactly the sender of the lowest name is left, its message unharmed; a message’s priority is its name, each name has one sender, and the most urgent message waits at most for the message already on the wire.</b> A message lower down waits also for every lower name that is ready, so the longest wait of each is found by adding those up, and checked against how soon it must arrive.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·auto.2.1</span><span class="ph understand">understand</span>How does sending names bit by bit on a shared wire leave exactly one sender, and why does the winner lose no time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20auto3">
+  <h2 class="sthead"><span class="stno">20auto3</span>Keeping a Gap in Seconds</h2>
+  <p data-pid="607a73">Terry sets her car’s cruise speed at 30 m/s on a motorway and picks the middle one of three gap settings, 1.8 s. A radar behind the badge in the grille measures the distance to the car ahead and how fast that distance is closing, and the camera behind the mirror checks that the car ahead is in her lane.</p>
+  <p data-pid="f9797f">Why a gap in seconds? If the car ahead brakes, and Terry’s car brakes as hard after a delay, both lose their speed in the same distance, by 14rail4’s stopping technique, so what she loses is her speed times the delay. A time gap covers the same delay at every speed. From here on, the <i>wanted gap</i> is a short standstill length plus the time gap times the car’s own speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s wanted gap, standstill 5 m">
+5 + 1.8 \times 30 = 59 \text{ m} @@ at 30 m/s
+\htmlClass{new}{5 + 1.8 \times 15 = 32 \text{ m}} @@ at 15 m/s
+  </pre>
+  <p data-pid="783793">Each tenth of a second the gap computer works out an ask for acceleration: a share of how far the gap falls short of the wanted gap, plus a share of the speed difference. It keeps the ask between a firm brake of 3.5 m/s² and a pull of 2 m/s², takes the lower of it and the ask that holds the set speed, and sends it over the bus to the engine and brake computers. Terry now closes on a lorry doing 27 m/s, 50 m ahead.</p>
+  <pre class="lines" data-k="ember" data-label="this page: shares 0.1 per s² of gap, 0.5 per s of speed">
+0.1 \times (50 - 59) = -0.9 @@ the gap is 9 m short
+0.5 \times (27 - 30) = -1.5 @@ closing at 3 m/s
+\htmlClass{new}{-0.9 - 1.5 = -2.4 \text{ m/s}^2} @@ within the limit: brake gently
+  </pre>
+  <p data-pid="c23a40">Gap-keeping technique: <b>a following car keeps a gap of a standstill length plus a time gap times its own speed, because that covers its delay at every speed; it asks for an acceleration that adds a share of the gap’s shortfall to a share of the speed difference, holds the ask within comfortable limits, takes the lower of it and the set-speed ask, and hands back to the driver with a warning when more braking is needed than its limit allows.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·auto.3.1</span><span class="ph understand">understand</span>Why does a following car keep a gap measured in seconds, and how does it turn the gap and the closing speed into an ask for acceleration?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20auto4">
+  <h2 class="sthead"><span class="stno">20auto4</span>Braking by the Time to Contact</h2>
+  <p data-pid="009a9a">Jean drives through town at 15 m/s when the car ahead stops suddenly, 20 m in front. Her car’s radar and camera both see it. From here on, the <i>time to contact</i> is the distance to the thing ahead over the closing speed: here 20 over 15, about 1.3 s.</p>
+  <p data-pid="1214b4">Braking at b, the car loses its closing speed v in a distance v² over 2b (14rail4), so braking still stops in time while the time to contact is more than v over 2b. Steering round instead means moving aside a width w with a sideways acceleration a, which takes the root of 2w over a, as 16phys1’s distance from speed gives for a steady push from rest; that time does not depend on the speed at all. Take braking at 9 m/s², a move aside of 2 m and a sideways acceleration of 8 m/s².</p>
+  <pre class="lines" data-k="ember" data-label="this page: the last moments to act">
+15 \div (2 \times 9) \approx 0.83 \text{ s} @@ last moment to brake at 15 m/s
+30 \div (2 \times 9) \approx 1.67 \text{ s} @@ last moment to brake at 30 m/s
+\sqrt{2 \times 2 \div 8} \approx 0.71 \text{ s} @@ last moment to steer aside
+\htmlClass{new}{2 \times 9 \times 0.71 \approx 12.7 \text{ m/s}} @@ above this, steering is the later escape
+  </pre>
+  <p data-pid="43aab4">So an automatic brake works in stages: a sound and a light first, then a little braking, then full braking. Below the crossing speed, when the brakes are the last escape, no driver could still steer round, so the car may brake fully by itself. Above it, a driver might still steer aside, and braking hard for nothing is itself a danger to the cars behind, so the system warns earlier and brakes fully only when even steering is nearly too late. It brakes only when radar and camera agree, because a false brake costs too.</p>
+  <p data-pid="d70e2f">Contact-time technique: <b>the time to contact is the distance over the closing speed; braking at b still stops in time while it exceeds the closing speed over twice b, which grows with speed, and steering aside a width w at sideways acceleration a still clears while it exceeds the root of 2w over a, which does not; an automatic brake warns first, brakes in part, and brakes fully once the brakes are the last escape.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·auto.4.1</span><span class="ph understand">understand</span>How does the time to contact tell an automatic brake when to act, and why is braking the last escape at low closing speeds but not at high ones?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20auto5">
+  <h2 class="sthead"><span class="stno">20auto5</span>Holding the Lane From the Camera’s Picture</h2>
+  <p data-pid="043f37">Sarah drives at 25 m/s on a motorway. A camera behind her mirror finds the painted lines and reports points on them in the car’s own frame: x metres ahead and y metres to the left of the car’s middle. Her car is 1.8 m wide.</p>
+  <p data-pid="358578">Her car’s place in the lane is two things: how far it sits from the line, and its heading against the lane. The heading is a turn, and by 20j1 a turn is a pair (a, b) with a² + b² = 1. Seen from the car, the lane runs along that turn undone, (a, −b), by 20j3, so the line’s slope in the picture gives b. Moving along its own heading at speed v, the car runs along the lane at v times a and drifts sideways at v times b. From here on, the <i>time to the line</i> is the distance from the tyre to the line over that drift.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the left line in Sarah’s picture">
+(10,\ 1.23) \text{ and } (30,\ 0.99) @@ two points of the line
+\text{slope} = -0.24 \div 20 = -0.012 @@ so b is about 0.012
+x = 0:\ \ y = 1.23 + 0.12 = 1.35 \text{ m} @@ the line beside the car
+\htmlClass{new}{1.35 - 0.9 = 0.45 \text{ m}} @@ from the left tyre to the line
+  </pre>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah drifting left">
+(a,\ b) \approx (1,\ 0.012) @@ her heading against the lane
+25 \times 0.012 = 0.3 \text{ m/s} @@ the drift toward the line
+\htmlClass{new}{0.45 \div 0.3 = 1.5 \text{ s}} @@ the time to the line
+  </pre>
+  <p data-pid="b077e0">If the time to the line falls below about a second with no turn signal on, the car warns her by a buzz or a shake of the wheel. A lane-keeping car does more: its steering motor adds a small turning effect toward the lane’s middle, sized by where the car would be a moment ahead at its present drift, and gentle enough that she can always overrule it. It also checks that her hands are on the wheel.</p>
+  <p data-pid="ccea65">Lane technique: <b>the camera gives the line’s place and slope in the car’s frame; the slope gives the car’s heading against the lane as a turn (a, b), the place gives the distance from tyre to line, and the drift is the speed times b; warn when the distance over the drift falls short, and steer gently toward the middle by where the car will be a moment ahead.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·auto.5.1</span><span class="ph understand">understand</span>How does a camera’s picture of the painted lines give a car’s heading against its lane and its drift toward the line?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="20auto6">
+  <h2 class="sthead"><span class="stno">20auto6</span>Moves to Watch Out For</h2>
+  <p data-pid="cb121e">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the highest name wins}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a strong bit is a 0, so the lowest name wins the wire (20auto2)
+\text{a message carries its reader’s address}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it carries a name for its contents, and every computer hears it (20auto1)
+\text{time on the wire} = 64 \div \text{bit rate}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; count the whole message with its quiet bits and spacer bits (20auto1)
+\text{keep 59 m at every speed}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the wanted gap grows with speed: standstill length plus time gap times speed (20auto3)
+\text{braking is always the last escape}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; above the crossing speed, steering aside stays possible after braking is too late (20auto4)
+\text{time to the line} = 0.45 \div 25\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; divide by the drift, the speed times the turn’s second number (20auto5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">20·auto.6.1</span><span class="ph understand">understand</span>Which move above divides the distance to the painted line by the car’s full speed, and which speed belongs there instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">20·auto.7.1</span><span class="tagq">do</span>Choose names for a handful of messages that start together, and find, bit by bit, which wins the wire and where each other sender stops.</div>
+  <div class="chq"><span class="chid">20·auto.7.2</span><span class="tagq">make</span>Make a set of messages, each with a length and a repeat time, for a bus of a chosen bit rate, and check that the wire stays under half busy and that the most urgent message’s longest wait is short enough.</div>
+  <div class="chq"><span class="chid">20·auto.7.3</span><span class="tagq">converse</span>The lowest name always wins the wire. Decide whether the message with the lowest name is always the first to arrive whole after it becomes ready, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">20·auto.7.4</span><span class="tagq">edge</span>Say what a gap-keeping car asks for as its time gap shrinks toward nothing, and what an automatic brake must decide near the closing speed at which the last moment to brake and the last moment to steer are the same.</div>
+  <div class="chq"><span class="chid">20·auto.7.5</span><span class="tagq">open</span>A line of cars each keeping a time gap can pass a small slowing back down the line and let it grow. Say what you would measure on a real road to decide how short a time gap a line of such cars can keep without that growth.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r20phys2.html">← 20·phys2 · how many mirrors turn an image the right way round?</a><a href="r20aero.html">20·aero · how does an autopilot hold a course? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="71a0c7">The shared wires are the <b>CAN bus</b>, for <b>Controller Area Network</b>, its two wires <b>CAN high</b> and <b>CAN low</b>, and the computers <b>electronic control units</b> (ECUs). A message is a <b>data frame</b>; its name is the <b>identifier</b>, 11 bits in the base format and 29 in the extended one; the length is the <b>data length code</b> (DLC), the check the <b>cyclic redundancy check</b> (CRC), the answer slot the <b>ACK slot</b>, the six bits alike an <b>error flag</b>, and a computer that faults too often goes <b>bus-off</b>. A spacer bit is a <b>stuff bit</b>, and adding them is <b>bit stuffing</b>; the busy share is the <b>bus load</b>. Strong and weak bits are <b>dominant</b> and <b>recessive</b>, and the contest is <b>bitwise arbitration</b>, called non-destructive because the winner is unharmed; working out each message’s longest wait is <b>response-time analysis</b>. A later form carrying up to 64 bytes is <b>CAN FD</b>. Gap keeping is <b>adaptive cruise control</b> (ACC), the time gap its <b>time headway</b> under a <b>constant time-gap policy</b>; a line of such cars that does not let a slowing grow is <b>string stable</b>. The automatic brake is <b>autonomous emergency braking</b> (AEB), its first stage a <b>forward collision warning</b>; the time to contact is the <b>time to collision</b> (TTC), and joining radar and camera is <b>sensor fusion</b>. The warning is <b>lane departure warning</b>, the gentle steering <b>lane keeping assist</b>, steering that holds the middle all the time <b>lane centring</b>, and the time to the line the <b>time to line crossing</b> (TLC).</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ae066c">Robert Bosch GmbH began the CAN bus in 1983 and presented it in 1986; the first chips came from Intel and Philips in 1987, and the Mercedes-Benz S-Class of 1991 was the first car built with it. Bosch published the CAN 2.0 specification in 1991, it became the standard ISO 11898 in 1993, and Bosch announced CAN FD in 2012. Mitsubishi offered a laser distance-keeping cruise control in Japan in 1995, and Mercedes-Benz a radar one, Distronic, in 1998 or 1999. Volvo’s City Safety, braking by itself at town speeds, came in 2008. Lane departure warnings came into lorries and cars from about 2000, and steering that keeps the lane from the early 2000s in Japan.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
