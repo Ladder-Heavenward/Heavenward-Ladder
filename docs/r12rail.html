@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12·rail · How Do Rails Take Heat and Hills?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r12marine.html">← 12·marine how do you launch and rig a ship?</a><a href="r12concl.html">next: 12·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag rail">12·rail · trains</span></div>
+  <h1>How Do Rails Take Heat and Hills?</h1>
+  <p data-pid="1facf5">How do rails take heat and hills? A modern main line has no clicking joints: its rails are welded into lengths of many kilometres. 12strc12 left a gap for a bar to grow into, and a welded rail has no gaps, so its growth must go somewhere else. On a hillside the problem is the opposite one: a car must be hauled up a slope too steep for wheels to grip, and the weight that fights the haul must be paid for. This page fixes a welded rail at a chosen temperature so that its push in summer and its pull in winter both stay within limits, stretches a rail laid on a cold day, finds how far the ends of a long rail move, and then balances one car against another on a rope, using 12phys’s turning effects and work and 12mech4’s counterweights.</p>
+  <p class="gesture" data-pid="81e4d6">A rail held fast at both ends cannot grow, so each degree away from the temperature it was fixed at becomes a force: its stiffness times its area times its growth figure times the change. Choose that temperature so both the summer push and the winter pull stay within their limits. On a hill, tie two cars to one rope over the top, so the weight of one going down lifts the other going up, and the winch pays only the difference and the friction.</p>
+</header>
+
+<section class="class step" data-step="12rail1">
+  <h2 class="sthead"><span class="stno">12rail1</span>A Welded Rail That Cannot Grow</h2>
+  <p data-pid="f1697c">Jean looks after a line whose rails are welded into one length many kilometres long and clipped down to the sleepers every 60 centimetres. On this line the rail itself reaches 50 °C on a summer afternoon in full sun and falls to −15 °C on a winter night. The rail cannot slide in its clips, so it cannot grow or shrink.</p>
+  <p data-pid="c0317a">From here on, a rail’s <i>free temperature</i> is the temperature at which it was clipped down with no pull or push in it. Away from that temperature the rail would grow by α times its length times the change (12strc12), but it is held at its length, so it is squeezed or stretched by exactly that share. A stretch per length times the stiffness E is a pull per area (9strc1), and times the rail’s area A it is a force.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one rail, each degree">
+\text{share held back} = \alpha\,\Delta T @@ the growth it is not allowed
+F = E A \alpha\,\Delta T @@ stiffness times area times that share
+E = 210\,000 \text{ N/mm}^2,\ A = 7700 \text{ mm}^2 @@ steel; a heavy main line rail
+E A \alpha = 210\,000 \times 7700 \times 12 \times 10^{-6} @@ α from 12strc12
+\htmlClass{new}{\approx 19.4 \text{ kN per degree}} @@ about two tonnes of push or pull
+  </pre>
+  <p data-pid="9af927">The rail’s length is not in the force. A rail 100 metres long and one 100 kilometres long, held fast, push with the same force at the same temperature. Hotter than its free temperature the rail pushes along itself and can bow sideways out of line if the ballast cannot hold it; colder, it pulls, and the pull falls on every weld. Jean’s track engineer gives two limits for this track: the ballast holds a push of up to 600 kN per rail, and the welds take a pull of up to 1000 kN.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the window for the free temperature">
+19.4\,(50 - T_{\text{free}}) \le 600 @@ the summer push
+T_{\text{free}} \ge 50 - 30.9 \approx 19 \ {}^\circ\text{C} @@ 
+19.4\,(T_{\text{free}} + 15) \le 1000 @@ the winter pull
+T_{\text{free}} \le 51.5 - 15 \approx 36 \ {}^\circ\text{C} @@ 
+\htmlClass{new}{19 \le T_{\text{free}} \le 36} @@ fix the rail inside this window
+  </pre>
+  <p data-pid="08c260">Free-temperature technique: <b>a rail held at its length pushes or pulls with its stiffness times its area times its growth figure times the difference from its free temperature, whatever its length; choose the free temperature so that the push at the hottest rail and the pull at the coldest both stay within their limits.</b> Railways fix the free temperature in the upper part of the window, because a pull is held by the clips and welds alone, while a push depends on the ballast staying firm.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·rail.1.1</span><span class="ph understand">understand</span>Why does the force in a rail held at its length not depend on that length, and how do the push and pull limits fix a window for its free temperature?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12rail2">
+  <h2 class="sthead"><span class="stno">12rail2</span>Stretching a Rail Laid on a Cold Day</h2>
+  <p data-pid="008470">Jean’s gang must replace a stretch of rail on a morning when the rail is at 12 °C, but the line’s free temperature is 27 °C. Clipped down as it lies, the new rail would be free at 12 °C, and next summer it would push 15 degrees’ worth harder than the rails beside it.</p>
+  <p data-pid="484873">So they unclip 300 metres of rail, set it on rollers so it can slide, and anchor its far end. A rail at 27 °C would be longer than it is now by α times its length times 15. A hydraulic pulling frame clamped across the weld gap stretches the free rail by exactly that much, and the gap is welded while the frame holds it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the stretch and the pull">
+\Delta L = \alpha L\,\Delta T @@ what warming would have done
+= 12 \times 10^{-6} \times 300\,000 \text{ mm} \times 15 @@ 300 m free, 15 degrees short
+\htmlClass{new}{\approx 54 \text{ mm}} @@ the stretch
+F = 19.4 \times 15 \approx 291 \text{ kN} @@ footing 1’s force per degree
+\text{at } 100 \text{ m}: 18 \text{ mm},\ \ 200 \text{ m}: 36 \text{ mm} @@ marks along the rail
+  </pre>
+  <p data-pid="7b68fb">The marks are the check. Before pulling, the gang paints a mark on the rail and one on a sleeper beside it every 100 metres. If the rollers drag, the near part stretches more and the far part less, and the marks show it; the pull is right only when each mark has moved its share of the whole stretch.</p>
+  <p data-pid="208704">Stretching technique: <b>to give a rail laid below its free temperature the state it would have had, free it on rollers over a length L, anchor the far end, and stretch it by αL times the shortfall in temperature, with a force of footing 1’s force per degree times that shortfall; check that marks along the length have moved in proportion to their distance from the anchor, then clip it down.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·rail.2.1</span><span class="ph understand">understand</span>How much must a rail laid below its free temperature be stretched before it is clipped down, and how do marks along it show that the stretch was shared evenly?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12rail3">
+  <h2 class="sthead"><span class="stno">12rail3</span>Where a Long Rail Moves: Only Its Ends</h2>
+  <p data-pid="e9b4fb">Where Jean’s welded rail meets a bridge that must move on its own, the rail has an end. Near the end nothing holds the rail at its length but the sleepers gripping the ballast. Jean’s track engineer measured that grip: each metre of track resists a rail sliding along it with about 5 kN.</p>
+  <p data-pid="e9a46b">At the very end the rail pushes on nothing, so its force there is zero. Each metre in from the end adds 5 kN of grip, so the force builds evenly until it reaches footing 1’s full force. Beyond that point the rail is held at its length and does not move at all. From here on, the <i>moving end</i> is the stretch of rail from its end to where it is fully held.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the moving end, summer and winter">
+\text{length} = F / k @@ full force over grip per metre
+\text{summer: } 446 / 5 \approx 89 \text{ m} @@ 23 degrees above 27
+\text{moves } \tfrac12 \times 12 \times 10^{-6} \times 89\,000 \times 23 @@ half the free growth there
+\approx 12 \text{ mm outward} @@ 
+\text{winter: } 815 / 5 \approx 163 \text{ m,\ \ about } 41 \text{ mm in} @@ 42 degrees below 27
+\htmlClass{new}{\text{range} \approx 53 \text{ mm}} @@ the joint must allow this
+  </pre>
+  <p data-pid="339638">Why half: at the end the rail is free to grow its full share, and at the inner point none of it, with the share falling evenly between. Growth that falls evenly from full to nothing adds up to half the full growth over that length, as a tilted line’s average is half its top.</p>
+  <p data-pid="f0acfd">Moving-end technique: <b>a long rail moves only near its ends: the moving end is the full force over the grip of the track per metre, and the end moves by half of αΔT times that length; a sliding joint at the end must allow the summer movement out and the winter movement in.</b> The joint is a long tapered blade sliding along the side of a fixed rail, so wheels run smoothly across it at any setting.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·rail.3.1</span><span class="ph understand">understand</span>Why does only the end of a long welded rail move, and how are the length of that moving stretch and the movement of the end found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12rail4">
+  <h2 class="sthead"><span class="stno">12rail4</span>Two Cars on One Rope</h2>
+  <p data-pid="ae01a4">Mike runs a railway up a hillside. Its track rises 0.45 metres for each metre along the track, far too steep for wheels to climb by grip. Two cars of 12 tonnes each are tied to the two ends of one rope, which runs round a drum at the top: as one car goes up, the other comes down. Each car carries up to 6 tonnes of riders.</p>
+  <p data-pid="6e227d">First, how hard does the weight of a car pull it back down the track? Haul a car of mass m a distance s up the track: it rises 0.45s, which costs the work mg times 0.45s (12phys8). A rope pull T along the track does work Ts. Setting the two equal, by 12phys21’s balance of work, gives T. From here on, a track’s <i>rise per metre</i> is its height gained for each metre along the track, written r.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one car and two cars">
+T s = m g\,r s \Rightarrow T = m g\,r @@ the pull down the track
+\text{one full car: } 18\,000 \times 9.8 \times 0.45 @@ with nothing to balance it
+\approx 79.4 \text{ kN} @@ 
+\text{two cars: } (18 - 12) \times 1000 \times 9.8 \times 0.45 @@ full up, empty down
+\approx 26.5 \text{ kN} + 4.4 \text{ kN friction} @@ friction share 0.015 of both
+\htmlClass{new}{\approx 30.9 \text{ kN at the rope}} @@ about two fifths as much
+  </pre>
+  <p data-pid="4279b9">The cars move at 6 metres a second, so each second the rope pull does 30.9 kN times 6 m of work: about 185 kW, against about 490 kW for a single car. The drum has a radius of 2 metres, so its motor must give a turning effect of 30.9 kN times 2 m, about 62 kN·m (12phys3). When the car coming down is the heavier, the difference changes sign and the motor must hold back instead. The rope’s own weight passes from one side to the other as the cars move, as on 12mech43’s lift span.</p>
+  <p data-pid="3c9eac">Two-car technique: <b>weight pulls a car down a track with its weight times the rise per metre of track; tie two cars to one rope over a drum and the drum pays only the difference of their pulls plus the friction of both, and its turning effect is that pull times the drum’s radius.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·rail.4.1</span><span class="ph understand">understand</span>How hard does weight pull a car down a sloping track, and what is left for the drum to pay when two cars share one rope?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12rail5">
+  <h2 class="sthead"><span class="stno">12rail5</span>A Car That Fills With Water</h2>
+  <p data-pid="290637">Claire’s cliff railway has no motor at all. Its two cars of 10 tonnes each are tied by one rope over a wheel at the top, on a track rising 0.5 metres per metre. Under each car is a tank. The car at the top fills its tank from a stream until it is heavy enough to haul the other car up; at the bottom it lets the water out.</p>
+  <p data-pid="7173fe">Forty riders, 3 tonnes, wait in the bottom car, and no one rides down. The top car runs when its pull down the track beats the bottom car’s pull plus the friction of both cars, taken as 0.02 of their weight. Let w be the water in tonnes; g cancels from every term.</p>
+  <pre class="lines" data-k="ember" data-label="this page: how much water">
+0.5\,(10 + w) > 0.5 \times 13 + 0.02\,(23 + w) @@ top pull beats bottom pull and friction
+5 + 0.5w > 6.96 + 0.02w @@ 
+0.48\,w > 1.96 @@ 
+\htmlClass{new}{w > 4.1 \text{ tonnes}} @@ a little over 4 cubic metres
+  </pre>
+  <p data-pid="4ec14c">The same balance ran old quarry and mine inclines with no water at all. Full wagons going down pulled empty ones up. Write D for the mass going down and U for the mass going up, on a rise per metre r with friction share f. The incline runs by itself when r(D − U) beats f(D + U). That gives the least rise per metre at which it works, f times (D + U) over (D − U).</p>
+  <p data-pid="bc18d3">Weight-balance technique: <b>a pair of cars on one rope runs by gravity alone when the rise per metre times the mass going down less the mass going up beats the friction share times the two masses together; make the down side heavier with a tank filled at the top, or let loaded wagons go down and empty ones come up.</b> All the spare work goes into the brakes, which must hold the speed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·rail.5.1</span><span class="ph understand">understand</span>When does a pair of cars on one rope run by gravity alone, and how much must be added to the top car to make it do so?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12rail6">
+  <h2 class="sthead"><span class="stno">12rail6</span>Passing Halfway Without Moving Points</h2>
+  <p data-pid="50b541">Mike’s line has one track, but the cars must pass. The rope settles where: whenever one car has gone some distance up, the other has come the same distance down, so they always meet at the halfway point. A short double track there, a passing loop, is all the line needs.</p>
+  <p data-pid="4b63ff">A loop on an ordinary railway has points that are moved to send each train left or right. Mike’s has none. Each car has wheels with a flange on both sides of the tyre on one side of the car, which hold one rail tightly, and wide flat wheels with no flange on the other side.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>car</th><th>flanged wheels on its</th><th>at the loop it takes the</th></tr>
+    <tr><th>first car</th><td>left</td><td>left track</td></tr>
+    <tr><th>second car</th><td>right</td><td>right track</td></tr>
+  </table></div>
+  <p data-pid="7be3ba">At the start of the loop the two outer rails part. The flanged wheels follow their own outer rail and steer the car to that side, while the flat wheels roll across the gaps left in the inner rails for the flanges and the rope to pass through. Since the rope ties the cars together, each car always goes up on one side of the loop and down on the same side, so each car keeps its own side for ever.</p>
+  <p data-pid="42a0f7">Passing-loop technique: <b>cars tied to one rope always meet at the halfway point, so a single loop there lets them pass; give each car flanged wheels on one side to follow its own outer rail through the loop and flat wheels on the other to cross the gaps, and the loop needs no moving part.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·rail.6.1</span><span class="ph understand">understand</span>Why do two cars on one rope always meet at the same place, and how do the wheels steer each car through the loop with no points to move?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12rail7">
+  <h2 class="sthead"><span class="stno">12rail7</span>Moves to Watch Out For</h2>
+  <p data-pid="35c061">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a longer welded rail pushes harder}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the held force is EAαΔT; the length is not in it (12rail1)
+\text{fix the rail on the coldest day}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; then every warmer day is a push, largest in summer; fix it inside the window (12rail1)
+\Delta L = \alpha L \Delta T,\ L = \text{the whole line}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; L is the length freed on rollers, from the anchor to the gap (12rail2)
+\text{the whole rail slides at its end}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; only the moving end, F over the grip per metre, slides (12rail3)
+\text{pull down the track} = mg\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; weight times the rise per metre of track, mgr (12rail4)
+\text{counterweighted, the drum pays nothing}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it pays the difference of the pulls plus friction of both cars (12rail4)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·rail.7.1</span><span class="ph understand">understand</span>Which move above makes a longer welded rail push harder, and what does the held force depend on instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">12·rail.8.1</span><span class="tagq">do</span>For a rail of your choosing and a line with known hottest and coldest rail temperatures and push and pull limits, find the window for the free temperature, choose a free temperature, and find the moving end and the movement a joint at a bridge must allow.</div>
+  <div class="chq"><span class="chid">12·rail.8.2</span><span class="tagq">make</span>Design a pair of cars on one rope for a hill of your choosing that runs by water balance alone with a full car going up, and say how much water the top car must take on and how much work its brakes must take each trip.</div>
+  <div class="chq"><span class="chid">12·rail.8.3</span><span class="tagq">converse</span>A rail held at its length pushes with a force fixed by its temperature. Decide whether a measured force in a rail and its temperature are enough to find its free temperature, and what else must be known.</div>
+  <div class="chq"><span class="chid">12·rail.8.4</span><span class="tagq">edge</span>Say what the moving end becomes when the track grips the rail without limit, and when it does not grip at all; and say what a pair of cars on one rope needs from the drum on a level track.</div>
+  <div class="chq"><span class="chid">12·rail.8.5</span><span class="tagq">open</span>A rail’s free temperature slowly drifts as trains and the seasons work it, and it cannot be read directly from outside. Say what you would measure on a rail in place to estimate its free temperature, and how you would test the method.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r12marine.html">← 12·marine · how do you launch and rig a ship?</a><a href="r12concl.html">12·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a33b7b">Rail welded into long lengths is <b>continuous welded rail</b>, and fixing it at a chosen temperature is <b>rail stressing</b>. The free temperature is the <b>stress-free temperature</b> or neutral temperature, the push that bows the track sideways is <b>track buckling</b>, and the pulling frame is a <b>rail tensor</b>; the welds are usually <b>thermite welds</b> or flash-butt welds. The moving end is the <b>breathing length</b>, the grip of the track is its <b>longitudinal ballast resistance</b>, and the sliding joint is a <b>breather switch</b>, adjustment switch or expansion joint. A railway of two cars on one rope is a <b>funicular</b>; one moved by water in its tanks is a <b>water-balance funicular</b> or water-balance cliff railway, and an incline worked by full wagons going down is a <b>self-acting incline</b> or gravity incline. The loop with flanged and flat wheels is the <b>Abt switch</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="bc1e26">Hans Goldschmidt patented the thermite process in 1895, and it was soon used to weld rails. Continuous welded rail spread on main lines from the 1950s; Britain fixes its rails at a stress-free temperature of 27 °C. Self-acting inclines carried coal in Britain from the eighteenth century. Carl Roman Abt devised his passing loop for the Lugano funicular, opened in 1886. The Lynton and Lynmouth Cliff Railway, worked by water balance and engineered by George Croydon Marks, opened in 1890 and still runs.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

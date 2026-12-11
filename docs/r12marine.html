@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12·marine · How Do You Launch and Rig a Ship?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r12auto.html">← 12·auto how should a vehicle share its load?</a><a href="r12rail.html">next: 12·rail how do rails take heat and hills? →</a></p>
+  <div class="tags"><span class="tag marine">12·marine · boats and ships</span></div>
+  <h1>How Do You Launch and Rig a Ship?</h1>
+  <p data-pid="81dcb1">How do you launch and rig a ship? A new hull must slide or roll into the water without sticking, tipping or crushing the cradle under its bow, and a yacht’s mast must be held up by wires strong enough for anything the wind can do. Both come down to turning effects, 12phys3’s weight times distance, and to the lift of the water, 8cvl21’s weight of water pushed aside. This page sets the slope of greased ways against the grease’s grip, finds the load on the fore poppet when the stern lifts, building on 8cvl25, counts the air bags a hull can roll on, finds what holds a heeled yacht up, sizes the wire that holds its mast, and moves weight to windward to stand it up harder.</p>
+  <p class="gesture" data-pid="3a1b91">For a slope, ask what share of the weight pulls along it, by the work done in sliding a length and dropping a height, and set that against the grip. For a hull or a mast, pick a place to take turning effects about, a poppet or the middle of the boat, and set the turning effects either side equal; the push you want is a turning effect over its arm.</p>
+</header>
+
+<section class="class step" data-step="12marine1">
+  <h2 class="sthead"><span class="stno">12marine1</span>A Slope Steep Enough to Slide</h2>
+  <p data-pid="ffcee9">Randy’s yard builds a 2,000 t hull on a cradle that sits on greased timber ways. The ways drop 1 m for every 20 m along them. Weights are in tonnes here, as a yard keeps them; times 10 gives kN. The grease holds until the pull along the ways passes 0.04 of the weight, and once sliding it drags with only 0.02.</p>
+  <p data-pid="7817b6">What share of the weight pulls along the slope? Use 12phys21’s trial movement: slide the hull 20 m down the ways and it drops 1 m. The work the weight gives out, weight times 1 m, equals the pull along the ways times 20 m. So the pull along is the weight times the drop over the length. On a slope this gentle the hull presses on the ways with very nearly its whole weight, so the grease’s grip is its share times the weight.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s hull, ways 1 in 20">
+2000 \times 1 \div 20 = 100 \text{ t} @@ the pull along the ways
+2000 \times 0.04 = 80 \text{ t} @@ what the grease holds at rest
+100 - 80 = 20 \text{ t} @@ held by the trigger until release
+\htmlClass{new}{100 - 2000 \times 0.02 = 60 \text{ t}} @@ driving it once it slides
+  </pre>
+  <p data-pid="c59da3">On ways of 1 in 30 the pull along would be about 67 t, less than the grease holds, and the hull would sit still when released until pushed by jacks. Much steeper ways start the hull surely but send it down faster and need a taller cradle at the high end.</p>
+  <p data-pid="b774c3">Ways-slope technique: <b>a hull on greased ways starts by itself when the ways’ drop over their length beats the grease’s grip share at rest, since on a gentle slope the pull along it is the weight times the drop over the length; a trigger holds the difference until release, and once moving the smaller sliding share leaves the rest to drive the hull.</b> The exact pull along a steeper slope, and the exact push into it, need rung 21’s angles.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·marine.1.1</span><span class="ph understand">understand</span>How is the share of a hull’s weight that pulls it down the ways found, and when does the hull start sliding by itself?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12marine2">
+  <h2 class="sthead"><span class="stno">12marine2</span>The Fore Poppet’s Load When the Stern Lifts</h2>
+  <p data-pid="0fdd26">Randy’s hull slides stern first. As 8cvl25 found, the stern lifts and the hull pivots on its fore poppet when the lift’s turning effect about the poppet reaches the weight’s. Here the balance point is 40 m aft of the fore poppet, and when the stern lifts the lift acts 64 m aft of it.</p>
+  <p data-pid="255438">At that moment the two turning effects are equal, so the lift is the weight times 40 over 64. The water carries the lift; the fore poppet carries the rest. That is the most the poppet carries during the launch, so it is the load it is built for.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Randy’s hull at the moment the stern lifts">
+\text{lift} \times 64 = 2000 \times 40 @@ turning effects about the poppet
+\text{lift} = 2000 \times 40 \div 64 = 1250 \text{ t} @@ carried by the water
+\htmlClass{new}{2000 - 1250 = 750 \text{ t}} @@ on the fore poppet
+  </pre>
+  <p data-pid="56f3ee">The poppet bears on two ways over a patch of 16 m², so the grease under it carries about 47 t on each square metre, a figure the grease must be chosen to take without squeezing out, and the bow’s plating must take too. Launching at high tide puts more hull in the water sooner, which keeps the lift’s turning effect ahead of the weight’s about the end of the ways, 8cvl25’s tipping check.</p>
+  <p data-pid="4b287c">Fore-poppet technique: <b>when the stern lifts, the lift is the weight times the balance point’s distance aft of the fore poppet over the lift’s, and the fore poppet carries the weight less that lift; the further aft the lift acts, the less the poppet carries.</b></p>
+<div class="eqline c6" data-tex="\text{poppet} = W - W \cdot \tfrac{d}{x}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·marine.2.1</span><span class="ph understand">understand</span>How is the load on the fore poppet found at the moment the stern lifts, and what makes it smaller?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12marine3">
+  <h2 class="sthead"><span class="stno">12marine3</span>Rolling a Hull on Air Bags</h2>
+  <p data-pid="2f4d29">A smaller yard has no ways. It lowers Terry’s 2,000 t hull onto rubber tubes laid across under it, each pumped up with air, and rolls it down a gently sloping bank into the river, held back by a winch.</p>
+  <p data-pid="1a775f">From here on, a bag’s <i>working push</i> is how far the air inside it is above the outside air’s pressure, in newtons on each square metre, as 9nav57 counted push on an area. A squeezed bag touches the hull along a flat patch, and carries its working push times that patch. Each of Terry’s bags meets the hull in a patch 0.6 m wide and 12 m long, at a working push of 100,000 N on each square metre.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s bags">
+0.6 \times 12 = 7.2 \text{ m}^2 @@ one bag’s patch
+100\,000 \times 7.2 = 720\,000 \text{ N} = 72 \text{ t} @@ one bag’s share
+2000 \div 72 \approx 28 @@ bags to carry the hull
+\htmlClass{new}{2000 \div 50 = 40 \text{ t}} @@ pull along a 1 in 50 bank
+  </pre>
+  <p data-pid="c1e165">A bag squeezed further flattens to a wider patch and carries more, so each bag settles at the height where its patch times its push matches its share. A yard lays more bags than the count, so that the one rolling out from under the stern leaves the rest within their push. The winch holds the pull along the bank less the bags’ small rolling drag, and pays out the hull slowly.</p>
+  <p data-pid="0062e7">Air-bag technique: <b>each bag carries its working push times the patch where it meets the hull, so the bags needed are the weight over one bag’s share, with spares; down the bank, a winch holds the weight times the drop over the length, less the rolling drag.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·marine.3.1</span><span class="ph understand">understand</span>How much weight does one air bag carry, and how is the number of bags under a hull found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12marine4">
+  <h2 class="sthead"><span class="stno">12marine4</span>What Holds a Heeled Yacht Up</h2>
+  <p data-pid="e108d2">Joy’s yacht weighs 50,000 N. A gust heels her over. The hull still pushes aside its own weight of water, as 8cvl21 said, but more of it is now under the low side, so the centre of the water pushed aside moves to the low side, while the yacht’s balance point stays where its weights put it.</p>
+  <p data-pid="b72660">From here on, the <i>righting arm</i> is the sideways gap between the balance point and the centre of the water pushed aside. The weight down and the lift up, the same size and that gap apart, turn the yacht back upright. Joy’s yacht book gives a righting arm of 0.5 m at the heel she is sailing at. Her crew of four, 800 N each, then sit on the high rail, 1.5 m out from the middle.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s yacht, heeled">
+50\,000 \times 0.5 = 25\,000 \text{ N m} @@ weight times righting arm
+4 \times 800 \times 1.5 = 4800 \text{ N m} @@ crew moved to the high rail
+\htmlClass{new}{25\,000 + 4800 = 29\,800 \text{ N m}} @@ the yacht’s righting effect
+  </pre>
+  <p data-pid="5e8d56">Righting technique: <b>a heeled hull is pushed upright by a turning effect equal to its weight times the sideways gap between its balance point and the centre of the water it pushes aside; moving weight to the high side adds that weight times the sideways distance it moves, as 9nav52’s load off the middle tipped a ship.</b> The righting arm grows as the yacht heels, reaches a largest value, then shrinks; how it follows the angle of heel is a curve worked with rung 21.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·marine.4.1</span><span class="ph understand">understand</span>What turning effect pushes a heeled yacht back upright, and how does moving the crew to the high side change it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12marine5">
+  <h2 class="sthead"><span class="stno">12marine5</span>From Righting Effect to Wire Size</h2>
+  <p data-pid="50d303">Joy’s mast is held upright sideways by wires from near its top down to steel straps bolted to the hull, one each side, 1.2 m out from the middle. When the sails heel the yacht, the wire on the high side holds the mast up against them.</p>
+  <p data-pid="35603c">How hard can the sails pull? Never harder than the yacht can resist: past its largest righting effect the yacht heels further, the sails spill wind and the pull drops. So the wire’s load comes from the righting effect, not from the wind. Take turning effects about the middle of the boat at deck level: the high-side wire’s pull times 1.2 m matches the righting effect.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Joy’s high-side wire, strap 1.2 m out">
+\text{pull} \times 1.2 = 29\,800 @@ turning effects about the middle
+\text{pull} = 29\,800 \div 1.2 \approx 24\,800 \text{ N} @@ the wire’s working load
+\htmlClass{new}{24\,800 \times 3 \approx 74\,000 \text{ N}} @@ breaking load, margin 3
+  </pre>
+  <p data-pid="6a438c">Shroud technique: <b>the sails can heel a yacht with no more than its righting effect, so the high-side wire pulls about that turning effect over its strap’s distance from the middle, and wire, strap and bolts are each sized to break only at a set multiple of it.</b> The margin is 12strc6’s safety factor; designers commonly take the righting effect at a large heel, crew on the rail, for the worst case. The wire leans a little, which adds to its pull by an amount that needs rung 21’s angles.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·marine.5.1</span><span class="ph understand">understand</span>Why is the load in the wire that holds a mast up found from the righting effect rather than from the wind, and how is it found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12marine6">
+  <h2 class="sthead"><span class="stno">12marine6</span>Moving Weight to Windward</h2>
+  <p data-pid="e1fd59">Mike races a yacht of the same weight with two ways to stand her up harder. Her keel swings on a pin under the hull, so its heavy bulb, 15,000 N, can be swung to the high side; and she has a water tank 1 m out from the middle on each side, holding 5,000 N of water when full.</p>
+  <p data-pid="3db6cb">By the righting technique, each move adds the weight moved times the sideways distance it moves. Swinging the keel moves the bulb’s balance point 1 m further to the high side. Filling the high tank from the sea adds water at 1 m. Pumping a full low tank across to the high one moves the water 2 m: it stops pulling the yacht over and starts pulling it upright.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s yacht, extra righting effect">
+15\,000 \times 1 = 15\,000 \text{ N m} @@ keel swung 1 m to the high side
+5000 \times 1 = 5000 \text{ N m} @@ high tank filled from the sea
+\htmlClass{new}{5000 \times 2 = 10\,000 \text{ N m}} @@ water pumped from low tank to high
+  </pre>
+  <p data-pid="ba62f6">Shifting-weight technique: <b>swinging a keel or moving water to the high side raises the righting effect by the weight moved times the sideways distance it moves; water moved from one side to the other counts the whole distance between the tanks, and every rise in righting effect raises the wire’s load in proportion.</b> So a yacht that can stand up harder needs heavier wire, straps and bolts, sized for its largest righting effect with keel and water both to windward. How far a bulb moves for a given swing of the keel is a matter of angles, left to rung 21; here the distance is given.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·marine.6.1</span><span class="ph understand">understand</span>How much does swinging a keel or moving water ballast to the high side add to a yacht’s righting effect, and what does that mean for its wires?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12marine7">
+  <h2 class="sthead"><span class="stno">12marine7</span>Moves to Watch Out For</h2>
+  <p data-pid="61f231">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{ways of 1 in 30 will slide}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the pull along, a thirtieth of the weight, is less than the grease holds (12marine1)
+\text{fore poppet takes half the weight}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it takes the weight less the lift, set by the two distances (12marine2)
+\text{a bag carries push times its whole skin}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only the flat patch against the hull carries the hull (12marine3)
+\text{wire pull} = 29\,800 \times 1.2\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the pull is the righting effect over the strap’s distance (12marine5)
+\text{pumped across: } 5000 \times 1\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; water moved side to side counts the whole distance between tanks (12marine6)
+\text{add water ballast to go faster} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it stands the yacht up harder but raises the wire load and the weight (12marine6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·marine.7.1</span><span class="ph understand">understand</span>Which move above multiplies by the strap’s distance where it should divide, and how is the wire’s pull found instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">12·marine.8.1</span><span class="tagq">do</span>Choose a hull’s weight, the slope of its ways and the grease’s grip shares at rest and sliding, and say whether it starts by itself, what a trigger must hold, and what drives it once moving.</div>
+  <div class="chq"><span class="chid">12·marine.8.2</span><span class="tagq">make</span>Make a layout of water tanks for a yacht that adds a chosen righting effect with the least water, and say how the water is moved when the yacht changes course.</div>
+  <div class="chq"><span class="chid">12·marine.8.3</span><span class="tagq">converse</span>Moving weight to the high side raises a yacht’s righting effect. Decide whether every rise in righting effect must come from weight moved to the high side, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">12·marine.8.4</span><span class="tagq">edge</span>Say what happens to the fore poppet’s load at the moment the stern lifts as the lift’s distance aft of the poppet comes down toward the balance point’s, and what that means for the launch.</div>
+  <div class="chq"><span class="chid">12·marine.8.5</span><span class="tagq">open</span>Air bags and greased ways both put hulls in the water. Say what you would compare to decide which suits a given yard and hull, and what you could not settle without trying.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r12auto.html">← 12·auto · how should a vehicle share its load?</a><a href="r12rail.html">12·rail · how do rails take heat and hills? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="090b65">The slope of the ways is their <b>declivity</b>; the fixed timbers are the <b>standing ways</b> (groundways) and those under the cradle the <b>sliding ways</b>; the grease is <b>launching grease</b>, and the release is the <b>trigger</b>. The cradle’s ends are the <b>fore poppet</b> and <b>after poppet</b>; the stern rising is <b>pivoting</b>, the hull falling over the end of the ways is <b>tipping</b>, and a launch stern first is an <b>end launch</b>. Rolling on bags is <b>airbag launching</b> on <b>marine airbags</b>, and the working push is their <b>working pressure</b>. The righting arm is <b>GZ</b>, the centre of the water pushed aside the <b>centre of buoyancy</b>, the balance point the <b>centre of gravity</b>, and the turning effect the <b>righting moment</b> (RM), set against the sails’ <b>heeling moment</b>; its curve against heel is the <b>curve of statical stability</b>. Crew on the rail are <b>hiking</b>. The side wires are <b>shrouds</b>, part of the <b>standing rigging</b>, and their straps are <b>chainplates</b>. The swinging keel is a <b>canting keel</b>, and the tanks are <b>water ballast</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="1b9fe5">Pierre Bouguer set out how a heeled hull is pushed upright, with the centre of the water pushed aside, in his book on ships of 1746. Rolling hulls into the water on air bags was developed in China in the 1980s and has since carried ships of many thousands of tonnes. Canting keels spread among single-handed ocean racing yachts in the 1990s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

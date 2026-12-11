@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15·meas2 · How Do You Measure an Engine, a Rider and a Brake?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r15stat6.html">← 15·stat6 how unevenly is something shared?</a><a href="r15rail.html">next: 15·rail how should a train spend its energy? →</a></p>
+  <div class="tags"><span class="tag meas">15·meas2 · measuring instruments</span></div>
+  <h1>How Do You Measure an Engine, a Rider and a Brake?</h1>
+  <p data-pid="2722f2">How do you measure an engine, a rider and a brake? None of them can be weighed or timed directly: the engine’s work happens inside a closed cylinder, the rider’s power changes through every turn of the pedals, and a brake’s grip only shows when something tries to turn the wheel against it. Each one is read by turning it into something an instrument can draw or a sensor can weigh. 15chem4 showed that a gas’s work is an area under its pressure against its volume, and 15h summed such areas in strips. This page lets an engine draw its own pressure against its stroke and reads the work from the loop, reads the turning effect in a bicycle crank by its stretch and turns it into power, and puts a car’s wheels on rollers to read its brakes and its power.</p>
+  <p class="gesture" data-pid="c75369">Make the quantity draw itself or push on something you can weigh: a pen moved by the cylinder’s pressure over a drum moved by the piston, a gauge stretched by the crank, a motor housing pushed round by a braked wheel. Calibrate each with known weights, then read work as an area, power as turning effect times turns per second times a full turn, and a brake as its force over the car’s weight.</p>
+</header>
+
+<section class="class step" data-step="15meas21">
+  <h2 class="sthead"><span class="stno">15meas21</span>An Engine Draws Its Own Pressure</h2>
+  <p data-pid="5119bd">Mike looks after an old steam engine at a museum. He screws a small instrument onto a tap at one end of its cylinder. Inside it, a little piston of 2 square centimetres is pressed up by the steam against a spring and moves a pen up and down. Beside it, a paper drum is turned back and forth by a cord tied to the engine’s piston rod, through a lever that scales 0.5 metres of stroke down to 80 millimetres of paper.</p>
+  <p data-pid="5326ea">So the pen’s height follows the pressure in the cylinder and the paper’s place follows the piston, which sweeps volume in step with its travel. In one turn the pen draws a closed loop. From here on, that loop is the engine’s <i>pressure card</i>.</p>
+  <p data-pid="c1889c">The spring must be calibrated before the card means anything. Mike sets the instrument on 9phys35’s tester, where known weights on a known piston press oil to known pressures, and reads the pen.</p>
+  <pre class="lines" data-k="ember" data-label="this page: calibrating the spring">
+100 \text{ kPa}: 5 \text{ mm},\ 200: 10,\ 400: 20 @@ pen heights on the tester
+\htmlClass{new}{20 \text{ kPa per mm of height}} @@ the spring’s scale
+\tfrac{0.5 \text{ m}}{80 \text{ mm}} = 6.25 \text{ mm of stroke per mm} @@ the drum’s scale
+  </pre>
+  <p data-pid="94c2a9">Card technique: <b>let the cylinder’s pressure move a pen against a calibrated spring while a drum turned by the piston moves the paper, so the pen draws pressure against swept volume through each cycle; fix the pressure scale with known weights on a known piston and the length scale from the lever’s ratio.</b> The spring’s little piston must be light and stiff, or the pen overshoots and draws waves that are not in the cylinder.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·meas2.1.1</span><span class="ph understand">understand</span>How does a pressure card draw the pressure in a cylinder against the volume swept, and how are its two scales fixed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15meas22">
+  <h2 class="sthead"><span class="stno">15meas22</span>The Work in the Loop</h2>
+  <p data-pid="762270">On the stroke out, the steam pushes the piston, and the pen runs along the top of the loop. On the stroke back, the piston pushes the spent steam out, at lower pressure, along the bottom. The work out is the area under the top line and the work spent is the area under the bottom (15chem4), so the work left over is the area between them: the loop itself (15e).</p>
+  <p data-pid="67080d">Mike cuts the card into eight strips 10 millimetres wide and reads the loop’s height, top less bottom, at the middle of each (15h).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the loop in strips">
+30 + 26 + 20 + 15 + 11 + 8 + 6 + 4 = 120 \text{ mm} @@ heights at the strips’ middles
+\text{area} \approx 10 \times 120 = 1200 \text{ mm}^2 @@ midpoint sum
+\text{mean height} = 1200 / 80 = 15 \text{ mm} @@ area over length (15f3)
+\text{mean pressure} = 15 \times 20 = 300 \text{ kPa} @@ the spring’s scale
+  </pre>
+  <p data-pid="2e4af6">From here on, the <i>mean pressure</i> of a card is the steady pressure that would do the loop’s work over the full stroke: the loop’s mean height times the spring’s scale. The engine’s cylinder is 0.3 metres across, so its piston’s area is π times 0.15 squared.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the work and the power">
+A = \pi \times 0.15^2 \approx 0.0707 \text{ m}^2 @@ the piston
+W = 300\,000 \times 0.0707 \times 0.5 \approx 10\,600 \text{ J} @@ mean pressure times area times stroke
+2 \text{ turns a second, steam on both sides: } 4 \text{ strokes} @@ 
+\htmlClass{new}{P \approx 4 \times 10\,600 \approx 42 \text{ kW}} @@ the power in the cylinder
+  </pre>
+  <p data-pid="f84cc8">Loop technique: <b>the work of one cycle is the loop’s area times the pressure scale times the volume scale; or take the mean pressure, the loop’s area over its length times the spring’s scale, and multiply by the piston’s area, its stroke and the working strokes each second for the power in the cylinder.</b> A brake on the shaft reads less, and the ratio is the share the engine passes on. A tracing tool, the planimeter, reads the area by running round the loop; why it works waits for rung 28.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·meas2.2.1</span><span class="ph understand">understand</span>Why is the work of one cycle the area inside the loop, and how do the mean pressure and the power follow from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15meas23">
+  <h2 class="sthead"><span class="stno">15meas23</span>Turning Effect Read From a Stretched Crank</h2>
+  <p data-pid="ccf0de">Joy rides a bicycle with a power meter in its left crank. Glued to the crank are four thin foil gauges, each a zigzag of fine wire whose resistance grows by a fixed share when it is stretched and falls when it is squeezed. When she pushes the pedal, the crank bends very slightly: one face stretches and the other is squeezed.</p>
+  <p data-pid="8407ce">From here on, a <i>stretch gauge</i> is such a foil glued to a part to read its stretch. The four gauges sit in a balanced bridge (8meas23), two on the stretched face and two on the squeezed, so the bridge’s voltage reads the bending, which grows in step with the turning effect on the crank. A change in temperature changes all four alike (8meas24) and cancels.</p>
+  <p data-pid="c0dae7">Joy calibrates it with the crank held level, where a weight hanging from the pedal gives a turning effect of its weight times the crank’s length (12phys3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: calibrating the crank">
+\text{unloaded: } 512 \text{ counts} @@ the zero
+20 \text{ kg}: \ 20 \times 9.8 \times 0.1725 \approx 33.8 \text{ N m} @@ crank 172.5 mm, level
+\text{reading } 1864: \ 1864 - 512 = 1352 \text{ counts} @@ 
+\htmlClass{new}{33.8 / 1352 = 0.025 \text{ N m per count}} @@ the scale
+\text{check: } 10 \text{ kg should read } 512 + 676 @@ a second weight tests the line
+  </pre>
+  <p data-pid="e7a1b9">Stretch technique: <b>glue stretch gauges where a part bends under the load to be read, wire them in a balanced bridge so bending shows and temperature cancels, then calibrate by hanging known weights at a known arm with the part level, taking the zero with nothing hung and checking with a second weight.</b> The zero drifts as the day warms, so riders zero the meter before each ride with the crank unloaded.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·meas2.3.1</span><span class="ph understand">understand</span>How do stretch gauges in a bridge read the turning effect on a crank, and how is the reading calibrated and zeroed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15meas24">
+  <h2 class="sthead"><span class="stno">15meas24</span>Power From Turning Effect and Turns</h2>
+  <p data-pid="272f33">Joy pedals at 90 turns a minute, 1.5 turns a second. Her foot pushes on the pedal at the crank’s length r from the axle, and in one turn the pedal goes round a circle of 2πr. So it moves at 2πr times the turns per second, and force times speed (13mech2) gives the power.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one leg’s power">
+P = F \cdot 2\pi r\,n = (F r) \cdot 2\pi n @@ force times speed
+P = \tau \cdot 2\pi n @@ turning effect times a turn times turns per second
+\text{mean } \tau = 30 \text{ N m},\ n = 1.5 @@ over each turn
+\htmlClass{new}{P = 30 \times 2\pi \times 1.5 \approx 283 \text{ W}} @@ 
+  </pre>
+  <p data-pid="d7fe59">Her turning effect is not steady: it is large on the down stroke and near nothing at the top and bottom. The work in one turn is the area under turning effect against angle, and that area is the mean turning effect times the full turn, 2π (15f3). So the meter samples many times a turn, averages, and multiplies by 2π and by the turns per second.</p>
+  <p data-pid="5cab13">Joy’s meter reads only her left leg and doubles it. If her left leg gives 48 parts in 100 of her power, the meter reads 96 parts of the true 100, four parts low. Meters in both cranks or in the axle read the whole.</p>
+  <p data-pid="094249">Crank-power technique: <b>power at a crank is its mean turning effect over a turn times 2π times the turns per second; sample the turning effect through each turn and average it, and read both legs or allow for the share a single side misses.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·meas2.4.1</span><span class="ph understand">understand</span>How is a rider’s power found from the turning effect on the crank and the turns per second, and why must the turning effect be averaged over a full turn?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15meas25">
+  <h2 class="sthead"><span class="stno">15meas25</span>Rollers That Read a Brake</h2>
+  <p data-pid="4e5290">Claire tests the brakes of a 1400 kilogram car. She drives its front wheels onto two pairs of rollers, one under each wheel, and each pair is turned slowly by its own motor. Each motor’s housing is free to swing a little, held only by an arm 0.5 metres long pressing on a force sensor. The rollers are 0.1 metres in radius.</p>
+  <p data-pid="174352">When the driver presses the brake, the braked wheel drags on its rollers, and the motor pushes harder to keep them turning. The housing is pushed round the other way just as hard (14phys2), so the sensor reads the arm’s share. Balance the turning effects (12phys3): the force at the roller’s surface times its radius equals the sensor’s force times the arm.</p>
+  <pre class="lines" data-k="ember" data-label="this page: forces and the efficiency">
+F_{\text{brake}} = F_{\text{sensor}} \times \tfrac{0.5}{0.1} = 5\,F_{\text{sensor}} @@ turning effects balance
+\text{front: } 3.1 \text{ and } 2.6 \text{ kN},\ \text{back: } 1.0 \text{ and } 0.9 @@ sensors 620, 520, 200, 180 N
+\text{total } 7.6 \text{ kN},\ \ \text{weight } 1400 \times 9.8 \approx 13.7 \text{ kN} @@ 
+\htmlClass{new}{7.6 / 13.7 \approx 55\%} @@ against a pass mark of 50%
+\text{front: } (3.1 - 2.6)/3.1 \approx 16\% @@ against a limit of 30%
+  </pre>
+  <p data-pid="7d0571">From here on, a car’s <i>brake efficiency</i> is the total braking force at its wheels over its weight, as a percentage, and an axle’s <i>side difference</i> is the larger wheel’s force less the smaller’s, over the larger. A car whose brake pulls more on one side swerves when braked. The test stops when a wheel starts to slip on its rollers, since past that the force read is grip, not brake.</p>
+  <p data-pid="f2099e">Brake-roller technique: <b>turn each wheel on motor-driven rollers and read the push on the motor’s free housing; the braking force is that push times the arm over the roller’s radius; the brake efficiency is the sum of the wheels’ forces over the vehicle’s weight, and each axle’s side difference is the gap over the larger force, each checked against its mark.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·meas2.5.1</span><span class="ph understand">understand</span>How do rollers driven by a motor read a wheel’s braking force, and how are the brake efficiency and the side difference found from the readings?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15meas26">
+  <h2 class="sthead"><span class="stno">15meas26</span>Rollers That Read Power at the Wheels</h2>
+  <p data-pid="846517">Randy puts a car’s driving wheels on a single large roller 0.25 metres in radius. This time the car drives the roller, and a brake on the roller’s shaft, the absorber, holds it at a steady speed. The absorber’s housing swings on bearings and presses an arm 0.4 metres long on a force sensor. He first hangs known weights from the arm to check the sensor (9phys35).</p>
+  <p data-pid="0cb9f6">At a steady roller speed the turning effects on the roller balance, so the force from the tyres at its surface times its radius equals the sensor’s force times the arm. The surface moves at the car’s road speed, and force times speed (13mech2) is the power at the wheels.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the power at the wheels">
+F = 1125 \times \tfrac{0.4}{0.25} = 1800 \text{ N} @@ sensor 1125 N
+v = 27.8 \text{ m/s},\ \text{about } 100 \text{ km/h} @@ the roller’s surface
+\htmlClass{new}{P = 1800 \times 27.8 \approx 50 \text{ kW}} @@ at the wheels
+  </pre>
+  <p data-pid="b34391">The engine itself gives more, since the gears and shafts lose a share on the way (13mech9): an engine giving 55 kW here passes on about 0.91 of it. The absorber can also be set to pull back as the road would, a rolling part plus a part growing with the square of the speed (13mech4), so the car can be driven through a test route without moving.</p>
+  <p data-pid="37e270">Wheel-power technique: <b>let the driving wheels turn a roller held at a steady speed by an absorber with a free housing; the force at the roller’s surface is the sensor’s force times the arm over the roller’s radius, and the power at the wheels is that force times the surface speed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·meas2.6.1</span><span class="ph understand">understand</span>How does a roller held by an absorber give the force and the power at a car’s driving wheels, and why is that power less than the engine’s?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15meas27">
+  <h2 class="sthead"><span class="stno">15meas27</span>Moves to Watch Out For</h2>
+  <p data-pid="f25dc5">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{work} = \text{area under the top line}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the return stroke spends the area under the bottom line; the work is the loop (15meas22)
+\text{mean pressure} = \text{loop area}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it is the area over the card’s length, times the spring’s scale (15meas22)
+\text{calibrate with the crank hanging down}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; held level, a hung weight gives its weight times the crank’s length (15meas23)
+P = \tau \times \text{turns per second}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a turn is 2π, so P = τ · 2π · turns per second (15meas24)
+\text{brake force} = \text{sensor force}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; multiply by the arm over the roller’s radius (15meas25)
+\text{efficiency from one axle’s force}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; add every wheel’s force, then divide by the whole weight (15meas25)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·meas2.7.1</span><span class="ph understand">understand</span>Which move above leaves out the full turn when finding power from turning effect, and which footing puts it back?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">15·meas2.8.1</span><span class="tagq">do</span>Draw a pressure card of your own for a cylinder of chosen size, scales and speed, find its area in strips, its mean pressure and the power in the cylinder.</div>
+  <div class="chq"><span class="chid">15·meas2.8.2</span><span class="tagq">make</span>Design a calibration for a crank power meter that checks both its zero and its scale and would show if its reading were not in step with the turning effect, and say which weights and arms you would use.</div>
+  <div class="chq"><span class="chid">15·meas2.8.3</span><span class="tagq">converse</span>The loop technique turns a card’s area into work. Decide whether two cards with the same area must come from cylinders doing the same work, and say what else on each card must be known.</div>
+  <div class="chq"><span class="chid">15·meas2.8.4</span><span class="tagq">edge</span>Say what a pressure card looks like when the cylinder does no work at all, and what a brake roller reads when the wheel it turns is not braked.</div>
+  <div class="chq"><span class="chid">15·meas2.8.5</span><span class="tagq">open</span>A rider’s power changes through every turn and with every slope. Say how you would decide how many samples a turn a power meter needs, and what you would compare to test your choice.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r15stat6.html">← 15·stat6 · how unevenly is something shared?</a><a href="r15rail.html">15·rail · how should a train spend its energy? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="de249b">The instrument that draws the card is an <b>engine indicator</b>, the card an <b>indicator diagram</b> or indicator card, and the spring’s scale its <b>spring rate</b>. The mean pressure is the <b>mean effective pressure</b>, the power in the cylinder the <b>indicated power</b>, and its sum mean pressure times length times area times strokes the <b>PLAN formula</b>. The power at the shaft is the <b>brake power</b>, and their ratio the <b>mechanical efficiency</b>; the tracing tool is a <b>planimeter</b>. A stretch gauge is a <b>strain gauge</b>, the balanced bridge a <b>Wheatstone bridge</b>, and the meter a <b>cycling power meter</b>; turns per minute are the rider’s <b>cadence</b>, and the zero an <b>offset</b> found by a zero-offset calibration. The brake rollers are a <b>roller brake tester</b>, the efficiency the <b>brake efficiency</b>, and the side difference the <b>brake imbalance</b>. The roller that reads power is a <b>chassis dynamometer</b> or rolling road, and the absorber’s road setting is <b>road load simulation</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="525245">John Southern, working with James Watt, devised the indicator diagram around 1796, and Charles Porter and Charles Richards built a fast indicator in 1862. Jakob Amsler made the polar planimeter in 1854. Edward Simmons and Arthur Ruge made the bonded wire strain gauge in 1938. Ulrich Schoberer brought the crank power meter to cycling in the late 1980s. Britain began its yearly roadworthiness test, which reads brakes on rollers, in 1960.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

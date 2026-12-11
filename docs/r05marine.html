@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·marine · How Do Boats of Different Speeds Race Fairly?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05auto.html">← 5·auto in what order do the cylinders fire?</a><a href="r05concl.html">next: 5·∎ every subtraction and division has an answer →</a></p>
+  <div class="tags"><span class="tag marine">5·marine · boats and ships</span></div>
+  <h1>How Do Boats of Different Speeds Race Fairly?</h1>
+  <p data-pid="abac1c">How do boats of different speeds race fairly? On a Saturday a club sends a long fast yacht and a small slow one round the same course. The fast one always finishes first, so the club gives each boat a number, and the winner is decided by the clock and the numbers, not by who crosses the line first. This page turns a boat’s time into a fair time in two ways, by multiplying with a factor and by taking off an allowance for each mile, both with 5j’s ratios and units. It finds that the two rules can crown different winners on the same day, sees why one number cannot be fair in every wind, and reads a fairer allowance off a table of predicted speeds.</p>
+  <p class="gesture" data-pid="4a2975">Time each boat from start to finish. Multiply that time by the boat’s factor, or take off its allowance in seconds per mile times the miles sailed, changing units with 5j5. The smallest result wins. Then score one race both ways, light wind and strong, and compare the winners.</p>
+</header>
+
+<section class="class step" data-step="5marine1">
+  <h2 class="sthead"><span class="stno">5marine1</span>A Factor Times the Elapsed Time</h2>
+  <p data-pid="9d164a">Evita sails a fast yacht and Jean a small slow one, round a course 10 nautical miles long. In a moderate wind Evita’s boat sails it in 100 minutes and Jean’s in 120. Racing level, Evita would win every week.</p>
+  <p data-pid="6c5267">From here on, a boat’s <i>elapsed time</i> is its time from the start to the finish, and its <i>corrected time</i> is what the scoring turns that into; the smallest corrected time wins. If Jean’s boat always takes 120/100 as long as Evita’s, the ratio of their times is fixed (5j1), and the fair move is to scale Evita’s time up by that ratio.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a factor for each boat">
+\tfrac{120}{100} = \tfrac{6}{5} = 1.2 @@ the ratio of their times
+\text{Evita: } 100 \times 1.2 = 120 @@ factor 1.2
+\htmlClass{new}{\text{Jean: } 120 \times 1.0 = 120} @@ a tie, as it should be
+  </pre>
+  <p data-pid="466434">Factor technique: <b>give each boat a time factor, larger for a faster boat, and find its corrected time by multiplying its elapsed time by its factor.</b> The rule assumes the faster boat’s time is always the same fraction of the slower boat’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a real Saturday">
+\text{Evita: } 98 \times 1.2 = 117.6 @@ minutes
+\htmlClass{new}{\text{Jean: } 119 \times 1.0 = 119} @@ Evita wins by 1.4 minutes
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·marine.1.1</span><span class="ph understand">understand</span>How does a time factor turn an elapsed time into a corrected time, and what does the rule assume about the boats’ speeds?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5marine2">
+  <h2 class="sthead"><span class="stno">5marine2</span>An Allowance for Each Mile</h2>
+  <p data-pid="458193">Another club scores the same two boats another way. In a moderate wind Jean’s boat takes 12 minutes a mile and Evita’s 10, so Jean loses 2 minutes on every mile. The club gives Jean’s boat an allowance of 120 seconds a mile, and Evita’s boat none.</p>
+  <p data-pid="cf3a65">An allowance per mile times the miles gives seconds, and the elapsed times are in minutes, so change units first, multiplying by one in the form 1 minute over 60 seconds (5j5).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the allowance over the course">
+120 \tfrac{\text{s}}{\text{mile}} \times 10 \text{ miles} = 1200 \text{ s} @@ miles cancel (5j6)
+1200 \text{ s} \times \tfrac{1 \text{ min}}{60 \text{ s}} = 20 \text{ min} @@ change units (5j5)
+\text{Jean: } 120 - 20 = 100 @@ minutes
+\htmlClass{new}{\text{Evita: } 100 - 0 = 100} @@ a tie again
+  </pre>
+  <p data-pid="f785bd">Allowance technique: <b>give each boat an allowance in seconds per mile, larger for a slower boat, and find its corrected time by taking its allowance times the course length from its elapsed time.</b> This rule assumes the slower boat loses the same time on every mile, whatever the wind.</p>
+<div class="eqline c6" data-tex="\text{corrected} = \text{elapsed} - \text{allowance} \times \text{miles}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·marine.2.1</span><span class="ph understand">understand</span>How does an allowance per mile turn an elapsed time into a corrected time, and what does this rule assume about the boats?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5marine3">
+  <h2 class="sthead"><span class="stno">5marine3</span>Two Rules, Two Winners</h2>
+  <p data-pid="f9ac86">Both rules gave a tie when the boats sailed at their usual moderate-wind pace. Now the wind changes. On a light day both boats are slow: Evita takes 200 minutes and Jean 236. On a windy day both are quick: Evita takes 75 minutes and Jean 91.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>day</th><th>by the factor</th><th>by the allowance</th></tr>
+    <tr><th>light</th><td>Evita 240, Jean 236: Jean wins</td><td>Evita 200, Jean 216: Evita wins</td></tr>
+    <tr><th>strong</th><td>Evita 90, Jean 91: Evita wins</td><td>Evita 75, Jean 71: Jean wins</td></tr>
+  </table></div>
+  <p data-pid="cd15d0">The factor scales the gap with the time: on a long light day Jean gets a big gap, on a short windy day a small one. The allowance gives Jean 20 minutes whatever the time. Two-rules technique: <b>the factor rule keeps the ratio of the times and the allowance rule keeps the gap per mile, so they agree only at the pace the ratings were set for; in slower races the allowance rule favours the faster boat, and in quicker races the slower one.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: the gap each rule allows, in minutes">
+\text{light, factor: } 200 \times 1.2 - 200 = 40 @@ grows with the time
+\text{light, allowance: } 20 @@ the same every day
+\htmlClass{new}{\text{strong, factor: } 75 \times 1.2 - 75 = 15} @@ shrinks with the time
+  </pre>
+  <p data-pid="4b4d82">Neither rule is right in every wind. A slow boat does not keep a fixed share of a fast boat’s speed, nor lose a fixed time per mile: in strong wind a long boat can pull away faster than either rule allows.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·marine.3.1</span><span class="ph understand">understand</span>Why can the factor rule and the allowance rule rank the same race differently, and which kind of boat does the allowance rule favour in a slow race?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5marine4">
+  <h2 class="sthead"><span class="stno">5marine4</span>A Rating for Each Wind</h2>
+  <p data-pid="b17b22">Before the season, Joy runs both boats through a computer program at the club. From the shape of each hull, its weight and its sails, it predicts the boat’s speed in knots, nautical miles an hour, for each strength of wind.</p>
+  <p data-pid="560ff8">Time per mile is inversely proportional to speed (5j3): a mile at 6 knots takes 3600 ÷ 6 = 600 seconds. From here on, a boat’s <i>speed table</i> is its predicted speeds, or times per mile, at each strength of wind.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>wind</th><th>Evita, s per mile</th><th>Jean, s per mile</th><th>factor</th><th>allowance</th></tr>
+    <tr><th>light</th><td>1200</td><td>1440</td><td>1.2</td><td>240</td></tr>
+    <tr><th>moderate</th><td>600</td><td>720</td><td>1.2</td><td>120</td></tr>
+    <tr><th>strong</th><td>450</td><td>600</td><td>1.33</td><td>150</td></tr>
+  </table></div>
+  <p data-pid="c72996">Neither the factor nor the allowance stays the same down the table. Speed-table technique: <b>predict each boat’s speed at each strength of wind from its hull and sails, turn the speeds into times per mile, and score each race with the factor or allowance for the wind that blew.</b> On the strong day Jean’s allowance is 150 seconds a mile, 25 minutes on the course: Jean’s 91 becomes 66, against Evita’s 75, and Jean wins by both readings of the table.</p>
+<div class="eqline c6" data-tex="\text{strong: } 91 - 25 = 66 &lt; 75"></div>
+  <p data-pid="8e0dac">A full table also gives speeds for each angle to the wind, upwind, across it and downwind. Drawing it as a curve round the boat waits for rung 21’s angles, and working the speeds out from the push of the wind on the sails and the drag of the water waits for rung 27’s vectors.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·marine.4.1</span><span class="ph understand">understand</span>How does a table of predicted speeds give a fairer rating than one number, and why is time per mile found by dividing into the seconds of an hour?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5marine5">
+  <h2 class="sthead"><span class="stno">5marine5</span>Moves to Watch Out For</h2>
+  <p data-pid="82106a">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{first across the line wins}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; in a handicap race the smallest corrected time wins, not the elapsed time (5marine1)
+120 \times 236 \text{ for Jean’s allowance}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the allowance per mile is multiplied by the course length, not the elapsed time (5marine2)
+\text{subtract } 1200 \text{ from } 120 \text{ minutes}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the allowance is in seconds and the time in minutes; change units first (5marine2)
+\text{both rules always pick the same winner}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; they agree only at the pace the ratings were set for (5marine3)
+\text{allowance per mile on a light day}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it is a legal rule, but in a slow race it favours the faster boat (5marine3)
+\text{one factor is fair in every wind}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the speed table gives a different factor for each wind (5marine4)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·marine.5.1</span><span class="ph understand">understand</span>Which move above trusts the two scoring rules always to agree, and in which races do they part company?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·marine.6.1</span><span class="tagq">do</span>Score a race of several boats both ways, with factors and allowances that tie at one pace, on a day slower than that pace, and say which boat each rule crowns.</div>
+  <div class="chq"><span class="chid">5·marine.6.2</span><span class="tagq">make</span>Make up a speed table for two boats in which the factor stays the same in every wind, and say what the allowance per mile does down the same table.</div>
+  <div class="chq"><span class="chid">5·marine.6.3</span><span class="tagq">converse</span>In a slow race the allowance rule favours the faster boat. Decide whether, whenever the allowance rule crowns the faster boat and the factor rule the slower, the race must have been slower than the pace the ratings were set for, and give a reason or a race that shows otherwise.</div>
+  <div class="chq"><span class="chid">5·marine.6.4</span><span class="tagq">edge</span>The wind is light for the early part of a race and strong for the rest. Say how a club using a speed table could score it, and what it would need to record during the race.</div>
+  <div class="chq"><span class="chid">5·marine.6.5</span><span class="tagq">open</span>A rating judges the boat, but crews differ, and a prediction is only a prediction. Say what records you would keep over a season to test whether a rating system is fair, and what result would show that it is not.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05auto.html">← 5·auto · in what order do the cylinders fire?</a><a href="r05concl.html">5·∎ · every subtraction and division has an answer →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="d2e41f">Racing boats of different speeds with a time correction is <b>handicap racing</b>; finishing first across the line is taking <b>line honours</b>. The <b>elapsed time</b> becomes the <b>corrected time</b>. Multiplying by a factor is <b>time-on-time</b> scoring, and the factor is a <b>time correction factor</b> (TCF) or <b>time multiplication factor</b>; taking off seconds per mile is <b>time-on-distance</b> scoring, and a boat with no allowance is the <b>scratch</b> boat. The two are used by systems such as <b>IRC</b> and the <b>Portsmouth Yardstick</b> (time-on-time) and <b>PHRF</b>, the <b>Performance Handicap Racing Fleet</b> (often time-on-distance). The program is a <b>velocity prediction program</b> (VPP), its table by wind strength and angle is a <b>polar diagram</b> or <b>polar</b>, and scoring by the wind that blew leads to the <b>ORC</b> rule’s <b>triple number</b> and <b>performance curve scoring</b>. A <b>knot</b> is one <b>nautical mile</b> an hour.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="d984df">Handicaps by a boat’s measured size were used in yacht racing in Britain from the nineteenth century. The first velocity prediction program came out of the H. Irving Pratt project at the Massachusetts Institute of Technology, where Justin Kerwin set it out in 1978, and it became the base of the Measurement Handicap System in the United States. The nautical mile was fixed at exactly 1,852 metres by an international conference in 1929.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

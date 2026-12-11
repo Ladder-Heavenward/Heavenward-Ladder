@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2·rail · How Do Signals Keep Two Trains Apart?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r02stat2.html">← 2·stat2 which mix of causes is enough?</a><a href="r02concl.html">next: 2·∎ a collection is nothing but its members →</a></p>
+  <div class="tags"><span class="tag rail">2·rail · trains</span></div>
+  <h1>How Do Signals Keep Two Trains Apart?</h1>
+  <p data-pid="5d7c79">How do signals keep two trains apart? In a signal box at a junction, a row of levers sets the points and clears the signals, and some levers will not move until others have moved first. On a line with one track between two stations, a driver will not set off until a staff of wood or brass is in the cab. At the end of a branch, an engine that came in chimney first must somehow leave chimney first. Each of these is logic built into iron and wood. This page writes a frame’s locks as 1d’s ifs, finds the routes that must never be set together as a set of pairs (2i11), keeps a single line to one train with one object, lets tokens sit in two linked machines, and finds which track layouts can turn a train end for end, by chaining exactly-whens until one says a letter is its own not.</p>
+  <p class="gesture" data-pid="574c5d">Give each lever a letter, true when the lever is pulled. Write each lock as an if, and each pair of clashing routes as a not-both. For a single line, write “in the section” as an if on “holds the token”, and let there be only one token to hold. For turning, give every piece of track an up end, and write what the points demand as exactly-whens: if they chain into ⊥, the layout can turn a train.</p>
+</header>
+
+<section class="class step" data-step="2rail1">
+  <h2 class="sthead"><span class="stno">2rail1</span>A Signal Locked by the Points</h2>
+  <p data-pid="835479">Jean works a signal box where a branch leaves the main line. One lever moves the points: pulled, they send a train onto the branch; left in, they keep it on the main line. One lever clears the main signal, and one clears the branch signal. If the main signal cleared while the points lay for the branch, a train would be sent the wrong way.</p>
+  <p data-pid="a9d3ad">Under the floor, sliding bars join the levers, so that some levers cannot move unless others stand where they should. Write P for “the points lever is pulled”, M for “the main signal lever is pulled” and B for “the branch signal lever is pulled”. Each signal’s lock is an if.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the locks at the junction">
+M \Rightarrow \neg P @@ main clear only with points in
+B \Rightarrow P @@ branch clear only with points out
+\htmlClass{new}{(M \Rightarrow \neg P) \land (B \Rightarrow P)} @@ the frame holds both (1c1)
+  </pre>
+  <p data-pid="374a4d">From here on, on this page, a <i>locking table</i> is the list of these ifs, one for each signal and each lever that must wait for others. Locking-table technique: <b>a frame is made safe by writing, for each signal, an if whose then-part says every lever its route needs is set the right way, and by building bars that make every row where some if fails a row the levers cannot reach.</b></p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>P</th><th>M</th><th>B</th><th>the levers can stand so</th></tr>
+    <tr><th>T</th><td>T</td><td>T</td><td>no</td></tr>
+    <tr><th>T</th><td>T</td><td>F</td><td>no</td></tr>
+    <tr><th>T</th><td>F</td><td>T</td><td>yes</td></tr>
+    <tr><th>T</th><td>F</td><td>F</td><td>yes</td></tr>
+    <tr><th>F</th><td>T</td><td>T</td><td>no</td></tr>
+    <tr><th>F</th><td>T</td><td>F</td><td>yes</td></tr>
+    <tr><th>F</th><td>F</td><td>T</td><td>no</td></tr>
+    <tr><th>F</th><td>F</td><td>F</td><td>yes</td></tr>
+  </table></div>
+  <p data-pid="439ea6">The same bar works both ways. With M pulled, the points lever is held in, so the points cannot be moved under a train that has been told the way is clear. That is the turned-about form of the first if: with P pulled, M is held in (1f9).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·rail.1.1</span><span class="ph understand">understand</span>What does a locking table write for each signal, and which rows of the levers’ table do the bars make impossible to reach?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2rail2">
+  <h2 class="sthead"><span class="stno">2rail2</span>Routes That Must Not Both Be Set</h2>
+  <p data-pid="80dc65">Look at the rows Jean’s frame allows. None has M and B both true. No bar joins the two signals: the points keep them apart, since M ∧ B would need ¬P and P at once, a clash (1b4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the two signals, kept apart by the points">
+M \land B @@ suppose both
+\neg P \land P @@ carry each if through (1d3)
+\htmlClass{new}{\bot} @@ clash (1b4)
+  </pre>
+  <p data-pid="dcd552">A bigger junction has routes that share no points but still clash: two lines that cross on the level, or two trains sent toward one platform from its two ends. From here on, two routes <i>clash</i> when a train on one could meet a train on the other. Clashing is a relation, a set of pairs of routes (2i11), and it turns about: if r clashes with s, s clashes with r (2i12).</p>
+  <p data-pid="738add">Clashing-routes technique: <b>list the clash relation as pairs, and check that for each pair the table forbids both: ¬(r ∧ s); check pair by pair, not row by row.</b> Every lever doubles the rows (1g1), and a big frame has more rows than anyone could write, but its clashing pairs are a short list.</p>
+<div class="eqline c6" data-tex="(r, s) \in \text{clash} \;\Rightarrow\; \neg(r \land s)"></div>
+  <p data-pid="36edda">One more lock waits for the train itself. Once a train has passed a cleared signal, the signal goes back to danger, but the points of its route stay locked until the train has gone clear of them. Write T for “a train is on the route”: the points may move only when ¬M ∧ ¬T.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·rail.2.1</span><span class="ph understand">understand</span>What makes two routes clash, and why are clashing routes checked pair by pair rather than row by row?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2rail3">
+  <h2 class="sthead"><span class="stno">2rail3</span>One Staff for One Line</h2>
+  <p data-pid="549bbe">Between Joy’s station and Mike’s there is one track, used both ways. A train going one way and a train going the other must never be on it together. The line has one staff, a short rod of brass engraved with the names of the two stations.</p>
+  <p data-pid="8654ca">From here on, a <i>token</i> is an object that a driver must hold to enter a stretch of single line, and there is only one of it. Write Iₓ for “train x is in the section” and Kₓ for “train x holds the token”. The rule is an every: every train in the section holds the token (2c1).</p>
+  <pre class="lines" data-k="ember" data-label="this page: two trains, one token">
+I_x \Rightarrow K_x,\quad I_y \Rightarrow K_y @@ the rule, for each train
+K_x \land K_y \Rightarrow x = y @@ only one token
+\htmlClass{new}{I_x \land I_y \Rightarrow x = y} @@ carry through (1d3)
+  </pre>
+  <p data-pid="8d4c12">Token technique: <b>if every train in a section must hold the token, and there is only one token, then any two trains in the section are the same train; one object does the work of a whole locking table.</b></p>
+  <p data-pid="088ae8">The staff has a cost. If two trains must run from Joy’s end one after the other, the staff goes with the first and is at Mike’s end when the second wants it. So Joy shows the staff to the first driver and hands him a written ticket instead, and the second train carries the staff. A ticket is given only at the end where the staff is, while it is there. So every ticket in the section runs the same way as the staff, and no train can enter from the other end until the staff arrives.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·rail.3.1</span><span class="ph understand">understand</span>Why can two trains never be in the section together when only the holder of the one token may enter, and what does a ticket let a station do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2rail4">
+  <h2 class="sthead"><span class="stno">2rail4</span>Tokens Held in Two Linked Machines</h2>
+  <p data-pid="d55a15">On a busier single line, Jean’s station and Claire’s each have a tall machine full of metal tokens, all made for that section. The two machines are wired together. Jean can take a token out only after pressing a bell that Claire answers, and only when every token of the section is in one machine or the other.</p>
+  <p data-pid="a7d263">Write Oₜ for “token t is out of both machines”. The machines release a token only when the some is false: no token is out. The tokens are a listed set, so the every can be checked token by token (2e4).</p>
+  <pre class="lines" data-k="ember" data-label="this page: what a machine will release">
+\text{release} \Rightarrow \neg\,\exists t\; O_t @@ every token is in
+\text{one out} \Rightarrow \neg\,\text{release} @@ turned about (1f9)
+\htmlClass{new}{\text{never two out at once}} @@ so never two trains in
+  </pre>
+  <p data-pid="6eb4b6">Linked-machines technique: <b>keep the tokens in two linked machines that release one only when every token is in, so at most one is ever out; a driver puts the token into the machine at the far end, and the next train may go either way.</b></p>
+  <p data-pid="4051b8">This mends the staff’s cost. When two trains run from Jean’s end in a row, the first driver puts his token into Claire’s machine, and then a second token can come out at Jean’s. Tokens can pile up at one end, and a worker carries them back now and then; the logic does not care which machine holds them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·rail.4.1</span><span class="ph understand">understand</span>When will two linked machines release a token, and why does that keep at most one train in the section?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2rail5">
+  <h2 class="sthead"><span class="stno">2rail5</span>Up Ends That Agree</h2>
+  <p data-pid="1dc886">Terry drives a steam engine that runs best chimney first. Up a steep hillside the line climbs in a zigzag: the train runs into a dead-end spur, stops, backs up the next leg into another spur, stops, and runs on. Does the engine reach the top facing the other way?</p>
+  <p data-pid="3be9b7">From here on, a piece of track’s <i>up end</i> is one of its two ends, chosen once and marked on the plan. At points, one piece runs in and splits into two branches. From here on, the up ends there <i>agree</i> when a train running toward the up end of one piece keeps running toward the up end of the next, whichever branch it takes; so the two branches have their up ends both away from the points or both toward them. Write F for “the chimney points to the up end of the piece the engine is on”.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>move</th><th>what it does to F</th></tr>
+    <tr><th>run forward or back along a piece</th><td>keeps it</td></tr>
+    <tr><th>pass through points whose up ends agree</th><td>keeps it</td></tr>
+    <tr><th>stop and reverse</th><td>keeps it: the engine does not turn</td></tr>
+  </table></div>
+  <p data-pid="cc84dc">A zigzag is a line with spurs and no loop, so its up ends can be chosen to agree at every set of points. Up-end technique: <b>if every piece of a layout can be given an up end that agrees at every set of points, no run on it turns a train: each move keeps which way it faces against the up ends, and reversing changes only which end leads.</b> Terry reaches the top chimney first, and comes down tender first.</p>
+<div class="eqline c6" data-tex="F \text{ at the start} \;\Rightarrow\; F \text{ after every move}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·rail.5.1</span><span class="ph understand">understand</span>Why does stopping and reversing never turn a train end for end, and what must be true of a layout’s up ends for no run on it to turn a train?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2rail6">
+  <h2 class="sthead"><span class="stno">2rail6</span>A Triangle and a Loop Turn a Train</h2>
+  <p data-pid="5c3839">At the end of Randy’s branch the track forms a triangle: a base, a left leg and a right leg, with points at each corner and a short dead end beyond the top. Terry runs in chimney first, takes the left leg to the top, reverses, and backs down the right leg onto the base. She now leads out chimney first the way she came.</p>
+  <p data-pid="7d32c0">So the triangle’s up ends cannot all agree. Write A for “the base’s up end is at the right corner”, B for “the left leg’s up end is at the top” and C for “the right leg’s up end is at the top”. At each corner, the two pieces that branch off must have their up ends both away from the points or both toward them.</p>
+  <pre class="lines" data-k="ember" data-label="this page: what the three corners demand">
+A \Leftrightarrow B @@ left corner
+\neg A \Leftrightarrow C @@ right corner
+\neg B \Leftrightarrow \neg C,\ \text{so } B \Leftrightarrow C @@ top corner
+A \Leftrightarrow C @@ chain (1d6)
+\htmlClass{new}{A \Leftrightarrow \neg A \;=\; \bot} @@ every row false (1e)
+  </pre>
+  <p data-pid="bb037a">A balloon loop is a single set of points whose two branches are the two ends of one loop of track. Write L for “the loop’s up end is at its right end”: agreement at the points says L ⇔ ¬L, ⊥ again. Turning technique: <b>a layout can turn a train end for end exactly when, round some loop of its track, the agreements at the points chain into a letter exactly when its own not; going round, the nots come out odd.</b> Counting them as odd waits for 4j8.</p>
+  <p data-pid="eb95a6">A turntable does something else. It is a bridge of track on a pivot, and it turns one engine or coach where it stands, so it changes F without any loop at all. A zigzag never turns a train; a triangle or a loop turns a whole train; a turntable turns one vehicle.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·rail.6.1</span><span class="ph understand">understand</span>How do the demands of the points round a loop of track show that a layout can turn a train, and how does a turntable differ?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="2rail7">
+  <h2 class="sthead"><span class="stno">2rail7</span>Moves to Watch Out For</h2>
+  <p data-pid="0397ad">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{lock each signal to its points only}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; routes that share no points can still clash, and need their own not-both (2rail2)
+\text{check the frame row by row}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it is sound, but every lever doubles the rows; the clashing pairs are a short list (2rail2)
+\text{signal back at danger: move the points}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the route stays locked until the train has gone clear of the points (2rail2)
+\text{give a ticket at the far end}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a ticket is given only where the staff is, so tickets all run the staff’s way (2rail3)
+\text{one token out each way at once}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the machines release a token only when every token is in (2rail4)
+\text{reverse twice, and the engine is turned}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; reversing changes which end leads, never which way it faces (2rail5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">2·rail.7.1</span><span class="ph understand">understand</span>Which move above trusts reversing to turn a train, and what kind of track does turning really need?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">2·rail.8.1</span><span class="tagq">do</span>Draw a junction where a branch leaves a double main line and crosses the other track on the level. List its routes, write the clash relation as pairs, and write the locking table as ifs and not-boths.</div>
+  <div class="chq"><span class="chid">2·rail.8.2</span><span class="tagq">make</span>Make a rule for a single line worked by one staff and tickets that lets several trains run one way in a row and then one come back, and check that no ticket is ever given at the wrong end.</div>
+  <div class="chq"><span class="chid">2·rail.8.3</span><span class="tagq">converse</span>If every piece of a layout can be given agreeing up ends, no run turns a train. Decide whether a layout that cannot turn a train must have agreeing up ends, and give a reason or a layout that shows otherwise.</div>
+  <div class="chq"><span class="chid">2·rail.8.4</span><span class="tagq">edge</span>A layout has two triangles joined by a line. Say whether it can turn a train, and whether running round both triangles one after the other leaves the train turned or not.</div>
+  <div class="chq"><span class="chid">2·rail.8.5</span><span class="tagq">open</span>A modern interlocking is a program, and its locking table has a great many ifs. Checking every row is out of reach, and checking pairs leaves unseen any fault that needs several routes set at once. Say what you would check besides pairs, and how you could be sure the checks were enough.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r02stat2.html">← 2·stat2 · which mix of causes is enough?</a><a href="r02concl.html">2·∎ · a collection is nothing but its members →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="abab44">Making signals and points lock each other is <b>interlocking</b>; the row of levers is a <b>lever frame</b>, the sliding bars are the <b>locking</b>, and the list of ifs is the <b>locking table</b> or <b>locking chart</b>. A lever left in is <b>normal</b> and pulled is <b>reversed</b>; the points holding a cleared signal’s route is <b>back locking</b>, and the points staying locked until the train has passed is <b>route locking</b> or <b>sectional route locking</b>. Routes that clash are <b>conflicting routes</b>, and a level crossing of two tracks is a <b>diamond crossing</b>. When the bars became relays the result was <b>relay interlocking</b>, and when they became a program, <b>solid-state interlocking</b> and <b>computer-based interlocking</b>. Working a single track this way is <b>single-line working</b>, and the token methods are <b>token working</b>: the <b>train staff</b>, <b>staff and ticket</b>, the <b>electric train tablet</b>, the <b>electric token</b> or <b>electric train staff</b>, and, with radio messages in place of objects, <b>Radio Electronic Token Block</b>. Keeping one train to one section at a time is <b>mutual exclusion</b> in computing. Up ends are the railway’s <b>up and down</b> directions. The triangle is a <b>wye</b> or <b>triangular junction</b>, the loop a <b>balloon loop</b> or <b>reversing loop</b>, the zigzag a <b>zig zag</b> or <b>switchback</b>, and the bridge a <b>turntable</b>. In mathematics, a layout whose up ends can all agree is <b>orientable</b>, and the count of nots round a loop is a <b>parity</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="361a74">John Saxby patented a frame that interlocked points and signals in 1856, and frames with locking spread through British railways in the following decades; an act of Parliament of 1889 made interlocking and the block system compulsory on British passenger lines. Edward Tyer patented the electric train tablet in 1878, and Francis Webb and Arthur Thompson brought out the electric train staff in 1888. Radio Electronic Token Block came into use in the Scottish Highlands in the 1980s, and the first solid-state interlocking went into service at Leamington Spa in 1985.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

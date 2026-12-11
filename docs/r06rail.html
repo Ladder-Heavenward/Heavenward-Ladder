@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>6·rail · How Do You Sort Wagons and Cross Routes?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r06stat5.html">← 6·stat5 how do you put a number on a small risk?</a><a href="r06concl.html">next: 6·∎ you can pick without a technique →</a></p>
+  <div class="tags"><span class="tag rail">6·rail · trains</span></div>
+  <h1>How Do You Sort Wagons and Cross Routes?</h1>
+  <p data-pid="5d596c">How do you sort wagons and cross routes? Where a branch leaves a main line, trains on one route must sometimes cut across the track of another, and while one does, the other waits. In a goods yard, a train arrives with its wagons in any order and must leave with them in the order of the stations they will be dropped at, using only a few side tracks. This page lists every route through a junction and counts its pairs with 4k’s choosing, sorts the pairs into kinds, sees what a bridge takes away, and then sorts a train by writing each wagon’s place in twos (4i14) and splitting the train by one bit at each pass, as 6math1’s questions halved the cases.</p>
+  <p class="gesture" data-pid="54987d">At a junction, write down every route, count the pairs as the routes choose two, and mark each pair clear, splitting, merging or crossing. In a yard, give each wagon its place number in twos, roll the train over the hump onto two side tracks by the last bit, pull them out in order, and repeat with the next bit to the left.</p>
+</header>
+
+<section class="class step" data-step="6rail1">
+  <h2 class="sthead"><span class="stno">6rail1</span>Every Pair of Routes at a Junction</h2>
+  <p data-pid="839e45">A main line has two tracks, one for each way, and trains keep to the right-hand track. Just east of a station a branch with its own two tracks leaves the main line to the north. There are four routes: east ahead, east to the branch, west ahead, and from the branch to the west, joining the westbound main track.</p>
+  <p data-pid="f1c7d6">From here on, a <i>route</i> is one way a train can be set through the junction, from the track it comes in on to the track it leaves on. Two routes <i>clash</i> when trains on both cannot pass at the same moment. They clash in three ways. Two routes <i>split</i> when they start on one track and part; <i>merge</i> when they come from two tracks onto one; and <i>cross</i> when one cuts over the other’s track on the level, at a <i>flat crossing</i>, a place where two sets of rails cross.</p>
+  <p data-pid="13fd32">Four routes make four choose two pairs (4k12, 4k13): every pair is two different routes, and the order in which they are named does not matter.</p>
+<div class="eqline c6" data-tex="\tbinom{4}{2} = \tfrac{4 \cdot 3}{2} = 6 \text{ pairs}"></div>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>pair</th><th>kind</th></tr>
+    <tr><th>east ahead, west ahead</th><td>clear</td></tr>
+    <tr><th>east ahead, east to branch</th><td>split</td></tr>
+    <tr><th>east ahead, branch to west</th><td>clear</td></tr>
+    <tr><th>west ahead, branch to west</th><td>merge</td></tr>
+    <tr><th>east to branch, branch to west</th><td>clear</td></tr>
+    <tr><th>east to branch, west ahead</th><td>cross</td></tr>
+  </table></div>
+  <p data-pid="19b2e9">The eastbound track lies on the south side, so a train turning north onto the branch must cut over the westbound track. Clash-count technique: <b>list every route through a junction, count its pairs as the number of routes choose two, and sort each pair as clear, split, merge or cross; a cross holds up a train coming the other way, and is the clash that costs most.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·rail.1.1</span><span class="ph understand">understand</span>How are the pairs of routes through a junction counted, and what are the kinds a pair can fall into?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6rail2">
+  <h2 class="sthead"><span class="stno">6rail2</span>A Bridge Takes a Crossing Away</h2>
+  <p data-pid="64b159">Each train on the crossing route holds the flat crossing while it passes, and for that time no westbound train can use it. Say each train holds it for two minutes, and in one hour six trains turn onto the branch and ten run west on the main line.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one flat crossing for an hour">
+6 \times 2 = 12 \text{ min} @@ trains turning off
+10 \times 2 = 20 \text{ min} @@ trains running west
+\htmlClass{new}{12 + 20 = 32 \text{ of } 60 \text{ min}} @@ the crossing is busy over half the hour
+  </pre>
+  <p data-pid="83505f">Trains do not come evenly, so with the crossing busy so much of the hour, some will often arrive while it is held and wait. From here on, a <i>bridged junction</i> is one where the turning track is carried over the other main track on a bridge, so the two never meet on the level.</p>
+  <p data-pid="d89c4b">Bridge technique: <b>a bridge or a dip that lifts one route over another turns a cross into a clear pair, and the crossings are the ones worth bridging first; splits and merges stay, since two routes that share a track still share it.</b> On the junction of footing 1, one bridge leaves one split, one merge and no cross.</p>
+  <p data-pid="c99ab6">Where two double lines cross on the level and every turn is laid in, a train can come in on any of four tracks and go ahead, left or right: twelve routes, and twelve choose two pairs. Such a crossing needs sixteen flat crossings in its rails, and it is found mostly on tram lines, where trains are short and slow.</p>
+<div class="eqline c6" data-tex="4 \times 3 = 12 \text{ routes},\ \ \tbinom{12}{2} = \tfrac{12 \cdot 11}{2} = 66"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·rail.2.1</span><span class="ph understand">understand</span>What does a flat crossing cost a junction, and which clashes does a bridge take away and which does it leave?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6rail3">
+  <h2 class="sthead"><span class="stno">6rail3</span>One Pass Over the Hump Splits by One Bit</h2>
+  <p data-pid="9c9a7b">A goods train of eight wagons comes into Terry’s yard in mixed order. It must leave with the wagons in the order of the stations they will be dropped at, so that at each station the front wagons can be uncoupled. The yard has a <i>hump</i>, a low hill: an engine pushes the train slowly over it, each wagon is uncoupled at the top and rolls down alone, and a switch below sends it onto one of two side tracks. The side tracks are open at the far end, and an engine pulls each one out from there, so its wagons leave it in the order they rolled in.</p>
+  <p data-pid="12d302">From here on, a wagon’s <i>place number</i> is its place in the train that must leave, counting from 0 at the front, written in twos (4i14). A <i>sorting pass</i> rolls the whole train over the hump, sending each wagon to side track 0 or 1 by one bit of its place number, then pulls side track 0 out with side track 1 coupled behind it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the first pass, by the last bit">
+101,\ 010,\ 111,\ 000,\ 011,\ 110,\ 001,\ 100 @@ the train as it came in
+\text{track } 0:\ 010,\ 000,\ 110,\ 100 @@ last bit 0, in the order they rolled
+\text{track } 1:\ 101,\ 111,\ 011,\ 001 @@ last bit 1
+\htmlClass{new}{010,\ 000,\ 110,\ 100,\ 101,\ 111,\ 011,\ 001} @@ track 0 pulled out, track 1 behind it
+  </pre>
+  <p data-pid="3d0434">Sorting-pass technique: <b>one pass splits the train by one bit, every wagon with a 0 there ahead of every wagon with a 1, and keeps the order the wagons already had within each part.</b> The second half of that sentence is what makes the next footing work.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·rail.3.1</span><span class="ph understand">understand</span>What does one sorting pass do to the order of a train, and what does it keep from the order the train came in with?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6rail4">
+  <h2 class="sthead"><span class="stno">6rail4</span>Bit by Bit, From the Right</h2>
+  <p data-pid="3e78b1">Terry runs two more passes over the hump, by the middle bit and then by the left bit, pulling the side tracks out in order each time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the second and third passes">
+000,\ 100,\ 101,\ 001,\ 010,\ 110,\ 111,\ 011 @@ after the middle bit
+\htmlClass{new}{000,\ 001,\ 010,\ 011,\ 100,\ 101,\ 110,\ 111} @@ after the left bit: in order
+  </pre>
+  <p data-pid="e5ca3b">Why it works, by 4c’s induction on the passes: after the passes on the last j bits, the train is in order by the number those j bits make. Take two wagons after the next pass. If they differ in the new bit, the one with 0 is ahead, as it should be. If they agree, the pass kept their order from before, which was right for the bits to the right. The left bit counts most, so it goes last.</p>
+  <p data-pid="903796">Bit-by-bit technique: <b>sort a train by its place numbers one bit per pass, from the right-hand bit to the left; on two side tracks, k passes sort up to 2 to the k wagons, so n wagons need the least k with 2 to the k at least n (6math1); with d side tracks, write the place numbers in base d (4i6) and take one digit per pass, and k passes sort up to d to the k.</b></p>
+  <pre class="lines" data-k="ember" data-label="this page: forty wagons">
+2^5 = 32 \lt 40 \le 64 = 2^6 @@ two side tracks: six passes
+\htmlClass{new}{4^2 = 16 \lt 40 \le 64 = 4^3} @@ four side tracks: three passes
+  </pre>
+  <p data-pid="47d4f2">Each pass pushes the whole train over the hump again, which takes an engine and its crew a good while, so a yard with more side tracks saves passes. Working yards use cleverer schemes that pull the side tracks one at a time, but the codes they give each wagon are still read one digit per pass.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·rail.4.1</span><span class="ph understand">understand</span>Why must the passes go from the right-hand bit to the left, and how many passes does a train need for a given number of side tracks?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="6rail5">
+  <h2 class="sthead"><span class="stno">6rail5</span>Moves to Watch Out For</h2>
+  <p data-pid="2920ce">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+4 \text{ routes make } 4 \times 4 \text{ pairs}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a pair is two different routes, named in either order: four choose two (6rail1)
+\text{a bridge leaves no clash at all}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; splits and merges remain where two routes share a track (6rail2)
+\text{first pass by the left bit}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the left bit counts most and must be sorted last (6rail4)
+\text{pull track 1 out ahead of track 0}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the wagons with a 0 in that bit go ahead (6rail3)
+\text{pull a side track out from the hump end}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; that turns its order round and undoes the earlier passes (6rail4)
+40 \text{ wagons in } 5 \text{ passes on two tracks}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; five passes sort at most thirty-two; forty need six (6rail4)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">6·rail.5.1</span><span class="ph understand">understand</span>Which move above sorts by the most important bit first, and what goes wrong with the order it leaves?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">6·rail.6.1</span><span class="tagq">do</span>Choose a train of wagons in a mixed order, write each place number in twos, and sort it by passes over two side tracks, writing the train after every pass.</div>
+  <div class="chq"><span class="chid">6·rail.6.2</span><span class="tagq">make</span>Draw a junction where a double main line meets a double branch and trains keep to the left, list its routes, count its pairs, and find which pairs cross on the level.</div>
+  <div class="chq"><span class="chid">6·rail.6.3</span><span class="tagq">converse</span>A set number of passes on two side tracks sorts at most a power of two wagons. Decide whether every train of that many wagons, in every order, is sorted in that many passes, and say why.</div>
+  <div class="chq"><span class="chid">6·rail.6.4</span><span class="tagq">edge</span>Say what a sorting pass does when every wagon has the same bit in the place being sorted, and whether a yard can skip that pass.</div>
+  <div class="chq"><span class="chid">6·rail.6.5</span><span class="tagq">open</span>A real yard makes up several trains at once, and its side tracks hold only so many wagons each. Say what you would count to decide how many side tracks such a yard should build.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r06stat5.html">← 6·stat5 · how do you put a number on a small risk?</a><a href="r06concl.html">6·∎ · you can pick without a technique →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1a853f">A clash between two routes is a <b>conflicting movement</b> or <b>route conflict</b>; a cross is a <b>crossing conflict</b>, and the flat crossing of two tracks is a <b>diamond crossing</b>. A junction where routes meet on the level is a <b>flat junction</b> or <b>at-grade junction</b>; a bridged junction is a <b>flying junction</b> or <b>grade-separated junction</b>, and one taken under the other track is a <b>burrowing junction</b> or dive-under. The junction of footing 1 is a <b>double junction</b>; the full crossing of two double lines with every turn laid in is a <b>grand union</b>. A yard with a hump is a <b>hump yard</b> or <b>classification yard</b>, its side tracks are <b>classification tracks</b> or sorting sidings, and moving wagons between them is <b>shunting</b> (switching in North America). Sorting one digit per pass, from the right, is <b>least significant digit radix sort</b>; a pass that keeps the order of items that tie is a <b>stable</b> sort; and sorting a train in several passes by codes is <b>multistage train classification</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e858f5">Sorting by one digit per pass from the right was done by machine on punched cards, in the card sorters that grew out of Herman Hollerith’s tabulators of the 1890 United States census. Harold H. Seward described radix sorting for electronic computers in a 1954 report at MIT. Hump yards spread from the later nineteenth century. Riko Jacob, Peter Márton, Jens Maue and Marc Nunkesser set out multistage train classification by binary codes in “Multistage methods for freight train classification”, Networks, 2011.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

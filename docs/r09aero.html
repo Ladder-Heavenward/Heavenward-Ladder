@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·aero · What Limits a Flight Before It Starts?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09strc2.html">← 9·strc2 how stiff is a mix of fibres and glue?</a><a href="r09meas2.html">next: 9·meas2 how is a telescope folded? →</a></p>
+  <div class="tags"><span class="tag aero">9·aero · aircraft</span></div>
+  <h1>What Limits a Flight Before It Starts?</h1>
+  <p data-pid="a7561c">What limits a flight before it starts? An airliner may not simply fill its seats and its tanks and go. Its maker caps its weight three ways, the land round the runway caps how steeply it must climb, the snow on the runway caps how far it needs to stop, and ice on the wings caps how long it may wait. Every one of these is a check of the form “need at most allowed”, 8g’s inequalities, and the weight that may leave is the least of several caps, 8b4’s lesser of. This page works the weight caps, the sloping surfaces nothing may stand above, the climb with one engine stopped, the runway’s condition code and the longer landing it asks for, the fuel to dump before coming back, and the ice that builds in cloud and waits on the ground.</p>
+  <p class="gesture" data-pid="9ea3ba">Turn every limit into a cap on one number and take the least of the caps. A slope is a rise over a run (9e4), so a height allowed at a distance is the distance times the slope. A table is read by its row and column; a rate times a time gives an amount (5j), and an amount over a rate gives a time.</p>
+</header>
+
+<section class="class step" data-step="9aero1">
+  <h2 class="sthead"><span class="stno">9aero1</span>The Least of Three Weights</h2>
+  <p data-pid="bfc008">Jean plans a flight for a twin-engined airliner. Ready to fly, with crew and seats but no fuel or load, it weighs 42 t. The trip will burn 9 t of fuel and she must carry 3 t more in reserve, so 12 t go in the tanks. The maker’s book caps the weight at take-off at 79 t, at landing at 66 t, and without any fuel at 62 t: fuel in the wings eases the bending where they meet the body, so the weight in the body is capped on its own.</p>
+  <p data-pid="5fa89e">From here on, these are the <i>take-off cap</i>, the <i>landing cap</i> and the <i>no-fuel cap</i>. Each one caps the take-off weight: the aircraft lands lighter by the trip fuel, and weighs its take-off weight less all its fuel with the tanks empty.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the three caps as take-off weights, in tonnes">
+\text{take-off cap: } 79 @@ as it stands
+\text{landing cap: } 66 + 9 = 75 @@ plus the fuel burned on the trip
+\text{no-fuel cap: } 62 + 12 = 74 @@ plus all the fuel loaded
+\min(79,\ \min(75,\ 74)) = 74 @@ the lesser of, twice (8b4)
+\htmlClass{new}{\text{load} \le 74 - 42 - 12 = 20} @@ the most the trip can carry
+  </pre>
+  <p data-pid="018e7d">Three-weight technique: <b>turn every weight cap into a cap on the take-off weight, the take-off cap itself, the landing cap plus the trip fuel, and the no-fuel cap plus all the fuel loaded; the take-off weight allowed is the least of them, and the load is that less the ready weight and the fuel.</b> On this trip the no-fuel cap sets the load, and more fuel would not cost load. The footings below add more caps to the list, each one more number inside the least of.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·aero.1.1</span><span class="ph understand">understand</span>How is each weight cap turned into a cap on the take-off weight, and how is the load allowed then found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9aero2">
+  <h2 class="sthead"><span class="stno">9aero2</span>Slopes Nothing May Stand Above</h2>
+  <p data-pid="67e69b">Below the approach to Jean’s runway there is a radio mast 1500 m out and 25 m tall, and a stand of tall trees 900 m out and 22 m tall, both distances from the start of the approach slope, 60 m before the runway, and both heights above the runway’s level.</p>
+  <p data-pid="34cdfa">From here on, a runway’s <i>clear slopes</i> are sloping surfaces that rise from each end, one under the approach and one under the climb, that nothing may stand above. On a large runway each begins 60 m beyond the runway’s end and rises at 2 percent, one in fifty.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two objects under the approach slope">
+1500 \times \tfrac{2}{100} = 30\ \text{m} \ge 25 @@ the mast is under the slope by 5 m
+900 \times \tfrac{2}{100} = 18\ \text{m} \lt 22 @@ the trees stand 4 m above it
+\htmlClass{new}{\tfrac{4}{2/100} = 200\ \text{m}} @@ how far the slope must start further in
+  </pre>
+  <p data-pid="0ae88a">Clear-slope technique: <b>an object is clear when its height is at most its distance from the start of the slope times the slope; one that stands above must be cut down, or the slope’s start moved along the runway by the height it stands above over the slope.</b> If the trees stay, the point where landing may begin moves 200 m in, and the runway’s landing distance (9nav47) is 200 m shorter.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·aero.2.1</span><span class="ph understand">understand</span>When does an object stand above a runway’s clear slope, and how far must the slope’s start move if the object stays?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9aero3">
+  <h2 class="sthead"><span class="stno">9aero3</span>Climbing With One Engine Stopped</h2>
+  <p data-pid="f287c9">If one of Claire’s two engines stops just after the aircraft leaves the ground, the take-off goes on and the climb is made on one. The rules ask that a twin still climbs at least 2.4 percent, and the book gives a lesser slope for clearing obstacles, the climb less 0.8 percent. A hill 5000 m past the end of the runway rises 105 m above it, and the path must pass at least 11 m over it, starting 11 m up at the runway’s end.</p>
+  <p data-pid="fc7b58">From here on, an aircraft’s <i>one-engine climb</i> is the slope it climbs with one engine stopped, and its <i>obstacle climb</i> is the one-engine climb less the book’s margin. The path is a straight line in distance (9phys2): its height is the start plus the slope times the distance.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the hill at two weights">
+74\ \text{t}: 3.0\% - 0.8\% = 2.2\% @@ the book’s one-engine climb, less the margin
+11 + 5000 \times \tfrac{2.2}{100} = 121 \ge 116 @@ over the hill with 5 m to spare
+79\ \text{t}: 2.6\% - 0.8\% = 1.8\% @@ heavier, so a gentler climb
+\htmlClass{new}{11 + 5000 \times \tfrac{1.8}{100} = 101 \lt 116} @@ too low
+  </pre>
+  <p data-pid="2925c7">The heaviest weight that clears the hill lies between the two rows of the book: the obstacle climb needed is 105 over 5000, 2.1 percent, so the one-engine climb needed is 2.9 percent, a quarter of the way from 3.0 to 2.6, read on the straight line between neighbouring rows as 9nav34 read its table.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the hill’s cap on the take-off weight">
+\tfrac{3.0 - 2.9}{3.0 - 2.6} = \tfrac14 \text{ of the way} @@ from the 74 t row to the 79 t row
+\htmlClass{new}{74 + \tfrac14 \times 5 = 75.25\ \text{t}} @@ the climb cap: above footing 1’s 74 t
+  </pre>
+  <p data-pid="f361f8">One-engine technique: <b>with one engine stopped, the climb must reach the rule’s least slope, and the obstacle climb, the climb less the book’s margin, must carry the aircraft over every obstacle by the set height; since a heavier aircraft climbs less steeply, each obstacle sets one more cap on the take-off weight.</b> The page treats the climb as one straight line; the books split it into stretches, and the slope of each falls as the aircraft speeds up and tucks its wheels away.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·aero.3.1</span><span class="ph understand">understand</span>What two slopes must a climb on one engine meet, and how does an obstacle become a cap on the take-off weight?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9aero4">
+  <h2 class="sthead"><span class="stno">9aero4</span>A Runway Code From What Lies on It</h2>
+  <p data-pid="110c2c">After a night of snow, Sarah walks Jean’s runway for the airport. She finds slush 2 mm deep on the first third, where aircraft touch down, wet snow 6 mm deep on the middle third, and standing water 5 mm deep on the last third.</p>
+  <p data-pid="bc27a4">From here on, a third’s <i>runway code</i> is a number from 6, dry, down to 0, read from what lies on it, how deep and how cold; each code carries a <i>braking action</i>, a word for how well wheels grip. A third with only a small share of it covered, below a level the rules set, is coded as if dry. The table is a short form of the one used.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>code</th><th>what lies on the third</th><th>braking action</th></tr>
+    <tr><th>6</th><td>dry</td><td>dry</td></tr>
+    <tr><th>5</th><td>wet; frost; slush or snow up to 3 mm deep</td><td>good</td></tr>
+    <tr><th>4</th><td>packed snow, at minus 15 °C or colder</td><td>good to medium</td></tr>
+    <tr><th>3</th><td>dry or wet snow over 3 mm; packed snow, warmer than minus 15 °C</td><td>medium</td></tr>
+    <tr><th>2</th><td>standing water or slush over 3 mm</td><td>medium to poor</td></tr>
+    <tr><th>1</th><td>ice</td><td>poor</td></tr>
+    <tr><th>0</th><td>wet ice; water on packed snow; snow on ice</td><td>less than poor</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: Sarah’s report">
+\text{slush } 2 \text{ mm} \to 5,\ \ \text{wet snow } 6 \text{ mm} \to 3 @@ first and middle thirds
+\text{water } 5 \text{ mm} \to 2 @@ last third
+\htmlClass{new}{5\,/\,3\,/\,2} @@ reported in the order an aircraft meets them
+  </pre>
+  <p data-pid="9ca4c8">Runway-code technique: <b>split the runway into thirds, read each third’s code from the table by what lies on it, how deep and how cold, and report the three codes in the order an aircraft meets them; each code names a braking action, and the lowest code is the one a landing must allow for.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·aero.4.1</span><span class="ph understand">understand</span>How is a runway code found for each third of a runway, and which of the codes must a landing allow for?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9aero5">
+  <h2 class="sthead"><span class="stno">9aero5</span>A Longer Landing on a Slippery Runway</h2>
+  <p data-pid="3c2460">Claire’s aircraft, at its landing weight, needs 1400 m to stop on a dry runway. Its book prints a factor for each runway code; the factors below are made up for the page, since each aircraft’s book has its own. The runway’s landing distance is 2300 m (9nav47).</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>code</th><th>6</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr>
+    <tr><th>factor</th><td>1.0</td><td>1.3</td><td>1.5</td><td>1.7</td><td>2.0</td><td>2.6</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: landing on Sarah’s runway">
+1400 \times 2.0 = 2800 \gt 2300 @@ lowest code 2: may not land
+1400 \times 1.3 = 1820 \le 2300 @@ after sweeping, code 5: may land
+\htmlClass{new}{\tfrac{2300}{2.0} = 1150\ \text{m}} @@ the longest dry distance allowed at code 2
+  </pre>
+  <p data-pid="e2408d">Landing-factor technique: <b>multiply the dry landing distance by the factor for the lowest runway code, and land only if the product is at most the runway’s landing distance; run backwards, the landing distance over the factor is the longest dry distance allowed, and the book turns it into one more cap on the landing weight.</b> A cap on landing weight is a cap on take-off weight once the trip fuel is added, as in footing 1.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·aero.5.1</span><span class="ph understand">understand</span>How is a dry landing distance stretched for a runway’s code, and how does the check turn into a cap on the landing weight?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9aero6">
+  <h2 class="sthead"><span class="stno">9aero6</span>Down to the Landing Cap Before Coming Back</h2>
+  <p data-pid="0e494e">Claire takes off at 74 t, and ten minutes later the airport she is flying to closes for fog. She must come back, but her landing cap is 66 t, and the way back will burn only 1 t.</p>
+  <p data-pid="f5ce26">From here on, to <i>dump</i> fuel is to pump it out in flight through pipes near the wing tips, high enough that it spreads and mostly turns to vapour before it reaches the ground. Her aircraft dumps 1 t a minute; going round and round in a holding pattern it burns 2.5 t an hour.</p>
+  <pre class="lines" data-k="ember" data-label="this page: down to the landing cap">
+74 - 1 - 66 = 7\ \text{t} @@ the fuel to lose
+\tfrac{7}{1} = 7\ \text{min} @@ by dumping
+\htmlClass{new}{\tfrac{7}{2.5} = 2.8\ \text{h}} @@ by burning it off: 2 h 48 min
+  </pre>
+  <p data-pid="cca62b">Dumping technique: <b>the fuel to lose is the weight now, less the fuel the way back will burn, less the landing cap; that over the dump rate is the time to dump it, and that over the holding burn is the time to burn it off.</b> Many smaller airliners have no dump pipes, because their landing cap is close to their take-off cap; they burn the fuel off, or land above the cap and have the aircraft checked before it flies again.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·aero.6.1</span><span class="ph understand">understand</span>How is the fuel to lose before landing found, and how are the times to dump it and to burn it off compared?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9aero7">
+  <h2 class="sthead"><span class="stno">9aero7</span>How Fast Ice Builds on a Wing’s Edge</h2>
+  <p data-pid="ac325a">Claire’s climb takes her through a cloud of tiny drops of water that are colder than freezing but still liquid; they freeze the moment they strike something. The cloud holds 0.5 g of such water in each cubic metre, the wing meets the air at 100 m a second, and of the drops in the air a wing’s edge sweeps through, 6 in 10 strike it. The rest are carried round it with the air.</p>
+  <p data-pid="844ed3">From here on, a cloud’s <i>water load</i> is the mass of liquid water in each cubic metre of it, and an edge’s <i>catch share</i> is the share of drops in its path that strike it. Each second, each square metre of edge facing the air sweeps a column of air as long as the speed.</p>
+  <pre class="lines" data-k="ember" data-label="this page: ice on the wing’s edge">
+0.5 \times 100 \times 0.6 = 30\ \tfrac{\text{g}}{\text{m}^2\,\text{s}} @@ water load times speed times catch share
+30 \times 60 = 1800\ \text{g} = 1.8\ \text{kg each m}^2 @@ in one minute
+\tfrac{1.8}{900}\ \text{m} = 2\ \text{mm} @@ over the density of ice, 900 kg each cubic metre
+\htmlClass{new}{2\ \text{mm a minute}} @@ units check (5j6): mass, then thickness
+  </pre>
+  <p data-pid="f882d6">Ice-rate technique: <b>the mass of ice laid on each square metre of an edge each second is the cloud’s water load times the speed times the catch share; times the time in cloud it gives the mass, and over the density of ice the thickness.</b> Big drops and thin edges have the larger catch share, which is why thin parts, the tail’s edge and the probes, ice first, and why wings carry heaters or rubber boots that crack the ice away.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·aero.7.1</span><span class="ph understand">understand</span>What three things set how fast ice builds on an edge in cloud, and how is the rate turned into a thickness?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9aero8">
+  <h2 class="sthead"><span class="stno">9aero8</span>How Long a De-iced Aircraft May Wait</h2>
+  <p data-pid="0dc849">On a snowy morning Jean’s aircraft is sprayed at the stand: first with hot thin fluid to wash off the snow, then with a thick fluid that soaks up falling snow for a while before it freezes. It is minus 5 °C, and the snow is moderate, toward heavy. The taxi to the runway takes 12 min and the queue another 5.</p>
+  <p data-pid="7f5bfe">From here on, the <i>wait allowance</i> is how long the thick fluid can be trusted, timed from the start of the last spray. It is read from a printed table, by the fluid, the band that holds the temperature and the kind of weather; each cell gives a pair of times, the shorter for the heavier end of the weather. The figures below are made up for the page; real tables are printed again each winter.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>thick fluid</th><th>frost</th><th>freezing fog</th><th>light snow</th><th>moderate snow</th></tr>
+    <tr><th>minus 3 °C and warmer</th><td>120</td><td>80 to 150</td><td>45 to 80</td><td>25 to 45</td></tr>
+    <tr><th>colder than minus 3 °C to minus 14 °C</th><td>60</td><td>40 to 90</td><td>30 to 55</td><td>15 to 30</td></tr>
+  </table></div>
+  <pre class="lines" data-k="ember" data-label="this page: may the aircraft go?">
+\text{minus } 5\ °\text{C, moderate snow} \to 15 \text{ to } 30 @@ the cell, in minutes
+\text{toward heavy} \to 15\ \text{min} @@ the shorter figure
+\htmlClass{new}{12 + 5 = 17 \gt 15} @@ too long: spray again
+  </pre>
+  <p data-pid="7115cb">Wait-allowance technique: <b>time the wait allowance from the start of the last spray, read it from the cell for the fluid, the temperature’s band and the weather, take the shorter figure when the weather is at the heavier end, and take off only if the time to take-off is at most the allowance; if not, spray again.</b> The bands are read as they stand, never along a straight line between rows as in 9nav34, since a fluid’s life does not change evenly across them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·aero.8.1</span><span class="ph understand">understand</span>From when is a wait allowance timed, which figure of a cell is taken, and what must happen if the time to take-off is longer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9aero9">
+  <h2 class="sthead"><span class="stno">9aero9</span>Moves to Watch Out For</h2>
+  <p data-pid="c6bb2b">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{load from the take-off cap alone}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the take-off weight is the least of every cap, here the no-fuel cap (9aero1)
+\text{clear the hill on the one-engine climb}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; obstacles are cleared on the climb less the book’s margin (9aero3)
+\text{use the best third’s code}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the landing must allow for the lowest code (9aero5)
+\text{burn the fuel off: it is legal}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it is, but it takes hours where dumping takes minutes (9aero6)
+\text{time the wait from the end of spraying}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the allowance runs from the start of the last spray (9aero8)
+\text{read a wait between two bands}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the bands are read as they stand, not along a straight line (9aero8)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·aero.9.1</span><span class="ph understand">understand</span>Which move above takes a single limit for the whole answer, and what does the least of all the caps give instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·aero.10.1</span><span class="tagq">do</span>Choose an aircraft’s ready weight, its three weight caps, a trip fuel and a reserve, and find the largest load it may carry and which cap sets it.</div>
+  <div class="chq"><span class="chid">9·aero.10.2</span><span class="tagq">make</span>Make a runway report for three thirds whose braking action is medium in the middle and good at both ends, saying what lies on each third.</div>
+  <div class="chq"><span class="chid">9·aero.10.3</span><span class="tagq">converse</span>The landing cap plus the trip fuel caps the take-off weight. Decide whether every take-off within all the caps of this page is sure to land within the landing cap, and say why.</div>
+  <div class="chq"><span class="chid">9·aero.10.4</span><span class="tagq">edge</span>Say what the least of the caps gives when two caps are equal, and whether it matters which of the two is named as the one that limits.</div>
+  <div class="chq"><span class="chid">9·aero.10.5</span><span class="tagq">open</span>An edge’s catch share grows with the size of the drops and shrinks with the thickness of the edge. Say what you would measure on a flight through cloud to find how the catch share changes with drop size.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09strc2.html">← 9·strc2 · how stiff is a mix of fibres and glue?</a><a href="r09meas2.html">9·meas2 · how is a telescope folded? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="9b9a20">The three caps are the <b>maximum take-off weight</b>, the <b>maximum landing weight</b> and the <b>maximum zero-fuel weight</b>; the ready weight is the <b>operating empty weight</b>, the load is the <b>payload</b>, and the fuels are <b>trip fuel</b> and <b>reserve fuel</b>. The clear slopes are <b>obstacle limitation surfaces</b>, the <b>approach surface</b> and the <b>take-off climb surface</b>; the point where landing may begin, moved in, is a <b>displaced threshold</b>. The one-engine climb is the <b>one engine inoperative</b> (OEI) <b>climb gradient</b>, its steepest required stretch the <b>second segment</b>; the climb and the obstacle climb are the <b>gross</b> and <b>net flight path</b>. The runway code is the <b>runway condition code</b> (RWYCC), read from the <b>runway condition assessment matrix</b> (RCAM) and sent in a <b>runway condition report</b>; the whole scheme is <b>Takeoff and Landing Performance Assessment</b> (TALPA) in the United States and the <b>Global Reporting Format</b> under ICAO. Dumping is <b>fuel jettison</b> or <b>fuel dumping</b>. The water load is the <b>liquid water content</b>, the catch share the <b>collection efficiency</b>, the drops are <b>supercooled</b>, and the ice they make is <b>rime</b> when they freeze at once and <b>clear ice</b> or glaze when they spread first. The thin and thick fluids are <b>Type I</b> and <b>Type IV</b> fluids, washing and protecting are <b>de-icing</b> and <b>anti-icing</b>, and the wait allowance is the <b>holdover time</b>, read from <b>holdover time guidelines</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="15b5e3">Irving Langmuir and Katharine Blodgett worked out how drops follow the air round a body, and so its collection efficiency, in a report of 1946. ICAO first adopted its rules for aerodromes, which set the obstacle limitation surfaces, as Annex 14 in 1951. The one-engine climb slopes of 2.4, 2.7 and 3.0 percent, for aircraft with two, three and four engines, are in the United States airworthiness rules for airliners (14 CFR 25.121) and the matching European rules (CS-25). The FAA brought in TALPA’s codes in October 2016, and ICAO’s Global Reporting Format took effect in November 2021. The FAA and Transport Canada publish holdover time tables each winter.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

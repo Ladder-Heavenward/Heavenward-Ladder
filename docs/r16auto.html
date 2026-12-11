@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16·auto · How Does an Engine Breathe?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r16strc4.html">← 16·strc4 how much load brings a frame down?</a><a href="r16concl.html">next: 16·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag auto">16·auto · cars</span></div>
+  <h1>How Does an Engine Breathe?</h1>
+  <p data-pid="fd6cea">How does an engine breathe? Every turn of a small two-stroke engine, the burnt gas of the last firing must leave the cylinder and a fresh charge of air and fuel must take its place, in a few thousandths of a second, with no valves at all: the piston itself opens and shuts holes in the cylinder wall as it slides. This page reads when each hole is open from the crank’s turning, compares three ways of aiming the fresh charge, bounds how much of it stays between a clean push and a full mix, and then times a pressure echo along the exhaust pipe so that it pushes escaping charge back in, finds the band of engine speeds where that works, and fits a car’s intake with two lengths for two bands.</p>
+  <p class="gesture" data-pid="897c1b">Mark on a circle of crank angles where each port’s edge is passed by the piston: a port is open for equal angles either side of the bottom, and the higher port opens first and shuts last. The fresh charge kept lies between two bounds: all of it up to one cylinder, if it pushes the burnt gas out cleanly, and less if it mixes. A pulse from the port runs down the pipe and back at the speed of sound, so its trip takes twice the length over that speed; make that the time the crank takes to turn to the moment the push is wanted.</p>
+</header>
+
+<section class="class step" data-step="16auto1">
+  <h2 class="sthead"><span class="stno">16auto1</span>Port Timing on the Crank Circle</h2>
+  <p data-pid="0642d1">Claire’s moped has a two-stroke engine. Its cylinder wall has two holes: the exhaust port, which lets burnt gas out, and lower down the transfer port, which brings fresh charge up from the sealed space under the piston. The piston slides past both, so each is open only while the piston’s top is below the hole’s top edge.</p>
+  <p data-pid="a05409">From here on, the <i>crank angle</i> is how far the crank has turned since the piston was at its top, in degrees. Take as given, from a drawing of Claire’s crank and rod to scale, how far the piston has dropped below its top at each crank angle. The drawing at a given angle before the bottom is the mirror of the drawing at the same angle after it, so the drop is the same.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>crank angle</th><th>80°</th><th>90°</th><th>100°</th><th>110°</th><th>120°</th><th>140°</th><th>160°</th><th>180°</th></tr>
+    <tr><th>drop, mm</th><td>25.6</td><td>30.4</td><td>35.0</td><td>39.2</td><td>43.0</td><td>49.1</td><td>52.8</td><td>54.0</td></tr>
+  </table></div>
+  <p data-pid="5017c8">The exhaust port’s top edge is 35 millimetres below the piston’s top position and the transfer port’s is 43. Read the angles off the table and mirror them about the bottom, 180°.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s timing circle">
+\text{exhaust: } 100^\circ \text{ to } 260^\circ @@ open 160 degrees
+\text{transfer: } 120^\circ \text{ to } 240^\circ @@ open 120 degrees
+100^\circ \text{ to } 120^\circ:\ \text{exhaust alone} @@ burnt gas rushes out first
+240^\circ \text{ to } 260^\circ:\ \text{exhaust alone} @@ fresh charge can escape
+t = \theta \div 6N \text{ seconds} @@ N turns a minute is 6N degrees a second
+\htmlClass{new}{20^\circ \text{ at } 6000:\ \text{about } 0.56 \text{ ms}} @@ 
+  </pre>
+  <p data-pid="f86ddf">Port-timing technique: <b>a port in the cylinder wall is open while the piston is below its top edge, so it opens and closes at equal crank angles either side of the bottom; the higher port opens first and shuts last, and the order of the edges sets the order of events round the crank circle.</b> The drop as a formula of the angle needs rung 21’s cos and sin; until then it is read from a drawing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·auto.1.1</span><span class="ph understand">understand</span>Why does a port in the cylinder wall open and close at equal crank angles either side of the bottom, and what happens in the angles where only the higher port is open?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16auto2">
+  <h2 class="sthead"><span class="stno">16auto2</span>Three Ways to Sweep the Cylinder</h2>
+  <p data-pid="c409bf">Sarah’s chainsaw, Claire’s moped and the huge engine of a cargo ship all have to sweep burnt gas out with fresh charge. The danger is the same in each: fresh charge that finds a short way straight across to the exhaust is wasted, and burnt gas left in a corner spoils the next firing.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>way</th><th>path of the fresh charge</th><th>where it is found</th></tr>
+    <tr><th>across</th><td>in one side, turned up by a lip on the piston, down the far side and out</td><td>old small engines</td></tr>
+    <tr><th>loop</th><td>in from ports aimed away from the exhaust, up the far wall, over the top and down to the exhaust</td><td>chainsaws, mopeds</td></tr>
+    <tr><th>one way</th><td>in at ports round the bottom, straight up and out through a valve in the head</td><td>big ship engines</td></tr>
+  </table></div>
+  <p data-pid="d745e9">From here on, <i>short-cutting</i> is fresh charge leaving by the exhaust before it has pushed burnt gas ahead of it. The loop’s ports point away from the exhaust so the charge climbs the far wall first; the one-way engine puts the way in and the way out at opposite ends of the cylinder, which needs a valve the two-port engine does not have.</p>
+<div class="eqline c6" data-tex="\text{path: across} &lt; \text{loop} &lt; \text{one way}"></div>
+  <p data-pid="d84fe3">Sweep technique: <b>aim the fresh charge so that it pushes the burnt gas ahead of it along the longest path to the exhaust, and leave it no short way across.</b> The longer and cleaner the path, the nearer the engine comes to the upper bound of the next footing.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·auto.2.1</span><span class="ph understand">understand</span>What is the aim in choosing how fresh charge enters a cylinder, and how do the three ways of sweeping differ in the path they give it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16auto3">
+  <h2 class="sthead"><span class="stno">16auto3</span>Pushing Out or Mixing In</h2>
+  <p data-pid="26dd76">On a test bench, Claire’s engine sends one cylinder’s volume of fresh charge through its transfer port each turn. The charge sent in a turn is the area under the port’s flow against time over the window it is open, a change read from its rate as 16c reads one. How much of it is still in the cylinder when the exhaust port shuts?</p>
+  <p data-pid="f50351">From here on, the <i>delivery share</i> is the volume of fresh charge sent in each turn over the cylinder’s volume, and the <i>fresh share</i> is the part of the cylinder’s gas that is fresh when the ports shut. Two simple pictures bound it.</p>
+  <p data-pid="b85ba7">Clean push: the fresh charge shoves the burnt gas out ahead of it like a piston of gas, and nothing mixes. Then the fresh share equals the delivery share, until the cylinder is full of fresh charge, and any more goes straight out.</p>
+<div class="eqline c6" data-tex="\text{fresh} = \min(\text{delivery},\,1)"></div>
+  <p data-pid="10c86b">Full mix: picture the charge sent in many equal puffs. Each puff first pushes out an equal volume of the cylinder’s gas, as it is mixed, then fills the room fresh and mixes. With a delivery share of 1 in n puffs, each puff leaves the stale share times one less one nth.</p>
+  <pre class="lines" data-k="ember" data-label="this page: stale share left, delivery share 1">
+n = 1:\ (1 - 1)^1 = 0 @@ one puff is the clean push
+n = 2:\ (\tfrac12)^2 = 0.25 @@ 
+n = 4:\ (\tfrac34)^4 \approx 0.316 @@ 
+n = 10:\ (0.9)^{10} \approx 0.349 @@ 
+\htmlClass{new}{n = 100:\ \approx 0.366} @@ settling near 0.37
+  </pre>
+  <p data-pid="345956">Mixing technique: <b>the fresh share kept is at most the delivery share and at most one cylinder, reached only by a clean push; under full mixing every puff pushed out carries fresh charge with it, so the fresh share is less, and real engines lie between the two, or below the mixing picture where charge short-cuts.</b> Followed in ever smaller puffs, the stale share has slope against the charge sent equal to minus itself, a decay curve of 14e4; rung 17 names the number it heads for, about 0.37 here, so full mixing keeps about 0.63 of a cylinder.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·auto.3.1</span><span class="ph understand">understand</span>What are the two pictures that bound the fresh charge kept, and why does full mixing keep less than a clean push?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16auto4">
+  <h2 class="sthead"><span class="stno">16auto4</span>An Echo Timed to the Port</h2>
+  <p data-pid="103308">Mike races a small two-stroke kart. When the exhaust port opens, the burnt gas bursts out as a pulse of high pressure that runs down the pipe at the speed of sound in the hot gas, taken here as 500 metres a second. The burst moves on like a slug and leaves the cylinder below the outside pressure behind it, which helps draw the fresh charge up. At the pipe’s far end a narrowing cone sends a pulse of pressure back.</p>
+  <p data-pid="69e594">Mike wants that returning push to arrive in the last angles of footing 1, when only the exhaust is open and fresh charge is escaping, so that it shoves the charge back in. On his engine those angles are 140 to 160 degrees after the exhaust opens. Aim for the middle, 150, at 6250 turns a minute. Distance is speed times time, there and back; waves themselves are rung 21’s.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s pipe length">
+\dfrac{2L}{c} = \dfrac{\theta}{6N} @@ there and back takes the angle’s time
+L = \dfrac{c\,\theta}{12N} @@ 
+= \dfrac{500 \times 150}{12 \times 6250} @@ 
+\htmlClass{new}{L = 1 \text{ m}} @@ port to the narrowing cone
+  </pre>
+  <p data-pid="b89162">A widening cone partway along sends back a pulse of low pressure first, which pulls burnt gas out and fresh charge up while the transfer is open; the narrowing cone after it sends the push. Echo technique: <b>a pulse from the port travels down the pipe and back at the speed of sound in the gas, so make the length the speed of sound times the time the crank takes to turn to the moment the push is wanted, halved: L equals c times θ over twelve N.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·auto.4.1</span><span class="ph understand">understand</span>How is a pipe’s length chosen so that a returning pulse reaches the port at the wanted moment, and why does the length carry a half?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16auto5">
+  <h2 class="sthead"><span class="stno">16auto5</span>The Band Where the Echo Helps</h2>
+  <p data-pid="235a20">Mike’s 1 metre pipe is tuned at 6250 turns a minute. At other engine speeds the echo still takes the same time, 4 thousandths of a second, but the crank turns a different angle in that time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the same pipe at other speeds">
+\theta = \dfrac{12 N L}{c} = 0.024\,N @@ degrees, for L = 1, c = 500
+N = 5000:\ \theta = 120^\circ @@ too soon: pushes against the transfer
+N = 7500:\ \theta = 180^\circ @@ too late: the port shut at 160
+140 \le 0.024\,N \le 160 @@ the useful window
+\htmlClass{new}{\text{about } 5800 \text{ to } 6700} @@ turns a minute
+  </pre>
+  <p data-pid="7e993a">Band technique: <b>a pipe of fixed length returns its echo in the useful window only over a band of engine speeds, from c times the window’s first angle over twelve L to c times its last angle over twelve L; a longer pipe moves the band to lower speeds, a shorter one to higher.</b> The angle grows steadily with engine speed, so the band has no gaps.</p>
+  <p data-pid="aa124f">Racing engines live in their band: the rider keeps the engine between its ends with the gears, and below the band the engine feels weak, then surges when the echo starts to land.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·auto.5.1</span><span class="ph understand">understand</span>Why does a pipe of fixed length help only over a band of engine speeds, and which way does the band move when the pipe is made longer?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16auto6">
+  <h2 class="sthead"><span class="stno">16auto6</span>Two Lengths for Two Bands</h2>
+  <p data-pid="17707e">Evita’s car has a four-stroke engine with intake valves, and the same echo works on the way in. The air in the intake pipe gets moving as the piston draws it in, and keeps moving after the piston slows, packing extra air into the cylinder before the valve shuts. The pull at the valve also sends a pulse of low pressure up the pipe; at the pipe’s open end it turns back as a push.</p>
+  <p data-pid="8a0fb9">Take as given for this engine that the push is wanted 120 degrees of crank after the pull begins, and that sound in the cool intake air runs at 340 metres a second. Footing 4’s length rule gives two lengths for two speeds.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s two intake lengths">
+L = \dfrac{340 \times 120}{12N} = \dfrac{3400}{N} @@ footing 4’s rule
+N = 3400:\ L = 1 \text{ m} @@ long pipe, low speeds
+\htmlClass{new}{N = 6800:\ L = 0.5 \text{ m}} @@ short pipe, high speeds
+  </pre>
+  <p data-pid="984a07">A flap inside the intake switches the air between a long path and a short one as the engine speeds up, so it rides one band and then the other. The pipe’s open end is flared like a trumpet: the air enters smoothly, and the flare sets where the pulse turns back. Two-length technique: <b>where one tuned length gives one band, switch between lengths, each set by the length rule for its own band, to keep the echo helping over a wider spread of engine speeds.</b></p>
+<div class="eqline c6" data-tex="\text{longer pipe} \Rightarrow \text{lower band}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·auto.6.1</span><span class="ph understand">understand</span>How does an intake pipe use the moving air and its echo to pack the cylinder, and why does switching between two lengths widen the speeds where it helps?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="16auto7">
+  <h2 class="sthead"><span class="stno">16auto7</span>Moves to Watch Out For</h2>
+  <p data-pid="228324">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{the transfer opens first}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the exhaust edge is higher, so it opens first and the burnt gas rushes out before fresh charge comes in (16auto1)
+\text{aim the fresh charge at the exhaust}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; that gives it the short way across; aim it away along the longest path (16auto2)
+\text{send twice the charge, keep twice}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; at most one cylinder is kept; the rest goes out the exhaust (16auto3)
+\text{mixing keeps all it is sent}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; each puff pushed out under mixing carries fresh charge with it (16auto3)
+L = c\,\theta / 6N\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the echo goes there and back, so the length is half that (16auto4)
+\text{a longer pipe is better everywhere}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it moves the band to lower speeds and gives up the top (16auto5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">16·auto.7.1</span><span class="ph understand">understand</span>Which move above forgets that the echo travels to the end of the pipe and back, and what does the length rule become when it is put right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">16·auto.8.1</span><span class="tagq">do</span>Given a piston’s drop at each crank angle and the top edges of an exhaust port and a transfer port, mark the timing circle and find how long the exhaust is open alone at the start and at the end.</div>
+  <div class="chq"><span class="chid">16·auto.8.2</span><span class="tagq">make</span>Make up port edges, a speed of sound and a pipe length so that the echo lands in the escape window over a band of engine speeds of your choosing.</div>
+  <div class="chq"><span class="chid">16·auto.8.3</span><span class="tagq">converse</span>An echo lands in the useful window at two engine speeds. Decide whether it must land there at every speed between them, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">16·auto.8.4</span><span class="tagq">edge</span>Let the delivery share grow very large. Say what each of the two bounds on the fresh share does, and what becomes of the fresh charge sent but not kept.</div>
+  <div class="chq"><span class="chid">16·auto.8.5</span><span class="tagq">open</span>Real cylinders neither push cleanly nor mix fully. Say what you would measure to place an engine between the two pictures, and what a single number for “how near a clean push” would have to capture.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r16strc4.html">← 16·strc4 · how much load brings a frame down?</a><a href="r16concl.html">16·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="1c24a5">The piston’s top and bottom are <b>top dead centre</b> and <b>bottom dead centre</b>, and the timing circle is a <b>port timing diagram</b>. The burnt gas rushing out first is <b>blowdown</b>, sweeping the cylinder is <b>scavenging</b>, and short-cutting is <b>short-circuiting</b>. The three ways are <b>cross scavenging</b> (with a deflector on the piston), <b>loop scavenging</b> (<b>Schnuerle porting</b>) and <b>uniflow scavenging</b>. The delivery share is the <b>delivery ratio</b> Λ, the fresh share the <b>scavenging efficiency</b>, and the two pictures the <b>perfect displacement</b> and <b>perfect mixing</b> models, the second giving 1 − e^(−Λ). The pipe is a <b>tuned exhaust</b> or <b>expansion chamber</b>, its cones the <b>diffuser</b> and the <b>baffle cone</b>, and the push a <b>plugging pulse</b>; the draw left behind the burst is the <b>Kadenacy effect</b>. The packing on the way in is the <b>inertial supercharging effect</b> or <b>ram effect</b>, the switched pipe a <b>variable-length intake manifold</b>, and the flared mouth a <b>velocity stack</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="dbddeb">Dugald Clerk ran a two-stroke engine around 1880, and Joseph Day sent the charge through the sealed space under the piston in the 1890s. Bertram Hopkinson set out the perfect mixing picture in 1914. Adolf Schnürle patented loop scavenging in the 1920s, and it spread through small engines from the 1930s. Michel Kadenacy described the draw behind the burst in the 1930s, and Walter Kaaden, at MZ in the 1950s, built the expansion chamber into racing two-strokes. Switched intake lengths reached production cars in the 1980s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

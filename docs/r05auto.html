@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5·auto · In What Order Do the Cylinders Fire?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r05strc2.html">← 5·strc2 how is a wall built from stone and earth?</a><a href="r05marine.html">next: 5·marine how do boats of different speeds race fairly? →</a></p>
+  <div class="tags"><span class="tag auto">5·auto · cars</span></div>
+  <h1>In What Order Do the Cylinders Fire?</h1>
+  <p data-pid="42fd0d">In what order do the cylinders fire? In a car engine, each cylinder takes in air and fuel, squeezes it, burns it, and pushes the burnt gas out, and only the burning gives the crank a push. If the pushes bunch together the engine shakes and the crank is twisted hard in one place; if they come at even gaps it runs smoothly. This page divides the cycle’s turning into equal gaps with 5c’s fractions, finds the orders a crank allows, sifts them for orders that keep neighbouring cylinders apart, tests which angles between the two banks of a V engine can fire evenly, and finds why a ring of cylinders round one crank must have an odd count.</p>
+  <p class="gesture" data-pid="c39509">Measure the turning of the crank in degrees, a full turn being 360 (5j4). One cycle takes two turns, so divide 720 degrees by the number of cylinders for the even gap. Mark which cylinders reach the top together, list the orders in stages (4k6), and strike out any order that fires two neighbours one after the other. For a ring, step round it by two and see whether you come back before every cylinder has had its turn.</p>
+</header>
+
+<section class="class step" data-step="5auto1">
+  <h2 class="sthead"><span class="stno">5auto1</span>One Push in Two Turns</h2>
+  <p data-pid="104e4a">Sarah’s car has four cylinders in a row. In each one a piston goes down drawing in air and fuel, up squeezing it, down again when it burns, and up again pushing the burnt gas out. Down, up, down, up: the crank under the pistons turns twice for each burning, and only one of the four strokes pushes.</p>
+  <p data-pid="e11ad9">From here on, a turn of the crank is measured in degrees, 360 to a full turn, as 5j4 measures any amount by a number of units. One cycle of a cylinder is two turns, 720 degrees, and each cylinder fires once in it. From here on, the <i>firing gap</i> is the turning between one cylinder firing and the next one firing.</p>
+  <pre class="lines" data-k="ember" data-label="this page: even gaps in a four-stroke">
+\text{gap} = 720 \div n \text{ degrees} @@ n cylinders, one cycle (5c11)
+n = 4:\ 720 \div 4 = 180 @@ half a turn
+n = 6:\ 720 \div 6 = 120 @@ a third of a turn
+\htmlClass{new}{n = 8:\ 720 \div 8 = 90} @@ a quarter turn
+  </pre>
+  <p data-pid="f01632">Even-gap technique: <b>an engine whose cylinders each fire once in two turns fires evenly when the firings are 720 degrees divided by the number of cylinders apart; an engine that fires every turn uses 360 degrees in place of 720.</b> Sarah’s four fires every half turn, so the crank gets two pushes each turn.</p>
+  <p data-pid="96fc9d">Fewer cylinders mean longer gaps: a single cylinder pushes once and coasts for a turn and a half on a heavy wheel. That is why engines with more cylinders run more smoothly, and why the gap, not the count, is what a driver feels.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·auto.1.1</span><span class="ph understand">understand</span>How is the even firing gap of an engine found from its number of cylinders, and what changes when each cylinder fires every turn?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5auto2">
+  <h2 class="sthead"><span class="stno">5auto2</span>The Crank Decides Who Can Fire</h2>
+  <p data-pid="13f291">Under Sarah’s four pistons the crank has four arms, called throws, each carrying one piston’s rod. Cylinders 1 and 4, at the two ends, sit on throws that point the same way; cylinders 2 and 3, in the middle, sit on throws half a turn round from them. So 1 and 4 reach the top together, and so do 2 and 3.</p>
+  <p data-pid="b4f485">When two pistons reach the top together, one has just squeezed its charge and fires, and the other has just pushed out its gas. One turn later they meet at the top again with their jobs swapped. Set the turning at 0 when cylinder 1 fires, and look every half turn.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>degrees</th><th>at the top</th><th>who can fire</th></tr>
+    <tr><th>0</th><td>1 and 4</td><td>1</td></tr>
+    <tr><th>180</th><td>2 and 3</td><td>2 or 3</td></tr>
+    <tr><th>360</th><td>1 and 4</td><td>4: 1 fired a turn ago</td></tr>
+    <tr><th>540</th><td>2 and 3</td><td>the one of 2 and 3 not yet fired</td></tr>
+  </table></div>
+  <p data-pid="ac488c">Only two orders survive: 1, 3, 4, 2 and 1, 2, 4, 3. From here on, a <i>firing order</i> is the list of cylinders in the order they fire, starting from cylinder 1. Crank technique: <b>cylinders whose throws point the same way reach the top together, one firing and the other a turn later; so the crank fixes which pair fires at each gap, and the firing order only chooses within each pair in the first turn.</b></p>
+<div class="eqline c6" data-tex="1, 3, 4, 2 \quad\text{or}\quad 1, 2, 4, 3"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·auto.2.1</span><span class="ph understand">understand</span>How does the way the throws of a crank point decide which cylinders may fire at each gap?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5auto3">
+  <h2 class="sthead"><span class="stno">5auto3</span>Keeping Neighbours Apart</h2>
+  <p data-pid="fbd507">Randy’s car has six cylinders in a row. Its crank pairs them by throws: 1 with 6, 2 with 5, 3 with 4, the three pairs a third of a turn apart. The pair 2 and 5 comes to the top 120 degrees after 1 and 6, and the pair 3 and 4 at 240.</p>
+  <p data-pid="33acc6">Make the order in stages (4k6): at 120 degrees, 2 or 5 fires; at 240, 3 or 4; the next turn repeats the pairs with their jobs swapped, so the rest is forced. Two choices, then two choices: four orders.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>firing order</th><th>two neighbours in a row?</th></tr>
+    <tr><th>1, 2, 3, 6, 5, 4</th><td>yes: 1 then 2</td></tr>
+    <tr><th>1, 2, 4, 6, 5, 3</th><td>yes: 1 then 2</td></tr>
+    <tr><th>1, 5, 3, 6, 2, 4</th><td>no</td></tr>
+    <tr><th>1, 5, 4, 6, 2, 3</th><td>yes: 5 then 4</td></tr>
+  </table></div>
+  <p data-pid="ff8edf">Two neighbouring cylinders firing one after the other push on the same stretch of crank twice running and draw on the same stretch of the air pipe. Neighbour technique: <b>list the orders the crank allows, in stages, and keep only those in which no two cylinders side by side fire one after the other, counting the last back round to the first.</b> For Randy’s crank exactly one order is left, 1, 5, 3, 6, 2, 4.</p>
+<div class="eqline c6" data-tex="2 \times 2 = 4 \text{ orders, one kept}"></div>
+  <p data-pid="fc9726">Look at the order kept: 1, 3, 2 are in the front half of the engine and 5, 6, 4 in the back half, and the order goes front, back, front, back. Keeping neighbours apart sends the pushes from one end of the crank to the other in turn.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·auto.3.1</span><span class="ph understand">understand</span>How are the orders a crank allows listed, and what rule sifts out the ones that fire neighbours one after the other?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5auto4">
+  <h2 class="sthead"><span class="stno">5auto4</span>Two Banks on One Crank</h2>
+  <p data-pid="df9962">Mike’s motorcycle has two cylinders set in a V, an eighth of a turn apart, 45 degrees, and both rods share one throw. It has a lumpy beat that riders know at once. Why is it not even?</p>
+  <p data-pid="2298eb">From here on, the <i>bank angle</i> is the angle between the two rows of a V engine. As the shared throw turns, it comes under the first cylinder and then, a bank angle later, under the second. So the second fires the bank angle after the first, or the bank angle and a full turn after it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s engine">
+\text{even gap} = 720 \div 2 = 360 @@ two cylinders
+\text{second fires at } 45 + 360 = 405 @@ a turn and the bank angle
+\htmlClass{new}{\text{gaps } 405,\ 720 - 405 = 315} @@ uneven
+  </pre>
+  <p data-pid="6b6e75">Bank-angle technique: <b>in a V engine whose two banks share each throw, even firing is possible only when the bank angle is a whole number of firing gaps.</b> A two-cylinder V would need a bank angle of a whole turn, so it never fires evenly. A V8 has gaps of 90 degrees and is built with a 90 degree bank angle; a V12 has gaps of 60 and a 60 degree bank angle.</p>
+<div class="eqline c6" data-tex="\text{V8: } 720 \div 8 = 90 = \text{bank angle}"></div>
+  <p data-pid="de56f8">A flat engine lays its two banks opposite each other, half a turn apart, and usually gives every cylinder a throw of its own. Then the throws, not the bank angle, set the gaps: a flat four fires every half turn, in the order 1, 4, 3, 2.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·auto.4.1</span><span class="ph understand">understand</span>When can a V engine whose banks share each throw fire evenly, and why can a V whose cylinders all share a single throw never do so?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5auto5">
+  <h2 class="sthead"><span class="stno">5auto5</span>A Ring of Odd Count</h2>
+  <p data-pid="b0c527">Joy and Claire look at an old aeroplane engine at a show: nine cylinders set round the crank like the spokes of a wheel, all pushing on one throw. As the crank turns once, the throw passes under each cylinder in turn round the ring, 40 degrees apart. Each cylinder fires once in two turns. Which order spaces the firings evenly?</p>
+  <p data-pid="f1b1b9">Firing round the ring, 1, 2, 3 and so on, would put all nine firings in one turn and none in the next. Instead, fire every other one. Cylinder k reaches the top at (k − 1) · 40 degrees, and again a turn later.</p>
+  <pre class="lines" data-k="ember" data-label="this page: every other cylinder, nine round one throw">
+1, 3, 5, 7, 9 \text{ at } 0, 80, 160, 240, 320 @@ the first turn
+2, 4, 6, 8 \text{ at } 400, 480, 560, 640 @@ the second turn
+1 \text{ again at } 720 @@ the cycle closes
+\htmlClass{new}{\text{every gap } 80 = 720 \div 9} @@ even
+  </pre>
+  <p data-pid="828620">With eight cylinders, stepping by two goes 1, 3, 5, 7 and back to 1: the even cylinders are never reached. Ring technique: <b>in a ring of cylinders on one throw, fire every other cylinder; this reaches every cylinder, with even gaps, before coming back to the first exactly when the count is odd, that is when the gcd of 2 and the count is 1 (4j12).</b> The general reason, for stepping by any number round a ring, waits for rung 43’s arithmetic on a clock.</p>
+  <p data-pid="eb30a4">Bigger engines of this kind have two rings, one behind the other, each with an odd count, such as two rings of seven. Each ring alone fires every other cylinder, and the two rings take turns.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·auto.5.1</span><span class="ph understand">understand</span>Why does firing every other cylinder round a ring on one throw give even gaps, and why must the count be odd?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="5auto6">
+  <h2 class="sthead"><span class="stno">5auto6</span>Moves to Watch Out For</h2>
+  <p data-pid="916352">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{four cylinders: one every } 360 \div 4\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; each cylinder fires once in two turns, so the gap is 720 divided by the count (5auto1)
+\text{fire a straight four } 1, 2, 3, 4\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; at the third gap only 1 and 4 are at the top, so 3 cannot fire (5auto2)
+\text{any order the crank allows will do}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the orders must still be sifted for neighbours fired one after the other (5auto3)
+\text{pick a V-twin’s bank angle to fire evenly}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; with a shared throw it would need a whole turn between the banks (5auto4)
+\text{eight round one throw, every other one}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; stepping by two comes back to 1 and never reaches the even cylinders (5auto5)
+\text{fire the ring } 1, 2, 3, \dots \text{ in turn}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; all the firings fall in one turn and none in the next (5auto5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">5·auto.6.1</span><span class="ph understand">understand</span>Which move above fires every other cylinder round a ring of even count, and what does it leave out?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">5·auto.7.1</span><span class="tagq">do</span>Find the even firing gap and the orders the crank allows for a longer straight engine whose throws pair the end cylinders and work inward, and sift them for neighbours.</div>
+  <div class="chq"><span class="chid">5·auto.7.2</span><span class="tagq">make</span>Make up a crank for a straight engine with an odd count of cylinders, one throw per cylinder, that fires evenly, and say how far apart its throws must point.</div>
+  <div class="chq"><span class="chid">5·auto.7.3</span><span class="tagq">converse</span>An order that keeps neighbours apart was found among those the crank allows. Decide whether, for every straight engine with paired throws, at least one allowed order keeps all neighbours apart, and give a reason or an engine where none does.</div>
+  <div class="chq"><span class="chid">5·auto.7.4</span><span class="tagq">edge</span>A ring of cylinders has an even count. Say what firing order, if any, could still give even gaps, and what the engine would have to change.</div>
+  <div class="chq"><span class="chid">5·auto.7.5</span><span class="tagq">open</span>Even gaps are not the whole story of a smooth engine: the shaking of the pistons themselves depends on how the throws are arranged. Say what you would measure to compare two firing orders that both have even gaps.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r05strc2.html">← 5·strc2 · how is a wall built from stone and earth?</a><a href="r05marine.html">5·marine · how do boats of different speeds race fairly? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="2277d9">The four strokes are the <b>four-stroke cycle</b> or <b>Otto cycle</b>: <b>intake</b>, <b>compression</b>, <b>power</b> and <b>exhaust</b>. The top of a piston’s travel is <b>top dead centre</b>. The crank is the <b>crankshaft</b>, its arms are <b>throws</b> carrying <b>crankpins</b>, and the firing gap is the <b>firing interval</b>; an engine with equal intervals is <b>even-firing</b>, and one without is <b>odd-firing</b>. The list is the <b>firing order</b>. The engines are the <b>straight-four</b> or <b>inline-four</b>, the <b>straight-six</b>, the <b>V-twin</b>, the <b>V8</b> (with a <b>cross-plane crankshaft</b>), the <b>V12</b> and the <b>flat-four</b> or <b>boxer</b>. A V6 whose bank angle is not a whole number of gaps uses a <b>split-pin crankshaft</b>, with each shared pin offset in two. The ring is a <b>radial engine</b>, its one throw carries a <b>master rod</b> with <b>articulating rods</b>, and two rings make a <b>two-row radial</b>. Stepping by two reaching every place round a ring of odd count is the fact that 2 is <b>coprime</b> to an odd number and so <b>generates</b> the clock of that number.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="a28ac5">Nicolaus Otto built the first working four-stroke engine in 1876, after Alphonse Beau de Rochas had set out the cycle in a patent of 1862. Charles Manly built a five-cylinder radial in 1901 from a design by Stephen Balzer, and radials of seven and nine cylinders drove propellers for the following half century. Cadillac sold the first widely made V8 car in 1914, and brought in the cross-plane crankshaft in the 1920s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

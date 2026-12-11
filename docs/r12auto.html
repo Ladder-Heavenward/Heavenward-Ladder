@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12·auto · How Should a Vehicle Share Its Load?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r12aero.html">← 12·aero how does a helicopter stop itself spinning?</a><a href="r12marine.html">next: 12·marine how do you launch and rig a ship? →</a></p>
+  <div class="tags"><span class="tag auto">12·auto · cars</span></div>
+  <h1>How Should a Vehicle Share Its Load?</h1>
+  <p data-pid="63f48d">How should a vehicle share its load? A trailer leans on the car that tows it, the brakes of a car must share the stopping between its axles, a rover’s six wheels share its weight over rocks, a differential shares the engine’s push between two wheels, and a robot shares its speed between two sides to turn. Each is a balance of turning effects, 12phys3’s weight times distance, or a ratio of two amounts. This page places a trailer’s load by turning effects about its axle, splits braking between the axles with 12mech31’s load move, shares a rover’s weight down pinned beams with 12strc2’s reverse ratio, finds how much push a differential can pass when one wheel slips, and finds where a vehicle steered by two speeds turns.</p>
+  <p class="gesture" data-pid="f56c85">Pick the place to take turning effects about: an axle, a pivot, a pin. Write the turning effect of every load about it and set the sum to nothing; each push then follows by 12phys2’s ratio. Where the question is about grip, ask each wheel whether its load times its grip share still covers what it is asked to give.</p>
+</header>
+
+<section class="class step" data-step="12auto1">
+  <h2 class="sthead"><span class="stno">12auto1</span>Where to Put the Load in a Trailer</h2>
+  <p data-pid="8a5f2c">Claire tows a trailer with one axle. Empty, it weighs 8,000 N, with its balance point 0.5 m ahead of the axle; the hitch is 3 m ahead of the axle. She has a crate of 2,000 N to put in. The trailer stands on its axle and on the car’s tow ball, so it is a beam on two supports.</p>
+  <p data-pid="b8c75b">From here on, the <i>hitch load</i> is the push down of the trailer on the tow ball. Take turning effects about the trailer’s axle: the hitch load times 3 m matches the sum of each weight times its distance ahead of the axle. A common rule asks for a hitch load of 10 to 15 percent of the trailer’s weight; for 10,000 N, 1,000 to 1,500 N.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Claire’s trailer, aiming for 1200 N">
+1200 \times 3 = 3600 @@ hitch load times its arm
+8000 \times 0.5 = 4000 @@ the empty trailer’s share
+4000 + 2000x = 3600 @@ x: the crate’s place
+\htmlClass{new}{x = -0.2 \text{ m}} @@ 0.2 m behind the axle
+  </pre>
+  <p data-pid="2a22ac">For 1,000 N the crate goes 0.5 m behind the axle, and for 1,500 N 0.25 m ahead of it, so any place in between will do. The hitch load presses on the car behind its back axle, so it lifts the car’s front as 5mech36’s hitch lifted a tractor’s: on Claire’s car, with the ball 1 m behind a back axle and 2.7 m between axles, 1,200 N takes about 440 N off the front wheels.</p>
+  <p data-pid="8d99bf">Tongue technique: <b>the hitch carries the trailer’s weight times its balance point’s distance ahead of the trailer’s axle, over the hitch’s distance ahead of it; load so that this is about 10 to 15 percent of the trailer’s weight.</b> Too little, or a balance point behind the axle, and the trailer’s axle is the gripping wheel with the balance point behind it, so by 12mech38 its swerves feed themselves and it sways. Too much, and the car’s front wheels lose load they need to steer and brake.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·auto.1.1</span><span class="ph understand">understand</span>How is the load on a hitch found from where the weight sits in a trailer, and what goes wrong when it is too small or too large?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12auto2">
+  <h2 class="sthead"><span class="stno">12auto2</span>Sharing the Braking Between the Axles</h2>
+  <p data-pid="cfed79">Evita’s car weighs 12,000 N, parked with 7,200 N on the front axle and 4,800 N on the back. Its balance point is 0.5 m up, and its axles are 2.5 m apart. On a dry road its tyres have a grip share of 1.0; on a wet one, 0.5.</p>
+  <p data-pid="ff3f15">Braking as hard as the grip allows slows the car by the grip share times g, so by 12mech31 it moves load forward by the weight times the grip share times 0.5 over 2.5. Both axles lock at once only if each axle brakes in proportion to the load it carries at that moment. From here on, the <i>front share</i> is the front axle’s part of the braking.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Evita’s car, front share at the limit">
+12\,000 \times 1.0 \times 0.5 \div 2.5 = 2400 @@ dry: load moved forward
+(7200 + 2400) \div 12\,000 = 0.8 @@ dry: front share
+(7200 + 1200) \div 12\,000 = 0.7 @@ wet: front share
+\htmlClass{new}{\text{front share} = 0.6 + 0.2 \times \text{grip}} @@ a straight line (9e)
+  </pre>
+  <p data-pid="fb0e7c">Her brakes are built with a fixed split. Set at 70 to 30, on the dry road the back is asked for 30 percent of 12,000 N, 3,600 N, but carries only 2,400 N while braking, so the back wheels lock first. Set at 80 to 20, on the wet road the front locks first: it is asked for 80 percent, while it can give only 8,400 times 0.5, 4,200 N, so the car stops a little less hard than the road allows.</p>
+  <p data-pid="5497ca">Brake-split technique: <b>braking at the limit of grip locks both axles together only when the front share equals the front axle’s load while braking over the weight, which grows in a straight line with the grip share; with a fixed split, the axle given more than that share locks first.</b> Back wheels locked first leave a car spinning by 12mech38, so a fixed split is set for the grippiest road, and the front locks first on every other. A valve that trims the back brakes above a set pressure, or a computer that sets each axle’s share, brings the split closer to the line.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·auto.2.1</span><span class="ph understand">understand</span>Why does the best split of braking between the axles change with the road’s grip, and which axle locks first when the split is fixed?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12auto3">
+  <h2 class="sthead"><span class="stno">12auto3</span>Six Wheels on Pinned Beams</h2>
+  <p data-pid="e8fa57">A rover made to cross rocky ground on another world carries its body on three wheels each side, with no springs. On each side a long beam, pivoted to the body, carries the back wheel at one end and, at the other, a short beam on a second pivot; the short beam carries the middle and front wheels. On a test model each side bears 300 N.</p>
+  <p data-pid="98cbea">From here on, the long beam is the <i>rocker</i> and the short one the <i>bogie</i>. Each beam turns freely on its pin, so each holds no turning effect, and 12strc2 shares each pin’s load between the two ends of its beam in the reverse ratio of the distances. On the model the body’s pin is 0.4 m from the back wheel and 0.2 m from the bogie’s pin, and the bogie’s pin is midway between its wheels.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one side of the model, 300 N">
+300 \times 0.2 \div 0.6 = 100 \text{ N} @@ back wheel
+300 \times 0.4 \div 0.6 = 200 \text{ N} @@ down to the bogie’s pin
+\htmlClass{new}{200 \div 2 = 100 \text{ N each}} @@ middle and front wheels
+  </pre>
+  <p data-pid="be43a8">Rocker-bogie technique: <b>on beams joined by free pins, each pin’s load is shared between the two ends of its beam in the reverse ratio of their distances from it; so a body pin twice as far from the lone wheel as from the bogie’s pin gives every wheel a third of the side’s load.</b> When the front wheel climbs a stone, the bogie tips on its pin and both its wheels stay down. A straight beam that tips shortens both level distances by the same share, so the shares hardly change, and no wheel is lifted off or pressed harder, as a sprung wheel on a bump would be.</p>
+  <p data-pid="f6a4a5">The two rockers are joined across the body by a bar and gears that hold the body at the mean of the two rockers’ tilts, 5mech23’s averaging again: when one side climbs, the body tilts half as much.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·auto.3.1</span><span class="ph understand">understand</span>How do free pins share a rover’s weight among its wheels, and why does every wheel stay loaded when one climbs a step?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12auto4">
+  <h2 class="sthead"><span class="stno">12auto4</span>A Differential When One Wheel Slips</h2>
+  <p data-pid="1c523b">Terry’s car is driven by its back wheels through 5mech23’s differential. One back wheel stands on ice, with grip share 0.1, the other on dry road, with 0.9; each carries 3,000 N. The engine has plenty to give. How much push can reach the road?</p>
+  <p data-pid="6dd3d0">Inside the differential each small pinion is pushed by the two side gears, one on each side of its pin, at equal distances. By 12phys2 it balances only when the two pushes are equal, so the two wheels always get equal turning effects. The ice wheel spins at 300 N, and the dry wheel gets 300 N too.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Terry’s back axle, pushes at the road">
+\text{open: } 300 + 300 = 600 \text{ N} @@ the weaker wheel sets both
+\text{bias 3: } 300 + 900 = 1200 \text{ N} @@ the stronger may take 3 times
+\htmlClass{new}{\text{locked: } 300 + 2700 = 3000 \text{ N}} @@ each wheel to its own grip
+  </pre>
+  <p data-pid="496cda">From here on, a differential’s <i>bias ratio</i> is the most that one wheel’s turning effect may be over the other’s; rubbing plates or angled gears inside let it pass 1. Bias technique: <b>an open differential gives both wheels the same turning effect, so the pair can pass only twice what the weaker wheel can grip; a bias ratio lets the stronger take up to that ratio times the weaker’s, and a lock lets each take its own grip, at the price of making the wheels turn together.</b></p>
+  <p data-pid="3c1bed">That price is paid in bends. By 5mech23 the outer wheel must turn faster; locked, one tyre scrubs and the car pushes straight on. With four wheels driven, the front and back axles also roll different distances in a bend, so a car with a locked link between them winds up its shafts on a dry road. A third differential between the axles, or a coupling that slips until one axle spins, lets them differ.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·auto.4.1</span><span class="ph understand">understand</span>Why can an open differential pass only twice what the weaker wheel can grip, and what does locking it cost in a bend?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12auto5">
+  <h2 class="sthead"><span class="stno">12auto5</span>Steering by Two Speeds</h2>
+  <p data-pid="30c549">Mike’s floor-cleaning robot has two driven wheels 0.24 m apart and no steering. It turns by running them at different speeds: left 0.3 m/s, right 0.2 m/s. About which point does it turn?</p>
+  <p data-pid="8ef645">A body turning about a point carries each of its places round in the same time, so each moves at a speed in proportion to its distance from that point. The turning point lies on the line through the two wheels. Call its distance from the robot’s middle R; the left wheel is R + 0.12 from it, the right wheel R minus 0.12.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Mike’s robot, track 0.24 m">
+\tfrac{0.3}{R + 0.12} = \tfrac{0.2}{R - 0.12} @@ speed over distance, the same
+0.3R - 0.036 = 0.2R + 0.024 @@ multiply out
+\htmlClass{new}{R = 0.06 \div 0.1 = 0.6 \text{ m}} @@ to the right of its middle
+  </pre>
+  <p data-pid="af2130">The same working with letters gives half the track times the sum of the speeds over their difference. Two-speed technique: <b>a vehicle steered by the speeds of its two sides turns about a point on the line through its wheels, at a distance from its middle of half the track times the sum of the side speeds over their difference; equal speeds go straight, one side stopped pivots about that side, and equal and opposite speeds spin on the spot.</b></p>
+<div class="eqline c6" data-tex="R = \tfrac{\text{track}}{2} \cdot \tfrac{v_1 + v_2}{v_1 - v_2}"></div>
+  <p data-pid="5419ff">A tracked digger or a snow groomer steers by the same law, but its tracks must skid sideways to turn, so it turns wider than the rule says and spends much of its power in the skid. 12mech37 turned a car by unequal forces on its sides; here the sides’ speeds fix the turn.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·auto.5.1</span><span class="ph understand">understand</span>Where does a vehicle steered by the speeds of its two sides turn, and what happens when the speeds are equal, when one is zero, and when they are opposite?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12auto6">
+  <h2 class="sthead"><span class="stno">12auto6</span>Moves to Watch Out For</h2>
+  <p data-pid="a580ee">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{heavy crate at the very back}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; a balance point behind the trailer’s axle lifts the hitch and the trailer sways (12auto1)
+\text{one brake split suits every road}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the best front share grows with the grip share (12auto2)
+\text{let the back wheels lock first}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; back wheels locked first leave the car spinning; the front should lock first (12auto2)
+\text{the wheel on a stone carries more}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; free pins keep the shares set by the distances (12auto3)
+\text{open differential: drive goes to the grip}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; both wheels get the same turning effect, set by the weaker (12auto4)
+\text{lock the differential on a dry road} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it grips, but tyres scrub and shafts wind up in bends (12auto4)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·auto.6.1</span><span class="ph understand">understand</span>Which move above trusts an open differential to send the engine’s push to the wheel that grips, and how is the push shared instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">12·auto.7.1</span><span class="tagq">do</span>Choose a trailer’s weight, the places of its axle, hitch and balance point, and one heavy item to load, and find every place the item may go for the hitch load to fall within the usual share.</div>
+  <div class="chq"><span class="chid">12·auto.7.2</span><span class="tagq">make</span>Make a layout of beams on free pins that shares one side’s load equally among four wheels, and say where every pin goes.</div>
+  <div class="chq"><span class="chid">12·auto.7.3</span><span class="tagq">converse</span>Equal side speeds make a vehicle go straight. Decide whether a vehicle going straight must have equal side speeds, and give a reason or a case.</div>
+  <div class="chq"><span class="chid">12·auto.7.4</span><span class="tagq">edge</span>Say what the best front share of braking becomes as the road’s grip falls toward nothing, and why it takes that value.</div>
+  <div class="chq"><span class="chid">12·auto.7.5</span><span class="tagq">open</span>Tracked vehicles skid as they turn and so turn wider than the two-speed rule says. Say how you would measure the shortfall on real ground, and what you would expect it to depend on.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r12aero.html">← 12·aero · how does a helicopter stop itself spinning?</a><a href="r12marine.html">12·marine · how do you launch and rig a ship? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="639658">The hitch load is the <b>tongue weight</b> (hitch weight) on the <b>tow ball</b>, and the 10 to 15 percent rule is the usual guidance for a conventional trailer; the swerve that feeds itself is <b>trailer sway</b>. The split of braking is <b>brake balance</b> or <b>brake bias</b>, the line of best splits the <b>ideal brake force distribution</b>; the valve that trims the back brakes is a <b>proportioning valve</b>, and the computer’s version is <b>electronic brakeforce distribution</b>. The pinned beams are the <b>rocker-bogie</b> suspension, with its <b>rocker</b>, <b>bogie</b> and <b>differential bar</b>. The ordinary differential is an <b>open differential</b>; one with a bias ratio is a <b>limited-slip differential</b>, its ratio the <b>torque bias ratio</b>, and one kind with angled gears is the <b>Torsen</b>. A differential that can be fixed is a <b>locking differential</b>; the third differential is a <b>centre differential</b>, the slipping link a coupling such as <b>Haldex Traction</b>, and the shafts’ fight in a bend is <b>driveline windup</b>. Steering by two speeds is <b>differential steering</b> or <b>skid steering</b>, used by <b>skid-steer loaders</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="ded412">Vernon Gleasman patented the gearing behind the Torsen differential in the 1950s, and Haldex Traction came into production cars in 1998. Louis and Cyril Keller built the first skid-steer loader in 1957, for a turkey farm. Donald Bickler designed the rocker-bogie at the Jet Propulsion Laboratory; it rolled on Mars under the small rover Sojourner in 1997 and under the larger rovers since.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9·rail · How Does a Railway Climb and Cross Roads?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r09meas2.html">← 9·meas2 how is a telescope folded?</a><a href="r09space.html">next: 9·space is it worth reusing it in space? →</a></p>
+  <div class="tags"><span class="tag rail">9·rail · trains</span></div>
+  <h1>How Does a Railway Climb and Cross Roads?</h1>
+  <p data-pid="55a999">How does a railway climb and cross roads? Steel wheels on steel rails roll with very little drag, which is why one engine can pull a long train, and also why it cannot pull that train up a steep hill. A railway climbs gently, and a gentle climb needs a long track. This page measures a climb as rise over run, the step of 9e4’s linear functions, folds the length it needs into a valley with horseshoes, loops and zig zags, finds where grip runs out, counts a curve as extra climb with 5j3’s inverse proportion, and sets the bells at a level crossing so that every train warns in time.</p>
+  <p class="gesture" data-pid="352bec">Divide the height by the grade to get the track a climb needs, and find that track by turning the line back on itself. Where curves or speed come in, change them into the same units, extra grade or seconds of warning, and add.</p>
+</header>
+
+<section class="class step" data-step="9rail1">
+  <h2 class="sthead"><span class="stno">9rail1</span>Height Over Grade Is Track</h2>
+  <p data-pid="dca82c">Randy plans a line from a valley town up to a pass 300 m higher. The engines he will use can haul a full train up a climb of 1 m in every 50 m, but no steeper. The valley floor gives him only 6 km to climb in.</p>
+  <p data-pid="362eb6">From here on, a line’s <i>grade</i> is its rise over its run, the step of a straight line on a graph of height against distance (9e4), and its <i>steepest grade</i> is the most its trains are allowed to meet. On gentle climbs the run along the ground and the length along the track are nearly the same.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the track Randy needs">
+\text{track} = \tfrac{\text{height}}{\text{grade}} @@ the step run backwards
+\tfrac{300}{1/50} = 300 \times 50 = 15\,000 \text{ m} @@ 15 km
+\htmlClass{new}{15 - 6 = 9 \text{ km}} @@ to be found by folding
+  </pre>
+  <p data-pid="d8ce5c">Grade technique: <b>a line climbing a height at a steepest grade needs at least the height over the grade of track; where the valley is shorter, the rest must be found by turning the line back on itself.</b> Halving the grade doubles the track, so the steepest grade is chosen first and everything else follows from it.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·rail.1.1</span><span class="ph understand">understand</span>How much track does a climb need at a given steepest grade, and what must be done when the valley is shorter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9rail2">
+  <h2 class="sthead"><span class="stno">9rail2</span>Horseshoes and Loops</h2>
+  <p data-pid="75a8e6">Partway up, a side valley runs 2 km into the hills. Randy turns the line up one side of it, round its head and back down the other side, still climbing. From here on, a turn like that is a <i>horseshoe</i>. It adds about twice the side valley’s depth: 4 km.</p>
+  <p data-pid="8bc6da">Where no side valley helps, the line can run round a full circle and cross over itself on a bridge. From here on, that is a <i>loop</i>. A loop of radius R adds the way round a circle, two π R, where π is 5c12’s way round over way across.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one loop of radius 300 m">
+2 \times \pi \times 300 \approx 1885 \text{ m} @@ track added
+1885 \times \tfrac{1}{50} \approx 38 \text{ m} @@ height climbed in one turn
+\htmlClass{new}{38 > 7} @@ clears the track beneath
+  </pre>
+  <p data-pid="baaee5">The line must be high enough above itself to pass under the bridge: about 7 m. Randy now has 4 km from the horseshoe and needs 5 km more, so he lays three loops, about 5.7 km.</p>
+  <p data-pid="a81846">Fold technique: <b>a horseshoe adds about twice the depth of the side valley it rounds; a full loop of radius R adds two π R of track, and it climbs that length times the grade, which must be more than the height the line needs to cross over itself.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·rail.2.1</span><span class="ph understand">understand</span>How much track does a horseshoe add, and how much does a full loop add and climb, and what must the climb of one turn clear?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9rail3">
+  <h2 class="sthead"><span class="stno">9rail3</span>Zig Zags</h2>
+  <p data-pid="4812d3">Higher up, the hillside is a steep face with no room for a curve. Randy lays straight legs across it, each ending in a short dead end. The train runs up the first leg into the dead end, the points are changed, and it runs backwards up the next leg. From here on, that is a <i>zig zag</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a 120 m face, legs of 1.5 km at 1 in 40">
+1500 \times \tfrac{1}{40} = 37.5 \text{ m} @@ each leg climbs
+\tfrac{120}{37.5} = 3.2 @@ so 4 legs
+\htmlClass{new}{4 \text{ legs, } 3 \text{ reversals}} @@ a stop at each
+  </pre>
+  <p data-pid="1079d0">Each reversal costs a stop and a change of direction, and the train’s length must fit in every dead end. So zig zags suit short trains and short climbs, and loops suit busy lines.</p>
+  <p data-pid="74162c">Zig-zag technique: <b>a zig zag climbs by straight legs, each rising its length times the grade, joined by dead ends where the train reverses; the legs needed are the height over one leg’s climb, rounded up, and there is one reversal fewer than legs.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·rail.3.1</span><span class="ph understand">understand</span>How is the number of legs and reversals of a zig zag found, and what does it cost against a loop?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9rail4">
+  <h2 class="sthead"><span class="stno">9rail4</span>When Grip Runs Out</h2>
+  <p data-pid="87ebf4">The last stretch to the pass is a slope of 1 in 8. Randy’s engine weighs 80 t, all of it on its driving wheels, and steel on steel grips with about a fifth of the weight pressing down: the engine can pull with the weight of 16 t.</p>
+  <p data-pid="e747e8">On a gentle slope, the pull needed to hold a train from rolling back is very nearly its whole weight times the grade. The exact relation needs rung 21’s sines; at railway grades the difference is too small to matter.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the most weight the engine can take up">
+M \times g \le 16 @@ pull needed within grip (8g4)
+g = \tfrac{1}{50}:\ M \le 800 \text{ t} @@ engine and train
+g = \tfrac{1}{8}:\ M \le 128 \text{ t} @@ a short train
+\htmlClass{new}{g = \tfrac{1}{5}:\ M \le 80 \text{ t}} @@ the engine alone
+  </pre>
+  <p data-pid="f4b6c7">At a grade equal to the grip share the engine can lift only itself, and a heavier engine does not help, since its grip grows with its weight. Past that, a toothed rail laid between the running rails meshes with a cog wheel under the engine, so the pull is limited by the teeth and not by grip. Another way is a raised middle rail squeezed from both sides by flat wheels on springs, which adds grip without adding weight.</p>
+  <p data-pid="b27f4e">Grip technique: <b>a train climbs by grip alone while its whole weight times the grade is no more than the weight on its driving wheels times the grip share; past that a toothed rail, or a squeezed middle rail, supplies the pull.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·rail.4.1</span><span class="ph understand">understand</span>What limits the grade a train can climb by grip alone, and how do a toothed rail and a squeezed middle rail get past that limit?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9rail5">
+  <h2 class="sthead"><span class="stno">9rail5</span>A Curve Counts as Climb</h2>
+  <p data-pid="774baa">A train on a curve drags harder than on a straight, because the wheels on a fixed axle must slip a little and the flanges rub. Measured on many lines, the extra drag acts like extra grade, and it goes inversely (5j3) with the curve’s radius.</p>
+  <p data-pid="0bd9ed">From here on, a curve’s <i>climb worth</i> is the grade that would drag as much. A common rule makes it about 700 over the radius in metres, in parts per thousand. The steepest grade is 20 parts per thousand, 1 in 50.</p>
+  <pre class="lines" data-k="ember" data-label="this page: easing the grade on curves">
+\tfrac{700}{350} = 2 @@ a 350 m curve, per thousand
+20 - 2 = 18 @@ the grade allowed on it
+\tfrac{700}{300} \approx 2.3,\ \ 20 - 2.3 = 17.7 @@ one of the 300 m loops
+\htmlClass{new}{1885 \times \tfrac{17.7}{1000} \approx 33 \text{ m}} @@ each loop climbs less
+  </pre>
+  <p data-pid="b9a5ec">Randy’s loops each climb 33 m, not 38, and still clear the bridge. The lost height must be made up elsewhere, so curves add to the track a climb needs.</p>
+  <p data-pid="2680b5">Curve technique: <b>a curve drags like a grade inversely proportional to its radius; on a curve, ease the grade until grade plus climb worth equals the steepest grade, so the engine never meets more than it can pull.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·rail.5.1</span><span class="ph understand">understand</span>How is a curve turned into an equal grade, and why must the grade on a curve be eased?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9rail6">
+  <h2 class="sthead"><span class="stno">9rail6</span>Warning From a Fixed Place</h2>
+  <p data-pid="1d34d1">Where Randy’s line crosses a road, lights flash and bells ring before a train comes, and barriers drop. The road needs at least 25 seconds of warning. The fastest train runs at 40 m a second. The simplest way puts a detector on the track a fixed distance out, and the bells start as a train passes it.</p>
+  <pre class="lines" data-k="ember" data-label="this page: where the detector goes">
+d = v_{\max} \times t @@ fastest speed times least warning
+40 \times 25 = 1000 \text{ m} @@ the detector
+\htmlClass{new}{\tfrac{1000}{10} = 100 \text{ s}} @@ a train at 10 m a second
+  </pre>
+  <p data-pid="b070f1">Warning time is the distance over the train’s speed: inverse proportion (5j3). The slow train warns four times as long as needed, and people waiting that long start to doubt the bells.</p>
+  <p data-pid="062717">Fixed-place technique: <b>a detector at a fixed distance must sit at the fastest train’s speed times the least warning; every slower train then warns longer, by the fastest speed over its own.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·rail.6.1</span><span class="ph understand">understand</span>Where must a fixed detector be placed for a level crossing, and what happens to the warning of slower trains?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9rail7">
+  <h2 class="sthead"><span class="stno">9rail7</span>Warning a Fixed Time Ahead</h2>
+  <p data-pid="ad4c11">A better box measures each train as it comes: how far away it is and how fast it is closing. It starts the bells when the distance over the speed falls to the warning time. From here on, that box is a <i>time keeper</i>.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two trains, 25 s each">
+\text{start when } \tfrac{\text{distance}}{\text{speed}} = 25 @@ the rule
+40 \times 25 = 1000 \text{ m} @@ the fast train
+\htmlClass{new}{10 \times 25 = 250 \text{ m}} @@ the slow train
+  </pre>
+  <p data-pid="c890a2">A train that slows to stop at a station short of the road keeps pushing its arrival later, so the box holds the bells off until it moves on. Fixed signs cannot do this. A board telling the driver where to sound the horn is set for one speed: rules ask for the horn about 15 to 20 seconds before the road, so at 40 m a second the board stands 600 to 800 m out.</p>
+  <p data-pid="015c07">Time-keeper technique: <b>measure each train’s distance and speed and start the warning when distance over speed falls to the warning time; every train then warns for the same time, whatever its speed, while a fixed board can be right for one speed only.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·rail.7.1</span><span class="ph understand">understand</span>How does a warning started from each train’s measured distance and speed give every train the same warning time, and why can a fixed sign not do the same?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="9rail8">
+  <h2 class="sthead"><span class="stno">9rail8</span>Moves to Watch Out For</h2>
+  <p data-pid="134c4d">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{track} = \text{height} \times \text{grade}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the track is the height over the grade (9rail1)
+\text{a loop adds its width}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; a loop adds the way round, two π R (9rail2)
+\text{a zig zag is free}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; each reversal costs a stop, and every dead end must hold the train (9rail3)
+\text{a heavier engine climbs anything}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; grip grows with weight, so at the grip share the engine lifts only itself (9rail4)
+\text{keep the full grade on curves}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the curve’s climb worth must be taken off the grade (9rail5)
+d = v_{\min} \times t\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the fastest train sets the fixed distance (9rail6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">9·rail.8.1</span><span class="ph understand">understand</span>Which move above forgets that a curve drags like extra climb, and which footing sets the grade right?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">9·rail.9.1</span><span class="tagq">do</span>Pick a height to climb, a steepest grade and a valley length, and lay out horseshoes and loops that give the track needed, with curves eased.</div>
+  <div class="chq"><span class="chid">9·rail.9.2</span><span class="tagq">make</span>Make a zig zag for a face of your choosing, and decide what leg length gives the fewest reversals while every dead end still holds the train.</div>
+  <div class="chq"><span class="chid">9·rail.9.3</span><span class="tagq">converse</span>A fixed detector gives slower trains longer warnings. Decide whether a box that gives every train the same warning must measure speed, or whether some fixed layout of detectors could do it.</div>
+  <div class="chq"><span class="chid">9·rail.9.4</span><span class="tagq">edge</span>Say what the curve rule gives for a very sharp curve and for a very gentle one, and where you would stop trusting it.</div>
+  <div class="chq"><span class="chid">9·rail.9.5</span><span class="tagq">open</span>Grip changes with wet rails, leaves and frost. Say what you would measure to choose a steepest grade that a line can keep in every weather.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r09meas2.html">← 9·meas2 · how is a telescope folded?</a><a href="r09space.html">9·space · is it worth reusing it in space? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="acf774">The steepest grade is the <b>ruling gradient</b>, and climbing high ground is <b>hillclimbing</b> in railway building. A horseshoe is a <b>horseshoe curve</b>, a loop a <b>spiral</b> or <b>spiral loop</b>, and a zig zag a <b>zig zag</b> or <b>switchback</b>. Grip is <b>adhesion</b> and the grip share the <b>coefficient of adhesion</b>; the toothed rail is a <b>rack railway</b> or <b>cog railway</b>, and the squeezed middle rail the <b>Fell mountain railway system</b>. A curve’s extra drag is <b>curve resistance</b>, and easing the grade on a curve is <b>grade compensation</b>, giving a <b>compensated grade</b>. The bells and lights are <b>level crossing signals</b>; the fixed distance is the <b>approach</b> or <b>strike-in distance</b>, the time keeper a <b>constant warning time predictor</b>, and the horn board a <b>whistle post</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="c3fb17">John Blenkinsop used a toothed rail for coal trains near Leeds in 1812, and Sylvester Marsh opened a mountain cog line in New Hampshire in 1869, with Niklaus Riggenbach’s line on the Rigi following in 1871; Roman Abt’s staggered teeth date from 1882. John Barraclough Fell patented his middle rail in the 1860s, and it worked over the Mont Cenis pass from 1868. The Horseshoe Curve in Pennsylvania opened in 1854, and the spiral tunnels of the Gotthard line in 1882. Rules of thumb for curve drag, such as Röckl’s, were worked out from tests on German lines in the late nineteenth century. Predictors that measure an approaching train were brought in on American lines from the 1970s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

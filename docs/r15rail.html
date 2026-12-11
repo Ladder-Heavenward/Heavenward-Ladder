@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15·rail · How Should a Train Spend Its Energy?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r15meas2.html">← 15·meas2 how do you measure an engine, a rider and a brake?</a><a href="r15concl.html">next: 15·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag rail">15·rail · trains</span></div>
+  <h1>How Should a Train Spend Its Energy?</h1>
+  <p data-pid="4ab2ae">How should a train spend its energy? A suburban train runs from one station to the next, a fixed distance in a fixed time set by the timetable. Its driver can pull hard, hold a speed, shut off the power and roll, or brake, and every second of the run is one of these four. The distance covered is the area under the train’s speed against time, as 15d4 found for a falling body, so every way of driving the run is an area that must come out the same. This page finds the cruise speed that meets the timetable, moves the point where the power goes off so that the area and the time both come out right, counts the energy each way costs, recomputes the point on the move, and then turns to the steam age, when a train at speed lifted water into its tank from a trough between the rails.</p>
+  <p class="gesture" data-pid="c2b89c">Draw speed against time for the run in straight pieces: rising under power, level while cruising, falling slowly while coasting, falling fast under the brakes. Each piece’s area is its average speed times its time, and the pieces must add to the distance while their times add to the timetable. Energy goes in only while the power is on, and the brakes throw away whatever energy of motion is left, so coast as long as the timetable allows. For the scoop, the trough water meets the train at the train’s speed, and its energy of motion pays for the climb into the tank.</p>
+</header>
+
+<section class="class step" data-step="15rail1">
+  <h2 class="sthead"><span class="stno">15rail1</span>The Run Is an Area</h2>
+  <p data-pid="b3a0b9">Jean drives a suburban train between two stations 3,000 metres apart. She powers away at a steady 0.5 metres a second each second until the train reaches 20 metres a second, holds that speed, and then brakes at a steady 0.8 metres a second each second to stop at the platform.</p>
+  <p data-pid="d1e9be">From here on, the <i>run graph</i> is the train’s speed against time from one stop to the next. While the speed rises steadily, its piece of the run graph is a straight line, and the distance covered is the area under it, half the time times the top speed, as 15d4 squeezed it between lower and upper sums.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s run, cruising then braking">
+\text{power: } 20 \div 0.5 = 40 \text{ s} @@ time to reach 20 m/s
+\tfrac12 \times 40 \times 20 = 400 \text{ m} @@ area under the rise (15d4)
+\text{brake: } 20 \div 0.8 = 25 \text{ s} @@ 
+\tfrac12 \times 25 \times 20 = 250 \text{ m} @@ area under the fall
+3000 - 650 = 2350 \text{ m at } 20 @@ what the cruise must cover
+2350 \div 20 = 117.5 \text{ s} @@ 
+\htmlClass{new}{40 + 117.5 + 25 = 182.5 \text{ s}} @@ the whole run
+  </pre>
+  <p data-pid="f34e16">Run-graph technique: <b>the distance between stops is the area under the run graph, the sum of the areas of its pieces; any way of driving the run must give that same area, and the times of the pieces must add up to the time allowed.</b> Areas of pieces add because 15e3 splits an area at any cut.</p>
+  <p data-pid="767fbf">The timetable gives Jean 190 seconds. Driving as above she arrives 7.5 seconds early and waits. Those spare seconds are worth something, and the next footing spends them.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·rail.1.1</span><span class="ph understand">understand</span>How does the run graph give the distance between stops, and what two totals must every way of driving the run meet?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15rail2">
+  <h2 class="sthead"><span class="stno">15rail2</span>Where to Shut Off the Power</h2>
+  <p data-pid="815cfe">Jean can shut off the power before the brakes and let the train roll. Rolling, it slows only by the drag of its wheels and the air, which on this line takes about 0.05 metres a second off its speed each second. From here on, <i>coasting</i> is running with the power off and the brakes off, and the <i>coasting point</i> is where the power goes off.</p>
+  <p data-pid="a885fc">Coasting makes the run longer, since the train goes slower near the end. The coasting point must be placed so the run uses exactly the 190 seconds. Try a coast of 80 seconds: the speed falls from 20 to 16, and the area under that piece is its average speed times its time.</p>
+  <pre class="lines" data-k="ember" data-label="this page: power, cruise, coast 80 s, brake">
+\text{coast: } 20 - 0.05 \times 80 = 16 @@ the speed at the end
+18 \times 80 = 1440 \text{ m} @@ average speed times time
+16 \div 0.8 = 20 \text{ s},\ \ \tfrac12 \times 20 \times 16 = 160 @@ the brake, now from 16
+3000 - 400 - 1440 - 160 = 1000 \text{ m} @@ left for the cruise
+1000 \div 20 = 50 \text{ s} @@ 
+\htmlClass{new}{40 + 50 + 80 + 20 = 190 \text{ s}} @@ on time
+  </pre>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>coast</th><th>cruise</th><th>whole run</th></tr>
+    <tr><th>none</th><td>117.5 s</td><td>182.5 s</td></tr>
+    <tr><th>40 s</th><td>about 82 s</td><td>about 184.4 s</td></tr>
+    <tr><th>80 s</th><td>50 s</td><td>190 s</td></tr>
+    <tr><th>120 s</th><td>about 22 s</td><td>about 199.4 s</td></tr>
+  </table></div>
+  <p data-pid="e98b88">Coasting-point technique: <b>drive the run as power, cruise, coast, brake, and place the coasting point so that the area under the run graph equals the distance and the times add to exactly the time allowed.</b> A longer coast always makes the run take longer, and the run time changes without jumps as the point moves, so 11’s in-between values promise one coasting point that is exactly on time.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·rail.2.1</span><span class="ph understand">understand</span>What are the two conditions that fix the coasting point, and why is there exactly one point that meets the timetable?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15rail3">
+  <h2 class="sthead"><span class="stno">15rail3</span>What Each Way Costs</h2>
+  <p data-pid="ac6fcb">Count the energy for each kilogram of Jean’s train. The motor gives energy only while the power is on. It pays for the energy of motion, half the speed squared, which 13mech43 named, and for the drag’s work, the drag times the distance, as 12phys8 priced a force. The drag that slows a coasting train by 0.05 each second is a force of 0.05 newtons on each kilogram.</p>
+  <pre class="lines" data-k="ember" data-label="this page: energy from the motor, per kg">
+\tfrac12 \times 20^2 = 200 \text{ J} @@ energy of motion at 20 m/s (13mech43)
+\text{brake from cruise: } 0.05 \times 2750 @@ drag over 400 m rising, 2350 m cruising
+200 + 137.5 = 337.5 \text{ J} @@ 
+\text{coast 80 s: } 0.05 \times 1400 = 70 @@ power on for 400 + 1000 m only
+\htmlClass{new}{200 + 70 = 270 \text{ J}} @@ a fifth less, same time
+  </pre>
+  <p data-pid="33ad3b">Where does the saving come from? Braking turns energy of motion into heat in the brakes. Braking from 20 throws away 200 joules on each kilogram; braking from 16 throws away 128. Coasting spends the energy of motion on the drag, which the train had to pay anyway, instead of on the brakes.</p>
+  <p data-pid="a9c448">Jean could also use the spare seconds by cruising slower, about 18.8 metres a second, and braking from there. That costs about 316 joules on each kilogram: better than 337.5, worse than coasting. Energy technique: <b>energy goes in only while the power is on and is lost in the brakes, so for a fixed run and time, power hard, cruise, and coast as long as the timetable allows before braking.</b> For a whole train of 200 tonnes the coast saves about 13.5 million joules on this one run.</p>
+<div class="eqline c6" data-tex="\text{less braking} \Rightarrow \text{less energy thrown away}"></div>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·rail.3.1</span><span class="ph understand">understand</span>Where does the energy go in a run that cruises and brakes, and why does coasting save more than cruising slower in the same time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15rail4">
+  <h2 class="sthead"><span class="stno">15rail4</span>Recomputing the Point on the Move</h2>
+  <p data-pid="781b94">One morning Jean leaves 5 seconds late and has 185 seconds for the run. Keeping the old coasting point would make her 5 seconds late at the next station. The point must move later.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a late start, 185 s">
+\text{coast 40 s: about } 184.4 \text{ s} @@ from the table in footing 2
+\text{coast 50 s: about } 185.4 \text{ s} @@ too long
+\htmlClass{new}{\text{coast about 47 s}} @@ between them
+\text{energy: about } 296 \text{ J per kg} @@ more power on, less saved
+  </pre>
+  <p data-pid="aaf978">A computer on the train can do this sum every few seconds: from where the train is, its speed and the time left, it finds the coasting point that ends on time and tells the driver when to shut off. A fully automatic train does the same and works the controls itself. Recompute technique: <b>at every moment, treat the rest of the run as a new run, with the distance left and the time left, and place its coasting point by the same two conditions.</b></p>
+  <p data-pid="78e601">Real lines add hills, speed limits and a drag that grows with speed, so the pieces of the run graph are no longer straight. The sum is still areas adding to the distance, worked in many thin pieces as 15a cut an interval, and the pattern of power, cruise, coast and brake survives on level track. A slowing that depends on the speed itself is a rate law like 14e4’s, and rung 17 begins to solve those.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·rail.4.1</span><span class="ph understand">understand</span>How is the coasting point found again partway through a run, and which way does it move when the train is behind time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15rail5">
+  <h2 class="sthead"><span class="stno">15rail5</span>A Scoop That Lifts Water From a Trough</h2>
+  <p data-pid="7b0a37">A steam engine boils away its water fast. On long runs, a long, shallow trough of water lay between the rails, and Terry, the fireman, lowered a scoop under the tender as the engine passed over it. Water rushed up a pipe into the tank, about 2.5 metres above the trough, with the train never stopping.</p>
+  <p data-pid="635467">Seen from the train, as 14phys21 chose a frame, the trough water rushes at the scoop at the train’s own speed v. Each kilogram brings energy of motion half v squared, and climbing the pipe costs g times the height (13mech43). What is left is the energy of motion it leaves the top with.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the scoop, per kilogram of water">
+\tfrac12 v^2 = g h + \tfrac12 u^2 @@ in at the mouth, out at the top
+u = 0:\ \ v_0 = \sqrt{2 g h} @@ the least speed that lifts any
+v_0 = \sqrt{2 \times 9.8 \times 2.5} = 7 @@ metres a second, about 25 km/h
+\text{volume} = A\,L \cdot \dfrac{u}{v} @@ the pipe passes only what leaves the top
+= A\,L\sqrt{1 - (v_0/v)^2} @@ u from the first line
+  </pre>
+  <p data-pid="f7cd09">Volume: the pipe can pass water only as fast as it leaves the top, its mouth area A times u each second, for the time L over v the scoop spends in a trough of length L. Take a mouth of 0.0125 square metres and a trough 500 metres long, so A times L is 6.25 cubic metres. To take up 5 cubic metres, the square root must be 0.8.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the least speed to take up 5 cubic metres">
+\sqrt{1 - (7/v)^2} = 5 \div 6.25 = 0.8 @@ 
+(7/v)^2 = 0.36,\ \ 7/v = 0.6 @@ 
+\htmlClass{new}{v \approx 11.7 \text{ m/s}} @@ about 42 km/h
+  </pre>
+  <p data-pid="eb8f14">Scoop technique: <b>a scoop at speed v lifts water to a height of v squared over twice g, so it lifts any only above the square root of twice g times the height; the water taken up over a trough is the mouth’s area times the trough’s length times the square root of one less the square of that least speed over the speed, so find the least speed that makes this the water needed.</b> Real scoops threw some water out as spray, more at high speed, so drivers aimed for a middle speed.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·rail.5.1</span><span class="ph understand">understand</span>What sets the least speed at which a scoop lifts any water, and why can no speed take up more than the mouth’s area times the trough’s length?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="15rail6">
+  <h2 class="sthead"><span class="stno">15rail6</span>Moves to Watch Out For</h2>
+  <p data-pid="b90128">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{distance} = \text{top speed} \times \text{time}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the rise and the brake cover less than the top speed would; the distance is the whole area (15rail1)
+\text{coast as early as possible}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; too early a coast makes the run too long; area and time fix one point (15rail2)
+\text{cruise slower to use the spare time}\,? @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it keeps time but brakes away more energy than coasting does (15rail3)
+\text{late start, same coasting point}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the rest of the run is shorter in time, so the point moves later (15rail4)
+\text{any speed lifts some water}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; below the square root of twice g times the height none reaches the top (15rail5)
+\text{twice the speed, twice the water}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the water taken up never exceeds mouth area times trough length (15rail5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">15·rail.6.1</span><span class="ph understand">understand</span>Which move above spends spare time on a slower cruise, and why does coasting do better in the same time?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">15·rail.7.1</span><span class="tagq">do</span>For a run with a given distance, time allowed, rate of speeding up, coasting slowdown and braking rate, find the coasting point and the energy per kilogram, and compare it with cruising and then braking.</div>
+  <div class="chq"><span class="chid">15·rail.7.2</span><span class="tagq">make</span>Make up a run where the train must shut off its power the moment it stops speeding up, with no cruise at all, to arrive exactly on time.</div>
+  <div class="chq"><span class="chid">15·rail.7.3</span><span class="tagq">converse</span>A later arrival allows a longer coast. Decide whether, for a train that powers, cruises, coasts and brakes, a later arrival always costs less energy, and give a reason or an example.</div>
+  <div class="chq"><span class="chid">15·rail.7.4</span><span class="tagq">edge</span>A run is so short that the train never reaches its cruising speed. Say what the four parts of the run become, and where the coasting point can sit.</div>
+  <div class="chq"><span class="chid">15·rail.7.5</span><span class="tagq">open</span>A real line has hills, speed limits and a drag that grows with speed. Say what you would measure and test to decide whether power, cruise, coast and brake is still the cheapest pattern on such a line.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r15meas2.html">← 15·meas2 · how do you measure an engine, a rider and a brake?</a><a href="r15concl.html">15·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="77851a">Driving to meet a timetable with least energy is <b>train speed optimisation</b> or <b>energy-efficient train control</b>, and the four parts are <b>maximum acceleration</b> (power), <b>speed holding</b> (cruise), <b>coasting</b> and <b>maximum braking</b>. The run graph is a <b>speed-time curve</b> or <b>speed profile</b>, and the spare seconds are the <b>running time supplement</b> or <b>recovery time</b>. A computer that tells the driver when to coast is a <b>driver advisory system</b>; one that works the controls itself is <b>automatic train operation</b>. The trough is a <b>track pan</b> or <b>water trough</b>, and the scoop a <b>water scoop</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4a52c7">John Ramsbottom laid the first water troughs, at Mochdre in North Wales, in 1860. Kazuo Ichikawa treated train driving as a problem of least cost under limits in 1968, and Ian Milroy, at Adelaide in 1980, set out the pattern of power, cruise, coast and brake; Phil Howlett and Peter Pudney proved it gives least energy on level track in the 1990s and built driver advice systems from it. Automatic train operation ran a whole line in London from 1968.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

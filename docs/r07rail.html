@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>7·rail · How Does a Track Know a Train Is There?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r07stat3.html">← 7·stat3 why does chance fool our judgement?</a><a href="r07concl.html">next: 7·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag rail">7·rail · trains</span></div>
+  <h1>How Does a Track Know a Train Is There?</h1>
+  <p data-pid="97d46f">How does a track know a train is there? A signal at the start of a stretch of line must show danger while any train is on that stretch, and nobody can stand and watch every mile. The rails themselves can tell: they are two long steel conductors, and every pair of wheels joins them through a steel axle. This page builds that circuit with 7phys’s proportion law and its side-by-side paths, reads it with 7elec2’s relay, finds how poor a contact the wheels may make and still be seen, wires it by 7eng35’s fall-state rule so that every fault shows a train, and meets the counter that counts axles in and out where the rails cannot be trusted.</p>
+  <p class="gesture" data-pid="f67f5d">Feed a battery through a resistor into one end of the rails and a relay across the other end. With no train, the relay holds up and the signal shows clear. An axle is a second path beside the relay, so low in resistance that it takes the voltage away, and the relay lets go. Every broken wire or flat battery lets it go too.</p>
+</header>
+
+<section class="class step" data-step="7rail1">
+  <h2 class="sthead"><span class="stno">7rail1</span>Rails Carry a Current to a Relay</h2>
+  <p data-pid="cb7b41">Mike looks after the signals on a country line. The line is cut into stretches, each a kilometre or so long, with a thin insulating plate in each rail where one stretch meets the next, so that each stretch is a pair of rails on its own.</p>
+  <p data-pid="aeada0">At one end of a stretch he joins a 6 V battery across the two rails through a 10 Ω resistor. At the other end he joins a relay whose coil is 20 Ω and pulls in at 0.15 A. The rails are thick steel and their own resistance is small beside these, so the page leaves it out. Current goes out along one rail, through the coil, and back along the other.</p>
+  <pre class="lines" data-k="ember" data-label="this page: a stretch with no train">
+10 + 20 = 30\ \Omega @@ feed and coil in a row (7phys4)
+I = \tfrac{6}{30} = 0.2\ \text{A} @@ the proportion law (7phys3)
+\htmlClass{new}{0.2\ \text{A} \ge 0.15\ \text{A}} @@ above the coil’s pull-in current: the relay closes
+  </pre>
+  <p data-pid="248360">From here on, a <i>rail circuit</i> is a stretch of rail fed at one end and read by a relay at the other. Rail-circuit technique: <b>make a stretch of line its own circuit, battery and feed resistor at one end, relay at the other, so that the relay holds up only while the current reaches it.</b> A contact that closes when the coil is on lights the green lamp, and one that opens when the coil is on lights the red (7elec25).</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·rail.1.1</span><span class="ph understand">understand</span>What makes up a rail circuit, and what does the relay at its far end report while it holds up?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7rail2">
+  <h2 class="sthead"><span class="stno">7rail2</span>A Pair of Wheels Takes the Current</h2>
+  <p data-pid="34149b">A train runs onto Mike’s stretch. Its first pair of wheels and the axle between them join one rail to the other, about 0.5 Ω through the steel and the wheel contacts. That is a second path beside the coil (7phys4), and the coil lets go once its current falls below 0.1 A, less than the current that pulled it in (7elec22).</p>
+  <pre class="lines" data-k="ember" data-label="this page: one axle on the stretch">
+\tfrac{20 \times 0.5}{20 + 0.5} \approx 0.49\ \Omega @@ coil and axle side by side: product over sum
+I = \tfrac{6}{10 + 0.49} \approx 0.57\ \text{A} @@ from the battery
+0.57 \times 0.49 \approx 0.28\ \text{V} @@ across the coil
+\htmlClass{new}{\tfrac{0.28}{20} = 0.014\ \text{A} \lt 0.1\ \text{A}} @@ the relay lets go: red
+  </pre>
+  <p data-pid="56a418">The feed resistor is what lets the axle win. With none, the coil would sit straight across the battery and keep its full 6 V whatever else was joined, and the axle would only draw a large current from the battery. With it, the axle takes almost all the voltage and leaves the coil nearly none.</p>
+  <p data-pid="ff8c7b">How poor a contact still drops the relay? The coil lets go below 0.1 A, so below 0.1 × 20 = 2 V. Find the side-by-side pair that leaves just 2 V of the 6 across it, then the axle that makes that pair.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the poorest axle that is still seen">
+6 \cdot \tfrac{P}{10 + P} = 2 @@ the divider’s share (7phys4)
+6P = 20 + 2P,\ \ P = 5\ \Omega @@ same change to both sides (5g)
+\tfrac{20\,r}{20 + r} = 5,\ \ 15r = 100 @@ the pair from the axle r
+\htmlClass{new}{r \approx 6.7\ \Omega} @@ any axle path below this drops the relay
+  </pre>
+  <p data-pid="d0696e">A smaller axle resistance makes the pair smaller and leaves the coil less, so every axle path below the limit is seen. Axle-path technique: <b>an axle is a path beside the relay; it is seen when the side-by-side pair it makes leaves the coil less than its let-go current, and the largest axle resistance that does so is found by setting the coil’s share equal to its let-go voltage and solving.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·rail.2.1</span><span class="ph understand">understand</span>Why must a rail circuit have a resistor in its feed, and how is the largest axle resistance that still drops the relay found?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7rail3">
+  <h2 class="sthead"><span class="stno">7rail3</span>Every Fault Shows a Train</h2>
+  <p data-pid="8402ec">Mike lists what can go wrong with a rail circuit. A flat battery, a broken feed wire, a rail cracked through, a burnt-out coil: each one stops the current in the coil, so the relay lets go and the signal shows red, just as if a train were there.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>fault</th><th>coil current</th><th>signal</th><th>which side</th></tr>
+    <tr><th>flat battery, broken wire, cracked rail</th><td>none</td><td>red</td><td>safe</td></tr>
+    <tr><th>wet ground leaks current between the rails</th><td>too little</td><td>red</td><td>safe</td></tr>
+    <tr><th>rusty rails, wheels make poor contact</th><td>enough</td><td>green</td><td>unsafe</td></tr>
+    <tr><th>a broken plate lets the next stretch’s current in</th><td>enough</td><td>green</td><td>unsafe</td></tr>
+  </table></div>
+  <p data-pid="5ab7a6">From here on, a <i>safe-side failure</i> is a fault that shows a train where there is none: trains wait while the fault is found. An <i>unsafe-side failure</i> shows no train where there is one. The rail circuit is built so that “train here” is the state that needs nothing, 7eng35’s fall state: clear has to be earned by a whole, fed, unbroken circuit.</p>
+  <p data-pid="027ed6">Fall-to-danger technique: <b>wire a detector so that every loss of current reads as a train, then list what could keep current in the coil while a train is there, and guard each of those.</b> Rust is guarded by running trains often enough to keep the rail heads bright; a leak from the next stretch, by feeding neighbouring stretches with opposite ends of their batteries on the same rail and using relays that close only for current the right way round.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·rail.3.1</span><span class="ph understand">understand</span>What makes a detector fail to the safe side, and what must still be guarded once it does?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7rail4">
+  <h2 class="sthead"><span class="stno">7rail4</span>Counting Axles In and Out</h2>
+  <p data-pid="ed5b16">On a stretch where the rails rust because trains are few, Mike fits a counter in place of a rail circuit. A counting head clamped to the rail at each end of the stretch notes every wheel that passes and which way it goes. A train of four coaches, each on four axles, runs through.</p>
+  <pre class="lines" data-k="ember" data-label="this page: one train through a counted stretch">
+\text{in: } 4 \times 4 = 16 @@ the first head, axles going in
+\text{out: } 16 @@ the second head, axles going out
+\htmlClass{new}{16 - 16 = 0} @@ clear only now
+  </pre>
+  <p data-pid="8183b7">From here on, an <i>axle tally</i> is a counter that adds one for each axle into a stretch and takes one away for each axle out, and reports the stretch clear only when the count is 0. No current passes through the wheels, so rust and light coaches do not matter.</p>
+  <p data-pid="8ee278">Its fall state has to be chosen too. If the tally loses power or a head fails, it cannot know how many axles went in meanwhile, so it reports the stretch occupied. Only a person may set it back to 0, and only after the stretch has been checked, because that reset is the one move that could clear a stretch with a train still on it.</p>
+  <p data-pid="39ab78">Axle-tally technique: <b>count axles in and out at both ends of a stretch and call it clear only when the counts match; after any loss of the count, report it occupied until it is checked and reset by hand.</b> The rail circuit also finds a cracked rail, which a tally cannot, so the two are chosen line by line.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·rail.4.1</span><span class="ph understand">understand</span>How does an axle tally decide that a stretch is clear, and what must it report after it loses its count?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="7rail5">
+  <h2 class="sthead"><span class="stno">7rail5</span>Moves to Watch Out For</h2>
+  <p data-pid="ac7f66">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{feed current only when a train is there}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; then a broken wire or flat battery would show no train: an unsafe-side failure (7rail3)
+\text{leave out the feed resistor}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the coil would keep the battery’s full voltage and never let go (7rail2)
+0.5 + 20 \text{ for the axle and coil}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the axle is side by side with the coil, not in a row with it (7rail2)
+\text{any pair of wheels drops the relay}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; only an axle path below the limit does; rust can lift it past (7rail2)
+\text{tally back on: count } 0, \text{ so clear}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; after a lost count the stretch stays occupied until checked and reset (7rail4)
+\text{count the axles in only}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; the stretch is clear when the count out matches the count in (7rail4)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">7·rail.5.1</span><span class="ph understand">understand</span>Which move above gives a detector whose faults hide a train, and what fall state should it have been given?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">7·rail.6.1</span><span class="tagq">do</span>Choose a battery, a feed resistor, a coil and its let-go current for a rail circuit, and find the largest axle resistance that the relay will still see.</div>
+  <div class="chq"><span class="chid">7·rail.6.2</span><span class="tagq">make</span>Make a design for a short stretch beside a station that uses both a rail circuit and an axle tally, and say what each one reports that the other cannot.</div>
+  <div class="chq"><span class="chid">7·rail.6.3</span><span class="tagq">converse</span>A fail-safe detector shows a train whenever it fails. Decide whether a detector that always shows a train when it fails can still let a train go unseen, and give a way or a reason.</div>
+  <div class="chq"><span class="chid">7·rail.6.4</span><span class="tagq">edge</span>Wet ground leaks current between the rails and lowers what reaches the coil. Say what happens to a rail circuit as the leak grows, and what limit it sets on the feed resistor.</div>
+  <div class="chq"><span class="chid">7·rail.6.5</span><span class="tagq">open</span>Some lines now find trains by radio reports of where each train says it is. Say what fall state such a scheme should have, and what it would need to replace the rail circuit’s check for a cracked rail.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r07stat3.html">← 7·stat3 · why does chance fool our judgement?</a><a href="r07concl.html">7·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="6f7e50">A rail circuit is a <b>track circuit</b>, its relay is the <b>track relay</b>, and a stretch is a <b>track section</b> or <b>block section</b>, separated by <b>insulated rail joints</b> (block joints). The axle’s path is the <b>train shunt</b>, its resistance the <b>shunt resistance</b>, and the largest that still works is the circuit’s <b>shunting sensitivity</b>; the coil’s pull-in and let-go are <b>pick-up</b> and <b>drop-away</b>. A safe-side failure is a <b>right-side failure</b> and an unsafe-side failure a <b>wrong-side failure</b>; a design whose faults fall to the safe state is <b>fail-safe</b>. Reversing the battery on neighbouring sections is <b>staggered polarity</b>. An axle tally is an <b>axle counter</b>, its heads are <b>wheel sensors</b> at <b>detection points</b>, and the reset by hand is a <b>reset</b> or <b>restoration</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="44ab20">William Robinson patented the closed track circuit, with the relay held up by the current and dropped by the train, in the United States in 1872. Axle counters came into wide use on main lines in the later twentieth century, where track circuits were hard to keep working.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

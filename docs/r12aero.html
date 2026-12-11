@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12·aero · How Does a Helicopter Stop Itself Spinning?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r12strc2.html">← 12·strc2 where does a building’s load go?</a><a href="r12auto.html">next: 12·auto how should a vehicle share its load? →</a></p>
+  <div class="tags"><span class="tag aero">12·aero · aircraft</span></div>
+  <h1>How Does a Helicopter Stop Itself Spinning?</h1>
+  <p data-pid="fceb7a">How does a helicopter stop itself spinning? Its engine pushes the big rotor round one way, and whatever pushes a rotor round is pushed round the other way itself. Left alone, the body would spin under the rotor. Every helicopter answers that turning effect, 12phys3’s weight times distance, with another one: a small rotor on the tail pushing sideways at a long arm, or a second big rotor turning the opposite way. This page finds the turning effect from the engine’s power and the rotor’s turns, sizes the tail rotor’s push by 12phys2’s law of the lever, counts what that push costs, and sets two rotors against each other, one above the other or one at each end.</p>
+  <p class="gesture" data-pid="229764">Find the work the engine does in one turn of the rotor: its power over the turns each second. In one turn a turning effect does 2π times itself in work, so dividing by 2π gives the turning effect. The body feels the same turning effect the other way. Answer it with a push times an arm, or with a second rotor whose turning effect is equal and opposite.</p>
+</header>
+
+<section class="class step" data-step="12aero1">
+  <h2 class="sthead"><span class="stno">12aero1</span>The Body Turns the Other Way</h2>
+  <p data-pid="98370a">Jean flies a light helicopter. Its engine drives the main rotor with 300 kW, and the rotor turns 6 times each second. The rotor blades drag on the air, and the engine must keep pushing them round to hold their speed. The engine is bolted to the body, so it pushes on the body as hard as it pushes on the rotor, the other way.</p>
+  <p data-pid="3fc802">How hard is that? 5mech35 counted power as work each second, so in one turn the engine does 300,000 over 6 joules. Call the rotor’s turning effect Q, and picture the engine’s push as a force at some radius r on the rotor: Q over r. In one turn that force goes once round, a distance of 2π times the radius, as 12mech26’s jack handle did. The radius cancels.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s main rotor">
+300\,000 \div 6 = 50\,000 \text{ J} @@ work in one turn
+\tfrac{Q}{r} \times 2\pi r = 2\pi Q @@ work in one turn, any radius
+\htmlClass{new}{Q = 50\,000 \div 2\pi \approx 7960 \text{ N m}} @@ the rotor’s turning effect
+  </pre>
+  <p data-pid="306d15">Turning-back technique: <b>an engine that drives a rotor with a power, at a number of turns each second, pushes it round with a turning effect equal to the power over 2π times the turns each second, and pushes the body it is fixed to round the other way with the same turning effect.</b> A slow rotor at a given power has a large turning effect, which is why a gearbox sits between the fast engine and the rotor, multiplying the turning effect as 12phys9’s gears multiply turns down. The same rule written with the rotor’s turn rate in place of turns each second waits for rung 21.</p>
+  <p data-pid="8291a3">The reaction lasts only while power flows. If the engine stops and the rotor is kept turning by air rising through it, nothing pushes the body round, and nothing needs to be answered.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·aero.1.1</span><span class="ph understand">understand</span>Why does driving a rotor push the body round the other way, and how is the size of that turning effect found from the power and the turns each second?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12aero2">
+  <h2 class="sthead"><span class="stno">12aero2</span>A Push at the End of the Tail</h2>
+  <p data-pid="4e60e9">Jean’s helicopter carries a small rotor at the end of its tail, 6 m behind the main rotor’s shaft, with its blades turning in an upright circle so that it blows sideways. Its push, times that arm, must match the main rotor’s turning effect on the body.</p>
+  <p data-pid="3e4316">From here on, the <i>arm</i> of the tail rotor is the distance from the main rotor’s shaft to the tail rotor’s shaft. 12phys2’s law of the lever gives the push: the turning effect over the arm.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s tail rotor, arm 6 m">
+\text{push} \times 6 = 7960 @@ turning effects balance
+\htmlClass{new}{\text{push} = 7960 \div 6 \approx 1330 \text{ N}} @@ the tail rotor’s push
+  </pre>
+  <p data-pid="f55c76">Tail-push technique: <b>a tail rotor must push with the main rotor’s turning effect divided by its arm to hold the heading; push more and the nose swings one way, push less and it swings the other.</b> The pedals under Jean’s feet change the bite of the tail rotor’s blades, and so its push. That is how she points the nose in a hover. More power to the main rotor means more push needed, so each change of power asks for a touch of pedal.</p>
+  <p data-pid="174770">The push is also a sideways force on the whole helicopter, with nothing to cancel it. So the main rotor is tilted a little the other way, and its lift carries a small sideways share that balances the 1,330 N. A helicopter of this layout hovers leaning slightly, one skid a little lower than the other.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·aero.2.1</span><span class="ph understand">understand</span>What push must a tail rotor give to stop the body turning, and what else does that push do to the helicopter?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12aero3">
+  <h2 class="sthead"><span class="stno">12aero3</span>What the Tail Rotor Costs</h2>
+  <p data-pid="ff3b16">The tail rotor is driven by a shaft from the same engine, so every watt it spends is a watt the main rotor cannot lift with. A rotor makes its push by throwing air: by 12phys311, the push is the air’s mass each second times the speed it is given.</p>
+  <p data-pid="49c9d3">Measured on rotors, the air far behind one moves twice as fast as it does through the disc. So the push is twice the air’s density times the disc’s area times the speed through it squared, and the power is about the push times that speed. Jean’s tail rotor sweeps a disc of about 2 m², in air of 1.2 kg per m³.</p>
+  <pre class="lines" data-k="ember" data-label="this page: Jean’s tail rotor, push 1330 N">
+w = \sqrt{1330 \div (2 \times 1.2 \times 2)} @@ the air’s speed through it
+w \approx \sqrt{277} \approx 16.6 \text{ m/s} @@ 12f’s root
+1330 \times 16.6 \approx 22\,000 \text{ W} @@ push times speed
+\htmlClass{new}{22 \times 1.5 \approx 33 \text{ kW}} @@ with blade drag: about a tenth
+  </pre>
+  <p data-pid="b4b059">Real blades also drag on the air, and a common figure adds about half again. So in a hover Jean’s tail rotor takes about a tenth of the engine. Lengthen the arm to 7.5 m and the push falls to about 1,060 N; the air’s speed falls too, to about 14.9 m/s, so the power falls by more than the push.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>arm</th><th>push</th><th>air speed</th><th>power, before blade drag</th></tr>
+    <tr><th>6 m</th><td>1330 N</td><td>16.6 m/s</td><td>22 kW</td></tr>
+    <tr><th>7.5 m</th><td>1060 N</td><td>14.9 m/s</td><td>16 kW</td></tr>
+  </table></div>
+  <p data-pid="e386cb">Tail-cost technique: <b>a tail rotor spends about its push times the speed of the air through it, and that speed grows with the push, so a longer arm, which cuts the push, cuts the power by more; a bigger disc for the same push cuts it too.</b> In forward flight a fin on the tail meets the oncoming air and gives part of the sideways push for nothing but a little drag, so the tail rotor works less.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·aero.3.1</span><span class="ph understand">understand</span>Why does a tail rotor’s power fall by more than its push when the arm is made longer, and what takes over part of its work in forward flight?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12aero4">
+  <h2 class="sthead"><span class="stno">12aero4</span>Two Rotors Turning Opposite Ways</h2>
+  <p data-pid="3623ce">A crop-spraying helicopter has no tail rotor. Two rotors sit on one upright shaft line, one above the other, geared so that they turn opposite ways at the same speed. Each takes half the engine’s 300 kW at 6 turns each second.</p>
+  <p data-pid="e2b001">Each rotor pushes the body round with its own turning effect, the two in opposite senses. Turning effects about one place add with their signs, as in 12phys3, so the body feels their difference. For equal rotors it is nothing, and the whole engine goes into lift.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two rotors on one shaft line">
+150\,000 \div 6 \div 2\pi \approx 3980 \text{ N m} @@ each rotor, opposite senses
+3980 - 3980 = 0 @@ level flight: nothing to answer
+165\,000 \div 6 \div 2\pi \approx 4380 @@ top rotor given more bite
+135\,000 \div 6 \div 2\pi \approx 3580 @@ bottom rotor given less
+\htmlClass{new}{4380 - 3580 = 800 \text{ N m}} @@ the body swings by this
+  </pre>
+  <p data-pid="6233ec">Opposite-pair technique: <b>two rotors driven opposite ways with turning effects equal in size put no turning effect on the body, wherever they are mounted, so no power goes to a tail rotor; to swing the body, give one rotor more bite than the other, and the body turns with the difference.</b> A turning effect about the body is the same about every place in it when the two parts are equal and opposite, so the rotors may be stacked on one shaft line or set side by side.</p>
+  <p data-pid="72b1c8">One layout puts two shafts close together, splayed outward, with blades timed so that they pass between each other without touching. The cancelling is the same; the rotors need no tall double shaft, at the price of gearing that keeps the blades in step.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·aero.4.1</span><span class="ph understand">understand</span>Why do two rotors turning opposite ways need no tail rotor, and how is the body swung round when they do?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12aero5">
+  <h2 class="sthead"><span class="stno">12aero5</span>Rotors Front and Back, or Side by Side</h2>
+  <p data-pid="cdeff0">A long cargo helicopter has one rotor near the nose and one near the tail, 12 m apart, turning opposite ways. It weighs 100 kN loaded, and its balance point sits 4 m behind the front rotor because the load was packed toward the front.</p>
+  <p data-pid="a4bae8">The two lifts hold the weight as two supports hold a beam, so 12strc2’s support-pushes technique shares it: each rotor carries the weight in the reverse ratio of its distance from the balance point.</p>
+  <pre class="lines" data-k="ember" data-label="this page: two rotors 12 m apart, 100 kN">
+\text{front} = 100 \times 8 \div 12 \approx 66.7 \text{ kN} @@ the near rotor carries more
+\htmlClass{new}{\text{rear} = 100 \times 4 \div 12 \approx 33.3 \text{ kN}} @@ the two add to the weight
+  </pre>
+  <p data-pid="50397d">A helicopter with one main rotor must keep its balance point close under that one shaft. With two lifts far apart the balance point may sit anywhere between them, so long cargo can be loaded without fine trimming. The same holds side to side for two rotors carried out on arms to left and right.</p>
+  <p data-pid="0de8d8">Two-lift technique: <b>two rotors set apart share the weight in the reverse ratio of their distances from the balance point, so the load may sit anywhere between them; they turn opposite ways to cancel their turning effects, and the body is swung by tilting their lifts opposite ways, a sideways push at each end.</b> To turn the nose left, the front rotor’s lift is tilted left and the rear one’s right: two sideways pushes at arms on either side of the balance point, turning the body the same way.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·aero.5.1</span><span class="ph understand">understand</span>How do two rotors set apart share a helicopter’s weight, and how is such a helicopter swung round without a tail rotor?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="12aero6">
+  <h2 class="sthead"><span class="stno">12aero6</span>Moves to Watch Out For</h2>
+  <p data-pid="269374">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+Q = 300\,000 \times 6\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the turning effect is the power over 2π times the turns each second (12aero1)
+\text{tail push} = 7960 \times 6\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; the push is the turning effect over the arm, not times it (12aero2)
+\text{the tail push needs no balancing}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; it is also a sideways force, met by tilting the main rotor (12aero2)
+\text{longer tail, more tail power}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a longer arm cuts the push, and the power by more (12aero3)
+\text{bigger tail rotor disc, same push} @@ &lt;span class="vd vd-l"&gt;legal, with a cost&lt;/span&gt; it spends less power but weighs more and drags more (12aero3)
+\text{cargo must sit midway between rotors}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; two lifts share any balance point between them (12aero5)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">12·aero.6.1</span><span class="ph understand">understand</span>Which move above puts the arm on the wrong side when finding a tail rotor’s push, and how is the push found instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">12·aero.7.1</span><span class="tagq">do</span>Choose a helicopter’s rotor power, its turns each second and its tail arm, and find the tail rotor’s push and roughly what it spends in a hover.</div>
+  <div class="chq"><span class="chid">12·aero.7.2</span><span class="tagq">make</span>Make a two-rotor layout for a load whose balance point moves a long way as it is loaded, and say where the rotors go and how each one’s share of the weight changes.</div>
+  <div class="chq"><span class="chid">12·aero.7.3</span><span class="tagq">converse</span>A rotor driven by a shaft pushes the body round the other way. Decide whether every single-rotor helicopter must have something to answer a turning effect, and give a layout that needs nothing, or a reason none can exist.</div>
+  <div class="chq"><span class="chid">12·aero.7.4</span><span class="tagq">edge</span>Say what happens to the push a tail rotor must give, and to what it spends, as its arm is made very short, and what stops a designer making the arm very long.</div>
+  <div class="chq"><span class="chid">12·aero.7.5</span><span class="tagq">open</span>Two rotors at the two ends of a long helicopter rarely carry equal shares. Say how unequal shares could leave a turning effect on the body, and what you would measure to find out how large it is.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r12strc2.html">← 12·strc2 · where does a building’s load go?</a><a href="r12auto.html">12·auto · how should a vehicle share its load? →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="3c42af">The body’s turning the other way is <b>torque reaction</b>, and what answers it is <b>anti-torque</b>. The small rotor is the <b>tail rotor</b>, its arm the <b>tail rotor moment arm</b>, the pedals the <b>anti-torque pedals</b>, and turning the nose is <b>yaw</b> control. The sideways drift from the tail rotor’s push is <b>translating tendency</b>, and the fin is the <b>vertical stabilizer</b>. The power a rotor spends throwing air is its <b>induced power</b>, worked by <b>momentum theory</b>; the extra for blade drag is <b>profile power</b>, and the half again is a <b>figure of merit</b> of about two thirds. Two rotors on one shaft line are <b>coaxial rotors</b>; splayed shafts with timed blades are <b>intermeshing rotors</b> (a synchropter); one rotor at each end is a <b>tandem rotor</b> layout, and rotors on arms to left and right are <b>transverse rotors</b>. Changing one coaxial rotor’s bite to swing the body is <b>differential collective pitch</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="e00065">Paul Cornu lifted himself briefly on two rotors turning opposite ways, one at each end, in 1907. Boris Yuriev drew a single main rotor with a tail rotor in 1911. Igor Sikorsky flew the VS-300, with a single main rotor and a tail rotor, in 1939. The Kamov Ka-26, a crop-spraying helicopter with coaxial rotors, first flew in 1965, and the Kaman K-MAX, an intermeshing lifter built for logging, in 1991.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14·rail · How Far Does a Train Need to Stop?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<link rel="stylesheet" href="rung.css">
+<style>
+table.tt td.l{text-align:left}
+table.tt{margin:10px 0;border-collapse:collapse;font-size:.92rem}
+.tblwrap{overflow-x:auto}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#132a46"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ladder"><script>(function(){try{
+/* 0.3.6 (Andrew 22:25): when the app opens, its icon's navy grows to the edges of the screen, the ladder loads behind it,
+   then the navy draws back into the icon and the icon goes, showing the app. Once a session; never with reduced motion. */
+if(sessionStorage.getItem('splash'))return;sessionStorage.setItem('splash','1');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var N='#132a46',S=112,d=document.createElement('div');d.id='splash';d.setAttribute('aria-hidden','true');
+d.style.cssText='position:fixed;inset:0;z-index:2147483000;pointer-events:none;display:grid;place-items:center;background:transparent';
+var f=document.createElement('div');f.style.cssText='position:absolute;left:50%;top:50%;width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border-radius:22%;background:'+N+';will-change:transform';
+var i=document.createElement('img');i.src='icons/icon-192.png';i.alt='';i.style.cssText='position:relative;width:'+S+'px;height:'+S+'px;border-radius:22%;display:block';
+i.onerror=function(){i.style.visibility='hidden';};
+d.appendChild(f);d.appendChild(i);document.documentElement.appendChild(d);
+var cover=function(){var w=innerWidth,h=innerHeight;return Math.ceil(Math.sqrt(w*w+h*h)/S*1.08);};
+var t0=Date.now(),grown=false,loaded=false,done=false;
+var grow=f.animate([{transform:'scale(1)',borderRadius:'22%'},{transform:'scale('+cover()+')',borderRadius:'50%'}],{duration:520,delay:260,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'});
+i.animate([{opacity:1},{opacity:1,offset:.45},{opacity:0}],{duration:780,fill:'forwards'});
+var back=function(){if(done||!grown||!loaded)return;done=true;
+  i.animate([{opacity:0},{opacity:1}],{duration:380,delay:300,fill:'forwards'});
+  f.animate([{transform:'scale('+cover()+')',borderRadius:'50%'},{transform:'scale(1)',borderRadius:'22%'}],{duration:560,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'})
+   .onfinish=function(){d.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:260,delay:120,fill:'forwards'}).onfinish=function(){d.remove();};};};
+grow.onfinish=function(){grown=true;back();};
+var ld=function(){setTimeout(function(){loaded=true;back();},Math.max(0,700-(Date.now()-t0)));};
+if(document.readyState==='complete')ld();else addEventListener('load',ld);
+setTimeout(function(){loaded=true;grown=true;back();},4000);
+}catch(e){}})();</script></head><body>
+<div class="wrap">
+
+<header class="top">
+  <p class="home"><a href="index.html">← the ladder</a><a href="r14stat2.html">← 14·stat2 how should you spend a limited number of tests?</a><a href="r14concl.html">next: 14·∎ conclusion →</a></p>
+  <div class="tags"><span class="tag rail">14·rail · trains</span></div>
+  <h1>How Far Does a Train Need to Stop?</h1>
+  <p data-pid="dc0c35">How far does a train need to stop? Steel wheels on steel rails grip far less than tyres on a road, and a train weighs hundreds or thousands of tonnes, so it needs a long way to stop, often longer than its driver can see. 14logi34 used a train’s braking distance, speed squared over twice the braking (14e3), to space trains apart. This page asks where that braking comes from and how it is policed. It builds a brake that works by letting air out, follows the brake signal down a long train, rates a train’s brakes by one percentage, draws the curves a train’s computer enforces back from the point where it must stop, finds why a system that talks to the train only at points needs a release speed, and spreads the braking distance over several signals.</p>
+  <p class="gesture" data-pid="6f3d5b">The driver lets air out of one pipe running the whole train, and each wagon brakes from its own store of air, so a train that breaks apart brakes itself. The drop runs down the pipe at a finite speed, so the rear brakes late. A train’s braked weight over its weight sets how hard it can count on stopping; from that, its computer draws speed squared over twice the braking back from every point where it must stop, and moves each curve back by the distance run in a reaction time.</p>
+</header>
+
+<section class="class step" data-step="14rail1">
+  <h2 class="sthead"><span class="stno">14rail1</span>A Brake Worked by Letting Air Out</h2>
+  <p data-pid="ea1544">Randy drives a goods train of 40 wagons. One pipe runs the length of the train, joined by hoses between the wagons, and the engine keeps it filled with air at 5 bar above the outside air. Under each wagon sit a tank of air, a brake cylinder that presses the blocks onto the wheels, and a valve that compares the pipe’s pressure with the tank’s.</p>
+  <p data-pid="d1df9c">From here on, a wagon’s <i>store</i> is its own tank of air, and its <i>comparing valve</i> is the valve that watches the pipe against the store. The comparing valve does one of three things.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>the pipe is</th><th>the comparing valve</th><th>the brake</th></tr>
+    <tr><th>above the store</th><td>lets the cylinder out to the air and tops up the store from the pipe</td><td>off</td></tr>
+    <tr><th>below the store</th><td>lets the store into the cylinder</td><td>on, harder for a bigger drop</td></tr>
+    <tr><th>steady after a drop</th><td>closes everything once the store has fallen to the pipe</td><td>held</td></tr>
+  </table></div>
+  <p data-pid="809f5a">Randy’s handle has four places: release, which feeds the pipe back up to 5 bar from the engine’s large tank; hold, which shuts the pipe in; service, which lets out a measured drop, with about 1.5 bar giving the full ordinary braking; and emergency, which opens the pipe wide to the air. Now ask 7eng35’s question: what does each failure fall to? A hose that parts, a coupling that breaks, a wagon’s emergency handle: each lets the pipe fall to the outside air, and every wagon brakes.</p>
+<div class="eqline c6" data-tex="\text{pipe falls} \Rightarrow \text{every brake applies}"></div>
+  <p data-pid="a9977c">Let-out technique: <b>feed each vehicle’s brake from its own store of air and apply it when the pressure in one pipe through the train falls below that store; the driver brakes by letting air out and releases by filling the pipe, and every failure that empties the pipe applies every brake.</b> A brake applied by sending air down the pipe would do the same job while the pipe is whole, but its fall state is no brakes at all.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·rail.1.1</span><span class="ph understand">understand</span>How does a comparing valve decide to apply, hold or release its wagon’s brake, and why does a brake worked by letting air out fall to braking when the train parts?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14rail2">
+  <h2 class="sthead"><span class="stno">14rail2</span>The Brake Signal Runs Down the Train</h2>
+  <p data-pid="81902e">Evita’s freight train is 750 metres long and weighs 2400 tonnes. When she makes a brake drop, the fall in pressure runs back along the pipe as a wave, like 14mech23’s surge, at about 250 metres a second: slower than sound in open air, because the air must also flow out through every hose and valve.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the delay and what it costs">
+\text{delay to the rear} = L / c = 750 / 250 @@ length over wave speed
+= 3 \text{ s} @@ 
+\text{braking grows evenly, front to back} @@ on average, half the delay late
+\text{extra distance} \approx v \cdot \tfrac{L}{2c} = 20 \times 1.5 @@ at 20 m/s
+\htmlClass{new}{\approx 30 \text{ m more to stop}} @@ on top of v²/2b
+  </pre>
+  <p data-pid="113baf">The delay also makes the train run in on itself. The front wagons slow first while the rear ones still roll, and the couplers between them have play. Say the rear half closes on the front half at 0.4 metres a second before the play is taken up. The two halves then move together, so each changes speed by half the closing speed (14phys4), and the coupler springs spread the change over about 0.6 seconds (14phys6).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the rear half closing on the front">
+\text{change of speed} = 0.4 / 2 = 0.2 \text{ m/s} @@ equal halves, sticking together
+1\,200\,000 \times 0.2 = 240\,000 \text{ N s} @@ momentum lost by the rear half
+\htmlClass{new}{240\,000 / 0.6 = 400 \text{ kN}} @@ the mean push through the coupler
+  </pre>
+  <p data-pid="70ece3">Delay technique: <b>a brake drop reaches a vehicle a distance x back after x over the pipe’s wave speed, so a long train stops about its speed times half the full delay farther than its brakes alone allow, and its rear runs in on its front; the closing speed decides the push through the couplers.</b> Drivers first make a small drop to bunch the train gently before braking hard, long trains are limited in length and speed, and some trains add an electric wire so that every valve opens at once.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·rail.2.1</span><span class="ph understand">understand</span>Why does the rear of a long train brake later than the front, and what does that delay cost in stopping distance and in the pushes between the wagons?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14rail3">
+  <h2 class="sthead"><span class="stno">14rail3</span>One Percentage for a Train’s Brakes</h2>
+  <p data-pid="11ec4e">Sarah makes up a passenger train of an engine and eight coaches, 500 tonnes in all. Each vehicle carries a painted figure, its braked weight, found by test stops: roughly, a vehicle earns a braked weight equal to its own mass if it stops from a set speed within a set distance, more if it stops shorter, and less if it needs farther. Her vehicles’ braked weights add to 600 tonnes.</p>
+  <p data-pid="3d7d20">From here on, a train’s <i>brake percentage</i> is its braked weight over its weight, as a percentage. In a rough first model the braking the train can count on is in proportion to its brake percentage. The line’s signals give every train the same distance D to stop in, so the top speed allowed is the speed whose braking distance is D (14e3).</p>
+  <pre class="lines" data-k="ember" data-label="this page: the top speed from the percentage">
+\tfrac{600}{500} = 120\% @@ Sarah’s brake percentage
+v = \sqrt{2bD} = \sqrt{2 \times 0.8 \times 1000} @@ b = 0.8 m/s², D = 1000 m
+= 40 \text{ m/s},\ \text{about } 144 \text{ km/h} @@ 
+\text{one coach’s brake cut out: } 525/500 = 105\% @@ braked weight falls by 75 t
+b = 0.8 \times \tfrac{105}{120} = 0.7 @@ in proportion
+\htmlClass{new}{v = \sqrt{1400} \approx 37.4 \text{ m/s}} @@ the train must run slower
+  </pre>
+  <p data-pid="670529">Brakes stronger than the rails’ grip would lock the wheels and wear flat spots on them, worst when wet leaves cover the rail. So each axle carries 13mech42’s loop: when an axle slows faster than the train can, its brake is let off and put back on. On a long descent the wheel brakes would overheat (13mech43, 13mech44), so a steam engine on a mountain line can work its cylinders as pumps against their own pressure, holding its speed without the wheel brakes.</p>
+  <p data-pid="a202e4">Brake-percentage technique: <b>add the braked weights of every vehicle and divide by the train’s weight; the line’s tables, made from test stops, turn that percentage and the line’s stopping distance into a top speed, and in a rough model the braking scales with the percentage, so the top speed scales with its square root.</b> A vehicle whose brake is cut out still counts in the weight but not in the braked weight.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·rail.3.1</span><span class="ph understand">understand</span>What is a train’s brake percentage, how is it found from its vehicles, and why does cutting out one brake lower the speed the train may run at?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14rail4">
+  <h2 class="sthead"><span class="stno">14rail4</span>Curves Drawn Back From the Stopping Point</h2>
+  <p data-pid="d96b7d">Terry’s train has a computer that knows the point ahead past which it has no permission to go. It brakes at 0.7 metres a second each second, and it is running at 50 metres a second. The computer must know, at every place on the way, how fast the train may be going and still stop in time.</p>
+  <p data-pid="8fce21">14e3 gave the one motion of a steady slowing: in time t the train goes vt − ½bt². Slowing from v to a lower speed u takes the time (v − u)/b. Put that time in.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the distance to slow from v to u">
+d = v\,\tfrac{v - u}{b} - \tfrac12 b \Big(\tfrac{v - u}{b}\Big)^2 @@ 14e3’s motion at t = (v − u)/b
+= \tfrac{(v - u)(2v - v + u)}{2b} @@ take out (v − u) over 2b
+\htmlClass{new}{d = \tfrac{v^2 - u^2}{2b}} @@ u = 0 gives v² over 2b
+50^2 / 1.4 \approx 1786 \text{ m} @@ Terry’s stopping curve at 50 m/s
+  </pre>
+  <p data-pid="94bda8">That stopping curve only says where full braking must already be working. Brakes take about 3 seconds to build up, a warning needs 2 seconds to be heeded, and a driver needs about 4 seconds to act. So the computer draws more curves, each the stopping curve moved back by the distance the train runs in its time. From here on, the <i>permitted curve</i> is the one the driver is asked to keep below.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>curve</th><th>moved back by</th><th>starts this far out at 50 m/s</th><th>if the train is above it</th></tr>
+    <tr><th>stopping</th><td>nothing</td><td>1786 m</td><td>too late to stop</td></tr>
+    <tr><th>computer brakes</th><td>3 s of running</td><td>1936 m</td><td>the computer brakes</td></tr>
+    <tr><th>warning</th><td>3 + 2 s</td><td>2036 m</td><td>a warning sounds</td></tr>
+    <tr><th>permitted</th><td>3 + 4 s</td><td>2136 m</td><td>the driver is shown it</td></tr>
+  </table></div>
+  <p data-pid="f84583">Curve technique: <b>from each point where the train must stop or slow to a lower speed u, the stopping curve allows v with v² = u² + 2bd at a distance d before it; each curve the train is policed by is that one moved back by its speed times a time: the brakes’ build-up for the computer’s braking, a warning time more for the warning, a driver’s time more for the permitted speed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·rail.4.1</span><span class="ph understand">understand</span>How is the speed allowed at a distance before a stopping point found from the braking, and how are the permitted, warning and braking curves placed from it?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14rail5">
+  <h2 class="sthead"><span class="stno">14rail5</span>Why a System That Talks at Points Needs a Release Speed</h2>
+  <p data-pid="d5fb32">Joy’s line tells trains their permission through beacons laid between the rails at each signal: a train learns something new only as it passes over one. Her train is told at one signal that the next is red, so its computer draws footing 4’s curves down to zero at that signal.</p>
+  <p data-pid="a0c51b">If the signal turns green while she approaches, the train cannot know until it reaches the beacon at the signal. A curve down to zero would make it crawl the last stretch for nothing. So the curve is allowed to end at a low <i>release speed</i>, from here on the speed the train may still have at the last beacon. It must be low enough that, if the signal is still red, the train stops within the safe stretch kept clear beyond it, here 50 metres, brake build-up included.</p>
+  <pre class="lines" data-k="ember" data-label="this page: the release speed">
+3v + \tfrac{v^2}{1.4} \le 50 @@ build-up run plus braking distance
+v^2 + 4.2v - 70 \le 0 @@ times 1.4
+v \le \tfrac{-4.2 + \sqrt{4.2^2 + 280}}{2} @@ the positive root
+\htmlClass{new}{v \le 6.5 \text{ m/s},\ \text{about } 23 \text{ km/h}} @@ the release speed
+  </pre>
+  <p data-pid="6ebd05">A line that talks to the train all along, by a cable laid between the rails or by radio, tells it the moment the signal clears. Its train brakes only as far as the new permission needs and never runs at a release speed, which saves time at every red signal. A point line can add extra beacons ahead of a signal to come part of the way.</p>
+  <p data-pid="a7e679">Release-speed technique: <b>where a train learns new permission only at points, it may pass the last point before a stop at a release speed low enough to stop within the clear stretch beyond, its build-up run plus its braking distance; where the train is told continuously, no release speed is needed.</b></p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·rail.5.1</span><span class="ph understand">understand</span>Why does a train told its permission only at points need a release speed, how is that speed found, and why does a line that talks continuously not need one?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14rail6">
+  <h2 class="sthead"><span class="stno">14rail6</span>More Signal Colours, Shorter Blocks</h2>
+  <p data-pid="2d3b90">14logi34 cut a line into blocks each one braking distance long, with signals of two colours, so a following train had to be two whole blocks behind. Mike’s line shows more colours: green means three clear blocks ahead, two yellows two, one yellow one, and red none. A driver starts to brake at the first yellow, so the braking distance is spread over the three blocks in front of the red.</p>
+  <p data-pid="c85ddb">From here on, a signal’s <i>colour count</i> is the number of different colours it can show. With n colours, the braking distance is spread over n − 1 blocks, and a following train must be one braking distance plus one block plus its own length behind. Take 14logi34’s train at 50 metres a second: 2500 metres to stop, 400 metres long.</p>
+  <div class="tablewrap"><table class="tt">
+    <tr><th>colours</th><th>block</th><th>gap</th><th>headway</th><th>trains an hour</th></tr>
+    <tr><th>two</th><td>2500 m</td><td>5400 m</td><td>108 s</td><td>about 33</td></tr>
+    <tr><th>three</th><td>1250 m</td><td>4150 m</td><td>83 s</td><td>about 43</td></tr>
+    <tr><th>four</th><td>833 m</td><td>3733 m</td><td>75 s</td><td>about 48</td></tr>
+    <tr><th>moving block</th><td></td><td>3000 m</td><td>60 s</td><td>60</td></tr>
+  </table></div>
+  <p data-pid="977d4a">Colour-count technique: <b>with n colours the braking distance is shared among n − 1 blocks, so the gap is the braking distance plus one block plus the train, and the headway is that gap over the speed; each extra colour shortens the block, by less each time, toward 14logi34’s moving block.</b> A real gap also adds the distance at which the driver must first see the signal.</p>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·rail.6.1</span><span class="ph understand">understand</span>How does a signal that shows more colours shorten the gap between trains, and why does each extra colour gain less than the one before?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="class step" data-step="14rail7">
+  <h2 class="sthead"><span class="stno">14rail7</span>Moves to Watch Out For</h2>
+  <p data-pid="e96bc1">Each line below is a move that looks right and is not. The tag says what kind of mistake it is; the words say which footing catches it.</p>
+  <pre class="lines" data-k="check" data-label="this page: moves to watch out for">
+\text{a parted hose lets the brakes off}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; a fall in the pipe applies every brake: that is the point of letting air out (14rail1)
+\text{every wagon brakes at the same instant}\,? @@ &lt;span class="vd vd-s"&gt;out of sequence&lt;/span&gt; the drop reaches a wagon x back after x over the wave speed (14rail2)
+\text{brake percentage} = \text{braked weight} \times \text{weight}\,? @@ &lt;span class="vd vd-a"&gt;out of arrangement&lt;/span&gt; it is braked weight over weight, as a percentage (14rail3)
+\text{keep below the stopping curve}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the permitted curve is moved back by the build-up and the driver’s time (14rail4)
+\text{a point line runs to the signal on the full curve}\,? @@ &lt;span class="vd vd-c"&gt;outside the collect&lt;/span&gt; it must pass the last point at a release speed (14rail5)
+\text{enough colours give no headway at all}\,? @@ &lt;span class="vd vd-p"&gt;outside the plan&lt;/span&gt; the gap shrinks only toward the braking distance plus the train (14rail6)
+  </pre>
+  <section class="sayback">
+    <h3>Question</h3>
+    <ol class="stql">
+      <li><span class="qid">14·rail.7.1</span><span class="ph understand">understand</span>Which move above keeps the train below its stopping curve, and which curves must it keep below instead?</li>
+    </ol>
+  </section>
+</section>
+
+<section class="challenge themeend">
+  <div class="eyebrow">Standing questions · there if you want them</div>
+  <h2>Standing questions</h2>
+  <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
+  <div class="chq"><span class="chid">14·rail.8.1</span><span class="tagq">do</span>For a train of your choosing, with a braking, a speed and a stopping point, draw the stopping, braking, warning and permitted curves as a table of distances, and find the release speed if the line talks to the train only at points.</div>
+  <div class="chq"><span class="chid">14·rail.8.2</span><span class="tagq">make</span>Make up a train whose length, wave speed and speed you choose, and find how much the delay down its brake pipe adds to its stopping distance; then say what length makes that extra distance a share of its braking distance that you choose.</div>
+  <div class="chq"><span class="chid">14·rail.8.3</span><span class="tagq">converse</span>A larger brake percentage allows a higher speed on a line. Decide whether a train that stops within the line’s distance at its top speed must have the brake percentage the tables ask for, and say what else could make it stop short.</div>
+  <div class="chq"><span class="chid">14·rail.8.4</span><span class="tagq">edge</span>Say what the release speed becomes when the clear stretch beyond a signal shrinks toward nothing, and what the colour-count technique gives as the number of colours grows without end.</div>
+  <div class="chq"><span class="chid">14·rail.8.5</span><span class="tagq">open</span>A train’s true braking changes with the weather on the rails, the load and the state of every brake. Say how a train’s computer could learn its own braking on the run, and what risk it would take in trusting what it learned.</div>
+</section>
+<div class="themecert themeend"></div>
+<nav class="nextrung"><a href="r14stat2.html">← 14·stat2 · how should you spend a limited number of tests?</a><a href="r14concl.html">14·∎ · conclusion →</a></nav>
+
+<section class="extra basement">
+  <div class="eyebrow">The cellar · there if you want it</div>
+  <h3>Accepted names</h3>
+  <p data-pid="a73ce5">The brake worked by letting air out is the <b>automatic air brake</b>; the pipe is the <b>brake pipe</b> or train pipe, the store the <b>auxiliary reservoir</b>, and the comparing valve the <b>triple valve</b>, or control valve or distributor. The handle is the <b>driver’s brake valve</b>, with places called release, lap, service and emergency; the brake applied by sending air is the <b>straight air brake</b>. The speed of the drop along the pipe is the <b>propagation rate</b>, the run-in of the wagons is <b>slack action</b>, and the electric version is the <b>electro-pneumatic brake</b>. The painted figure is the <b>braked weight</b>, the percentage the <b>brake percentage</b> (in German, Bremshundertstel), and the loop on each axle <b>wheel slide protection</b>; pumping against the cylinders is the <b>counter-pressure brake</b>. The point of no permission is the <b>end of authority</b> of a <b>movement authority</b>; the curves are the <b>braking curves</b> of the <b>European Train Control System</b> (emergency brake deceleration, emergency and service brake intervention, warning, permitted and indication). The beacons are <b>balises</b>, the clear stretch the <b>overlap</b>, and the continuous German system is <b>LZB</b>, Linienzugbeeinflussung. More colours are <b>multiple-aspect signalling</b> on an <b>automatic block</b> line, and the distance at which a signal must be seen is its <b>sighting distance</b>.</p>
+  <h3>Who said it first</h3>
+  <p data-pid="4a2ee8">George Westinghouse patented an air brake in 1869 and the automatic brake, with its triple valve, in 1872. Niklaus Riggenbach brought the counter-pressure brake to mountain lines in the 1870s. Four-aspect signals came into use in Britain in the 1920s. LZB was first shown on the line from Munich to Augsburg in 1965, and the European Train Control System was specified in the 1990s and first used on lines in the 2000s.</p>
+</section>
+
+</div>
+<script src="rung.js"></script>
+<script src="tray.js"></script>
+<script src="app.js"></script></body></html>
