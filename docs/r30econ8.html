@@ -85,16 +85,16 @@ setTimeout(function(){loaded=true;grown=true;back();},4000);
 
 <section class="class step" data-step="30econ83">
   <h2 class="sthead"><span class="stno">30econ83</span>Shares as a Right to Buy the Firm</h2>
-  <p data-pid="c15e6d">A firm owns assets worth 100 and owes 80, all due in a year. If the assets are then worth more than 80, the owners pay and keep the rest; if less, they hand the assets over. So the shares pay max(V − 80, 0): a right to buy the assets at 80, priced by the bell price of 30econ21.</p>
+  <p data-pid="3c5c54">A firm owns assets worth 100 and owes 80, all due in a year. If the assets are then worth more than 80, the owners pay and keep the rest; if less, they hand the assets over. So the shares pay max(V − 80, 0): a right to buy the assets at 80, rolled back on a tree of many steps as in 30econ21.</p>
   <pre class="lines" data-k="ember" data-label="this page: σ = 25% a year, bank rate 5%">
-d_1 = \tfrac{\ln(100/80) + 0.05 + 0.03125}{0.25} = 1.218 @@ 
-d_2 = 0.968 @@ 
-\text{shares } = 100\,\Phi(d_1) - 80\,e^{-0.05}\,\Phi(d_2) = 25.4 @@ 
+n = 1:\ 128.4 \text{ or } 77.9,\ q = 0.539 @@ one step
+\text{shares } 0.951 \times 0.539 \times 48.4 = 24.8 @@ 
+n = 1000:\ \text{shares } 25.4 @@ rolled back
 \text{what lenders hold } = 100 - 25.4 = 74.6 @@ their rate 7.0%: 2.0% extra
-\htmlClass{new}{P(\text{default}) = \Phi(-d_2) = 0.17} @@ under the copying weights
+\htmlClass{new}{P(V_T < 80) \approx 0.16 \text{ to } 0.17} @@ weighted share of last forks
   </pre>
-  <p data-pid="7cbde6">Lenders hold the assets less the owners’ right: a safe loan less a right to sell the assets at 80. The wider the assets’ wobble, the more the shares are worth and the less the loans. From here on, the <i>distance to default</i> is d₂: how many widths the assets stand above what is owed, after a year’s drift.</p>
-  <p data-pid="680508">Shares-as-option technique: <b>a firm’s shares are a right to buy its assets at what it owes, payable when that falls due, so the bell price gives the shares, the assets less the shares give what lenders hold and their extra rate, and Φ(−d₂) gives a chance of default.</b> Real firms owe many sums at many dates, and the asset width must itself be read from the shares’ wobble.</p>
+  <p data-pid="3a9af3">The chance of default under the copying weights is the weighted share of the last forks where the assets fall below 80; it zigzags between about 0.16 and 0.17 as steps are added. Lenders hold the assets less the owners’ right: a safe loan less a right to sell the assets at 80. The wider the assets’ wobble, the more the shares are worth and the less the loans. From here on, the <i>distance to default</i> is how many widths the log of the assets stands above the log of what is owed, after a year’s drift under the weights: here about 0.97.</p>
+  <p data-pid="058d54">Shares-as-option technique: <b>a firm’s shares are a right to buy its assets at what it owes, payable when that falls due, so rolling that right back on a tree of the assets gives the shares, the assets less the shares give what lenders hold and their extra rate, and the weighted share of last forks below what is owed gives a chance of default.</b> Real firms owe many sums at many dates, and the asset width must itself be read from the shares’ wobble; the closed form of this price waits for rung 33.</p>
   <section class="sayback">
     <h3>Question</h3>
     <ol class="stql">
@@ -206,7 +206,7 @@ t = 1, 2, 3, 4:\ \text{width } 4.0,\ 4.2,\ 3.5,\ 2.0 @@
   <h2>Standing questions</h2>
   <p class="chnote">Harder questions that rely on your own making. The step is complete without them; the rung’s angel wings need them.</p>
   <div class="chq"><span class="chid">30·econ8.9.1</span><span class="tagq">do</span>For a loan of your choosing, find the expected loss, the extra rate that covers it, and the yearly protection rate that a steady hazard with the same chance would give.</div>
-  <div class="chq"><span class="chid">30·econ8.9.2</span><span class="tagq">make</span>Make up a firm’s assets, what it owes and an asset width, price its shares by the bell price, and see how the lenders’ extra rate changes as the width grows.</div>
+  <div class="chq"><span class="chid">30·econ8.9.2</span><span class="tagq">make</span>Make up a firm’s assets, what it owes and an asset width, price its shares on a tree, and see how the lenders’ extra rate changes as the width grows.</div>
   <div class="chq"><span class="chid">30·econ8.9.3</span><span class="tagq">converse</span>A higher score means higher odds of repaying. Decide whether a card that ranks loan seekers well must also give the right odds at each score, and say how you would check it.</div>
   <div class="chq"><span class="chid">30·econ8.9.4</span><span class="tagq">edge</span>Let the share lost at default fall to zero. Say what happens to the expected loss, the extra rate and the protection rate, and why.</div>
   <div class="chq"><span class="chid">30·econ8.9.5</span><span class="tagq">open</span>Defaults cluster in bad years in ways no single co-spread captures. Say what data you would gather, and what you would compare, to judge a model of how defaults move together.</div>
@@ -217,7 +217,7 @@ t = 1, 2, 3, 4:\ \text{width } 4.0,\ 4.2,\ 3.5,\ 2.0 @@
 <section class="extra basement">
   <div class="eyebrow">The cellar · there if you want it</div>
   <h3>Accepted names</h3>
-  <p data-pid="e7f70b">The three numbers are <b>probability of default</b> (PD), <b>loss given default</b> (LGD) and <b>exposure at default</b> (EAD), and their product <b>expected loss</b>; the extra rate is the <b>credit spread</b>, and a chance read from it a <b>risk-neutral default probability</b>. Shares as a right to buy the firm is the <b>Merton model</b>, its d₂ the <b>distance to default</b>; the weighted ratio score is the <b>Altman Z-score</b>. The points card is a <b>credit scorecard</b>, set by <b>points to double the odds</b>; letter grades are <b>credit ratings</b> and the chance grid a <b>rating migration matrix</b>. Protection is a <b>credit default swap</b>, its two sides the <b>premium leg</b> and the <b>protection leg</b>, and s = hL the <b>credit triangle</b>; a basis point is a <b>bp</b>. The index is a <b>credit default swap index</b>, the one-point worth <b>CS01</b>, and the note a <b>credit-linked note</b>. The high point is <b>potential future exposure</b>, the average of the positive part <b>expected exposure</b>, and the credit charge the <b>credit valuation adjustment</b> (CVA).</p>
+  <p data-pid="edec25">The three numbers are <b>probability of default</b> (PD), <b>loss given default</b> (LGD) and <b>exposure at default</b> (EAD), and their product <b>expected loss</b>; the extra rate is the <b>credit spread</b>, and a chance read from it a <b>risk-neutral default probability</b>. Shares as a right to buy the firm is the <b>Merton model</b>, and the widths above what is owed the <b>distance to default</b>; the weighted ratio score is the <b>Altman Z-score</b>. The points card is a <b>credit scorecard</b>, set by <b>points to double the odds</b>; letter grades are <b>credit ratings</b> and the chance grid a <b>rating migration matrix</b>. Protection is a <b>credit default swap</b>, its two sides the <b>premium leg</b> and the <b>protection leg</b>, and s = hL the <b>credit triangle</b>; a basis point is a <b>bp</b>. The index is a <b>credit default swap index</b>, the one-point worth <b>CS01</b>, and the note a <b>credit-linked note</b>. The high point is <b>potential future exposure</b>, the average of the positive part <b>expected exposure</b>, and the credit charge the <b>credit valuation adjustment</b> (CVA).</p>
   <h3>Who said it first</h3>
   <p data-pid="336df5">Robert Merton priced a firm’s shares as an option on its assets in 1974. Edward Altman published his weighted score in 1968. William Fair and Earl Isaac began selling scorecards in the late 1950s. Credit default swaps were first arranged in the 1990s, and traded indexes of them followed in the early 2000s. Robert Jarrow and Stuart Turnbull in 1995, and Darrell Duffie and Kenneth Singleton in 1999, priced credit by a hazard of default.</p>
 </section>
